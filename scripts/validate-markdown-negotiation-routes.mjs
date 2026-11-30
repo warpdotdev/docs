@@ -3,6 +3,7 @@ import { access, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import routingUtils from '@vercel/routing-utils';
 import { routingJourneys } from './routing-journeys.mjs';
+import { handleRetrieveGet, handleRetrieveOptions } from '../src/lib/kapa-agent-retrieval.js';
 
 // Run after `npm run build`: markdown negotiation must be a routing middleware
 // entry before the filesystem handler, or Vercel serves static HTML instead.
@@ -113,3 +114,38 @@ for (const fixture of routingJourneys) {
 console.log(
 	`markdown-negotiation route OK at index ${index} (filesystem at ${filesystem}, function at ${funcDir}); ${routingJourneys.length * 2} modeled HTML/Markdown journeys passed`,
 );
+
+const retrievalIndex = config.routes.findIndex((route) => route.middlewarePath === 'retrieve-routing');
+assert.ok(retrievalIndex >= 0 && retrievalIndex < index, 'retrieval rewrite must precede page negotiation and filesystem routing');
+assert.ok(Math.max(...trackingIndexes) < retrievalIndex, 'keep tracking cleanup before retrieval routing');
+const retrievalRoute = config.routes[retrievalIndex];
+assert.equal(retrievalRoute.src, '^/retrieve$');
+assert.deepEqual(retrievalRoute.methods, ['GET', 'OPTIONS']);
+assert.equal(retrievalRoute.continue, true);
+const { default: routeRetrieval } = await import(new URL('functions/retrieve-routing.func/index.js', output));
+const retrievalConfig = JSON.parse(await readFile(new URL('functions/retrieve-routing.func/.vc-config.json', output), 'utf8'));
+assert.equal(retrievalConfig.runtime, 'edge');
+
+for (const path of ['/retrieve?q=&utm_source=test', '/retrieve/?q=&utm_source=test']) {
+	for (const method of ['GET', 'OPTIONS']) {
+		const request = new Request(`https://docs.warp.dev${path}`, {
+			method,
+			headers: { origin: 'https://example.com' },
+		});
+		const response = routeRetrieval(request);
+		assert.equal(response.headers.get('location'), null);
+		const target = response.headers.get('x-middleware-rewrite') ?? request.url;
+		const url = new URL(target);
+		assert.equal(url.pathname, '/retrieve/');
+		assert.equal(url.search, '?q=&utm_source=test');
+		assert.ok(config.routes.some((route) => route.dest === '_render' && new RegExp(route.src).test(url.pathname)),
+			'retrieval rewrite must reach the existing server handler');
+		const handled = method === 'OPTIONS' ? handleRetrieveOptions() : await handleRetrieveGet(new Request(target, request), {
+			apiKey: 'test-only',
+			fetchImpl: () => { throw new Error('An empty question must not reach the backend'); },
+		});
+		assert.equal(handled.status, method === 'OPTIONS' ? 204 : 400);
+		assert.equal(handled.headers.get('access-control-allow-origin'), '*');
+	}
+}
+console.log('retrieval routing: both URL forms preserve CORS-enabled GET/OPTIONS without external redirects (4 modeled journeys)');

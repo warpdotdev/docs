@@ -33,6 +33,10 @@ await installEdgeMiddleware(
 	new URL('../src/lib/tracking-redirect.js', import.meta.url),
 );
 await installEdgeMiddleware(
+	'retrieve-routing',
+	new URL('../src/lib/retrieve-routing.js', import.meta.url),
+);
+await installEdgeMiddleware(
 	'markdown-negotiation',
 	new URL('../src/lib/markdown-negotiation.js', import.meta.url),
 	[
@@ -73,6 +77,12 @@ await writeFile(
 config.routes.unshift({
 	src: '/(.*)',
 	middlewarePath: 'markdown-negotiation',
+	continue: true,
+});
+config.routes.unshift({
+	src: '^/retrieve$',
+	methods: ['GET', 'OPTIONS'],
+	middlewarePath: 'retrieve-routing',
 	continue: true,
 });
 config.routes.unshift(

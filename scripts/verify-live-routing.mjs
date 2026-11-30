@@ -1,5 +1,5 @@
 // Usage: node scripts/verify-live-routing.mjs https://PREVIEW_HOST [--sitemap]
-// GET-only, sequential, 150 ms between requests; 429 stops verification as incomplete.
+// GET/OPTIONS only, sequential, 150 ms between requests; 429 stops verification as incomplete.
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
 import { routingJourneys } from './routing-journeys.mjs';
@@ -10,11 +10,12 @@ const started = new Date().toISOString();
 let passed = 0;
 let failed = 0;
 
-async function get(url, accept = 'text/html') {
+async function get(url, accept = 'text/html', options = {}) {
 	await delay(150);
 	const response = await fetch(url, {
 		redirect: 'manual',
-		headers: { accept },
+		method: options.method ?? 'GET',
+		headers: { accept, ...options.headers },
 		signal: AbortSignal.timeout(30_000),
 	});
 	if (response.status === 429) {
@@ -76,21 +77,31 @@ try {
 	}
 	// Missing q is a deterministic JSON validation response, without querying
 	// the retrieval backend or depending on its credentials.
-	const retrieval = await follow('/retrieve', 'application/json');
-	assert.equal(retrieval.final, '/retrieve/');
-	assert.equal(retrieval.hops, 1);
-	assert.equal(retrieval.chain[0].status, 308);
-	assert.equal(retrieval.status, 400);
-	assert.equal(retrieval.type, 'application/json');
-	passed += 1;
-	console.log(JSON.stringify({ result: 'PASS', request: '/retrieve', ...retrieval }));
-	const canonicalRetrieval = await follow('/retrieve/?q=', 'application/json');
-	assert.equal(canonicalRetrieval.final, '/retrieve/?q=');
-	assert.equal(canonicalRetrieval.hops, 0);
-	assert.equal(canonicalRetrieval.status, 400);
-	assert.equal(canonicalRetrieval.type, 'application/json');
-	passed += 1;
-	console.log(JSON.stringify({ result: 'PASS', request: '/retrieve/?q=', ...canonicalRetrieval }));
+	for (const path of ['/retrieve?q=', '/retrieve/?q=']) {
+		for (const method of ['GET', 'OPTIONS']) {
+			const response = await get(new URL(path, base), 'application/json', {
+				method,
+				headers: {
+					origin: 'https://example.com',
+					...(method === 'OPTIONS' ? {
+						'access-control-request-method': 'GET',
+						'access-control-request-headers': 'Content-Type',
+					} : {}),
+				},
+			});
+			const status = response.status;
+			const headers = response.headers;
+			await response.body?.cancel();
+			assert.equal(status, method === 'OPTIONS' ? 204 : 400, `${method} ${path}`);
+			assert.equal(headers.get('location'), null, 'CORS requests must not externally redirect');
+			assert.equal(headers.get('access-control-allow-origin'), '*');
+			assert.equal(headers.get('access-control-allow-methods'), 'GET, OPTIONS');
+			assert.equal(headers.get('access-control-allow-headers'), 'Content-Type');
+			if (method === 'GET') assert.equal(headers.get('content-type')?.split(';')[0], 'application/json');
+			passed += 1;
+			console.log(JSON.stringify({ result: 'PASS', request: path, method, status, cors: true, hops: 0 }));
+		}
+	}
 
 	const discovery = await get(new URL('/llms.txt', base), 'text/plain');
 	assert.equal(discovery.status, 200);
