@@ -98,13 +98,13 @@ If a new matching event still doesn't reach the factory, [contact support](https
 
 **Cause:** The factory can't push, or the work never reached implementation.
 
-**Fix:** Inspect the run's stage and assigned worker. Confirm its Blueprint can transition to implementation, any required gate has an answer, and the worker has write access to the target repository. Branch protection rules apply to everything the factory pushes.
+**Fix:** Inspect the run's stage and assigned worker. Confirm its [Factory Blueprints](/factories/blueprints/) workflow can transition to implementation, any required gate has an answer, and the worker has write access to the target repository. Branch protection rules apply to everything the factory pushes.
 
 ### A prompt change does not change the workflow
 
-**Cause:** The Blueprint's stage procedures and routing take precedence over stage lists in worker prompts.
+**Cause:** A blueprint's stage procedures and routing take precedence over stage lists in worker prompts.
 
-**Fix:** Edit the stage's `prompt`, `to`, or `gates` in the [Blueprint definition](/factories/factory-as-code/#blueprint), then validate and apply it. Start new test work; replies to existing work keep that run's selected Blueprint.
+**Fix:** Edit the stage's `prompt`, `to`, or `gates` in the [blueprint definition](/factories/factory-as-code/#blueprint), then validate and apply it. Start new test work; replies to existing work keep that run's selected blueprint.
 
 ### Network requests fail during a run
 

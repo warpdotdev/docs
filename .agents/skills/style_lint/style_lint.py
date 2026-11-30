@@ -1362,7 +1362,8 @@ def check_platform_determiner(lines: List[str], filepath: str) -> List[Issue]:
 # the feature's own name (Factory MCP) and verbatim product strings the docs
 # quote from the app. Both are matched on the word that FOLLOWS "Factory".
 FACTORY_ALLOWED_NEXT_WORDS = {
-    # Feature name, shipped as such: the server registers as `warp-factory`.
+    # Feature names, capitalized as public feature names.
+    "Blueprints",
     "MCP",
     # Verbatim UI strings. Changing these would make the docs disagree with the
     # screen, so they are quoted as-is until the app copy changes.

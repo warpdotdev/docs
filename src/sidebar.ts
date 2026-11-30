@@ -412,12 +412,12 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 				label: 'Factory configuration',
 				items: [
 						{
-							label: 'Blueprints',
+							label: 'Factory Blueprints',
 							items: [
-								{ slug: 'factories/blueprints', label: 'Blueprints' },
-								{ slug: 'factories/blueprints/stages', label: 'Defining Blueprint stages' },
-								{ slug: 'factories/blueprints/routes', label: 'Configuring Blueprint transitions' },
-								{ slug: 'factories/blueprints/gates', label: 'Adding gates to a Blueprint' },
+								{ slug: 'factories/blueprints', label: 'Factory Blueprints' },
+								{ slug: 'factories/blueprints/stages', label: 'Defining blueprint stages' },
+								{ slug: 'factories/blueprints/routes', label: 'Configuring blueprint transitions' },
+								{ slug: 'factories/blueprints/gates', label: 'Adding gates to a blueprint' },
 							],
 						},
 						{
@@ -913,7 +913,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 				{
 					label: 'Agent workflows',
 					items: [
-						{ slug: 'guides/agent-workflows/running-an-issue-to-pr-blueprint', label: 'Running an issue-to-PR Blueprint' },
+						{ slug: 'guides/agent-workflows/running-an-issue-to-pr-blueprint', label: 'Running an issue-to-PR blueprint' },
 						{ slug: 'guides/agent-workflows/how-to-review-ai-generated-code', label: 'Review AI-generated code' },
 						{ slug: 'guides/agent-workflows/how-to-attach-agent-session-context-to-github-prs', label: 'Attach agent context to PRs' },
 						{ slug: 'guides/agent-workflows/how-to-run-unattended-agents', label: 'Run agents unattended' },
