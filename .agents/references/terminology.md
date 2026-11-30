@@ -425,8 +425,11 @@ Docs match the screen; the fix belongs in the app.
 - "Foreman name" / `alias` — The handle a team @-mentions to reach a factory's foreman from Slack and Linear. The factory dashboard labels the field "Foreman name" under **Settings** > **Identity**; the definition file key is [`alias`](/factories/factory-as-code/#alias).
   *Usage note:* Use quotation marks, not bold, for the non-clickable field label "Foreman name", and use `alias` when referring to the definition key. Factory setup defaults it to the factory's name, so the two usually match — say so wherever a reader could mistake the handle for the factory itself. This collision is the main reported source of foreman/factory confusion.
 
+- **Factory Blueprints** — The feature for defining how work moves through a factory, with stages, assigned workers, transitions, and gates.
+  *Usage note:* Use **Factory Blueprints** for the feature name, page title, sidebar entry, and first mention on pages that introduce the feature. Once context is clear, use lowercase "blueprint" or "blueprints" for individual items (for example, "Factory Blueprints define how work moves through your factory... Choose a blueprint..."). Keep generic uses lowercase, and keep existing URLs (`/factories/blueprints/`) and code identifiers (`blueprint`) intact.
+
 - **Factory MCP** — The MCP server that lets any coding agent or MCP client interact with a factory: push work in, pull status, or guide sessions.
-  *Usage note:* The one sanctioned exception to the platform/factory rule above, because it is the feature's own shipped name — the server registers as `warp-factory` and its skill calls itself "the Warp Factory MCP." Capitalize both words; do not generalize the exception to other phrases.
+  *Usage note:* Capitalize both words as the feature's own shipped name — the server registers as `warp-factory` and its skill calls itself "the Warp Factory MCP." Do not generalize the exception to generic phrases.
 
 - **`warp-factory`** — The conventional key for the Factory MCP server in an MCP client's configuration, as in `claude mcp add ... warp-factory` or a `"warp-factory": { "url": ... }` entry.
   *Usage note:* A name the reader chooses in their own client, not a Warp-owned identifier, and unrelated to a factory's name or a foreman's handle. Always code-formatted. Do not write it as `@warp-factory`, and do not introduce it as if it names a factory. Note that the same string also appears in the `warp-factory-examples` repository name and in an example IAM role — those are unrelated.

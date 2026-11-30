@@ -8,7 +8,7 @@ sidebar:
 ---
 import { VARS } from '@data/vars';
 
-A factory definition is a versioned tree of YAML and Markdown files rooted at `factory.yaml`. It can define a Blueprint workflow, agents, automations, runners, model routers, benchmarks, scorers, skills, and webhooks. Keys are case-sensitive.
+A factory definition is a versioned tree of YAML and Markdown files rooted at `factory.yaml`. It can define a [Factory Blueprints](/factories/blueprints/) workflow, agents, automations, runners, model routers, benchmarks, scorers, skills, and webhooks. Keys are case-sensitive.
 
 Blueprints call the factory's configured agents *workers*. Worker definitions select their instructions and execution settings; stage assignments select which work they perform.
 
@@ -29,7 +29,7 @@ Work items, runs, and metrics live in the web app, not in the definition.
 
 ## Directory structure
 
-New Blueprint factories use `workers/<name>/worker.md`. Existing definitions can use `agents/<name>/agent.md`. Keep your definition's existing root and filenames. `agents/` and `workers/` cannot be combined in one definition.
+New blueprint factories use `workers/<name>/worker.md`. Existing definitions can use `agents/<name>/agent.md`. Keep your definition's existing root and filenames. `agents/` and `workers/` cannot be combined in one definition.
 
 Paths identify resources: `workers/reviewer/worker.md` defines a worker named `reviewer`. Some resources also declare a name or display label in their fields. The tree and file examples below use the supported `agents/` layout.
 
@@ -167,7 +167,7 @@ agentDefaults:
 
 | Field | Required | Default | Description |
 | --- | --- | --- | --- |
-| <span id="schemaversion" />`schemaVersion` | Yes | None | `v1alpha1`. Existing definitions using the compatible alias `v1alpha2` remain supported, with or without a Blueprint. |
+| <span id="schemaversion" />`schemaVersion` | Yes | None | `v1alpha1`. Existing definitions using the compatible alias `v1alpha2` remain supported, with or without a blueprint. |
 | <span id="name" />`name` | Yes | None | The factory's name. |
 | <span id="description" />`description` | No | Not specified | What the factory is for. |
 
@@ -177,9 +177,9 @@ agentDefaults:
 
 {/* VERIFY: Confirm public Blueprint availability and successful application of a complete definition before publication; parser validation does not check team-dependent resources. */}
 
-Declares the workflow's stages, workers, transitions, and gates. See [Blueprints](/factories/blueprints/) for the model and [Running an issue-to-PR Blueprint](https://docs.warp.dev/guides/agent-workflows/running-an-issue-to-pr-blueprint/) for the complete exercise.
+Declares the workflow's stages, workers, transitions, and gates. See [Factory Blueprints](/factories/blueprints/) for the model and [Running an issue-to-PR blueprint](https://docs.warp.dev/guides/agent-workflows/running-an-issue-to-pr-blueprint/) for the complete exercise.
 
-The Blueprint derives worker delegation from stage assignments.
+The blueprint derives worker delegation from stage assignments.
 
 | Field | Description |
 | --- | --- |
@@ -195,7 +195,7 @@ The Blueprint derives worker delegation from stage assignments.
 
 Each gate requires `prompt` and `outputs`, describing the question and acceptable answers. Optional `when` is a prose condition; omit it to ask after the stage's work. For a leaf stage with `when`, the assigned worker checks the condition during work and again at completion. Every entry in a conditional transition list requires `when`. Use a scalar such as `to: implement` for one unconditional transition.
 
-Stage names are unique across the Blueprint. A transition targets a sibling stage or `end`; a group's `end` returns its outputs to the enclosing workflow. See [Defining Blueprint stages](/factories/blueprints/stages/), [Configuring Blueprint transitions](/factories/blueprints/routes/), and [Adding gates to a Blueprint](/factories/blueprints/gates/) for configuration examples.
+Stage names are unique across the blueprint. A transition targets a sibling stage or `end`; a group's `end` returns its outputs to the enclosing workflow. See [Defining blueprint stages](/factories/blueprints/stages/), [Configuring blueprint transitions](/factories/blueprints/routes/), and [Adding gates to a blueprint](/factories/blueprints/gates/) for configuration examples.
 
 This fragment adds plan approval before implementation. It assumes `agents/foreman/agent.md` declares the foreman and `agents/implementer/agent.md` declares the implementation worker. Keep their execution settings in those files.
 
@@ -655,7 +655,7 @@ Each agent has one file. The directory names the agent, the YAML frontmatter con
 
 The same configuration keys apply to `workers/<name>/worker.md` in a `workers/` tree. Use the [existing layout](#directory-structure), without renaming keys or adding a second root.
 
-For a Blueprint worker, this file supplies execution settings and instructions shared across its stages. The Blueprint supplies the assigned stage's procedure, inputs, outputs, and gates.
+For a blueprint worker, this file supplies execution settings and instructions shared across its stages. The blueprint supplies the assigned stage's procedure, inputs, outputs, and gates.
 
 ```markdown title="agents/reviewer/agent.md"
 ---
@@ -674,7 +674,7 @@ All frontmatter keys are optional.
 | `description` | What the agent does. |
 | `workerRole` or [`agentType`](#agenttype) | The agent's role. Set only one. |
 | `credentialStrategy` | Overrides the factory-level [`credentialStrategy`](#credentialstrategy). Omit it to keep the agent's current setting. |
-| [`spawnableBy`](#spawnableby) | Workers allowed to start this worker, in addition to those permitted by the Blueprint. |
+| [`spawnableBy`](#spawnableby) | Workers allowed to start this worker, in addition to those permitted by the blueprint. |
 | `networkPolicy` | Combines with the factory's [`networkPolicy`](#networkpolicy); denials at either scope take precedence over user-configured allowances. |
 | `model`, `harness` | Override the corresponding [`agentDefaults`](#agentdefaults). Set at most one. |
 | `runner`, `environmentId`, `secrets`, `mcpServers`, `workerHost`, `computerUseModel` | Override the corresponding [`agentDefaults`](#agentdefaults), subject to each field's inheritance rules. |
@@ -692,11 +692,11 @@ The agent's role: `CUSTOM` (default), `FOREMAN` (alias `MAIN`), `TRIAGE`, `SPEC`
 **Optional.**
 Lists exact worker names from the same factory that may start this worker.
 
-Without a Blueprint, omitting `spawnableBy` lets only the foreman start a non-foreman worker. An empty list (`spawnableBy: []`) allows none; an explicit list allows only the named workers.
+Without a blueprint, omitting `spawnableBy` lets only the foreman start a non-foreman worker. An empty list (`spawnableBy: []`) allows none; an explicit list allows only the named workers.
 
-With a Blueprint, `spawnableBy` permits named workers to launch this worker as an *ad hoc subagent*: a separate run for a subtask that reports results to its parent. The permission applies across the caller's stages, not just one stage. Omitting the field or setting `[]` grants no ad hoc subagent permission, including to the foreman.
+With a blueprint, `spawnableBy` permits named workers to launch this worker as an *ad hoc subagent*: a separate run for a subtask that reports results to its parent. The permission applies across the caller's stages, not just one stage. Omitting the field or setting `[]` grants no ad hoc subagent permission, including to the foreman.
 
-Blueprint stage assignments and ad hoc subagent permissions are independent. An empty `spawnableBy` list doesn't block Blueprint stage delegation, and a stage assignment alone doesn't permit ad hoc subagent launches. Ad hoc subagents cannot advance the Blueprint, manage its gates, or complete the factory work item, even when the same worker is assigned a Blueprint stage.
+Blueprint stage assignments and ad hoc subagent permissions are independent. An empty `spawnableBy` list doesn't block blueprint stage delegation, and a stage assignment alone doesn't permit ad hoc subagent launches. Ad hoc subagents cannot advance the blueprint, manage its gates, or complete the factory work item, even when the same worker is assigned a blueprint stage.
 
 For example, if your factory declares an `implementer` worker, this researcher permits it to request research subtasks:
 
@@ -709,7 +709,7 @@ spawnableBy:
 Research the assigned question and return findings to your parent.
 ```
 
-The researcher doesn't need a Blueprint stage assignment. To allow a worker to launch ad hoc subagents of itself, include its own name in its `spawnableBy` list.
+The researcher doesn't need a blueprint stage assignment. To allow a worker to launch ad hoc subagents of itself, include its own name in its `spawnableBy` list.
 
 ## `automations/<name>/automation.md`
 
@@ -735,9 +735,9 @@ unresolved product questions to a human.
 | --- | --- | --- | --- |
 | <span id="enabled" />`enabled` | No | `true` | Turns the automation on or off. |
 | <span id="agent" />`worker` or `agent` | No | Foreman | The worker that handles the automation's runs. Set only one. Mutually exclusive with `stage`. |
-| <span id="stage" />`stage` | No | None | Enters a named Blueprint stage through the foreman. Requires a Blueprint; cannot be combined with `worker`, `agent`, or execution overrides. |
+| <span id="stage" />`stage` | No | None | Enters a named blueprint stage through the foreman. Requires a blueprint; cannot be combined with `worker`, `agent`, or execution overrides. |
 
-Use `stage` when the event must enter a particular part of the workflow, rather than repeat normal intake. Keep the automation body focused on the event's context; the stage owns its procedure and worker settings. A follow-up to existing work retains that task's selected Blueprint.
+Use `stage` when the event must enter a particular part of the workflow, rather than repeat normal intake. Keep the automation body focused on the event's context; the stage owns its procedure and worker settings. A follow-up to existing work retains that task's selected blueprint.
 
 ### `triggers`
 
@@ -873,7 +873,7 @@ Factory members who can access the router can also select it from model catalogs
 ## `benchmarks/<suite-slug>/suite.yaml`
 
 **Optional resource.**
-Benchmark suite files define trials for one agent or Blueprint stage, with reusable configurations and an ordered task list. The directory slug is the suite's stable identity; changing `name` doesn't move the file. See [benchmarking factory configurations](/factories/benchmarks/) for how to run a suite.
+Benchmark suite files define trials for one agent or blueprint stage, with reusable configurations and an ordered task list. The directory slug is the suite's stable identity; changing `name` doesn't move the file. See [benchmarking factory configurations](/factories/benchmarks/) for how to run a suite.
 
 ```yaml title="benchmarks/pull-request-review/suite.yaml"
 name: Pull request review
