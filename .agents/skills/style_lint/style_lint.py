@@ -39,7 +39,7 @@ PROPER_FEATURE_NAMES = {
     "Codebase Context", "Code Review", "Command Palette", "Global Rules",
     "Oz CLI", "Oz Platform", "Project Rules",
     "Slash Commands", "Warp Drive",
-    "Warp Platform", "Automation Platform", "Warp Factories", "Factory MCP",
+    "Warp Platform", "Automation Platform", "Warp Factories", "Factory Blueprints", "Factory MCP", "Factory Workers",
     "Computer Use", "Full Terminal Use", "Zero Data Retention", "Single Sign-On",
     "Blocks", "Block", "Tab Configs", "Tab Config",
     "Launch Configuration", "Launch Configurations",
@@ -1471,6 +1471,8 @@ FACTORY_ALLOWED_NEXT_WORDS = {
     # Feature names, capitalized as public feature names.
     "Blueprints",
     "MCP",
+    "Workers",
+    "workers",
     # Verbatim UI strings. Changing these would make the docs disagree with the
     # screen, so they are quoted as-is until the app copy changes.
     "name",          # **Factory name** field in the setup wizard

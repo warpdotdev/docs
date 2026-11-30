@@ -449,6 +449,9 @@ Docs match the screen; the fix belongs in the app.
 - **Factory MCP** — The MCP server that lets any coding agent or MCP client interact with a factory: push work in, pull status, or guide sessions.
   *Usage note:* Capitalize both words as the feature's own shipped name — the server registers as `warp-factory` and its skill calls itself "the Warp Factory MCP." Do not generalize the exception to generic phrases.
 
+- **Factory Workers** — Configured agents assigned to run stages in a factory.
+  *Usage note:* Capitalize **Factory Workers** (capital `F`, capital `W`) as the feature name; lowercase "worker" or "workers" for individual generic instances once context is clear. Confirmed November 30, 2026 (`@hongyi-chen`).
+
 - **`warp-factory`** — The conventional key for the Factory MCP server in an MCP client's configuration, as in `claude mcp add ... warp-factory` or a `"warp-factory": { "url": ... }` entry.
   *Usage note:* A name the reader chooses in their own client, not a Warp-owned identifier, and unrelated to a factory's name or a foreman's handle. Always code-formatted. Do not write it as `@warp-factory`, and do not introduce it as if it names a factory. Note that the same string also appears in the `warp-factory-examples` repository name and in an example IAM role — those are unrelated.
 
