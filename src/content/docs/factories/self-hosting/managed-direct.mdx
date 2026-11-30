@@ -75,7 +75,7 @@ backend:
 
 Each task gets its own directory under `workspace_root`. The default is `/var/lib/oz/workspaces`; override it with the `workspace_root` config option shown above.
 
-After the task completes, the workspace is deleted (unless `--no-cleanup` is set, which keeps the directory around for debugging).
+After the task completes, the workspace is deleted (unless `--no-cleanup` is set, which keeps the directory around for debugging). To preserve uncommitted changes across follow-up runs with Handoff, configure [workspace snapshots](/platform/handoff/snapshots/) through the worker's environment variables.
 
 To reuse a large monorepo without sharing one checkout between concurrent tasks, see [Direct backend monorepo worktrees](/factories/self-hosting/direct-monorepo-worktrees/).
 
