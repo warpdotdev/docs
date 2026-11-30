@@ -22,6 +22,7 @@
     "test:heading-vars": "node --test src/plugins/heading-vars-core.test.mjs",
     "test:docs-markdown": "node --test src/integrations/docs-markdown-integration.test.js",
     "test:tracking-redirect": "node --test scripts/tracking-redirect.test.mjs",
+    "test:redirect-slashes": "node --test scripts/redirect-slashes.test.mjs",
     "test:agent-discovery": "node --test scripts/agent-discovery.test.mjs",
     "test:markdown-canonical": "node --test scripts/markdown-canonical-headers.test.mjs",
     "test:agent-doc-outputs": "node scripts/validate-agent-doc-outputs.mjs",
@@ -36,7 +37,7 @@
     "test:article-retirements": "node scripts/validate-article-retirements.mjs",
     "test:page-title-order": "node scripts/validate-page-title-order.mjs",
     "postinstall": "patch-package",
-    "test:kapa-agent-retrieval": "node --test src/lib/kapa-agent-retrieval.test.mjs",
+    "test:kapa-agent-retrieval": "node --test src/lib/kapa-agent-retrieval.test.mjs src/lib/retrieve-routing.test.mjs",
     "test:markdown-negotiation": "node --test scripts/markdown-negotiation.test.mjs src/lib/docs-markdown-retrieve.test.mjs",
     "test:markdown-negotiation-routes": "node scripts/validate-markdown-negotiation-routes.mjs"
   },

@@ -35,6 +35,7 @@ export function isEligibleDocHtmlPath(pathname) {
 	// API, agent, and redirect-only paths are not doc HTML pages; never rewrite them to .md.
 	if (
 		normalizedPath === '/retrieve' ||
+		normalizedPath === '/api' ||
 		normalizedPath.startsWith('/api/') ||
 		REDIRECT_ONLY_PATHS.has(normalizedPath)
 	) {
