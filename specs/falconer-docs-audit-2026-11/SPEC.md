@@ -12,21 +12,6 @@ Content Issue #1 (`robots.txt` vs `llms.txt`) is already fixed on `main` (`publi
 
 All customer-facing edits must follow `.agents/references/compliance-claims-policy.md`. Omit HIPAA and never imply HIPAA-regulated-workload or HIPAA BAA support.
 
-## Pending decision gate: SCIM wording
-
-Final wording for `src/content/docs/enterprise/security-and-compliance/sso.mdx` and `src/content/docs/enterprise/security-and-compliance/security-overview.mdx` is **pending Sales Engineering confirmation** (requested by `@hongyi-chen`). Do not merge the SCIM edit in PR 4 until Sales Engineering confirms whether SCIM / WorkOS Directory Sync is customer-supported today:
-
-- **Option A (Sales Eng confirms SCIM / Directory Sync is customer-supported today):**
-  - Keep the SCIM section on `sso.mdx` (`lines 54-64`) and keep the cross-link in `security-overview.mdx:116`.
-  - Document the actual implemented behavior:
-    - Initial account creation uses Just-In-Time (JIT) provisioning on first SSO login.
-    - WorkOS Directory Sync webhooks handle user deprovisioning (`dsync.user.deleted` disables an existing Warp account and revokes its user-owned API keys; no-op if the user has never logged into Warp) and re-enablement (`dsync.user.created` re-enables a previously disabled Warp account; no-op if the user has never logged into Warp).
-    - SCIM group sync is not supported.
-- **Option B (Sales Eng confirms SCIM is NOT customer-supported today):**
-  - Remove all SCIM mentions from `src/content/docs/enterprise/security-and-compliance/sso.mdx:54-64` and `src/content/docs/enterprise/security-and-compliance/security-overview.mdx:116` (the only two pages in `src/content/docs/` that mention SCIM).
-  - Rename the section in `sso.mdx` from `## SCIM provisioning` to `## User provisioning` and describe SSO + JIT provisioning and domain auto-join only.
-  - Update `security-overview.mdx:116` to remove `SCIM provisioning` from the link description.
-
 ## Contained PR plan (5 PRs)
 
 ### PR 1 (`warpdotdev/docs`): Keyboard shortcuts accuracy
@@ -79,7 +64,7 @@ Fixes 3 Nov 24 findings + 2 surviving Oct 2026 findings (`#833`, `#836`):
 4. **Secret Redaction admin enforcement clarification (surviving from Oct PR `#836`):**
    - Edit `src/content/docs/support-and-community/privacy-and-security/secret-redaction.mdx:10`: clarify that Secret Redaction is disabled by default for individual users unless enforced by an Enterprise admin in the Admin Panel.
 
-### PR 4 (`warpdotdev/docs`): Setup, API, Ollama, SSO/SCIM, and admonition fix
+### PR 4 (`warpdotdev/docs`): Setup, API, Ollama, SSO provisioning, and admonition fix
 
 Fixes 6 Nov 24 findings:
 
@@ -92,8 +77,10 @@ Fixes 6 Nov 24 findings:
 3. **Fallback shell order (Contradiction 5):**
    - Ground truth: `warp/crates/warp_terminal/src/local_tty/shell.rs:303-338` uses `zsh` → `bash` → `fish` on Unix (both macOS and Linux) and `PowerShell 7 (pwsh)` → `PowerShell 5` → `WSL` on Windows.
    - Edit `src/content/docs/getting-started/quickstart/installation-and-setup.mdx:214` and `src/content/docs/getting-started/supported-shells.mdx:16-18`: align both pages to the exact platform fallback orders.
-4. **SSO / SCIM wording (Content Issue 2):**
-   - Apply **Option A** or **Option B** from the Pending decision gate above once Sales Engineering confirms.
+4. **Remove SCIM support claims and document SSO/JIT provisioning only (Content Issue 2):**
+   - Ground truth & product decision: Sales Engineering confirmed current Directory Sync support is limited (basic user deprovisioning only, no group sync) and recommended removing SCIM claims until support is more complete (`@rachaelrenk` and `@hongyi-chen`). A case-insensitive scan of `src/content/docs/` confirms only two pages reference SCIM or Directory Sync:
+     - `src/content/docs/enterprise/security-and-compliance/sso.mdx:54-64`: rename `## SCIM provisioning` to `## User provisioning`, remove `"Warp supports SCIM for user lifecycle management"` and the SCIM group sync note, and describe SSO + Just-In-Time (JIT) provisioning, domain auto-join, and deprovisioning via removing users from the SSO application.
+     - `src/content/docs/enterprise/security-and-compliance/security-overview.mdx:116`: remove `SCIM provisioning` from the SSO cross-link description (e.g. `"for setup instructions, user provisioning, account linking, and troubleshooting"`).
 5. **Fish config file commands (Content Issue 3):**
    - Edit `src/content/docs/getting-started/supported-shells.mdx:72,76`: replace `nano ~/.config/fish` and `source ~/.config/fish` with `nano ~/.config/fish/config.fish` and `source ~/.config/fish/config.fish`.
 6. **Unrendered `:::` admonition (Content Issue 5):**
@@ -150,8 +137,10 @@ Preserve the V1 **detection-only** boundary (never edit public docs or open fix 
    - **Options:** (a) Keep `docs_consistency_audit` detection-only and expand deterministic checks; (b) Allow `docs_consistency_audit` to auto-open fix PRs.
    - **Trade-offs:** Auto-opening PRs for semantic/policy contradictions risks publishing unreviewed security, privacy, or billing claims.
    - **Winner:** Keep `docs_consistency_audit` detection-only; put fast PR-time structural checks in `style_lint`, deterministic source-vs-docs authority checks and full-corpus coverage in `docs_consistency_audit`, and surface-scoped coverage in `missing_docs`.
-4. **SCIM documentation:**
-   - **Status:** Pending Sales Engineering confirmation (Option A vs Option B above).
+4. **SCIM documentation (resolved):**
+   - **Options:** (a) Document limited WorkOS Directory Sync user deprovisioning alongside JIT provisioning; (b) Remove all SCIM claims across public docs and document SSO + JIT provisioning only until SCIM support is more complete.
+   - **Trade-offs:** Documenting partial Directory Sync as SCIM risks misleading enterprise buyers expecting full SCIM provisioning and group sync.
+   - **Winner:** Option B — remove all SCIM references from `sso.mdx` and `security-overview.mdx` and describe SSO + JIT provisioning only (confirmed with Sales Engineering and approved by `@rachaelrenk` and `@hongyi-chen`).
 
 ## Assumptions
 
@@ -177,7 +166,8 @@ Every PR must pass all applicable checks before requesting review:
 3. **UI reference validation**: `python3 .agents/skills/validate_ui_refs/validate_ui_refs.py --changed` reports `0` errors.
 4. **Broken links**: `python3 .agents/skills/check_for_broken_links/check_links.py --changed` reports `0` broken links.
 5. **Diff hygiene**: `git diff --check` exits `0`.
-6. **Visual proof (computer-use)**:
+6. **Zero SCIM references (PR 4)**: `grep -riE 'scim|directory sync' src/content/docs/` returns `0` matches.
+7. **Visual proof (computer-use)**:
    - PR 1: Screenshot of the rendered Windows and Linux tabs on `/getting-started/keyboard-shortcuts/` confirming no `⌘` symbols and no `Ctrl+Shift+Enter` on `Toggle Maximize Active Pane`.
    - PR 4: Screenshot of the rendered note callout on `/platform/team-access-billing-and-identity/` confirming the `:::note` admonition renders as a styled Starlight aside rather than literal `:::note` text.
 
