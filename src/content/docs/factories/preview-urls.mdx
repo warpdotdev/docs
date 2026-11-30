@@ -14,14 +14,14 @@ Preview URLs are not production deployments and stop working when a sandbox shut
 
 * A factory run on a Warp-hosted Namespace sandbox.
 * The app's dependencies, startup instructions, and any required services or test data available in the sandbox. Configure these through [runners](/factories/runners/) and [factory repositories and setup](/factories/factory-as-code/).
-* Preview URLs enabled for both the owning workspace and team. Administrators can [change this policy](#controlling-preview-availability).
+* Preview URLs enabled for your team (and for your Enterprise workspace, if applicable). Administrators can [change this policy](#controlling-preview-availability).
 
 ## Accessing a preview URL
 
 After asking your factory to create a preview URL for your changes, use either of these access methods:
 
 * Browser access: Open the returned preview URL and sign in to Warp if needed.
-* Programmatic access: Use your [Warp API key](https://docs.warp.dev/agents/cli/oz-cli/api-keys/).
+* Programmatic access: Use your [Warp API key](/agents/cli/oz-cli/api-keys/).
 
 ```bash
 curl "$PREVIEW_URL" \
@@ -59,9 +59,9 @@ While deleting a preview removes access to its URL, it doesn't stop the underlyi
 
 ## Controlling preview availability
 
-Workspace administrators control preview availability for the workspace and its teams. In the [Admin Panel](https://app.warp.dev/admin/), select the workspace or team, then open **Platform**. In the "Preview URLs" section, toggle **Enable preview URLs**.
+On self-serve teams, team owners and admins control preview availability under **Platform** in the [Admin Panel](https://app.warp.dev/admin/). In an Enterprise workspace, workspace admins control preview availability for the workspace and each team under **Platform**. In the "Preview URLs" section, toggle **Enable preview URLs**.
 
-Disabling previews permanently deletes active preview URLs in that scope. Enabling previews at the team level doesn't override a workspace-level disable.
+Disabling preview URLs permanently deletes all active preview URLs in that team or workspace. In an Enterprise workspace, disabling preview URLs at the workspace level locks the control off for every team.
 
 ## Supported connections
 
