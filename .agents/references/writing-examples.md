@@ -136,7 +136,7 @@ preserve those actions and their order.
 ## Calibrate changes to the guidance
 
 Use the [authoring calibration protocol](../skills/draft_docs/evals/README.md)
-for these editing cases and an unfamiliar transfer case. Compare identical
+for these editing cases and an unfamiliar, less-coached transfer case. Compare identical
 inputs under baseline and candidate guidance. Score required understanding
 separately from word count, and assess context loading separately from writing
 quality. Examples taught here are known cases, not held-out evidence.
