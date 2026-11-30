@@ -16,16 +16,29 @@ import {
 	shouldServeMarkdownProduction,
 } from './docs-markdown.js';
 
-export default function markdownNegotiation(request) {
+// Both representations vary by Accept so shared caches keep them separate.
+const VARY = { vary: 'Accept' };
+
+/**
+ * @param {Request} request
+ * @param {Set<string>} canonicalPages Pages with built HTML and Markdown twins.
+ */
+export default function markdownNegotiation(request, canonicalPages) {
 	const url = new URL(request.url);
 
-	if (!isEligibleDocHtmlPath(url.pathname) || !shouldServeMarkdownProduction(request)) {
+	// Only canonical, existing pages can negotiate. Let Vercel normalize
+	// slashless URLs and migrate legacy aliases before attempting a rewrite.
+	if (!isEligibleDocHtmlPath(url.pathname) || !canonicalPages.has(url.pathname)) {
 		return new Response(null, { headers: { 'x-middleware-next': '1' } });
+	}
+
+	if (!shouldServeMarkdownProduction(request)) {
+		return new Response(null, { headers: { 'x-middleware-next': '1', ...VARY } });
 	}
 
 	const rewritten = new URL(request.url);
 	rewritten.pathname = getMarkdownPathFromHtmlPath(url.pathname);
 	return new Response(null, {
-		headers: { 'x-middleware-rewrite': rewritten.toString() },
+		headers: { 'x-middleware-rewrite': rewritten.toString(), ...VARY },
 	});
 }
