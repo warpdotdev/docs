@@ -11,7 +11,7 @@ next: false
 
 Start work in Warp Factories when a GitHub issue receives a readiness label or is assigned to the factory. The foreman checks the requirements and posts the pull request link on the issue. A person reviews and merges the changes.
 
-Use the Blueprint created during [factory setup](/factories/quickstart/). Configure its stages to clarify scope, implement, review, and hand off the PR with checks and an issue-closing reference. The [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/single-repo-quickstart) example supplies a label-based trigger, not a replacement for your Blueprint.
+Use the [Factory Blueprints](/factories/blueprints/) workflow created during [factory setup](/factories/quickstart/). Configure its stages to clarify scope, implement, review, and hand off the PR with checks and an issue-closing reference. The [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/single-repo-quickstart) example supplies a label-based trigger, not a replacement for your blueprint.
 
 ## Prerequisites
 
@@ -48,7 +48,7 @@ triggers:
       repos: [acme/api-service]
       labels: [factory-ready]
 ---
-A maintainer labeled an issue `factory-ready`. Follow the configured Blueprint.
+A maintainer labeled an issue `factory-ready`. Follow the configured blueprint.
 Use the issue as the request and post progress as comments there. Ask for
 missing requirements before implementation. Require tests and a verification
 summary, and include
@@ -72,7 +72,7 @@ triggers:
       labels: ["factory:Acme"]
 ---
 A maintainer assigned an issue carrying this factory's routing label to the
-factory. Follow the configured Blueprint and restate the deliverable in a
+factory. Follow the configured blueprint and restate the deliverable in a
 comment. If the issue is not actionable, ask for missing requirements and
 pause dependent work. Require tests and a verification summary, and include
 Closes #ISSUE_NUMBER in the pull request description
@@ -99,7 +99,7 @@ Validation does not confirm repository access or assignment availability. Test t
 
 ## Delegate from GitHub
 
-Intake filters select issues; the [Blueprint's transitions](/factories/blueprints/routes/) select what happens between stages.
+Intake filters select issues; the [blueprint's transitions](/factories/blueprints/routes/) select what happens between stages.
 
 1. Write the issue with the requested behavior, verifiable acceptance criteria, and tests to add. Labels and assignments carry no task instructions; the issue's title, body, and comments provide that context.
 
@@ -168,7 +168,7 @@ should not, and a second matching event that continues the first work item.
 Check all existing automations for overlap, including the label-applied
 automation. Preserve their unrelated triggers and existing exclusions.
 Configure scope confirmation, clarification, implementation, independent
-review, and handoff in the existing Blueprint. Pass the issue and acceptance
+review, and handoff in the existing blueprint. Pass the issue and acceptance
 criteria between stages; return review findings to the same implementation
 conversation and PR. Require tests, a closing issue reference, and PR
 verification results on the issue.

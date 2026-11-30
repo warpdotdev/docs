@@ -62,6 +62,7 @@ CASES = [
     ("Verify before merging. {/* internal reviewer note, strips to nothing */}Factory definitions sync the same way.", False,
      "sentence-initial after a stripped JSX/MDX comment"),
     # --- sanctioned exceptions ---
+    ("Configure stages in Factory Blueprints.", False, "Factory Blueprints is a public feature name"),
     ("Send work through the Factory MCP.", False, "Factory MCP is the shipped feature name"),
     ("Send work through the Warp Factory MCP.", False,
      "Warp Factory MCP is the shipped feature name, singular exemption still applies"),

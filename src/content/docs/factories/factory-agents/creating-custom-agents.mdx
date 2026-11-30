@@ -1,7 +1,7 @@
 ---
 title: Creating custom workers
 description: >-
-  Create a custom factory worker, add skills, and assign it work in a Blueprint
+  Create a custom factory worker, add skills, and assign it work in Factory Blueprints
   or a direct dispatch.
 ---
 import { VARS } from '@data/vars';
@@ -47,21 +47,21 @@ Custom workers have no built-in skills. Add [factory skills](/factories/factory-
 
 <span id="assign-the-agent-to-a-blueprint-stage" />
 
-## Assign the worker to a Blueprint stage
+## Assign the worker to a blueprint stage
 
-To include the worker in a standing workflow:
+To include the worker in a standing [Factory Blueprints](/factories/blueprints/) workflow:
 
 1. In `factory.yaml`, find the stage under `blueprint.stages`, or add one. Set its `worker` to the custom worker's directory name.
 2. Define its procedure and required results with `prompt`, `inputs`, and `outputs`. Keep shared guidance in the worker file.
 3. Connect the stage with entry or outgoing transitions, then [validate and apply the definition](/factories/factory-as-code/#validate-a-definition). Start new test work and inspect the assigned worker's conversation and outputs.
 
-Creating a worker alone does not add a workflow stage. See [Defining Blueprint stages](/factories/blueprints/stages/) for an implementation-to-review example.
+Creating a worker alone does not add a workflow stage. See [Defining blueprint stages](/factories/blueprints/stages/) for an implementation-to-review example.
 
 <span id="dispatch-a-configured-agent" />
 
 ## Dispatch a configured worker
 
-For delegated Blueprint stages, the coordinator selects the worker declared by the stage and supplies its stage-specific inputs. It continues that worker's existing conversation for later stages or revisions on the same work item.
+For delegated blueprint stages, the coordinator selects the worker declared by the stage and supplies its stage-specific inputs. It continues that worker's existing conversation for later stages or revisions on the same work item.
 
 For direct dispatch, the foreman uses `run_agents` to dispatch configured factory workers. It receives a list of available workers and their unique IDs (UIDs), then:
 

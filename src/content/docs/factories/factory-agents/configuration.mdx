@@ -8,7 +8,7 @@ import { VARS } from '@data/vars';
 
 Configure an existing factory worker's instructions, tools, and runtime in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> or its definition files.
 
-A worker is an agent configured for your factory. The [Blueprint](/factories/blueprints/) assigns its stages; the worker settings determine which model, harness, and tools execute them. Changing a worker's harness changes how that agent runs, not its assigned stages.
+A worker is an agent configured for your factory. [Factory Blueprints](/factories/blueprints/) assign its stages; the worker settings determine which model, harness, and tools execute them. Changing a worker's harness changes how that agent runs, not its assigned stages.
 
 ## Prerequisites
 
@@ -19,7 +19,7 @@ A worker is an agent configured for your factory. The [Blueprint](/factories/blu
 
 ## Choose what to change
 
-Keep workflow changes in the [Blueprint](/factories/blueprints/) and worker resources in worker configuration:
+Keep workflow changes in the [blueprint](/factories/blueprints/) and worker resources in worker configuration:
 
 | Change | Where to edit |
 | --- | --- |
@@ -30,7 +30,7 @@ Keep workflow changes in the [Blueprint](/factories/blueprints/) and worker reso
 | A reusable procedure, such as repository checks | A [skill](/factories/factory-skills/) |
 | Model, harness, runner, tools, or access | The worker settings below |
 
-The Blueprint's stage procedures and routing take precedence over workflow instructions in worker prompts. Editing a worker prompt is not a way to replace the Blueprint's review loop.
+The blueprint's stage procedures and routing take precedence over workflow instructions in worker prompts. Editing a worker prompt is not a way to replace the blueprint's review loop.
 
 <span id="edit-agent-settings-and-instructions" />
 
@@ -44,7 +44,7 @@ If your factory definition is hosted by Warp, edit worker settings in the factor
 
 3. Edit the worker description, harness, model, runner, host, [MCP servers](/factories/mcp/), or [secrets](/factories/secrets/).
 
-4. To change instructions shared across stages, click **Prompt** and edit the worker's prompt. For a particular stage's procedure, edit the Blueprint in the definition instead.
+4. To change instructions shared across stages, click **Prompt** and edit the worker's prompt. For a particular stage's procedure, edit the blueprint in the definition instead.
 
 5. In the top-right corner, click **Save**.
 
