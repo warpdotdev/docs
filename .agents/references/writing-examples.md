@@ -63,11 +63,80 @@ or savings claims, and some retain product or staffing metaphors. Those do not
 override the positioning rule or prove technical behavior. Verify a factual
 claim against its owning technical source and deployed scope, not a blog.
 
-## Calibration follow-up
+## Teach enough, not everything
 
-The current authoring fixtures explicitly provide the desired framing and are
-editing exercises, not proof that writers loaded this guidance. During the
-planned calibration, add a less-coached task that relies on the repository
-rules without restating the expected answer. Keep baseline and candidate
-inputs identical and assess context loading separately from writing quality.
-This follow-up does not authorize a paid run or live scorer activation.
+These pairs come from [docs PR #1099](https://github.com/warpdotdev/docs/pull/1099).
+They show editorial decisions, not new evidence of product availability. The
+first three compare the revision HYC reviewed with the accepted edits, not an
+untouched generated draft. The fourth compares the initial teaching draft with
+the later revision after requester feedback. All excerpts are verbatim.
+
+### Delete an example that repeats its surroundings
+
+Before, in [the reviewed workers page](https://github.com/warpdotdev/docs/blob/69ac9e62cd5d7fe9a94bf67180a86a6c392a71ae/src/content/docs/factories/factory-agents.mdx):
+
+> For example, you ask “What's the status of the pull request?” while an implementation worker builds a change. The foreman handles the status question and relays any new decision to that worker. This keeps status exchanges with the foreman and implementation context with the assigned worker.
+
+After: delete the paragraph. The [final workers page](https://github.com/warpdotdev/docs/blob/fdb19ec752da672eb31a925d7cef9db6409597d6/src/content/docs/factories/factory-agents.mdx) retains:
+
+> The foreman relays a worker's questions to you and sends your answers back to that worker. Follow-ups and revisions continue the worker's existing conversation, retaining the findings, branch, and PR.
+
+The retained explanation already answers what happens to follow-ups. The extra
+example adds context-management narration, not a new choice or result.
+
+### Keep the distinction, narrow the example
+
+Before, in [the reviewed stages page](https://github.com/warpdotdev/docs/blob/69ac9e62cd5d7fe9a94bf67180a86a6c392a71ae/src/content/docs/factories/blueprints/stages.mdx):
+
+> For example, a request to “add a way to expand or collapse all folders” leaves several behavior choices open. The worker can research the existing folder-tree code, but needs the requester to resolve these questions before implementation:
+>
+> * Should the action live in the sidebar or the application menu?
+> * Should it affect every folder or only a selected subtree?
+> * Should the open file's folder stay expanded when other folders collapse?
+
+After, in [the final stages page](https://github.com/warpdotdev/docs/blob/fdb19ec752da672eb31a925d7cef9db6409597d6/src/content/docs/factories/blueprints/stages.mdx):
+
+> For example, a request to “expand or collapse all folders” leaves the scope undefined. The worker can research the existing folder-tree code, but must ask the requester whether the action affects every folder or only a selected subtree.
+
+One unresolved choice demonstrates research versus requester decisions. This is
+not a rule limiting every example to one question; retain more when the reader's
+task depends on them.
+
+### Compress without losing an action
+
+Before, in [the reviewed improvement loop](https://github.com/warpdotdev/docs/blob/69ac9e62cd5d7fe9a94bf67180a86a6c392a71ae/src/content/docs/factories/measure-and-improve.mdx):
+
+> **Prepare one proposed change.** Change the setting or instruction responsible for the confirmed problem. For the startup example, add the missing build command to the skill. Keep unrelated settings unchanged. Do not apply the change to the shared workflow yet.
+
+After, the corresponding [combined preparation and benchmark step](https://github.com/warpdotdev/docs/blob/fdb19ec752da672eb31a925d7cef9db6409597d6/src/content/docs/factories/measure-and-improve.mdx) opens:
+
+> **Prepare and benchmark a change.** Address one confirmed cause, keeping unrelated settings unchanged.
+
+The rest of that step retains comparison before application, the same tasks and
+criteria, repeated trials, and quality, completion, and cost checks. The edit
+removes another retelling of the startup example, not the preparation action.
+Judge the complete step, not this opening in isolation.
+
+### Add the fact that explains a failure
+
+Before, in [the initial teaching draft](https://github.com/warpdotdev/docs/blob/943cc76fb496613304eb522ce4d208c9751d7169/src/content/docs/factories/factory-skills.mdx):
+
+> A useful skill records what another run needs to do differently, not only that the last run failed. For example, a verifier cannot start an app because a shared UI package has no build output. Once the run establishes that missing prerequisite, the correction belongs in the startup skill, not in every future request.
+
+After, in [the final skills page](https://github.com/warpdotdev/docs/blob/fdb19ec752da672eb31a925d7cef9db6409597d6/src/content/docs/factories/factory-skills.mdx):
+
+> A failed run can reveal a missing instruction in a skill. For example, a startup skill tells the worker to launch an app but omits a command to build a UI package the app depends on. The worker follows the instructions, but the app fails to start.
+
+The decisive fact is the omitted instruction. Without it, readers cannot tell
+why to change the skill instead of fixing the application or environment. The
+final procedure also distinguishes manually testing the instructions, applying
+the approved skill change, and checking a new factory run. Shortening must
+preserve those actions and their order.
+
+## Calibrate changes to the guidance
+
+Use the [authoring calibration protocol](../skills/draft_docs/evals/README.md)
+for these editing cases and an unfamiliar transfer case. Compare identical
+inputs under baseline and candidate guidance. Score required understanding
+separately from word count, and assess context loading separately from writing
+quality. Examples taught here are known cases, not held-out evidence.

@@ -37,7 +37,7 @@ Use a concrete example to explain the mechanism, not an adjective to imply a ben
 Borrow directness and explicit reasoning from the reference writing, not an author's identity or personal experiences. Procedures use second-person instructions; references give precise lookup information. Neither needs a founder's anecdote, a slogan, or every positioning pillar.
 
 #### Define, show, link
-Introduce a concept in one to three plain sentences. Follow with a concrete example, then link out for depth. Choose a realistic case that resolves uncertainty about an option, a value to enter, or what happens next. Include the details that affect the outcome. Verify the example against the documented behavior.
+Introduce a concept in one to three plain sentences. Use a concrete example when it resolves uncertainty about an option, a value to enter, or what happens next, then link out for depth. An existing command, configuration, or procedure can serve as the example; do not add a paragraph that repeats it. Keep the details needed to explain the distinction, not every possible variation. Verify the example against the documented behavior.
 - ✅ "A workflow is an automated process that runs one or more jobs. For example, a workflow can label new issues automatically. For more information, see [Writing workflows](...)."
 - ❌ "Before diving into the components, it helps to align on a few terms:" followed by a glossary of everything the page explains later anyway.
 
@@ -122,7 +122,7 @@ A plain-language rewrite still under-cuts on the first pass. Follow it with a de
 - Recaps and comparison sections that restate what the reader just read.
 - Justifications for rules and defaults that don't change what the reader does.
 
-Apply the [reader-understanding test](#reader-understanding-test) before cutting instructional context. Brevity removes unnecessary material, not necessary teaching.
+Then tighten what remains by combining related actions or narrowing an example. Check both excess and omission: what can disappear without changing what the reader understands, decides, does, or verifies, and what would become unclear after the cut? Preserve the actor, required action, decisive context, and expected result where the reader needs them. A missing prerequisite may need an added sentence; an explicit action need not become a separate numbered step. Apply the [reader-understanding test](#reader-understanding-test). Brevity removes unnecessary material, not necessary teaching.
 
 ### Language guidelines
 - Use consistent terminology throughout (see [Terminology standards](#terminology-standards) and the full glossary in `.agents/references/terminology.md`)
@@ -1164,7 +1164,7 @@ Apply this pass to new drafts and revisions before delivery:
 3. **Separate instructions**: Split sentences that bundle actions with different purposes, conditions, or places in the product. Check that the actor and next action remain clear in the surrounding paragraph.
 4. **Decisions and completeness**: At each choice, can readers tell which option applies and what to do next? Preserve the context, exceptions, consequences, and next steps needed to complete the task.
 5. **Accuracy and consistency**: Verify product terms, instructions, examples, and expected results against available authoritative sources. Flag uncertain details for verification under the existing verification contract. Check formatting against this guide.
-6. **Repetition**: Read once for repetition. Apply [Cut again](#cut-again) to remove sentences that add no information the reader needs.
+6. **Excess and omission**: Apply [Cut again](#cut-again) to remove repetition and narrow examples to the distinction being taught. Reread the revised passage and surrounding steps for missing actors, actions, decisive context, or expected results. Do not treat fewer words or more numbered steps as proof of clarity.
 7. **Review patterns**: Treat each comment as a possible pattern, not only a line edit. Check the canonical page, related tables, FAQs, procedures, and local-to-cloud guidance for the same problem; update warranted matches without a blanket terminology replacement. Record reusable lessons in this guide or the glossary, rather than in public product prose.
 
 ## Usability validation
