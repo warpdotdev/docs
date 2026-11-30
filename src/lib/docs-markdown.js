@@ -35,6 +35,7 @@ export function isEligibleDocHtmlPath(pathname) {
 	// API, agent, and redirect-only paths are not doc HTML pages; never rewrite them to .md.
 	if (
 		normalizedPath === '/retrieve' ||
+		normalizedPath === '/api' ||
 		normalizedPath.startsWith('/api/') ||
 		REDIRECT_ONLY_PATHS.has(normalizedPath)
 	) {
@@ -76,6 +77,18 @@ export function shouldServeMarkdown(request) {
 
 	const userAgent = request.headers.get('user-agent')?.toLowerCase() ?? '';
 	return AGENT_USER_AGENT_TOKENS.some((token) => userAgent.includes(token));
+}
+
+/**
+ * Removes a leading YAML frontmatter block (`---` ... `---`) and the blank
+ * lines after it. Generated `.md` twins start with frontmatter for crawlers
+ * and agents; the Copy page button removes it because the copied body already
+ * starts with the page title and description.
+ *
+ * @param {string} markdown
+ */
+export function stripFrontmatter(markdown) {
+	return markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n(?:\r?\n)*/, '');
 }
 
 /**

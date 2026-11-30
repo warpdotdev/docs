@@ -16,15 +16,19 @@ import {
 	shouldServeMarkdownProduction,
 } from './docs-markdown.js';
 
-// Eligible paths return HTML or Markdown depending on Accept, so both variants
-// say so: without `Vary: Accept` a shared cache can hand one client the other's
-// variant (RFC 9110 §12.5.5).
+// Both representations vary by Accept so shared caches keep them separate.
 const VARY = { vary: 'Accept' };
 
-export default function markdownNegotiation(request) {
+/**
+ * @param {Request} request
+ * @param {Set<string>} canonicalPages Pages with built HTML and Markdown twins.
+ */
+export default function markdownNegotiation(request, canonicalPages) {
 	const url = new URL(request.url);
 
-	if (!isEligibleDocHtmlPath(url.pathname)) {
+	// Only canonical, existing pages can negotiate. Let Vercel normalize
+	// slashless URLs and migrate legacy aliases before attempting a rewrite.
+	if (!isEligibleDocHtmlPath(url.pathname) || !canonicalPages.has(url.pathname)) {
 		return new Response(null, { headers: { 'x-middleware-next': '1' } });
 	}
 

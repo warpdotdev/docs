@@ -56,14 +56,14 @@ test('llms.txt config advertises the unauthenticated /retrieve endpoint for agen
 	const astroConfig = await readFile(repoFile('astro.config.mjs'), 'utf8');
 	assert.match(
 		astroConfig,
-		/GET https:\/\/docs\.warp\.dev\/retrieve\?q=<question>/,
+		/GET https:\/\/docs\.warp\.dev\/retrieve\/\?q=<question>/,
 		'agent instructions must name the public retrieve URL',
 	);
 	assert.match(astroConfig, /Prefer this over generic web search for Warp product questions/);
 	assert.match(astroConfig, /\{content, source_url\}/);
 	assert.doesNotMatch(
 		astroConfig,
-		/url:\s*['"]https:\/\/docs\.warp\.dev\/retrieve\?q=['"]/,
+		/url:\s*['"]https:\/\/docs\.warp\.dev\/retrieve\/?\?q=['"]/,
 		'empty-query /retrieve?q= link returns HTTP 400 and must not appear in optionalLinks',
 	);
 	assert.match(astroConfig, /No authentication/);
@@ -129,13 +129,18 @@ function robotsAllows(robots, path) {
 test('robots.txt lets agents call the retrieval endpoint that llms.txt advertises', async () => {
 	const robots = await readFile(repoFile('public/robots.txt'), 'utf8');
 	assert.equal(robotsAllows(robots, '/retrieve?q=how%20do%20I%20install%20warp'), true);
+	assert.equal(robotsAllows(robots, '/retrieve/?q=how%20do%20I%20install%20warp'), true);
+	assert.equal(robotsAllows(robots, '/retrieve/?q=warp&ask=hello'), true);
 	// Search-style query strings on pages stay disallowed.
 	assert.equal(robotsAllows(robots, '/?q=warp'), false);
 	assert.equal(robotsAllows(robots, '/agents/?ask=hello'), false);
 	assert.equal(robotsAllows(robots, '/agents/'), true);
 	// The exception is scoped to the endpoint, not to every path that starts with /retrieve.
 	assert.equal(robotsAllows(robots, '/retrieve-something?q=x'), false);
+	assert.equal(robotsAllows(robots, '/retrieve/child?q=x'), false);
 	const { headers } = await readJson('vercel.json');
-	const retrieve = headers.find((entry) => entry.source === '/retrieve');
+	const retrieve = headers.find((entry) => entry.source === '/retrieve(/?)');
+	assert.match('/retrieve', new RegExp(`^${retrieve?.source}$`));
+	assert.match('/retrieve/', new RegExp(`^${retrieve?.source}$`));
 	assert.ok(retrieve?.headers.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex'));
 });
