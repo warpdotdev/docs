@@ -1,5 +1,17 @@
 # Weekly 404 monitor run log
 
+## 2026-11-30 — No data (blocked)
+- **Total 404s this week**: unavailable
+- **Total 404s last week**: unavailable
+- **Trend**: unavailable; no query completed and no baseline inferred
+- **Significant gaps (≥5 hits)**: unavailable
+- **Redirect candidates processed**: not run (automation threshold: hits ≥ 5)
+- **HIGH-confidence redirects**: not evaluated
+- **PR**: none for redirects; standing log branch `chore/404-monitor-log`
+- **Oz run**: https://staging.warp.dev/conversation/df0f4a27-86f0-4a32-ad45-369f73aaefd6
+- **Validation**: Historical entries byte-preserved; `git diff --check` exit 0; `check_links.py --internal-only` exit 0. Public docs/redirect build checks not exercised because no public docs or redirects changed.
+- **Notes**: Scheduled cron-event guard exit 0: attached nominal fire time 2026-11-30T17:00:00Z is Monday 09:00 America/Los_Angeles. Python 3.13.5 and GitHub/connected Slack access verified; current main `1f89073d7eed5c8632bb674da334d07fd3137194` has 1432 redirects (sanity passed). `METABASE_API_KEY` is missing. Unchanged `run_404_report.py` exited 1 (`ERROR: METABASE_API_KEY is not set.`) before any Metabase request; output and exit code retained in run output. Audit incomplete, not zero 404s. No CSV fabricated or uploaded; Phase 2 blocked because report data and required artifacts are unavailable. Reporting and automation thresholds remain 5. Current main log and remote standing-branch availability were checked before writing; `chore/404-monitor-log` and open log PR were absent, so the branch was recreated from current main in an isolated worktree. No public docs, redirects, secrets, deployments, or schedules changed. Owner action: provision `METABASE_API_KEY` for this automation's execution environment, verify Metabase read access, and rerun. Final Slack delivery follows durable logging and a full Pacific-Monday history dedupe check; its receipt or delivery failure remains in run output.
+
 ## 2026-11-23 — No data (blocked)
 - **Total 404s this week**: unavailable
 - **Total 404s last week**: unavailable
