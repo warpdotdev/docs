@@ -915,16 +915,17 @@ This is the single most drifted term in the docs, so the rule is narrow on purpo
 - **agent** / **agents** - Lowercase everywhere else. This is the generic concept and covers any agent on any surface, including cloud agents and third-party CLI agents.
 - **Proper nouns keep their capital A.** `Agent Mode`, `Agent Profiles`, `Agent Memory`, `Agent Management Panel`, and `Warp Agent CLI` are feature names, not instances of the generic term.
 
-❌ **Avoid "Warp's agent" and "Warp's agents".** This is the ambiguous middle ground and the main source of drift. It reads as neither the proper noun nor the generic term, so it blurs exactly the distinction that matters. Rewrite instead:
+- **Warp's Agents** - Approved plural phrasing when referring to agents in Warp (for example, in overviews or descriptions such as "LLMs for Warp's Agents"), alongside generic "agents".
+- ❌ **Avoid singular "Warp's agent".** It blurs whether you mean the built-in harness or a generic agent. Rewrite instead:
 
-- Referring to the built-in harness → "the Warp Agent"
-- Referring to agents generally → "agents" or "agents in Warp"
-- Referring to the server-side runtime → "the Warp Agent harness"
+  - Referring to the built-in harness → "the Warp Agent"
+  - Referring to agents generally → "agents" or "Warp's Agents"
+  - Referring to the server-side runtime → "the Warp Agent harness"
 
 ✅ "The Warp Agent can run commands and edit files." (the built-in harness)
+✅ "Choose from top LLMs for Warp's Agents." (approved plural phrasing)
 ✅ "Profiles control how agents behave." (generic)
-❌ "Profiles control how Warp's agents behave." (ambiguous)
-❌ "Warp's agent can run commands." (ambiguous)
+❌ "Warp's agent can run commands." (ambiguous singular)
 
 ### Automation Platform terminology
 
@@ -999,7 +1000,7 @@ The platform is not something you address — it runs and coordinates agents, an
 
 Sentence-initial capitals are positional, not proper nouns — a heading or sidebar label may begin "Factory agents" for the same reason it would begin "Cloud agents." The rule governs mid-sentence prose. `style_lint` enforces it with the `factory-proper-noun` check.
 
-**Exceptions, quoted as they ship:** **Factory Blueprints** and **Factory MCP** are public feature names (use lowercase "blueprint" or "blueprints" for individual items once context is clear; the MCP server registers as `warp-factory`). Verbatim UI strings — "Factory name," "Foreman name," "Factory integrations," "Add your Factory to your team," "Factory running!", and the **Factory definition** sidebar label — retain their displayed spelling. Non-clickable labels remain quoted rather than bold.
+**Exceptions, quoted as they ship:** **Factory Blueprints**, **Factory MCP**, and **Factory Workers** are public feature names (use lowercase "blueprint"/"blueprints" or "worker"/"workers" for individual items once context is clear; the MCP server registers as `warp-factory`). Verbatim UI strings — "Factory name," "Foreman name," "Factory integrations," "Add your Factory to your team," "Factory running!", and the **Factory definition** sidebar label — retain their displayed spelling. Non-clickable labels remain quoted rather than bold.
 
 See `.agents/references/terminology.md` → "Warp Factories terminology" for the full glossary.
 
