@@ -9,7 +9,7 @@ sidebar:
 
 Warp Factories provides the infrastructure for development workflows you define and configure. Your [definition files](/factories/factory-as-code/) connect repositories, configured agents called [workers](/factories/factory-agents/), and automations. Use Scorers to check runs against criteria you define, and benchmarks to compare configurations on the same tasks. See [Measure and improve](/factories/measure-and-improve/).
 
-The foreman drives the workflow and communicates through the tool where work started, such as Slack or Linear. A [Blueprint](/factories/blueprints/) defines its stages, worker assignments, procedures, transitions, and gates. Those workflow instructions take precedence over stage lists in worker prompts.
+The foreman drives the workflow and communicates through the tool where work started, such as Slack or Linear. [Factory Blueprints](/factories/blueprints/) define a factory's stages, worker assignments, procedures, transitions, and gates. Those workflow instructions take precedence over stage lists in worker prompts.
 
 A work item is a single request the factory acts on, such as an issue, support request, pull request, or Factory MCP task. It keeps its identity from intake to handoff, however many workers contribute to it along the way.
 
@@ -24,7 +24,7 @@ Not every work item needs every stage. The coordinating worker takes the first t
 
 ### Stages
 
-The diagram below shows a typical issue-to-PR workflow. Your Blueprint chooses which stages run and when work returns for revision.
+The diagram below shows a typical issue-to-PR workflow. Your blueprint chooses which stages run and when work returns for revision.
 
 ```mermaid
 flowchart LR
@@ -42,7 +42,7 @@ flowchart LR
   Handoff -->|"Merge notification<br/>or human confirmation"| Complete[Complete]
 ```
 
-* **Intake** - A work item enters from a [connected integration](/factories/connect-your-factory/), an automation, a direct run, or the [Factory MCP](/factories/factory-mcp/). [Automations](/factories/automations/) filter events and schedules and select a worker or Blueprint entry stage. Direct requests go to the foreman. The work item keeps its source context as it moves through later stages.
+* **Intake** - A work item enters from a [connected integration](/factories/connect-your-factory/), an automation, a direct run, or the [Factory MCP](/factories/factory-mcp/). [Automations](/factories/automations/) filter events and schedules and select a worker or blueprint entry stage. Direct requests go to the foreman. The work item keeps its source context as it moves through later stages.
 * **Triage** - The assigned worker researches the request, reproduces the problem when needed, and defines the scope and complexity of the change. A transition can skip triage when the request already establishes the cause and scope.
 * **Planning** - The assigned worker defines product behavior, technical constraints, and validation criteria. A transition can skip planning for small, well-understood changes.
 * **Building** - The assigned worker makes the code change on a branch and opens a pull request with test and visual evidence.
@@ -52,7 +52,7 @@ flowchart LR
 
 Stages and workers are named separately. One worker can run several stages; add a separate worker when a stage needs different tools or independent review. See [Factory workers](/factories/factory-agents/).
 
-These lifecycle names describe the default workflow, not a required sequence or a list of Blueprint stage identifiers. A Blueprint's stage names come from its definition. Existing work retains the Blueprint selected when its run started, even after you apply a definition change.
+These lifecycle names describe the default workflow, not a required sequence or a list of blueprint stage identifiers. A blueprint's stage names come from its definition. Existing work retains the blueprint selected when its run started, even after you apply a definition change.
 
 Each worker's run is a [cloud agent run](/platform/) on Warp-hosted or [managed self-hosted](/factories/self-hosting/) compute, using the factory's repositories and the worker's configured model and [harness](/factories/harnesses/). Watch and steer runs from the factory's [Runs page](/factories/factory-dashboard/#inspect-runs). Work that needs your input appears in the **Waiting on you** status filter on [Home](/factories/factory-home/).
 
@@ -76,7 +76,7 @@ A factory's workers, automations, runners, scorers, skills, and webhooks are con
 
 ## Related pages
 
-* [Blueprints in Warp Factories](/factories/blueprints/) - Choose stages, transitions, and gates
+* [Factory Blueprints](/factories/blueprints/) - Choose stages, transitions, and gates
 * [Sizing a factory](/factories/#sizing-a-factory) - Which repositories belong in one factory
 * [Factory workers](/factories/factory-agents/) - What each default worker does and how to configure it
 * [Connect your factory](/factories/connect-your-factory/) - Every way work can enter a factory

@@ -16,7 +16,7 @@ Adapt [`monorepo-product`](https://github.com/warpdotdev/warp-factory-examples/t
 
 The factory checks out the whole repository. Its intake label names the product, and a shared skill defines its directory, shared packages, and owners. These instructions scope the work; they do not restrict repository access. See [factory boundaries](/factories/guides/structuring-your-factory/) for when to use one factory for the whole repository.
 
-Define scope, checks, and owner review in the Blueprint's `scope`, `implement`, and `review` stages:
+Define scope, checks, and owner review in [Factory Blueprints](/factories/blueprints/) using the `scope`, `implement`, and `review` stages:
 
 * **Scoped tasks** - The foreman checks each request's scope before dispatching work. Work outside the product gets one comment naming the directory and its owners, and no branch.
 * **Shared-dependency checks** - Before testing a shared edit, the implementer installs affected dependents and their dependencies. It tests every affected package and lists shared edits in the pull request's "Shared packages" section. The reviewer checks the list and results against the diff.
@@ -32,7 +32,7 @@ Define scope, checks, and owner review in the Blueprint's `scope`, `implement`, 
 ## Prerequisites
 
 * A [factory](/factories/quickstart/) connected to [GitHub](/factories/integrations/github/) with access to the monorepo.
-* A [Blueprint](/factories/blueprints/) with workers assigned to scope, implementation, and independent review.
+* A [blueprint](/factories/blueprints/) with workers assigned to scope, implementation, and independent review.
 * A workspace tool that can install a package and its dependencies and test changed packages and their dependents. The example uses pnpm.
 * `test` and `typecheck` scripts in every package.
 * `CODEOWNERS` entries for shared packages naming teams with write access, plus a fallback review team with at least read access.
@@ -67,7 +67,7 @@ Define scope, checks, and owner review in the Blueprint's `scope`, `implement`, 
    * Pull request conventions and escalation rules.
 
    See [factory skills](/factories/factory-skills/) for placement.
-4. In the Blueprint's `scope` stage, require a scope check before implementation:
+4. In the blueprint's `scope` stage, require a scope check before implementation:
    * Continue for work in the product directory.
    * Tell the implementer when a change is likely to affect a shared package.
    * Decline work in another product or work primarily on shared packages, with one explanatory comment and no branch.
@@ -107,7 +107,7 @@ A matching label starts a run even when the issue describes out-of-scope work. T
 
 ## Check shared dependencies and involve their owners
 
-1. In the Blueprint's implementation stage, define the assigned worker's editing scope:
+1. In the blueprint's implementation stage, define the assigned worker's editing scope:
    * Keep changes inside the product directory.
    * Allow only the smallest additive shared-package edit needed for the product change.
    * Return larger shared-package changes to the foreman as out of scope.
@@ -164,7 +164,7 @@ A matching label starts a run even when the issue describes out-of-scope work. T
 Read https://docs.warp.dev/factories/guides/monorepo-factory.md and adapt
 https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/monorepo-product
 for my repository, OWNER/REPO. Define scoping, implementation, review, and
-handoff as Blueprint stages. Pass product scope, affected-package results,
+handoff as blueprint stages. Pass product scope, affected-package results,
 and the PR between them.
 Correct findings in the same implementation conversation and PR, then
 independently review the revised head.
