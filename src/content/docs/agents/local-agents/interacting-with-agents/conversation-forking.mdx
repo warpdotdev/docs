@@ -49,8 +49,8 @@ In any conversation in the block list, click the **fork button** in the footer o
 
 Type `/fork` in the input to fork the current conversation. You can optionally include a prompt after the command, and Warp will send that prompt in the newly forked conversation.
 
-* Press `Enter` to open the fork in a new pane (default)
-* Press `⌘+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux) to open the fork in the current pane
+* Press `Enter` to open the fork in a new split pane
+* Press `⌘+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux) to open the fork in a new tab
 
 _Example_: `/fork Can you try a different approach?` Forks the selected conversation and immediately sends `Can you try a different approach?` in the forked conversation.
 
@@ -58,8 +58,8 @@ _Example_: `/fork Can you try a different approach?` Forks the selected conversa
 
 Type `/fork-and-compact` to fork the current conversation and automatically compact the forked version. This combines forking with [context window management](/agents/local-agents/interacting-with-agents/#context-window-management), giving you a fresh start with a summarized context.
 
-* Press `Enter` to open the fork in a new pane (default)
-* Press `⌘+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux) to open the fork in the current pane
+* Press `Enter` to open the fork in a new split pane
+* Press `⌘+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux) to open the fork in a new tab
 
 ![Using the /fork-and-compact slash command to fork and summarize a conversation](../../../../../assets/agent-platform/conversation-fork-and-compact.png)
 
@@ -85,14 +85,9 @@ To fork from a specific point, **right-click** on any agent response block or cl
 * **Managing your context window** - If a conversation has grown too long, fork from an earlier point to continue with only the relevant context.
 * **Preventing context pollution** - When a conversation has accumulated errors or gone off track, fork from before those issues occurred to start fresh.
 
-### Settings
+### Fork layout behavior
 
-You can configure the default layout for forked conversations in **Settings** > **Features** > **Open forked conversation layout**:
-
-* **Split Pane** (default): Opens the forked conversation in a new pane alongside your current view.
-* **New Tab**: Opens the forked conversation in a new tab.
-
-This setting controls the default behavior when forking via the Command Palette, AI block footer button, or slash commands (when pressing `Enter`).
+Forking opens the new conversation in a **new split pane** alongside your current view when you press `Enter` on a slash command, use the Command Palette, or click the AI block footer button. When using `/fork`, `/fork-and-compact`, or `/fork-from`, press `⌘+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux) to open the forked conversation in a **new tab** instead.
 
 ### Using forked conversations
 

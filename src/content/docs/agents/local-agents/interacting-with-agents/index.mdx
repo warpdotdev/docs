@@ -178,7 +178,7 @@ Each row typically shows:
 * When it happened (for example, "8 min ago", "3 days ago")
 * Working directory (when relevant)
 
-Use **Past** to restore a previous conversation. When you select a past conversation, Warp reopens it in a new tab or your active pane, letting you continue where you left off.
+Use **Past** to restore a previous conversation. When you select a past conversation, Warp reopens it in a new tab by default (configurable to a split pane via `open_conversation_layout_preference`), letting you continue where you left off.
 
 ### Conversation storage
 
@@ -212,7 +212,7 @@ Starting a new conversation creates a fresh thread in the **Active** dropdown, w
 Navigation between [Terminal and Agent modes](/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/) is designed to be direct:
 
 * **Clicking an active conversation** - Takes you directly to that conversation view.
-* **Clicking a past conversation** - Opens the conversation in a **new pane**, preserving your current context.
+* **Clicking a past conversation** - Opens the conversation in a **new tab** by default (configurable to a split pane via `open_conversation_layout_preference`), preserving your current context.
 * **Command Palette** - Open the Command Palette and type `conversations:` to filter and navigate directly to any conversation.
 * **`⌘Y` conversation selector** - Opens a dedicated menu showing your existing and past conversations. This works in both terminal view and agent view.
 * **Up-arrow history** - Shows both past shell commands and past prompts you've sent in recent conversations. The behavior differs by context:
