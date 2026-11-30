@@ -1,6 +1,15 @@
 # Docs consistency audit run log
 
 Scheduled and manual runs prepend one compact entry through the standing state branch.
+## 2026-11-30 — blocked
+- Run: https://staging.warp.dev/conversation/d9b3588e-25b8-4e0d-a292-d1005ce356fe
+- Source commits: docs eabbe4f39b07d416f4f609bf36c0751858807f72; public client 3a09ce1a594023ae699deb2b7d2ea22968949cdf; private authority revision retained transiently
+- Coverage: blocked; 0/424 pages extracted; prior manifest hashes, backlog, claim shards, findings, and all 22 schedule receipts preserved
+- Findings: no new results; 7 previously active, not rechecked
+- Suppressed: unknown; expired: unknown
+- Cost: 0 extraction characters; 0 compared candidates; 0 extraction or adjudication model calls
+- Sources unavailable / blocker: preflight; source-unavailable; required read-only authority checkout does not match its current remote default revision; restore access to current required sources, then rerun the audit; inventory and transient adapters ran after the failed probe in the same shell, but no claims were extracted or compared; adjacent style and UI signals remain delegated
+- State PR: https://github.com/warpdotdev/docs/pull/876
 ## 2026-11-27 — partial
 - Run: https://staging.warp.dev/conversation/d96798cc-d54e-48c4-8856-d0eff2ab63b7
 - Source commits: docs 07590710824203d9fd149a90ae925b4d59256603; public client 1c7fda1191bdfcd727c76b39a2c783a46d080d61; private authority revision retained transiently
