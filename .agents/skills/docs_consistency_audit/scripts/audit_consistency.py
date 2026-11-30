@@ -432,9 +432,14 @@ def inventory_command(args: argparse.Namespace) -> int:
     backlog = []
     selected_characters = 0
     changed_set = set(inventory["changed_pages"])
+    raw_prior_backlog = (
+        previous.get("backlog_pages")
+        if isinstance(previous.get("backlog_pages"), list)
+        else previous.get("extraction_plan", {}).get("backlog_pages", [])
+    )
     prior_backlog = [
         page
-        for page in previous.get("extraction_plan", {}).get("backlog_pages", [])
+        for page in raw_prior_backlog
         if page in changed_set
     ]
     prior_backlog_set = set(prior_backlog)
@@ -636,6 +641,10 @@ def claim_identity_payload(claim: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def canonical_key(value: Any) -> str:
+    return re.sub(r"\s+", "-", str(value).strip().lower())
+
+
 def normalize_claim(claim: dict[str, Any]) -> dict[str, Any]:
     required = {
         "source", "topic", "entity", "predicate", "value", "qualifiers",
@@ -646,9 +655,9 @@ def normalize_claim(claim: dict[str, Any]) -> dict[str, Any]:
         raise AuditError(f"Claim is missing fields: {', '.join(sorted(missing))}")
     normalized = copy.deepcopy(claim)
     normalized["source"]["visibility"] = source_visibility(normalized["source"])
-    normalized["topic"] = re.sub(r"\s+", "-", str(claim["topic"]).strip().lower())
-    normalized["entity"] = re.sub(r"\s+", "-", str(claim["entity"]).strip().lower())
-    normalized["predicate"] = re.sub(r"\s+", "-", str(claim["predicate"]).strip().lower())
+    normalized["topic"] = canonical_key(claim["topic"])
+    normalized["entity"] = canonical_key(claim["entity"])
+    normalized["predicate"] = canonical_key(claim["predicate"])
     normalized["value"] = normalize_typed_value(claim["value"])
     normalized["qualifiers"] = normalize_qualifiers(claim["qualifiers"])
     normalized["claim_id"] = sha256_json(claim_identity_payload(normalized))
@@ -985,9 +994,9 @@ def authority_record(
     evidence_hash: str,
 ) -> dict[str, Any]:
     record = {
-        "topic": topic,
-        "entity": entity,
-        "predicate": predicate,
+        "topic": canonical_key(topic),
+        "entity": canonical_key(entity),
+        "predicate": canonical_key(predicate),
         "value": normalize_typed_value(value),
         "qualifiers": normalize_qualifiers(qualifiers),
         "source_class": source_class,
@@ -1081,13 +1090,18 @@ def matching_authorities(
     records: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
     left = candidate["left"]
+    left_key = (
+        canonical_key(left["topic"]),
+        canonical_key(left["entity"]),
+        canonical_key(left["predicate"]),
+    )
     matches = []
     for record in records:
         if (
-            record["topic"],
-            record["entity"],
-            record["predicate"],
-        ) != (left["topic"], left["entity"], left["predicate"]):
+            canonical_key(record["topic"]),
+            canonical_key(record["entity"]),
+            canonical_key(record["predicate"]),
+        ) != left_key:
             continue
         if any(
             qualifier_compatibility(record["qualifiers"], claim["qualifiers"])[0]
@@ -1095,6 +1109,233 @@ def matching_authorities(
         ):
             matches.append(record)
     return matches
+
+
+def _normalize_shortcut_combo(text: str) -> str:
+    tokens = [t.strip().lower() for t in re.split(r"[+\-]", text.strip()) if t.strip()]
+    aliases = {
+        "cmd": "cmd", "⌘": "cmd",
+        "ctrl": "ctrl", "control": "ctrl",
+        "opt": "alt", "option": "alt", "⌥": "alt",
+        "shift": "shift", "⇧": "shift",
+    }
+    normalized = [aliases.get(t, t) for t in tokens]
+    if not normalized:
+        return ""
+    key = normalized[-1]
+    mods = sorted(set(normalized[:-1]))
+    return "-".join([*mods, key])
+
+
+def _authority_as_public_claim(record: dict[str, Any]) -> dict[str, Any]:
+    ref = record["source_ref"]
+    return normalize_claim({
+        "category": record["topic"],
+        "topic": record["topic"],
+        "entity": record["entity"],
+        "predicate": record["predicate"],
+        "value": copy.deepcopy(record["value"]),
+        "qualifiers": copy.deepcopy(record["qualifiers"]),
+        "polarity": "affirmative",
+        "quote": f"{record['entity']} = {record['value']['normalized']}",
+        "source_class": record["source_class"],
+        "source": {
+            "repository": ref["repository"],
+            "path": ref["path"],
+            "route": f"source://{ref['repository']}/{ref['path']}",
+            "heading": record["topic"],
+            "heading_anchor": stable_heading_anchor(record["topic"]),
+            "line_start": 1,
+            "line_end": 1,
+            "content_sha256": record["evidence_hash"],
+            "visibility": record["visibility"],
+        },
+    })
+
+
+def deterministic_source_vs_docs_candidates(
+    docs_root: Path,
+    pages: list[str],
+    authority_records: list[dict[str, Any]],
+    authority_rules: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Compare full-corpus public docs directly against public source authorities without LLM calls."""
+    public_records = [r for r in authority_records if r.get("visibility") == "public"]
+    settings_by_path: dict[str, dict[str, Any]] = {}
+    settings_by_leaf: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for rec in public_records:
+        if rec["topic"] == "settings-default" and rec["value"]["type"] == "boolean":
+            settings_by_path[rec["entity"]] = rec
+            leaf = rec["entity"].rsplit(".", 1)[-1]
+            settings_by_leaf[leaf].append(rec)
+
+    hyphenated_slash_cmds: dict[str, dict[str, Any]] = {}
+    for rec in public_records:
+        if rec["topic"] == "slash-command" and "-" in rec["entity"]:
+            spaced = rec["entity"].replace("-", " ")
+            hyphenated_slash_cmds[spaced] = rec
+
+    win_lin_shortcuts: dict[str, dict[str, Any]] = {}
+    for rec in public_records:
+        if rec["topic"] == "keyboard-shortcut":
+            oses = set(rec.get("qualifiers", {}).get("operating_systems", []))
+            if oses & {"windows", "linux"}:
+                win_lin_shortcuts[rec["entity"]] = rec
+
+    candidates: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    def _emit_pair(auth_rec: dict[str, Any], docs_claim: dict[str, Any]) -> None:
+        left = _authority_as_public_claim(auth_rec)
+        right = normalize_claim(docs_claim)
+        cid = candidate_identity(left, right)
+        if cid in seen_ids:
+            return
+        seen_ids.add(cid)
+        candidates.append({
+            "candidate_id": cid,
+            "block_key": block_key(left),
+            "left": left,
+            "right": right,
+            "qualifiers_compatible": True,
+            "qualifier_conflicts": [],
+            "universal_specific": False,
+            "exact_typed_mismatch": True,
+            "authority": left["source_class"],
+            "authority_records": [auth_rec],
+            "deterministic_source_check": True,
+        })
+
+    setting_default_re = re.compile(
+        r"`([a-z0-9_]+(?:\.[a-z0-9_]+)*)`[^`\n]{0,120}?\b(?:default(?:s\s+to)?|is)\s*:?\s*`?(true|false)`?\b",
+        re.IGNORECASE,
+    )
+    shortcut_win_lin_re = re.compile(
+        r"`((?:Ctrl|Alt|Shift)(?:\+[A-Za-z0-9]+)+)`\s*\(\s*Windows\s*/\s*Linux\s*\)",
+        re.IGNORECASE,
+    )
+
+    for rel_path in pages:
+        file_path = docs_root / rel_path
+        if not file_path.is_file():
+            continue
+        text = file_path.read_text(encoding="utf-8", errors="replace")
+        content_sha = sha256_text(text)
+        lines = text.splitlines()
+        in_code = False
+        current_heading = ""
+        current_anchor = ""
+        route = "/" + rel_path.removeprefix("src/content/docs/").removesuffix(".mdx").removesuffix(".md").removesuffix("/index") + "/"
+
+        for line_no, line in enumerate(lines, 1):
+            stripped = line.strip()
+            if stripped.startswith("```") or stripped.startswith("~~~"):
+                in_code = not in_code
+                continue
+            if in_code:
+                continue
+            h_match = re.match(r"^#{1,6}\s+(.+?)\s*$", stripped)
+            if h_match:
+                current_heading = re.sub(r"\s+\{#.*?\}\s*$", "", h_match.group(1))
+                current_anchor = stable_heading_anchor(current_heading)
+                continue
+
+            if settings_by_path:
+                for m in setting_default_re.finditer(line):
+                    key = m.group(1).lower()
+                    doc_bool = m.group(2).lower() == "true"
+                    auth_rec = settings_by_path.get(key)
+                    if auth_rec is None and len(settings_by_leaf.get(key, [])) == 1:
+                        auth_rec = settings_by_leaf[key][0]
+                    if auth_rec is not None and auth_rec["value"]["normalized"] != doc_bool:
+                        _emit_pair(auth_rec, {
+                            "category": "settings-default",
+                            "topic": "settings-default",
+                            "entity": auth_rec["entity"],
+                            "predicate": "default-value",
+                            "value": {"type": "boolean", "normalized": doc_bool},
+                            "qualifiers": {"release_statuses": ["ga"]},
+                            "polarity": "affirmative",
+                            "quote": stripped,
+                            "source_class": "docs-prose",
+                            "source": {
+                                "repository": "warpdotdev/docs",
+                                "path": rel_path,
+                                "route": route,
+                                "heading": current_heading,
+                                "heading_anchor": current_anchor,
+                                "line_start": line_no,
+                                "line_end": line_no,
+                                "content_sha256": content_sha,
+                                "visibility": "public",
+                            },
+                        })
+
+            if hyphenated_slash_cmds and "`/" in line:
+                for spaced_cmd, auth_rec in hyphenated_slash_cmds.items():
+                    if f"`{spaced_cmd}`" in line:
+                        _emit_pair(auth_rec, {
+                            "category": "slash-command",
+                            "topic": "slash-command",
+                            "entity": auth_rec["entity"],
+                            "predicate": "defined",
+                            "value": {"type": "free-text", "normalized": spaced_cmd},
+                            "qualifiers": {"release_statuses": ["ga"]},
+                            "polarity": "affirmative",
+                            "quote": stripped,
+                            "source_class": "docs-prose",
+                            "source": {
+                                "repository": "warpdotdev/docs",
+                                "path": rel_path,
+                                "route": route,
+                                "heading": current_heading,
+                                "heading_anchor": current_anchor,
+                                "line_start": line_no,
+                                "line_end": line_no,
+                                "content_sha256": content_sha,
+                                "visibility": "public",
+                            },
+                        })
+
+            if win_lin_shortcuts:
+                sc_match = shortcut_win_lin_re.search(line)
+                if sc_match:
+                    doc_combo = _normalize_shortcut_combo(sc_match.group(1))
+                    lower_line = line.lower()
+                    for cmd_name, auth_rec in win_lin_shortcuts.items():
+                        cmd_token = cmd_name.lstrip("/")
+                        hint_matched = (
+                            cmd_name in lower_line
+                            or (cmd_token == "conversations" and "conversation selector" in lower_line)
+                        )
+                        if not hint_matched:
+                            continue
+                        auth_combo = _normalize_shortcut_combo(str(auth_rec["value"]["normalized"]))
+                        if doc_combo and auth_combo and doc_combo != auth_combo:
+                            _emit_pair(auth_rec, {
+                                "category": "keyboard-shortcut",
+                                "topic": "keyboard-shortcut",
+                                "entity": auth_rec["entity"],
+                                "predicate": "default-shortcut",
+                                "value": {"type": "free-text", "normalized": sc_match.group(1)},
+                                "qualifiers": {"operating_systems": ["windows", "linux"]},
+                                "polarity": "affirmative",
+                                "quote": stripped,
+                                "source_class": "docs-prose",
+                                "source": {
+                                    "repository": "warpdotdev/docs",
+                                    "path": rel_path,
+                                    "route": route,
+                                    "heading": current_heading,
+                                    "heading_anchor": current_anchor,
+                                    "line_start": line_no,
+                                    "line_end": line_no,
+                                    "content_sha256": content_sha,
+                                    "visibility": "public",
+                                },
+                            })
+
+    return candidates
 
 
 def parse_settings_defaults(warp_repo: Path) -> list[dict[str, Any]]:
@@ -1992,6 +2233,23 @@ def run_pipeline(args: argparse.Namespace) -> int:
             candidate,
             authority_records,
         )
+    if docs_root and authority_records:
+        full_corpus_pages = (
+            plan.get("deterministic_full_corpus_pages")
+            or sorted(inventory.get("pages", {}).keys())
+        )
+        if full_corpus_pages:
+            det_candidates = deterministic_source_vs_docs_candidates(
+                docs_root,
+                full_corpus_pages,
+                authority_records,
+                rules,
+            )
+            existing_cids = {c["candidate_id"] for c in candidates}
+            for cand in det_candidates:
+                if cand["candidate_id"] not in existing_cids:
+                    candidates.append(cand)
+                    existing_cids.add(cand["candidate_id"])
     public_candidates = [public_candidate_dto(candidate) for candidate in candidates]
     if args.candidate_output:
         write_json(Path(args.candidate_output), {
