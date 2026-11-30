@@ -10,7 +10,7 @@ next: false
 
 Use Warp Factories to coordinate changes to services that share a contract and an owner. Workers check the contract files in each repository, open one PR per changed service, and report the order in which a person must merge them. They do not test a live deployment.
 
-Adapt the complete Blueprint in [`related-services`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/related-services). The examples below use a Go API and a Node web app sharing `openapi.yaml`; replace their names, paths, and commands with yours.
+Adapt the complete [Factory Blueprints](/factories/blueprints/) workflow in [`related-services`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/related-services). The examples below use a Go API and a Node web app sharing `openapi.yaml`; replace their names, paths, and commands with yours.
 
 ## How a microservices factory is organized
 
@@ -33,13 +33,13 @@ See [coordinating changes across multiple repositories](/factories/guides/multi-
 ## Prerequisites
 
 * A [factory](/factories/quickstart/) connected to [GitHub](/factories/integrations/github/) with access to every service repository.
-* A [Blueprint](/factories/blueprints/) with workers assigned to scope, implementation, and advisory contract review.
+* A [blueprint](/factories/blueprints/) with workers assigned to scope, implementation, and advisory contract review.
 * A provider contract file, such as `openapi.yaml`, and contract checks in each repository. The provider checks its handlers against the contract. Each consumer regenerates its client and type-checks all call sites.
 * Documented bootstrap and test commands for every service.
 
 ## Group related services
 
-1. In your existing `factory.yaml`, list the provider and its consumers. Keep the Blueprint alongside this configuration. The fragment below names one provider and one consumer.
+1. In your existing `factory.yaml`, list the provider and its consumers. Keep the blueprint alongside this configuration. The fragment below names one provider and one consumer.
 
    ```yaml title="factory.yaml"
    schemaVersion: v1alpha1
@@ -55,7 +55,7 @@ See [coordinating changes across multiple repositories](/factories/guides/multi-
      runner: linux-services
    ```
 
-2. Define each repository's role in the Blueprint's `scope` prompt, as the related-services example does. If you move shared instructions to a [skill](/factories/factory-skills/), require the stage to read it:
+2. Define each repository's role in the blueprint's `scope` prompt, as the related-services example does. If you move shared instructions to a [skill](/factories/factory-skills/), require the stage to read it:
    * Identify the contract provider and its consumers.
    * Identify which services a request affects, order changes from provider to consumer, and decline work outside the factory.
 3. Create the `factory-ready` label in every service repository. GitHub labels are configured separately for each repository.
@@ -117,7 +117,7 @@ See [coordinating changes across multiple repositories](/factories/guides/multi-
 
 ## Verify against contracts and dependencies
 
-In `factory.yaml`, pass the ordered repositories and compatibility decision from `scope` to `implement`, then pass contract diffs and check results to `review`. Configure the [Blueprint stages](/factories/blueprints/stages/) as follows.
+In `factory.yaml`, pass the ordered repositories and compatibility decision from `scope` to `implement`, then pass contract diffs and check results to `review`. Configure the [blueprint stages](/factories/blueprints/stages/) as follows.
 
 Keep the example's single advisory contract review. Unambiguous findings go through `correct` on the existing PRs, then to `handoff` without a second review. At handoff, require the foreman to name the reviewed SHA and current head for each PR and identify corrected heads that were not independently re-reviewed.
 
@@ -182,7 +182,7 @@ checks and contract check, the consumer also checks against the
 provider's current default branch. After that probe, regenerate from the
 vendored schema and rerun the normal checks before publishing. Consumer-only
 work must pass against the current provider without a companion PR.
-Keep scope, implement, review, correct, and handoff in the Blueprint.
+Keep scope, implement, review, correct, and handoff in the blueprint.
 Pass the ordered repositories, contract diffs, and check results between stages.
 Use one advisory contract review. Correct unambiguous findings in the same
 implementation conversation and PRs, then hand off without a second review.

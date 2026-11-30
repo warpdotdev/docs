@@ -1,15 +1,15 @@
 ---
 title: Factory workers
 description: >-
-  Configure the workers that run Blueprint stages in Warp Factories, including
+  Configure the workers that run stages in Factory Blueprints, including
   their shared instructions, tools, models, and harnesses.
 sidebar:
   label: "Factory workers"
 ---
 
-Factory workers are agents configured to run work in your factory. Your [Blueprint](/factories/blueprints/) assigns stages to these agents; their worker definitions select models, harnesses, tools, and shared instructions. The foreman is the worker that coordinates the top-level workflow and communicates with you.
+Factory workers are agents configured to run work in your factory. [Factory Blueprints](/factories/blueprints/) assign stages to these agents; their worker definitions select models, harnesses, tools, and shared instructions. The foreman is the worker that coordinates the top-level workflow and communicates with you.
 
-Keep each stage's procedure, required inputs, outputs, transitions, and gates in the Blueprint. Put instructions that apply across stages in the worker definition.
+Keep each stage's procedure, required inputs, outputs, transitions, and gates in the blueprint. Put instructions that apply across stages in the worker definition.
 
 <span id="the-default-agents" />
 
@@ -23,11 +23,11 @@ A new factory starts with these workers. Reassign stages or [add custom workers]
 | Lifecycle worker | Carries a change through triage, planning, implementation, and review in one conversation | The change, checks, review findings, and supporting evidence |
 | Researcher | Answers a bounded question without changing code | Findings and sources |
 
-Triage, planning, implementation, and review are stage responsibilities, not a requirement to create a separate worker for each one. A Blueprint can assign several stages to one worker or separate work that needs different tools or independent review.
+Triage, planning, implementation, and review are stage responsibilities, not a requirement to create a separate worker for each one. A blueprint can assign several stages to one worker or separate work that needs different tools or independent review.
 
 ### Foreman
 
-The foreman passes your request and prior decisions to the worker assigned by the top-level Blueprint. It gathers the stage's inputs, runs stages assigned to itself, and delegates other stages to their workers. It reads the returned outputs and follows the matching transition, rather than repeating the worker's investigation or implementation.
+The foreman passes your request and prior decisions to the worker assigned by the top-level blueprint. It gathers the stage's inputs, runs stages assigned to itself, and delegates other stages to their workers. It reads the returned outputs and follows the matching transition, rather than repeating the worker's investigation or implementation.
 
 The foreman relays a worker's questions to you and sends your answers back to that worker. Follow-ups and revisions continue the worker's existing conversation, retaining the findings, branch, and PR.
 
@@ -43,7 +43,7 @@ The factory name and foreman handle can differ. To change the foreman's handle, 
 
 ## Stage responsibilities
 
-Choose a worker for each stage in the Blueprint. These responsibilities describe an issue-to-PR workflow; your stage names and assignments can differ.
+Choose a worker for each stage in the blueprint. These responsibilities describe an issue-to-PR workflow; your stage names and assignments can differ.
 
 ### Triage
 
@@ -88,7 +88,7 @@ For new workers, skills, and stage assignments, see [Creating custom workers](/f
 
 <span id="human-decision-points-and-permissions" />
 
-Configure [human decisions in the Blueprint](/factories/blueprints/#gates-ask-for-answers-not-automatic-approval). For access to repositories, secrets, and tools, see [factory permissions and external access](/factories/permissions/#factory-permissions-and-external-access).
+Configure [human decisions in the blueprint](/factories/blueprints/#gates-ask-for-answers-not-automatic-approval). For access to repositories, secrets, and tools, see [factory permissions and external access](/factories/permissions/#factory-permissions-and-external-access).
 
 ## Related pages
 

@@ -51,6 +51,9 @@ PROPER_FEATURE_NAMES = {
     "Bitbucket Data Center", "Workload Identity Pool and Provider",
     "Workload Identity Federation", "Direct backend",
     "Homebrew", "Linuxbrew",
+    "Gemini Enterprise", "Google Cloud Private Service Connect",
+    "Azure Private Link", "Model Context Protocol", "Microsoft Teams",
+    "Claude Pro",
 }
 
 # Standalone proper nouns that must keep their capital even mid-sentence.
@@ -58,7 +61,27 @@ PROPER_FEATURE_NAMES = {
 # that set only protects a word when the full multi-word name appears as an
 # exact sequence (e.g. "Warp Drive"), which leaves a bare "Warp" unprotected
 # and vulnerable to being sentence-cased like any other Title Case word.
-STANDALONE_PROPER_NOUNS = {"Warp"}
+STANDALONE_PROPER_NOUNS = {
+    "Warp",
+    "Slack", "Linear", "Docker", "Playwright", "ChatGPT", "Markdown", "Finder",
+}
+
+# Keyboard key names required in backticks per AGENTS.md -> Keys and shortcuts.
+KEYBOARD_KEY_NAMES = {
+    "Enter", "Return", "Esc", "Escape", "Tab", "Space", "Backspace", "Delete",
+    "Shift", "Ctrl", "Cmd", "Alt", "Option", "Up", "Down", "Left", "Right",
+    "Home", "End", "PageUp", "PageDown",
+    *(f"F{n}" for n in range(1, 13)),
+}
+KEYBOARD_SYMBOLS = set("⌘⌥⇧⌃↑↓←→↩")
+FILENAME_OR_EXT_RE = re.compile(r"^(?:\.[A-Za-z0-9_]+|[A-Za-z0-9_.-]+\.[a-z0-9]{1,8})$")
+CODE_AFTER_BACKTICK_RE = re.compile(
+    r"^\s+(?:field|key|property|header|parameter|param|column|variable|file|command|value|flag|endpoint|object|array|response)\b",
+    re.IGNORECASE,
+)
+
+# Files whose headers are generated third-party text rather than hand-authored docs.
+HEADER_CASE_EXCLUDED_FILES = {"open-source-licenses.mdx"}
 
 # Terminology: wrong → right (case-sensitive checks)
 PRODUCT_CASING = {
@@ -598,8 +621,23 @@ def check_ui_element_backticks(lines: List[str], filepath: str) -> List[Issue]:
     for i, line in enumerate(lines, 1):
         for m in pattern.finditer(line):
             backtick_text = m.group(1)
-            # Skip things that look like code (paths, flags, CamelCase identifiers)
+            # Skip things that look like code (paths, flags, env vars, snake_case)
             if "/" in backtick_text or backtick_text.startswith("-") or backtick_text.startswith("$"):
+                continue
+            if "_" in backtick_text:
+                continue
+            # Skip keyboard keys and shortcuts (AGENTS.md requires backticks)
+            if (
+                backtick_text in KEYBOARD_KEY_NAMES
+                or "+" in backtick_text
+                or any(ch in KEYBOARD_SYMBOLS for ch in backtick_text)
+            ):
+                continue
+            # Skip file extensions (.dmg, .command) and filenames (settings.toml)
+            if FILENAME_OR_EXT_RE.match(backtick_text):
+                continue
+            # Skip API/JSON/config identifiers explicitly followed by a code noun
+            if CODE_AFTER_BACKTICK_RE.match(line[m.end():]):
                 continue
             issues.append(Issue(
                 filepath, i, "ui-backtick",
@@ -654,8 +692,9 @@ def _to_sentence_case(text: str) -> str:
         if not clean or clean in skip_words or len(clean) <= 1:
             result.append(w)
             continue
-        # Preserve standalone proper nouns (e.g. "Warp") regardless of position.
-        if clean in STANDALONE_PROPER_NOUNS:
+        # Preserve standalone proper nouns (e.g. "Warp", "Warp-managed") regardless of position.
+        leading_hyphen_part = re.sub(r"[^a-zA-Z]", "", w.split("-")[0])
+        if clean in STANDALONE_PROPER_NOUNS or leading_hyphen_part in STANDALONE_PROPER_NOUNS:
             result.append(w)
             continue
         # Preserve all-caps words (acronyms not in skip_words)
@@ -669,6 +708,8 @@ def _to_sentence_case(text: str) -> str:
 
 def check_header_case(lines: List[str], filepath: str) -> List[Issue]:
     """Detect Title Case in H2-H4 headers (should be sentence case)."""
+    if Path(filepath).name in HEADER_CASE_EXCLUDED_FILES:
+        return []
     issues = []
     header_pattern = re.compile(r"^(#{2,4})\s+(.+)$")
     for i, line in enumerate(lines, 1):
@@ -692,6 +733,9 @@ def check_header_case(lines: List[str], filepath: str) -> List[Issue]:
                 continue
             clean = re.sub(r"[^a-zA-Z]", "", w)
             if not clean or clean in skip_words or len(clean) <= 2:
+                continue
+            leading_hyphen_part = re.sub(r"[^a-zA-Z]", "", w.split("-")[0])
+            if clean in STANDALONE_PROPER_NOUNS or leading_hyphen_part in STANDALONE_PROPER_NOUNS:
                 continue
             # Check if it's part of a known feature name
             is_feature_name = any(clean in fn for fn in PROPER_FEATURE_NAMES)
@@ -1055,15 +1099,41 @@ def load_glossary_terms() -> set:
     if not TERMINOLOGY_FILE.exists():
         return terms
     content = TERMINOLOGY_FILE.read_text(encoding="utf-8")
-    # Match bolded terms: - **Term** or - **Term** / **Variant**
-    for m in re.finditer(r"- \*\*([^*]+)\*\*", content):
-        raw = m.group(1)
-        # Handle "Term / Variant" entries
-        for part in raw.split("/"):
-            terms.add(part.strip())
+    # Match bolded terms on glossary bullet lines, including slash-separated
+    # variants like "- **Workflow** / **Workflows** — ...".
+    for line in content.splitlines():
+        if not re.match(r"^\s*-\s+\*\*", line):
+            continue
+        head = re.split(r"\s+[—–-]\s+|\s+\(", line, maxsplit=1)[0]
+        for m in re.finditer(r"\*\*([^*]+)\*\*", head):
+            for part in m.group(1).split("/"):
+                terms.add(part.strip())
     # Also add proper feature names
     terms.update(PROPER_FEATURE_NAMES)
     return terms
+
+
+_UI_LABEL_BEFORE_RE = re.compile(
+    r"\b(?:click(?:s|ed|ing)?|select(?:s|ed|ing)?|toggl(?:e|es|ed|ing)(?:\s+(?:on|off))?|enable(?:s|d|ing)?|disable(?:s|d|ing)?|choos(?:e|es|ing)|chose|check(?:s|ed|ing)?|uncheck(?:s|ed|ing)?|expand(?:s|ed|ing)?|collapse(?:s|d|ing)?|open(?:s|ed|ing)?|close(?:s|d|ing)?|tap(?:s|ped|ping)?|press(?:es|ed|ing)?|hit(?:s|ting)?|use(?:s|d)?|using|visit(?:s|ed|ing)?|navigate\s+to|go\s+to|under|from|in|on|via|into|next\s+to|with|then|or|and|offer(?:s|ed|ing)?|including|compare|between|labeled|called|named|titled|marked|shows?|displays?|appears?\s+as|reads?|set\s+to|change\s+to|turn(?:s|ed|ing)?\s+(?:on|off))\s*(?:the\s+|a\s+|an\s+|your\s+)?[\"'(\[]?\s*$",
+    re.IGNORECASE,
+)
+_UI_LABEL_AFTER_RE = re.compile(
+    r"^[\"'.)\]]*\s*(?:button|tab|menu|panel|page|dropdown|toggle|option|section|icon|link|card|modal|dialog|sidebar|window|banner|badge|bar|checkbox|switch|settings?|view|list|column|header|row|item|entry|box|area|pane|drawer|popover|toast|pill|chip|tag|status|role|plan|tier|mode|theme|models?|profile|action|command|shortcut|key|screen|step|wizard|flow|app|integration|provider|server|channel|workspace|team|filter|fallback|segment|in\s+the)\b",
+    re.IGNORECASE,
+)
+
+
+def _in_glossary(term: str, glossary: set) -> bool:
+    """Return True if term (or its singular/case-matched form) is in the glossary."""
+    if term in glossary:
+        return True
+    if term.endswith("s") and term[:-1] in glossary:
+        return True
+    if term.lower() in {g.lower() for g in glossary}:
+        return True
+    if term.endswith("s") and term[:-1].lower() in {g.lower() for g in glossary}:
+        return True
+    return False
 
 
 def check_unrecognized_terms(lines: List[str], filepath: str, glossary: set) -> List[Issue]:
@@ -1088,12 +1158,24 @@ def check_unrecognized_terms(lines: List[str], filepath: str, glossary: set) -> 
         if in_code_block:
             continue
 
-        # Skip list-format definitions (bold term + dash/colon pattern)
-        # e.g., "- **Term** — definition" or "**Term**: description"
-        if re.match(r"\s*[-*]\s+\*\*", line) and ("—" in line or ": " in line.split("**")[-1][:5] if "**" in line else False):
+        stripped = line.strip()
+        # Skip headings, markdown table rows, and standalone bold labels
+        if stripped.startswith("#") or stripped.startswith("|"):
+            continue
+        if re.match(r"^\*\*[^*]+\*\*\\?$", stripped):
             continue
 
+        # Identify list-format definition lead so only the leading bold term
+        # is skipped, while any subsequent bold terms on the same line are still checked.
+        list_lead = re.match(
+            r"^(\s*(?:[-*+]|\d+\.)\s+)(\*\*[^*]+\*\*)(?:\s*(?:$|[-—–:(_*]))",
+            line,
+        )
+        list_lead_span = list_lead.span(2) if list_lead else None
+
         for m in bold_pattern.finditer(line):
+            if list_lead_span and m.span() == list_lead_span:
+                continue
             term = m.group(1).strip()
 
             # --- Strict filters to only catch product/feature names ---
@@ -1115,8 +1197,8 @@ def check_unrecognized_terms(lines: List[str], filepath: str, glossary: set) -> 
             # At least the first word must be capitalized, and for multi-word terms
             # at least 2 words should be capitalized
             if len(words) == 1:
-                # Single word: must start uppercase and not be all-caps (acronym)
-                if not words[0][0].isupper() or (words[0].isupper() and len(words[0]) <= 5):
+                # Single word: must start uppercase and not be all-caps (acronym/enum)
+                if not words[0][0].isupper() or (words[0].isupper() and len(words[0]) <= 6):
                     continue
             else:
                 # Multi-word: need at least 2 capitalized words (Title Case signal)
@@ -1138,13 +1220,37 @@ def check_unrecognized_terms(lines: List[str], filepath: str, glossary: set) -> 
             if any(c in term for c in ".,;:!?()[]{}\"'"):
                 continue
 
-            # Skip UI action patterns ("Click **Save**" — Save is a button, not a term)
-            prefix = line[:m.start()].rstrip()
-            if re.search(rf"{UI_ACTION_VERBS}\s*$", prefix, re.IGNORECASE):
+            before = line[:m.start()]
+            after = line[m.end():]
+
+            # Skip menu path segments (**Settings** > **Appearance** > **Themes**)
+            if before.rstrip().endswith(">") or after.lstrip().startswith(">"):
+                continue
+
+            # Skip bold text inside markdown links ([**Term**](...))
+            if before.endswith("[") or after.startswith("]("):
+                continue
+
+            # Skip inline bold lead-ins (**Term**: or **Term** - / —)
+            if re.match(r"^\s*(?::|[-—–]\s)", after):
+                continue
+
+            # Skip UI control/navigation labels in context ("Click **Save**",
+            # "the **Models** tab", "click **Reset links**, then **Reset**",
+            # or comma-separated UI options "**Active**, **Blocked**, or **Failed**")
+            if _UI_LABEL_BEFORE_RE.search(before.rstrip()):
+                continue
+            if _UI_LABEL_AFTER_RE.match(after):
+                continue
+            if before.rstrip().endswith("**,") and re.search(
+                r"\b(?:select|choose|click|toggle|review|offer|use|between|including|such\s+as|material)\b",
+                line[:m.start()],
+                re.IGNORECASE,
+            ):
                 continue
 
             # Check against glossary
-            if term not in glossary:
+            if not _in_glossary(term, glossary):
                 seen_terms.add(term)
                 issues.append(Issue(
                     filepath, i, "unrecognized-term",
@@ -1362,27 +1468,35 @@ def check_platform_determiner(lines: List[str], filepath: str) -> List[Issue]:
 # the feature's own name (Factory MCP) and verbatim product strings the docs
 # quote from the app. Both are matched on the word that FOLLOWS "Factory".
 FACTORY_ALLOWED_NEXT_WORDS = {
-    # Feature name, shipped as such: the server registers as `warp-factory`.
+    # Feature names, capitalized as public feature names.
+    "Blueprints",
     "MCP",
     # Verbatim UI strings. Changing these would make the docs disagree with the
     # screen, so they are quoted as-is until the app copy changes.
-    "name",        # **Factory name** field in the setup wizard
-    "definition",  # **Factory definition** sidebar tab
+    "name",          # **Factory name** field in the setup wizard
+    "definition",    # **Factory definition** sidebar tab
     "integrations",  # **Factory integrations** section in Settings
-    "running",     # "Factory running!" on the setup summary screen
+    "running",       # "Factory running!" on the setup summary screen
+    # Sanctioned literal UI role labels (terminology.md -> Team and workspace terms).
+    "user",          # Factory user (factory role)
+    "User",          # **Factory User** (Admin Panel dropdown label)
+    "Editor",        # **Factory Editor** (Admin Panel dropdown label)
 }
 # Whole phrases that are correct despite containing a bare "Factory": verbatim
 # UI strings the docs quote, and references to unrelated products that happen to
 # be named Factory.
 FACTORY_ALLOWED_PHRASES = (
     "Add your Factory to your team",  # verbatim setup wizard heading
+    "Build your first Factory",       # verbatim onboarding button label
+    "Default Factory role",           # verbatim Settings section heading
     "Factory's CLI coding agent",     # Factory.ai, the company behind Droid
 )
 FACTORY_BARE = re.compile(r"\bFactory\b")
-# Markup that can sit between the start of a sentence and the word itself:
-# heading hashes, list bullets, blockquotes, emphasis, link text, quotes, and
-# table cell pipes. Stripped before deciding whether the position is initial.
-FACTORY_LEADING_MARKUP = re.compile(r"[\s*_\[\(\"'|>#\-\u2014\u2013]+$")
+# Markup that can sit between the start of a sentence (or table cell) and the
+# word itself: heading hashes, list bullets, blockquotes, emphasis, link text,
+# and quotes. Table cell pipes (`|`) and em dashes (`—`) are intentionally
+# excluded so `prefix.endswith(("|", "—"))` still sees them after stripping.
+FACTORY_LEADING_MARKUP = re.compile(r"[\s*_\[(\"' >#\-\u2013]+$")
 
 
 def check_factory_proper_noun(lines: List[str], filepath: str) -> List[Issue]:

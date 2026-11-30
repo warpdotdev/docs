@@ -63,16 +63,16 @@ Setup gives the foreman the same handle as the factory, so `payments` is the fac
 
 ### Stages and checkpoints
 
-Factory workers run the stages of the software development lifecycle. The default Blueprint covers triage, planning, implementation, and review.
+Factory workers run the stages of the software development lifecycle. [Factory Blueprints](/factories/blueprints/) define those stages, what happens in each stage, who does the work, and when a person needs to make a decision.
 
-A [Blueprint](/factories/blueprints/) defines the workflow's stages, what happens in each stage, who does the work, and when a person needs to make a decision. To change a review loop or approval requirement, edit the Blueprint. Configure worker resources and shared behavior in the worker definitions.
+The default blueprint covers triage, planning, implementation, and review. To change a review loop or approval requirement, edit the blueprint. Configure worker resources and shared behavior in the worker definitions.
 
 <figure style={{ maxWidth: "563px" }}>
 ![A circular diagram of the software factory loop: triage, spec, implement, review, verify, ship, and monitor, with human review checkpoints for the spec, code, and product.](../../../assets/factories/factories-concept-loop.png)
 <figcaption>The software factory loop.</figcaption>
 </figure>
 
-The coordinating worker follows the Blueprint's transitions to skip unnecessary stages or return work for revisions. A plan-review gate waits for your answer before the workflow continues. Workflow policy does not grant merge access; repository permissions and branch protection control approval and merging. See [How Warp Factories work](/factories/how-factories-work/).
+The coordinating worker follows the blueprint's transitions to skip unnecessary stages or return work for revisions. A plan-review gate waits for your answer before the workflow continues. Workflow policy does not grant merge access; repository permissions and branch protection control approval and merging. See [How Warp Factories work](/factories/how-factories-work/).
 
 ### Factory definition
 

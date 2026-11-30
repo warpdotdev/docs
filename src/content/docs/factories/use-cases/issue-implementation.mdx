@@ -14,7 +14,7 @@ The foreman coordinates implementation and independent review in this [recipe](/
 ## Prerequisites
 
 * A [factory](/factories/quickstart/) with access to the target repositories and permission to push branches and open pull requests.
-* A [Blueprint](/factories/blueprints/) with workers assigned to implementation and independent review.
+* A [Factory Blueprints](/factories/blueprints/) workflow with workers assigned to implementation and independent review.
 * A connected issue source ([GitHub](/factories/integrations/github/), [Linear](/factories/integrations/linear/), or [Jira](/factories/integrations/jira/)) with permission to read and update issues.
 * Approved issues with acceptance criteria and a readiness label, workflow state, or explicit request.
 * Documented build, test, lint, and formatting commands.
@@ -42,9 +42,9 @@ The foreman coordinates implementation and independent review in this [recipe](/
 
    The [`sdlc-issue-to-pr` example](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/sdlc-issue-to-pr) uses the `agents/` layout: shared guidance in `skills/repository-conventions/` and implementation-only instructions in `agents/implementer/skills/testing-standards/`. Adapt those instructions to your existing layout.
 
-4. In `factory.yaml`, configure Blueprint entry transitions for approved implementation and unresolved decisions. Add a planning-approval gate when needed. Connect implementation to independent review, and return findings to the same implementation conversation and PR. Pass the issue, acceptance criteria, and existing PR between stages.
+4. In `factory.yaml`, configure blueprint entry transitions for approved implementation and unresolved decisions. Add a planning-approval gate when needed. Connect implementation to independent review, and return findings to the same implementation conversation and PR. Pass the issue, acceptance criteria, and existing PR between stages.
 
-   Send intake to your foreman with `agent: foreman`. The Blueprint selects the entry stage; the automation supplies the issue context and filters.
+   Send intake to your foreman with `agent: foreman`. The blueprint selects the entry stage; the automation supplies the issue context and filters.
 
    Choose your issue source below.
 
@@ -79,7 +79,7 @@ The foreman coordinates implementation and independent review in this [recipe](/
 
    For events sent by bots, see the published [GitHub bot-event policy](https://docs.warp.dev/factories/integrations/github/#events-from-bots-dont-start-work).
 
-   The [`single-repo-quickstart` example](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/single-repo-quickstart) supplies a GitHub label trigger and implementation instructions. Adapt those parts to your existing Blueprint, retaining independent review.
+   The [`single-repo-quickstart` example](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/single-repo-quickstart) supplies a GitHub label trigger and implementation instructions. Adapt those parts to your existing blueprint, retaining independent review.
 
    </TabItem>
    <TabItem label="Linear">
@@ -148,7 +148,7 @@ worker-scoped skills beside the worker file, without mixing roots.
 - Put my build, test, lint, and formatting commands in the implementation
   skill, and require tests for behavior changes.
 - Put implementation, independent review, revision transitions, and any
-  required planning-approval gate in the existing Blueprint.
+  required planning-approval gate in the existing blueprint.
   Keep revisions on the existing branch and pull request.
 - Route approved issues to the foreman using the prompt in the setup
   procedure. Require implementation against the acceptance criteria,

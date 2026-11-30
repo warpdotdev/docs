@@ -1,10 +1,10 @@
 ---
-title: Configuring Blueprint transitions
+title: Configuring blueprint transitions
 description: >-
-  Configure entry points, ordered conditions, and revision loops in a Warp Factories Blueprint, then check the paths with concrete requests.
+  Configure entry points, ordered conditions, and revision loops in Factory Blueprints, then check the paths with concrete requests.
 ---
 
-A transition tells the worker coordinating a Blueprint which stage to run next. You configure each stage's destination in `to`, either as one unconditional next stage or as a list of destinations with conditions. These paths can run stages in sequence, skip unnecessary work, return work for revision, or finish the workflow.
+A transition tells the worker coordinating a blueprint in [Factory Blueprints](/factories/blueprints/) which stage to run next. You configure each stage's destination in `to`, either as one unconditional next stage or as a list of destinations with conditions. These paths can run stages in sequence, skip unnecessary work, return work for revision, or finish the workflow.
 
 For example, after an implementation stage returns a PR and check results, `to: review` sends work to the review stage. The coordinator gathers the review stage's declared inputs, including that PR and its tested head, and runs review with its assigned worker. Review's outgoing conditions then choose between returning findings to implementation and finishing with an accepted change.
 
@@ -19,7 +19,7 @@ start:
   to: plan
 ```
 
-For multiple paths, use ordered objects with `stage` and `when`. For example, if your Blueprint declares `plan` and `implement`:
+For multiple paths, use ordered objects with `stage` and `when`. For example, if your blueprint declares `plan` and `implement`:
 
 ```yaml title="Conditional entry inside blueprint"
 start:
@@ -112,6 +112,6 @@ Inspect the conversations, PR identity, and tested commits. A completed run alon
 
 ## Related pages
 
-* [Defining Blueprint stages](/factories/blueprints/stages/) - Supply the outputs conditions use
-* [Adding gates to a Blueprint](/factories/blueprints/gates/) - Transition approval and requested changes separately
+* [Defining blueprint stages](/factories/blueprints/stages/) - Supply the outputs conditions use
+* [Adding gates to a blueprint](/factories/blueprints/gates/) - Transition approval and requested changes separately
 * [Factory automations](/factories/automations/) - Configure event matching without widening intake
