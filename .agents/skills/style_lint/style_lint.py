@@ -1114,7 +1114,7 @@ def load_glossary_terms() -> set:
 
 
 _UI_LABEL_BEFORE_RE = re.compile(
-    r"\b(?:click(?:s|ed|ing)?|select(?:s|ed|ing)?|toggl(?:e|es|ed|ing)(?:\s+(?:on|off))?|enable(?:s|d|ing)?|disable(?:s|d|ing)?|choos(?:e|es|ing)|chose|check(?:s|ed|ing)?|uncheck(?:s|ed|ing)?|expand(?:s|ed|ing)?|collapse(?:s|d|ing)?|open(?:s|ed|ing)?|close(?:s|d|ing)?|tap(?:s|ped|ping)?|press(?:es|ed|ing)?|hit(?:s|ting)?|use(?:s|d)?|using|visit(?:s|ed|ing)?|navigate\s+to|go\s+to|under|from|in|on|via|into|next\s+to|with|then|or|and|offer(?:s|ed|ing)?|including|compare|between|labeled|called|named|titled|marked|shows?|displays?|appears?\s+as|reads?|set\s+to|change\s+to|turn(?:s|ed|ing)?\s+(?:on|off))\s*(?:the\s+|a\s+|an\s+|your\s+)?[\"'(\[]?\s*$",
+    r"\b(?:click(?:s|ed|ing)?|select(?:s|ed|ing)?|toggl(?:e|es|ed|ing)(?:\s+(?:on|off))?|enable(?:s|d|ing)?|disable(?:s|d|ing)?|choos(?:e|es|ing)|chose|check(?:s|ed|ing)?|uncheck(?:s|ed|ing)?|expand(?:s|ed|ing)?|collapse(?:s|d|ing)?|open(?:s|ed|ing)?|close(?:s|d|ing)?|tap(?:s|ped|ping)?|press(?:es|ed|ing)?|hit(?:s|ting)?|use(?:s|d)?|using|visit(?:s|ed|ing)?|navigate\s+to|go\s+to|under|from|in|on|via|into|next\s+to|with|then|or|and|offer(?:s|ed|ing)?|review(?:s|ed|ing)?|including|compare|between|labeled|called|named|titled|marked|shows?|displays?|appears?\s+as|reads?|set\s+to|change\s+to|turn(?:s|ed|ing)?\s+(?:on|off))\s*(?:the\s+|a\s+|an\s+|your\s+)?[\"'(\[]?\s*$",
     re.IGNORECASE,
 )
 _UI_LABEL_AFTER_RE = re.compile(
@@ -1489,6 +1489,8 @@ FACTORY_ALLOWED_PHRASES = (
     "Add your Factory to your team",  # verbatim setup wizard heading
     "Build your first Factory",       # verbatim onboarding button label
     "Default Factory role",           # verbatim Settings section heading
+    "Factory API keys",               # verbatim UserSettings nav label (use-user-settings-sections.ts)
+    "Factory branch",                 # verbatim benchmark dialog field label (setup-branch-picker.tsx)
     "Factory's CLI coding agent",     # Factory.ai, the company behind Droid
 )
 FACTORY_BARE = re.compile(r"\bFactory\b")
