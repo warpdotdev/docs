@@ -36,13 +36,14 @@ async function follow(path, accept) {
 		const location = response.headers.get('location');
 		chain.push({ path: url.pathname + url.search, status: response.status, location });
 		const type = response.headers.get('content-type')?.split(';')[0];
+		const vary = response.headers.get('vary');
 		await response.body?.cancel();
 		if (response.status >= 300 && response.status < 400) {
 			assert.ok(location, 'Redirect missing Location');
 			url = new URL(location, url);
 			continue;
 		}
-		return { chain, final: url.pathname + url.search, status: response.status, type, hops: chain.length - 1 };
+		return { chain, final: url.pathname + url.search, status: response.status, type, vary, hops: chain.length - 1 };
 	}
 	throw new Error(`Too many redirects: ${path}`);
 }
@@ -55,6 +56,9 @@ async function check(fixture, accept) {
 		assert.equal(actual.status, fixture.status ?? 200, 'final status');
 		const htmlOnly = fixture.status || fixture.final.startsWith('/api') || fixture.final.endsWith('.html');
 		assert.equal(actual.type, fixture.type ?? (htmlOnly ? 'text/html' : accept), 'content type');
+		if (!htmlOnly && !fixture.type) {
+			assert.ok(actual.vary?.toLowerCase().split(',').map((value) => value.trim()).includes('accept'), 'Vary: Accept');
+		}
 		for (const hop of actual.chain.slice(0, -1)) {
 			assert.equal(hop.status, hop.location && fixture.path.includes('trk=') ? 301 : 308);
 		}
@@ -80,6 +84,22 @@ try {
 	assert.equal(retrieval.type, 'application/json');
 	passed += 1;
 	console.log(JSON.stringify({ result: 'PASS', request: '/retrieve', ...retrieval }));
+	const canonicalRetrieval = await follow('/retrieve/?q=', 'application/json');
+	assert.equal(canonicalRetrieval.final, '/retrieve/?q=');
+	assert.equal(canonicalRetrieval.hops, 0);
+	assert.equal(canonicalRetrieval.status, 400);
+	assert.equal(canonicalRetrieval.type, 'application/json');
+	passed += 1;
+	console.log(JSON.stringify({ result: 'PASS', request: '/retrieve/?q=', ...canonicalRetrieval }));
+
+	const discovery = await get(new URL('/llms.txt', base), 'text/plain');
+	assert.equal(discovery.status, 200);
+	assert.ok((await discovery.text()).includes('GET https://docs.warp.dev/retrieve/?q=<question>'));
+	const robots = await get(new URL('/robots.txt', base), 'text/plain');
+	assert.equal(robots.status, 200);
+	assert.match(await robots.text(), /^Allow: \/retrieve\/\?$/m);
+	passed += 1;
+	console.log(JSON.stringify({ result: 'PASS', check: 'canonical retrieval discovery and crawler permission' }));
 
 	if (process.argv.includes('--sitemap')) {
 		async function locations(path) {

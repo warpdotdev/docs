@@ -18,6 +18,13 @@ export function getMarkdownPathFromHtmlPath(pathname) {
 	return `${normalizedPath}.md`;
 }
 
+const REDIRECT_ONLY_PATHS = new Set([
+	'/pricing',
+	'/contact',
+	'/developer',
+	'/developers',
+]);
+
 /**
  * @param {string} pathname
  */
@@ -25,8 +32,15 @@ export function isEligibleDocHtmlPath(pathname) {
 	const normalizedPath = normalizePathname(pathname);
 	if (normalizedPath === '/') return true;
 	if (normalizedPath.startsWith('/_astro/')) return false;
-	// API and agent endpoints are not doc HTML pages; never rewrite them to .md.
-	if (normalizedPath === '/retrieve' || normalizedPath === '/api' || normalizedPath.startsWith('/api/')) return false;
+	// API, agent, and redirect-only paths are not doc HTML pages; never rewrite them to .md.
+	if (
+		normalizedPath === '/retrieve' ||
+		normalizedPath === '/api' ||
+		normalizedPath.startsWith('/api/') ||
+		REDIRECT_ONLY_PATHS.has(normalizedPath)
+	) {
+		return false;
+	}
 	const lastSegment = normalizedPath.split('/').at(-1) ?? '';
 	return lastSegment.length > 0 && !lastSegment.includes('.');
 }

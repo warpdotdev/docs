@@ -43,6 +43,15 @@
       ]
     },
     {
+      "source": "/retrieve(/?)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/:directory(_astro|assets)/:path(.*)",
       "headers": [
         {
@@ -54,6 +63,26 @@
   ],
   "trailingSlash": true,
   "redirects": [
+    {
+      "source": "/pricing(/?)",
+      "destination": "https://www.warp.dev/pricing",
+      "statusCode": 308
+    },
+    {
+      "source": "/contact(/?)",
+      "destination": "https://www.warp.dev/contact",
+      "statusCode": 308
+    },
+    {
+      "source": "/factories/teams(/?)",
+      "destination": "/factories/teams-and-admin-controls/",
+      "statusCode": 308
+    },
+    {
+      "source": "/factories/teams.md",
+      "destination": "/factories/teams-and-admin-controls.md",
+      "statusCode": 308
+    },
     {
       "source": "/factories/factory-inbox(/?)",
       "destination": "/factories/factory-home/",
@@ -6292,6 +6321,16 @@
     {
       "source": "/community/warp-preview-and-alpha-program#key-warp-preview-features",
       "destination": "/support-and-community/community/warp-preview-and-alpha-program/",
+      "statusCode": 308
+    },
+    {
+      "source": "/developer(/?)",
+      "destination": "/factories/api-and-sdk/",
+      "statusCode": 308
+    },
+    {
+      "source": "/developers(/?)",
+      "destination": "/factories/api-and-sdk/",
       "statusCode": 308
     },
     {

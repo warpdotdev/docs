@@ -67,6 +67,12 @@ async function journey(path, accept) {
 		if (!location) {
 			const response = negotiate(request);
 			const rewritten = response.headers.get('x-middleware-rewrite');
+			assert.equal(response.headers.get('vary'), rewritten ? 'Accept' : (
+				// Existing HTML pages must declare the same cache variation.
+				accept === 'text/html' && negotiate(new Request(url, {
+					headers: { accept: 'text/markdown' },
+				})).headers.has('x-middleware-rewrite') ? 'Accept' : null
+			), `${url.pathname} (${accept}) Vary`);
 			if (rewritten) {
 				const target = new URL(rewritten);
 				assert.ok(!target.pathname.endsWith('/.md'), target.pathname);
