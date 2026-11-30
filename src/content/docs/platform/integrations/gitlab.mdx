@@ -14,7 +14,7 @@ Cloud agents work natively with repositories hosted on GitLab.com. Connect your 
 For self-managed GitLab instances, native connection isn't available yet. Instead, grant agents access using a personal access token and Warp-managed secrets, as described in [Self-managed GitLab instances](#self-managed-gitlab-instances).
 
 :::note
-To route GitLab activity into a factory — merge request events and bot mentions triggering work — see the [GitLab factory integration](/factories/integrations/gitlab/) instead. This page covers standalone cloud agent environments.
+To route GitLab activity into a factory — merge request events and bot mentions triggering work — see the [GitLab factory integration](/factories/integrations/gitlab/) instead. Use the steps below for standalone cloud agent environments.
 :::
 
 ---
@@ -27,9 +27,7 @@ To route GitLab activity into a factory — merge request events and bot mention
 
 At the start of each run, Warp clones the selected repositories and injects your GitLab token, so agents can fetch, push branches, and open merge requests without extra setup. Once configured, the environment works with any {VARS.WARP_AUTOMATION_PLATFORM} trigger—Slack, Linear, schedules, or the CLI.
 
-:::note
 Native GitLab environment creation is available in the {VARS.WEB_APP} only. The `--repo` flag on `oz environment create` accepts GitHub repositories; to script GitLab environments, use the web app or the setup-command approach below.
-:::
 
 ---
 
@@ -39,9 +37,7 @@ Native connection supports GitLab.com only. For a self-managed GitLab instance, 
 
 ### Step 1: Generate a personal access token
 
-:::note
 These steps generate a personal access token tied to your GitLab account. If your team prefers a shared bot user, [GitLab project access tokens](https://docs.gitlab.com/user/project/settings/project_access_tokens/) work the same way.
-:::
 
 1. Sign in to GitLab.
 2. Click your avatar in the top-right corner, then click **Edit profile**.
@@ -52,9 +48,7 @@ These steps generate a personal access token tied to your GitLab account. If you
 7. Click **Generate token**.
 8. Copy the token value immediately. GitLab will not show it again.
 
-:::note
 **read\_repository** is the minimum required scope to clone a repository. If a workflow requires the agent to push commits or open merge requests, you also need **write\_repository**.
-:::
 
 ### Step 2: Store the token as a Warp-managed secret
 
@@ -70,9 +64,7 @@ oz secret create --team GITLAB_TOKEN
 
 The value is stored and encrypted, and cannot be retrieved after creation.
 
-:::note
 Use `--team` to create a shared token available to all teammates and automated triggers (schedules, Slack, Linear). Use `--personal` if each team member should authenticate with their own GitLab token. Personal secrets work with all triggers and take precedence over a team secret of the same name when both exist.
-:::
 
 If you need to update a secret value, run:
 

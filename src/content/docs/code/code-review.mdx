@@ -30,9 +30,7 @@ Any uncommitted changes appear in the panel (or compare the changes on your bran
 To review agent-generated diffs, leave inline comments, batch your feedback, and have the agent apply all requested changes, see [Interactive Code Review](/agents/local-agents/interactive-code-review/).
 :::
 
-:::tip
 If the agent's changes are headed to a GitHub pull request, include a shared session or cloud run link in the PR so reviewers can inspect the prompt, plan, commands, logs, and validation behind the diff. See [Attach agent session context to GitHub PRs](/guides/agent-workflows/how-to-attach-agent-session-context-to-github-prs/).
-:::
 
 ## Opening the Code Review panel
 
@@ -157,7 +155,7 @@ In addition to reviewing and editing diffs directly in the Code Review pane, you
 <figcaption>The Code Review panel header.</figcaption>
 </figure>
 
-* Clicking the **expand button** (right-most button on the header) opens the file in a new editor tab, allowing you to see the full file beyond just the changed lines.
+* Clicking the **expand button** (right-most button on the header) opens the file in a new editor tab so you can inspect the full file beyond the changed lines.
   * This is useful when you need additional context around a diff, want to make broader edits, or prefer working in the full editor rather than inline.
 * Once opened, the file behaves like any other editor tab: you can scroll, edit, search, and save.
 * Any changes made in the editor automatically sync back into the Code Review pane, so the diff view always stays current.
@@ -194,6 +192,4 @@ The Code Review panel also lets you discard every uncommitted change on your bra
 
 Discarding changes will ask you to confirm, but still make sure you've saved or backed up anything you want to keep before using it.
 
-:::note
 Warp natively supports Git worktrees for Code Review and other features. See [Git worktrees](/code/git-worktrees/) for details.
-:::

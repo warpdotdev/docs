@@ -43,9 +43,7 @@ See the [Slash Commands reference](/agents/capabilities/slash-commands/) for the
 
 Retrieve Warp's logs by following the instructions for your platform below. Locate the log file and attach it to your GitHub issue or email.
 
-:::note
 Warp's logs and crash reports _**do not**_ contain any console input or output. See more on how we handle [Crash Reports and Telemetry](/support-and-community/privacy-and-security/privacy/#what-telemetry-data-does-warp-collect-and-why).
-:::
 
 <Tabs>
   <TabItem label="macOS">
@@ -159,9 +157,7 @@ files=$(find ~/Library/Logs/DiagnosticReports -name "*.ips" -exec grep -l "dev\.
 
 Attach the resulting `warp-crash-logs.zip` to your [bug report](/support-and-community/troubleshooting-and-support/sending-us-feedback/#sending-warp-feedback).
 
-:::note
 This command searches crash report files for Warp's bundle identifier, so it works across all Warp channels (Stable, Preview).
-:::
 
 ## Collecting debug info on Windows
 
@@ -226,13 +222,11 @@ Collect a sample using the steps for your platform and attach it to a new [GitHu
     curl --proto '=https' --tlsv1.2 -LsSf https://github.com/mstange/samply/releases/download/samply-v0.13.1/samply-installer.sh | sh
     ```
 
-    :::caution
     `samply` requires access to Linux perf events. If you get a permission error, run:
 
     ```bash
     echo '-1' | sudo tee /proc/sys/kernel/perf_event_paranoid
     ```
-    :::
 
     1. Start recording the Warp process:
 
@@ -243,7 +237,6 @@ Collect a sample using the steps for your platform and attach it to a new [GitHu
     2. Reproduce the issue that causes high CPU usage or unresponsiveness.
     3. Press `Ctrl+C` to stop recording. `samply` opens the profile in the Firefox Profiler in your browser. Click the upload icon in the top-right corner to generate a shareable link, then paste it into your GitHub issue.
 
-    :::note
     If you prefer not to install `samply`, you can use the built-in `perf` tool instead:
 
     ```bash
@@ -251,7 +244,6 @@ Collect a sample using the steps for your platform and attach it to a new [GitHu
     ```
 
     Attach the resulting `perf.data` file from your current directory to your GitHub issue.
-    :::
   </TabItem>
 </Tabs>
 

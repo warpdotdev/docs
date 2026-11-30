@@ -13,12 +13,10 @@ Codebase Context helps Agents understand your project by indexing your local cod
 
 Index a project and see the difference in agent responses in a few minutes.
 
-:::note
 **Don't have a project to try?** Clone a popular open-source repo to test out codebase indexing:
 ```bash
 git clone https://github.com/vercel/next.js.git && cd next.js
 ```
-:::
 
 1. **Open a project folder in Warp.** Navigate to a Git repository using `cd` or open a folder from the file tree. Warp automatically detects the Git repo and begins indexing.
 2. **Verify indexing status.** In Warp, go to **Settings** > **Code** > **Indexing and projects** and check the status under "Initialized / indexed folders." Once the status shows **Synced**, your codebase is ready.
@@ -38,9 +36,7 @@ When you open a directory in Warp, we check if it is part of a Git repository. I
 Code indexed with Codebase Context is never stored on our servers. Codebase Context works with both local agent sessions and [cloud agent runs](/platform/). Without Codebase Context enabled, agents will still be able use terminal commands (i.e. `grep`, `sed`) to navigate your code.
 :::
 
-:::note
 Codebase Context works in SSH sessions when [Warp's SSH extension](/terminal/warpify/ssh/) is installed on the remote host — the remote repository is indexed directly on the remote machine. WSL sessions are not yet supported ([GitHub #6744](https://github.com/warpdotdev/Warp/issues/6744)).
-:::
 
 <figure>
 ![Codebase indexing settings in Warp. Easily track sync status and manage which folders are indexed for AI-powered context and suggestions.](../../../../assets/agent-platform/codebase-context-main.png)
@@ -62,9 +58,7 @@ Codebase Context works in SSH sessions when [Warp's SSH extension](/terminal/war
 
 For large projects, indexing may take a few minutes. Agents will not use Codebase Context until indexing is complete, but **agentic coding features remain fully available in the meantime**.
 
-:::note
 You can view and manage your indexed codebases in **Settings** > **Code** > **Indexing and projects** under "Initialized / indexed folders". You can also choose whether to automatically index new folders as you navigate them.
-:::
 
 <VideoEmbed url="https://youtu.be/11rz9OYQ8Hg" title="Codebase Context indexing settings demo" />
 
@@ -86,9 +80,7 @@ When viewing indexed codebases in Warp under **Settings** > **Code** > **Indexin
 
 Warp automatically triggers a codebase sync initially and periodically, when you click on the sync 🔄 button in **Settings** > **Code** > **Indexing and projects**, or when you start a new Agent conversation. However, if many files have changed or the network is slow, the sync may not complete before the Agent tries to access context.
 
-:::note
 In large projects (e.g. after a branch switch), there may be a short delay where the Agent references stale or outdated files.
-:::
 
 ### File and codebase limits
 

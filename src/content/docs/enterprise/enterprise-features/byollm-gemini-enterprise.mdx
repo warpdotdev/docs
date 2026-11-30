@@ -11,9 +11,7 @@ Warp's **Gemini Enterprise** BYOLLM integration routes agent inference through y
 
 Gemini Enterprise is one of the providers supported by [Bring Your Own LLM (BYOLLM)](/enterprise/enterprise-features/bring-your-own-llm/). For AWS-based routing, see the [AWS Bedrock BYOLLM setup](/enterprise/enterprise-features/byollm-aws-bedrock/).
 
-:::note
 Gemini Enterprise BYOLLM is only available on Warp's Enterprise plan. [Contact sales](https://www.warp.dev/contact-sales) to learn more.
-:::
 
 :::caution
 Gemini Enterprise BYOLLM currently applies to **interactive agent requests** in the Warp app. [Cloud agent](/platform/) runs don't route through Gemini Enterprise yet; cloud agent support is available today with [AWS Bedrock BYOLLM](/enterprise/enterprise-features/byollm-aws-bedrock/#enabling-byollm-for-cloud-agents).
@@ -115,7 +113,7 @@ Continue in the **Add a provider to pool** step:
 1. For **Select a provider**, choose **OpenID Connect (OIDC)**.
 2. For **Provider name**, enter your `PROVIDER_ID` value.
 3. For **Issuer (URL)**, enter `https://app.warp.dev`.
-4. Leave **Audience** set to **Default audience**, then click **Continue**.
+4. Leave "Audience" set to **Default audience**, then click **Continue**.
 
 The default audience requires Warp's OIDC token to name this provider in its `aud` claim, which takes this canonical form:
 
@@ -174,7 +172,7 @@ The principal set now appears in the project's IAM policy with both roles attach
 
 1. In the Google Cloud console, go to **IAM & Admin** > **Service Accounts**, then click **Create service account**.
 2. Enter a name for the account, such as `warp-byollm-sa`, then click **Create and continue**.
-3. Grant the service account the **Vertex AI User** (`roles/aiplatform.user`) and **Service Usage Consumer** (`roles/serviceusage.serviceUsageConsumer`) roles on your project, then click **Done**.
+3. Grant the service account the Vertex AI User (`roles/aiplatform.user`) and Service Usage Consumer (`roles/serviceusage.serviceUsageConsumer`) roles on your project, then click **Done**.
 4. Select the service account, open the **Principals with access** tab, then click **Grant access**.
 5. For **New principals**, enter your team's principal set:
 
@@ -363,7 +361,7 @@ For Warp-managed inference, review the [provider retention policy and model exce
 
 However, when using Gemini Enterprise:
 
-* **Your** Google Cloud project settings determine data retention policies.
+* Your Google Cloud project settings determine data retention policies.
 * Warp cannot enforce ZDR for requests routed through your infrastructure.
 * Review Vertex AI's data governance settings for your project to control retention.
 
@@ -395,7 +393,7 @@ However, when using Gemini Enterprise:
 
 ### How is this different from BYOK with a Google API key?
 
-**BYOK** routes requests to the Gemini Developer API using a personal API key stored on each member's device. **Gemini Enterprise BYOLLM** routes requests to Vertex AI in your organization's GCP project using short-lived federated credentials, configured centrally by an admin, with your project's IAM, quota, and billing. See [Bring Your Own API Key](/agents/inference/bring-your-own-api-key/) for the self-serve option.
+BYOK routes requests to the Gemini Developer API using a personal API key stored on each member's device. Gemini Enterprise BYOLLM routes requests to Vertex AI in your organization's GCP project using short-lived federated credentials, configured centrally by an admin, with your project's IAM, quota, and billing. See [Bring Your Own API Key](/agents/inference/bring-your-own-api-key/) for the self-serve option.
 
 ### Do members need the gcloud CLI installed?
 
