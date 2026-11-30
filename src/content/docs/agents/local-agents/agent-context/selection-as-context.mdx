@@ -17,7 +17,7 @@ When you have Warp’s [native code editor](/code/code-editor/) open beside a re
 
 This makes it easy to highlight just the lines you want the Agent to analyze or modify.
 
-<figure>
+<figure style={{ maxWidth: "563px" }}>
 ![Selecting a function and attaching it as context from Warp's native code editor.](../../../../../assets/agent-platform/selection-as-context.png)
 <figcaption>Selecting code as agent context.</figcaption>
 </figure>
@@ -28,13 +28,17 @@ You can also directly attach context from the [Code Review panel](/code/code-rev
 
 1. Hover over any **diff hunk** to reveal the option to attach it as context.
 
+<figure style={{ maxWidth: "300px" }}>
 ![On-hover option to attach diff as context into the prompt.](../../../../../assets/agent-platform/Add-diff-as-context.png)
+</figure>
 
 2. Attaching a diff will automatically insert the relevant file path and changed lines into your prompt.
 
 This helps the Agent understand exactly what has been modified, making it easier to request explanations, feedback, or follow-up edits.
 
+<figure style={{ maxWidth: "375px" }}>
 ![Code Review panel with diffs for review.](../../../../../assets/agent-platform/git-diff-full-view.png)
+</figure>
 
 ### Attaching code to a third-party agent session
 

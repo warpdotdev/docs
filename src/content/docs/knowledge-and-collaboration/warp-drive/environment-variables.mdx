@@ -23,7 +23,9 @@ You can create new environment variables through:
 
 Any of these entry points will open the environment variables editor where you can name and describe your environment variables.
 
+<figure style={{ maxWidth: "563px" }}>
 ![Environment variable editor in Warp Drive showing fields for name and description.](../../../../assets/terminal/env-var-create.png)
+</figure>
 
 ## Managing individual environment variables
 
@@ -33,11 +35,15 @@ Warp supports two types of environment variables: static variables and dynamic v
 
 Static variables are similar to .env files. You create the variables by entering raw strings of text. Each variable has a variable name and a corresponding value.
 
+<figure style={{ maxWidth: "563px" }}>
 ![Saving a static environment variable with name and value pairs.](../../../../assets/terminal/env-var-static-variable-save.png)
+</figure>
 
 After you save the environment variable, you can click it to load it into your terminal session.
 
+<figure style={{ maxWidth: "563px" }}>
 ![Loading a saved static environment variable into the current terminal session.](../../../../assets/terminal/env-var-static-variable-load.png)
+</figure>
 
 When you use static variables, Warp stores them securely in Warp Drive.\
 \
@@ -61,7 +67,9 @@ To create a new dynamic variable:
 2. Use the key icon to reveal the dynamic variable menu.
 3. Select an integrated password manager or "Command" to write your own custom integration.
 
+<figure style={{ maxWidth: "563px" }}>
 ![Opening the dynamic environment variable menu via the key icon in the editor.](../../../../assets/terminal/env-var-dynamic-variables.png)
+</figure>
 
 #### Integrated password managers
 
@@ -72,7 +80,9 @@ Before you get started, ensure you have the CLI installed for your tool of choic
 
 Then, you can click the key icon and select your manager from the dropdown menu.
 
+<figure style={{ maxWidth: "563px" }}>
 ![Selecting an integrated password manager from the dynamic variable dropdown.](../../../../assets/terminal/env-var-password-mgrs.png)
+</figure>
 
 The CLI will require you to authenticate and then provide you with a list of available secrets.
 
@@ -106,9 +116,13 @@ First, click your environment variable from Warp Drive or the Command Palette.
 
 Then, review the confirmation block. If your environment variables are correct, hit enter to load them into your session.
 
+<figure style={{ maxWidth: "563px" }}>
 ![Confirmation block prompting to load environment variables into the current session.](../../../../assets/terminal/env-var-load-to-input-1.png)
+</figure>
 
+<figure style={{ maxWidth: "563px" }}>
 ![Environment variables successfully loaded into the current terminal session.](../../../../assets/terminal/env-var-load-in-session.png)
+</figure>
 
 These environment variables will now be present for the remainder of your session.
 
