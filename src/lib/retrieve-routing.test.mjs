@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import retrieveRouting from './retrieve-routing.js';
 import { handleRetrieveGet, handleRetrieveOptions } from './kapa-agent-retrieval.js';
 
-for (const method of ['GET', 'OPTIONS']) {
+for (const method of ['GET', 'HEAD', 'OPTIONS']) {
 	test(`${method} rewrites the old retrieval URL internally and preserves its query`, () => {
 		const request = new Request('https://docs.warp.dev/retrieve?q=&utm_source=test', {
 			method,
@@ -42,7 +42,7 @@ test('leaves canonical URLs, other paths, and unsupported methods unchanged', ()
 		assert.equal(response.headers.get('x-middleware-next'), '1', path);
 		assert.equal(response.headers.get('x-middleware-rewrite'), null, path);
 	}
-	for (const method of ['POST', 'PUT', 'DELETE', 'HEAD']) {
+	for (const method of ['POST', 'PUT', 'DELETE']) {
 		const response = retrieveRouting(new Request('https://docs.warp.dev/retrieve', { method }));
 		assert.equal(response.headers.get('x-middleware-rewrite'), null, method);
 	}

@@ -6,7 +6,7 @@
  */
 export default function retrieveRouting(request) {
 	const url = new URL(request.url);
-	if (url.pathname !== '/retrieve' || !['GET', 'OPTIONS'].includes(request.method)) {
+	if (url.pathname !== '/retrieve' || !['GET', 'HEAD', 'OPTIONS'].includes(request.method)) {
 		return new Response(null, { headers: { 'x-middleware-next': '1' } });
 	}
 	url.pathname = '/retrieve/';

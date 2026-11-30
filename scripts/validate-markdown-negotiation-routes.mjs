@@ -120,14 +120,14 @@ assert.ok(retrievalIndex >= 0 && retrievalIndex < index, 'retrieval rewrite must
 assert.ok(Math.max(...trackingIndexes) < retrievalIndex, 'keep tracking cleanup before retrieval routing');
 const retrievalRoute = config.routes[retrievalIndex];
 assert.equal(retrievalRoute.src, '^/retrieve$');
-assert.deepEqual(retrievalRoute.methods, ['GET', 'OPTIONS']);
+assert.deepEqual(retrievalRoute.methods, ['GET', 'HEAD', 'OPTIONS']);
 assert.equal(retrievalRoute.continue, true);
 const { default: routeRetrieval } = await import(new URL('functions/retrieve-routing.func/index.js', output));
 const retrievalConfig = JSON.parse(await readFile(new URL('functions/retrieve-routing.func/.vc-config.json', output), 'utf8'));
 assert.equal(retrievalConfig.runtime, 'edge');
 
 for (const path of ['/retrieve?q=&utm_source=test', '/retrieve/?q=&utm_source=test']) {
-	for (const method of ['GET', 'OPTIONS']) {
+	for (const method of ['GET', 'HEAD', 'OPTIONS']) {
 		const request = new Request(`https://docs.warp.dev${path}`, {
 			method,
 			headers: { origin: 'https://example.com' },
@@ -148,4 +148,4 @@ for (const path of ['/retrieve?q=&utm_source=test', '/retrieve/?q=&utm_source=te
 		assert.equal(handled.headers.get('access-control-allow-origin'), '*');
 	}
 }
-console.log('retrieval routing: both URL forms preserve CORS-enabled GET/OPTIONS without external redirects (4 modeled journeys)');
+console.log('retrieval routing: both URL forms preserve CORS-enabled GET/HEAD/OPTIONS without external redirects (6 modeled journeys)');

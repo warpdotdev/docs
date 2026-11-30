@@ -81,7 +81,7 @@ config.routes.unshift({
 });
 config.routes.unshift({
 	src: '^/retrieve$',
-	methods: ['GET', 'OPTIONS'],
+	methods: ['GET', 'HEAD', 'OPTIONS'],
 	middlewarePath: 'retrieve-routing',
 	continue: true,
 });

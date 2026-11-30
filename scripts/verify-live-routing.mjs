@@ -1,5 +1,5 @@
 // Usage: node scripts/verify-live-routing.mjs https://PREVIEW_HOST [--sitemap]
-// GET/OPTIONS only, sequential, 150 ms between requests; 429 stops verification as incomplete.
+// GET/HEAD/OPTIONS only, sequential, 150 ms between requests; 429 stops verification as incomplete.
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
 import { routingJourneys } from './routing-journeys.mjs';
@@ -78,7 +78,7 @@ try {
 	// Missing q is a deterministic JSON validation response, without querying
 	// the retrieval backend or depending on its credentials.
 	for (const path of ['/retrieve?q=', '/retrieve/?q=']) {
-		for (const method of ['GET', 'OPTIONS']) {
+		for (const method of ['GET', 'HEAD', 'OPTIONS']) {
 			const response = await get(new URL(path, base), 'application/json', {
 				method,
 				headers: {
@@ -97,7 +97,7 @@ try {
 			assert.equal(headers.get('access-control-allow-origin'), '*');
 			assert.equal(headers.get('access-control-allow-methods'), 'GET, OPTIONS');
 			assert.equal(headers.get('access-control-allow-headers'), 'Content-Type');
-			if (method === 'GET') assert.equal(headers.get('content-type')?.split(';')[0], 'application/json');
+			if (method !== 'OPTIONS') assert.equal(headers.get('content-type')?.split(';')[0], 'application/json');
 			passed += 1;
 			console.log(JSON.stringify({ result: 'PASS', request: path, method, status, cors: true, hops: 0 }));
 		}
