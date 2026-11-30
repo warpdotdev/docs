@@ -1114,7 +1114,7 @@ def load_glossary_terms() -> set:
 
 
 _UI_LABEL_BEFORE_RE = re.compile(
-    r"(?:click(?:s|ed|ing)?|select(?:s|ed|ing)?|toggle(?:s|d|ing)?(?:\s+(?:on|off))?|enable(?:s|d|ing)?|disable(?:s|d|ing)?|choos(?:e|es|ing)|chose|check(?:s|ed|ing)?|uncheck(?:s|ed|ing)?|expand(?:s|ed|ing)?|collapse(?:s|d|ing)?|open(?:s|ed|ing)?|close(?:s|d|ing)?|tap(?:s|ped|ping)?|press(?:es|ed|ing)?|hit(?:s|ting)?|use(?:s|d)?|using|visit(?:s|ed|ing)?|navigate\s+to|go\s+to|under|from|in|on|via|into|next\s+to|with|then|or|and|offer(?:s|ed|ing)?|including|compare|between|labeled|called|named|titled|marked|shows?|displays?|appears?\s+as|reads?|set\s+to|change\s+to|turn(?:s|ed|ing)?\s+(?:on|off))\s*(?:the\s+|a\s+|an\s+|your\s+)?[\"'(\[]?\s*$",
+    r"\b(?:click(?:s|ed|ing)?|select(?:s|ed|ing)?|toggl(?:e|es|ed|ing)(?:\s+(?:on|off))?|enable(?:s|d|ing)?|disable(?:s|d|ing)?|choos(?:e|es|ing)|chose|check(?:s|ed|ing)?|uncheck(?:s|ed|ing)?|expand(?:s|ed|ing)?|collapse(?:s|d|ing)?|open(?:s|ed|ing)?|close(?:s|d|ing)?|tap(?:s|ped|ping)?|press(?:es|ed|ing)?|hit(?:s|ting)?|use(?:s|d)?|using|visit(?:s|ed|ing)?|navigate\s+to|go\s+to|under|from|in|on|via|into|next\s+to|with|then|or|and|offer(?:s|ed|ing)?|including|compare|between|labeled|called|named|titled|marked|shows?|displays?|appears?\s+as|reads?|set\s+to|change\s+to|turn(?:s|ed|ing)?\s+(?:on|off))\s*(?:the\s+|a\s+|an\s+|your\s+)?[\"'(\[]?\s*$",
     re.IGNORECASE,
 )
 _UI_LABEL_AFTER_RE = re.compile(
@@ -1165,13 +1165,17 @@ def check_unrecognized_terms(lines: List[str], filepath: str, glossary: set) -> 
         if re.match(r"^\*\*[^*]+\*\*\\?$", stripped):
             continue
 
-        # Skip list-format definitions and standalone bold list items
-        # e.g., "- **Term** — definition", "* **Term** - definition",
-        # "1. **Term** (note) - ...", or "* **Term**"
-        if re.match(r"^\s*(?:[-*+]|\d+\.)\s+\*\*[^*]+\*\*(?:\s*(?:$|[-—–:(]))", line):
-            continue
+        # Identify list-format definition lead so only the leading bold term
+        # is skipped, while any subsequent bold terms on the same line are still checked.
+        list_lead = re.match(
+            r"^(\s*(?:[-*+]|\d+\.)\s+)(\*\*[^*]+\*\*)(?:\s*(?:$|[-—–:(_*]))",
+            line,
+        )
+        list_lead_span = list_lead.span(2) if list_lead else None
 
         for m in bold_pattern.finditer(line):
+            if list_lead_span and m.span() == list_lead_span:
+                continue
             term = m.group(1).strip()
 
             # --- Strict filters to only catch product/feature names ---

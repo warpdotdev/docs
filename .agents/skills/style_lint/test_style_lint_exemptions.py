@@ -143,6 +143,22 @@ class UnrecognizedTermTests(unittest.TestCase):
         self.assertEqual(len(issues), 1)
         self.assertEqual(issues[0].check, "unrecognized-term")
 
+    def test_suffix_collisions_do_not_bypass_check(self):
+        for line in (
+            "The integration **Mystery Feature** helps.",
+            "This extension **Mystery Feature** works locally.",
+        ):
+            with self.subTest(line=line):
+                issues = style_lint.check_unrecognized_terms([line], "test.mdx", self.glossary)
+                self.assertEqual(len(issues), 1)
+                self.assertIn("Mystery Feature", issues[0].message)
+
+    def test_list_lead_exemption_still_checks_rest_of_line(self):
+        line = "* **Known feature** - Try **Mystery Feature** today."
+        issues = style_lint.check_unrecognized_terms([line], "test.mdx", self.glossary)
+        self.assertEqual(len(issues), 1)
+        self.assertIn("Mystery Feature", issues[0].message)
+
 
 if __name__ == "__main__":
     unittest.main()
