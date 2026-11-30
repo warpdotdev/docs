@@ -81,6 +81,24 @@ test('discovery manifests do not use retired Oz wording or URLs', async () => {
 	assert.doesNotMatch(serialized, /\/oz(?:[/#?"]|$)/i);
 });
 
+test('company entry points redirect to www.warp.dev without stale /about', async () => {
+	const { redirects } = await readJson('vercel.json');
+	for (const [source, destination] of [
+		['/pricing(/?)', 'https://www.warp.dev/pricing'],
+		['/contact(/?)', 'https://www.warp.dev/contact'],
+	]) {
+		const rule = redirects.find((entry) => entry.source === source);
+		assert.ok(rule, `missing redirect for ${source}`);
+		assert.equal(rule.destination, destination);
+		assert.equal(rule.statusCode, 308);
+	}
+	assert.equal(
+		redirects.some((entry) => /^\/about(\(\/\?\))?$/.test(entry.source)),
+		false,
+		'/about should not redirect to the outdated warp.dev/about page',
+	);
+});
+
 test('developer portal entry points resolve to the API and SDK overview', async () => {
 	const { redirects } = await readJson('vercel.json');
 	for (const source of ['/developer(/?)', '/developers(/?)']) {
