@@ -211,7 +211,7 @@ If you are migrating to Warp from another terminal, editor, or AI coding tool, s
 
 ### Set up your Warp default shell
 
-Warp tries to load your login shell by default. Currently, Warp supports bash, fish, zsh, and PowerShell (pwsh). If your login shell is set to something else (for example, Nushell) Warp will load zsh by default.
+Warp tries to load your login shell by default. Currently, Warp supports bash, fish, zsh, and PowerShell (pwsh). If your login shell is unsupported (for example, Nushell), Warp falls back in order to `zsh` → `bash` → `fish` on macOS and Linux, and to PowerShell 7 (`pwsh`) → PowerShell 5 → WSL on Windows.
 
 Zsh is the default login and interactive shell on macOS (starting with macOS Catalina in 2019), replacing the bash shell. For most Linux distributions, the default shell is bash.
 
