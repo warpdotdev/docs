@@ -992,8 +992,20 @@ def authority_record(
     path: str,
     source_commit: str,
     evidence_hash: str,
+    quote: str | None = None,
+    line_start: int | None = None,
+    line_end: int | None = None,
 ) -> dict[str, Any]:
-    record = {
+    source_ref: dict[str, Any] = {
+        "repository": repository,
+        "path": path,
+        "commit": source_commit,
+    }
+    if line_start is not None:
+        source_ref["line_start"] = int(line_start)
+    if line_end is not None:
+        source_ref["line_end"] = int(line_end)
+    record: dict[str, Any] = {
         "topic": canonical_key(topic),
         "entity": canonical_key(entity),
         "predicate": canonical_key(predicate),
@@ -1002,13 +1014,11 @@ def authority_record(
         "source_class": source_class,
         "visibility": visibility,
         "release_scope": release_scope,
-        "source_ref": {
-            "repository": repository,
-            "path": path,
-            "commit": source_commit,
-        },
+        "source_ref": source_ref,
         "evidence_hash": evidence_hash,
     }
+    if quote is not None:
+        record["quote"] = quote
     record["authority_id"] = sha256_json(record)
     return record
 
@@ -1129,6 +1139,13 @@ def _normalize_shortcut_combo(text: str) -> str:
 
 def _authority_as_public_claim(record: dict[str, Any]) -> dict[str, Any]:
     ref = record["source_ref"]
+    quote = record.get("quote")
+    line_start = ref.get("line_start")
+    line_end = ref.get("line_end")
+    if not quote or line_start is None or line_end is None:
+        raise AuditError(
+            f"Public authority record for {record['entity']} is missing exact source quote or line range"
+        )
     return normalize_claim({
         "category": record["topic"],
         "topic": record["topic"],
@@ -1137,7 +1154,7 @@ def _authority_as_public_claim(record: dict[str, Any]) -> dict[str, Any]:
         "value": copy.deepcopy(record["value"]),
         "qualifiers": copy.deepcopy(record["qualifiers"]),
         "polarity": "affirmative",
-        "quote": f"{record['entity']} = {record['value']['normalized']}",
+        "quote": quote,
         "source_class": record["source_class"],
         "source": {
             "repository": ref["repository"],
@@ -1145,8 +1162,8 @@ def _authority_as_public_claim(record: dict[str, Any]) -> dict[str, Any]:
             "route": f"source://{ref['repository']}/{ref['path']}",
             "heading": record["topic"],
             "heading_anchor": stable_heading_anchor(record["topic"]),
-            "line_start": 1,
-            "line_end": 1,
+            "line_start": int(line_start),
+            "line_end": int(line_end),
             "content_sha256": record["evidence_hash"],
             "visibility": record["visibility"],
         },
@@ -1158,9 +1175,16 @@ def deterministic_source_vs_docs_candidates(
     pages: list[str],
     authority_records: list[dict[str, Any]],
     authority_rules: dict[str, Any],
+    repository_roots: dict[str, Path],
 ) -> list[dict[str, Any]]:
     """Compare full-corpus public docs directly against public source authorities without LLM calls."""
-    public_records = [r for r in authority_records if r.get("visibility") == "public"]
+    public_records = [
+        r for r in authority_records
+        if r.get("visibility") == "public"
+        and r.get("quote")
+        and r.get("source_ref", {}).get("line_start") is not None
+        and r.get("source_ref", {}).get("line_end") is not None
+    ]
     settings_by_path: dict[str, dict[str, Any]] = {}
     settings_by_leaf: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for rec in public_records:
@@ -1188,6 +1212,8 @@ def deterministic_source_vs_docs_candidates(
     def _emit_pair(auth_rec: dict[str, Any], docs_claim: dict[str, Any]) -> None:
         left = _authority_as_public_claim(auth_rec)
         right = normalize_claim(docs_claim)
+        validate_claim_quote(left, repository_roots)
+        validate_claim_quote(right, repository_roots)
         cid = candidate_identity(left, right)
         if cid in seen_ids:
             return
@@ -1360,6 +1386,12 @@ def parse_settings_defaults(warp_repo: Path) -> list[dict[str, Any]]:
             default_match = re.search(r"\bdefault\s*:\s*([^,\n]+)", block)
             if not default_match:
                 continue
+            toml_match = re.search(r'toml_path\s*:\s*"([^"]+)"', block)
+            span_start = m.start(1) + min(default_match.start(), toml_match.start() if toml_match else default_match.start())
+            span_end = m.start(1) + max(default_match.end(), toml_match.end() if toml_match else default_match.end())
+            line_start = text[:span_start].count("\n") + 1
+            line_end = text[:span_end].count("\n") + 1
+            excerpt = text[span_start:span_end]
             raw_default = default_match.group(1).strip()
             if raw_default == "true":
                 val_type, norm = "boolean", True
@@ -1377,6 +1409,9 @@ def parse_settings_defaults(warp_repo: Path) -> list[dict[str, Any]]:
                 "value": {"type": val_type, "normalized": norm},
                 "path": rel_path,
                 "evidence_hash": file_hash,
+                "quote": excerpt,
+                "line_start": line_start,
+                "line_end": line_end,
             })
     return results
 
@@ -1407,10 +1442,15 @@ def parse_static_slash_commands(warp_repo: Path) -> tuple[list[dict[str, Any]], 
             if not cmd_name or cmd_name in seen_cmds:
                 continue
             seen_cmds.add(cmd_name)
+            abs_start = m.start(1) + name_m.start()
+            abs_end = m.start(1) + name_m.end()
             slash_commands.append({
                 "name": cmd_name,
                 "path": rel_path,
                 "evidence_hash": file_hash,
+                "quote": name_m.group(0),
+                "line_start": text[:abs_start].count("\n") + 1,
+                "line_end": text[:abs_end].count("\n") + 1,
             })
 
     if bindings_file.exists():
@@ -1424,12 +1464,18 @@ def parse_static_slash_commands(warp_repo: Path) -> tuple[list[dict[str, Any]], 
         )
         for m in per_platform_re.finditer(text):
             cmd_name, mac_key, win_lin_key = m.group(1), m.group(2), m.group(3)
+            line_start = text[:m.start()].count("\n") + 1
+            line_end = text[:m.end()].count("\n") + 1
+            excerpt = m.group(0)
             shortcuts.append({
                 "command": cmd_name,
                 "keystroke": mac_key,
                 "operating_systems": ["macos"],
                 "path": rel_path,
                 "evidence_hash": file_hash,
+                "quote": excerpt,
+                "line_start": line_start,
+                "line_end": line_end,
             })
             shortcuts.append({
                 "command": cmd_name,
@@ -1437,6 +1483,9 @@ def parse_static_slash_commands(warp_repo: Path) -> tuple[list[dict[str, Any]], 
                 "operating_systems": ["windows", "linux"],
                 "path": rel_path,
                 "evidence_hash": file_hash,
+                "quote": excerpt,
+                "line_start": line_start,
+                "line_end": line_end,
             })
         single_re = re.compile(r'"(/[^"]+)"\s*=>\s*DefaultSlashCommandBinding::Single\(\s*"([^"]+)"\s*\)')
         for m in single_re.finditer(text):
@@ -1446,6 +1495,9 @@ def parse_static_slash_commands(warp_repo: Path) -> tuple[list[dict[str, Any]], 
                 "operating_systems": ["macos", "windows", "linux"],
                 "path": rel_path,
                 "evidence_hash": file_hash,
+                "quote": m.group(0),
+                "line_start": text[:m.start()].count("\n") + 1,
+                "line_end": text[:m.end()].count("\n") + 1,
             })
 
     return slash_commands, shortcuts
@@ -1661,6 +1713,9 @@ def authority_adapters(
             path=item["path"],
             source_commit=refs["warp"]["commit"],
             evidence_hash=item["evidence_hash"],
+            quote=item["quote"],
+            line_start=item["line_start"],
+            line_end=item["line_end"],
         ))
     static_slash_commands, slash_shortcuts = parse_static_slash_commands(warp_repo)
     for item in static_slash_commands:
@@ -1677,6 +1732,9 @@ def authority_adapters(
             path=item["path"],
             source_commit=refs["warp"]["commit"],
             evidence_hash=item["evidence_hash"],
+            quote=item["quote"],
+            line_start=item["line_start"],
+            line_end=item["line_end"],
         ))
     for item in slash_shortcuts:
         authority_records.append(authority_record(
@@ -1692,6 +1750,9 @@ def authority_adapters(
             path=item["path"],
             source_commit=refs["warp"]["commit"],
             evidence_hash=item["evidence_hash"],
+            quote=item["quote"],
+            line_start=item["line_start"],
+            line_end=item["line_end"],
         ))
     openapi_query_params = parse_openapi_query_parameters(public_text)
     for item in openapi_query_params:
@@ -2244,6 +2305,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
                 full_corpus_pages,
                 authority_records,
                 rules,
+                roots,
             )
             existing_cids = {c["candidate_id"] for c in candidates}
             for cand in det_candidates:

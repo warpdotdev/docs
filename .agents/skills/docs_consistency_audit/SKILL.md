@@ -212,7 +212,10 @@ The script compares only claims with the same `topic + entity + predicate`. It s
 blocks by incompatible qualifiers and centers large blocks on the highest compatible
 authority. Run exact typed detectors before model adjudication.
 
-Run a comparison prepass with the same `run` arguments shown in step 7, plus
+Run a comparison prepass with the same `run` arguments shown in step 7 (including both
+`--repository-root warpdotdev/docs=/workspace/docs` and
+`--repository-root warpdotdev/warp=/workspace/warp` so source-backed deterministic
+candidates validate and adjudicate against the public `warp` checkout), plus
 `--no-state-write` and
 `--candidate-output /tmp/docs-consistency-candidates.json`. Review every candidate,
 including exact typed mismatches, with the model and the context below. Exact comparison
@@ -273,6 +276,7 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py run \
   --claims /tmp/docs-consistency-claims.json \
   --inventory /tmp/docs-consistency-inventory.json \
   --repository-root warpdotdev/docs=/workspace/docs \
+  --repository-root warpdotdev/warp=/workspace/warp \
   --authorities /tmp/docs-consistency-authorities.json \
   --redirects /workspace/docs/vercel.json \
   --state-dir /tmp/docs-consistency-state \

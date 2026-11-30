@@ -1585,6 +1585,96 @@ class TestFalconerAuditHardening(unittest.TestCase):
             subprocess.run(["git", "-C", str(docs_repo), "add", "."], check=True)
             subprocess.run(["git", "-C", str(docs_repo), "commit", "-m", "init"], check=True, capture_output=True)
 
+            # Real temporary warp source repo parsed by the actual adapters
+            warp_repo = root / "warp"
+            (warp_repo / "app/src/settings").mkdir(parents=True)
+            (warp_repo / "app/src/settings/privacy.rs").write_text(
+                'define_settings_group!(WarpDrivePrivacySettings, settings: [\n'
+                '    is_cloud_conversation_storage_enabled: IsCloudConversationStorageEnabled {\n'
+                '        type: bool,\n'
+                '        default: true,\n'
+                '        private: false,\n'
+                '        toml_path: "agents.cloud_conversation_storage_enabled",\n'
+                '    },\n'
+                ']);\n'
+            )
+            sc_dir = warp_repo / "app/src/search/slash_command_menu/static_commands"
+            sc_dir.mkdir(parents=True)
+            (sc_dir / "commands.rs").write_text(
+                'pub const FORK_FROM: StaticCommand = StaticCommand {\n'
+                '    name: "/fork-from",\n'
+                '};\n'
+            )
+            (sc_dir / "bindings.rs").write_text(
+                'pub fn default_binding_for_command(name: &\'static str) {\n'
+                '    match name {\n'
+                '        "/conversations" => DefaultSlashCommandBinding::PerPlatform(PerPlatformKeystroke {\n'
+                '            mac: "cmd-y",\n'
+                '            linux_and_windows: "ctrl-shift-Y",\n'
+                '        }),\n'
+                '        _ => DefaultSlashCommandBinding::None,\n'
+                '    }\n'
+                '}\n'
+            )
+
+            settings_defaults = audit.parse_settings_defaults(warp_repo)
+            slash_cmds, slash_shortcuts = audit.parse_static_slash_commands(warp_repo)
+            records = []
+            for item in settings_defaults:
+                records.append(audit.authority_record(
+                    topic="settings-default",
+                    entity=item["toml_path"],
+                    predicate="default-value",
+                    value=item["value"],
+                    qualifiers={"release_statuses": ["ga"]},
+                    source_class="public-source-derived",
+                    visibility="public",
+                    release_scope="public-ga",
+                    repository="warpdotdev/warp",
+                    path=item["path"],
+                    source_commit="warp123",
+                    evidence_hash=item["evidence_hash"],
+                    quote=item["quote"],
+                    line_start=item["line_start"],
+                    line_end=item["line_end"],
+                ))
+            for item in slash_cmds:
+                records.append(audit.authority_record(
+                    topic="slash-command",
+                    entity=item["name"],
+                    predicate="defined",
+                    value={"type": "boolean", "normalized": True},
+                    qualifiers={"release_statuses": ["ga"]},
+                    source_class="public-source-derived",
+                    visibility="public",
+                    release_scope="public-ga",
+                    repository="warpdotdev/warp",
+                    path=item["path"],
+                    source_commit="warp123",
+                    evidence_hash=item["evidence_hash"],
+                    quote=item["quote"],
+                    line_start=item["line_start"],
+                    line_end=item["line_end"],
+                ))
+            for item in slash_shortcuts:
+                records.append(audit.authority_record(
+                    topic="keyboard-shortcut",
+                    entity=item["command"],
+                    predicate="default-shortcut",
+                    value={"type": "free-text", "normalized": item["keystroke"]},
+                    qualifiers={"operating_systems": item["operating_systems"]},
+                    source_class="public-source-derived",
+                    visibility="public",
+                    release_scope="public-ga",
+                    repository="warpdotdev/warp",
+                    path=item["path"],
+                    source_commit="warp123",
+                    evidence_hash=item["evidence_hash"],
+                    quote=item["quote"],
+                    line_start=item["line_start"],
+                    line_end=item["line_end"],
+                ))
+
             inv_path = root / "inv.json"
             self.assertEqual(audit.main([
                 "inventory", "--docs-repo", str(docs_repo),
@@ -1594,54 +1684,8 @@ class TestFalconerAuditHardening(unittest.TestCase):
             self.assertEqual(inv["extraction_plan"]["selected_pages"], ["src/content/docs/a.mdx"])
             self.assertEqual(len(inv["extraction_plan"]["backlog_pages"]), 3)
 
-            authorities = {
-                "authority_records": [
-                    audit.authority_record(
-                        topic="settings-default",
-                        entity="agents.cloud_conversation_storage_enabled",
-                        predicate="default-value",
-                        value={"type": "boolean", "normalized": True},
-                        qualifiers={"release_statuses": ["ga"]},
-                        source_class="public-source-derived",
-                        visibility="public",
-                        release_scope="public-ga",
-                        repository="warpdotdev/warp",
-                        path="app/src/settings/privacy.rs",
-                        source_commit="abc123",
-                        evidence_hash="h1",
-                    ),
-                    audit.authority_record(
-                        topic="slash-command",
-                        entity="/fork-from",
-                        predicate="defined",
-                        value={"type": "boolean", "normalized": True},
-                        qualifiers={"release_statuses": ["ga"]},
-                        source_class="public-source-derived",
-                        visibility="public",
-                        release_scope="public-ga",
-                        repository="warpdotdev/warp",
-                        path="app/src/search/slash_command_menu/static_commands/commands.rs",
-                        source_commit="abc123",
-                        evidence_hash="h2",
-                    ),
-                    audit.authority_record(
-                        topic="keyboard-shortcut",
-                        entity="/conversations",
-                        predicate="default-shortcut",
-                        value={"type": "free-text", "normalized": "ctrl-shift-Y"},
-                        qualifiers={"operating_systems": ["windows", "linux"]},
-                        source_class="public-source-derived",
-                        visibility="public",
-                        release_scope="public-ga",
-                        repository="warpdotdev/warp",
-                        path="app/src/search/slash_command_menu/static_commands/bindings.rs",
-                        source_commit="abc123",
-                        evidence_hash="h3",
-                    ),
-                ]
-            }
             auth_path = root / "authorities.json"
-            auth_path.write_text(json.dumps(authorities))
+            auth_path.write_text(json.dumps({"authority_records": records}))
             claims_path = root / "claims.json"
             claims_path.write_text(json.dumps({
                 "schema_version": 1,
@@ -1651,23 +1695,80 @@ class TestFalconerAuditHardening(unittest.TestCase):
                 "extraction_failures": [],
             }))
             cand_path = root / "candidates.json"
+
+            # 1. Prepass run with both warpdotdev/docs and warpdotdev/warp registered
             self.assertEqual(audit.main([
                 "run",
                 "--claims", str(claims_path),
                 "--inventory", str(inv_path),
                 "--authorities", str(auth_path),
                 "--repository-root", f"warpdotdev/docs={docs_repo}",
+                "--repository-root", f"warpdotdev/warp={warp_repo}",
                 "--state-dir", str(root / "state"),
                 "--candidate-output", str(cand_path),
-                "--artifact-json", str(root / "art.json"),
-                "--artifact-markdown", str(root / "art.md"),
+                "--artifact-json", str(root / "prepass.json"),
+                "--artifact-markdown", str(root / "prepass.md"),
                 "--source-commit", "abc123",
+                "--no-state-write",
             ]), 0)
             cands = json.loads(cand_path.read_text())["candidates"]
             topics = {c["left"]["topic"] for c in cands}
             self.assertEqual(topics, {"settings-default", "slash-command", "keyboard-shortcut"})
             self.assertTrue(all(c["exact_typed_mismatch"] for c in cands))
             self.assertTrue(all(c["deterministic_source_check"] for c in cands))
+            # Verify source quotes are real file excerpts, not fabricated line 1-1 placeholders
+            for c in cands:
+                self.assertGreater(c["left"]["source"]["line_start"], 1)
+                self.assertNotIn(" = ", c["left"]["quote"])
+
+            # 2. Adjudicate all 3 source-backed candidates and persist state
+            adjudications = []
+            for c in cands:
+                adjudications.append({
+                    "candidate_id": c["candidate_id"],
+                    "title": f"Source mismatch: {c['left']['topic']}",
+                    "severity": "high",
+                    "confidence": "high",
+                    "verdict": "contradiction",
+                    "rationale": "Public source contradicts public docs.",
+                    "rationale_class": "verified-context",
+                    "canonical_source": "public-source-derived",
+                    "authority_reason": "Public client source is authoritative.",
+                    "suggested_resolution": "Update docs to match public client source.",
+                    "suggested_resolution_class": "align-prose",
+                    "claim_ids": sorted([c["left"]["claim_id"], c["right"]["claim_id"]]),
+                    "scope_quotes": [
+                        {"source": c["left"]["source"], "quote": c["left"]["quote"]},
+                        {"source": c["right"]["source"], "quote": c["right"]["quote"]},
+                    ],
+                    "qualifier_status": "complete",
+                    "context_complete": True,
+                })
+            claims_path.write_text(json.dumps({
+                "schema_version": 1,
+                "processed_pages": ["src/content/docs/a.mdx"],
+                "claims": [],
+                "adjudicated_findings": adjudications,
+                "extraction_failures": [],
+            }))
+            state_dir = root / "state"
+            self.assertEqual(audit.main([
+                "run",
+                "--claims", str(claims_path),
+                "--inventory", str(inv_path),
+                "--authorities", str(auth_path),
+                "--repository-root", f"warpdotdev/docs={docs_repo}",
+                "--repository-root", f"warpdotdev/warp={warp_repo}",
+                "--state-dir", str(state_dir),
+                "--candidate-output", str(cand_path),
+                "--artifact-json", str(root / "art.json"),
+                "--artifact-markdown", str(root / "art.md"),
+                "--source-commit", "abc123",
+            ]), 0)
+            self.assertEqual(audit.main(["validate-state", "--state-dir", str(state_dir)]), 0)
+            saved_findings = json.loads((state_dir / "findings.json").read_text())["findings"]
+            self.assertEqual(len(saved_findings), 3)
+            self.assertEqual({f["topic"] for f in saved_findings.values()}, {"settings-default", "slash-command", "keyboard-shortcut"})
 
     def test_api_parameter_authority_matches_normalized_claim(self):
         auth = audit.authority_record(
