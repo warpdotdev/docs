@@ -11,6 +11,7 @@ import importlib.util
 import io
 import json
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -1457,6 +1458,141 @@ class BlockedReportTests(unittest.TestCase):
                 "--output", str(target),
             ]), 2)
             self.assertEqual(target.read_bytes(), before)
+
+
+class TestFalconerAuditHardening(unittest.TestCase):
+    def test_sync_authorities_fast_forwards_clean_repo_and_rejects_dirty(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            origin = root / "origin.git"
+            work = root / "work"
+            subprocess.run(["git", "init", "--bare", "-b", "main", str(origin)], check=True, capture_output=True)
+            subprocess.run(["git", "clone", str(origin), str(work)], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(work), "config", "user.email", "test@example.com"], check=True)
+            subprocess.run(["git", "-C", str(work), "config", "user.name", "Test"], check=True)
+            (work / "file.txt").write_text("v1\n")
+            subprocess.run(["git", "-C", str(work), "add", "file.txt"], check=True)
+            subprocess.run(["git", "-C", str(work), "commit", "-m", "v1"], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(work), "push", "origin", "main"], check=True, capture_output=True)
+            # Push a second commit from another clone so work is behind origin/main
+            other = root / "other"
+            subprocess.run(["git", "clone", str(origin), str(other)], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(other), "config", "user.email", "test@example.com"], check=True)
+            subprocess.run(["git", "-C", str(other), "config", "user.name", "Test"], check=True)
+            (other / "file.txt").write_text("v2\n")
+            subprocess.run(["git", "-C", str(other), "add", "file.txt"], check=True)
+            subprocess.run(["git", "-C", str(other), "commit", "-m", "v2"], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(other), "push", "origin", "main"], check=True, capture_output=True)
+            expected_head = subprocess.run(
+                ["git", "-C", str(other), "rev-parse", "HEAD"],
+                check=True, capture_output=True, text=True,
+            ).stdout.strip()
+
+            synced = audit.sync_read_only_repo(work)
+            self.assertTrue(synced["synced"])
+            self.assertEqual(synced["default_branch"], "main")
+            self.assertEqual(synced["commit"], expected_head)
+
+            # Dirty tree must fail loud
+            (work / "file.txt").write_text("dirty\n")
+            with self.assertRaises(audit.AuditError):
+                audit.sync_read_only_repo(work)
+
+    def test_inventory_prioritizes_backlog_and_tracks_full_corpus(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs_repo = root / "docs"
+            content = docs_repo / "src/content/docs"
+            content.mkdir(parents=True)
+            subprocess.run(["git", "init", "-b", "main", str(docs_repo)], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(docs_repo), "config", "user.email", "t@e.com"], check=True)
+            subprocess.run(["git", "-C", str(docs_repo), "config", "user.name", "T"], check=True)
+            for name in ("a.mdx", "b.mdx", "c.mdx"):
+                (content / name).write_text(f"---\ntitle: {name}\n---\nDefault is true.\n")
+            subprocess.run(["git", "-C", str(docs_repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(docs_repo), "commit", "-m", "init"], check=True, capture_output=True)
+
+            inv1 = root / "inv1.json"
+            self.assertEqual(audit.main([
+                "inventory", "--docs-repo", str(docs_repo),
+                "--max-pages", "1", "--output", str(inv1),
+            ]), 0)
+            d1 = json.loads(inv1.read_text())
+            self.assertEqual(d1["extraction_plan"]["selected_pages"], ["src/content/docs/a.mdx"])
+            self.assertEqual(d1["extraction_plan"]["backlog_pages"], ["src/content/docs/b.mdx", "src/content/docs/c.mdx"])
+            self.assertEqual(d1["extraction_plan"]["deterministic_full_corpus_count"], 3)
+
+            # Second run with previous manifest prioritizes prior backlog_pages first
+            inv2 = root / "inv2.json"
+            self.assertEqual(audit.main([
+                "inventory", "--docs-repo", str(docs_repo),
+                "--previous-manifest", str(inv1),
+                "--full", "--max-pages", "1", "--output", str(inv2),
+            ]), 0)
+            d2 = json.loads(inv2.read_text())
+            self.assertEqual(d2["extraction_plan"]["selected_pages"], ["src/content/docs/b.mdx"])
+            self.assertEqual(d2["extraction_plan"]["deterministic_full_corpus_count"], 3)
+
+    def test_new_authority_parsers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            warp_repo = Path(directory) / "warp"
+            settings_dir = warp_repo / "app/src/settings"
+            settings_dir.mkdir(parents=True)
+            (settings_dir / "privacy.rs").write_text(
+                'define_settings_group!(G, settings: [\n'
+                '  flag: Flag {\n'
+                '    type: bool,\n'
+                '    default: true,\n'
+                '    private: false,\n'
+                '    toml_path: "agents.cloud_conversation_storage_enabled",\n'
+                '  },\n'
+                '  secret: Secret {\n'
+                '    type: bool,\n'
+                '    default: false,\n'
+                '    private: true,\n'
+                '    toml_path: "internal.secret",\n'
+                '  },\n'
+                ']);\n'
+            )
+            defaults = audit.parse_settings_defaults(warp_repo)
+            self.assertEqual(len(defaults), 1)
+            self.assertEqual(defaults[0]["toml_path"], "agents.cloud_conversation_storage_enabled")
+            self.assertEqual(defaults[0]["value"], {"type": "boolean", "normalized": True})
+
+            sc_dir = warp_repo / "app/src/search/slash_command_menu/static_commands"
+            sc_dir.mkdir(parents=True)
+            (sc_dir / "commands.rs").write_text(
+                'pub const FORK_FROM: StaticCommand = StaticCommand {\n'
+                '    name: "/fork-from",\n'
+                '};\n'
+            )
+            (sc_dir / "bindings.rs").write_text(
+                'match name {\n'
+                '    "/conversations" => DefaultSlashCommandBinding::PerPlatform(PerPlatformKeystroke {\n'
+                '        mac: "cmd-y",\n'
+                '        linux_and_windows: "ctrl-shift-Y",\n'
+                '    }),\n'
+                '}\n'
+            )
+            cmds, shortcuts = audit.parse_static_slash_commands(warp_repo)
+            self.assertEqual([c["name"] for c in cmds], ["/fork-from"])
+            self.assertEqual(len(shortcuts), 2)
+            self.assertEqual(shortcuts[1]["keystroke"], "ctrl-shift-Y")
+            self.assertEqual(shortcuts[1]["operating_systems"], ["windows", "linux"])
+
+            openapi_yaml = (
+                "openapi: 3.0.3\n"
+                "paths:\n"
+                "  /agent/runs:\n"
+                "    get:\n"
+                "      parameters:\n"
+                "        - name: name\n"
+                "          in: query\n"
+                "        - name: runId\n"
+                "          in: path\n"
+            )
+            params = audit.parse_openapi_query_parameters(openapi_yaml)
+            self.assertEqual(params, [{"method": "GET", "path": "/agent/runs", "name": "name"}])
 
 
 if __name__ == "__main__":

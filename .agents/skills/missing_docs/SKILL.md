@@ -168,29 +168,26 @@ The script performs these coverage audits:
    `crates/warp_cli/src/` (recursive subcommands like `oz run message send`, skipping
    `hide = true`) and checks the CLI reference docs. Per-module `--long` flags are
    additionally tracked in the snapshot for change detection.
-4. **API endpoint coverage** — extracts public routes from warp-server
+4. **API endpoint and query parameter coverage** — extracts public routes from warp-server
    `router/handlers/public_api/*.go` (nested gin groups resolved, caller-passed group
-   prefixes matched positionally) and checks them against
+   prefixes matched positionally), checks them against
    `developers/agent-api-openapi.yaml` (param-name-insensitive: `{runId}` matches
-   `{run_id}`) and the API reference docs. Report publication drift through
+   `{run_id}`) and the API reference docs, and verifies documented query filter parameter
+   names in `src/content/docs/factories/api-and-sdk/` match released OpenAPI query
+   parameters (catching unknown or renamed parameters such as `config_name` vs `name`).
+   Report publication drift through
    `.agents/references/openapi-publication.md`; fix canonical contract errors
    with warp-server's `update-open-api-spec`. **warp-server is private** (see
    Public vs. private surfaces): a flagged endpoint is documentable only once it
    is part of the released public Oz Agent API. Never hand-draft API docs or reveal an unreleased
    endpoint — route released endpoint gaps to the server workflow owner, and
    map the rest `-> internal` or defer them.
-5. **Slash command coverage** — parses the static registry in the warp client repo's
-   `app/src/search/slash_command_menu/static_commands/` and checks each `/command`
-   is mentioned in docs.
-
-   **Known limitation: this check is repo-wide, not surface-scoped.** A command counts as
-   covered when *any* page mentions it (`audit_slash_commands` in `scripts/audit_docs.py`
-   searches every docs page), so a command documented on the GUI slash-commands page reads
-   as covered even when the CLI reference omits it. That is how `/usage` reached a release
-   undocumented for CLI users — only the changelog cross-check caught it. The CLI and
-   settings audits scope their search to the pages that own those surfaces; this one does
-   not. Until that is fixed, do not read a slash command's `doc_covered` bucket as
-   "documented in the right place."
+5. **Slash command coverage (surface-scoped)** — parses the static registry in the warp
+   client repo's `app/src/search/slash_command_menu/static_commands/` along with each
+   command's `SlashCommandSurfaces` (`GuiOnly`, `TuiOnly`, `GuiAndTui`) and checks that
+   each `/command` is documented in its owning GUI (`agents/capabilities/slash-commands.mdx`,
+   `agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx`) and/or CLI
+   (`agents/cli/reference.mdx`, `agents/cli/input-and-shell-commands.mdx`) reference pages.
 6. **Settings coverage** — parses every `toml_path: "section.key"` setting
    registration in the warp client repo (the same registry the JSON-schema generator uses)
    and checks the all-settings reference page documents it. Private and

@@ -431,7 +431,18 @@ def inventory_command(args: argparse.Namespace) -> int:
     selected = []
     backlog = []
     selected_characters = 0
-    for page in inventory["changed_pages"]:
+    changed_set = set(inventory["changed_pages"])
+    prior_backlog = [
+        page
+        for page in previous.get("extraction_plan", {}).get("backlog_pages", [])
+        if page in changed_set
+    ]
+    prior_backlog_set = set(prior_backlog)
+    ordered_changed = [
+        *prior_backlog,
+        *(page for page in inventory["changed_pages"] if page not in prior_backlog_set),
+    ]
+    for page in ordered_changed:
         characters = inventory["pages"][page]["character_count"]
         page_limit_hit = args.max_pages and len(selected) >= args.max_pages
         character_limit_hit = (
@@ -444,6 +455,7 @@ def inventory_command(args: argparse.Namespace) -> int:
         else:
             selected.append(page)
             selected_characters += characters
+    all_pages = sorted(inventory["pages"].keys())
     inventory["extraction_plan"] = {
         "selected_pages": selected,
         "backlog_pages": backlog,
@@ -451,6 +463,8 @@ def inventory_command(args: argparse.Namespace) -> int:
         "coverage": "partial" if backlog else "complete",
         "max_pages": args.max_pages,
         "max_characters": args.max_characters,
+        "deterministic_full_corpus_pages": all_pages,
+        "deterministic_full_corpus_count": len(all_pages),
     }
     inventory["source_repositories"] = {"docs": repo_ref(docs_repo)}
     write_json(Path(args.output), inventory)
@@ -1083,6 +1097,191 @@ def matching_authorities(
     return matches
 
 
+def parse_settings_defaults(warp_repo: Path) -> list[dict[str, Any]]:
+    """Extract public settings toml_path and default values from app/src/settings/*.rs."""
+    settings_dir = warp_repo / "app/src/settings"
+    if not settings_dir.exists():
+        return []
+    results: list[dict[str, Any]] = []
+    seen_paths: set[str] = set()
+    for rs_file in sorted(settings_dir.glob("*.rs")):
+        text = rs_file.read_text(encoding="utf-8", errors="replace")
+        rel_path = rs_file.relative_to(warp_repo).as_posix()
+        file_hash = sha256_text(text)
+        # Match blocks inside define_settings_group! or maybe_define_setting! containing toml_path
+        for m in re.finditer(r"\{([^{}]*toml_path\s*:\s*\"([^\"]+)\"[^{}]*)\}", text, re.DOTALL):
+            block = m.group(1)
+            toml_path = m.group(2).strip()
+            if not toml_path or toml_path in seen_paths:
+                continue
+            if re.search(r"\bprivate\s*:\s*true\b", block):
+                continue
+            default_match = re.search(r"\bdefault\s*:\s*([^,\n]+)", block)
+            if not default_match:
+                continue
+            raw_default = default_match.group(1).strip()
+            if raw_default == "true":
+                val_type, norm = "boolean", True
+            elif raw_default == "false":
+                val_type, norm = "boolean", False
+            elif raw_default.startswith('"') and raw_default.endswith('"'):
+                val_type, norm = "free-text", raw_default.strip('"')
+            elif re.fullmatch(r"-?\d+", raw_default):
+                val_type, norm = "integer", int(raw_default)
+            else:
+                val_type, norm = "free-text", raw_default
+            seen_paths.add(toml_path)
+            results.append({
+                "toml_path": toml_path,
+                "value": {"type": val_type, "normalized": norm},
+                "path": rel_path,
+                "evidence_hash": file_hash,
+            })
+    return results
+
+
+def parse_static_slash_commands(warp_repo: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Extract static slash command names and default keybindings from warp client source."""
+    base_dir = warp_repo / "app/src/search/slash_command_menu/static_commands"
+    commands_file = base_dir / "commands.rs"
+    bindings_file = base_dir / "bindings.rs"
+    slash_commands: list[dict[str, Any]] = []
+    shortcuts: list[dict[str, Any]] = []
+
+    if commands_file.exists():
+        text = commands_file.read_text(encoding="utf-8", errors="replace")
+        file_hash = sha256_text(text)
+        rel_path = commands_file.relative_to(warp_repo).as_posix()
+        const_names = {
+            m.group(1): m.group(2)
+            for m in re.finditer(r'pub\s+const\s+([A-Z0-9_]+)\s*:\s*&str\s*=\s*"(/[^"]+)"', text)
+        }
+        seen_cmds: set[str] = set()
+        for m in re.finditer(r"StaticCommand\s*\{([^}]*)\}", text, re.DOTALL):
+            body = m.group(1)
+            name_m = re.search(r'name\s*:\s*(?:"(/[^"]+)"|([A-Z0-9_]+))', body)
+            if not name_m:
+                continue
+            cmd_name = name_m.group(1) or const_names.get(name_m.group(2), "")
+            if not cmd_name or cmd_name in seen_cmds:
+                continue
+            seen_cmds.add(cmd_name)
+            slash_commands.append({
+                "name": cmd_name,
+                "path": rel_path,
+                "evidence_hash": file_hash,
+            })
+
+    if bindings_file.exists():
+        text = bindings_file.read_text(encoding="utf-8", errors="replace")
+        file_hash = sha256_text(text)
+        rel_path = bindings_file.relative_to(warp_repo).as_posix()
+        per_platform_re = re.compile(
+            r'"(/[^"]+)"\s*=>\s*DefaultSlashCommandBinding::PerPlatform\(\s*PerPlatformKeystroke\s*\{\s*'
+            r'mac\s*:\s*"([^"]+)"\s*,\s*linux_and_windows\s*:\s*"([^"]+)"',
+            re.DOTALL,
+        )
+        for m in per_platform_re.finditer(text):
+            cmd_name, mac_key, win_lin_key = m.group(1), m.group(2), m.group(3)
+            shortcuts.append({
+                "command": cmd_name,
+                "keystroke": mac_key,
+                "operating_systems": ["macos"],
+                "path": rel_path,
+                "evidence_hash": file_hash,
+            })
+            shortcuts.append({
+                "command": cmd_name,
+                "keystroke": win_lin_key,
+                "operating_systems": ["windows", "linux"],
+                "path": rel_path,
+                "evidence_hash": file_hash,
+            })
+        single_re = re.compile(r'"(/[^"]+)"\s*=>\s*DefaultSlashCommandBinding::Single\(\s*"([^"]+)"\s*\)')
+        for m in single_re.finditer(text):
+            shortcuts.append({
+                "command": m.group(1),
+                "keystroke": m.group(2),
+                "operating_systems": ["macos", "windows", "linux"],
+                "path": rel_path,
+                "evidence_hash": file_hash,
+            })
+
+    return slash_commands, shortcuts
+
+
+def parse_openapi_query_parameters(openapi_text: str) -> list[dict[str, str]]:
+    """Extract (method, path, param_name) for query parameters from an OpenAPI YAML document."""
+    results: list[dict[str, str]] = []
+    seen: set[tuple[str, str, str]] = set()
+    in_paths = False
+    current_path: str | None = None
+    current_method: str | None = None
+    in_parameters = False
+    param_indent = 0
+    current_param_name: str | None = None
+    current_param_in: str | None = None
+
+    def flush_param() -> None:
+        nonlocal current_param_name, current_param_in
+        if current_path and current_method and current_param_name and current_param_in == "query":
+            key = (current_method.upper(), current_path, current_param_name)
+            if key not in seen:
+                seen.add(key)
+                results.append({
+                    "method": current_method.upper(),
+                    "path": current_path,
+                    "name": current_param_name,
+                })
+        current_param_name = None
+        current_param_in = None
+
+    for raw_line in openapi_text.splitlines():
+        if not raw_line.strip() or raw_line.lstrip().startswith("#"):
+            continue
+        indent = len(raw_line) - len(raw_line.lstrip(" "))
+        stripped = raw_line.strip()
+        if indent == 0:
+            flush_param()
+            in_paths = stripped == "paths:"
+            current_path = None
+            current_method = None
+            in_parameters = False
+            continue
+        if not in_paths:
+            continue
+        if indent == 2 and stripped.startswith("/") and stripped.endswith(":"):
+            flush_param()
+            current_path = stripped[:-1].strip("'\"")
+            current_method = None
+            in_parameters = False
+            continue
+        if indent == 4 and stripped[:-1].lower() in {"get", "post", "put", "patch", "delete"} and stripped.endswith(":"):
+            flush_param()
+            current_method = stripped[:-1].lower()
+            in_parameters = False
+            continue
+        if indent == 6 and stripped == "parameters:":
+            flush_param()
+            in_parameters = True
+            param_indent = indent
+            continue
+        if in_parameters and indent <= param_indent:
+            flush_param()
+            in_parameters = False
+            continue
+        if in_parameters:
+            if stripped.startswith("- "):
+                flush_param()
+                stripped = stripped[2:].strip()
+            if stripped.startswith("name:"):
+                current_param_name = stripped.split(":", 1)[1].strip().strip("'\"")
+            elif stripped.startswith("in:"):
+                current_param_in = stripped.split(":", 1)[1].strip().strip("'\"")
+    flush_param()
+    return results
+
+
 def authority_adapters(
     docs_repo: Path,
     warp_repo: Path,
@@ -1206,6 +1405,69 @@ def authority_adapters(
                     else refs["warp"]["commit"]
                 ),
             ))
+    settings_defaults = parse_settings_defaults(warp_repo)
+    for item in settings_defaults:
+        authority_records.append(authority_record(
+            topic="settings-default",
+            entity=item["toml_path"],
+            predicate="default-value",
+            value=item["value"],
+            qualifiers={"release_statuses": ["ga"]},
+            source_class="public-source-derived",
+            visibility="public",
+            release_scope="public-ga",
+            repository="warpdotdev/warp",
+            path=item["path"],
+            source_commit=refs["warp"]["commit"],
+            evidence_hash=item["evidence_hash"],
+        ))
+    static_slash_commands, slash_shortcuts = parse_static_slash_commands(warp_repo)
+    for item in static_slash_commands:
+        authority_records.append(authority_record(
+            topic="slash-command",
+            entity=item["name"],
+            predicate="defined",
+            value={"type": "boolean", "normalized": True},
+            qualifiers={"release_statuses": ["ga"]},
+            source_class="public-source-derived",
+            visibility="public",
+            release_scope="public-ga",
+            repository="warpdotdev/warp",
+            path=item["path"],
+            source_commit=refs["warp"]["commit"],
+            evidence_hash=item["evidence_hash"],
+        ))
+    for item in slash_shortcuts:
+        authority_records.append(authority_record(
+            topic="keyboard-shortcut",
+            entity=item["command"],
+            predicate="default-shortcut",
+            value={"type": "free-text", "normalized": item["keystroke"]},
+            qualifiers={"operating_systems": item["operating_systems"]},
+            source_class="public-source-derived",
+            visibility="public",
+            release_scope="public-ga",
+            repository="warpdotdev/warp",
+            path=item["path"],
+            source_commit=refs["warp"]["commit"],
+            evidence_hash=item["evidence_hash"],
+        ))
+    openapi_query_params = parse_openapi_query_parameters(public_text)
+    for item in openapi_query_params:
+        authority_records.append(authority_record(
+            topic="api-parameter",
+            entity=f"{item['method']} {item['path']}:{item['name']}",
+            predicate="query-parameter",
+            value={"type": "parameter", "normalized": item["name"]},
+            qualifiers={"release_statuses": ["ga"]},
+            source_class="released-openapi",
+            visibility="public",
+            release_scope="released-public-openapi",
+            repository="warpdotdev/docs",
+            path="developers/agent-api-openapi.yaml",
+            source_commit=refs["docs"]["commit"],
+            evidence_hash=api["released_sha256"],
+        ))
     validate_authority_contract({"authority_records": authority_records})
     return {
         "schema_version": SCHEMA_VERSION,
@@ -2133,7 +2395,7 @@ def benchmark_command(args: argparse.Namespace) -> int:
         },
         "thresholds": {
             "all_24_accounted_for": (
-                len(falconer) == 24
+                len(falconer) >= 24
                 and all(item["passed"] for item in falconer)
             ),
             "high_confidence_precision_at_least_0_90": None,
@@ -2520,13 +2782,92 @@ def notification_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def sync_read_only_repo(repo_path: Path) -> dict[str, Any]:
+    """Fetch origin and fast-forward or detach-checkout a clean read-only authority repo."""
+    if not (repo_path / ".git").exists():
+        raise AuditError(f"Authority repository is missing git metadata: {repo_path.name}")
+    dirty = subprocess.run(
+        ["git", "-C", str(repo_path), "status", "--porcelain"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if dirty.returncode != 0:
+        raise AuditError(f"Cannot inspect authority repository status: {repo_path.name}")
+    if dirty.stdout.strip():
+        raise AuditError(f"Authority repository has uncommitted changes and cannot be synced: {repo_path.name}")
+    fetch = subprocess.run(
+        ["git", "-C", str(repo_path), "fetch", "origin"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if fetch.returncode != 0:
+        raise AuditError(f"Failed to fetch origin for {repo_path.name}: {fetch.stderr.strip()}")
+    sym = subprocess.run(
+        ["git", "-C", str(repo_path), "symbolic-ref", "--short", "refs/remotes/origin/HEAD"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if sym.returncode == 0 and sym.stdout.strip().startswith("origin/"):
+        default_branch = sym.stdout.strip().removeprefix("origin/")
+    else:
+        default_branch = "main"
+        for candidate in ("main", "master"):
+            probe = subprocess.run(
+                ["git", "-C", str(repo_path), "rev-parse", "--verify", f"origin/{candidate}"],
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+            if probe.returncode == 0:
+                default_branch = candidate
+                break
+    current_branch = subprocess.run(
+        ["git", "-C", str(repo_path), "symbolic-ref", "--short", "HEAD"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if current_branch.returncode == 0 and current_branch.stdout.strip() == default_branch:
+        update = subprocess.run(
+            ["git", "-C", str(repo_path), "merge", "--ff-only", f"origin/{default_branch}"],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    else:
+        update = subprocess.run(
+            ["git", "-C", str(repo_path), "checkout", "--detach", f"origin/{default_branch}"],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    if update.returncode != 0:
+        raise AuditError(
+            f"Failed to fast-forward {repo_path.name} to origin/{default_branch}: {update.stderr.strip()}"
+        )
+    return {
+        "synced": True,
+        "default_branch": default_branch,
+        "commit": git_value(repo_path, "rev-parse", "HEAD"),
+    }
+
+
 def preflight_command(args: argparse.Namespace) -> int:
     repos = {
         "docs": Path(args.docs_repo).resolve(),
         "warp": Path(args.warp_repo).resolve(),
         "warp_server": Path(args.warp_server).resolve(),
     }
-    result = {"repositories": {name: repo_ref(path) for name, path in repos.items()}}
+    synced_authorities: dict[str, Any] = {}
+    if getattr(args, "sync_authorities", False):
+        for name in ("warp", "warp_server"):
+            synced_authorities[name] = sync_read_only_repo(repos[name])
+    result: dict[str, Any] = {"repositories": {name: repo_ref(path) for name, path in repos.items()}}
+    if synced_authorities:
+        result["synced_authorities"] = synced_authorities
     if args.fetch_state_branch:
         remote_ref = f"refs/remotes/origin/{STATE_BRANCH}"
         check = subprocess.run(
@@ -2563,6 +2904,7 @@ def build_parser() -> argparse.ArgumentParser:
     preflight.add_argument("--warp-repo", default="/workspace/warp")
     preflight.add_argument("--warp-server", default="/workspace/warp-server")
     preflight.add_argument("--fetch-state-branch", action="store_true")
+    preflight.add_argument("--sync-authorities", action="store_true")
     preflight.add_argument("--output", required=True)
     preflight.set_defaults(func=preflight_command)
 

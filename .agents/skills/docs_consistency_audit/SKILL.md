@@ -96,11 +96,12 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py prefl
   --docs-repo /workspace/docs \
   --warp-repo /workspace/warp \
   --warp-server /workspace/warp-server \
+  --sync-authorities \
   --fetch-state-branch \
   --output /tmp/docs-consistency-preflight.json
 ```
 
-Record all three commits and branches. Do not use a non-default source branch as proof of
+Pass `--sync-authorities` on scheduled runs to fetch `origin` and cleanly fast-forward or detach-checkout `/workspace/warp` and `/workspace/warp-server` to their default branches before recording commits (failing loud if either repo is dirty or fetch fails). Record all three commits and branches. Do not use a non-default source branch as proof of
 released behavior. When the state branch exists, check it out in a temporary worktree or
 read its state files through `git show`; never replace the implementation checkout with
 the state branch.
@@ -144,7 +145,7 @@ If the configured page or character budget is exhausted, finish the current shar
 coverage `partial`, retain the backlog, and do not resolve findings. For every deferred
 page, carry forward its prior page manifest entry, source hash, claim shard, and claims.
 Do not advance a deferred page to the newly observed hash until its extraction validates.
-The next run resumes those pages from `backlog_pages`.
+The next run prioritizes previously deferred `backlog_pages` ahead of alphabetical restarts so LLM extraction rotates through the entire corpus. Deterministic full-corpus checks (`deterministic_full_corpus_pages`) cover every non-excluded page on every run regardless of `--max-pages` or `--max-characters`.
 
 ### 4. Refresh structured authorities
 
@@ -158,10 +159,12 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py adapt
 ```
 
 This reuses the `missing_docs` CLI and OpenAPI extractors, parses effective self-serve
-billing policies with inheritance, records public and server OpenAPI hashes, and records
-terminology and content-variable hashes. Generated CLI help, when available, replaces
-source parsing as the stronger CLI authority. Record visible feature flags with generated
-help.
+billing policies with inheritance, extracts public settings defaults (`settings-default`),
+static slash commands (`slash-command`) and default slash-command shortcuts
+(`keyboard-shortcut`), and OpenAPI query parameters (`api-parameter`), records public and
+server OpenAPI hashes, and records terminology and content-variable hashes. Generated CLI
+help, when available, replaces source parsing as the stronger CLI authority. Record
+visible feature flags with generated help.
 
 Adapters emit `authority_records`, not public claims. Each record has a validated typed
 value, qualifiers, source class, visibility, and release scope. Private records stay in
