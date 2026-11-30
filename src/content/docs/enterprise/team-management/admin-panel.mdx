@@ -9,7 +9,7 @@ import { VARS } from '@data/vars';
 
 Use the Warp Admin Panel to enforce policies across an Enterprise workspace or delegate supported choices to team admins.
 
-Your [Enterprise role](/enterprise/team-management/roles-and-permissions/) determines scope. For example, a workspace admin can enforce a policy across Engineering and Support, while an Engineering team admin configures their team within workspace policies and plan restrictions.
+Your [Enterprise role](/enterprise/team-management/roles-and-permissions/) determines scope: workspace admins enforce workspace-wide policies, while team admins configure their team within those policies and plan restrictions.
 
 <span id="what-is-the-admin-panel" />
 
@@ -63,7 +63,7 @@ To stop content collection for service improvement across the workspace or let t
 1. Open the [Admin Panel](https://app.warp.dev/admin/) and confirm the workspace name.
 2. Under "Workspace admin", click **Privacy**.
 3. Click the "UGC Data Collection" dropdown. Select **Disabled** to enforce collection off, or **Respect Team Setting** to delegate the choice. A plan-locked control is not editable.
-4. Wait for the update to complete. Reload the page and confirm the selected value persists.
+4. Wait for the update to complete, then reload and confirm the value persists.
 5. Under "Team admin", click an affected team's name, then **Privacy**. An enforced value shows "This setting is managed by your workspace." A delegated control remains subject to plan restrictions.
 
 For Terminal team configuration, follow [Admin Panel for Warp Terminal](/knowledge-and-collaboration/admin-panel/). Factory and standalone controls are linked under [Platform settings](#platform-settings).
@@ -92,11 +92,11 @@ Under "Workspace admin", click **AI** for workspace policies. Open a team's **AI
 
 Under "Autonomy", workspace approval controls such as "Apply Code Diffs", "Create Plans", "Execute Commands", and "Read Files" offer **Agent Decides**, **Always Ask**, **Always Allow**, and **Respect Team Setting**. A delegated team's control can instead offer **Respect User Setting**.
 
-Click the relevant dropdown and select the required value. Reload and confirm it persists. See [Agent Profiles and permissions](/agents/capabilities/agent-profiles-permissions/) for permission behavior.
+Click the dropdown, select the required value, and reload to confirm. See [Agent Profiles and permissions](/agents/capabilities/agent-profiles-permissions/).
 
 ### Directory and command control
 
-Under **AI** > "Autonomy", enter a path in "Directory Allowlist" or a regular expression in "Command Allowlist" or "Command Denylist", then press `Enter`. Reload and confirm the entry persists. Team admins see workspace entries as read-only under "Added by your workspace".
+Under **AI** > "Autonomy", enter a path in "Directory Allowlist" or a regex in "Command Allowlist" or "Command Denylist", press `Enter`, and reload to confirm. Team admins see workspace entries as read-only under "Added by your workspace".
 
 :::caution
 Autonomy denylist matches require explicit approval. The separate "Sandboxed Agents" denylist blocks matching commands. Autonomy settings do not apply to sandboxed agents.
@@ -116,7 +116,7 @@ For delegated choices, use [Terminal team privacy settings](/knowledge-and-colla
 
 ### Cloud conversation storage
 
-Under "Workspace admin" > **Privacy**, the "Cloud Conversation Storage" dropdown lets you enforce **Enabled** or **Disabled**, or select **Respect Team Setting**. Selection saves immediately. Reload the page and confirm the selected value persists.
+Under "Workspace admin" > **Privacy**, set "Cloud Conversation Storage" to **Enabled**, **Disabled**, or **Respect Team Setting**, then reload to confirm.
 
 This control applies to personal Terminal conversations. Disabling it does not disable factory or other cloud agent run storage. Review [product storage](/support-and-community/privacy-and-security/privacy/#product-storage) and configure [self-hosted data storage](/factories/self-hosting/data-storage/) separately.
 
@@ -126,7 +126,7 @@ Under "Workspace admin" > **Privacy**, configure "Enterprise Secret Redaction" a
 
 ## Code settings
 
-Under "Workspace admin", click **Code**. Click the "Codebase Indexing" dropdown and select **Disabled**, **Enabled**, or **Respect Team Setting**. Reload the page and confirm the selected value persists.
+Under "Workspace admin" > **Code**, set "Codebase Indexing" to **Disabled**, **Enabled**, or **Respect Team Setting**, then reload to confirm.
 
 Repository and file limits depend on the plan. See [Codebase Context](/agents/capabilities/codebase-context/) for indexing behavior and limits.
 
@@ -159,14 +159,16 @@ See [Enterprise billing](/enterprise/support-and-resources/billing/) for pools, 
 Workspace sharing values apply across every team. Team Sharing controls are read-only. Review [Warp Drive sharing](/knowledge-and-collaboration/warp-drive/) before changing access to existing resources.
 
 1. Under "Workspace admin" in the Admin Panel, click **Sharing**. Confirm the workspace name.
-2. Click the "Direct Link Sharing" or "Anyone with Link Sharing" dropdown and select **Enabled** or **Disabled**. These controls do not offer **Respect Team Setting**.
-3. Wait for the update to complete. Reload and verify both sharing values. Open an affected team's **Sharing** section and confirm its controls are locked.
+2. Set "Direct Link Sharing" or "Anyone with Link Sharing" to **Enabled** or **Disabled** (neither offers **Respect Team Setting**).
+3. Reload to confirm both values, then open an affected team's **Sharing** section to verify its controls are locked.
 
 "Direct Link Sharing" permits direct links to Warp Drive resources. "Anyone with Link Sharing" permits access outside the team. Factory roles and cloud-run visibility are [separate controls](/enterprise/team-management/roles-and-permissions/#resource-sharing-controls).
 
 {/* VERIFY: Test Enterprise AI, Privacy, Code, Models navigation, and Sharing controls in the production Admin Panel, including workspace versus team scope, saved values, and locked controls. Source was checked; no live-account test was performed. */}
 
 ## Platform settings
+
+Under "Workspace admin" or a team under "Team admin", open **Platform** and toggle **Enable preview URLs** under "Preview URLs". Disabling preview URLs permanently deletes active preview URLs in that scope, and a workspace-level disable locks the control off for every team. See [Controlling preview availability](/factories/preview-urls/#controlling-preview-availability).
 
 For standalone cloud-agent authorization, team credentials, and artifact attachments, use [shared controls on the {VARS.WARP_AUTOMATION_PLATFORM}](/platform/teams-and-admin-controls/#configuring-shared-controls). Review the [artifact sharing implications](/agents/capabilities/computer-use/artifacts-in-prs/) before allowing embedded screenshots or videos.
 
@@ -176,7 +178,7 @@ For factory administration, use [Warp Factories team controls](/factories/teams-
 
 ### Users can't see new settings
 
-Check the workspace, team, and affected user's membership. If the workspace delegates the setting, check the team's value. Reload the user's Settings before testing again.
+Check workspace and team membership, plus the team value if delegated, then reload Settings.
 
 ### Setting is grayed out in Admin Panel
 
