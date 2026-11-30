@@ -40,6 +40,8 @@ Naming and formatting reviewed November 10, 2026 against `AGENTS.md` and the app
 - **terminal mode** — The mode where Warp interprets your input as shell commands.
   *Usage note:* Use lowercase when contrasting with Agent Mode.
 
+- **Agentic Development Environment** — Warp's product category for professional software development built around a modern terminal and coding agents.
+
 - **Warp** — The agentic development environment for professional developers, built around a modern terminal and AI agents.
   *Usage note:* Use "Warp" for the overall offering, "Warp Terminal" for the terminal experience, "the Warp Agent" for the built-in agent, and "Warp Agent plans" for the subscription family.
 
@@ -53,6 +55,12 @@ Naming and formatting reviewed November 10, 2026 against `AGENTS.md` and the app
 
 - **Command Palette** — The searchable menu for actions and navigation in Warp.
   *Usage note:* Capitalize as a UI name.
+
+- **Conversation Panel** — The left sidebar panel in Warp for browsing and switching between agent conversations.
+  *Usage note:* Capitalize as a UI surface name.
+
+- **MCP Panel** — The panel in Warp for viewing and managing configured MCP servers.
+  *Usage note:* Capitalize as a UI surface name.
 
 - **Session** — A terminal session context (often tied to a tab/pane).
   *Usage note:* Don't use "session" to mean "conversation."
@@ -81,6 +89,9 @@ Naming and formatting reviewed November 10, 2026 against `AGENTS.md` and the app
 - **Vertical Tabs** — The sidebar-based tab management panel that replaces the horizontal tab bar.
   *Usage note:* Capitalize as a feature name.
 
+- **Settings Sync** — Warp feature that syncs supported application settings across your devices.
+  *Usage note:* Capitalize as a feature name.
+
 ## Agent concepts
 
 - **Cloud Agents** — Agents that run in the cloud on a schedule, trigger, or integration, without interactive input. Managed by the Automation Platform.
@@ -105,10 +116,16 @@ Naming and formatting reviewed November 10, 2026 against `AGENTS.md` and the app
 - **Rules** — Saved guidelines that steer how agents respond and behave.
   *Usage note:* Treat as a feature name.
 
+- **Skill** / **Skills** — Reusable instruction packages (`SKILL.md` directories) that agents load on demand to perform specialized tasks.
+  *Usage note:* Capitalize when referring to the Warp feature; lowercase for individual skill files or generic skills.
+
 - **Slash Commands** — Built-in commands you run by typing `/` to trigger actions (or run saved prompts).
 
 - **Agent Memory** — The Automation Platform's persistent, cross-harness memory layer that lets agents read and write durable knowledge across conversations, harnesses, and devices. Currently in research preview.
   *Usage note:* Capitalize as a feature name. Lowercase "memory" only when describing the generic concept (e.g., "the memory layer").
+
+- **Auto-memory** — The Agent Memory setting that automatically creates and attaches a dedicated memory store for an agent.
+  *Usage note:* Capitalize as a UI setting name.
 
 - **memory store** — A named collection of memories owned by a user (personal) or team. Multiple agents can share a store, and per-agent attachments control read/write access.
   *Usage note:* Lowercase common noun. Capitalize the first letter only at the start of a sentence or bullet.
@@ -132,6 +149,7 @@ Naming and formatting reviewed November 10, 2026 against `AGENTS.md` and the app
 - **team-managed API keys and endpoints** — Shared provider configuration that Business and Enterprise admins manage centrally for local and cloud Warp Agent runs. Warp stores the credentials securely; personal-device storage guarantees do not apply.
 - **connected subscription** — A provider subscription connected through its own authentication flow, not a provider API key. Verify its model, surface, cloud, billing, and retention support separately from BYOK.
 - **third-party harness credentials** — Credentials used by a harness such as Claude Code or Codex. Don't infer their storage or cloud support from personal Warp Agent BYOK behavior.
+- **Custom Routers** — Warp feature for defining complexity-based or rule-based model routing across configured inference providers.
 
 Use local versus cloud to describe where a run executes, and interactive versus unattended to describe how the user participates. A local CLI run can be unattended; "interactive requests only" is not a substitute for "local runs only."
 
@@ -197,11 +215,11 @@ Documentation placement reviewed November 24, 2026 with HYC's feedback and docs-
 - **Owner** (workspace role) — The single owner of an Enterprise workspace. Has workspace-admin authority and can transfer ownership.
   *Usage note:* Exactly one owner, distinct from additional admins. Use "workspace owner" to distinguish it from a self-serve team owner. See [Workspace roles](/enterprise/team-management/workspaces/#workspace-roles).
 
-- **Factory user** (factory role) — Can view a factory and run work without directly configuring it.
-  *Usage note:* Not a synonym for team member. Preserve the exact capitalization of UI labels.
+- **Factory user** / **Factory User** (factory role) — Can view a factory and run work without directly configuring it.
+  *Usage note:* Not a synonym for team member. Preserve the exact capitalization of UI labels (**Factory User** in the Admin Panel dropdown; **Factory user** in factory settings).
 
-- **Editor** (factory role) — Can configure a factory and attach existing resources.
-  *Usage note:* Does not grant team or workspace administration. Distinguish a team-wide assignment from access to one factory.
+- **Editor** / **Factory Editor** (factory role) — Can configure a factory and attach existing resources.
+  *Usage note:* Does not grant team or workspace administration. Distinguish a team-wide assignment from access to one factory. Preserve **Factory Editor** when referencing the Admin Panel dropdown label.
 
 - **Admin** (inherited factory access) — Factory administration inherited from the applicable team or workspace owner/admin role.
   *Usage note:* Not independently assigned alongside Factory user and Editor. A factory-role assignment cannot reduce inherited Admin access. See [Managing factory permissions](/factories/permissions/) for plan conditions, defaults, and overrides.
@@ -431,8 +449,11 @@ Docs match the screen; the fix belongs in the app.
 - **`warp-factory`** — The conventional key for the Factory MCP server in an MCP client's configuration, as in `claude mcp add ... warp-factory` or a `"warp-factory": { "url": ... }` entry.
   *Usage note:* A name the reader chooses in their own client, not a Warp-owned identifier, and unrelated to a factory's name or a foreman's handle. Always code-formatted. Do not write it as `@warp-factory`, and do not introduce it as if it names a factory. Note that the same string also appears in the `warp-factory-examples` repository name and in an example IAM role — those are unrelated.
 
-- **factory dashboard** — The web app surface for operating a single factory: its work items, runs, agents, automations, and settings.
+- **factory dashboard** / **Dashboard** — The web app surface for operating a single factory: its work items, runs, agents, automations, and settings.
   *Usage note:* Lowercase common noun. Distinct from **Dashboard**, the metrics page inside it, which is also the factory's landing page — bold **Dashboard** when you mean that page, and leave "factory dashboard" unbolded when you mean the surface. Replaced "control room," a docs-only coinage that appeared nowhere in the product.
+
+- **webhook** / **Webhook** — A factory resource with a name, authentication mode, secret, and ingress URL that receives external HTTP events and triggers automations.
+  *Usage note:* Lowercase in prose; capitalize when quoting UI labels.
 
 - **automation** — A factory resource, defined by an `automations/<name>/automation.md` file, that starts runs on one or more triggers (a connected-tool event or a schedule) and routes them to a chosen agent, with optional filters and execution overrides.
   *Usage note:* Lowercase common noun. Distinct from the **Automation Platform**, the product; and from a **trigger**, the event that fires an automation.
@@ -440,8 +461,13 @@ Docs match the screen; the fix belongs in the app.
 - **runner** — A factory resource, defined by a `runners/<name>.yaml` file, that defines the compute a run executes on: operating system, architecture, sandbox image, and instance shape. Agents and automations select a runner by name, or inherit the factory's default.
   *Usage note:* Lowercase common noun. Scoped to a factory's definition; distinct from the general [cloud agent runner](/factories/runners/) reference, which covers the same concept for standalone cloud agents outside a factory.
 
-- **Scorer** — A configured LLM judge, scoped per factory to chosen agents and sampled at a set rate, that classifies completed runs against criteria you write, such as "did the agent run the tests before opening a PR?" A Scorer assigns a label (a classification with a score), not a freeform numeric grade. Feeds the **Dashboard** page's Scorer cards, benchmarks, and Self-improvement.
+- **Scorer** / **Scorers** — A configured LLM judge, scoped per factory to chosen agents and sampled at a set rate, that classifies completed runs against criteria you write, such as "did the agent run the tests before opening a PR?" A Scorer assigns a label (a classification with a score), not a freeform numeric grade. Feeds the **Dashboard** page's Scorer cards, benchmarks, and Self-improvement.
   *Usage note:* Capitalize "Scorer"/"Scorers" when referring to the feature or a configured instance ("create a Scorer," "Scorer cards"); lowercase only for a generic instance count or file listing ("two scorers," alongside "skills" in an example tree). Say "classify," never "grade" — the docs draw this distinction deliberately. The unit a Scorer evaluates is a **run** (a single agent execution), not a "conversation" or "completed work." `measure-and-improve/scorers.mdx` is the canonical page for what a Scorer is and how to configure one; other pages link there rather than repeating the definition.
+
+- **Self-improvement** — The factory dashboard view listing pull requests proposed to improve a factory's configuration based on Scorer results.
+  *Usage note:* Capitalize when referencing the dashboard page or feature name.
+
+*Glossary additions reviewed November 30, 2026 against existing published docs (`warpdotdev/docs@16b339f5`) during the full docs audit (`#1107`); this covers only the added entries (`Agentic Development Environment`, `Conversation Panel`, `MCP Panel`, `Settings Sync`, `Skill`/`Skills`, `Auto-memory`, `Custom Routers`, `Factory User`, `Factory Editor`, `Dashboard`, `Webhook`, `Scorers`, `Self-improvement`) and does not re-verify unrelated entries.*
 
 - **AI sovereignty** — Warp Factories' positioning around customer ownership and control of inference, hosting, and data exhaust (agent conversations, evals, memories) for their factory.
 
