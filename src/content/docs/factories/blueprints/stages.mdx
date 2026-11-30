@@ -53,13 +53,9 @@ In the triage or planning stage's `prompt`, distinguish questions the worker can
 * **Behavior choices** - Present reasonable alternatives when the request leaves the desired behavior undefined. Pause dependent implementation until the requester decides.
 * **Approach choices** - Explain implementation trade-offs that affect compatibility, maintenance, or rollout. Routine choices already covered by repository conventions need no new approval.
 
-For example, a request to “add a way to expand or collapse all folders” leaves several behavior choices open. The worker can research the existing folder-tree code, but needs the requester to resolve these questions before implementation:
+For example, a request to “expand or collapse all folders” leaves the scope undefined. The worker can research the existing folder-tree code, but must ask the requester whether the action affects every folder or only a selected subtree.
 
-* Should the action live in the sidebar or the application menu?
-* Should it affect every folder or only a selected subtree?
-* Should the open file's folder stay expanded when other folders collapse?
-
-Once the requester makes these decisions, tell the worker to write a spec describing the chosen behavior and how to test it. Configure a [plan-review gate](/factories/blueprints/gates/#require-plan-approval) so implementation waits for approval of that spec.
+Once the requester decides, tell the worker to write a spec describing the chosen behavior and how to test it. Configure a [plan-review gate](/factories/blueprints/gates/#require-plan-approval) so implementation waits for approval of that spec.
 
 Other requests need less clarification. Adding YAML to an existing language picker, with matching syntax highlighting, can follow an established pattern if research finds no unresolved choices.
 

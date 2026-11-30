@@ -59,24 +59,22 @@ Test one configuration change at a time:
 flowchart LR
   Define[Create and check a Scorer] --> Baseline[Record a baseline]
   Baseline --> Inspect[Investigate failures]
-  Inspect --> Prepare[Prepare one proposed change]
-  Prepare --> Benchmark[Compare configurations]
+  Inspect --> Benchmark[Prepare and benchmark a change]
   Benchmark --> Adopt[Review and apply]
-  Adopt --> Monitor[Monitor subsequent work]
+  Adopt --> Monitor[Keep monitoring]
   Monitor --> Inspect
   Inspect -.->|Recurring failures| Improve["Optional: Self-improvement<br/>configuration proposals"]
-  Improve -.-> Prepare
+  Improve -.-> Benchmark
 ```
 
-1. **Create and check a Scorer.** Choose a worker and an observable requirement, such as building a required package before starting the app. [Create a Scorer](/factories/measure-and-improve/scorers/) for that requirement and score a few completed runs on demand. Inspect those runs yourself and compare your assessment with the Scorer's classifications and reasoning.
-2. **Record a baseline.** Collect results from the current configuration across the task types the worker normally handles. Record the configuration, Scorer settings, task sample, date range, and costs so you can compare later results with the same starting point.
-3. **Investigate failures.** Inspect runs the Scorer classified as failures. Confirm whether the cause is missing context, incorrect instructions, unavailable tools or access, or an unsuitable evaluation criterion before deciding what to change. If the Scorer's criteria are incorrect, revise and recheck the Scorer before using its results to compare configurations.
-4. **Prepare one proposed change.** Change the setting or instruction responsible for the confirmed problem. For the startup example, add the missing build command to the skill. Keep unrelated settings unchanged. Do not apply the change to the shared workflow yet.
-5. **Compare configurations.** Use a [benchmark](/factories/benchmarks/) to compare the current and proposed configurations on the same tasks with the same evaluation criteria. Repeat trials to check whether the difference persists. Check task completion and quality as well as cost.
-6. **Review and apply the change.** Review the proposed configuration and benchmark results, including cost. If the revised startup instructions resolve the failure and the worker still completes the requested tasks, [apply the accepted change](/factories/benchmarks/#apply-a-benchmark-result) through the relevant worker settings or factory definition.
-7. **Monitor subsequent work.** Keep the Scorer active and compare later runs on similar tasks with the baseline. If the Scorer's criteria no longer reflect your requirements, revise them or set its sample rate to 0.
+1. **Create and check a Scorer.** Choose a worker and an observable requirement. [Create a Scorer](/factories/measure-and-improve/scorers/) and score a few completed runs on demand. Compare its classifications and reasoning with your own review.
+2. **Record a baseline.** Collect results from representative tasks. Record the current configuration, Scorer settings, task sample, date range, and costs.
+3. **Investigate failures.** Read the Scorer's reasoning and the underlying runs to identify the cause. Correct and recheck misleading Scorer criteria before comparing configurations.
+4. **Prepare and benchmark a change.** Address one confirmed cause, keeping unrelated settings unchanged. Before applying the change to the shared workflow, [benchmark both configurations](/factories/benchmarks/) on the same tasks with the same evaluation criteria. Repeat trials and compare quality, completion, and cost.
+5. **Review and apply.** Review the proposed change and benchmark results. [Apply the change](/factories/benchmarks/#apply-a-benchmark-result) only if the evidence supports it.
+6. **Keep monitoring.** Compare subsequent work on similar tasks with the baseline. Revise the Scorer, or set its sample rate to 0, when its criteria no longer match your requirements.
 
-Self-improvement can provide the proposed change in step 4 when failures recur. Compare its factory-configuration proposals using the same process before applying them. Review and test application-code fixes through your normal code-review process.
+Self-improvement can propose changes for recurring failures. Benchmark factory-configuration proposals before applying them. Review and test application-code fixes through your normal code-review process.
 
 ## Related pages
 
