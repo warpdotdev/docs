@@ -119,9 +119,7 @@ echo $(which fish) | sudo tee -a /etc/shells
 chsh -s $(which fish)
 ```
 
-:::note
 If you prefer, you can also manually edit the `/etc/shells` file using the editor of your choice (you may need sudo privileges).
-:::
 
 **Why the different locations?** The location of fish depends on how it was installed. Homebrew installs programs under `/usr/local` on macOS with Intel processors, but under `/opt/homebrew` on macOS with Apple Silicon. So, if you used Homebrew to install fish on macOS with Apple Silicon, the location of the executable is - `/opt/homebrew/bin/fish`.\
 You can identify where fish is installed by running `which fish`.

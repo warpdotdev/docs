@@ -397,6 +397,7 @@ COMMON_BOLD_WORDS = {
     "Home", "Workers", "New Team", "Team Discovery", "Help improve Warp",
     "Enabled GitHub Orgs", "Code Review panel", "Conversations Menu",
     "Cost per PR", "Autonomy", "Other…", "Embed",
+    "Accepted", "Duplicate", "View Warp Logs",
 }
 
 
@@ -1118,11 +1119,11 @@ def load_glossary_terms() -> set:
 
 
 _UI_LABEL_BEFORE_RE = re.compile(
-    r"\b(?:click(?:s|ed|ing)?|select(?:s|ed|ing)?|toggl(?:e|es|ed|ing)(?:\s+(?:on|off))?|enable(?:s|d|ing)?|disable(?:s|d|ing)?|choos(?:e|es|ing)|chose|check(?:s|ed|ing)?|uncheck(?:s|ed|ing)?|expand(?:s|ed|ing)?|collapse(?:s|d|ing)?|open(?:s|ed|ing)?|close(?:s|d|ing)?|tap(?:s|ped|ping)?|press(?:es|ed|ing)?|hit(?:s|ting)?|use(?:s|d)?|using|visit(?:s|ed|ing)?|navigate\s+to|go\s+to|under|from|in|on|via|into|next\s+to|through|find|remains?|as|to|with|then|or|and|offer(?:s|ed|ing)?|review(?:s|ed|ing)?|including|compare|between|labeled|called|named|titled|marked|shows?|displays?|appears?\s+as|reads?|set\s+to|change\s+to|turn(?:s|ed|ing)?\s+(?:on|off))\s*(?:the\s+|a\s+|an\s+|your\s+)?[\"'(\[]?\s*$",
+    r"\b(?:click(?:s|ed|ing)?|select(?:s|ed|ing)?|toggl(?:e|es|ed|ing)(?:\s+(?:on|off))?|enable(?:s|d|ing)?|disable(?:s|d|ing)?|choos(?:e|es|ing)|chose|check(?:s|ed|ing)?|uncheck(?:s|ed|ing)?|expand(?:s|ed|ing)?|collapse(?:s|d|ing)?|open(?:s|ed|ing)?|close(?:s|d|ing)?|tap(?:s|ped|ping)?|press(?:es|ed|ing)?|hit(?:s|ting)?|use(?:s|d)?|using|visit(?:s|ed|ing)?|search(?:es|ed|ing)?\s+for|navigate\s+to|go\s+to|under|from|in|on|via|into|next\s+to|through|find|remains?|as|to|with|then|or|and|offer(?:s|ed|ing)?|review(?:s|ed|ing)?|including|compare|between|labeled|called|named|titled|marked|shows?|displays?|appears?\s+as|reads?|set\s+to|change\s+to|turn(?:s|ed|ing)?\s+(?:on|off))\s*(?:the\s+|a\s+|an\s+|your\s+)?[\"'(\[]?\s*$",
     re.IGNORECASE,
 )
 _UI_LABEL_AFTER_RE = re.compile(
-    r"^[\"'.)\]]*\s*(?:button|tab|menu|panel|page|dropdown|toggle|option|section|icon|link|card|modal|dialog|sidebar|window|banner|badge|bar|checkbox|switch|settings?|view|list|column|header|row|item|entry|box|area|pane|drawer|popover|toast|pill|chip|tag|status|role|plan|tier|mode|theme|models?|profile|action|command|shortcut|key|screen|step|wizard|flow|app|integration|provider|server|channel|workspace|team|filter|fallback|segment|segmented|control|source|in\s+the|and\s+\*\*)\b",
+    r"^[\"'.)\]]*\s*(?:button|tab|menu|panel|page|dropdown|toggle|option|section|icon|link|card|modal|dialog|sidebar|window|banner|badge|bar|checkbox|switch|settings?|view|list|column|header|footer|row|item|entry|box|area|pane|drawer|popover|toast|pill|chip|tag|status|role|plan|tier|mode|theme|models?|profile|action|command|shortcut|key|screen|step|wizard|flow|app|integration|provider|server|channel|workspace|team|filter|fallback|segment|segmented|control|source|in\s+the|and\s+\*\*)\b",
     re.IGNORECASE,
 )
 

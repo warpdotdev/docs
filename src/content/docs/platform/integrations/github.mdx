@@ -111,9 +111,7 @@ Configure the integration so every GitHub-triggered run uses the environment and
 
 The repository that triggered the event is always cloned for the run, so an environment is optional. Configure one when runs need additional repositories, a specific Docker image, or setup commands. Pick a GitHub environment whose repositories the same installation covers, since the run authenticates with that installation's token.
 
-:::note
 Unlike Slack and Linear, the GitHub integration isn't created with `oz integration create`. It appears once the Warp Factories GitHub App installation is associated with your team in the Admin Panel.
-:::
 
 ### 4. Connect your GitHub account
 

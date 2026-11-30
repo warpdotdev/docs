@@ -65,7 +65,6 @@ Warp's logs and crash reports _**do not**_ contain any console input or output. 
     zip -j ~/Desktop/warp_preview-logs.zip ~/Library/Logs/warp_preview.log*
     ```
 
-    :::caution
     If your issue is graphical (e.g. no display of windows) or a crash, run Warp with the following command to capture more log information:
 
     ```bash
@@ -75,7 +74,6 @@ Warp's logs and crash reports _**do not**_ contain any console input or output. 
     # Run if Warp Preview on macOS is installed
     RUST_LOG=wgpu_core=info,wgpu_hal=info /Applications/WarpPreview.app/Contents/MacOS/preview
     ```
-    :::
   </TabItem>
   <TabItem label="Windows">
     The Warp log files are located at `$env:LOCALAPPDATA\warp\Warp\data\logs\`.
@@ -96,7 +94,6 @@ Warp's logs and crash reports _**do not**_ contain any console input or output. 
     Compress-Archive -Path "$env:LOCALAPPDATA\warp\WarpPreview\data\logs\warp_preview.log*" -DestinationPath "$([Environment]::GetFolderPath('Desktop'))\warp_preview-logs.zip"
     ```
 
-    :::caution
     If your issue is graphical (e.g. no display of windows) or a crash, run Warp with the following command to capture more log information:
 
     ```powershell
@@ -112,7 +109,6 @@ Warp's logs and crash reports _**do not**_ contain any console input or output. 
     # Run if Warp Preview on Windows is installed for all users
     $env:RUST_LOG="wgpu_core=info,wgpu_hal=info"; & "$env:PROGRAMFILES\WarpPreview\preview.exe"
     ```
-    :::
   </TabItem>
   <TabItem label="Linux">
     The Warp log files are located at `~/.local/state/warp-terminal/`.
@@ -133,7 +129,6 @@ Warp's logs and crash reports _**do not**_ contain any console input or output. 
     (cd ~/.local/state/warp-terminal-preview && tar -czf ~/warp_preview-logs.tar.gz warp_preview.log*)
     ```
 
-    :::caution
     If your issue is graphical (e.g. no display of windows) or a crash, run Warp with the following command to capture more log information:
 
     ```bash
@@ -143,7 +138,6 @@ Warp's logs and crash reports _**do not**_ contain any console input or output. 
     # Run if Warp Preview on Linux is installed
     RUST_LOG=wgpu_core=info,wgpu_hal=info MESA_DEBUG=1 EGL_LOG_LEVEL=debug warp-terminal-preview
     ```
-    :::
   </TabItem>
 </Tabs>
 

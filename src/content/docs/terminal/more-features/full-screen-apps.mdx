@@ -60,6 +60,4 @@ When a running app advertises that it supports the protocol, Warp emits the exte
 * **Supported in**: Vim, Neovim, Emacs, tmux, helix, and other modern TUI apps that opt into CSI u.
 * **Falls back to legacy encoding** when the running app doesn't request progressive enhancement, so older programs keep working unchanged.
 
-:::note
 If a TUI app reports unexpected key events after upgrading Warp, confirm the app itself supports the Kitty keyboard protocol. Most apps require an explicit opt-in (for example, `:set keyprotocol` in Neovim).
-:::

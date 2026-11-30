@@ -111,9 +111,7 @@ Grant your team members the necessary permissions in AWS. Use least-privilege IA
 }
 ```
 
-:::note
 This policy covers Warp's current usage. By default, Warp uses [global inference profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) for models when available. Admins can override the inference profile per model on the **Models** page of the [Admin Panel](/enterprise/team-management/admin-panel/).
-:::
 
 ### 3. Authenticate locally (team member)
 
@@ -149,8 +147,8 @@ Before AWS can trust tokens issued by Warp, register Warp as an OpenID Connect (
 1. Open the [Identity providers](https://console.aws.amazon.com/iam/home#/identity_providers) page in the AWS IAM console.
 2. Click **Add provider**.
 3. For **Provider type**, choose **OpenID Connect**.
-4. For **Provider URL**, enter `https://app.warp.dev`.
-5. For **Audience**, enter `sts.amazonaws.com`.
+4. For "Provider URL", enter `https://app.warp.dev`.
+5. For "Audience", enter `sts.amazonaws.com`.
 6. Click **Add provider**.
 
 After the provider is created, copy its ARN — it will look like `arn:aws:iam::<aws-account-id>:oidc-provider/app.warp.dev`. You'll reference this ARN in the trust policy in the next step.
@@ -225,9 +223,7 @@ Attach the minimum Bedrock invoke permissions policy to the role:
 }
 ```
 
-:::note
 This policy covers Warp's current usage. By default, Warp uses [global inference profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) for models when available. Admins can override the inference profile per model on the **Models** page of the [Admin Panel](/enterprise/team-management/admin-panel/).
-:::
 
 After you create the role, copy its ARN. You'll paste it into the **Models** page in the next step.
 

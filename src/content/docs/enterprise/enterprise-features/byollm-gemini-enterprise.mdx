@@ -64,9 +64,7 @@ Setting up Gemini Enterprise has two parts:
 
 Access is granted through **Workload Identity Federation**, so no long-lived service account key is ever created or shared with Warp. Step 2 covers two ways to grant that access: directly to your federated Warp identities, or through a service account you designate.
 
-:::note
 The Google Cloud steps use the Google Cloud console. If you prefer the command line, see [Alternative: configure Google Cloud with the gcloud CLI](#alternative-configure-google-cloud-with-the-gcloud-cli).
-:::
 
 ### Prerequisites
 
@@ -193,8 +191,8 @@ Connect Warp to the Google Cloud configuration you just created:
 
 1. Open the [Admin Panel](https://app.warp.dev/admin/). Under "Team admin", click the team name, then **Models**. Confirm this is the team whose `TEAM_UID` you used in the Google Cloud bindings.
 2. Find the **Gemini Enterprise** host configuration and enable it.
-3. For **GCP project ID**, enter your `PROJECT_ID` value.
-4. For **Location**, choose the Vertex AI location that should serve requests.
+3. For "GCP project ID", enter your `PROJECT_ID` value.
+4. For "Location", choose the Vertex AI location that should serve requests.
 5. For **WIF audience**, enter the provider resource name in this form:
 
    ```text
