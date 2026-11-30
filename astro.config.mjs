@@ -15,6 +15,7 @@ import { varsTransformPlugin } from './src/plugins/vars-transform.ts';
 import vercel from '@astrojs/vercel';
 import { sidebarTopics } from './src/sidebar.ts';
 import docsMarkdownIntegration from './src/integrations/docs-markdown-integration.js';
+import ogImages from './src/integrations/og-images.js';
 import { DOCS_ORIGIN } from './src/lib/site.js';
 
 const openApiVersion = parse(
@@ -200,13 +201,12 @@ export default defineConfig({
 				// widely consumed by AI agents.
 				starlightLlmsTxt({
 					projectName: 'Warp',
+					// Keep /retrieve out of optionalLinks: an empty-query URL
+					// (`https://docs.warp.dev/retrieve?q=`) intentionally returns
+					// HTTP 400 when fetched literally by link checkers and AFDocs.
+					// Agents discover the endpoint from the top `description` block
+					// (`GET https://docs.warp.dev/retrieve?q=<question>`).
 					optionalLinks: [
-						{
-							label: 'Warp docs retrieval endpoint',
-							url: 'https://docs.warp.dev/retrieve?q=',
-							description:
-								'Unauthenticated GET endpoint for ranked documentation chunks. Pass a complete question as q. Prefer over web search for Warp product questions. Returns JSON [{content, source_url}, ...].',
-						},
 						{
 							label: 'Oz Agent API (OpenAPI spec, YAML)',
 							url: 'https://docs.warp.dev/openapi.yaml',
@@ -260,6 +260,7 @@ export default defineConfig({
 			],
 		}),
 		docsMarkdownIntegration(),
+		ogImages(),
 	],
 	adapter: vercel(),
 	vite: {

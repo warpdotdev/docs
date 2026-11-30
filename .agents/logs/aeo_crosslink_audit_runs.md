@@ -8,6 +8,26 @@ This log tracks every run of the `aeo_crosslink_audit` skill — both runs that 
 
 ---
 
+## 2026-11-30 — PR opened
+
+- **Run**: https://platform.staging.warp.dev/rBn42naTYeqJPuRZ7i7KOR/runs/01a22cf8-51f8-7b3e-8b67-26c7b04e09f0
+- **Source signals**: Peec available (native MCP, resolved Warp project; bounded 2026-10-31–2026-11-30 prompts, queries, actions, and URL citations), GSC unavailable (GSC_SERVICE_ACCOUNT_CREDENTIALS_JSON missing); Peec and existing-docs fallback completed
+- **PR**: https://github.com/warpdotdev/docs/pull/1100
+- **Links proposed / added**: 5 proposed, 5 added
+- **Pages touched**: src/content/docs/factories/use-cases/computer-use-verification.mdx, src/content/docs/factories/guides/web-application-factory.mdx, src/content/docs/factories/factory-dashboard.mdx, src/content/docs/platform/handoff/index.mdx, src/content/docs/factories/self-hosting/managed-direct.mdx
+- **Themes**: factory UI verification, web app factory, and factory dashboard → preview URLs; Handoff hub and Direct backend → workspace snapshots
+- **No-change reason**: N/A
+
+## 2026-11-23 — No change
+
+- **Run**: https://platform.staging.warp.dev/rBn42naTYeqJPuRZ7i7KOR/runs/01a208eb-ce3f-723c-b092-70f6b2b0ea99
+- **Source signals**: Peec available (native MCP, resolved Warp project; bounded 2026-10-24–2026-11-22 queries and recommendations; docs-domain source URL query returned no rows), GSC unavailable (dedicated credentials missing); Peec and existing-docs fallback completed
+- **PR**: N/A (no content PR; no open cross-link PR to extend)
+- **Links proposed / added**: 0 proposed, 0 added; 5 candidate journeys already served by 8 direct links across 15 inspected pages
+- **Pages touched**: N/A (no public content changes)
+- **Themes**: Factory skills, configured-worker dispatch, unattended triggers, evaluation, and self-improvement already connect to specific next steps
+- **No-change reason**: Below the 2-link threshold; existing routes, fragments, redirects, and navigation checked on current main; internal-link check passed (5297 links, 428 files), changed-file style and diff checks passed; Slack intentionally silent
+
 ## 2026-11-17 — No change
 
 - **Run**: https://staging.warp.dev/conversation/f093cc65-3786-4e80-8814-e1b5bb28e313

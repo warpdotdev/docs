@@ -43,6 +43,15 @@
       ]
     },
     {
+      "source": "/retrieve",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/:directory(_astro|assets)/:path(.*)",
       "headers": [
         {
@@ -54,43 +63,23 @@
   ],
   "redirects": [
     {
+      "source": "/pricing(/?)",
+      "destination": "https://www.warp.dev/pricing",
+      "statusCode": 308
+    },
+    {
+      "source": "/contact(/?)",
+      "destination": "https://www.warp.dev/contact",
+      "statusCode": 308
+    },
+    {
       "source": "/factories/teams(/?)",
-      "destination": "/knowledge-and-collaboration/teams/",
+      "destination": "/factories/teams-and-admin-controls/",
       "statusCode": 308
     },
     {
       "source": "/factories/teams.md",
-      "destination": "/knowledge-and-collaboration/teams.md",
-      "statusCode": 308
-    },
-    {
-      "source": "/enterprise/team-management/teams(/?)",
-      "destination": "/knowledge-and-collaboration/teams/",
-      "statusCode": 308
-    },
-    {
-      "source": "/enterprise/team-management/teams.md",
-      "destination": "/knowledge-and-collaboration/teams.md",
-      "statusCode": 308
-    },
-    {
-      "source": "/enterprise/team-management/admin-panel(/?)",
-      "destination": "/knowledge-and-collaboration/admin-panel/",
-      "statusCode": 308
-    },
-    {
-      "source": "/enterprise/team-management/admin-panel.md",
-      "destination": "/knowledge-and-collaboration/admin-panel.md",
-      "statusCode": 308
-    },
-    {
-      "source": "/enterprise/team-management/roles-and-permissions(/?)",
-      "destination": "/knowledge-and-collaboration/roles-and-permissions/",
-      "statusCode": 308
-    },
-    {
-      "source": "/enterprise/team-management/roles-and-permissions.md",
-      "destination": "/knowledge-and-collaboration/roles-and-permissions.md",
+      "destination": "/factories/teams-and-admin-controls.md",
       "statusCode": 308
     },
     {
@@ -6331,6 +6320,16 @@
     {
       "source": "/community/warp-preview-and-alpha-program#key-warp-preview-features",
       "destination": "/support-and-community/community/warp-preview-and-alpha-program/",
+      "statusCode": 308
+    },
+    {
+      "source": "/developer(/?)",
+      "destination": "/factories/api-and-sdk/",
+      "statusCode": 308
+    },
+    {
+      "source": "/developers(/?)",
+      "destination": "/factories/api-and-sdk/",
       "statusCode": 308
     },
     {

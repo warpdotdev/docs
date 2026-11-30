@@ -136,7 +136,7 @@ For test generation, instruct the skill to run the repository's test command, re
 
 #### Cron schedule format
 
-Warp uses standard cron syntax to define schedules.
+Warp uses standard five-field cron syntax, evaluated in UTC.
 
 A cron expression consists of five fields:
 
@@ -146,11 +146,11 @@ minute hour day-of-month month day-of-week
 
 For example:
 
-* `0 10 * * *` runs every day at 10:00 AM.
-* `0 10 */4 * *` runs every four days at 10:00 AM.
-* `0 8 1 * *` runs at 8:00 AM on the first day of every month.
+* `0 10 * * *` runs every day at 10:00 AM UTC.
+* `0 10 */4 * *` runs every four days at 10:00 AM UTC.
+* `0 8 1 * *` runs at 8:00 AM UTC on the first day of every month.
 
-Make sure your cron expression reflects the cadence you want, as Scheduled Agents will run exactly according to this schedule.
+Make sure your cron expression reflects the cadence you want in UTC, as Scheduled Agents run on that schedule.
 
 ### Listing Scheduled Agents
 

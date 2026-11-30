@@ -1,10 +1,10 @@
 ---
-title: Factory definition syntax
+title: Factory definition as code
 description: >-
   Look up the file structure, configuration fields, and supported values
   used to define factory agents, automations, and other resources.
 sidebar:
-  label: "Factory definition"
+  label: "Factory definition as code"
 ---
 import { VARS } from '@data/vars';
 
@@ -67,7 +67,7 @@ webhooks/
   internal-ci.yaml
 ```
 
-See the [example factory definition](#example-factory-definition), the minimal [`01-single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/01-single-repo-quickstart), or the full [`02-sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/02-sdlc-issue-to-pr).
+See the [example factory definition](#example-factory-definition), the minimal [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/single-repo-quickstart), or the full [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/sdlc-issue-to-pr).
 
 ### Worker and agent field names
 
@@ -179,7 +179,7 @@ agentDefaults:
 
 Declares the workflow's stages, workers, transitions, and gates. See [Blueprints](/factories/blueprints/) for the model and [Running an issue-to-PR Blueprint](https://docs.warp.dev/guides/agent-workflows/running-an-issue-to-pr-blueprint/) for the complete exercise.
 
-The Blueprint derives worker delegation from stage assignments. Remove authored `spawnableBy` allowlists when adding it to an existing definition.
+The Blueprint derives worker delegation from stage assignments.
 
 | Field | Description |
 | --- | --- |
@@ -604,7 +604,7 @@ The `oz` harness supplies its own credentials and rejects `auth` and `reasoningL
 
 Pi requires `model` in `provider/model` form. A managed secret or team default must match the model's provider. For credentials configured on your self-hosted worker, use `auth.source: workerEnvironment`. See [Configuring the Pi harness](/factories/harnesses/pi/).
 
-For per-agent harnesses and managed-secret authentication, see [`03-multi-harness`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/03-multi-harness). To use the dashboard instead, see [configuring a third-party harness](/factories/factory-agents/configuration/#configuring-a-third-party-harness).
+For per-agent harnesses and managed-secret authentication, see [`multi-harness`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/multi-harness). To use the dashboard instead, see [configuring a third-party harness](/factories/factory-agents/configuration/#configuring-a-third-party-harness).
 
 #### `agentDefaults.workerHost`
 
@@ -639,7 +639,6 @@ Use `computer-use-agent-auto` for automatic selection. A model suffix selects it
 | Claude Opus 4.6 | `claude-4-6-opus-high`, `claude-4-6-opus-max` |
 | Claude Sonnet 4.6 | `claude-4-6-sonnet-high`, `claude-4-6-sonnet-max` |
 | Claude Opus 4.5 | `claude-4-5-opus`, `claude-4-5-opus-thinking` |
-| Claude Sonnet 4.5 | `claude-4-5-sonnet`, `claude-4-5-sonnet-thinking` |
 | Claude Haiku 5.5 | `claude-5-5-haiku-low`, `claude-5-5-haiku-medium`, `claude-5-5-haiku-high`, `claude-5-5-haiku-xhigh`, `claude-5-5-haiku-max` |
 | Claude Haiku 4.5 | `claude-4-5-haiku` |
 
@@ -675,7 +674,7 @@ All frontmatter keys are optional.
 | `description` | What the agent does. |
 | `workerRole` or [`agentType`](#agenttype) | The agent's role. Set only one. |
 | `credentialStrategy` | Overrides the factory-level [`credentialStrategy`](#credentialstrategy). Omit it to keep the agent's current setting. |
-| `spawnableBy` | Agents allowed to start this agent. Omit it to allow only the foreman, use an empty list to allow none, or list exact agent names. |
+| [`spawnableBy`](#spawnableby) | Workers allowed to start this worker, in addition to those permitted by the Blueprint. |
 | `networkPolicy` | Combines with the factory's [`networkPolicy`](#networkpolicy); denials at either scope take precedence over user-configured allowances. |
 | `model`, `harness` | Override the corresponding [`agentDefaults`](#agentdefaults). Set at most one. |
 | `runner`, `environmentId`, `secrets`, `mcpServers`, `workerHost`, `computerUseModel` | Override the corresponding [`agentDefaults`](#agentdefaults), subject to each field's inheritance rules. |
@@ -687,6 +686,30 @@ An agent's `harness` object is a sparse override of [`agentDefaults.harness`](#a
 
 **Optional.**
 The agent's role: `CUSTOM` (default), `FOREMAN` (alias `MAIN`), `TRIAGE`, `SPEC`, `IMPLEMENT`, `REVIEW`, or `VERIFY`. Every factory has one foreman, which serves as its entry point and the default automation target. See [Factory workers](/factories/factory-agents/) for role behavior.
+
+### `spawnableBy`
+
+**Optional.**
+Lists exact worker names from the same factory that may start this worker.
+
+Without a Blueprint, omitting `spawnableBy` lets only the foreman start a non-foreman worker. An empty list (`spawnableBy: []`) allows none; an explicit list allows only the named workers.
+
+With a Blueprint, `spawnableBy` permits named workers to launch this worker as an *ad hoc subagent*: a separate run for a subtask that reports results to its parent. The permission applies across the caller's stages, not just one stage. Omitting the field or setting `[]` grants no ad hoc subagent permission, including to the foreman.
+
+Blueprint stage assignments and ad hoc subagent permissions are independent. An empty `spawnableBy` list doesn't block Blueprint stage delegation, and a stage assignment alone doesn't permit ad hoc subagent launches. Ad hoc subagents cannot advance the Blueprint, manage its gates, or complete the factory work item, even when the same worker is assigned a Blueprint stage.
+
+For example, if your factory declares an `implementer` worker, this researcher permits it to request research subtasks:
+
+```markdown title="workers/researcher/worker.md"
+---
+spawnableBy:
+  - implementer
+---
+
+Research the assigned question and return findings to your parent.
+```
+
+The researcher doesn't need a Blueprint stage assignment. To allow a worker to launch ad hoc subagents of itself, include its own name in its `spawnableBy` list.
 
 ## `automations/<name>/automation.md`
 
@@ -730,7 +753,7 @@ Slack, Microsoft Teams, Linear, and Jira triggers require the matching [factory 
 **Conditionally required.** Required for `webhook` / `received` and Microsoft Teams triggers; optional for other providers except `schedule`, which accepts no authored filters.
 Narrows which events start runs. Available keys depend on the provider and event. Keys combine with AND; within an inclusion list, any value can match. Omitting an optional list filter adds no restriction, but provider defaults still apply. For example, GitHub's [`skip_bots` defaults to `all`](/factories/integrations/github/#events-from-bots-dont-start-work).
 
-A `webhook` trigger for `received` requires `webhook_ids`: a one-item list with one webhook UID. It supports `in` only and doesn't accept a file name. To listen to multiple webhooks, add one trigger per UID. The optional `payload` pattern matches against the delivery's JSON body. See [webhook payload filters](/factories/automations/#payload-filters-for-webhook-triggers) for the pattern syntax.
+A `webhook` trigger for `received` requires `webhook_ids`: a one-item list with one webhook UID. It supports `in` only and doesn't accept a file name. To listen to multiple webhooks, add one trigger per UID. The optional `payload` pattern matches against the delivery's JSON body with `in`, `not_in`, `exists`, and `contains` operators. See [webhook payload filters](/factories/automations/#payload-filters-for-webhook-triggers) for the pattern syntax.
 
 The [trigger reference](/factories/automation-triggers/) lists canonical API keys separately from definition-file aliases, with matcher syntax, provider-specific defaults, and deferred name-resolution limits.
 
@@ -748,6 +771,8 @@ triggers:
 
 **Conditionally required.** Required for `schedule` / `cron_fired` and invalid for other triggers.
 Defines an inline UTC schedule for a `schedule` / `cron_fired` trigger. The object requires `cron`, which accepts a five-field expression or a descriptor such as `@daily` or `@every 1h`. Use optional `name` to distinguish multiple schedules; at most one can omit it. Changing only `cron` updates a schedule, while changing `name` replaces it.
+
+Cron expressions reject `CRON_TZ=` and `TZ=` prefixes and six-field forms with seconds. Convert local clock times to UTC before setting `cron`. The schedule doesn't adjust for daylight saving time.
 
 ```yaml
 triggers:
@@ -768,7 +793,7 @@ The `harness` object uses the same sparse override as an agent. Automation-level
 ## `runners/<name>.yaml`
 
 **Optional resource.**
-Runner files define compute. Agents and automations select a file by name with `runner`. See [cloud agent runners](/factories/runners/) for runtime behavior and [`02-sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/02-sdlc-issue-to-pr) for Linux and macOS examples.
+Runner files define compute. Agents and automations select a file by name with `runner`. See [cloud agent runners](/factories/runners/) for runtime behavior and [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/sdlc-issue-to-pr) for Linux and macOS examples.
 
 ```yaml title="runners/linux-build.yaml"
 description: Linux runner for payments builds and tests
@@ -848,7 +873,7 @@ Factory members who can access the router can also select it from model catalogs
 ## `benchmarks/<suite-slug>/suite.yaml`
 
 **Optional resource.**
-Benchmark suite files define trials for one agent, with reusable configurations and an ordered task list. The directory slug is the suite's stable identity; changing `name` doesn't move the file. See [benchmarks](/factories/benchmarks/) for how to run a suite.
+Benchmark suite files define trials for one agent or Blueprint stage, with reusable configurations and an ordered task list. The directory slug is the suite's stable identity; changing `name` doesn't move the file. See [benchmarking factory configurations](/factories/benchmarks/) for how to run a suite.
 
 ```yaml title="benchmarks/pull-request-review/suite.yaml"
 name: Pull request review
@@ -871,7 +896,18 @@ tasks:
 | --- | --- | --- | --- |
 | <span id="name-1" />`name` | Yes | None | Suite display name; must be unique in the factory. |
 | <span id="description-2" />`description` | No | Not specified | What the suite measures. |
-| <span id="agent-1" />`worker` or `agent` | For worker-targeted suites | None | The factory worker used for every task in the suite. Set only one. |
+| <span id="agent-1" />`worker` or `agent` | Exactly one target | None | The factory worker used for every task. Set only one. Mutually exclusive with `stage`. |
+| `stage` | Exactly one target | None | Blueprint stage to enter directly for each trial. Trials stop when that stage completes. Mutually exclusive with `agent` or `worker`. |
+
+### `correctnessScorer`
+
+**Optional.**
+Overrides the built-in Correctness judge for this suite, independently of the agent under test. Omit an override to inherit its default.
+
+| Field | Description |
+| --- | --- |
+| `model` | Judge model or factory model-router reference. Defaults to the factory's scoring model. |
+| `runner` | Named factory runner used by the judge. |
 
 ### `configurations`
 
@@ -883,7 +919,9 @@ The optional `workers` list, or its legacy alias `agents`, pins factory workers 
 | Field in `configurations[].agents[]` | Required | Description |
 | --- | --- | --- |
 | `agent` | Yes | The factory agent's name. List each agent once per configuration. |
-| `model` or `harness` | Exactly one | Model selection. A `harness` requires `type` and `model`; `type` accepts `oz`, `claude`, `claude-code`, or `codex`. Optional `auth` follows the [harness authentication rules](#agentdefaultsharness). |
+| `model` or `harness` | Exactly one | Model selection. A `harness` requires `type` and `model`; supported `type` values are `oz`, `claude`, `claude-code`, `codex`, and `pi`. Optional `auth` follows the [harness authentication rules](#agentdefaultsharness). |
+
+For Pi, use a `provider/model` identifier as described in [Configuring the Pi harness](/factories/harnesses/pi/).
 
 Omitted agents use their settings at launch time.
 
@@ -911,12 +949,11 @@ startingRepoRefs:
 
 | Field | Required | Default | Description |
 | --- | --- | --- | --- |
-| <span id="title" />`title` | Yes | None | Task display name; doesn't need to match the task slug. |
+| <span id="title" />`title` | Yes | None | Task display name; must be unique within the suite and doesn't need to match the task slug. |
 | <span id="prompt" />`prompt` | Yes | None | Instructions sent to the agent. |
 | <span id="successcriteria" />`successCriteria` | Yes | None | Correctness Scorer's evaluation criteria. |
 | <span id="sourcerunid" />`sourceRunId` | No | Not specified | ID of the prior run that produced the task; can refer to a deleted run. |
 | <span id="tags" />`tags` | No | Not specified | Ordered list of task labels. |
-| <span id="linearseed" />`linearSeed` | No | Not specified | JSON-compatible starting state for the trial's isolated Linear workspace. |
 
 ### `startingRepoRefs`
 
@@ -1170,7 +1207,7 @@ agentDefaults:
   workerHost: SELF_HOSTED_WORKER_ID
 ```
 
-Replace `SELF_HOSTED_WORKER_ID` with the worker's ID and pair it with a runner whose `platform` matches the worker. See the [Self-hosting quickstart](/factories/self-hosting/quickstart/) or copy [`07-self-hosted-worker`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/07-self-hosted-worker).
+Replace `SELF_HOSTED_WORKER_ID` with the worker's ID and pair it with a runner whose `platform` matches the worker. See the [Self-hosting quickstart](/factories/self-hosting/quickstart/) or copy [`self-hosted-worker`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/self-hosted-worker).
 
 ## Related pages
 
