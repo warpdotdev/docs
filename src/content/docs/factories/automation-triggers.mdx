@@ -191,12 +191,14 @@ Use `provider: jira` with the [Jira integration](/factories/integrations/jira/).
 
 | Event | Native filter keys | Example `filter` |
 | --- | --- | --- |
-| `issue_created`, `issue_labeled` | `project_keys`, `labels` | `{project_keys: [ENG], labels: [factory-ready]}` |
-| `status_changed` | `project_keys`, `status_ids` | `{project_keys: [ENG], status_ids: ["10001"]}` |
-| `agent_session_created` | `project_keys`, `labels`, `keywords` | `{project_keys: [ENG], labels: [factory-ready]}` |
-| `app_mentioned` | `project_keys`, `labels`, `keywords` | `{project_keys: [ENG], keywords: [investigate]}` |
+| `issue_created`, `issue_labeled` | `project_keys`, `labels`, `jql` | `{project_keys: [ENG], labels: [factory-ready]}` |
+| `status_changed` | `project_keys`, `status_ids`, `jql` | `{project_keys: [ENG], status_ids: ["10001"]}` |
+| `agent_session_created` | `project_keys`, `labels`, `keywords`, `jql` | `{project_keys: [ENG], labels: [factory-ready]}` |
+| `app_mentioned` | `project_keys`, `labels`, `keywords`, `jql` | `{project_keys: [ENG], keywords: [investigate]}` |
 
 `project_keys` uses keys such as `ENG`; `status_ids` uses string IDs, not status names. Labels are case-sensitive names. `issue_labeled` matches newly added included labels and checks excluded labels against the current set. Session and mention labels refer to the issue's current labels. Jira has no authoring aliases.
+
+`jql` takes an optional Jira issue query string (or `null`), trimmed before validation to 1–10,000 characters. It is mutually exclusive with Basic issue predicates; event predicates remain active.
 
 `app_mentioned` matches comments that mention the installed Warp app, including replies. Its keywords match the comment's text, excluding mention markup, not the issue's title or description. For `agent_session_created`, `keywords` is accepted for compatibility but doesn't restrict matching; use projects and labels to narrow sessions.
 
