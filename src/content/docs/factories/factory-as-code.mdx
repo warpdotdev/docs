@@ -108,6 +108,8 @@ python3 scripts/validate_factory_files.py FACTORY_ROOT
 
 Replace `FACTORY_ROOT` with the directory containing `factory.yaml`. The script submits factory, agent, automation, runner, and scorer files to Warp's validation service and reports errors by file and line. It doesn't submit routers, benchmarks, webhooks, or skills.
 
+The script collects agent files from `agents/`, not worker files from `workers/`. For a `workers/` definition, use [Factory MCP validation](/factories/factory-mcp/#tool-reference), Warp-managed save validation, or the [factory pull request checks](#pull-request-checks) to include worker files.
+
 A pass doesn't confirm runner references or team-dependent resources such as secrets and environments. Use the [factory pull request checks](#pull-request-checks) and validation when the definition is applied for the remaining checks.
 
 For a CI job built on the script, see the example repository's [validation workflow](https://github.com/warpdotdev/warp-factory-examples/blob/main/.github/workflows/validate.yml).
@@ -798,7 +800,7 @@ Runner files define compute. Agents and automations select a file by name with `
 ```yaml title="runners/linux-build.yaml"
 description: Linux runner for payments builds and tests
 setupCommands:
-  - corepack enable
+  - node --version
 instanceShape:
   vcpus: 4
   memoryGb: 8
@@ -806,8 +808,10 @@ platform:
   os: linux
   arch: x86_64
   linux:
-    dockerImage: ubuntu:22.04
+    dockerImage: node:22-bookworm
 ```
+
+The image supplies Node.js; the setup command checks that it's available. Use an image containing your project's toolchain, and add its dependency installation and build commands as needed. See [Linux image requirements](/factories/runners/#operating-systems).
 
 | Field | Required | When omitted | Description |
 | --- | --- | --- | --- |
@@ -994,6 +998,7 @@ exactly one declared label.
 | <span id="samplingrate" />`samplingRate` | No | `10` | Percentage of eligible runs to score, from 0 through 100. Rounds to two decimal places; `0` disables automatic scoring. |
 | <span id="model" />`model` | Yes | None | Model that judges runs. |
 | <span id="selfimprovement-1" />`selfImprovement` | No | `false` | When `true`, failing scores can feed self-improvement, which proposes definition changes in pull requests. |
+| `stages` | For stage-scoped scoring | None | Non-empty list of unique blueprint stage names. Requires a blueprint; use instead of `workers` or `agents`. |
 
 ### `agents`
 
@@ -1185,7 +1190,7 @@ issue's acceptance criteria and return unresolved product questions to a human.
 ```yaml title="runners/linux-build.yaml"
 description: Linux runner for payments builds and tests
 setupCommands:
-  - corepack enable
+  - node --version
 instanceShape:
   vcpus: 4
   memoryGb: 8
@@ -1193,7 +1198,7 @@ platform:
   os: linux
   arch: x86_64
   linux:
-    dockerImage: ubuntu:22.04
+    dockerImage: node:22-bookworm
 ```
 
 ### Routing to a self-hosted worker
