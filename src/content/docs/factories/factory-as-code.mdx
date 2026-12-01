@@ -71,7 +71,7 @@ See the [example factory definition](#example-factory-definition) for a copyable
 
 ### Worker and agent field names
 
-The schema accepts worker-named fields and their legacy agent-named aliases. Existing factories can keep their `agents/` layout and agent-named fields. Each definition uses one directory root (`workers/` or `agents/`), and each object uses one spelling from each field alias pair.
+The schema accepts worker-named fields and their legacy agent-named aliases. Existing factories can keep their `agents/` layout and agent-named fields. Each definition uses one directory root (`workers/` or `agents/`). For each field alias pair, use either the worker or agent form in a configuration object, not both.
 
 | Worker field | Legacy alias | Location |
 | --- | --- | --- |
