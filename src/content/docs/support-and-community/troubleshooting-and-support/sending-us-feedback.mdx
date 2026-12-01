@@ -180,7 +180,7 @@ Collect a sample using the steps for your platform and attach it to a new [GitHu
     1. Reproduce the high CPU usage or unresponsiveness in Warp.
     2. While the issue is occurring, open **Activity Monitor**, select the **Warp** process, and click **Sample Process**.
 
-    <figure>
+    <figure style={{ maxWidth: "736px" }}>
     ![Sampling the Warp process in Activity Monitor](../../../../assets/support-and-community/activity-monitor-sample-process.png)
     <figcaption>Sampling a Warp process in Activity Monitor.</figcaption>
     </figure>
@@ -257,4 +257,6 @@ The [`/copy-debugging-id`](/agents/capabilities/slash-commands/) slash command c
 
 The copied text is a small JSON payload with the conversation ID, plus the request ID when the command is run on a specific agent response — for example, `{"conversation_id":"abc123"}`. If the conversation hasn't reached Warp's servers yet, the command reports that no debugging ID is available; send a prompt first, then run it again.
 
+<figure style={{ maxWidth: "736px" }}>
 ![Agent Mode error message with Send Feedback button and debug information containing request and conversation IDs](../../../../assets/support-and-community/send-feedback-debugging-information.png)
+</figure>
