@@ -169,6 +169,22 @@ rather than expecting the finished run to resume in place.
 
 **Fix:** Edit the stage's `prompt`, `to`, or `gates` in the [blueprint definition](/factories/factory-as-code/#blueprint), then validate and apply it. Start new test work; replies to existing work keep that run's selected blueprint.
 
+### The implement worker cannot reach npm or other package registries
+
+**Cause:** The sandbox image or setup never installs the toolchain, or the
+network policy blocks the registry host.
+
+**Fix:**
+
+1. Put install commands in the worker's
+   [environment](/factories/environments/) or repository setup so every run
+   starts with the same packages.
+2. Confirm the [runner](/factories/runners/) image includes the language
+   runtime you need.
+3. Allow registry hosts such as `registry.npmjs.org` in `allowedHosts`, and
+   remove conflicting `deniedHosts` entries. See
+   [network requests fail during a run](#network-requests-fail-during-a-run).
+
 ### Network requests fail during a run
 
 **Cause:** A factory or worker [network policy](/factories/factory-as-code/#networkpolicy) blocks hosts outside its allowed set. This can prevent package downloads, API calls, or inference requests.
