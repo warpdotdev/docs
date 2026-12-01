@@ -916,15 +916,19 @@ This is the single most drifted term in the docs, so the rule is narrow on purpo
 - **Proper nouns keep their capital A.** `Agent Mode`, `Agent Profiles`, `Agent Memory`, `Agent Management Panel`, and `Warp Agent CLI` are feature names, not instances of the generic term.
 
 - **Warp's Agents** - Approved plural phrasing when referring to agents in Warp (for example, in overviews or descriptions such as "LLMs for Warp's Agents"), alongside generic "agents".
-- ❌ **Avoid singular "Warp's agent".** It blurs whether you mean the built-in harness or a generic agent. Rewrite instead:
+- ❌ **Avoid singular "Warp's Agent", "Warp's agent", and "Warp's own agent".** Standardize on **"the Warp Agent"** (or **"The Warp Agent"** at the start of a sentence) for the built-in harness; `style_lint` enforces this with the `warp-agent-phrasing` check. Rewrite instead:
 
   - Referring to the built-in harness → "the Warp Agent"
   - Referring to agents generally → "agents" or "Warp's Agents"
   - Referring to the server-side runtime → "the Warp Agent harness"
 
+  Exemptions: approved plurals ("Warp's Agents" / "Warp's agents"), possessive modifiers of other nouns or features ("Warp's Agent Mode", "Warp's Agent Management Panel", "Warp's agent observability", "Warp's agent interface", "Warp's agentic terminal"), and historical changelog entries.
+
 ✅ "The Warp Agent can run commands and edit files." (the built-in harness)
+✅ "Ask the Warp Agent to translate your settings." (standardized singular phrasing)
 ✅ "Choose from top LLMs for Warp's Agents." (approved plural phrasing)
 ✅ "Profiles control how agents behave." (generic)
+❌ "Ask Warp's Agent to translate your settings." (use "the Warp Agent")
 ❌ "Warp's agent can run commands." (ambiguous singular)
 
 ### Automation Platform terminology
@@ -981,6 +985,7 @@ The platform is not something you address — it runs and coordinates agents, an
 - ❌ "Ozzies" → Use "agents", "instances", or "subagents"
 - ❌ "Deploying an Oz" → Use "Deploying an agent"
 - ❌ "The Oz Agent" → Use "the agent" or "the Warp Agent"
+- ❌ "Warp's Agent" / "Warp's agent" / "Warp's own agent" → Use "the Warp Agent" (singular built-in harness) or "agents" / "Warp's Agents" (plural). Possessive modifiers of other nouns ("Warp's Agent Mode", "Warp's Agent Management Panel", "Warp's agentic terminal") and historical changelog entries are exempt.
 - ❌ "Oz is running" → Use "An agent is running" or "A run is in progress"
 - ❌ "AI agents" → Use "agents" (the "AI" prefix is redundant)
 - ❌ "Ambient Agents" / "ambient agents" → Use "Cloud Agents" / "cloud agents" ("ambient" is no longer a product term)

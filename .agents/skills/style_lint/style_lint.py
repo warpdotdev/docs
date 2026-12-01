@@ -236,6 +236,46 @@ OZ_TERMS_TO_AVOID = [
     (r"\b[Aa]mbient [Aa]gents?\b", "Use 'cloud agent(s)' — 'ambient' is no longer a product term"),
 ]
 
+# Singular possessive references to the Warp Agent ("Warp's Agent",
+# "Warp's agent", "Warp's own agent") should use "the Warp Agent".
+WARP_AGENT_POSSESSIVE_RE = re.compile(
+    r"\bWarp['\u2019]s\s+(?:own\s+)?agent\b",
+    re.IGNORECASE,
+)
+# When followed by one of these words, "agent" modifies a feature or noun
+# (e.g. "Warp's Agent Mode", "Warp's Agent Management Panel", "Warp's agent
+# observability") rather than naming the Warp Agent itself.
+WARP_AGENT_MODIFIER_NEXT_WORDS = {
+    "capabilities",
+    "cli",
+    "context",
+    "conversation",
+    "conversations",
+    "dashboard",
+    "experience",
+    "feature",
+    "features",
+    "harness",
+    "input",
+    "interface",
+    "management",
+    "memory",
+    "mode",
+    "notification",
+    "notifications",
+    "observability",
+    "panel",
+    "platform",
+    "profile",
+    "profiles",
+    "runtime",
+    "session",
+    "sessions",
+    "settings",
+    "workflow",
+    "workflows",
+}
+
 # Tone: AI-generated-sounding words from AGENTS.md → Voice & tone → "Words to
 # avoid". Report-only (never auto-fixed): every hit needs a human rewrite that
 # names the specific capability, not a mechanical substitution.
@@ -1070,6 +1110,40 @@ def check_oz_terms(lines: List[str], filepath: str) -> List[Issue]:
     return issues
 
 
+def check_warp_agent_phrasing(lines: List[str], filepath: str) -> List[Issue]:
+    """Flag singular possessive 'Warp's Agent' / 'Warp's agent' / 'Warp's own agent'.
+
+    Skips fenced code blocks, inline code, Markdown link/image destinations,
+    and possessive modifiers of other nouns or feature names (including when
+    the modified noun wraps onto the next line, as in folded frontmatter
+    descriptions like "Warp's Agent\\n  Management Panel").
+    """
+    issues = []
+    in_code_block = False
+    for i, line in enumerate(lines, 1):
+        if line.strip().startswith("```"):
+            in_code_block = not in_code_block
+            continue
+        if in_code_block:
+            continue
+        prose_line = _strip_inline_code(_strip_markdown_destinations(line))
+        for m in WARP_AGENT_POSSESSIVE_RE.finditer(prose_line):
+            after = prose_line[m.end():].lstrip()
+            if not after and i < len(lines):
+                next_line = lines[i].strip()
+                if next_line and not next_line.startswith(("```", "---", "#")):
+                    after = next_line
+            next_word_match = re.match(r"([A-Za-z]+)", after)
+            if next_word_match and next_word_match.group(1).lower() in WARP_AGENT_MODIFIER_NEXT_WORDS:
+                continue
+            issues.append(Issue(
+                filepath, i, "warp-agent-phrasing",
+                f'Avoid "{m.group(0)}" → Use "the Warp Agent" (or "The Warp Agent" at sentence start)',
+                "warning",
+            ))
+    return issues
+
+
 def check_deprecated_terms(lines: List[str], filepath: str) -> List[Issue]:
     """Check for deprecated terminology (whitelist/blacklist/blocklist).
 
@@ -1796,6 +1870,7 @@ def run_all_checks(filepath: Path) -> List[Issue]:
     issues.extend(check_callout_density(lines, str(filepath)))
     issues.extend(check_product_casing(lines, str(filepath)))
     issues.extend(check_oz_terms(lines, str(filepath)))
+    issues.extend(check_warp_agent_phrasing(lines, str(filepath)))
     issues.extend(check_deprecated_terms(lines, str(filepath)))
     issues.extend(check_hardcoded_vars(lines, str(filepath)))
     issues.extend(check_platform_determiner(lines, str(filepath)))
