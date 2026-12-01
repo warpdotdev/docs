@@ -105,4 +105,36 @@ for (const [source, destination] of [
 	assert.equal(matches[0].destination, destination);
 	assert.equal(matches[0].statusCode, 308);
 }
-console.log(`Sidebar OK: ${entries.length} tabs, ${groups} groups, ${hiddenTerminal.length} retained Terminal URLs, Platform ownership, redirects, and discovery.`);
+const security = documentAt('factories/infrastructure-and-security');
+assert.equal(security.querySelector('h1').textContent.trim(), 'Factory security');
+assert.ok(security.querySelector('.sidebar-pane a[href="/factories/infrastructure-and-security/"]'));
+for (const id of ['control-plane-and-execution-plane', 'network-controls', 'runners',
+	'choose-an-execution-host', 'managed-self-hosting-structures', 'choose-inference-independently',
+	'inference-options-for-factory-runs', 'zero-data-retention-zdr-for-factory-inference',
+	'provider-retention', 'choose-inference-covered-by-provider-zdr', 'understand-collection-and-storage',
+	'configure-your-factory', 'networking-for-byo-inference-endpoints', 'credential-boundaries',
+	'factory-roles-and-permissions', 'metering', 'deployment-checklist', 'related-pages']) {
+	assert.ok(security.getElementById(id), `lost original security fragment: ${id}`);
+}
+const infrastructure = documentAt('factories/infrastructure');
+for (const id of ['choose-an-execution-model', 'warp-hosted-execution', 'what-it-looks-like',
+	'send-work-to-a-factory', 'managed-self-hosting', 'related-pages']) {
+	assert.ok(infrastructure.getElementById(id), `lost deployment fragment: ${id}`);
+}
+assert.ok(infrastructure.querySelector('main img[src*="cloud-agents-infra"]'), 'lost hosted diagram');
+assert.ok(security.querySelector('main a[href="/factories/infrastructure/"]'));
+assert.ok(infrastructure.querySelector('main a[href="/factories/infrastructure-and-security/"]'));
+for (const prefix of ['/factories', '/platform', '/agent-platform/platform', '/agent-platform/cloud-agents']) {
+	for (const [suffix, destination] of [
+		['(/?)', '/factories/infrastructure/'], ['.md', '/factories/infrastructure.md'],
+	]) {
+		const source = `${prefix}/deployment-patterns${suffix}`;
+		const matches = redirects.filter((rule) => rule.source === source);
+		assert.equal(matches.length, 1, `missing or duplicate deployment redirect: ${source}`);
+		assert.equal(matches[0].destination, destination);
+		assert.equal(matches[0].statusCode, 308);
+	}
+}
+assert.ok(!redirects.some((rule) => rule.destination.replace(/\/$/, '') === '/factories/deployment-patterns'),
+	'legacy deployment redirect chain');
+console.log(`Sidebar OK: ${entries.length} tabs, ${groups} groups, ${hiddenTerminal.length} retained Terminal URLs, Platform ownership, security fragments, and deployment redirects.`);
