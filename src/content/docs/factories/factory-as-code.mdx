@@ -102,7 +102,7 @@ The `warp/factory-config` check validates definition changes against your team a
 
 For `workers/` definitions, validate the complete tree by [opening a pull request](#pull-request-checks), saving changes in a Warp-managed factory, or calling [Factory MCP's `validate_factory_files` tool](/factories/factory-mcp/).
 
-For legacy `agents/` definitions, the [`warp-factory-examples`](https://github.com/warpdotdev/warp-factory-examples) repository includes [`validate_factory_files.py`](https://github.com/warpdotdev/warp-factory-examples/blob/main/scripts/validate_factory_files.py). From a checkout of that repository, run the script against your definition's root directory. It requires Python 3 and a network connection to Warp's validation service, but no Warp login or existing factory.
+For legacy `agents/` definitions, the [`warp-factory-examples`](https://github.com/warpdotdev/warp-factory-examples) repository includes [`validate_factory_files.py`](https://github.com/warpdotdev/warp-factory-examples/blob/main/scripts/validate_factory_files.py). Clone the repository, then run the script from the repository directory, passing the path to your factory definition's root directory. You'll need Python 3 and internet access to reach Warp's validation service. You don't need to log in to Warp or create a factory first.
 
 ```bash
 python3 scripts/validate_factory_files.py FACTORY_ROOT
