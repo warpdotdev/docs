@@ -10,7 +10,7 @@ import { VARS } from '@data/vars';
 
 A factory definition is a versioned tree of YAML and Markdown files rooted at `factory.yaml`. It defines [Factory Workers](/factories/factory-agents/), an optional [Factory Blueprints](/factories/blueprints/) workflow, automations, runners, model routers, benchmarks, scorers, skills, and webhooks. Keys are case-sensitive.
 
-Each worker file (`workers/<name>/worker.md`) defines a worker's role, execution settings, and shared instructions. A [blueprint](#blueprint) assigns a worker to a stage by its directory name (`stages.<name>.worker`), supplying that stage's procedure, inputs, outputs, and gates.
+Each worker file (`workers/<name>/worker.md`) defines a worker's role, execution settings, and shared instructions. A [blueprint](#blueprint) assigns a worker to a stage by its directory name (`stages.<name>.worker`), and supplies that stage's procedure, inputs, outputs, and gates.
 
 For copyable `workers/` definitions, see the [`blueprint` example](#blueprint) and [example factory definition](#example-factory-definition) on this page. For additional complete definitions using the legacy `agents/` layout and its CI validation script, see [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples).
 
