@@ -100,7 +100,7 @@ The `warp/factory-config` check validates definition changes against your team a
 
 ### Validate locally or in CI
 
-For `workers/` definitions, validate the complete tree with [pull request checks](#pull-request-checks), save validation in a Warp-managed factory, or [coding-agent validation](#validate-with-a-coding-agent) (`factory-files` skill or Factory MCP's `validate_factory_files` tool).
+For `workers/` definitions, validate the complete tree with [pull request checks](#pull-request-checks), save validation in a Warp-managed factory, or [Factory MCP's `validate_factory_files` tool](/factories/factory-mcp/).
 
 For legacy `agents/` definitions, the [`warp-factory-examples`](https://github.com/warpdotdev/warp-factory-examples) repository includes [`validate_factory_files.py`](https://github.com/warpdotdev/warp-factory-examples/blob/main/scripts/validate_factory_files.py). From a checkout of that repository, run the script against your definition's root directory. It requires Python 3 and a network connection to Warp's validation service, but no Warp login or existing factory.
 
@@ -116,8 +116,8 @@ For a CI job built on the script for `agents/` definitions, see the example repo
 
 ### Validate with a coding agent
 
-* **Warp Agent** - Ask the Warp Agent to change or check the definition. Its `factory-files` skill validates complete `workers/` and `agents/` definitions before opening a pull request. For example: "Add a nightly dependency-audit automation and validate the definition."
-* **Factory MCP** - Connect another coding agent to [Factory MCP](/factories/factory-mcp/) and use `validate_factory_files` for complete-tree validation.
+* **Factory MCP** - Connect any coding agent (including the Warp Agent) to [Factory MCP](/factories/factory-mcp/) and use `validate_factory_files` for complete-tree validation of `workers/` and `agents/` definitions.
+* **Warp Agent (`factory-files` skill)** - For legacy `agents/` definitions, ask the Warp Agent to change or check the definition before opening a pull request. Its bundled validator script currently collects only `agents/` files.
 * **Other agents** - For legacy `agents/` definitions, have the agent run the [validator script](#validate-locally-or-in-ci).
 
 ## JSON Schema
