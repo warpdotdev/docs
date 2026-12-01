@@ -21,7 +21,7 @@ Choose where to host the definition when you create a factory:
 * **Warp-managed (default)** - Edit the definition in the [{VARS.FACTORY_WEB_APP}](/factories/factory-dashboard/) or [clone its Git repository](/factories/factory-dashboard/#clone-a-warp-hosted-definition) to work locally. Push local changes to a separate branch, then review and merge them in the factory dashboard.
 * **GitHub** - On paid plans, keep the definition in your own repository. The web app links to the files in a read-only view. Merges to the production branch (`main` by default) update the factory. See [plan eligibility](/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-factories-plans).
 
-Both modes share the file format. You can link a Warp-managed factory to GitHub later.
+Both modes share the file format. You can link a Warp-managed factory to GitHub later. If the definition already lives in a GitHub, GitLab, or Azure DevOps repository, [create the factory from that definition](/factories/link-existing-definition/).
 
 The definition repository stores configuration, not the execution environment or run data. Configure [execution hosting](/factories/infrastructure-and-security/#choose-an-execution-host) and [run-data storage](/factories/self-hosting/data-storage/) separately.
 
