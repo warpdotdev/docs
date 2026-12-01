@@ -12,7 +12,7 @@ A factory definition is a versioned tree of YAML and Markdown files rooted at `f
 
 Each worker file (`workers/<name>/worker.md`) defines a worker's role, execution settings, and shared instructions. A [blueprint](#blueprint) assigns a worker to a stage by its directory name (`stages.<name>.worker`), supplying that stage's procedure, inputs, outputs, and gates.
 
-For copyable `workers/` definitions, see the [`blueprint` example](#blueprint) and [example factory definition](#example-factory-definition) on this page. For additional complete definitions using the legacy `agents/` layout and a CI validation script, see [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples).
+For copyable `workers/` definitions, see the [`blueprint` example](#blueprint) and [example factory definition](#example-factory-definition) on this page. For additional complete definitions using the legacy `agents/` layout and its CI validation script, see [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples).
 
 ## Where the definition lives
 
@@ -100,23 +100,25 @@ The `warp/factory-config` check validates definition changes against your team a
 
 ### Validate locally or in CI
 
-The [`warp-factory-examples`](https://github.com/warpdotdev/warp-factory-examples) repository includes [`validate_factory_files.py`](https://github.com/warpdotdev/warp-factory-examples/blob/main/scripts/validate_factory_files.py). From a checkout of that repository, run the script against your definition's root directory. It requires Python 3 and a network connection to Warp's validation service, but no Warp login or existing factory.
+For `workers/` definitions, validate the complete tree with [pull request checks](#pull-request-checks), save validation in a Warp-managed factory, or [coding-agent validation](#validate-with-a-coding-agent) (`factory-files` skill or Factory MCP's `validate_factory_files` tool).
+
+For legacy `agents/` definitions, the [`warp-factory-examples`](https://github.com/warpdotdev/warp-factory-examples) repository includes [`validate_factory_files.py`](https://github.com/warpdotdev/warp-factory-examples/blob/main/scripts/validate_factory_files.py). From a checkout of that repository, run the script against your definition's root directory. It requires Python 3 and a network connection to Warp's validation service, but no Warp login or existing factory.
 
 ```bash
 python3 scripts/validate_factory_files.py FACTORY_ROOT
 ```
 
-Replace `FACTORY_ROOT` with the directory containing `factory.yaml`. The script submits factory, agent, automation, runner, and scorer files to Warp's validation service and reports errors by file and line. It doesn't submit routers, benchmarks, webhooks, or skills.
+Replace `FACTORY_ROOT` with the directory containing `factory.yaml`. The script submits `factory.yaml`, `agents/<name>/agent.md`, automation, runner, and scorer files to Warp's validation service and reports errors by file and line. It skips `workers/` files without diagnostics, and doesn't submit routers, benchmarks, webhooks, or skills.
 
 A pass doesn't confirm runner references or team-dependent resources such as secrets and environments. Use the [factory pull request checks](#pull-request-checks) and validation when the definition is applied for the remaining checks.
 
-For a CI job built on the script, see the example repository's [validation workflow](https://github.com/warpdotdev/warp-factory-examples/blob/main/.github/workflows/validate.yml).
+For a CI job built on the script for `agents/` definitions, see the example repository's [validation workflow](https://github.com/warpdotdev/warp-factory-examples/blob/main/.github/workflows/validate.yml).
 
 ### Validate with a coding agent
 
-* **Warp Agent** - Ask the Warp Agent to change or check the definition. Its `factory-files` skill validates before opening a pull request. For example: "Add a nightly dependency-audit automation and validate the definition."
-* **Factory MCP** - Connect another coding agent to [Factory MCP](/factories/factory-mcp/) for schema and validation tools.
-* **Other agents** - Have the agent run the [validator script](#validate-locally-or-in-ci).
+* **Warp Agent** - Ask the Warp Agent to change or check the definition. Its `factory-files` skill validates complete `workers/` and `agents/` definitions before opening a pull request. For example: "Add a nightly dependency-audit automation and validate the definition."
+* **Factory MCP** - Connect another coding agent to [Factory MCP](/factories/factory-mcp/) and use `validate_factory_files` for complete-tree validation.
+* **Other agents** - For legacy `agents/` definitions, have the agent run the [validator script](#validate-locally-or-in-ci).
 
 ## JSON Schema
 
