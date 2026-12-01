@@ -59,6 +59,11 @@ benchmarks/
 scorers/
   tests-run/
     scorer.md
+self-improvement/
+  agent.md
+  skills/
+    review-triage/
+      SKILL.md
 skills/
   shared.yaml
   repository-conventions/
@@ -66,6 +71,8 @@ skills/
 webhooks/
   internal-ci.yaml
 ```
+
+`self-improvement/agent.md` keeps the filename `agent.md` even in `workers/` trees.
 
 See the [example factory definition](#example-factory-definition), the minimal [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/single-repo-quickstart), or the full [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/sdlc-issue-to-pr).
 
@@ -132,6 +139,7 @@ Warp publishes unauthenticated JSON Schemas for editor completion and validation
 | `agent.schema.json` | Agent Markdown frontmatter |
 | `automation.schema.json` | Automation Markdown frontmatter |
 | `scorer.schema.json` | Scorer Markdown frontmatter |
+| `self_improvement_agent.schema.json` | Self-improvement agent Markdown frontmatter |
 | `runner.schema.json` | Runner YAML files |
 | `router.schema.json` | Model-router YAML files |
 | `webhook.schema.json` | Webhook YAML files |
@@ -506,6 +514,8 @@ Configures scheduled self-improvement for a GitHub-backed factory:
 * `failedRunThreshold` - Distinct scored failures per agent required before a scheduled self-improvement run. Use a value from 1 through 50, or omit it for the server default.
 * `reviewerType` - The pool used to request one reviewer: `admins` (the default), `team`, `custom`, or `none`.
 * `reviewerEmails` - Required when `reviewerType` is `custom` and invalid otherwise. Values must be active members of the factory's team.
+
+Loop policy stays under `selfImprovement` in `factory.yaml`. To configure execution resources, custom guidance, or skills for self-improvement runs, use [`self-improvement/agent.md`](#self-improvementagentmd) and `self-improvement/skills/`.
 
 ### `agentDefaults`
 
@@ -1015,6 +1025,37 @@ agents:
 
 **Required.**
 One to 20 classifications. Each label requires a unique `value` and a `score` from 0 through 1; `description` is optional. At least one label must meet `passingScore`, and at least one must fall below it.
+
+## `self-improvement/agent.md`
+
+**Optional resource.**
+Configures execution resources and optional guidance for the platform-managed self-improvement agent. Place this singleton file alongside `factory.yaml` in the factory root. It keeps the path `self-improvement/agent.md` even in `workers/` trees.
+
+Frontmatter is required; use `{}` when you only want to add guidance and inherit execution resources. The Markdown body is optional literal UTF-8 guidance of up to 16,384 bytes.
+
+```markdown title="self-improvement/agent.md"
+---
+model: claude-4-6-opus-high
+runner: linux-build
+secrets: []
+mcpServers: {}
+---
+Prefer creating a reusable skill over growing agent.md.
+```
+
+| Field | Required | When omitted | Description |
+| --- | --- | --- | --- |
+| `model` | No | Platform self-improvement model (independent of `workerDefaults`) | Model ID, `router:<slug>`, or `custom:<slug>` for a unique team endpoint model. |
+| `runner` | No | Inherits `workerDefaults.runner` | Named runner under [`runners/`](#runnersnameyaml). |
+| `secrets` | No | Inherits `workerDefaults.secrets` | Managed secrets for self-improvement runs. Set `[]` to clear inherited secrets. |
+| `mcpServers` | No | Inherits `workerDefaults.mcpServers` | MCP servers for self-improvement runs, using the [`mcpServers`](#mcpservers) syntax. Set `{}` to clear inherited servers. |
+| `spawnableBy` | No | Foreman only | Factory workers allowed to request managed self-improvement, by directory name. `[]` allows none; a non-empty list is the exact allowlist. |
+
+Because self-improvement uses a platform-managed agent rather than a named worker, `workerRole`, `agentType`, `harness`, and other named-worker overrides aren't accepted. Adding `self-improvement/agent.md` doesn't enable self-improvement or change scorer participation; keep `failedRunThreshold`, `reviewerType`, and `reviewerEmails` under [`selfImprovement`](#selfimprovement) in `factory.yaml`.
+
+### Self-improvement skills
+
+Place self-improvement-specific skills at `self-improvement/skills/<skill-name>/SKILL.md`, relative to the factory root. Managed self-improvement runs load skills from `self-improvement/skills/` and the shared `skills/` directory, without loading named workers' private skill directories. These skills don't require `self-improvement/agent.md`.
 
 ## `webhooks/<name>.yaml`
 
