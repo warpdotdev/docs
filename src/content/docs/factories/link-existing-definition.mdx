@@ -32,7 +32,7 @@ This option is available when you add a factory from the {VARS.FACTORY_WEB_APP} 
    * "Branch" - The branch Warp reads the definition from. Merges to this branch update the factory. Leave it empty to use the repository's default branch.
 6. Click **Link and create factory**.
 
-Warp checks the definition before it creates anything. If a check fails, the error appears next to the field it concerns and no factory is created. See [Troubleshooting](#troubleshooting).
+Warp checks the definition before it creates anything. If a check fails, Warp shows the error on the form and creates no factory. Folder and branch errors appear under the matching field. See [Troubleshooting](#troubleshooting).
 
 When the checks pass, Warp creates the factory and runs the first sync, which creates the agents your definition declares. The setup summary shows the sync's progress. When it finishes, [connect a source](/factories/connect-your-factory/) so work can reach the factory.
 
@@ -56,7 +56,7 @@ Warp can't read the repository through the connected code host. Make sure the Wa
 `factory.yaml` or its agent files don't pass validation. The message lists up to five problems with their file and line. Fix them in the repository, then try again. To find every problem at once, [validate the definition locally](/factories/factory-as-code/#validate-locally-or-in-ci).
 
 **factory.yaml must declare an alias; add a top-level alias to the definition, then try again**\
-Add a top-level [`alias`](/factories/factory-as-code/#alias) to `factory.yaml`, merge the change to the linked branch, then try again.
+Add a top-level [`alias`](/factories/factory-as-code/#alias) to `factory.yaml` on the branch you selected, then try again.
 
 **The alias in this definition is already used by another factory in your workspace.**\
 Change `alias` in `factory.yaml` to a value no other factory in your workspace uses, then try again.
