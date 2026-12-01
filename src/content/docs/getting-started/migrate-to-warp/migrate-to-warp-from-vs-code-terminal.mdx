@@ -9,7 +9,7 @@ Warp lets VS Code users choose their own path: keep VS Code for editing and run 
 
 ## What Warp can help transfer
 
-Warp doesn't have a VS Code importer because it's a standalone application, not a VS Code extension. Because your VS Code terminal settings live in a readable user `settings.json`, Warp's Agent can translate matching `terminal.integrated.*` values into Warp's `settings.toml`:
+Warp doesn't have a VS Code importer because it's a standalone application, not a VS Code extension. Because your VS Code terminal settings live in a readable user `settings.json`, the Warp Agent can translate matching `terminal.integrated.*` values into Warp's `settings.toml`:
 
 ```json
 {
@@ -25,9 +25,9 @@ Warp doesn't have a VS Code importer because it's a standalone application, not 
 }
 ```
 
-## Use Warp's Agent to migrate your settings (recommended)
+## Use the Warp Agent to migrate your settings (recommended)
 
-The fastest way to bring over your VS Code terminal setup is to ask Warp's Agent to translate `settings.json` directly. Warp ships a [`settings.toml` file](/terminal/settings/) and a bundled `modify-settings` skill that lets the Agent read your existing config and write equivalent values into Warp's settings.
+The fastest way to bring over your VS Code terminal setup is to ask the Warp Agent to translate `settings.json` directly. Warp ships a [`settings.toml` file](/terminal/settings/) and a bundled `modify-settings` skill that lets the Agent read your existing config and write equivalent values into Warp's settings.
 
 1. In the Warp app, open a new tab and switch to [Agent Mode](/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/) with `⌘+I` (macOS) or `Ctrl+I` (Linux/Windows).
 2. Paste this prompt into Agent Mode, then press `Enter`.
