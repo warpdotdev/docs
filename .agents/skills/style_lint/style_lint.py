@@ -238,10 +238,14 @@ OZ_TERMS_TO_AVOID = [
 
 # Singular possessive references to the Warp Agent ("Warp's Agent",
 # "Warp's agent", "Warp's own agent") should use "the Warp Agent".
+# Allows a single line wrap (e.g. folded YAML or wrapped prose) without
+# bridging across blank lines or Markdown block markers.
+_SINGLE_WRAP_WS = r"(?:[ \t]+|[ \t]*\n[ \t]*)"
 WARP_AGENT_POSSESSIVE_RE = re.compile(
-    r"\bWarp['\u2019]s\s+(?:own\s+)?agent\b",
+    rf"\bWarp['\u2019]s(?:{_SINGLE_WRAP_WS}own)?{_SINGLE_WRAP_WS}agent\b",
     re.IGNORECASE,
 )
+_WARP_AGENT_NEXT_WORD_RE = re.compile(rf"{_SINGLE_WRAP_WS}([A-Za-z]+)")
 # When followed by one of these words, "agent" modifies a feature or noun
 # (e.g. "Warp's Agent Mode", "Warp's Agent Management Panel", "Warp's agent
 # observability") rather than naming the Warp Agent itself.
@@ -255,7 +259,6 @@ WARP_AGENT_MODIFIER_NEXT_WORDS = {
     "experience",
     "feature",
     "features",
-    "harness",
     "input",
     "interface",
     "management",
@@ -268,7 +271,6 @@ WARP_AGENT_MODIFIER_NEXT_WORDS = {
     "platform",
     "profile",
     "profiles",
-    "runtime",
     "session",
     "sessions",
     "settings",
@@ -1113,34 +1115,45 @@ def check_oz_terms(lines: List[str], filepath: str) -> List[Issue]:
 def check_warp_agent_phrasing(lines: List[str], filepath: str) -> List[Issue]:
     """Flag singular possessive 'Warp's Agent' / 'Warp's agent' / 'Warp's own agent'.
 
-    Skips fenced code blocks, inline code, Markdown link/image destinations,
-    and possessive modifiers of other nouns or feature names (including when
-    the modified noun wraps onto the next line, as in folded frontmatter
-    descriptions like "Warp's Agent\\n  Management Panel").
+    Matches across contiguous wrapped prose and folded frontmatter lines while
+    preserving original line numbers and block boundaries. Tracks fenced code
+    blocks by fence character and opening length (backticks and tildes), and
+    skips inline code, Markdown link/image destinations, changelogs, and
+    possessive modifiers of other nouns or feature names.
     """
+    if "changelog" in Path(filepath).parts:
+        return []
+    masked: List[str] = []
+    fence: Optional[str] = None
+    for line in lines:
+        stripped = line.strip()
+        marker = re.match(r"^(`{3,}|~{3,})", stripped)
+        if marker:
+            value = marker.group(1)
+            if fence is None:
+                fence = value
+            elif value[0] == fence[0] and len(value) >= len(fence) and stripped == value:
+                fence = None
+            masked.append("")
+            continue
+        if fence is not None or stripped == "---":
+            masked.append("")
+            continue
+        masked.append(_strip_inline_code(_strip_markdown_destinations(line)))
+
+    content = "\n".join(masked)
     issues = []
-    in_code_block = False
-    for i, line in enumerate(lines, 1):
-        if line.strip().startswith("```"):
-            in_code_block = not in_code_block
+    for m in WARP_AGENT_POSSESSIVE_RE.finditer(content):
+        next_word_match = _WARP_AGENT_NEXT_WORD_RE.match(content[m.end():])
+        if next_word_match and next_word_match.group(1).lower() in WARP_AGENT_MODIFIER_NEXT_WORDS:
             continue
-        if in_code_block:
-            continue
-        prose_line = _strip_inline_code(_strip_markdown_destinations(line))
-        for m in WARP_AGENT_POSSESSIVE_RE.finditer(prose_line):
-            after = prose_line[m.end():].lstrip()
-            if not after and i < len(lines):
-                next_line = lines[i].strip()
-                if next_line and not next_line.startswith(("```", "---", "#")):
-                    after = next_line
-            next_word_match = re.match(r"([A-Za-z]+)", after)
-            if next_word_match and next_word_match.group(1).lower() in WARP_AGENT_MODIFIER_NEXT_WORDS:
-                continue
-            issues.append(Issue(
-                filepath, i, "warp-agent-phrasing",
-                f'Avoid "{m.group(0)}" → Use "the Warp Agent" (or "The Warp Agent" at sentence start)',
-                "warning",
-            ))
+        line_num = content.count("\n", 0, m.start()) + 1
+        matched = re.sub(r"\s+", " ", m.group(0))
+        issues.append(Issue(
+            filepath, line_num, "warp-agent-phrasing",
+            f'Avoid "{matched}" → Use "the Warp Agent" (or "The Warp Agent" at sentence start)',
+            "warning",
+        ))
     return issues
 
 

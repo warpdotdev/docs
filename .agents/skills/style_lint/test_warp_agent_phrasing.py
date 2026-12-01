@@ -3,74 +3,107 @@
 import importlib.util
 import pathlib
 import sys
+import tempfile
 
 HERE = pathlib.Path(__file__).parent
 spec = importlib.util.spec_from_file_location("style_lint", HERE / "style_lint.py")
 style_lint = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(style_lint)
 
-# (lines, should_flag, description)
+# (lines, expected_lines, description)
+# expected_lines is the list of 1-based line numbers expected to be flagged.
 CASES = [
     # --- Positive cases: singular possessive references must be flagged ---
     (
         ["Ask Warp's Agent to translate your settings."],
-        True,
+        [1],
         "straight apostrophe 'Warp's Agent' is flagged",
     ),
     (
         ["Attach blocks so Warp\u2019s Agent can understand errors."],
-        True,
+        [1],
         "curly apostrophe 'Warp’s Agent' is flagged",
     ),
     (
         ["Warp's agent runs commands and edits files."],
-        True,
+        [1],
         "lowercase 'Warp's agent' is flagged",
     ),
     (
         ["When Warp\u2019s agent references a file, it links to the line."],
-        True,
+        [1],
         "curly apostrophe lowercase 'Warp’s agent' is flagged",
     ),
     (
         ["Watch how a designer uses Warp's own agent to edit UI code."],
-        True,
+        [1],
         "'Warp's own agent' is flagged",
     ),
     (
         ["## Use Warp's Agent to migrate your settings"],
-        True,
+        [1],
         "heading with 'Warp's Agent' is flagged",
     ),
-    # --- Negative cases: approved plurals, modifiers, and non-prose ---
+    (
+        ["The server-side runtime is Warp's agent harness."],
+        [1],
+        "'Warp's agent harness' is flagged",
+    ),
+    (
+        ["Cloud jobs execute on Warp's agent runtime."],
+        [1],
+        "'Warp's agent runtime' is flagged",
+    ),
+    (
+        [
+            "Intro line.",
+            "Ask Warp's",
+            "Agent to translate your settings.",
+        ],
+        [2],
+        "wrapped Markdown prose 'Warp's\\nAgent' reports start line",
+    ),
+    (
+        [
+            "---",
+            "title: Example",
+            "description: >-",
+            "  Watch how a designer uses Warp's own",
+            "  agent to edit UI code.",
+            "---",
+        ],
+        [4],
+        "folded YAML description 'Warp's own\\n  agent' reports start line",
+    ),
+    # --- Negative cases: approved plurals, modifiers, boundaries, non-prose ---
     (
         ["The Warp Agent reads your codebase and runs commands."],
-        False,
+        [],
         "standardized 'The Warp Agent' is not flagged",
     ),
     (
         ["Choose from top LLMs for Warp's Agents."],
-        False,
+        [],
         "approved plural 'Warp's Agents' is not flagged",
     ),
     (
         ["Control how Warp's agents behave."],
-        False,
+        [],
         "approved lowercase plural 'Warp's agents' is not flagged",
     ),
     (
         ["Get oriented with Warp's agentic terminal."],
-        False,
+        [],
         "adjective 'Warp's agentic terminal' is not flagged",
     ),
     (
         ["Switch from Claude Code to Warp's Agent Mode."],
-        False,
+        [],
         "possessive feature name 'Warp's Agent Mode' is not flagged",
     ),
     (
         ["Monitor activity with Warp's Agent Management Panel."],
-        False,
+        [],
         "possessive feature name 'Warp's Agent Management Panel' is not flagged",
     ),
     (
@@ -79,54 +112,119 @@ CASES = [
             "  Monitor and manage agent activity across your team with Warp's Agent",
             "  Management Panel.",
         ],
-        False,
+        [],
         "wrapped 'Warp's Agent\\n  Management Panel' is not flagged",
     ),
     (
         ["Warp's agent observability is run- and session-oriented."],
-        False,
+        [],
         "possessive noun modifier 'Warp's agent observability' is not flagged",
     ),
     (
         ["Voice and image input are built into Warp's agent interface."],
-        False,
+        [],
         "possessive noun modifier 'Warp's agent interface' is not flagged",
     ),
     (
         ["Voice transcription is available in Warp's agent input."],
-        False,
+        [],
         "possessive noun modifier 'Warp's agent input' is not flagged",
     ),
     (
+        [
+            "Compare with Warp's",
+            "",
+            "Agent settings below.",
+        ],
+        [],
+        "blank-line block boundary does not bridge 'Warp's' and 'Agent'",
+    ),
+    (
         ["```", "Ask Warp's Agent to run tests", "```"],
-        False,
-        "fenced code block is not flagged",
+        [],
+        "backtick fenced code block is not flagged",
+    ),
+    (
+        ["~~~text", "Ask Warp's Agent to run tests", "~~~"],
+        [],
+        "tilde fenced code block is not flagged",
+    ),
+    (
+        [
+            "````markdown",
+            "```text",
+            "inside inner fence",
+            "```",
+            "Ask Warp's Agent inside outer four-backtick fence",
+            "````",
+        ],
+        [],
+        "nested shorter backtick fence does not end four-backtick block",
     ),
     (
         ["Replace `Warp's Agent` with `the Warp Agent`."],
-        False,
+        [],
         "inline code span is not flagged",
     ),
     (
         ["See [the guide](https://example.com/Warp's%20Agent)."],
-        False,
+        [],
         "Markdown link destination is not flagged",
     ),
 ]
 
 
+def test_run_all_checks_fences() -> int:
+    """Verify tilde and nested-backtick fences through the integrated run_all_checks."""
+    doc = (
+        "---\n"
+        "title: Fence test\n"
+        "description: Verify fenced code examples are ignored by warp-agent-phrasing.\n"
+        "---\n\n"
+        "~~~text\n"
+        "Ask Warp's Agent to run tests.\n"
+        "~~~\n\n"
+        "````markdown\n"
+        "```bash\n"
+        "echo hello\n"
+        "```\n"
+        "Ask Warp's Agent inside outer fence.\n"
+        "````\n\n"
+        "Ask Warp's\n"
+        "Agent outside the fences.\n"
+    )
+    with tempfile.TemporaryDirectory() as tmpdir:
+        path = pathlib.Path(tmpdir) / "fence-test.mdx"
+        path.write_text(doc, encoding="utf-8")
+        issues = [
+            issue
+            for issue in style_lint.run_all_checks(path)
+            if issue.check == "warp-agent-phrasing"
+        ]
+    got_lines = [issue.line for issue in issues]
+    ok = got_lines == [17]
+    print(
+        f"  [{'PASS' if ok else 'FAIL'}] "
+        f"{'run_all_checks ignores tilde/nested fences and flags wrapped prose':<68} "
+        f"lines={got_lines}"
+    )
+    return 0 if ok else 1
+
+
 def main() -> int:
     failures = 0
-    for lines, should_flag, description in CASES:
+    for lines, expected_lines, description in CASES:
         issues = style_lint.check_warp_agent_phrasing(lines, "test.mdx")
-        flagged = bool(issues)
-        ok = flagged == should_flag
+        got_lines = [issue.line for issue in issues]
+        ok = got_lines == expected_lines
         if not ok:
             failures += 1
-        print(f"  [{'PASS' if ok else 'FAIL'}] {description:<68} flagged={flagged}")
+        print(f"  [{'PASS' if ok else 'FAIL'}] {description:<68} lines={got_lines}")
+
+    failures += test_run_all_checks_fences()
 
     print()
-    total = len(CASES)
+    total = len(CASES) + 1
     if failures:
         print(f"{failures} of {total} cases failed.")
         return 1
