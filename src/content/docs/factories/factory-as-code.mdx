@@ -100,7 +100,7 @@ The `warp/factory-config` check validates definition changes against your team a
 
 ### Validate locally or in CI
 
-For `workers/` definitions, validate the complete tree with [pull request checks](#pull-request-checks), save validation in a Warp-managed factory, or [Factory MCP's `validate_factory_files` tool](/factories/factory-mcp/).
+For `workers/` definitions, validate the complete tree by [opening a pull request](#pull-request-checks), saving changes in a Warp-managed factory, or calling [Factory MCP's `validate_factory_files` tool](/factories/factory-mcp/).
 
 For legacy `agents/` definitions, the [`warp-factory-examples`](https://github.com/warpdotdev/warp-factory-examples) repository includes [`validate_factory_files.py`](https://github.com/warpdotdev/warp-factory-examples/blob/main/scripts/validate_factory_files.py). From a checkout of that repository, run the script against your definition's root directory. It requires Python 3 and a network connection to Warp's validation service, but no Warp login or existing factory.
 
