@@ -236,6 +236,48 @@ OZ_TERMS_TO_AVOID = [
     (r"\b[Aa]mbient [Aa]gents?\b", "Use 'cloud agent(s)' — 'ambient' is no longer a product term"),
 ]
 
+# Singular possessive references to the Warp Agent ("Warp's Agent",
+# "Warp's agent", "Warp's own agent") should use "the Warp Agent".
+# Allows a single line wrap (e.g. folded YAML or wrapped prose) without
+# bridging across blank lines or Markdown block markers.
+_SINGLE_WRAP_WS = r"(?:[ \t]+|[ \t]*\n[ \t]*)"
+WARP_AGENT_POSSESSIVE_RE = re.compile(
+    rf"\bWarp['\u2019]s(?:{_SINGLE_WRAP_WS}own)?{_SINGLE_WRAP_WS}agent\b",
+    re.IGNORECASE,
+)
+_WARP_AGENT_NEXT_WORD_RE = re.compile(rf"{_SINGLE_WRAP_WS}([A-Za-z]+)")
+# When followed by one of these words, "agent" modifies a feature or noun
+# (e.g. "Warp's Agent Mode", "Warp's Agent Management Panel", "Warp's agent
+# observability") rather than naming the Warp Agent itself.
+WARP_AGENT_MODIFIER_NEXT_WORDS = {
+    "capabilities",
+    "cli",
+    "context",
+    "conversation",
+    "conversations",
+    "dashboard",
+    "experience",
+    "feature",
+    "features",
+    "input",
+    "interface",
+    "management",
+    "memory",
+    "mode",
+    "notification",
+    "notifications",
+    "observability",
+    "panel",
+    "platform",
+    "profile",
+    "profiles",
+    "session",
+    "sessions",
+    "settings",
+    "workflow",
+    "workflows",
+}
+
 # Tone: AI-generated-sounding words from AGENTS.md → Voice & tone → "Words to
 # avoid". Report-only (never auto-fixed): every hit needs a human rewrite that
 # names the specific capability, not a mechanical substitution.
@@ -478,13 +520,19 @@ def check_frontmatter(content: str, filepath: str) -> List[Issue]:
     return issues
 
 
-def _strip_markdown_formatting(text: str) -> str:
-    """Remove lightweight Markdown/HTML formatting from link text."""
-    text = re.sub(r"`([^`]*)`", r"\1", text)
+def _strip_markdown_emphasis(text: str) -> str:
+    """Remove bold/italic delimiters without removing wrapped prose newlines."""
     text = re.sub(r"\*\*([^*]*)\*\*", r"\1", text)
     text = re.sub(r"__([^_]*)__", r"\1", text)
     text = re.sub(r"\*([^*]*)\*", r"\1", text)
     text = re.sub(r"_([^_]*)_", r"\1", text)
+    return text
+
+
+def _strip_markdown_formatting(text: str) -> str:
+    """Remove lightweight Markdown/HTML formatting from link text."""
+    text = re.sub(r"`([^`]*)`", r"\1", text)
+    text = _strip_markdown_emphasis(text)
     text = re.sub(r"<[^>]+>", "", text)
     return text
 
@@ -1067,6 +1115,56 @@ def check_oz_terms(lines: List[str], filepath: str) -> List[Issue]:
                     f"Avoid \"{m.group(0)}\" → {suggestion}",
                     "warning",
                 ))
+    return issues
+
+
+def check_warp_agent_phrasing(lines: List[str], filepath: str) -> List[Issue]:
+    """Flag singular possessive 'Warp's Agent' / 'Warp's agent' / 'Warp's own agent'.
+
+    Matches across contiguous wrapped prose and folded frontmatter lines while
+    preserving original line numbers and block boundaries. Tracks fenced code
+    blocks by fence character and opening length (backticks and tildes), and
+    skips inline code, Markdown link/image destinations, changelogs, and
+    possessive modifiers of other nouns or feature names. Normalizes bold and
+    italic emphasis and exempts hyphenated modifiers such as "agent-based".
+    """
+    if "changelog" in Path(filepath).parts:
+        return []
+    masked: List[str] = []
+    fence: Optional[str] = None
+    for line in lines:
+        stripped = line.strip()
+        marker = re.match(r"^(`{3,}|~{3,})", stripped)
+        if marker:
+            value = marker.group(1)
+            if fence is None:
+                fence = value
+            elif value[0] == fence[0] and len(value) >= len(fence) and stripped == value:
+                fence = None
+            masked.append("")
+            continue
+        if fence is not None or stripped == "---":
+            masked.append("")
+            continue
+        masked.append(_strip_inline_code(_strip_markdown_destinations(line)))
+
+    content = _strip_markdown_emphasis("\n".join(masked))
+    issues = []
+    for m in WARP_AGENT_POSSESSIVE_RE.finditer(content):
+        # A hyphen joined to a word forms a modifier, not the singular name.
+        # Include Unicode hyphen/non-breaking hyphen, but not sentence dashes.
+        if re.match(r"[-\u2010\u2011][A-Za-z]", content[m.end():]):
+            continue
+        next_word_match = _WARP_AGENT_NEXT_WORD_RE.match(content[m.end():])
+        if next_word_match and next_word_match.group(1).lower() in WARP_AGENT_MODIFIER_NEXT_WORDS:
+            continue
+        line_num = content.count("\n", 0, m.start()) + 1
+        matched = re.sub(r"\s+", " ", m.group(0))
+        issues.append(Issue(
+            filepath, line_num, "warp-agent-phrasing",
+            f'Avoid "{matched}" → Use "the Warp Agent" (or "The Warp Agent" at sentence start)',
+            "warning",
+        ))
     return issues
 
 
@@ -1796,6 +1894,7 @@ def run_all_checks(filepath: Path) -> List[Issue]:
     issues.extend(check_callout_density(lines, str(filepath)))
     issues.extend(check_product_casing(lines, str(filepath)))
     issues.extend(check_oz_terms(lines, str(filepath)))
+    issues.extend(check_warp_agent_phrasing(lines, str(filepath)))
     issues.extend(check_deprecated_terms(lines, str(filepath)))
     issues.extend(check_hardcoded_vars(lines, str(filepath)))
     issues.extend(check_platform_determiner(lines, str(filepath)))
