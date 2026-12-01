@@ -257,7 +257,7 @@ catches the literal, `platform-determiner` catches a missing article.
 ### Warp Agent vs the Automation Platform
 
 - **Warp Agent** — Warp's built-in agent harness. Capitalized, singular, treated as a proper noun. Use "Warp Agent" when specifically referring to the built-in harness, especially when contrasting with third-party agents (Claude Code, Codex, etc.), or when referencing the Settings label (**Settings** > **Agents** > **Warp Agent**). Use lowercase "agent" / "agents" everywhere else.
-  *Usage note:* Avoid "Warp's agent" and "Warp's agents" — the ambiguous middle ground, and the main source of capitalization drift in the docs. Rewrite as "the Warp Agent" (the built-in harness), "agents" or "agents in Warp" (generic), or "the Warp Agent harness" (the server-side runtime).
+  *Usage note:* Avoid ambiguous singular "Warp's agent" — use "the Warp Agent" for the built-in harness or "the Warp Agent harness" for the server-side runtime. Plural **"Warp's Agents"** is approved when referring to agents in Warp (confirmed November 30, 2026, `@hongyi-chen`), alongside generic "agents".
   *Usage note:* In prose the term takes the definite article — "the Warp Agent". Reserve the bare form for headings, sidebar labels, page titles, and the Settings path. "Runs the Warp Agent" reads correctly; "runs Warp Agent" reads as a different product.
 - **The Automation Platform is the platform, not the agent.** Never introduce it as "Warp's agent" or equate the two. The Automation Platform runs and coordinates agents; the Warp Agent is the agent.
 - **Warp Agent CLI** — The standalone terminal program (the `warp` binary) that runs the Warp Agent in any terminal, including over SSH and on machines without the Warp app. Documented at `/agents/cli/`.
@@ -448,6 +448,9 @@ Docs match the screen; the fix belongs in the app.
 
 - **Factory MCP** — The MCP server that lets any coding agent or MCP client interact with a factory: push work in, pull status, or guide sessions.
   *Usage note:* Capitalize both words as the feature's own shipped name — the server registers as `warp-factory` and its skill calls itself "the Warp Factory MCP." Do not generalize the exception to generic phrases.
+
+- **Factory Workers** — Configured agents assigned to run stages in a factory.
+  *Usage note:* Capitalize **Factory Workers** (capital `F`, capital `W`) as the feature name; lowercase "worker" or "workers" for individual generic instances once context is clear. Confirmed November 30, 2026 (`@hongyi-chen`).
 
 - **`warp-factory`** — The conventional key for the Factory MCP server in an MCP client's configuration, as in `claude mcp add ... warp-factory` or a `"warp-factory": { "url": ... }` entry.
   *Usage note:* A name the reader chooses in their own client, not a Warp-owned identifier, and unrelated to a factory's name or a foreman's handle. Always code-formatted. Do not write it as `@warp-factory`, and do not introduce it as if it names a factory. Note that the same string also appears in the `warp-factory-examples` repository name and in an example IAM role — those are unrelated.

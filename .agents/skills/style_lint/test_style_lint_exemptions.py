@@ -17,6 +17,7 @@ class FactoryProperNounTests(unittest.TestCase):
             "Select **Factory Editor** or **Factory User** for the access.",
             'Under "Default Factory role", click the dropdown.',
             "Click **Build your first Factory** to start factory setup.",
+            "See [Factory Workers](/factories/factory-agents/) for the default roles.",
             "| Plan | Additional team admins | Factory access for non-admin members |",
         ]
         for line in cases:
