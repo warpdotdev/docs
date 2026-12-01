@@ -76,7 +76,7 @@ Unmanaged self-hosted agents and other CLI agents can't serve as a factory's exe
 
 ## Runners
 
-A runner compute configuration selects the operating system, architecture, sandbox image, and vCPU and memory shape. The factory's [definition](/factories/factory-as-code/) supplies repositories, setup commands, and secrets. The factory definition sets the default runner with `agentDefaults.runner`. Individual agents and automations can override that default.
+A runner compute configuration selects the operating system, architecture, sandbox image, and vCPU and memory shape. The factory's [definition](/factories/factory-as-code/) supplies repositories, setup commands, and secrets. The factory definition sets the default runner with [`workerDefaults.runner`](/factories/factory-as-code/#agentdefaultsrunner), or its legacy `agentDefaults.runner` spelling. Individual workers and automations can override that default.
 
 The execution host determines how runner compute settings apply. These settings don't provision capacity for self-hosted execution. See [Runner settings by execution host](/factories/runners/#runner-settings-by-execution-host) for a settings comparison.
 
