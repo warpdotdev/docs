@@ -57,6 +57,7 @@ python3 .agents/skills/style_lint/style_lint.py --all --fix --create-pr
 
 - **Product name casing**: "agent mode" (→ "Agent Mode"), "warp drive" (→ "Warp Drive"), "codebase context" (→ "Codebase Context"), "agent management panel" (→ "Agent Management Panel"). "Warp Terminal" names the terminal experience; "Warp Agent plans" names the subscription family.
 - **Oz terms to avoid**: "agent identity", "agent identities", "Oz agent", "Oz cloud agent", "Oz subagent", "Oz conversation", "Ozzies", "Deploying an Oz", "The Oz Agent", "Oz is running", "AI agents"
+- **Warp Agent phrasing** (`warp-agent-phrasing`): Singular possessive "Warp's Agent", "Warp's agent", and "Warp's own agent" → "the Warp Agent" (or "The Warp Agent" at sentence start). Approved plurals ("Warp's Agents" / "Warp's agents"), possessive modifiers of other nouns or features ("Warp's Agent Mode", "Warp's Agent Management Panel", "Warp's agent observability", "Warp's agentic terminal"), and historical changelog entries are exempt. Regression cases live in `test_warp_agent_phrasing.py`.
 - **Deprecated terminology**: "whitelist" (→ "allowlist"), "blacklist"/"blocklist" (→ "denylist")
 - **External product names**: "Github" (→ "GitHub"), "github actions" (→ "GitHub Actions"), "MacOS" (→ "macOS"), "A.I." (→ "AI")
 - **Unrecognized terms** (warning): Bolded terms that look like product names but aren't in `terminology.md`. Flags candidates for glossary addition — not errors, just suggestions.
@@ -105,6 +106,7 @@ python3 .agents/skills/style_lint/test_product_casing_word_boundary.py
 python3 .agents/skills/style_lint/test_proper_feature_names_third_party.py
 python3 .agents/skills/style_lint/test_tone_checks.py
 python3 .agents/skills/style_lint/test_context_aware_terminology.py
+python3 .agents/skills/style_lint/test_warp_agent_phrasing.py
 ```
 
 ## Dependencies

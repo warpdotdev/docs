@@ -257,7 +257,7 @@ catches the literal, `platform-determiner` catches a missing article.
 ### Warp Agent vs the Automation Platform
 
 - **Warp Agent** — Warp's built-in agent harness. Capitalized, singular, treated as a proper noun. Use "Warp Agent" when specifically referring to the built-in harness, especially when contrasting with third-party agents (Claude Code, Codex, etc.), or when referencing the Settings label (**Settings** > **Agents** > **Warp Agent**). Use lowercase "agent" / "agents" everywhere else.
-  *Usage note:* Avoid ambiguous singular "Warp's agent" — use "the Warp Agent" for the built-in harness or "the Warp Agent harness" for the server-side runtime. Plural **"Warp's Agents"** is approved when referring to agents in Warp (confirmed November 30, 2026, `@hongyi-chen`), alongside generic "agents".
+  *Usage note:* Standardize singular references on **"the Warp Agent"** (or **"The Warp Agent"** at sentence start) rather than `"Warp's Agent"`, `"Warp's agent"`, or `"Warp's own agent"` (confirmed December 1, 2026, `@hongyi-chen`, PR #1123); use `"the Warp Agent harness"` for the server-side runtime. Exemptions: approved plural **"Warp's Agents"** / **"Warp's agents"** (confirmed November 30, 2026, `@hongyi-chen`) alongside generic `"agents"`, possessive modifiers of other nouns or features (`"Warp's Agent Mode"`, `"Warp's Agent Management Panel"`, `"Warp's agent observability"`, `"Warp's agent interface"`, `"Warp's agentic terminal"`), and historical changelog entries.
   *Usage note:* In prose the term takes the definite article — "the Warp Agent". Reserve the bare form for headings, sidebar labels, page titles, and the Settings path. "Runs the Warp Agent" reads correctly; "runs Warp Agent" reads as a different product.
 - **The Automation Platform is the platform, not the agent.** Never introduce it as "Warp's agent" or equate the two. The Automation Platform runs and coordinates agents; the Warp Agent is the agent.
 - **Warp Agent CLI** — The standalone terminal program (the `warp` binary) that runs the Warp Agent in any terminal, including over SSH and on machines without the Warp app. Documented at `/agents/cli/`.
@@ -321,6 +321,7 @@ ended — "Ask the Automation Platform to..." is plainly wrong. Address the agen
 - ❌ "Ozzies" → Use "agents", "instances", or "subagents"
 - ❌ "Deploying an Oz" → Use "Deploying an agent"
 - ❌ "The Oz Agent" → Use "the agent" or "the Warp Agent"
+- ❌ "Warp's Agent" / "Warp's agent" / "Warp's own agent" → Use "the Warp Agent" (singular built-in harness) or "agents" / "Warp's Agents" (plural). Possessive modifiers of other nouns ("Warp's Agent Mode", "Warp's Agent Management Panel", "Warp's agentic terminal") and historical changelog entries are exempt.
 - ❌ "Oz is running" → Use "An agent is running" or "A run is in progress"
 - ❌ "AI agents" → Use "agents" (the "AI" prefix is redundant)
 - ❌ "Ambient Agents" / "ambient agents" → Use "Cloud Agents" / "cloud agents" ("ambient" is no longer a product term; acceptable only in code identifiers like `AmbientAgentConfig`)
