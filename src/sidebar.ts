@@ -673,6 +673,19 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 								{ slug: 'platform/agents', label: 'Cloud agent accounts' },
 								{ label: 'Skills for agents', link: '/agents/capabilities/skills/#running-agents-from-skills' },
 								'platform/secrets',
+								{ label: 'Environments', link: '/factories/environments/' },
+								{ label: 'Agent harnesses', link: '/factories/harnesses/' },
+								{ label: 'MCP servers', link: '/factories/mcp/' },
+								{
+									label: 'Code forges',
+									collapsed: true,
+									items: [
+										'platform/integrations/azure-devops',
+										'platform/integrations/bitbucket',
+										'platform/integrations/gitlab',
+									],
+								},
+								{ slug: 'platform/integrations/cloud-providers', label: 'Cloud-provider access' },
 							],
 						},
 						{
@@ -700,34 +713,21 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 								{ slug: 'platform/handoff/snapshots', label: 'Snapshots' },
 							],
 						},
+						{ label: 'API & SDKs', link: '/factories/developer-tools/' },
 						{ slug: 'platform/team-access-billing-and-identity', label: 'Cloud run access and billing' },
 						{ slug: 'platform/faqs', label: 'Cloud agent FAQs' },
 						{ slug: 'platform/unmanaged-execution', label: 'Unmanaged execution' },
 					],
 				},
 				{
-					// One group, not two, and not nested either way. platform/triggers
-					// lists integrations as one of six trigger types, so nesting
-					// Triggers under Integrations inverts the concept, and splitting
-					// them into siblings implies they are peers. A label naming both
-					// sidesteps the question.
-					//
-					// platform/triggers is the group overview: it already introduces
-					// both concepts and lists integrations among the trigger types.
-					// platform/integrations keeps a separate overview inside the
-					// Integrations subgroup rather than being merged into it -- it
-					// carries 20 inbound links and 19 legacy redirects, against 4 and 0
-					// for platform/triggers, so it is the more established URL of the
-					// two and not a deletion candidate.
 					label: 'Triggers & integrations',
 					items: [
-						{ slug: 'platform/triggers', label: 'Overview' },
+						{ slug: 'platform/integrations', label: 'Overview' },
 						{
-							// Overview-then-Quickstart, matching the GitHub Actions subgroup.
 							label: 'Scheduled agents',
 							collapsed: true,
 							items: [
-								{ slug: 'platform/triggers/scheduled-agents', label: 'Overview' },
+								{ slug: 'platform/triggers/scheduled-agents', label: 'Managing schedules' },
 								{ slug: 'platform/triggers/scheduled-agents-quickstart', label: 'Quickstart' },
 							],
 						},
@@ -735,7 +735,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							label: 'Integrations',
 							collapsed: true,
 							items: [
-								{ slug: 'platform/integrations', label: 'Overview' },
 								{ slug: 'platform/integrations/quickstart', label: 'Quickstart' },
 								'platform/integrations/slack',
 								'platform/integrations/linear',
@@ -749,10 +748,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 										{ slug: 'platform/integrations/quickstart-github-actions', label: 'Quickstart' },
 									],
 								},
-								'platform/integrations/azure-devops',
-								'platform/integrations/bitbucket',
-								'platform/integrations/gitlab',
-								{ slug: 'platform/integrations/cloud-providers', label: 'AWS, GCP, and other cloud providers' },
 							],
 						},
 					],

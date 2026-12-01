@@ -64,6 +64,16 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/platform/triggers(/?)",
+      "destination": "/platform/integrations/",
+      "statusCode": 308
+    },
+    {
+      "source": "/platform/triggers.md",
+      "destination": "/platform/integrations.md",
+      "statusCode": 308
+    },
+    {
       "source": "/pricing(/?)",
       "destination": "https://www.warp.dev/pricing",
       "statusCode": 308
