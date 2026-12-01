@@ -48,4 +48,33 @@ for (const route of ['factories/developer-tools', 'factories/api-and-sdk']) {
 assert.ok(documentAt('factories/developer-tools').querySelector(
 	'main a[href="/factories/api-and-sdk/demo-sentry-monitoring-with-sdk/"]'));
 assert.ok(documentAt('factories/api-and-sdk/demo-sentry-monitoring-with-sdk').querySelector('h1'));
-console.log(`Sidebar OK: ${entries.length} tabs, ${groups} groups, active ancestors, and SDK/demo discovery.`);
+const hiddenTerminal = [
+	'terminal/blocks', 'terminal/entry', 'terminal/command-completions',
+	'terminal/windows', 'terminal/sessions', 'terminal/appearance',
+	'terminal/more-features', 'terminal/warpify', 'terminal/sessions/launch-configurations',
+	...['claude-code', 'cursor', 'ghostty', 'iterm2', 'macos-terminal', 'vs-code-terminal', 'windows-terminal']
+		.map((name) => `getting-started/migrate-to-warp/migrate-to-warp-from-${name}`),
+];
+for (const route of hiddenTerminal) {
+	const document = documentAt(route);
+	assert.ok(document.querySelector('h1'), `retained page missing: ${route}`);
+	assert.equal(document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'), '/',
+		`retained page left Terminal topic: ${route}`);
+	assert.ok(!document.querySelector(`.sidebar-pane a[href="/${route}/"]`),
+		`hidden page still in sidebar: ${route}`);
+	assert.ok(readFileSync(join(output, `${route}.md`), 'utf8').includes('# '), `missing Markdown: ${route}`);
+}
+const migrationHub = documentAt('getting-started/migrate-to-warp');
+for (const route of hiddenTerminal.filter((route) => route.startsWith('getting-started/'))) {
+	assert.ok(migrationHub.querySelector(`main a[href="/${route}/"]`), `migration hub lost ${route}`);
+}
+for (const route of ['terminal/entry/command-history', 'terminal/blocks/find',
+	'terminal/appearance/pane-dimming', 'terminal/more-features/audible-bell']) {
+	const sidebar = documentAt(route).querySelector('.sidebar-pane');
+	const link = sidebar.querySelector(`a[href="/${route}/"]`);
+	assert.ok(link, `grouped feature missing: ${route}`);
+	for (let group = link.closest('details'); group; group = group.parentElement.closest('details')) {
+		assert.ok(group.hasAttribute('open'), `active Terminal ancestor closed: ${route}`);
+	}
+}
+console.log(`Sidebar OK: ${entries.length} tabs, ${groups} groups, active ancestors, SDK/demo discovery, and ${hiddenTerminal.length} retained Terminal URLs.`);
