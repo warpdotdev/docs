@@ -55,6 +55,46 @@ CASES = [
         "'Warp's agent runtime' is flagged",
     ),
     (
+        ["Ask Warp's **Agent** to run tests."],
+        [1],
+        "bold singular agent is flagged",
+    ),
+    (
+        ["Ask **Warp's Agent** to run tests."],
+        [1],
+        "bold possessive phrase is flagged",
+    ),
+    (
+        ["Ask Warp's __Agent__ to run tests."],
+        [1],
+        "underscore-bold singular agent is flagged",
+    ),
+    (
+        ["Ask Warp's *Agent* to run tests."],
+        [1],
+        "italic singular agent is flagged",
+    ),
+    (
+        ["Ask Warp's _Agent_ to run tests."],
+        [1],
+        "underscore-italic singular agent is flagged",
+    ),
+    (
+        ["Ask Warp's ***Agent*** to run tests."],
+        [1],
+        "nested bold and italic singular agent is flagged",
+    ),
+    (
+        ["Intro line.", "Ask Warp's **own", "agent** to run tests."],
+        [2],
+        "wrapped emphasis preserves the reported source line",
+    ),
+    (
+        ["Warp's agent—unlike another harness—runs commands."],
+        [1],
+        "sentence dash does not exempt the singular agent",
+    ),
+    (
         [
             "Intro line.",
             "Ask Warp's",
@@ -129,6 +169,51 @@ CASES = [
         ["Voice transcription is available in Warp's agent input."],
         [],
         "possessive noun modifier 'Warp's agent input' is not flagged",
+    ),
+    (
+        ["Use Warp's Agent **Mode** to run tests."],
+        [],
+        "bold feature-name suffix remains exempt",
+    ),
+    (
+        ["Use Warp's **Agent Mode** to run tests."],
+        [],
+        "bold feature name remains exempt",
+    ),
+    (
+        ["Use Warp's Agent __Mode__ to run tests."],
+        [],
+        "underscore-bold feature-name suffix remains exempt",
+    ),
+    (
+        ["Use Warp's Agent *Mode* to run tests."],
+        [],
+        "italic feature-name suffix remains exempt",
+    ),
+    (
+        ["Use Warp's **Agent", "Mode** to run tests."],
+        [],
+        "wrapped bold feature name remains exempt",
+    ),
+    (
+        ["Use Warp's agent-based workflows."],
+        [],
+        "hyphenated agent-based modifier remains exempt",
+    ),
+    (
+        ["Use Warp's **agent**-powered workflows."],
+        [],
+        "formatted hyphenated modifier remains exempt",
+    ),
+    (
+        ["Use Warp's agent\u2010based workflows."],
+        [],
+        "Unicode hyphenated modifier remains exempt",
+    ),
+    (
+        ["Use Warp's agent\u2011based workflows."],
+        [],
+        "non-breaking hyphenated modifier remains exempt",
     ),
     (
         [

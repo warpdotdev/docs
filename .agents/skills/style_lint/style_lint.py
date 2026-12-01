@@ -520,13 +520,19 @@ def check_frontmatter(content: str, filepath: str) -> List[Issue]:
     return issues
 
 
-def _strip_markdown_formatting(text: str) -> str:
-    """Remove lightweight Markdown/HTML formatting from link text."""
-    text = re.sub(r"`([^`]*)`", r"\1", text)
+def _strip_markdown_emphasis(text: str) -> str:
+    """Remove bold/italic delimiters without removing wrapped prose newlines."""
     text = re.sub(r"\*\*([^*]*)\*\*", r"\1", text)
     text = re.sub(r"__([^_]*)__", r"\1", text)
     text = re.sub(r"\*([^*]*)\*", r"\1", text)
     text = re.sub(r"_([^_]*)_", r"\1", text)
+    return text
+
+
+def _strip_markdown_formatting(text: str) -> str:
+    """Remove lightweight Markdown/HTML formatting from link text."""
+    text = re.sub(r"`([^`]*)`", r"\1", text)
+    text = _strip_markdown_emphasis(text)
     text = re.sub(r"<[^>]+>", "", text)
     return text
 
@@ -1119,7 +1125,8 @@ def check_warp_agent_phrasing(lines: List[str], filepath: str) -> List[Issue]:
     preserving original line numbers and block boundaries. Tracks fenced code
     blocks by fence character and opening length (backticks and tildes), and
     skips inline code, Markdown link/image destinations, changelogs, and
-    possessive modifiers of other nouns or feature names.
+    possessive modifiers of other nouns or feature names. Normalizes bold and
+    italic emphasis and exempts hyphenated modifiers such as "agent-based".
     """
     if "changelog" in Path(filepath).parts:
         return []
@@ -1141,9 +1148,13 @@ def check_warp_agent_phrasing(lines: List[str], filepath: str) -> List[Issue]:
             continue
         masked.append(_strip_inline_code(_strip_markdown_destinations(line)))
 
-    content = "\n".join(masked)
+    content = _strip_markdown_emphasis("\n".join(masked))
     issues = []
     for m in WARP_AGENT_POSSESSIVE_RE.finditer(content):
+        # A hyphen joined to a word forms a modifier, not the singular name.
+        # Include Unicode hyphen/non-breaking hyphen, but not sentence dashes.
+        if re.match(r"[-\u2010\u2011][A-Za-z]", content[m.end():]):
+            continue
         next_word_match = _WARP_AGENT_NEXT_WORD_RE.match(content[m.end():])
         if next_word_match and next_word_match.group(1).lower() in WARP_AGENT_MODIFIER_NEXT_WORDS:
             continue
