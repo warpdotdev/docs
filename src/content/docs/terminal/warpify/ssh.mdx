@@ -27,7 +27,9 @@ A few properties worth knowing:
 
 Once the SSH extension is installed on a remote host, most of Warp's coding features work the same way they do locally. See [Feature support over SSH](/code/ssh-feature-support/) for the full breakdown of what's included and what isn't. Headline features include a real file tree backed by the remote filesystem, Warp's code editor and code review on remote files, codebase indexing for the remote repo, and native code diffs applied through Warp's built-in diff tool instead of `sed`. Core terminal features like the input editor, blocks, and completions also work the same as they do locally.
 
+<figure style={{ maxWidth: "563px" }}>
 ![Warp prompting to Warpify a freshly-connected SSH session.](../../../../assets/terminal/warpify_ssh_prompt.png)
+</figure>
 
 ## Requirements
 
@@ -88,7 +90,9 @@ Yes. Cancel the prompt to continue without Warp features, or add the host to the
 
 After you successfully Warpify an SSH connection manually, Warp provides a brief script you can run to append a marker at the end of your shell's rcfile. This lets Warp know when your remote shell is ready to be Warpified. Place the snippet at the bottom of your rcfile for the best results.
 
+<figure style={{ maxWidth: "563px" }}>
 ![Setting up Auto-Warpify](../../../../assets/terminal/warpify_ssh_auto_script.png)
+</figure>
 
 ### What shells and operating systems are supported?
 

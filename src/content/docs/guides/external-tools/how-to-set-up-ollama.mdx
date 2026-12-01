@@ -11,7 +11,7 @@ tags:
 ---
 import VideoEmbed from '@components/VideoEmbed.astro';
 
-Run AI models locally — with no API costs, no data leaving your machine, and your choice of model. This guide walks through installing Ollama, running your first model, integrating it into an existing app, and customizing model behavior using Warp.
+Run AI models locally with no API costs, no data leaving your machine, and your choice of model. Install Ollama, run your first model, connect it to an existing app, and customize model behavior in Warp.
 
 <VideoEmbed url="https://youtu.be/Aq8vDxUg4VE?si=wLyHG7S0NTpC6o7B" title="Setting up Ollama in Warp video" />
 
@@ -46,7 +46,7 @@ Run the install script in your terminal:
 curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-Or download the macOS app manually from [ollama.com/download](https://ollama.com/download/Ollama.dmg). The app runs as a background service and appears in your menu bar.
+Or download the macOS app manually from the [Ollama macOS download page](https://ollama.com/download/Ollama.dmg). The app runs as a background service and appears in your menu bar.
 
 **Linux**
 
@@ -69,7 +69,7 @@ Run this in PowerShell:
 irm https://ollama.com/install.ps1 | iex
 ```
 
-Or download the installer manually from [ollama.com/download](https://ollama.com/download). Ollama runs as a background service after installation.
+Or download the installer manually from the [Ollama download page](https://ollama.com/download). Ollama runs as a background service after installation.
 
 ## 2. Run your first model
 
@@ -97,7 +97,7 @@ Use `ollama ls` to see all models you've downloaded, and `ollama ps` to see whic
 
 ## 3. Understand model types
 
-When browsing [ollama.com/library](https://ollama.com/library), you'll see labels on models that indicate their capabilities:
+When browsing the [Ollama model library](https://ollama.com/library), you'll see labels on models that indicate their capabilities:
 
 | Label | Meaning |
 |---|---|
@@ -128,7 +128,7 @@ ollama ps
 
 Ollama exposes an OpenAI-compatible REST API at `http://localhost:11434/v1/`. You can drop it in wherever you're currently using the OpenAI API by updating these three values:
 
-1. **Base URL** → `http://localhost:11434/v1/`
+1. "Base URL" → `http://localhost:11434/v1/`
 2. **API key** → any non-empty string such as `"ollama"` (required by the SDK but ignored by Ollama)
 3. **Model name** → the name of your local model (e.g., `"llama3.2"`)
 

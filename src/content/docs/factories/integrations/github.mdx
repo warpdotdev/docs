@@ -120,7 +120,7 @@ Every trigger names the repository it watches. The remaining filters appear only
 | **Contexts** | The commit status name, such as `ci/build` | Commit status triggers |
 | **Skip bot events** | Which bot senders to ignore; defaults to **All bots** | All GitHub triggers |
 
-On check suite and workflow run triggers, **Labels** and **Authors** match the pull request linked to the run rather than the run itself.
+On check suite and workflow run triggers, "Labels" and "Authors" match the pull request linked to the run rather than the run itself.
 
 Commit status triggers don't fire for pending statuses. In a definition file, use `event: commit_status` and filter with `repos`, `states`, `contexts`, and `skip_bots`. Branch, label, and author filters aren't supported for this event. See [Matchers and defaults](/factories/automation-triggers/#matchers-and-defaults) for matching rules.
 

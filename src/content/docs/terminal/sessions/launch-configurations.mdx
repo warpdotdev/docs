@@ -59,10 +59,8 @@ Warp saves each tab group's name, color, collapsed and pinned states, and tab me
   </TabItem>
 </Tabs>
 
-:::tip
 **Terminal Tip**\
 You can open saved Launch Configurations via Alfred Workflow or [Raycast](/terminal/integrations-and-plugins/#raycast) Extension. See Joe Tannenbaum's guide to [opening Warp Launch Configurations from Raycast and Alfred](https://blog.joe.codes/open-warp-launch-configurations-from-raycast-and-alfred). Credit to [@joetannenbaum](https://twitter.com/joetannenbaum/status/1633538768866009115)
-:::
 
 ## How it works
 
@@ -231,9 +229,7 @@ Sample configuration that shows how a Window and Tab can be activated with a ses
 * Use the `active_window_index` and `active_tab_index` fields to set your active Window and Tab.
 * Use the `is_focused` field to set which Pane is focused in each tab.
 
-:::caution
 Note that when you use `- active_tab_index:` the `tabs:` field doesn't need the `-` prefix, as this can cause syntax issues.
-:::
 
 ```yaml
 # Warp Launch Configuration
@@ -267,9 +263,7 @@ windows:
 
 Use the `commands` field to define a set of commands to run when a launch configuration is run.
 
-:::caution
 You may need to use double quotes for commands with special characters. Commands in separate lines are chained together with `&&` when run, as such commands run after `ssh` commands may not execute.
-:::
 
 ```yaml
 # Warp Launch Configuration

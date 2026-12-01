@@ -12,7 +12,7 @@ Warp includes native web search for models that support first-party search tools
 
 <VideoEmbed url="https://www.loom.com/share/06a4ba98f2e0446d80cb37aa4c23848c" title="Web search in Warp" />
 
-This page covers how web search works, supported models, what you can expect inside Warp, configuration options, and how this differs from attaching URLs directly to a prompt.
+Configure web search for supported models in Warp, compare it with attaching URLs directly to a prompt, and see what to expect during agent runs.
 
 ---
 
@@ -70,7 +70,9 @@ You can inspect the web search UI at any time:
   * The text used to answer your question
   * Citations and reference metadata
 
+<figure style={{ maxWidth: "563px" }}>
 ![An agent conversation in Warp showing the expanded Web Search section with the query 'Stripe API latest version 2025' and a list of 10 retrieved URLs](../../../../assets/agent-platform/web-search-results.png)
+</figure>
 
 This makes it easy to verify accuracy, audit reasoning, and validate sources.
 
@@ -84,7 +86,9 @@ To configure:
 2. Next to the agent profile, click **Edit**.
 3. Scroll to **Call web tools** and toggle the setting on or off.
 
+<figure style={{ maxWidth: "736px" }}>
 ![The Profiles page in Warp Settings, with the Profile Editor open and the Call web tools toggle enabled](../../../../assets/agent-platform/web-search-settings.png)
+</figure>
 
 Disabling this prevents the agent from performing searches, even if a model would normally use them.
 
