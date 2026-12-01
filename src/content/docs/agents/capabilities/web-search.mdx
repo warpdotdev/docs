@@ -8,7 +8,7 @@ description: >-
 ---
 import VideoEmbed from '@components/VideoEmbed.astro';
 
-Warp includes built-in web search and page-fetching tools for supported models. When enabled, agents can look up information in real time, consult documentation, retrieve current version numbers, and cite the sources used to generate responses.
+Warp includes built-in web search for supported models. When enabled, agents can look up information in real time, consult documentation, retrieve current version numbers, and cite the sources used to generate responses.
 
 <VideoEmbed url="https://www.loom.com/share/06a4ba98f2e0446d80cb37aa4c23848c" title="Web search in Warp" />
 
@@ -34,9 +34,12 @@ When a search occurs:
 
 ## Supported models
 
-Web search works across Warp's supported tool-calling models — including Anthropic, OpenAI, Google, xAI, and hosted open-weights models — without requiring a provider-native search tool.
+Web search is supported for the following model families:
 
-See [Agent model choice](/agents/inference/model-choice/) for the current list of supported models.
+* **Anthropic** - `Claude 5.5 Series` (`Opus 5.5`, `Sonnet 5.5`, `Haiku 5.5`), `Claude 5 Series` (`Opus 5`, `Sonnet 5`), `Claude Fable 5 Series` (`5.2`, `5.1`, `5`), `Claude Opus 4.8`, `Claude Opus 4.7`, `Claude 4.6 Series`, `Claude 4.5 Series`
+* **OpenAI** - `GPT-6.2 Astra`, `GPT-6.2 Sol`, `GPT-6.1 Sol`, `GPT-6.1 Terra`, `GPT-6 Astra`, `GPT-6 Sol`, `GPT-6 Luna`, `GPT-5.6 Sol`, `GPT-5.6 Terra`, `GPT-5.6 Luna`, `GPT-5.5`, `GPT-5.4`
+
+See [Agent model choice](/agents/inference/model-choice/) for the full list of current models and model IDs.
 
 ## Viewing search results
 
