@@ -9,17 +9,24 @@ const componentSource = fs.readFileSync(
 	'utf8',
 );
 
-const scriptMatch = componentSource.match(/<script\b[^>]*>([\s\S]*?)<\/script>/);
-const styleMatch = componentSource.match(/<style\b[^>]*>([\s\S]*?)<\/style>/);
-const markupMatch = componentSource.match(/^---[\s\S]*?---\s*([\s\S]*?)\s*<script\b/);
+function extractBetween(source, startMarker, endMarker, label) {
+	const start = source.indexOf(startMarker);
+	assert.notEqual(start, -1, `PageHelpfulness.astro must contain ${label} start marker`);
+	const contentStart = start + startMarker.length;
+	const end = source.indexOf(endMarker, contentStart);
+	assert.notEqual(end, -1, `PageHelpfulness.astro must contain ${label} end marker`);
+	return source.slice(contentStart, end);
+}
 
-assert.ok(scriptMatch, 'PageHelpfulness.astro must contain an inline script');
-assert.ok(styleMatch, 'PageHelpfulness.astro must contain a style block');
-assert.ok(markupMatch, 'PageHelpfulness.astro must contain component markup');
+const frontmatterEnd = componentSource.indexOf('\n---\n', 3);
+assert.notEqual(frontmatterEnd, -1, 'PageHelpfulness.astro must contain frontmatter');
+const scriptOpenTag = '<script is:inline>';
+const scriptStart = componentSource.indexOf(scriptOpenTag, frontmatterEnd);
+assert.notEqual(scriptStart, -1, 'PageHelpfulness.astro must contain an inline script');
 
-const inlineScript = scriptMatch[1];
-const componentStyle = styleMatch[1];
-const templateMarkup = markupMatch[1];
+const templateMarkup = componentSource.slice(frontmatterEnd + '\n---\n'.length, scriptStart).trim();
+const inlineScript = extractBetween(componentSource, scriptOpenTag, '</script>', 'inline script');
+const componentStyle = extractBetween(componentSource, '<style>', '</style>', 'style block');
 
 function renderMarkup(pageUrl) {
 	const pagePath = new URL(pageUrl).pathname;
