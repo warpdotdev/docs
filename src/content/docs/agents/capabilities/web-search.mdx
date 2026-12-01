@@ -8,59 +8,37 @@ description: >-
 ---
 import VideoEmbed from '@components/VideoEmbed.astro';
 
-Warp includes native web search for models that support first-party search tools. When enabled, agents can look up information in real time, consult documentation, retrieve current version numbers, and cite the sources used to generate responses.
+Warp includes built-in web search and page-fetching tools for supported models. When enabled, agents can look up information in real time, consult documentation, retrieve current version numbers, and cite the sources used to generate responses.
 
 <VideoEmbed url="https://www.loom.com/share/06a4ba98f2e0446d80cb37aa4c23848c" title="Web search in Warp" />
 
-Configure web search for supported models in Warp, compare it with attaching URLs directly to a prompt, and see what to expect during agent runs.
+## When agents use web search
 
----
-
-### When the Agent uses web search
-
-Models initiate a web search when it improves the quality or accuracy of an answer. **Common scenarios include:**
+Models initiate a web search when it improves the quality or accuracy of an answer. Common scenarios include:
 
 * Retrieving official documentation or API references
 * Getting the latest version of a library or tool
 * Checking error messages, GitHub issues, or Stack Overflow discussions
 * Looking up ongoing incidents or recent changes
-* Answering questions where recency matters (e.g., “best approach in 2025 to…”)
+* Answering questions where recency matters (for example, "best approach to…")
 
-Web searches are automatically triggered when the model considers them useful. You don’t need special syntax.
+Web searches are triggered automatically when the model considers them useful. You don’t need special syntax.
 
-### How web search works in Warp
+## How web search works in Warp
 
-**When a search occurs:**
+When a search occurs:
 
 1. Warp shows a “Searching the web…” indicator inside the conversation.
-2. You can expand the search result to view:
-   * The query issued
-   * The pages retrieved
-3. **The model reads results and produces a grounded response.**
-   * Claude models cite sources in the references footer.
-   * OpenAI models use inline citations and also show references in the footer.
+2. You can expand the search result to view the query issued and the pages retrieved.
+3. The model reads the retrieved results and produces a grounded response with source references.
 
-### Supported and unsupported models
+## Supported models
 
-Web search is available only for models that offer a native web search integration, that works in tandem with other custom tools.
+Web search works across Warp's supported tool-calling models — including Anthropic, OpenAI, Google, xAI, and hosted open-weights models — without requiring a provider-native search tool.
 
-**Models that support web search**
+See [Agent model choice](/agents/inference/model-choice/) for the current list of supported models.
 
-* Anthropic: `Claude Opus 5.5`, `Claude 4.6 Series`, `Claude 4.5 Series`, `Claude 4 Series`
-* OpenAI:
-  * `GPT-6 Astra`, `GPT-6.1 Sol`, `GPT-6 Sol`, `GPT-6 Luna`
-  * `GPT-5.4`, `GPT-5.3 Codex`, `GPT-5.2 Codex`, `GPT-5.2`
-
-Warp uses each vendor’s official tool:
-
-* [Claude web search tool documentation](https://docs.claude.com/en/docs/agents-and-tools/tool-use/web-search-tool)
-* [OpenAI web search tool documentation](https://developers.openai.com/api/docs/guides/tools-web-search)
-
-:::note
-**Note**: We plan to add native web search for additional models as soon as their APIs fully support it. We’ll continue updating the list of search-capable models as vendors roll out broader tooling. We're also exploring custom web search tools that'll work across all models.
-:::
-
-### Viewing search results
+## Viewing search results
 
 You can inspect the web search UI at any time:
 
@@ -74,9 +52,9 @@ You can inspect the web search UI at any time:
 ![An agent conversation in Warp showing the expanded Web Search section with the query 'Stripe API latest version 2025' and a list of 10 retrieved URLs](../../../../assets/agent-platform/web-search-results.png)
 </figure>
 
-This makes it easy to verify accuracy, audit reasoning, and validate sources.
+This helps you verify accuracy, audit reasoning, and validate sources.
 
-### Enabling or disabling web search
+## Enabling or disabling web search
 
 Web search is controlled per [Profiles & Permissions](/agents/capabilities/agent-profiles-permissions/).
 
@@ -92,11 +70,17 @@ To configure:
 
 Disabling this prevents the agent from performing searches, even if a model would normally use them.
 
-### Credit usage
+## Usage and billing
 
-Web search incurs two types of credit usage:
+Web search incurs two types of usage:
 
-1. A small fixed cost per search invocation
-2. Additional cost proportional to retrieved content, since retrieved text is passed to the model
+1. A per-search or per-fetched-page charge for each web tool call
+2. Token usage for retrieved page content passed to the model
 
-You’ll see these contributions itemized in the conversation’s credit usage footer, alongside model calls, planning calls, and other tool usage.
+You'll see these charges itemized in the conversation's usage breakdown alongside model calls, planning calls, and other tool usage, billed in dollars or credits depending on your plan. See [usage and billing](/support-and-community/plans-and-billing/credits/) for details.
+
+## Related pages
+
+* [Agent model choice](/agents/inference/model-choice/) - Supported models and model IDs in Warp
+* [Profiles & Permissions](/agents/capabilities/agent-profiles-permissions/) - Control agent tool permissions, including web tools
+* [Usage and billing](/support-and-community/plans-and-billing/credits/) - How metered usage is billed across plans
