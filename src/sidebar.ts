@@ -348,7 +348,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 				},
 				{
 					label: VARS.WARP_AGENT_CLI,
-					collapsed: true,
 					items: [
 						{ slug: 'agents/cli/oz-cli', label: 'Overview' },
 						{ slug: 'agents/cli/oz-cli/quickstart', label: 'Quickstart' },
@@ -413,6 +412,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 				items: [
 						{
 							label: 'Factory Blueprints',
+							collapsed: true,
 							items: [
 								{ slug: 'factories/blueprints', label: 'Factory Blueprints' },
 								{ slug: 'factories/blueprints/stages', label: 'Defining blueprint stages' },
@@ -421,16 +421,17 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							],
 						},
 						{
-							label: 'Factory workers',
+							label: 'Factory Workers',
+							collapsed: true,
 							items: [
-								{ slug: 'factories/factory-agents', label: 'Factory workers' },
+								{ slug: 'factories/factory-agents', label: 'Factory Workers' },
 								{ slug: 'factories/factory-agents/configuration', label: 'Configuring factory workers' },
 								{ slug: 'factories/factory-agents/creating-custom-agents', label: 'Creating custom workers' },
 							],
 						},
 						{
 							label: 'Harnesses',
-							collapsed: false,
+							collapsed: true,
 							items: [
 								{ slug: 'factories/harnesses', label: 'Overview' },
 								{ slug: 'factories/harnesses/warp-agent', label: 'Warp Agent' },
@@ -441,15 +442,19 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							],
 						},
 						{ slug: 'factories/factory-skills', label: 'Factory skills' },
-						// Moved from 'Integrations' (was 'Automation filters'): this page is
-						// now the Automations primitive's conceptual home, parallel to Factory
-						// agents and Factory skills, not just a filters reference.
-						{ slug: 'factories/automations', label: 'Factory automations' },
-						{ slug: 'factories/automation-triggers' },
+						{
+							label: 'Factory Automations',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/automations', label: 'Overview' },
+								{ slug: 'factories/automation-triggers' },
+							],
+						},
 						{ slug: 'factories/factory-as-code', label: 'Factory definition as code' },
 						{ slug: 'factories/permissions', label: 'Factory permissions' },
 						{
 							label: 'Infrastructure',
+							collapsed: true,
 							items: [
 								{ slug: 'factories/infrastructure-and-security', label: 'Infrastructure and security' },
 								{ slug: 'factories/self-hosting/security-and-networking', label: 'Security and networking' },
@@ -545,22 +550,20 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					items: [
 						{
 							label: 'API & SDKs',
+							collapsed: true,
 							items: [
 								{ slug: 'factories/developer-tools', label: 'Overview' },
 								{ slug: 'factories/factory-api', label: 'Factory endpoints' },
 								{ slug: 'factories/api-and-sdk', label: 'Agent & run endpoints' },
 								{ slug: 'factories/api-and-sdk/quickstart', label: 'Quickstart' },
-								{ slug: 'factories/api-and-sdk/demo-sentry-monitoring-with-sdk', label: 'Sentry monitoring demo' },
 								{ label: 'API reference', link: '/api/' },
-								{ label: 'Python SDK', link: 'https://github.com/warpdotdev/oz-sdk-python' },
-								{ label: 'TypeScript SDK', link: 'https://github.com/warpdotdev/oz-sdk-typescript' },
 								{ slug: 'factories/api-and-sdk/troubleshooting/errors', label: 'Errors' },
 							],
 						},
 						{ slug: 'factories/factory-mcp', label: 'Factory MCP' },
 						{
 							label: 'Webhooks',
-							collapsed: false,
+							collapsed: true,
 							items: [
 								{ slug: 'factories/webhooks', label: 'Overview' },
 								{ slug: 'factories/webhooks/vercel', label: 'Vercel' },
@@ -593,6 +596,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 						{ slug: 'factories/guides/structuring-your-factory', label: 'Factory boundaries' },
 						{
 							label: 'Configure your factory',
+							collapsed: true,
 							items: [
 								{ slug: 'factories/guides/web-application-factory', label: 'Web application factory' },
 								{ slug: 'factories/guides/monorepo-factory', label: 'Monorepo factory' },
@@ -603,6 +607,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 						{ slug: 'factories/guides/testing-and-tuning-your-factory', label: 'Testing and tuning' },
 						{
 							label: 'Connect work intake',
+							collapsed: true,
 							items: [
 								{ slug: 'factories/guides/slack-to-pull-request', label: 'Slack to pull request' },
 								{ slug: 'factories/guides/jira-to-pull-request', label: 'Jira to pull request' },

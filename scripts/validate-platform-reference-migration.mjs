@@ -218,7 +218,8 @@ check('reviewed titles and harness discovery', () => {
 	const { document } = content('/factories/self-hosting/security-and-networking/');
 	const harnessGroup = [...document.querySelectorAll('.sidebar-pane details')]
 		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Harnesses');
-	assert.ok(harnessGroup?.hasAttribute('open'), 'Harnesses should be expanded by default');
+	assert.ok(harnessGroup, 'missing Harnesses group');
+	assert.ok(!harnessGroup.hasAttribute('open'), 'nested Harnesses should be collapsed on unrelated pages');
 	assert.equal(content('/platform/overview/').document.querySelector('meta[name="description"]')?.getAttribute('content'),
 		"Start with Warp Factories, or use the Automation Platform's shared execution, configuration, and APIs for standalone cloud agents.");
 	const overview = content('/platform/overview/').body;
