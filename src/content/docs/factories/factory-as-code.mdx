@@ -193,7 +193,7 @@ The blueprint derives worker delegation from stage assignments.
 | --- | --- |
 | `worker` | Required. Worker that drives the workflow; must name the declared foreman. |
 | `start.to` | Required. Entry transition or ordered list of conditional transitions. |
-| `stages` | Required. Mapping of stage names to stage definitions. Names must be unique; `start` and `end` are reserved. |
+| `stages` | Required. Mapping of stage names to stage definitions. Names must be unique across the blueprint and can't contain `/`; `start`, `end`, and `foreman` are reserved. |
 | `stages.NAME.worker` | Required. Declared worker that performs the stage. |
 | `stages.NAME.inputs`, `stages.NAME.outputs` | Optional prose contracts describing the context to supply and the result to return. Not typed schemas. |
 | `stages.NAME.prompt` | Required for a leaf stage. Inline instructions, or a mapping with `file` naming a prompt file relative to the definition root. |
@@ -704,7 +704,7 @@ Lists exact worker names from the same factory that may start this worker.
 
 Without a blueprint, omitting `spawnableBy` lets only the foreman start a non-foreman worker. An empty list (`spawnableBy: []`) allows none; an explicit list allows only the named workers.
 
-With a blueprint, `spawnableBy` permits named workers to launch this worker as an *ad hoc subagent*: a separate run for a subtask that reports results to its parent. The permission applies across the caller's stages, not just one stage. Omitting the field or setting `[]` grants no ad hoc subagent permission, including to the foreman.
+With a blueprint, when ad hoc subagents are enabled on your deployment, `spawnableBy` permits named workers to launch this worker as an *ad hoc subagent*: a separate run for a subtask that reports results to its parent. The permission applies across the caller's stages, not just one stage. Omitting the field or setting `[]` grants no ad hoc subagent permission, including to the foreman. On deployments without ad hoc subagent support, validation rejects `spawnableBy` when `factory.yaml` declares a blueprint because delegation is derived from the blueprint.
 
 Blueprint stage assignments and ad hoc subagent permissions are independent. An empty `spawnableBy` list doesn't block blueprint stage delegation, and a stage assignment alone doesn't permit ad hoc subagent launches. Ad hoc subagents cannot advance the blueprint, manage its gates, or complete the factory work item, even when the same worker is assigned a blueprint stage.
 
