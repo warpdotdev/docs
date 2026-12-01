@@ -998,12 +998,13 @@ exactly one declared label.
 ### `agents`
 
 **Required as `workers` or `agents` for worker-scoped scoring.** Set only one.
-The workers whose runs the scorer evaluates. A string names one worker and scores only that run. To include child runs as evidence, use an object with required `name` and optional `includeDescendants: true`.
+The workers whose runs the scorer evaluates. List workers as plain names, such as `workers: [reviewer]`; a `{name: <worker>}` object is also accepted.
+
+Evidence membership follows the selected scope rather than an author-controlled descendant switch. Each worker invocation includes its connected ad hoc work and stops at named-worker boundaries; older runs without a recorded worker use anchor-only evidence.
 
 ```yaml
-agents:
-  - name: foreman
-    includeDescendants: true
+workers:
+  - reviewer
 ```
 
 ### Scorer execution settings
