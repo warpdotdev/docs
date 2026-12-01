@@ -873,7 +873,7 @@ Factory members who can access the router can also select it from model catalogs
 ## `benchmarks/<suite-slug>/suite.yaml`
 
 **Optional resource.**
-Benchmark suite files define trials for one agent or blueprint stage, with reusable configurations and an ordered task list. The directory slug is the suite's stable identity; changing `name` doesn't move the file. See [benchmarking factory configurations](/factories/benchmarks/) for how to run a suite.
+Benchmark suite files define trials for one worker, one blueprint stage, or a complete task, with reusable configurations and an ordered task list. The directory slug is the suite's stable identity; changing `name` doesn't move the file. See [benchmarking factory configurations](/factories/benchmarks/) for how to run a suite.
 
 ```yaml title="benchmarks/pull-request-review/suite.yaml"
 name: Pull request review
@@ -896,8 +896,9 @@ tasks:
 | --- | --- | --- | --- |
 | <span id="name-1" />`name` | Yes | None | Suite display name; must be unique in the factory. |
 | <span id="description-2" />`description` | No | Not specified | What the suite measures. |
-| <span id="agent-1" />`worker` or `agent` | Exactly one target | None | The factory worker used for every task. Set only one. Mutually exclusive with `stage`. |
-| `stage` | Exactly one target | None | Blueprint stage to enter directly for each trial. Trials stop when that stage completes. Mutually exclusive with `agent` or `worker`. |
+| <span id="agent-1" />`worker` or `agent` | Exactly one target | None | The factory worker used for every task. Set only one. Mutually exclusive with `stage` and `scope_mode`. |
+| `stage` | Exactly one target | None | Blueprint stage to enter directly for each trial. Trials stop when that stage completes. Mutually exclusive with `worker`, `agent`, and `scope_mode`. |
+| `scope_mode` | Exactly one target | None | Set to `task` to evaluate the complete logical task tree through the factory's normal entry worker. Mutually exclusive with `worker`, `agent`, and `stage`. |
 
 ### `correctnessScorer`
 
@@ -989,6 +990,8 @@ exactly one declared label.
 | --- | --- | --- | --- |
 | <span id="name-2" />`name` | Yes | None | Scorer name. Changing it doesn't move the directory. |
 | <span id="description-3" />`description` | No | Not specified | What the scorer checks. |
+| `stages` | Exactly one target | None | Globally unique blueprint stage names to evaluate. Requires a blueprint. Mutually exclusive with `workers`, `agents`, and `scope_mode`. |
+| `scope_mode` | Exactly one target | None | Set to `task` to evaluate the complete logical task tree (root run and descendants, excluding judge and self-improvement subtrees). Mutually exclusive with `workers`, `agents`, and `stages`. |
 | <span id="output" />`output` | No | Not specified | Output form; `classification` is the supported value. |
 | <span id="passingscore" />`passingScore` | Yes | None | Passing threshold, from 0 through 1. |
 | <span id="samplingrate" />`samplingRate` | No | `10` | Percentage of eligible runs to score, from 0 through 100. Rounds to two decimal places; `0` disables automatic scoring. |
