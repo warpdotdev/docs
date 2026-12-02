@@ -23,9 +23,9 @@ When the factory needs an answer, reply in Linear, or open the live run to steer
 
 Authorize the workspace connection once, then select the Linear teams each factory handles. You don't need a separate environment for factory routing.
 
-1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open the top-level **Integrations** page and open **Linear**. If it already shows “Connected,” continue with [factory team selection](#connect-linear).
+1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open the top-level **Integrations** page and open **Linear**. If it already shows "Connected", continue with [factory team selection](#connect-linear).
 2. Click **Connect**. In the Linear authorization tab, choose the intended workspace, review the requested access, and authorize Warp.
-3. Return to Warp and confirm Linear shows “Connected.” If it doesn't, finish authorization in the Linear tab, then return to Warp again.
+3. Return to Warp and confirm Linear shows "Connected". If it doesn't, finish authorization in the Linear tab, then return to Warp again.
 4. [Connect Linear to the factory](#connect-linear) and select the teams whose requests it handles. Workspace authorization alone doesn't select those teams.
 
 ## Permissions
@@ -60,7 +60,7 @@ If Warp can't identify the session creator, Linear shows an authentication promp
 
 When someone mentions, assigns, or delegates the Warp app on an issue, Linear starts an agent session. The default automation created when you connected Linear routes new sessions from your selected teams to the factory, so assigning an issue or tagging the factory in a comment is enough to start work. If a session doesn't match any automation, the [standalone Linear integration](https://docs.warp.dev/platform/integrations/linear/) handles it with its default behavior.
 
-Test routing on an issue in a selected team: mention Warp with “Summarize this issue without changing it.” Confirm the run appears under the factory's matching automation and the summary returns in the Linear session.
+Test routing on an issue in a selected team: mention Warp with "Summarize this issue without changing it." Confirm the run appears under the factory's matching automation and the summary returns in the Linear session.
 
 <figure style={{ maxWidth: "563px" }}>
 ![A Linear issue with a comment mentioning the Warp app to request a tech spec, which starts an agent session.](../../../../assets/factories/linear-agent-session.png)
@@ -141,19 +141,19 @@ Connecting Linear doesn't grant repository access. Branches and pull requests us
 
 ## Reconnect Linear
 
-If the workspace connection is no longer authorized, an admin repeats the [workspace installation procedure](#install-linear-for-your-workspace) from **Connect**. Confirm the expected Linear workspace and team access on the consent screen.
+If the workspace connection is no longer authorized, have a workspace admin repeat [Install Linear for your workspace](#install-linear-for-your-workspace) from **Connect** and confirm the expected Linear workspace and team access on the consent screen.
 
-If Warp still shows “Connected” but teams don't load, first check the app's team access in Linear and reload Warp. Don't remove a working workspace connection to change one factory's team selection. If the connection must be replaced, [remove it](#remove-linear), then authorize it again; this interrupts every factory using that workspace connection.
+If Warp still shows "Connected" but teams don't load, first check the app's team access in Linear and reload Warp. Don't remove a working workspace connection to change one factory's team selection. If the connection must be replaced, [remove it](#remove-linear), then authorize it again; this interrupts every factory using that workspace connection.
 
 After reconnecting, open the factory's **Settings**, click **Integrations**, and confirm the intended teams are still selected. Repeat the [routing test](#route-agent-sessions). Reauthorization doesn't prove a factory's automation filters match.
 
 ## Remove Linear
 
-Removing the shared connection affects every factory using it, not just the factory you are viewing. You need permission to manage workspace integrations.
+Removing the shared connection affects every factory using it, not only the factory you are viewing. You need permission to manage workspace integrations.
 
 1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open the top-level **Integrations** page and open **Linear**.
 2. Click **Remove Linear**, review the scope in the confirmation, then click **Delete**.
-3. Confirm Warp reports that the Linear integration was removed and the connection no longer shows “Connected.”
+3. Confirm Warp reports that the Linear integration was removed and the connection no longer shows "Connected".
 
 This removes Warp's workspace connection. It doesn't uninstall the app in Linear or disconnect personal accounts. To revoke the provider grant too, a Linear admin removes Warp's access in Linear; see the [shared Linear uninstallation instructions](https://docs.warp.dev/platform/integrations/linear/#uninstallation-instructions). No factory can route new work through a removed connection. Reconnecting requires authorization and a routing test; don't assume removal resets factory definitions.
 
