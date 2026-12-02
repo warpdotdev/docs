@@ -23,22 +23,22 @@ The factory takes its name, description, alias, credential strategy, and reposit
 
 ## Creating the factory
 
-This option is available when you add a factory from the {VARS.FACTORY_WEB_APP} sidebar. The first-time onboarding flow doesn't offer it.
+Start from the {VARS.FACTORY_WEB_APP} sidebar. Linking an existing definition isn't available during first-time onboarding.
 
-1. Open the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> and click **Create factory** in the sidebar.
+1. Open the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>. In the sidebar, click **Create factory**.
 2. Select **Link an existing factory definition**, then click **Continue**.
-3. Select the code host that hosts the definition: GitHub, GitLab, or Azure DevOps. Connect it if prompted, then choose the GitHub organization, GitLab group, or Azure DevOps organization and project.
-4. Select the repository that contains `factory.yaml`.
-5. Specify the definition's folder and branch so Warp reads the right `factory.yaml`:
-   * "Factory folder" - Enter the folder that contains `factory.yaml`, such as `factories/payments`. Leave it empty only if `factory.yaml` is at the repository root.
-   * "Branch" - Enter the branch that holds the definition. Merges to this branch update the factory. Leave it empty only if the definition is on the repository's default branch.
+3. Select **GitHub**, **GitLab**, or **Azure DevOps**, depending on where the definition is stored. If prompted, connect your account.
+4. Select the organization or group that contains the repository. For Azure DevOps, also select the project. Then select the repository containing `factory.yaml`.
+5. Enter the definition's location:
+   * In "Factory folder," enter the repository-relative folder containing `factory.yaml`, such as `factories/payments`. Leave this blank if the file is at the repository root.
+   * In "Branch," enter the branch containing the definition. Leave this blank to use the repository's default branch. Merges to the selected branch update the factory.
 6. Click **Link and create factory**.
 
-Warp checks the definition before it creates anything. If a check fails, Warp shows the error on the form and creates no factory. Folder and branch errors appear under the matching field. See [Troubleshooting](#troubleshooting).
+Warp validates the definition, then creates the factory and syncs its worker definitions. The setup summary shows the sync's progress. Confirm that the sync succeeds before [connecting a source](/factories/connect-your-factory/) to send work to the factory.
 
-When the checks pass, Warp creates the factory and runs the first sync, which creates the agents your definition declares. The setup summary shows the sync's progress. When it finishes, [connect a source](/factories/connect-your-factory/) so work can reach the factory.
+If validation fails, Warp displays errors on the form without creating a factory. If the first sync fails, the factory exists, but its workers aren't available until a sync succeeds. See [Troubleshooting](#troubleshooting).
 
-To change the factory later, edit the definition in its repository and merge to the linked branch. See [Factory definition as code](/factories/factory-as-code/#where-the-definition-lives).
+To update the factory later, edit the definition in its repository and merge to the linked branch. See [Factory definition as code](/factories/factory-as-code/#where-the-definition-lives).
 
 ## Troubleshooting
 
@@ -55,7 +55,7 @@ The branch doesn't exist in the repository. Check the spelling, or leave "Branch
 Warp can't read the repository through the connected code host. Make sure the Warp app has access to the repository: see [GitHub](/factories/integrations/github/), [GitLab](/factories/integrations/gitlab/), or [Azure DevOps](/factories/integrations/azure-devops/).
 
 **The factory definition has errors: ...**\
-`factory.yaml` or its agent files don't pass validation. The message lists up to five problems with their file and line. Fix them in the repository, then try again. To find every problem at once, [validate the definition locally](/factories/factory-as-code/#validate-locally-or-in-ci).
+`factory.yaml` or its worker files don't pass validation. The message lists up to five problems with their file and line. Fix them in the repository, then try again. To find every problem at once, [validate the definition locally](/factories/factory-as-code/#validate-locally-or-in-ci).
 
 **factory.yaml must declare an alias; add a top-level alias to the definition, then try again**\
 Add a top-level [`alias`](/factories/factory-as-code/#alias) to `factory.yaml` on the branch you selected, then try again.
@@ -64,7 +64,7 @@ Add a top-level [`alias`](/factories/factory-as-code/#alias) to `factory.yaml` o
 Change `alias` in `factory.yaml` to a value no other factory in your workspace uses, then try again.
 
 **The first sync fails or doesn't finish**\
-The factory was created, but it has no agents until a sync succeeds. Check the repository contents, then click **Try again** on the setup summary to start a new sync.
+The factory was created, but it has no workers until a sync succeeds. Check the repository contents, then click **Try again** on the setup summary to start a new sync.
 
 ## Related pages
 
