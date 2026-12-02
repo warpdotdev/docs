@@ -458,7 +458,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							label: 'Infrastructure',
 							collapsed: true,
 							items: [
-								{ slug: 'factories/infrastructure', label: 'Overview' },
+								{ slug: 'factories/infrastructure', label: 'Factory infrastructure' },
 								{ slug: 'factories/security', label: 'Factory security' },
 								{ slug: 'factories/self-hosting/security-and-networking', label: 'Self-hosted security and networking' },
 								{ slug: 'factories/warp-hosting', label: 'Warp-hosted execution' },
