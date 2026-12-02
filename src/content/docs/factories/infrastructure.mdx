@@ -2,7 +2,7 @@
 title: Factory infrastructure
 description: >-
   Compare Warp-hosted and managed self-hosted execution for Warp Factories,
-  choose runner settings, and find the setup for your deployment.
+  choose runner settings, and identify the setup for your deployment.
 sidebar:
   label: Infrastructure overview
 ---
@@ -24,7 +24,7 @@ Both options use the same [factory definition](/factories/factory-as-code/), [ru
 | **Private services** | Must be reachable from the hosted sandbox | Reachable through the self-hosted runner's network access |
 | **Operations** | Warp manages capacity and lifecycle | Your team manages capacity, isolation, updates, and availability |
 
-Use Warp-hosted execution when your repositories and services are reachable from its sandboxes and you don't want to operate workers. Use managed self-hosting when checkout and execution must run on your infrastructure or reach private services through your network.
+Use Warp-hosted execution when your repositories and services are reachable from Warp-managed sandboxes. Warp maintains the execution infrastructure. Use managed self-hosting when checkout and execution must run on your infrastructure or reach private services through your network.
 
 ## Warp-hosted execution
 
@@ -35,12 +35,12 @@ The [{VARS.WARP_AUTOMATION_PLATFORM}](/platform/overview/) runs the work on Warp
 <figcaption>Warp operates the control plane and per-run sandboxes.</figcaption>
 </figure>
 
-See the [cloud agent run lifecycle](/platform/architecture/#cloud-agent-run-lifecycle) for a description of the architecture and [Warp-hosted execution](/factories/warp-hosting/) for capacity, concurrency, networking, and supported environments.
+For a description of the architecture, see the [cloud agent run lifecycle](/platform/architecture/#cloud-agent-run-lifecycle). For capacity, concurrency, networking, and supported environments, see [Warp-hosted execution](/factories/warp-hosting/).
 
 ### What it looks like
 
 * **Work intake** - Automations, integrations, Factory MCP, and factory endpoints send work to the factory
-* **Execution** - Agents run in hosted environments on the {VARS.WARP_AUTOMATION_PLATFORM}
+* **Execution** - Workers run in hosted environments on the {VARS.WARP_AUTOMATION_PLATFORM}
 * **Visibility** - Teams monitor work through the factory dashboard, session sharing, and APIs
 
 ### Send work to a factory
