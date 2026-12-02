@@ -137,13 +137,13 @@ For UI-selected teams and standard channels, copy these values from the seeded a
 
 Optional `keywords` and `user_ids` filters narrow matching by message content and author.
 
-See the [Factory definition syntax](/factories/factory-as-code/#integrations) for integration settings, triggers, and filter shapes.
+See [Factory definition as code](/factories/factory-as-code/#integrations) for integration settings, triggers, and filter shapes.
 
 ## Troubleshooting
 
 * **Microsoft Teams is missing in Warp** - Ask a workspace admin to confirm the integration is enabled. If it isn't available, <a href={VARS.CONTACT_SALES_URL}>contact sales</a>.
 * **An installed team is missing in Warp** - Confirm the app is approved, then click **Add** for that team from **Apps** > **Built for your org** in Teams. A Warp workspace admin must then select the team on the top-level **Integrations** page to connect it to the workspace. For delegated setup, confirm that the admin or team owner's setup link is still active.
-* **Warp says, "This Microsoft Teams channel isn't connected to a Warp Factory. Connect this team to a Factory, then mention this bot again."** - Ask a Warp workspace admin to connect the team on the top-level **Integrations** page, then mention **@Warp** again.
+* **Warp asks you to connect your account and team to Microsoft Teams** - Ask a Warp workspace admin to connect the team on the top-level **Integrations** page, then mention **@Warp** again.
 * **Warp doesn't acknowledge a mention** - Confirm the team and channel are selected, mention **@Warp**, and follow any private account-linking prompt. For a shared channel, check the [shared-channel rules](#use-shared-channels).
 * **A channel is missing from the picker** - The picker lists standard channels only. Add a shared channel through the [factory definition](#configure-microsoft-teams-as-code).
 * **One mention starts two runs** - Narrow or remove overlapping **App mentioned** and **Message posted in channel** triggers.
@@ -160,7 +160,7 @@ The factory's app uses message content and supported attachments from the channe
 ## Related pages
 
 * [Permissions for factory integrations](/factories/integrations/permissions/) - Compare grants and review status across providers
-* [**Connect your factory**](/factories/connect-your-factory/) - Choose the sources that route work into the factory.
-* [**Factory automations**](/factories/automations/) - Edit trigger filters and avoid overlapping Teams triggers.
-* [**Factory definition**](/factories/factory-as-code/) - Declare `microsoft-teams` and `teams` triggers as code.
-* [**Slack**](/factories/integrations/slack/) - The other chat intake path for factories.
+* [Connect your factory](/factories/connect-your-factory/) - Choose the sources that route work into the factory
+* [Factory automations](/factories/automations/) - Edit trigger filters and avoid overlapping Teams triggers
+* [Factory definition as code](/factories/factory-as-code/) - Declare `microsoft-teams` and `teams` triggers as code
+* [Slack](/factories/integrations/slack/) - The other chat intake path for factories

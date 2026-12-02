@@ -11,7 +11,7 @@ tags:
 ---
 import VideoEmbed from '@components/VideoEmbed.astro';
 
-Run AI models locally — with no API costs, no data leaving your machine, and your choice of model. This guide walks through installing Ollama, running your first model, integrating it into an existing app, and customizing model behavior using Warp.
+Run AI models locally with no API costs, no data leaving your machine, and your choice of model. Install Ollama, run your first model, connect it to an existing app, and customize model behavior in Warp.
 
 <VideoEmbed url="https://youtu.be/Aq8vDxUg4VE?si=wLyHG7S0NTpC6o7B" title="Setting up Ollama in Warp video" />
 
@@ -46,7 +46,7 @@ Run the install script in your terminal:
 curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-Or download the macOS app manually from [ollama.com/download](https://ollama.com/download/Ollama.dmg). The app runs as a background service and appears in your menu bar.
+Or download the macOS app manually from the [Ollama macOS download page](https://ollama.com/download/Ollama.dmg). The app runs as a background service and appears in your menu bar.
 
 **Linux**
 
@@ -69,7 +69,7 @@ Run this in PowerShell:
 irm https://ollama.com/install.ps1 | iex
 ```
 
-Or download the installer manually from [ollama.com/download](https://ollama.com/download). Ollama runs as a background service after installation.
+Or download the installer manually from the [Ollama download page](https://ollama.com/download). Ollama runs as a background service after installation.
 
 ## 2. Run your first model
 
@@ -97,7 +97,7 @@ Use `ollama ls` to see all models you've downloaded, and `ollama ps` to see whic
 
 ## 3. Understand model types
 
-When browsing [ollama.com/library](https://ollama.com/library), you'll see labels on models that indicate their capabilities:
+When browsing the [Ollama model library](https://ollama.com/library), you'll see labels on models that indicate their capabilities:
 
 | Label | Meaning |
 |---|---|
@@ -128,7 +128,7 @@ ollama ps
 
 Ollama exposes an OpenAI-compatible REST API at `http://localhost:11434/v1/`. You can drop it in wherever you're currently using the OpenAI API by updating these three values:
 
-1. **Base URL** → `http://localhost:11434/v1/`
+1. "Base URL" → `http://localhost:11434/v1/`
 2. **API key** → any non-empty string such as `"ollama"` (required by the SDK but ignored by Ollama)
 3. **Model name** → the name of your local model (e.g., `"llama3.2"`)
 
@@ -174,10 +174,10 @@ console.log(response.choices[0].message.content);
 
 Ollama also provides official native libraries if you prefer an SDK built specifically for Ollama rather than the OpenAI compatibility layer: `pip install ollama` for Python and `npm i ollama` for JavaScript. See the [Ollama README](https://github.com/ollama/ollama) for details.
 
-Open your app's code in Warp. Ask Warp's agent to locate the OpenAI client initialization, swap in the new values, and test the connection from the same terminal session.
+Open your app's code in Warp. Ask the Warp Agent to locate the OpenAI client initialization, swap in the new values, and test the connection from the same terminal session.
 
 :::note
-The `http://localhost:11434/v1/` base URL works for code running on the same machine as Ollama. To use Ollama as the inference backend for Warp's own agent, the endpoint must be reachable at a public URL. Run `ngrok http 11434` and use the resulting HTTPS URL in Warp's [Custom inference endpoint](/agents/inference/custom-inference-endpoint/) settings.
+The `http://localhost:11434/v1/` base URL works for code running on the same machine as Ollama. To use Ollama as the inference backend for the Warp Agent, the endpoint must be reachable at a public URL. Run `ngrok http 11434` and use the resulting HTTPS URL in Warp's [Custom inference endpoint](/agents/inference/custom-inference-endpoint/) settings.
 :::
 
 ## 6. Customize model behavior
@@ -206,7 +206,7 @@ ollama create code-reviewer -f ./Modelfile
 ollama run code-reviewer
 ```
 
-Your custom model is saved locally and available any time you run `ollama run code-reviewer`. Ask Warp's agent to generate a Modelfile for a specific use case — describe what you want the model to do, and let the agent write the configuration.
+Your custom model is saved locally and available any time you run `ollama run code-reviewer`. Ask the Warp Agent to generate a Modelfile for a specific use case — describe what you want the model to do, and let the agent write the configuration.
 
 ## Productivity tips
 
@@ -219,7 +219,7 @@ Your custom model is saved locally and available any time you run `ollama run co
 
 Next, explore related guides and features:
 
-- [Custom inference endpoint](/agents/inference/custom-inference-endpoint/) — connect Warp's agent to your local Ollama instance for a fully local, no-API-cost agent workflow
+- [Custom inference endpoint](/agents/inference/custom-inference-endpoint/) — connect the Warp Agent to your local Ollama instance for a fully local, no-API-cost agent workflow
 - [Run multiple agents at once](/guides/agent-workflows/how-to-run-multiple-ai-coding-agents/) — run Ollama and a cloud agent in parallel to compare outputs on the same task
 - [Ollama model library](https://ollama.com/library) — browse all available models with size and capability details
 - [Ollama documentation](https://github.com/ollama/ollama/blob/main/README.md) — advanced configuration, GPU setup, and environment variables

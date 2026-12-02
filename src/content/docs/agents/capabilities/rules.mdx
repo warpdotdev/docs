@@ -32,11 +32,9 @@ Project Rules live in your codebase and apply automatically when working within 
 * Placed in the root of your repository
 * Added in subdirectories for more targeted guidance
 
-:::note
 Warp uses `AGENTS.md` as the default project rules file. Existing `WARP.md` files are still fully supported—if you have `WARP.md`, it will continue to work as expected. You can also rename `WARP.md` to `AGENTS.md` at any time without additional changes.
 
 If both `WARP.md` and `AGENTS.md` exist in the same directory, `WARP.md` takes priority.
-:::
 
 :::caution
 The filename must be in **all caps** for Warp to recognize it (e.g., `AGENTS.md`, not `agents.md` or `Agents.md`). We recommend creating `AGENTS.md` for new projects.
@@ -85,10 +83,10 @@ This ensures the most specific, project-relevant rules take priority over broade
 * From the [Command Palette](/terminal/command-palette/): search for "Open AI Rules"
 * From the Settings panel: **Settings** > **Agents** > **Knowledge** > **Manage Rules**
   * Here, you can manage both Global as well as Project Rules.
-* From the Warp menu bar: **AI** > **Open Rules**
+* From the Warp menu bar: **AI** > **Open AI Rules**
 * From the Slash Commands menu: `/open-project-rules` to open Project Rules directly in Warp's code editor
 
-<figure>
+<figure style={{ maxWidth: "736px" }}>
 ![Project Rules UI open in a Rules pane](../../../../assets/agent-platform/project-scoped-rules-pane.png)
 <figcaption>Project Rules UI open in a Rules pane.</figcaption>
 </figure>
@@ -117,15 +115,15 @@ To view all Project Rules and open them in Warp, access it via the Warp Drive Ru
 
 ### Rules as Agent context
 
-When relevant, Agents automatically pull in applicable rules to guide their responses. Rules used in an interaction will appear in the conversation under **References** or marked as derived from a specific rule.
+When relevant, agents automatically pull in applicable rules to guide their responses. Rules used in an interaction will appear in the conversation under **References** or marked as derived from a specific rule.
 
-<figure>
-![Context derived from memory](../../../../assets/agent-platform/context-derived-from-memory.png)
+<figure style={{ maxWidth: "563px" }}>
+![Agent response showing a "Derived from" badge for the "User prefers graphite." rule](../../../../assets/agent-platform/context-derived-from-memory.png)
 <figcaption>An agent response showing which rules were applied.</figcaption>
 </figure>
 
-<figure>
-![Context derived from memory](../../../../assets/agent-platform/context-references-memory.png)
+<figure style={{ maxWidth: "563px" }}>
+![Expanded References section showing applied rules in an agent conversation](../../../../assets/agent-platform/context-references-memory.png)
 <figcaption>Rules listed as references in an agent conversation.</figcaption>
 </figure>
 

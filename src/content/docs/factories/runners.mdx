@@ -19,15 +19,17 @@ Reuse a runner across workflows, or choose different instance sizes for lightwei
 
 ## Defaults and overrides
 
-Factory agents inherit the factory's default runner unless an agent or automation selects another. The factory default (`agentDefaults.runner`) must be Linux because it supplies the factory-managed environment. Individual agents and automations can select other supported operating systems.
+Factory workers inherit the factory's default runner unless a worker or automation selects another. The factory default (`workerDefaults.runner`, or legacy `agentDefaults.runner`) must be Linux because it supplies the factory-managed environment. Individual workers and automations can select other supported operating systems.
 
-Factories manage their repositories and workspace by default, so you don't need to create a separate environment. To use an existing one, set [`agentDefaults.environmentId`](/factories/factory-as-code/#agentdefaultsenvironmentid).
+When the foreman starts a configured worker, it can select a different runner for that dispatch. The saved worker configuration does not change. See [Select a runner for a task](/factories/factory-agents/creating-custom-agents/#select-a-runner-for-a-task).
+
+Factories manage their repositories and workspace by default, so you don't need to create a separate environment. To use an existing one, set [`workerDefaults.environmentId`](/factories/factory-as-code/#agentdefaultsenvironmentid) (or legacy `agentDefaults.environmentId`).
 
 For standalone cloud runs, a run-level runner overrides the environment's default runner for that run only. Omitting `instanceShape` uses the workspace's default size.
 
 ## Configure runners for a factory
 
-In the [factory definition](/factories/factory-as-code/), `runners/*.yaml` files define runners. Set `agentDefaults.runner` to the default runner's name, or set `runner` on an agent or automation to override it.
+In the [factory definition](/factories/factory-as-code/), `runners/*.yaml` files define runners. Set `workerDefaults.runner` (or legacy `agentDefaults.runner`) to the default runner's name, or set `runner` on a worker or automation to override it.
 
 For Warp-managed factories, edit runner files in the [factory dashboard](/factories/factory-dashboard/#edit-definitions-in-the-factory-definition-tab). For GitHub-backed factories, edit them through pull requests in the definition repository. See [runner file syntax](/factories/factory-as-code/#runnersnameyaml) for fields and a complete example.
 

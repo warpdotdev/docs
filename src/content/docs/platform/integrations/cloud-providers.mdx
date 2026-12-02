@@ -56,16 +56,14 @@ The first step is to configure your AWS account to trust OIDC tokens produced by
 1. Open the [AWS IAM console](https://console.aws.amazon.com/iam).
 2. Click **Identity Providers**, then click **Add provider**.
 3. Set the provider type to **OpenID Connect**.
-4. Set the **Provider URL** to `https://app.warp.dev`.
-5. Set the **Audience** to `sts.amazonaws.com`.
+4. Set the "Provider URL" to `https://app.warp.dev`.
+5. Set the "Audience" to `sts.amazonaws.com`.
 6. Copy the ARN of the new identity provider, which will look like: `arn:aws:iam::<account-id>:oidc-provider/app.warp.dev`.
 
-:::note
 Verify that the provider was created correctly by:
 1. Clicking on the `app.warp.dev` link in the list of identity providers.
 2. Clicking on **Endpoint verification**
 3. Checking that the thumbprint is `08745487e891c19e3078c1f2a07e452950ef36f6`
-:::
 
 ---
 
@@ -103,10 +101,7 @@ Next, you will need to set up an AWS IAM role with a trust policy that links it 
 
 You will need to replace:
 * `<oidc-provider-arn>` with the ARN of the OIDC provider added in Step 1.
-* `<team-uid>` with your Warp team UID. This is the last component of your
-  [Admin Panel](/enterprise/team-management/admin-panel/) URL. For example, if
-  the Admin Panel URL is `https://app.warp.dev/admin/abc123def456`, your team UID would be
-  `abc123def456`. You can also get your team UID from the `oz whoami` command.
+* `<team-uid>` with the ID of the Warp team whose runs should assume the role. Follow [Finding your team ID](/platform/teams-and-admin-controls/#finding-your-team-id), and confirm the team name before copying the ID. Do not use a workspace ID or the final section name from an Admin Panel URL.
 
 The example above uses `StringLike` with the `scoped_principal:<team-uid>/*` pattern to allow any
 user or automation on your team to assume the role. See [the subject claim](#subject-sub)
@@ -166,13 +161,11 @@ Standalone environment AWS federation is configured in the {VARS.WEB_APP}, not t
 Agents running in this environment will now automatically assume the configured role when using
 the `aws` CLI or a compatible SDK.
 
-:::note
 The {VARS.WARP_AUTOMATION_PLATFORM} uses the [**Assume role with web identity**](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html#cli-configure-role-oidc)
 AWS authentication mechanism. The following environment variables are set while the agent is running:
 * `AWS_ROLE_ARN`: the ARN of the role configured above
 * `AWS_WEB_IDENTITY_TOKEN_FILE`: the path to a temporary file containing the agent's {VARS.WARP_AUTOMATION_PLATFORM} OIDC token
 * `AWS_ROLE_SESSION_NAME`: a derived session name, of the form `Oz_Run_<run-id>`.
-:::
 
 ---
 
@@ -210,9 +203,7 @@ gcloud iam workload-identity-pools providers create-oidc \
 Replace `<pool-id>` with the ID you used above, and `<provider-id>` with the desired identifier
 for your provider, such as `oz-oidc-provider`.
 
-Replace `<team-uid>` with the UID of your Warp team. This is the last component of your
-[Admin Panel](/enterprise/team-management/admin-panel/) URL. For example, if the admin
-panel URL is `https://app.warp.dev/admin/abc123def456`, your team UID would be `abc123def456`.
+Replace `<team-uid>` with the ID of the Warp team whose runs should use the provider. Follow [Finding your team ID](/platform/teams-and-admin-controls/#finding-your-team-id). Confirm the team name before copying the ID, especially when your Enterprise workspace contains several teams.
 
 :::caution
 If you do not set an attribute condition, then _any cloud agent_ will be able to use your Workload
@@ -245,9 +236,7 @@ For standalone runs, configure the cloud agent environment to use your Workload 
 3. Expand the **GCP** section and enter the project number, pool ID, and provider ID from Step 1.
 4. Save the environment.
 
-:::caution
 Standalone environment Workload Identity Federation is configured in the {VARS.WEB_APP}, not the CLI.
-:::
 
 Agents running in this environment will now automatically configure
 [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials)

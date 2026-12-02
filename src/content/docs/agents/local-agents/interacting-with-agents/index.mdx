@@ -10,7 +10,7 @@ import VideoEmbed from '@components/VideoEmbed.astro';
 
 Agent conversations in Warp are multi-turn interactions tied to terminal sessions. Continue previous threads with follow-ups, manage conversation history, attach context from blocks and files, and run multiple conversations simultaneously across windows, tabs, or panes.
 
-## Conversations with Warp's Agent
+## Conversations with the Warp Agent
 
 Conceptually, a conversation is a sequence of AI queries and blocks. Conversations are tied to sessions and you can run multiple Agent Mode conversations simultaneously in different windows, tabs, or panes.
 
@@ -20,9 +20,7 @@ Conversations work best when the queries are related. If your new question build
 Long conversations can cause slower performance and lower-quality answers. When working on a separate task or question, start fresh rather than relying on context from earlier interactions.
 :::
 
-:::note
 To access conversations across devices, share them with teammates, or restore past cloud Agent conversations, enable [Cloud-synced Conversations](/agents/local-agents/cloud-conversations/).
-:::
 
 ### Staying in a conversation (follow-ups)
 
@@ -39,7 +37,9 @@ You don't have to wait for the agent to finish before lining up your next prompt
 
 While the Warp Agent is thinking and processing your request, Warp may surface short tips with helpful workflows and ways to use Warp. These tips appear under the Warping indicator.
 
+<figure style={{ maxWidth: "736px" }}>
 ![Agent tips appearing under the Warping indicator while the agent processes a request.](../../../../../assets/agent-platform/agent-tips.png)
+</figure>
 
 You can enable or disable these tips in two places:
 
@@ -52,9 +52,7 @@ You can view previous conversations or start a new conversation via the **Conver
 
 <VideoEmbed url="https://www.loom.com/share/9cc2451412be43e389a6b1414ea185e4?sid=4457ba14-4876-4988-ade6-1dca43dda96a" title="Agent interaction controls walkthrough" />
 
-:::note
 The "New Conversation" item disappears once you start searching for an actual conversation.
-:::
 
 ### Starting a new conversation
 
@@ -91,23 +89,29 @@ As tokens accumulate and exceed the context window, performance and response qua
 
 When less than 20% of the window is used, no indicator is shown. As more tokens accumulate, the usage bar progresses to reflect how much of the context window has been consumed.
 
+<figure style={{ maxWidth: "300px" }}>
 ![Context window usage indicator in its early state, with light usage shown.](../../../../../assets/agent-platform/context-window-1.png)
+</figure>
 
+<figure style={{ maxWidth: "736px" }}>
 ![Context window usage indicator filling further as more tokens accumulate.](../../../../../assets/agent-platform/context-window-2-1.png)
+</figure>
 
 As you approach the limit, the indicator turns red to warn that the context window is nearly full.
 
+<figure style={{ maxWidth: "736px" }}>
 ![Context window usage indicator turning red as the conversation approaches the model's context limit.](../../../../../assets/agent-platform/context-window-2.png)
+</figure>
 
 Once the limit is exceeded, Warp automatically summarizes the conversation so you can continue without losing important context.
 
+<figure style={{ maxWidth: "736px" }}>
 ![Context window indicator after Warp automatically summarizes the conversation to free up space.](../../../../../assets/agent-platform/context-window-3.png)
+</figure>
 
 The context window usage indicator is available in agent conversation views.
 
-:::note
 If you switch models during a conversation, the context usage indicator updates only after you send your next message.
-:::
 
 ### Context window usage breakdown
 
@@ -128,7 +132,9 @@ Warp automatically detects when your query has shifted to a new topic. When this
 
 These options appear in the block list, where you can decide whether to branch off into a new conversation or keep going with the current one.
 
+<figure style={{ maxWidth: "563px" }}>
 ![Suggestion in the block list to start a new conversation when Warp detects a topic shift.](../../../../../assets/agent-platform/conversation-segmentation.png)
+</figure>
 
 You can also create a new conversation manually at any time by using the keyboard shortcut, opening a new tab, or opening a new pane.
 
@@ -152,9 +158,11 @@ You can also create a new conversation manually at any time by using the keyboar
 
 ## Conversation Panel
 
-The **Conversation Panel** on the left side of the window is the home for browsing and switching between agent conversations. It's designed to make multi-threaded work obvious: you can see what's active, what you ran recently, and jump back into any thread without guessing where your context went.
+The **Conversation Panel** on the left side of the window is the home for browsing and switching between agent conversations. It keeps multi-threaded work visible: you can see what's active, what you ran recently, and jump back into any thread without guessing where your context went.
 
+<figure style={{ maxWidth: "736px" }}>
 ![Conversation Panel listing active and past agent conversations.](../../../../../assets/agent-platform/agent-conversations-new-modality.png)
+</figure>
 
 ### Panel layout
 
@@ -209,7 +217,7 @@ Starting a new conversation creates a fresh thread in the **Active** dropdown, w
 
 ### Navigation behavior
 
-Navigation between [Terminal and Agent modes](/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/) is designed to be direct:
+Switch directly between [Terminal and Agent modes](/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/):
 
 * **Clicking an active conversation** - Takes you directly to that conversation view.
 * **Clicking a past conversation** - Opens the conversation in a **new pane**, preserving your current context.
@@ -235,6 +243,4 @@ Exiting a conversation that is still in progress will **cancel** the agent's cur
 
 This confirmation step ensures you don't accidentally lose work when the agent is mid-task.
 
-:::note
 Empty new conversations (where you haven't sent any messages yet) can be exited immediately without confirmation.
-:::
