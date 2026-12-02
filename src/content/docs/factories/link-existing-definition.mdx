@@ -23,13 +23,13 @@ The factory takes its name, description, alias, credential strategy, and reposit
 
 This option is available when you add a factory from the {VARS.FACTORY_WEB_APP} sidebar. The first-time onboarding flow doesn't offer it.
 
-1. Open the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> and click **+** next to **Factories**.
+1. Open the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> and click **Create factory** in the sidebar.
 2. Select **Link an existing factory definition**, then click **Continue**.
 3. Select the code host that hosts the definition: GitHub, GitLab, or Azure DevOps. Connect it if prompted, then choose the GitHub organization, GitLab group, or Azure DevOps organization and project.
 4. Select the repository that contains `factory.yaml`.
-5. Optionally, fill in the definition's location:
-   * "Factory folder" - The folder that contains `factory.yaml`, such as `factories/payments`. Leave it empty if `factory.yaml` is at the repository root.
-   * "Branch" - The branch Warp reads the definition from. Merges to this branch update the factory. Leave it empty to use the repository's default branch.
+5. Specify the definition's folder and branch so Warp reads the right `factory.yaml`:
+   * "Factory folder" - Enter the folder that contains `factory.yaml`, such as `factories/payments`. Leave it empty only if `factory.yaml` is at the repository root.
+   * "Branch" - Enter the branch that holds the definition. Merges to this branch update the factory. Leave it empty only if the definition is on the repository's default branch.
 6. Click **Link and create factory**.
 
 Warp checks the definition before it creates anything. If a check fails, Warp shows the error on the form and creates no factory. Folder and branch errors appear under the matching field. See [Troubleshooting](#troubleshooting).
