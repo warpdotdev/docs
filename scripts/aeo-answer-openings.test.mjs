@@ -7,11 +7,13 @@ import { test } from 'node:test';
 
 const registry = [{
 	page: 'src/content/docs/example.mdx',
-	requiredOpening: 'A terminal with built-in agents. Keep your editor.',
+	requiredOpening: "A terminal with built-in agents. You don't need a new editor.",
+	placement: { firstParagraphOfSection: '## Comparing tools' },
 	experimentId: 'AR-TEST-1',
 	reviewBy: '2099-12-27',
 }];
 const [entry] = registry;
+const section = (text) => `${entry.placement.firstParagraphOfSection}\n\n${text}`;
 
 function fixture(t, entries = registry) {
 	const repo = mkdtempSync(join(tmpdir(), 'aeo-answer-openings-'));
@@ -33,7 +35,7 @@ function fixture(t, entries = registry) {
 
 test('preserves an opening through whitespace changes and surrounding copyedits', (t) => {
 	const repo = fixture(t);
-	repo.writePage(`New introduction.\n\n${entry.requiredOpening.replaceAll(' ', ' \n\t')}\n\nRevised remainder.`);
+	repo.writePage(`New introduction.\n\n${section(`${entry.requiredOpening.replaceAll(' ', ' \n\t')}\n\nRevised remainder.`)}`);
 	const result = repo.run();
 	assert.equal(result.status, 0, result.stderr);
 	assert.match(result.stdout, /AEO answer opening validation passed \(1 entries\)/);
@@ -67,7 +69,63 @@ test('rejects registration of a page that does not exist', (t) => {
 	assertFailure(repo.run(), 'page does not exist', missing);
 });
 
-test('a past review-by date does not silently disable protection', (t) => {
+for (const [name, text] of [
+	['a later paragraph in the declared section', section(`Unrelated opening.\n\n${entry.requiredOpening}`)],
+	['a later section', `${section('Unrelated opening.')}\n\n## Later section\n\n${entry.requiredOpening}`],
+	['an undeclared section', `## Different section\n\n${entry.requiredOpening}`],
+	['a code block instead of prose', section(`\`\`\`text\n${entry.requiredOpening}\n\`\`\``)],
+	['an example containing the section heading', `\`\`\`md\n${section(entry.requiredOpening)}\n\`\`\``],
+]) {
+	test(`rejects intact treatment moved to ${name}`, (t) => {
+		const repo = fixture(t);
+		repo.writePage(text);
+		assertFailure(repo.run(), 'first prose paragraph');
+	});
+}
+
+for (const [name, text] of [
+	['punctuation', entry.requiredOpening.replace('.', '!')],
+	['apostrophe form', entry.requiredOpening.replace("'", '’')],
+]) {
+	test(`requires deliberate coordination for a change in ${name}`, (t) => {
+		const repo = fixture(t);
+		repo.writePage(section(text));
+		assertFailure(repo.run(), 'missing required opening substring');
+	});
+}
+
+test('an intact but expired treatment prompts judging, retirement, or deliberate extension', (t) => {
+	const expired = { ...entry, reviewBy: '2000-01-01' };
+	const repo = fixture(t, [expired]);
+	repo.writePage(section(entry.requiredOpening));
+	const result = repo.run();
+	assertFailure(result, 'review-by date has passed', expired);
+	assert.ok(result.stderr.includes('Judge the experiment and retire its registry entry, or extend reviewBy deliberately'));
+});
+
+test('an intact treatment remains valid on its UTC review-by date', (t) => {
+	const repo = fixture(t, [{ ...entry, reviewBy: new Date().toISOString().slice(0, 10) }]);
+	repo.writePage(section(entry.requiredOpening));
+	const result = repo.run();
+	assert.equal(result.status, 0, result.stderr);
+});
+
+test('registration requires an explicit section placement contract', (t) => {
+	const repo = fixture(t, [{ ...entry, placement: undefined }]);
+	repo.writePage(section(entry.requiredOpening));
+	assertFailure(repo.run(), 'placement.firstParagraphOfSection must name a Markdown heading');
+});
+
+for (const reviewBy of ['not-a-date', '2099-2-01', '2099-02-30']) {
+	test(`rejects invalid review-by date ${JSON.stringify(reviewBy)}`, (t) => {
+		const invalid = { ...entry, reviewBy };
+		const repo = fixture(t, [invalid]);
+		repo.writePage(section(entry.requiredOpening));
+		assertFailure(repo.run(), 'use a real YYYY-MM-DD calendar date', invalid);
+	});
+}
+
+test('an expired entry still protects its treatment', (t) => {
 	const expired = { ...entry, reviewBy: '2000-01-01' };
 	const repo = fixture(t, [expired]);
 	repo.writePage('An unrelated replacement opening.');

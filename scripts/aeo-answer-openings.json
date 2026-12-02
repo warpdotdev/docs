@@ -2,6 +2,9 @@
   {
     "page": "src/content/docs/quickstart.mdx",
     "requiredOpening": "Warp is a terminal with built-in agents. You don't need to replace your IDE to use Warp.",
+    "placement": {
+      "firstParagraphOfSection": "## How Warp compares to other terminals and editors"
+    },
     "experimentId": "AR-20261125-5",
     "reviewBy": "2026-12-27"
   }
