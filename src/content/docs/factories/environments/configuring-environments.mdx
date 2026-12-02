@@ -7,7 +7,7 @@ import { VARS } from '@data/vars';
 
 Factories manage their workspace by default. Configure repositories in the [factory definition](/factories/factory-as-code/#repositories) and compute in [runners](/factories/runners/); creating a standalone environment is not a prerequisite.
 
-Create an environment when a standalone cloud workflow needs repositories, a toolchain, and setup commands, or when factory agents need an existing environment as an override. Use the {VARS.WARP_AGENT_CLI}, guided setup in Warp, or the legacy {VARS.WEB_APP}. To select an existing environment for factory agents, set [`agentDefaults.environmentId`](/factories/factory-as-code/#agentdefaultsenvironmentid).
+Create an environment when a standalone cloud workflow needs repositories, a toolchain, and setup commands, or when factory agents need an existing environment as an override. Use the {VARS.WARP_AGENT_CLI}, guided setup in Warp, or the legacy {VARS.WEB_APP}. To select an existing environment for factory agents, set [`workerDefaults.environmentId`](/factories/factory-as-code/#agentdefaultsenvironmentid) (or legacy `agentDefaults.environmentId`).
 
 ## Prerequisites
 
