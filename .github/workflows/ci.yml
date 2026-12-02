@@ -184,6 +184,9 @@ jobs:
       - name: Validate agent documentation outputs
         run: npm run test:agent-doc-outputs
 
+      - name: Test agent-facing hygiene
+        run: npm run test:agent-hygiene
+
       - name: Validate page title order
         run: npm run test:page-title-order
 
