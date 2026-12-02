@@ -59,6 +59,11 @@ benchmarks/
 scorers/
   tests-run/
     scorer.md
+self-improvement/
+  agent.md
+  skills/
+    review-triage/
+      SKILL.md
 skills/
   shared.yaml
   repository-conventions/
@@ -66,6 +71,8 @@ skills/
 webhooks/
   internal-ci.yaml
 ```
+
+`self-improvement/agent.md` keeps the filename `agent.md` even in `workers/` trees.
 
 See the [example factory definition](#example-factory-definition) for a copyable `workers/` setup, or browse legacy `agents/` examples such as [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/single-repo-quickstart) and [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/sdlc-issue-to-pr).
 
@@ -134,6 +141,7 @@ Warp publishes unauthenticated JSON Schemas for editor completion and validation
 | `agent.schema.json` | Worker or agent Markdown frontmatter |
 | `automation.schema.json` | Automation Markdown frontmatter |
 | `scorer.schema.json` | Scorer Markdown frontmatter |
+| `self_improvement_agent.schema.json` | Self-improvement agent Markdown frontmatter |
 | `runner.schema.json` | Runner YAML files |
 | `router.schema.json` | Model-router YAML files |
 | `webhook.schema.json` | Webhook YAML files |
@@ -187,7 +195,7 @@ The blueprint derives worker delegation from stage assignments.
 | --- | --- |
 | `worker` | Required. Worker that drives the workflow; must name the declared foreman. |
 | `start.to` | Required. Entry transition or ordered list of conditional transitions. |
-| `stages` | Required. Mapping of stage names to stage definitions. Names must be unique; `start` and `end` are reserved. |
+| `stages` | Required. Mapping of stage names to stage definitions. Names must be unique across the blueprint and can't contain `/`; `start`, `end`, and `foreman` are reserved. |
 | `stages.NAME.worker` | Required. Declared worker that performs the stage. |
 | `stages.NAME.inputs`, `stages.NAME.outputs` | Optional prose contracts describing the context to supply and the result to return. Not typed schemas. |
 | `stages.NAME.prompt` | Required for a leaf stage. Inline instructions, or a mapping with `file` naming a prompt file relative to the definition root. |
@@ -234,8 +242,23 @@ Retain the other required `factory.yaml` fields when adding the fragment, then [
 
 ### `alias`
 
-**Optional.**
-The handle used to @-mention the foreman on platforms such as Slack and Linear. The factory dashboard labels it "Foreman name". It accepts up to 60 letters, numbers, spaces, `.`, `_`, and `-`, and is case-insensitively unique in the workspace.
+**Optional at apply time for existing factories; required when the
+factory is created with an alias.**
+The handle used to @-mention the foreman on platforms such as Slack and
+Linear, and the value in the factory's `factory:<alias>` GitHub label. The
+factory dashboard labels it "Foreman name". It accepts up to 60 letters,
+numbers, spaces, `.`, `_`, and `-`, and is case-insensitively unique in the
+workspace.
+
+After creation, the alias is immutable. Changing `alias` in `factory.yaml`,
+the factory dashboard, or the API returns
+`factory alias cannot be changed after creation`. You can still change the
+factory's display [`name`](#name).
+
+To use a different alias, create a new factory with that handle, reconnect
+repositories and integrations, and retire the old factory when you're done.
+Existing automations, labels, and mention filters that hard-code the old
+alias keep working only on the original factory.
 
 ### `credentialStrategy`
 
@@ -511,6 +534,8 @@ Configures scheduled self-improvement for a GitHub-backed factory:
 * `reviewerType` - The pool used to request one reviewer: `admins` (the default), `team`, `custom`, or `none`.
 * `reviewerEmails` - Required when `reviewerType` is `custom` and invalid otherwise. Values must be active members of the factory's team.
 
+Loop policy stays under `selfImprovement` in `factory.yaml`. To configure execution resources, custom guidance, or skills for self-improvement runs, use [`self-improvement/agent.md`](#self-improvementagentmd) and `self-improvement/skills/`.
+
 <span id="agentdefaults" />
 
 ### `workerDefaults`
@@ -706,7 +731,7 @@ Lists exact worker names from the same factory that may start this worker.
 
 Without a blueprint, omitting `spawnableBy` lets only the foreman start a non-foreman worker. An empty list (`spawnableBy: []`) allows none; an explicit list allows only the named workers.
 
-With a blueprint, `spawnableBy` permits named workers to launch this worker as an *ad hoc subagent*: a separate run for a subtask that reports results to its parent. The permission applies across the caller's stages, not just one stage. Omitting the field or setting `[]` grants no ad hoc subagent permission, including to the foreman.
+With a blueprint, when ad hoc subagents are enabled on your deployment, `spawnableBy` permits named workers to launch this worker as an *ad hoc subagent*: a separate run for a subtask that reports results to its parent. The permission applies across the caller's stages, not just one stage. Omitting the field or setting `[]` grants no ad hoc subagent permission, including to the foreman. On deployments without ad hoc subagent support, validation rejects `spawnableBy` when `factory.yaml` declares a blueprint because delegation is derived from the blueprint.
 
 Blueprint stage assignments and ad hoc subagent permissions are independent. An empty `spawnableBy` list doesn't block blueprint stage delegation, and a stage assignment alone doesn't permit ad hoc subagent launches. Ad hoc subagents cannot advance the blueprint, manage its gates, or complete the factory work item, even when the same worker is assigned a blueprint stage.
 
@@ -889,7 +914,7 @@ Factory members who can access the router can also select it from model catalogs
 ## `benchmarks/<suite-slug>/suite.yaml`
 
 **Optional resource.**
-Benchmark suite files define trials for one agent or blueprint stage, with reusable configurations and an ordered task list. The directory slug is the suite's stable identity; changing `name` doesn't move the file. See [benchmarking factory configurations](/factories/benchmarks/) for how to run a suite.
+Benchmark suite files define trials for one worker, one blueprint stage, or a complete task, with reusable configurations and an ordered task list. The directory slug is the suite's stable identity; changing `name` doesn't move the file. See [benchmarking factory configurations](/factories/benchmarks/) for how to run a suite.
 
 ```yaml title="benchmarks/pull-request-review/suite.yaml"
 name: Pull request review
@@ -912,8 +937,9 @@ tasks:
 | --- | --- | --- | --- |
 | <span id="name-1" />`name` | Yes | None | Suite display name; must be unique in the factory. |
 | <span id="description-2" />`description` | No | Not specified | What the suite measures. |
-| <span id="agent-1" />`worker` or `agent` | Exactly one target | None | The factory worker used for every task. Set only one. Mutually exclusive with `stage`. |
-| `stage` | Exactly one target | None | Blueprint stage to enter directly for each trial. Trials stop when that stage completes. Mutually exclusive with `agent` or `worker`. |
+| <span id="agent-1" />`worker` or `agent` | Exactly one target | None | The factory worker used for every task. Set only one. Mutually exclusive with `stage` and `scope_mode`. |
+| `stage` | Exactly one target | None | Blueprint stage to enter directly for each trial. Trials stop when that stage completes. Mutually exclusive with `worker`, `agent`, and `scope_mode`. |
+| `scope_mode` | Exactly one target | None | Set to `task` to evaluate the complete logical task tree through the factory's normal entry worker. Mutually exclusive with `worker`, `agent`, and `stage`. |
 
 ### `correctnessScorer`
 
@@ -1005,6 +1031,8 @@ exactly one declared label.
 | --- | --- | --- | --- |
 | <span id="name-2" />`name` | Yes | None | Scorer name. Changing it doesn't move the directory. |
 | <span id="description-3" />`description` | No | Not specified | What the scorer checks. |
+| `stages` | Exactly one target | None | Globally unique blueprint stage names to evaluate. Requires a blueprint. Mutually exclusive with `workers`, `agents`, and `scope_mode`. |
+| `scope_mode` | Exactly one target | None | Set to `task` to evaluate the complete logical task tree (root run and descendants, excluding judge and self-improvement subtrees). Mutually exclusive with `workers`, `agents`, and `stages`. |
 | <span id="output" />`output` | No | Not specified | Output form; `classification` is the supported value. |
 | <span id="passingscore" />`passingScore` | Yes | None | Passing threshold, from 0 through 1. |
 | <span id="samplingrate" />`samplingRate` | No | `10` | Percentage of eligible runs to score, from 0 through 100. Rounds to two decimal places; `0` disables automatic scoring. |
@@ -1016,12 +1044,13 @@ exactly one declared label.
 ### `workers`
 
 **Required as `workers` or `agents` for worker-scoped scoring.** Set only one.
-The workers whose runs the scorer evaluates. A string names one worker and scores only that run. To include child runs as evidence, use an object with required `name` and optional `includeDescendants: true`.
+The workers whose runs the scorer evaluates. List workers as plain names, such as `workers: [reviewer]`; a `{name: <worker>}` object is also accepted.
+
+Evidence membership follows the selected scope rather than an author-controlled descendant switch. Each worker invocation includes its connected ad hoc work and stops at named-worker boundaries; older runs without a recorded worker use anchor-only evidence.
 
 ```yaml
 workers:
-  - name: foreman
-    includeDescendants: true
+  - reviewer
 ```
 
 ### Scorer execution settings
@@ -1033,6 +1062,37 @@ workers:
 
 **Required.**
 One to 20 classifications. Each label requires a unique `value` and a `score` from 0 through 1; `description` is optional. At least one label must meet `passingScore`, and at least one must fall below it.
+
+## `self-improvement/agent.md`
+
+**Optional resource.**
+Configures execution resources and optional guidance for the platform-managed self-improvement agent. Place this singleton file alongside `factory.yaml` in the factory root. It keeps the path `self-improvement/agent.md` even in `workers/` trees.
+
+Frontmatter is required; use `{}` when you only want to add guidance and inherit execution resources. The Markdown body is optional literal UTF-8 guidance of up to 16,384 bytes.
+
+```markdown title="self-improvement/agent.md"
+---
+model: claude-4-6-opus-high
+runner: linux-build
+secrets: []
+mcpServers: {}
+---
+Prefer creating a reusable skill over growing agent.md.
+```
+
+| Field | Required | When omitted | Description |
+| --- | --- | --- | --- |
+| `model` | No | Platform self-improvement model (independent of `workerDefaults`) | Model ID, `router:<slug>`, or `custom:<slug>` for a unique team endpoint model. |
+| `runner` | No | Inherits `workerDefaults.runner` | Named runner under [`runners/`](#runnersnameyaml). |
+| `secrets` | No | Inherits `workerDefaults.secrets` | Managed secrets for self-improvement runs. Set `[]` to clear inherited secrets. |
+| `mcpServers` | No | Inherits `workerDefaults.mcpServers` | MCP servers for self-improvement runs, using the [`mcpServers`](#mcpservers) syntax. Set `{}` to clear inherited servers. |
+| `spawnableBy` | No | Foreman only | Factory workers allowed to request managed self-improvement, by directory name. `[]` allows none; a non-empty list is the exact allowlist. |
+
+Because self-improvement uses a platform-managed agent rather than a named worker, `workerRole`, `agentType`, `harness`, and other named-worker overrides aren't accepted. Adding `self-improvement/agent.md` doesn't enable self-improvement or change scorer participation; keep `failedRunThreshold`, `reviewerType`, and `reviewerEmails` under [`selfImprovement`](#selfimprovement) in `factory.yaml`.
+
+### Self-improvement skills
+
+Place self-improvement-specific skills at `self-improvement/skills/<skill-name>/SKILL.md`, relative to the factory root. Managed self-improvement runs load skills from `self-improvement/skills/` and the shared `skills/` directory, without loading named workers' private skill directories. These skills don't require `self-improvement/agent.md`.
 
 ## `webhooks/<name>.yaml`
 
