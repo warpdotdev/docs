@@ -36,6 +36,7 @@
     "test:platform-reference-migration": "node scripts/validate-platform-reference-migration.mjs",
     "test:article-retirements": "node scripts/validate-article-retirements.mjs",
     "test:page-title-order": "node scripts/validate-page-title-order.mjs",
+    "test:aeo-openings": "node scripts/validate-aeo-answer-openings.mjs",
     "postinstall": "patch-package",
     "test:kapa-agent-retrieval": "node --test src/lib/kapa-agent-retrieval.test.mjs src/lib/retrieve-routing.test.mjs",
     "test:markdown-negotiation": "node --test scripts/markdown-negotiation.test.mjs src/lib/docs-markdown-retrieve.test.mjs",

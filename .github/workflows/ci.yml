@@ -187,6 +187,11 @@ jobs:
       - name: Validate page title order
         run: npm run test:page-title-order
 
+      - name: Validate AEO answer openings
+        run: |
+          node --test scripts/aeo-answer-openings.test.mjs
+          npm run test:aeo-openings
+
       - name: Validate migrated references and retired articles
         run: |
           npm run test:platform-reference-migration
