@@ -25,18 +25,7 @@ For workspace-level installation, reconnection, and removal steps, see the [Line
 
 Linear app authorization is separate from linking a teammate's Warp account. With Linear's `actor=app` authorization model, a workspace admin installs the app, and updates are attributed to the app rather than the installer.
 
-Warp requests the scopes below when installing the Linear app with `actor=app`. Review Linear's consent screen before approving workspace access.
-
-| Configured scope | Granted access | Function in Warp | Boundary |
-| --- | --- | --- | --- |
-| `app:assignable` | Let the app be delegated issues and made a project member | Delegate work to the factory | Doesn't grant repository access |
-| `app:mentionable` | Let the app be mentioned in issues, documents, and other editor surfaces | Start an agent session with a mention | Not itself a grant to edit those resources |
-| `comments:create` | Create issue comments | Acknowledge requests and post results | Narrower than the separately listed `write` scope |
-| `issues:create` | Create and update issues, and create their attachments | Create or update tracked work | Despite its name, this scope isn't create-only |
-| `read` | Read data available to the app | Retrieve issue context and workspace metadata | Subject to the app's team access in Linear |
-| `write` | Broad write access available to the app | Update issues, workflow state, and delegation | Broader than comment creation; trigger filters don't narrow this grant |
-
-These scope meanings follow [Linear's OAuth reference](https://linear.app/developers/oauth-2-0-authentication) and [app authentication model](https://linear.app/developers/agents#actor-and-scopes). A workspace admin can change or revoke the app's team access in Linear. Selecting teams for a factory's automations controls routing, not the underlying OAuth grant.
+Review Linear's OAuth consent screen before approving workspace access to inspect the exact scopes requested for your installation. For scope definitions and actor behavior, see [Linear's OAuth reference](https://linear.app/developers/oauth-2-0-authentication) and [app authentication model](https://linear.app/developers/agents#actor-and-scopes). A workspace admin can change or revoke the app's team access in Linear. Selecting teams for a factory's automations controls routing, not the underlying OAuth grant.
 
 ## Connect Linear
 

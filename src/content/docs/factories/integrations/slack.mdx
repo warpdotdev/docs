@@ -63,30 +63,7 @@ These scopes authorize app management, not factory access to your personal messa
 
 ### Workspace manager bot configuration
 
-The workspace manager app requests bot authorization separately from the factory apps and the setup user's grant. The table lists the manager app's configured bot scopes; Slack's token-type rules and your workspace's approval screen determine effective access.
-
-| Configured bot scope | Access category |
-| --- | --- |
-| `app_configurations:read` | Read configurations of apps created by the manager |
-| `app_configurations:write` | Create apps and change their configuration |
-| `app_mentions:read` | Read messages that mention the manager app |
-| `channels:history` | Read messages in public channels the manager app has joined |
-| `channels:read` | Read public-channel metadata |
-| `chat:write` | Send messages as the manager app |
-| `files:read` | Read files accessible to the manager app |
-| `files:write` | Upload, edit, and delete files as the manager app |
-| `groups:history` | Read messages in private channels the manager app has joined |
-| `groups:read` | Read metadata for joined private channels |
-| `im:history` | Read direct messages involving the manager app |
-| `im:read` | Read metadata for the manager app's direct messages |
-| `mpim:history` | Read group direct messages the manager app has joined |
-| `mpim:read` | Read metadata for accessible group direct messages |
-| `reactions:read` | Read reactions and associated content in accessible conversations |
-| `reactions:write` | Add and edit reactions as the manager app |
-| `users:read` | Read workspace member profiles |
-| `users:read.email` | Read workspace member email addresses |
-
-The manager bot scopes are separate from the user scopes above, even where names overlap. Review the manager app's consent and installed permissions independently of each factory app.
+The workspace manager app requests bot authorization separately from each factory app and the setup user's grant. Even where scope names overlap, manager bot scopes are separate from the user scopes above. Review the manager app's Slack consent screen and installed permissions independently of each factory app; Slack's token-type rules and your workspace's approval determine effective access.
 
 Channel invitations constrain bot access. Automation filters constrain which events start work, not what an authorized bot token can read. For example, a keyword filter doesn't remove the app's history access to other messages in a joined channel. See [disconnecting Slack](#troubleshooting-and-reconnection) to remove the factory app; review the manager authorization separately when withdrawing setup permissions.
 
