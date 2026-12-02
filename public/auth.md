@@ -4,7 +4,7 @@ The Warp Platform API (`https://app.warp.dev/api/v1`) lets clients start and man
 
 ## Authentication
 
-Send a Warp API key with HTTP Bearer authentication:
+Authenticate with HTTP Bearer authentication, using a Warp API key or a supported Warp-issued user token. For scripts and agents, use an API key:
 
 ```http
 Authorization: Bearer YOUR_WARP_API_KEY
@@ -21,7 +21,7 @@ Create, rotate, and revoke keys with the [API key guide](https://docs.warp.dev/a
 - `GET /factory-files/schemas`, `GET /factory-files/schemas/{schema_version}`, and `GET /factory-files/schemas/{schema_version}/{document}`
 - `GET /agent/conversations/{conversationId}/redirect` and `GET /agent/sessions/{sessionUuid}/redirect`
 
-All other operations require a valid key with access to the requested resource.
+All other operations require a valid API key or token with access to the requested resource.
 
 ## Reference
 
