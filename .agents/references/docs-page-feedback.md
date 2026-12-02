@@ -1,91 +1,92 @@
-# Docs page feedback
+# Docs site analytics (BigQuery / Metabase)
 
-Footer thumbs on every Starlight page (`PageHelpfulness.astro` via
-`FeedbackFooter.astro`) and on `/api` record whether a page helped.
+Inspired by
+[GitBook site analytics](https://gitbook.com/docs/analytics/insights)
+(Traffic, Agents & MCP, feedback, search, broken links). Warp Docs lands
+the same class of signals in BigQuery through RudderStack — **no app
+database**.
 
-## Storage path (BigQuery, no app database)
+## Pipeline
 
 ```text
-Browser thumbs
-  → RudderStack track `docs_page_feedback`
-  → Warp data plane (PUBLIC_RUDDERSTACK_*)
-  → warehouse load
-  → BigQuery `warp-data-357114.prod.stg_website_events`
-  → Metabase (database id 2, BigQuery prod)
+Browser /server
+  → RudderStack (PUBLIC_RUDDERSTACK_WRITE_KEY + DATA_PLANE_URL)
+  → warp-data-357114.prod.stg_website_events
+  → Metabase BigQuery prod (database id 2)
 ```
 
-This is the **same pipeline** as `docs_404` used by
-`weekly-404-monitor`. Do **not** add Vercel KV/Postgres for thumbs.
+Same path as `docs_404` / `weekly-404-monitor`.
 
-### RudderStack (primary, warehouse)
+## Events (`event_type = 'track'`)
 
-- Event name: `docs_page_feedback`
-- Event type: `track`
-- Required Vercel env (all environments), already used for 404s:
-  - `PUBLIC_RUDDERSTACK_WRITE_KEY`
-  - `PUBLIC_RUDDERSTACK_DATA_PLANE_URL` (proxied via `https://app.warp.dev`;
-    keep `connect-src` in `vercel.json` aligned)
+| Event | Source | GitBook analogue |
+| --- | --- | --- |
+| `docs_page_view` | `RudderStackAnalytics` + `page()` | Traffic views |
+| `docs_page_feedback` | `PageHelpfulness.astro` | Traffic feedback |
+| `docs_search` | `DocsSearchTracking` (Pagefind) | Traffic search |
+| `docs_agent_retrieve` | `GET /retrieve` server | Agents & MCP |
+| `docs_404` | `Docs404Tracking.astro` | Broken links |
 
-### Event properties
+AI Assistant Q&A quality stays in **Kapa** analytics (not this table).
 
-- `page_path` — pathname, e.g. `/factories/troubleshooting/`
-- `page_url` — absolute URL
-- `vote` — `up` or `down`
-- `comment` — optional free text on downvote (max 500 chars)
-- `referrer` — `document.referrer` when present
+### Shared page properties
 
-### Vercel Web Analytics (secondary glance only)
+`page_path`, `page_url`, `page_title`, `page_section`, `referrer`, `search`
 
-- Custom event: `DocsPageFeedback` (`pagePath`, `vote`, `hasComment`)
-- Project → Analytics → Custom Events (Pro/Enterprise)
-- **Not** the Metabase source of truth
+### Feedback properties
+
+`page_path`, `page_url`, `vote` (`up`/`down`), `comment`, `referrer`
+
+### Search properties
+
+`query` (max 200), `query_length`, `result_count`, `source` (`pagefind`),
+`page_path`
+
+### Agent retrieve properties (no raw query text)
+
+`query_length`, `status`, `ok`, `chunk_count`, `user_agent`,
+`user_agent_class` (`browser` / `script` / `bot_or_agent` / `unknown`)
+
+## Vercel env (required)
+
+Already used for 404s — set on **all** environments:
+
+- `PUBLIC_RUDDERSTACK_WRITE_KEY`
+- `PUBLIC_RUDDERSTACK_DATA_PLANE_URL` (proxied via `https://app.warp.dev`;
+  keep `vercel.json` `connect-src` aligned)
+
+Without these, **no** pageview, feedback, search, agent, or 404 events reach
+BQ.
 
 ## Metabase dashboard
 
-1. Open [warp.metabaseapp.com](https://warp.metabaseapp.com).
-2. **New** → **SQL query** → database **BigQuery prod** (id `2`).
-3. Paste queries from
-   [docs-page-feedback-metabase.sql](./docs-page-feedback-metabase.sql).
-4. Save each as a question; pin to a collection/dashboard
-   (e.g. “Docs page helpfulness”).
-5. Suggested cards:
-   - Daily up/down time series (query 3)
-   - Top downvoted pages (query 1 filtered `vote = 'down'`)
-   - Downvotes with comments (query 2)
-   - Helpfulness rate by page, min 5 votes (query 4)
+1. [warp.metabaseapp.com](https://warp.metabaseapp.com) → New SQL →
+   **BigQuery prod**
+2. Paste queries from
+   [docs-page-feedback-metabase.sql](./docs-page-feedback-metabase.sql)
+3. Suggested cards (GitBook-style):
+   - Daily overview by event (query 8)
+   - Page views by section / top pages (1–2)
+   - Feedback + helpful rate vs views (3–5)
+   - Top searches (6)
+   - Agent retrieve volume (7)
+   - Keep existing 404 monitor for broken URLs
 
-### Smoke-test SQL (after merge + traffic)
-
-```sql
-SELECT COUNT(*) AS n
-FROM `warp-data-357114.prod.stg_website_events`
-WHERE event_type = 'track'
-  AND event_name = 'docs_page_feedback'
-  AND event_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 7 DAY);
-```
-
-Zero rows usually means the PR is not live yet, RudderStack env vars
-are missing on Vercel, or the warehouse lag has not caught up (same
-checks as `docs_404`).
-
-Agents can also hit Metabase with `METABASE_API_KEY` the same way
-`weekly-404-monitor/run_404_report.py` does (`DB_ID = 2`).
-
-## Rolling feedback into improvements
-
-1. **Kapa** — Docs + Front top questions, gaps, uncertain threads.
-2. **Page feedback** — Metabase/`stg_website_events` for
-   `event_name = 'docs_page_feedback'` and `vote = 'down'`, group by
-   `page_path`, prefer rows with `comment`.
-3. **Cross-check** — Match downvoted paths to Kapa themes before
-   drafting.
-4. **Record** — Log path, counts, and PR in `.agents/logs/` or
-   `.kapa/docs-improvements.md`.
+Smoke: query 9 after merge + traffic.
 
 ## Implementation files
 
-- `src/components/PageHelpfulness.astro` — UI + track calls
-- `src/components/FeedbackFooter.astro` — Starlight footer mount
-- `src/pages/api.astro` — API reference mount + analytics loaders
-- `src/components/RudderStackAnalytics.astro` — SDK load
-- `.agents/references/docs-page-feedback-metabase.sql` — Metabase SQL
+- `src/lib/docs-site-analytics.js` — event names + server track helper
+- `src/components/RudderStackAnalytics.astro` — load SDK + page view
+- `src/components/DocsSearchTracking.astro` — Pagefind search
+- `src/components/PageHelpfulness.astro` — thumbs
+- `src/components/Docs404Tracking.astro` — 404s
+- `src/lib/kapa-agent-retrieval.js` — agent retrieve track
+- `.agents/references/docs-page-feedback-metabase.sql`
+
+## Rolling into doc improvements
+
+1. Metabase downvotes + comments + low helpful_rate pages
+2. Kapa gaps / uncertain answers
+3. Top `docs_search` queries with weak docs hits
+4. Log decisions in `.kapa/docs-improvements.md`
