@@ -1596,6 +1596,7 @@ FACTORY_ALLOWED_PHRASES = (
     "Default Factory role",           # verbatim Settings section heading
     "Factory API keys",               # verbatim UserSettings nav label (use-user-settings-sections.ts)
     "Factory branch",                 # verbatim benchmark dialog field label (setup-branch-picker.tsx)
+    "Factory folder",                 # verbatim link-definition field label (link-existing-definition-form.tsx)
     "Factory's CLI coding agent",     # Factory.ai, the company behind Droid
 )
 FACTORY_BARE = re.compile(r"\bFactory\b")
