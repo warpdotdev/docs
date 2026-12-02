@@ -44,7 +44,7 @@ assert.deepEqual(websites[0].publisher, { '@id': ORGANIZATION_ID });
 
 const { document } = parseHTML(homepageHtml);
 const homepageText = document.querySelector('main').textContent.replace(/\s+/g, ' ').toLowerCase();
-const topics = ['coding agents', 'cloud agents', 'Warp Factories', 'Warp Agent CLI', 'software factory', 'terminal'];
+const topics = ['software factory', 'terminal', 'coding agents', 'cloud agents', 'Warp Factories', 'Warp Agent CLI'];
 assert.deepEqual(websites[0].keywords, topics);
 assert.deepEqual(organizations[0].knowsAbout, topics);
 for (const topic of topics) {
