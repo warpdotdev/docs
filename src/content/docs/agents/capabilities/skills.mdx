@@ -59,7 +59,7 @@ To measure team-owned usage, exclude actions with `bundled_skill_id`, then count
 
 ## Skill file format
 
-Each skill is a Markdown file with YAML frontmatter: `name` identifies the skill, and `description` tells the agent when to use it.
+Each skill is a Markdown file with optional YAML frontmatter: `name` identifies the skill, and `description` tells the agent when to use it. If you omit `name`, Warp uses the skill's parent directory name. If you omit `description`, Warp uses the first non-heading paragraph of the Markdown body (up to 512 characters).
 
 ### Basic structure
 
@@ -206,6 +206,7 @@ Store them in any of these directories:
 * **`.factory/skills/`**
 * **`.github/skills/`**
 * **`.opencode/skills/`**
+* **`.kiro/skills/`**
 
 Each skill needs its own subdirectory containing `SKILL.md`. Reference supporting files in its instructions:
 
@@ -321,7 +322,7 @@ python3 .agents/skills/check-broken-links/check_links.py --internal-only
 
 ### Viewing available skills
 
-Ask “What skills do I have?” to list the in-scope project and home-directory skills.
+Use [`/skills`](/agents/capabilities/slash-commands/) to search and invoke available skills from the slash menu, or ask “What skills do I have?” to list in-scope project and home-directory skills.
 
 ### Editing skills
 
