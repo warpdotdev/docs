@@ -55,7 +55,7 @@ async function check(fixture, accept) {
 		assert.equal(actual.final, fixture.final, 'final destination');
 		assert.equal(actual.hops, fixture.hops, 'redirect count');
 		assert.equal(actual.status, fixture.status ?? 200, 'final status');
-		const htmlOnly = fixture.status || fixture.final.startsWith('/api') || fixture.final.endsWith('.html');
+		const htmlOnly = fixture.final.startsWith('/api') || fixture.final.endsWith('.html');
 		const expectedType = fixture.status === 404 ? accept : (htmlOnly ? 'text/html' : accept);
 		assert.equal(actual.type, fixture.type ?? expectedType, 'content type');
 		if (!htmlOnly && !fixture.type) {

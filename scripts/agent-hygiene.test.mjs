@@ -11,6 +11,7 @@ test('unknown Markdown requests receive a real 404 with recovery links', async (
 		assert.equal(response.status, 404);
 		assert.equal(response.headers.get('content-type'), 'text/markdown; charset=utf-8');
 		assert.equal(response.headers.get('cache-control'), 'no-store');
+		assert.equal(response.headers.get('vary'), 'Accept');
 		assert.equal(response.headers.get('location'), null);
 		const body = await response.text();
 		assert.match(body, /page .*not.*found/i);
@@ -26,6 +27,7 @@ test('HEAD preserves the Markdown 404 headers without a body', async () => {
 	}));
 	assert.equal(response.status, 404);
 	assert.equal(response.headers.get('content-type'), 'text/markdown; charset=utf-8');
+	assert.equal(response.headers.get('vary'), 'Accept');
 	assert.equal(await response.text(), '');
 });
 
@@ -42,11 +44,39 @@ test('HTML, non-Markdown clients, and writes keep the existing fallback', () => 
 	}
 });
 
-test('explicit Markdown accepts parameters and case-insensitive media types', () => {
-	for (const accept of ['text/markdown; charset=utf-8', 'Text/Markdown', 'text/html, text/markdown;q=0.8']) {
+test('Markdown is selected only when preferred over HTML', () => {
+	for (const accept of [
+		'text/markdown; charset=utf-8', 'Text/Markdown',
+		'text/html;q=0.1, text/markdown;q=1',
+		'text/markdown;q=0.8, text/html;q=0.2',
+		'text/*;q=0.5, text/markdown;q=0.8',
+		'*/*;q=0.5, text/markdown;q=0.8',
+		'text/html;q=0, */*;q=1, text/markdown;q=0.8',
+	]) {
 		assert.equal(markdownNotFound(new Request('https://docs.warp.dev/missing/', {
 			headers: { accept },
-		})).status, 404);
+		})).status, 404, accept);
+	}
+});
+
+test('HTML wins higher qualities and ties, with Vary on the pass-through response', () => {
+	for (const accept of [
+		'text/html;q=1, text/markdown;q=0.1',
+		'text/markdown;q=0.1, text/html;q=1',
+		'text/html, text/markdown;q=0.8',
+		'text/html, text/markdown',
+		'text/markdown;q=0.5, text/html;q=0.5',
+		'text/*;q=1, text/markdown;q=0.8',
+		'*/*;q=1, text/markdown;q=0.8',
+		'text/html;q=0, */*;q=1',
+		'text/markdown;q=2', 'text/markdown;q=invalid',
+		'text/html', '',
+	]) {
+		const response = markdownNotFound(new Request('https://docs.warp.dev/missing/', {
+			headers: { accept },
+		}));
+		assert.equal(response.headers.get('x-middleware-next'), '1', accept);
+		assert.equal(response.headers.get('vary'), 'Accept', accept);
 	}
 });
 
