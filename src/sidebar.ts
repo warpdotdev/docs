@@ -459,8 +459,8 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							collapsed: true,
 							items: [
 								{ slug: 'factories/infrastructure', label: 'Overview' },
-								{ slug: 'factories/infrastructure-and-security', label: 'Factory security' },
-								{ slug: 'factories/self-hosting/security-and-networking', label: 'Security and networking' },
+								{ slug: 'factories/security', label: 'Factory security' },
+								{ slug: 'factories/self-hosting/security-and-networking', label: 'Self-hosted security and networking' },
 								{ slug: 'factories/warp-hosting', label: 'Warp-hosted execution' },
 								{ slug: 'factories/zero-data-retention', label: 'Zero data retention (ZDR)' },
 								{ slug: 'factories/runners', label: 'Runners' },

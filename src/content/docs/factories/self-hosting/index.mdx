@@ -128,9 +128,9 @@ If the run stays `QUEUED`, confirm the worker is connected, the host matches exa
 
 ## Security and observability
 
-Repository clones and execution workspaces stay on your infrastructure, but prompts, transcripts, and artifacts can contain code context. The Warp Agent sends model requests through Warp; Claude Code and Codex call their providers directly from the execution environment. See the [self-hosted execution flow](/platform/architecture/#self-hosted-execution-flow) for the architecture, [Security and networking](/factories/self-hosting/security-and-networking/) for data boundaries, and [inference options for factory runs](/factories/infrastructure-and-security/#inference-options-for-factory-runs) for provider support.
+Repository clones and execution workspaces stay on your infrastructure, but prompts, transcripts, and artifacts can contain code context. The Warp Agent sends model requests through Warp; Claude Code and Codex call their providers directly from the execution environment. See the [self-hosted execution flow](/platform/architecture/#self-hosted-execution-flow) for the architecture, [Self-hosted security and networking](/factories/self-hosting/security-and-networking/) for data boundaries, and [inference options for factory runs](/factories/security/#inference-options-for-factory-runs) for provider support.
 
-For a factory using a team-managed inference gateway, see [Networking for BYO inference endpoints](/factories/infrastructure-and-security/#networking-for-byo-inference-endpoints) for gateway ingress requirements, source IPs, and private connectivity options.
+For a factory using a team-managed inference gateway, see [Networking for BYO inference endpoints](/factories/security/#networking-for-byo-inference-endpoints) for gateway ingress requirements, source IPs, and private connectivity options.
 
 View runs in the <a href={VARS.WEB_APP_URL}>{VARS.DASHBOARD}</a>. Workers can also export OpenTelemetry metrics; see [Monitoring](/factories/self-hosting/monitoring/).
 

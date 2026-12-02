@@ -60,7 +60,7 @@ Self-hosted execution keeps checkout, commands, and the workspace on your infras
 2. **Warp assigns the task** - When a trigger targets your self-hosted runner, the control plane sends the task, its resolved configuration, and scoped runtime credentials over that connection.
 3. **The agent runs on your backend** - The self-hosted runner clones repositories, runs setup, injects allowed [secrets](/platform/secrets/), and executes in a Docker container, a Kubernetes Job, or directly on the host, depending on the [managed backend](/factories/self-hosting/#managed-architecture) you chose. Code, build artifacts, and workspaces stay on your machines.
 4. **Run data returns to Warp** - Status, transcripts, artifacts, attachments, and telemetry flow back for the run record. Content the agent puts into prompts or results can include code context; see [execution security](/factories/self-hosting/security-and-networking/).
-5. **Warp routes inference** - With the Warp Agent, model calls go from your self-hosted runner through Warp using the [configured inference provider](/factories/infrastructure-and-security/#inference-options-for-factory-runs). Claude Code and Codex call their providers directly from your infrastructure.
+5. **Warp routes inference** - With the Warp Agent, model calls go from your self-hosted runner through Warp using the [configured inference provider](/factories/security/#inference-options-for-factory-runs). Claude Code and Codex call their providers directly from your infrastructure.
 6. **Your team monitors the run** - Runs on self-hosted runners appear in the {VARS.DASHBOARD} and support [Agent Session Sharing](/agents/local-agents/session-sharing/), the same as Warp-hosted runs.
 
 ### Self-hosted sequence view
@@ -114,7 +114,7 @@ Moving compute doesn't automatically move run-data storage. For factory configur
 
 * [Factory infrastructure](/factories/infrastructure/) - Choose Warp-hosted or managed self-hosted execution for a factory
 * [Managed self-hosting](/factories/self-hosting/) - Configure a self-hosted runner for factory execution
-* [Security and networking](/factories/self-hosting/security-and-networking/) - The data model and outbound network requirements for self-hosted runners
+* [Self-hosted security and networking](/factories/self-hosting/security-and-networking/) - The data model and outbound network requirements for self-hosted runners
 * [Security overview](/enterprise/security-and-compliance/security-overview/) - Warp's data handling, encryption, and compliance posture
 * [How Warp Factories work](/factories/how-factories-work/) - The work-item lifecycle in depth
-* [Factory infrastructure and security](/factories/infrastructure-and-security/) - The same boundaries applied to factories
+* [Factory security](/factories/security/) - The same boundaries applied to factories

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseHTML } from 'linkedom';
@@ -105,9 +105,32 @@ for (const [source, destination] of [
 	assert.equal(matches[0].destination, destination);
 	assert.equal(matches[0].statusCode, 308);
 }
-const security = documentAt('factories/infrastructure-and-security');
+const security = documentAt('factories/security');
 assert.equal(security.querySelector('h1').textContent.trim(), 'Factory security');
-assert.ok(security.querySelector('.sidebar-pane a[href="/factories/infrastructure-and-security/"]'));
+assert.ok(security.querySelector('.sidebar-pane a[href="/factories/security/"]'));
+assert.equal(security.querySelector('link[rel="canonical"]')?.getAttribute('href'),
+	'https://docs.warp.dev/factories/security/');
+assert.ok(!existsSync(join(output, 'factories/infrastructure-and-security/index.html')));
+assert.ok(!existsSync(join(output, 'factories/infrastructure-and-security.md')));
+assert.ok(readFileSync(join(output, 'factories/security.md'), 'utf8').includes('# Factory security'));
+for (const [source, destination] of [
+	['/factories/infrastructure-and-security(/?)', '/factories/security/'],
+	['/factories/infrastructure-and-security.md', '/factories/security.md'],
+]) {
+	const matches = redirects.filter((rule) => rule.source === source);
+	assert.equal(matches.length, 1, `missing or duplicate security redirect: ${source}`);
+	assert.equal(matches[0].destination, destination);
+	assert.equal(matches[0].statusCode, 308);
+	assert.ok(!destination.includes('#'), 'security redirect must preserve the incoming fragment');
+}
+assert.ok(!redirects.some((rule) => rule.destination.includes('/factories/infrastructure-and-security')),
+	'legacy security redirect chain');
+const selfHosted = documentAt('factories/self-hosting/security-and-networking');
+assert.equal(selfHosted.querySelector('h1').textContent.trim(), 'Self-hosted security and networking');
+assert.equal(security.querySelector('.sidebar-pane a[href="/factories/self-hosting/security-and-networking/"]')
+	?.textContent.trim(), 'Self-hosted security and networking');
+assert.ok(security.querySelector('main a[href="/factories/self-hosting/security-and-networking/"]'));
+assert.ok(selfHosted.querySelector('main a[href="/factories/security/"]'));
 for (const id of ['control-plane-and-execution-plane', 'network-controls', 'runners',
 	'choose-an-execution-host', 'managed-self-hosting-structures', 'choose-inference-independently',
 	'inference-options-for-factory-runs', 'zero-data-retention-zdr-for-factory-inference',
@@ -123,7 +146,7 @@ for (const id of ['choose-an-execution-model', 'warp-hosted-execution', 'what-it
 }
 assert.ok(infrastructure.querySelector('main img[src*="cloud-agents-infra"]'), 'lost hosted diagram');
 assert.ok(security.querySelector('main a[href="/factories/infrastructure/"]'));
-assert.ok(infrastructure.querySelector('main a[href="/factories/infrastructure-and-security/"]'));
+assert.ok(infrastructure.querySelector('main a[href="/factories/security/"]'));
 for (const prefix of ['/factories', '/platform', '/agent-platform/platform', '/agent-platform/cloud-agents']) {
 	for (const [suffix, destination] of [
 		['(/?)', '/factories/infrastructure/'], ['.md', '/factories/infrastructure.md'],
