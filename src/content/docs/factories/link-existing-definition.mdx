@@ -9,7 +9,7 @@ sidebar:
 ---
 import { VARS } from '@data/vars';
 
-If you already have a [factory definition](/factories/factory-as-code/) in a repository, create a factory from it instead of building one from scratch. You might have copied an example from [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples), or be setting up a second factory from a definition your team keeps in Git. Warp reads `factory.yaml` and its agent files from the repository and creates a factory linked to that repository. The repository stays the source of truth: merges to the linked branch update the factory.
+If you already have a [factory definition](/factories/factory-as-code/) in a repository, you can create a factory from it instead of building one from scratch. For example, you might use a definition from [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples) or one stored in your team's repository. Warp reads `factory.yaml` and worker definitions to create a factory linked to the repository. Merges to the linked branch update the factory.
 
 The factory takes its name, description, alias, credential strategy, and repositories from `factory.yaml`. The repository that holds the definition is always one of the factory's repositories, even if `repositories` doesn't list it.
 
