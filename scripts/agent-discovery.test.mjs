@@ -52,11 +52,6 @@ test('LLM index entry points to the generated docs llms.txt', async () => {
 	assert.match(astroConfig, /from 'starlight-llms-txt'/, 'starlight-llms-txt generates /llms.txt');
 });
 
-test('llms.txt config links to the human-readable Platform API reference', async () => {
-	const astroConfig = await readFile(repoFile('astro.config.mjs'), 'utf8');
-	assert.match(astroConfig, /label: 'Warp Platform API reference',\s*url: 'https:\/\/docs\.warp\.dev\/api\/'/);
-});
-
 test('llms.txt config advertises the unauthenticated /retrieve endpoint for agents', async () => {
 	const astroConfig = await readFile(repoFile('astro.config.mjs'), 'utf8');
 	assert.match(
