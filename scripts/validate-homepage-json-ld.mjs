@@ -42,4 +42,13 @@ assert.equal(websites[0].url, DOCS_ORIGIN);
 assert.match(websites[0].description, /^Documentation for Warp\b/);
 assert.deepEqual(websites[0].publisher, { '@id': ORGANIZATION_ID });
 
+const { document } = parseHTML(homepageHtml);
+const homepageText = document.querySelector('main').textContent.replace(/\s+/g, ' ').toLowerCase();
+const topics = ['coding agents', 'cloud agents', 'Warp Factories', 'Warp Agent CLI'];
+assert.deepEqual(websites[0].keywords, topics);
+assert.deepEqual(organizations[0].knowsAbout, topics);
+for (const topic of topics) {
+	assert.ok(homepageText.includes(topic.toLowerCase()), `Homepage must visibly discuss "${topic}"`);
+}
+
 console.log('Homepage JSON-LD validation passed.');
