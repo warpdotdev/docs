@@ -30,6 +30,10 @@ const organizationJsonLd = JSON.stringify({
   '@id': organizationId,
   name: 'Warp',
   description: 'Warp builds Warp Factories: open infrastructure for cloud software factories, defined in code.',
+  // Product terms that also appear in the homepage text. Agent-readiness
+  // scanners (ora) read knowsAbout to search "Warp <term>" instead of the
+  // ambiguous bare brand name.
+  knowsAbout: ['software factory', 'terminal', 'coding agents'],
   url: WARP_ORIGIN,
   logo: {
     '@type': 'ImageObject',
