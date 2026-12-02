@@ -37,6 +37,14 @@ assert.ok(
 	organizations[0].sameAs.every((url) => !url.startsWith('https://go.warp.dev/')),
 	'sameAs lists identity profiles only, not signup links',
 );
+// knowsAbout terms must be visible on the homepage, not only in markup.
+const knowsAbout = organizations[0].knowsAbout;
+assert.ok(Array.isArray(knowsAbout) && knowsAbout.length > 0, 'Organization needs knowsAbout product terms');
+const { document: homepageDocument } = parseHTML(homepageHtml);
+const visibleText = (homepageDocument.querySelector('main')?.textContent ?? '').replace(/\s+/g, ' ').toLowerCase();
+for (const term of knowsAbout) {
+	assert.ok(visibleText.includes(term.toLowerCase()), `knowsAbout term "${term}" must appear in the homepage text`);
+}
 assert.equal(websites[0]['@id'], WEBSITE_ID);
 assert.equal(websites[0].url, DOCS_ORIGIN);
 assert.match(websites[0].description, /^Documentation for Warp\b/);
