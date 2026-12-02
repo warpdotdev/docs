@@ -13,10 +13,11 @@ When the factory needs an answer, reply in Linear, or open the live run to steer
 
 ## Prerequisites
 
-* A factory with the agents and repositories needed for Linear work. See the [Warp Factories quickstart](/factories/quickstart/).
+* A factory with the workers and repositories needed for Linear work. See the [Warp Factories quickstart](/factories/quickstart/).
+* A Warp team owner or admin on self-serve, or workspace owner or admin on Enterprise, to establish a new shared Linear connection. Once Linear is connected, a factory [Editor](/factories/permissions/) can attach it to a factory.
 * A Linear account that can authorize the Warp app for the workspace.
 * A Warp account linked to your Linear user to start agent sessions.
-* Repository access through the factory's [GitHub connection](/platform/integrations/github/) for code changes and pull requests.
+* Repository access through the factory's [GitHub connection](/factories/integrations/github/) for code changes and pull requests.
 
 For workspace-level installation, reconnection, and removal steps, see the [Linear integration setup guide](/platform/integrations/linear/).
 
@@ -24,7 +25,7 @@ For workspace-level installation, reconnection, and removal steps, see the [Line
 
 Linear app authorization is separate from linking a teammate's Warp account. With Linear's `actor=app` authorization model, a workspace admin installs the app, and updates are attributed to the app rather than the installer.
 
-The table lists the scopes in Warp's staging configuration recorded on 2026-10-29, which uses `actor=app`. It describes that configuration, not production authorization or existing workspace grants. Review Linear's consent screen before approving workspace access.
+Warp requests the scopes below when installing the Linear app with `actor=app`. Review Linear's consent screen before approving workspace access.
 
 | Configured scope | Granted access | Function in Warp | Boundary |
 | --- | --- | --- | --- |

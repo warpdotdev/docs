@@ -63,7 +63,7 @@ These scopes authorize app management, not factory access to your personal messa
 
 ### Workspace manager bot configuration
 
-The workspace manager app requests bot authorization separately from the factory apps and the setup user's grant. The table records its saved bot request scopes in Warp's staging configuration on 2026-10-29, not a production installation or an issued token. Slack's token-type rules and your workspace's approval determine effective access.
+The workspace manager app requests bot authorization separately from the factory apps and the setup user's grant. The table lists the manager app's configured bot scopes; Slack's token-type rules and your workspace's approval screen determine effective access.
 
 | Configured bot scope | Access category |
 | --- | --- |
@@ -148,7 +148,7 @@ This automation runs every night at 2:00 AM UTC and tells the agent where to pos
 
 ```markdown title="automations/nightly-factory-digest/automation.md"
 ---
-agent: foreman
+worker: foreman
 triggers:
   - provider: schedule
     event: cron_fired
