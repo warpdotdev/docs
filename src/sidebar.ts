@@ -411,22 +411,22 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 				label: 'Factory configuration',
 				items: [
 						{
-							label: 'Factory Blueprints',
+							label: 'Blueprints',
 							collapsed: true,
 							items: [
-								{ slug: 'factories/blueprints', label: 'Factory Blueprints' },
+								{ slug: 'factories/blueprints', label: 'Overview' },
 								{ slug: 'factories/blueprints/stages', label: 'Defining blueprint stages' },
 								{ slug: 'factories/blueprints/routes', label: 'Configuring blueprint transitions' },
 								{ slug: 'factories/blueprints/gates', label: 'Adding gates to a blueprint' },
 							],
 						},
 						{
-							label: 'Factory Workers',
+							label: 'Workers',
 							collapsed: true,
 							items: [
-								{ slug: 'factories/factory-agents', label: 'Factory Workers' },
-								{ slug: 'factories/factory-agents/configuration', label: 'Configuring factory workers' },
-								{ slug: 'factories/factory-agents/creating-custom-agents', label: 'Creating custom workers' },
+								{ slug: 'factories/factory-agents', label: 'Overview' },
+								{ slug: 'factories/factory-agents/configuration', label: 'Configuration' },
+								{ slug: 'factories/factory-agents/creating-custom-agents', label: 'Custom workers' },
 							],
 						},
 						{
@@ -441,18 +441,18 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 								{ slug: 'factories/harnesses/authentication', label: 'Authentication' },
 							],
 						},
-						{ slug: 'factories/factory-skills', label: 'Factory skills' },
+						{ slug: 'factories/factory-skills', label: 'Skills' },
 						{
-							label: 'Factory Automations',
+							label: 'Automations',
 							collapsed: true,
 							items: [
 								{ slug: 'factories/automations', label: 'Overview' },
-								{ slug: 'factories/automation-triggers' },
+								{ slug: 'factories/automation-triggers', label: 'Events and filters' },
 							],
 						},
-						{ slug: 'factories/factory-as-code', label: 'Factory definition as code' },
+						{ slug: 'factories/factory-as-code', label: 'Definition as code' },
 						{ slug: 'factories/link-existing-definition', label: 'Create from an existing definition' },
-						{ slug: 'factories/permissions', label: 'Factory permissions' },
+						{ slug: 'factories/permissions', label: 'Permissions' },
 						{
 							label: 'Infrastructure',
 							collapsed: true,
@@ -472,7 +472,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 										{ slug: 'factories/environments/troubleshooting-environments', label: 'Troubleshooting' },
 									],
 								},
-								{ slug: 'factories/mcp', label: 'MCP servers for agents' },
+								{ slug: 'factories/mcp', label: 'MCP servers' },
 								{
 									label: 'Managed self-hosting',
 									collapsed: true,
@@ -576,7 +576,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					label: 'Management & observability',
 					items: [
 						{ slug: 'factories/factory-home' },
-						{ slug: 'factories/factory-dashboard', label: 'Factory dashboard' },
+						{ slug: 'factories/factory-dashboard', label: 'Dashboard' },
 						{ slug: 'factories/artifacts', label: 'Artifacts' },
 						{ slug: 'factories/preview-urls', label: 'Preview URLs' },
 					],
@@ -594,7 +594,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					label: 'Guides',
 					items: [
 						{ slug: 'factories/guides', label: 'Overview' },
-						{ slug: 'factories/guides/structuring-your-factory', label: 'Factory boundaries' },
+						{ slug: 'factories/guides/structuring-your-factory', label: 'Boundaries' },
 						{
 							label: 'Configure your factory',
 							collapsed: true,
