@@ -30,7 +30,7 @@ Isolation depends on the backend. The [Direct backend](/factories/self-hosting/m
 
 ## Network controls
 
-Restrict outbound access with [`networkPolicy` in the factory definition](/factories/factory-as-code/#networkpolicy). The reference covers factory and agent scope, deny precedence, built-in policies, and pending Kubernetes support.
+Restrict outbound access with [`networkPolicy` in the factory definition](/factories/factory-as-code/#networkpolicy). When any policy is active, Warp still allows [required platform and run-scoped services](/factories/factory-as-code/#always-allowed-platform-services) such as Warp endpoints, attached repository forges, and configured MCP servers. The reference also covers factory and agent scope, deny precedence, built-in policies, and pending Kubernetes support.
 
 For failed network requests, [fetch and interpret blocked-host diagnostics](/factories/troubleshooting/#network-requests-fail-during-a-run).
 
