@@ -19,7 +19,7 @@ description: >-
 [Name the product in the opening and description so each makes sense without the navigation. Do not repeat the product name in every heading.]
 [In the brief or PR rationale, name the search evidence and what it measured. Distinguish data about this specific topic from data about a broader topic and from your editorial recommendations. Do not add unrelated topics or unsupported product promises to include more search terms.]
 
-[MEDIA: If you have an orientation video or wide product screenshot, place it here or just under Key features — not after long conceptual sections. Never stack two VideoEmbeds back to back.]
+[MEDIA: If you have an orientation video or wide product screenshot, place it here or just under Key features — not after long conceptual sections. Wrap UI screenshots in `<figure style={{ maxWidth: '563px' }}>` using a standard width (`563px` default for broad surfaces, `375px` for narrow UI, `300px`/`350px` for compact controls, `736px` only when narrower clips text). Never stack two VideoEmbeds back to back.]
 
 [BREVITY: Delete any section below you don't need — a short page is a finished page. Feature pages stay at or under ~1500 words unless the PR body justifies an overage. Run check_compression_contract.py --content-type feature-doc before opening the PR. See AGENTS.md → Voice & tone → Cut again.]
 
