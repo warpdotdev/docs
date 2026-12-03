@@ -125,4 +125,32 @@ for (const route of ['terminal/entry/command-history', 'terminal/blocks/find',
 		assert.ok(group.hasAttribute('open'), `active Terminal ancestor closed: ${route}`);
 	}
 }
-console.log(`Sidebar OK: ${entries.length} tabs, ${groups} groups, ${listedRoutes.size} active paths, and ${hiddenTerminal.length} retained Terminal URLs.`);
+const platform = documentAt('platform/overview');
+const intake = [...platform.querySelectorAll('.sidebar-pane details')]
+	.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Triggers & integrations');
+assert.equal(intake.querySelector(':scope > ul > li > a')?.getAttribute('href'), '/platform/integrations/');
+assert.equal(intake.querySelectorAll('a[href="/platform/integrations/"]').length, 1);
+assert.ok(!platform.querySelector('.sidebar-pane a[href="/platform/triggers/"]'));
+for (const name of ['azure-devops', 'bitbucket', 'gitlab']) {
+	const link = platform.querySelector(`.sidebar-pane a[href="/platform/integrations/${name}/"]`);
+	assert.equal(link.closest('details').querySelector(':scope > summary').textContent.trim(), 'Code forges');
+}
+const hub = documentAt('platform/integrations');
+assert.ok(hub.getElementById('available-trigger-types'), 'lost trigger overview fragment');
+assert.ok(hub.getElementById('get-started'), 'lost integrations overview fragment');
+for (const route of ['platform/triggers/scheduled-agents', 'platform/triggers/scheduled-agents-quickstart',
+	'platform/integrations/github', 'platform/integrations/github-actions']) {
+	assert.ok(hub.querySelector(`main a[href="/${route}/"]`), `hub lost ${route}`);
+	assert.ok(documentAt(route).querySelector('h1'), `lost setup/reference page: ${route}`);
+}
+const { redirects } = JSON.parse(readFileSync(join(repo, 'vercel.json'), 'utf8'));
+for (const [source, destination] of [
+	['/platform/triggers(/?)', '/platform/integrations/'],
+	['/platform/triggers.md', '/platform/integrations.md'],
+]) {
+	const matches = redirects.filter((rule) => rule.source === source);
+	assert.equal(matches.length, 1, `missing or duplicate redirect: ${source}`);
+	assert.equal(matches[0].destination, destination);
+	assert.equal(matches[0].statusCode, 308);
+}
+console.log(`Sidebar OK: ${entries.length} tabs, ${groups} groups, ${listedRoutes.size} active paths, ${hiddenTerminal.length} retained Terminal URLs, and Platform ownership.`);
