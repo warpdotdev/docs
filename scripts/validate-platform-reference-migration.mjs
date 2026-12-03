@@ -191,13 +191,13 @@ check('self-hosting security discovery', () => {
 	const securityLink = document.querySelector(`.sidebar-pane a[href="${route}"]`);
 	assert.ok(securityLink, 'missing security sidebar entry');
 	assert.equal(securityLink.closest('details')?.querySelector(':scope > summary')?.textContent.trim(),
-		'Infrastructure', 'security must be directly under Infrastructure');
-	for (const parent of ['/factories/self-hosting/', '/factories/infrastructure-and-security/']) {
+		'Hosting', 'self-hosted security must be directly under shared Hosting, not managed-only setup');
+	for (const parent of ['/factories/self-hosting/', '/factories/security/']) {
 		assert.ok(content(parent).body.querySelector(`a[href="${route}#network-requirements"]`),
 			`missing direct network requirements link from ${parent}`);
 	}
 	assert.ok(body.querySelector('a[href="/platform/unmanaged-execution/"]'), 'lost standalone unmanaged guidance');
-	assert.ok(body.querySelector('a[href="/factories/infrastructure-and-security/#networking-for-byo-inference-endpoints"]'),
+	assert.ok(body.querySelector('a[href="/factories/security/#networking-for-byo-inference-endpoints"]'),
 		'lost incoming BYO inference networking guidance');
 	assert.match(body.textContent, /doesn['’]t let Warp['’]s servers connect to your inference gateway/,
 		'worker egress must not imply inference gateway ingress');
@@ -218,7 +218,8 @@ check('reviewed titles and harness discovery', () => {
 	const { document } = content('/factories/self-hosting/security-and-networking/');
 	const harnessGroup = [...document.querySelectorAll('.sidebar-pane details')]
 		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Harnesses');
-	assert.ok(harnessGroup?.hasAttribute('open'), 'Harnesses should be expanded by default');
+	assert.ok(harnessGroup, 'missing Harnesses group');
+	assert.ok(!harnessGroup.hasAttribute('open'), 'nested Harnesses should be collapsed on unrelated pages');
 	assert.equal(content('/platform/overview/').document.querySelector('meta[name="description"]')?.getAttribute('content'),
 		"Start with Warp Factories, or use the Automation Platform's shared execution, configuration, and APIs for standalone cloud agents.");
 	const overview = content('/platform/overview/').body;
