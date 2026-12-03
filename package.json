@@ -20,6 +20,8 @@
     "seo:audit": "node scripts/seo-audit.mjs",
     "test:heading-tocs": "node scripts/validate-heading-tocs.mjs",
     "test:heading-vars": "node --test src/plugins/heading-vars-core.test.mjs",
+    "test:sidebar": "node scripts/validate-sidebar.mjs",
+    "test:sidebar-current-page": "node --test src/lib/sidebar-current-page.test.mjs",
     "test:docs-markdown": "node --test src/integrations/docs-markdown-integration.test.js",
     "test:tracking-redirect": "node --test scripts/tracking-redirect.test.mjs",
     "test:redirect-slashes": "node --test scripts/redirect-slashes.test.mjs",

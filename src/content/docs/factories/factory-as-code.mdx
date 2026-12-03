@@ -12,7 +12,7 @@ A factory definition is a versioned tree of YAML and Markdown files rooted at `f
 
 Each worker file (`workers/<name>/worker.md`) defines a worker's role, execution settings, and shared instructions. A [blueprint](#blueprint) assigns a worker to a stage by its directory name (`stages.<name>.worker`), and supplies that stage's procedure, inputs, outputs, and gates.
 
-For copyable `workers/` definitions, see the [`blueprint` example](#blueprint) and [example factory definition](#example-factory-definition) on this page. For additional complete definitions using the legacy `agents/` layout and its CI validation script, see [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples).
+For copyable `workers/` definitions, see the [`blueprint` example](#blueprint) and [example factory definition](#example-factory-definition) on this page. For additional complete definitions using the legacy `agents/` layout and the CI validation script, see [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples).
 
 ## Where the definition lives
 
@@ -23,7 +23,7 @@ Choose where to host the definition when you create a factory:
 
 Both modes share the file format. You can link a Warp-managed factory to GitHub later. If the definition is already stored in a GitHub, GitLab, or Azure DevOps repository, [create the factory from that definition](/factories/link-existing-definition/).
 
-The definition repository stores configuration, not the execution environment or run data. Configure [execution hosting](/factories/infrastructure-and-security/#choose-an-execution-host) and [run-data storage](/factories/self-hosting/data-storage/) separately.
+The definition repository stores configuration, not the execution environment or run data. Configure [execution hosting](/factories/security/#choose-an-execution-host) and [run-data storage](/factories/self-hosting/data-storage/) separately.
 
 Work items, runs, and metrics live in the web app, not in the definition.
 
@@ -107,27 +107,25 @@ The `warp/factory-config` check validates definition changes against your team a
 
 ### Validate locally or in CI
 
-For `workers/` definitions, validate the complete tree by [opening a pull request](#pull-request-checks), saving changes in a Warp-managed factory, or calling [Factory MCP's `validate_factory_files` tool](/factories/factory-mcp/).
-
-For legacy `agents/` definitions, the [`warp-factory-examples`](https://github.com/warpdotdev/warp-factory-examples) repository includes [`validate_factory_files.py`](https://github.com/warpdotdev/warp-factory-examples/blob/main/scripts/validate_factory_files.py). Clone the repository, then run the script from the repository directory, passing the path to your factory definition's root directory. You'll need Python 3 and internet access to reach Warp's validation service. You don't need to log in to Warp or create a factory first.
+The [`warp-factory-examples`](https://github.com/warpdotdev/warp-factory-examples) repository includes [`validate_factory_files.py`](https://github.com/warpdotdev/warp-factory-examples/blob/main/scripts/validate_factory_files.py). Clone the repository, then run the script from the repository directory, passing the path to your factory definition's root directory. You'll need Python 3 and internet access to reach Warp's validation service. You don't need to log in to Warp or create a factory first.
 
 ```bash
 python3 scripts/validate_factory_files.py FACTORY_ROOT
 ```
 
-Replace `FACTORY_ROOT` with the directory containing `factory.yaml`. The script submits `factory.yaml`, `agents/<name>/agent.md`, automation, runner, and scorer files to Warp's validation service and reports errors by file and line. It skips `workers/` files without diagnostics, and doesn't submit routers, benchmarks, webhooks, or skills.
+Replace `FACTORY_ROOT` with the directory containing `factory.yaml`. The script submits factory, worker or agent, automation, runner, scorer, benchmark suite and task, webhook, and skill reference files to Warp's validation service. It reports errors by file and line when available. It doesn't submit router files, self-improvement files, or skill contents.
 
-The script collects agent files from `agents/`, not worker files from `workers/`. For a `workers/` definition, use [Factory MCP validation](/factories/factory-mcp/#tool-reference), Warp-managed save validation, or the [factory pull request checks](#pull-request-checks) to include worker files.
+Exit `0` means validation passed, `1` means diagnostics were found, and `2` means the definition wasn't validated. Use `--json` for machine-readable results, including deferred name resolutions.
 
-A pass doesn't confirm runner references or team-dependent resources such as secrets and environments. Use the [factory pull request checks](#pull-request-checks) and validation when the definition is applied for the remaining checks.
+A pass doesn't confirm runner references or team-dependent resources such as secrets and environments. Provider-name aliases can require resolution when you apply the definition. Use the [factory pull request checks](#pull-request-checks) and validation when the definition is applied for the remaining checks.
 
-For a CI job built on the script for `agents/` definitions, see the example repository's [validation workflow](https://github.com/warpdotdev/warp-factory-examples/blob/main/.github/workflows/validate.yml).
+For a CI job built on the script, see the example repository's [validation workflow](https://github.com/warpdotdev/warp-factory-examples/blob/main/.github/workflows/validate.yml).
 
 ### Validate with a coding agent
 
 * **Factory MCP** - Connect any coding agent (including the Warp Agent) to [Factory MCP](/factories/factory-mcp/) and use `validate_factory_files` for complete-tree validation of `workers/` and `agents/` definitions.
 * **Warp Agent (`factory-files` skill)** - For legacy `agents/` definitions, ask the Warp Agent to change or check the definition before opening a pull request. Its bundled validator script currently collects only `agents/` files.
-* **Other agents** - For legacy `agents/` definitions, have the agent run the [validator script](#validate-locally-or-in-ci).
+* **Other agents** - Have the agent run the [validator script](#validate-locally-or-in-ci).
 
 ## JSON Schema
 
@@ -360,7 +358,7 @@ Names of [managed secrets](/factories/secrets/) granted to every agent, in addit
 **Optional.**
 Restricts outbound network access for factory runs. Declare `networkPolicy` at the root of `factory.yaml` for every factory agent, or in an agent's frontmatter for that agent.
 
-If neither scope declares a policy, outbound access is unrestricted. Once either scope declares a policy, hosts not allowed by the combined policy are blocked, except for services required for the platform to function.
+If neither scope declares a policy, outbound access is unrestricted. Once either scope declares a policy, hosts outside the combined policy are blocked, except for [always-allowed platform services](#always-allowed-platform-services).
 
 ```yaml title="factory.yaml"
 schemaVersion: v1alpha1
@@ -410,17 +408,32 @@ networkPolicy:
 Review pull requests against the service documentation.
 ```
 
-Policies cannot block services required for the platform to function, even through `deniedHosts`. Warp adds the required access for the run, including its repository forges, configured MCP servers, image registry, and agent data storage.
+#### Always-allowed platform services
+
+When any `networkPolicy` is active, Warp merges required platform and run-scoped hosts into the compiled allowlist. Policies can't remove these hosts, even through `deniedHosts` or an empty `allowedHosts` list:
+
+| Category | Default hosts allowed |
+| --- | --- |
+| **Warp services** | `app.warp.dev`, `platform.warp.dev`, `sessions.app.warp.dev`, `rtc.app.warp.dev`, `releases.warp.dev` |
+| **Agent telemetry** | `o540343.ingest.sentry.io`, `warpianwzlfqdq.dataplane.rudderstack.com` |
+| **Run snapshots and handoffs** | `storage.googleapis.com` |
+| **Agent data storage** | `storage.googleapis.com` for Warp-managed or Google Cloud Storage, plus the configured AWS S3 bucket endpoint or Azure Blob Storage host (`<account>.blob.core.windows.net`) when using self-hosted storage |
+| **Task repository forges** | Added for each code forge attached to the run: GitHub (`github.com`, `api.github.com`, `github-cloud.githubusercontent.com`, `github-cloud.s3.amazonaws.com`), GitLab (`gitlab.com`), and Azure DevOps (`dev.azure.com`) |
+| **Task image registry** | On Linux runners, `registry-1.docker.io` and `auth.docker.io` for Docker Hub images, or the registry host of a custom sandbox image |
+| **Configured MCP servers** | The host of each HTTP or HTTPS MCP server attached to the run (by `url` or managed `warpId`) |
+| **Factory definition repository** | `<org>.code.storage` when the factory definition is hosted on Warp-managed code storage |
+
+Built-in web tools (`web_search` and `fetch_web_pages`) evaluate against the same compiled allowlist. A run with no user-configured hosts can still return search results or fetch pages from always-allowed hosts such as `github.com`, while blocking hosts outside the compiled allowlist.
 
 #### Denying all outbound access
 
-To deny all outbound network access except required platform services, set an empty policy in `factory.yaml` and remove any `allowedHosts` or `extends` from agent policies:
+To block all outbound access other than [always-allowed platform services](#always-allowed-platform-services), set an empty policy in `factory.yaml` (either `networkPolicy: {}` or `networkPolicy: { allowedHosts: [] }`) and remove any `allowedHosts` or `extends` from agent policies:
 
 ```yaml title="factory.yaml"
 networkPolicy: {}
 ```
 
-An empty policy contributes no allowed hosts. Allowances from the other scope still apply, so an empty agent policy does not cancel factory allowances.
+An empty policy contributes no user-configured hosts. Allowances from the other scope still apply, so an empty agent policy doesn't cancel factory allowances.
 
 #### Built-in policies and versions
 
@@ -1035,14 +1048,13 @@ exactly one declared label.
 | --- | --- | --- | --- |
 | <span id="name-2" />`name` | Yes | None | Scorer name. Changing it doesn't move the directory. |
 | <span id="description-3" />`description` | No | Not specified | What the scorer checks. |
-| `stages` | Exactly one target | None | Globally unique blueprint stage names to evaluate. Requires a blueprint. Mutually exclusive with `workers`, `agents`, and `scope_mode`. |
+| `stages` | Exactly one target | None | Non-empty list of globally unique blueprint stage names to evaluate. Requires a blueprint. Mutually exclusive with `workers`, `agents`, and `scope_mode`. |
 | `scope_mode` | Exactly one target | None | Set to `task` to evaluate the complete logical task tree (root run and descendants, excluding judge and self-improvement subtrees). Mutually exclusive with `workers`, `agents`, and `stages`. |
 | <span id="output" />`output` | No | Not specified | Output form; `classification` is the supported value. |
 | <span id="passingscore" />`passingScore` | Yes | None | Passing threshold, from 0 through 1. |
 | <span id="samplingrate" />`samplingRate` | No | `10` | Percentage of eligible runs to score, from 0 through 100. Rounds to two decimal places; `0` disables automatic scoring. |
 | <span id="model" />`model` | Yes | None | Model that judges runs. |
 | <span id="selfimprovement-1" />`selfImprovement` | No | `false` | When `true`, failing scores can feed self-improvement, which proposes definition changes in pull requests. |
-| `stages` | For stage-scoped scoring | None | Non-empty list of unique blueprint stage names. Requires a blueprint; use instead of `workers` or `agents`. |
 
 <span id="agents" />
 
