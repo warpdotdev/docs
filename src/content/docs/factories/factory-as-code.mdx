@@ -358,7 +358,7 @@ Names of [managed secrets](/factories/secrets/) granted to every agent, in addit
 **Optional.**
 Restricts outbound network access for factory runs. Declare `networkPolicy` at the root of `factory.yaml` for every factory agent, or in an agent's frontmatter for that agent.
 
-If neither scope declares a policy, outbound access is unrestricted. Once either scope declares a policy, hosts not allowed by the combined policy are blocked, except for services required for the platform to function.
+If neither scope declares a policy, outbound access is unrestricted. Once either scope declares a policy, hosts outside the combined policy are blocked, except for [always-allowed platform services](#always-allowed-platform-services).
 
 ```yaml title="factory.yaml"
 schemaVersion: v1alpha1
@@ -408,17 +408,32 @@ networkPolicy:
 Review pull requests against the service documentation.
 ```
 
-Policies cannot block services required for the platform to function, even through `deniedHosts`. Warp adds the required access for the run, including its repository forges, configured MCP servers, image registry, and agent data storage.
+#### Always-allowed platform services
+
+When any `networkPolicy` is active, Warp merges required platform and run-scoped hosts into the compiled allowlist. Policies can't remove these hosts, even through `deniedHosts` or an empty `allowedHosts` list:
+
+| Category | Default hosts allowed |
+| --- | --- |
+| **Warp services** | `app.warp.dev`, `platform.warp.dev`, `sessions.app.warp.dev`, `rtc.app.warp.dev`, `releases.warp.dev` |
+| **Agent telemetry** | `o540343.ingest.sentry.io`, `warpianwzlfqdq.dataplane.rudderstack.com` |
+| **Run snapshots and handoffs** | `storage.googleapis.com` |
+| **Agent data storage** | `storage.googleapis.com` for Warp-managed or Google Cloud Storage, plus the configured AWS S3 bucket endpoint or Azure Blob Storage host (`<account>.blob.core.windows.net`) when using self-hosted storage |
+| **Task repository forges** | Added for each code forge attached to the run: GitHub (`github.com`, `api.github.com`, `github-cloud.githubusercontent.com`, `github-cloud.s3.amazonaws.com`), GitLab (`gitlab.com`), and Azure DevOps (`dev.azure.com`) |
+| **Task image registry** | On Linux runners, `registry-1.docker.io` and `auth.docker.io` for Docker Hub images, or the registry host of a custom sandbox image |
+| **Configured MCP servers** | The host of each HTTP or HTTPS MCP server attached to the run (by `url` or managed `warpId`) |
+| **Factory definition repository** | `<org>.code.storage` when the factory definition is hosted on Warp-managed code storage |
+
+Built-in web tools (`web_search` and `fetch_web_pages`) evaluate against the same compiled allowlist. A run with no user-configured hosts can still return search results or fetch pages from always-allowed hosts such as `github.com`, while blocking hosts outside the compiled allowlist.
 
 #### Denying all outbound access
 
-To deny all outbound network access except required platform services, set an empty policy in `factory.yaml` and remove any `allowedHosts` or `extends` from agent policies:
+To block all outbound access other than [always-allowed platform services](#always-allowed-platform-services), set an empty policy in `factory.yaml` (either `networkPolicy: {}` or `networkPolicy: { allowedHosts: [] }`) and remove any `allowedHosts` or `extends` from agent policies:
 
 ```yaml title="factory.yaml"
 networkPolicy: {}
 ```
 
-An empty policy contributes no allowed hosts. Allowances from the other scope still apply, so an empty agent policy does not cancel factory allowances.
+An empty policy contributes no user-configured hosts. Allowances from the other scope still apply, so an empty agent policy doesn't cancel factory allowances.
 
 #### Built-in policies and versions
 
