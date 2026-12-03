@@ -52,6 +52,32 @@ for (const [route, topic] of listedRoutes) {
 }
 
 const factories = documentAt('factories');
+function groupNamed(document, label) {
+	return [...document.querySelectorAll('.sidebar-pane details')]
+		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === label);
+}
+const configurationGroup = groupNamed(factories, 'Factory configuration');
+const infrastructureGroup = groupNamed(factories, 'Infrastructure');
+const hostingGroup = groupNamed(factories, 'Hosting');
+assert.ok(infrastructureGroup?.hasAttribute('open'), 'Infrastructure must be expanded on entry');
+assert.equal(infrastructureGroup.parentElement.closest('details'), null, 'Infrastructure must be first-level');
+assert.ok(!hostingGroup.hasAttribute('open'), 'Hosting must be collapsed on entry');
+assert.equal(hostingGroup.parentElement.closest('details'), infrastructureGroup);
+for (const route of ['infrastructure', 'security', 'zero-data-retention']) {
+	const links = factories.querySelectorAll(`.sidebar-pane sl-sidebar-state-persist a[href="/factories/${route}/"]`);
+	assert.equal(links.length, 1, `duplicate infrastructure entry: ${route}`);
+	assert.equal(links[0].closest('details'), infrastructureGroup, `security discovery hidden: ${route}`);
+}
+for (const route of ['warp-hosting', 'runners', 'self-hosting/security-and-networking']) {
+	const links = factories.querySelectorAll(`.sidebar-pane sl-sidebar-state-persist a[href="/factories/${route}/"]`);
+	assert.equal(links.length, 1, `duplicate hosting entry: ${route}`);
+	assert.equal(links[0].closest('details'), hostingGroup, `wrong hosting owner: ${route}`);
+}
+assert.equal(groupNamed(factories, 'Environments').parentElement.closest('details'), hostingGroup);
+assert.equal(groupNamed(factories, 'Managed self-hosting').parentElement.closest('details'), hostingGroup);
+assert.equal(groupNamed(factories, 'Secrets').parentElement.closest('details'), infrastructureGroup);
+assert.equal(factories.querySelector('.sidebar-pane a[href="/factories/mcp/"]').closest('details'),
+	configurationGroup, 'MCP belongs with factory configuration');
 const automation = [...factories.querySelectorAll('.sidebar-pane details')]
 	.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Automations');
 assert.ok(automation?.querySelector('a[href="/factories/automations/"]'));

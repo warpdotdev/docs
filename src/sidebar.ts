@@ -420,11 +420,8 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					],
 				},
 				{
-					// Parallel to 'Agent configuration' in the Automation Platform tab.
-					// Scoped to the factory itself: who runs the work, how it is defined,
-					// and where it runs.
-				label: 'Factory configuration',
-				items: [
+					label: 'Factory configuration',
+					items: [
 						{
 							label: 'Blueprints',
 							collapsed: true,
@@ -468,15 +465,20 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 						{ slug: 'factories/factory-as-code', label: 'Definition as code' },
 						{ slug: 'factories/link-existing-definition', label: 'Create from an existing definition' },
 						{ slug: 'factories/permissions', label: 'Permissions' },
+						{ slug: 'factories/mcp', label: 'MCP servers' },
+					],
+				},
+				{
+					label: 'Infrastructure',
+					items: [
+						{ slug: 'factories/infrastructure', label: 'Overview' },
+						{ slug: 'factories/security', label: 'Factory security' },
+						{ slug: 'factories/zero-data-retention', label: 'Zero Data Retention (ZDR)' },
 						{
-							label: 'Infrastructure',
+							label: 'Hosting',
 							collapsed: true,
 							items: [
-								{ slug: 'factories/infrastructure', label: 'Factory infrastructure' },
-								{ slug: 'factories/security', label: 'Factory security' },
-								{ slug: 'factories/self-hosting/security-and-networking', label: 'Self-hosted security and networking' },
 								{ slug: 'factories/warp-hosting', label: 'Warp-hosted execution' },
-								{ slug: 'factories/zero-data-retention', label: 'Zero data retention (ZDR)' },
 								{ slug: 'factories/runners', label: 'Runners' },
 								{
 									label: 'Environments',
@@ -487,7 +489,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 										{ slug: 'factories/environments/troubleshooting-environments', label: 'Troubleshooting' },
 									],
 								},
-								{ slug: 'factories/mcp', label: 'MCP servers' },
+								{ slug: 'factories/self-hosting/security-and-networking', label: 'Self-hosted security and networking' },
 								{
 									label: 'Managed self-hosting',
 									collapsed: true,
@@ -506,18 +508,18 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 										'factories/self-hosting/troubleshooting',
 									],
 								},
-								{
-									label: 'Secrets',
-									collapsed: true,
-									items: [
-										{ slug: 'factories/secrets', label: 'Managing factory secrets' },
-										{ slug: 'factories/secrets/aws-ecr', label: 'AWS ECR credentials' },
-									],
-								},
-								],
-							},
-						],
-					},
+							],
+						},
+						{
+							label: 'Secrets',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/secrets', label: 'Managing factory secrets' },
+								{ slug: 'factories/secrets/aws-ecr', label: 'AWS ECR credentials' },
+							],
+						},
+					],
+				},
 				{
 					label: 'Code forges',
 					items: [
