@@ -423,7 +423,7 @@ Built-in web tools (`web_search` and `fetch_web_pages`) evaluate against the sam
 
 #### Denying all outbound access
 
-To block all outbound access other than [always-allowed platform services](#always-allowed-platform-services), set an empty policy in `factory.yaml` (either `networkPolicy: {}` or `allowedHosts: []`) and remove any `allowedHosts` or `extends` from agent policies:
+To block all outbound access other than [always-allowed platform services](#always-allowed-platform-services), set an empty policy in `factory.yaml` (either `networkPolicy: {}` or `networkPolicy: { allowedHosts: [] }`) and remove any `allowedHosts` or `extends` from agent policies:
 
 ```yaml title="factory.yaml"
 networkPolicy: {}
