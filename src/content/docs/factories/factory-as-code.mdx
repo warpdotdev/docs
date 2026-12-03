@@ -113,9 +113,11 @@ The [`warp-factory-examples`](https://github.com/warpdotdev/warp-factory-example
 python3 scripts/validate_factory_files.py FACTORY_ROOT
 ```
 
-Replace `FACTORY_ROOT` with the directory containing `factory.yaml`. The script submits factory, agent, automation, runner, and scorer files to Warp's validation service and reports errors by file and line. It doesn't submit routers, benchmarks, webhooks, or skills.
+Replace `FACTORY_ROOT` with the directory containing `factory.yaml`. The script submits factory, worker or agent, automation, runner, scorer, benchmark suite and task, webhook, and skill reference files to Warp's validation service. It reports errors by file and line when available. It doesn't submit router files, self-improvement files, or skill contents.
 
-A pass doesn't confirm runner references or team-dependent resources such as secrets and environments. Use the [factory pull request checks](#pull-request-checks) and validation when the definition is applied for the remaining checks.
+Exit `0` means validation passed, `1` means diagnostics were found, and `2` means the definition wasn't validated. Use `--json` for machine-readable results, including deferred name resolutions.
+
+A pass doesn't confirm runner references or team-dependent resources such as secrets and environments. Provider-name aliases can require resolution when you apply the definition. Use the [factory pull request checks](#pull-request-checks) and validation when the definition is applied for the remaining checks.
 
 For a CI job built on the script, see the example repository's [validation workflow](https://github.com/warpdotdev/warp-factory-examples/blob/main/.github/workflows/validate.yml).
 
