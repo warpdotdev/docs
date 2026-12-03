@@ -605,7 +605,7 @@ When readers can combine procedures from this page and related pages, read and c
 - Do NOT include step-by-step procedures — link to a procedural or quickstart page instead
 - Show real-world scenarios, not just abstract descriptions
 
-**Existing examples**: `factories/deployment-patterns.mdx`, `platform/index.mdx`
+**Existing examples**: `factories/infrastructure.mdx`, `platform/index.mdx`
 
 **Template**: `.agents/templates/conceptual.md`
 
