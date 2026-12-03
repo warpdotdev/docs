@@ -462,8 +462,14 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 								{ slug: 'factories/automation-triggers', label: 'Events and filters' },
 							],
 						},
-						{ slug: 'factories/factory-as-code', label: 'Definition as code' },
-						{ slug: 'factories/link-existing-definition', label: 'Create from an existing definition' },
+						{
+							label: 'Definition as code',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/factory-as-code', label: 'Overview' },
+								{ slug: 'factories/link-existing-definition', label: 'Create from an existing definition' },
+							],
+						},
 						{ slug: 'factories/permissions', label: 'Permissions' },
 						{ slug: 'factories/mcp', label: 'MCP servers' },
 					],
@@ -489,7 +495,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 										{ slug: 'factories/environments/troubleshooting-environments', label: 'Troubleshooting' },
 									],
 								},
-								{ slug: 'factories/self-hosting/security-and-networking', label: 'Self-hosted security and networking' },
 								{
 									label: 'Managed self-hosting',
 									collapsed: true,
@@ -508,6 +513,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 										'factories/self-hosting/troubleshooting',
 									],
 								},
+								{ slug: 'factories/self-hosting/security-and-networking', label: 'Security and networking' },
 							],
 						},
 						{
@@ -532,15 +538,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					],
 				},
 				{
-					label: 'Measure & improve',
-					items: [
-						{ slug: 'factories/measure-and-improve', label: 'Overview' },
-						{ slug: 'factories/measure-and-improve/scorers', label: 'Scorers' },
-						{ slug: 'factories/measure-and-improve/self-improvement', label: 'Self-improvement' },
-						{ slug: 'factories/benchmarks', label: 'Benchmarks' },
-					],
-				},
-				{
 					// 'Integrations' per HYC (8/17), replacing 'Work intake'.
 					//
 					// Code forges have their own group above because repository access is
@@ -561,6 +558,15 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 						{ slug: 'factories/integrations/teams', label: 'Microsoft Teams' },
 						{ slug: 'factories/integrations/linear', label: 'Linear' },
 						{ slug: 'factories/integrations/jira', label: 'Jira' },
+					],
+				},
+				{
+					label: 'Measure & improve',
+					items: [
+						{ slug: 'factories/measure-and-improve', label: 'Overview' },
+						{ slug: 'factories/measure-and-improve/scorers', label: 'Scorers' },
+						{ slug: 'factories/measure-and-improve/self-improvement', label: 'Self-improvement' },
+						{ slug: 'factories/benchmarks', label: 'Benchmarks' },
 					],
 				},
 				{

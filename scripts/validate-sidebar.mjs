@@ -78,6 +78,25 @@ assert.equal(groupNamed(factories, 'Managed self-hosting').parentElement.closest
 assert.equal(groupNamed(factories, 'Secrets').parentElement.closest('details'), infrastructureGroup);
 assert.equal(factories.querySelector('.sidebar-pane a[href="/factories/mcp/"]').closest('details'),
 	configurationGroup, 'MCP belongs with factory configuration');
+const definitionGroup = groupNamed(factories, 'Definition as code');
+assert.ok(definitionGroup, 'missing Definition as code group');
+assert.ok(!definitionGroup.hasAttribute('open'), 'Definition as code must default to collapsed');
+assert.equal(definitionGroup.parentElement.closest('details'), configurationGroup);
+assert.equal(definitionGroup.querySelector('a[href]')?.getAttribute('href'), '/factories/factory-as-code/');
+assert.equal(factories.querySelector('.sidebar-pane a[href="/factories/link-existing-definition/"]')
+	.closest('details'), definitionGroup, 'existing-definition setup belongs under Definition as code');
+for (const route of ['factories/factory-as-code', 'factories/link-existing-definition']) {
+	assert.ok(groupNamed(documentAt(route), 'Definition as code').hasAttribute('open'),
+		`active definition ancestor closed: ${route}`);
+}
+const managedGroup = groupNamed(factories, 'Managed self-hosting');
+assert.equal(managedGroup.closest('li').nextElementSibling?.querySelector(':scope > a')?.getAttribute('href'),
+	'/factories/self-hosting/security-and-networking/', 'Security and networking must follow Managed self-hosting');
+const sectionLabels = [...factories.querySelectorAll('.sidebar-pane sl-sidebar-state-persist > ul > li > details > summary')]
+	.map((summary) => summary.textContent.trim());
+assert.ok(sectionLabels.indexOf('Integrations') >= 0);
+assert.ok(sectionLabels.indexOf('Integrations') < sectionLabels.indexOf('Measure & improve'),
+	'Integrations must precede Measure & improve');
 const automation = [...factories.querySelectorAll('.sidebar-pane details')]
 	.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Automations');
 assert.ok(automation?.querySelector('a[href="/factories/automations/"]'));
@@ -200,9 +219,9 @@ for (const [source, destination] of [
 assert.ok(!redirects.some((rule) => rule.destination.includes('/factories/infrastructure-and-security')),
 	'legacy security redirect chain');
 const selfHosted = documentAt('factories/self-hosting/security-and-networking');
-assert.equal(selfHosted.querySelector('h1').textContent.trim(), 'Self-hosted security and networking');
+assert.equal(selfHosted.querySelector('h1').textContent.trim(), 'Security and networking');
 assert.equal(security.querySelector('.sidebar-pane a[href="/factories/self-hosting/security-and-networking/"]')
-	?.textContent.trim(), 'Self-hosted security and networking');
+	?.textContent.trim(), 'Security and networking');
 assert.ok(security.querySelector('main a[href="/factories/self-hosting/security-and-networking/"]'));
 assert.ok(selfHosted.querySelector('main a[href="/factories/security/"]'));
 for (const id of ['control-plane-and-execution-plane', 'network-controls', 'runners',
