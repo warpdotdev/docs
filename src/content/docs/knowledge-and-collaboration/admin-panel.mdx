@@ -74,7 +74,7 @@ For factory-plan data controls and usage visibility, use [Warp Factories team ad
 
 <span id="general-ai-settings" />
 
-Under **AI**, configure supported Warp Agent behavior for the selected team. Autonomy controls do not apply to sandboxed agents. Do not assume they govern every harness.
+Under **AI**, configure supported Warp Agent behavior for the selected team. Except for "Computer Use", Autonomy controls do not apply to sandboxed agents. Do not assume they govern every harness.
 
 * **AI in remote sessions** - Controls availability during SSH sessions and other remote connections.
 * **Prompt summarization caching** - Controls provider caching used for long conversations. Provider retention follows the selected model and inference configuration. See [model retention policies](/agents/inference/model-choice/#zero-data-retention-policies).
@@ -87,6 +87,8 @@ To set approval behavior for applying code diffs, creating plans, executing comm
 2. Click the "Apply Code Diffs", "Create Plans", "Execute Commands", or "Read Files" dropdown for the action you want to control.
 3. Select **Agent Decides**, **Always Ask**, **Always Allow**, or **Respect User Setting**.
 4. Wait for the update to complete. Reload the page and confirm the value persists.
+
+The "Computer Use" dropdown offers **Respect User Setting**, **Never**, and **Always Allow**. Unlike the other Autonomy controls, it applies to cloud agent runs, including runs on a [third-party harness](/agents/capabilities/computer-use/#computer-use-with-third-party-harnesses).
 
 See [Agent Profiles and permissions](/agents/capabilities/agent-profiles-permissions/) for the action permissions and personal configuration.
 

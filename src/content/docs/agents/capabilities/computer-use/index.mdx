@@ -36,11 +36,13 @@ Computer Use is only available in Warp's sandboxed cloud environments, not in lo
 
 ## Enabling Computer Use
 
-Computer Use is **enabled by default** for cloud agent runs on Warp's built-in harness: when a run's configuration doesn't specify a Computer Use setting, the agent runs with Computer Use available. Runs on [third-party harnesses](/factories/harnesses/) (Claude Code and Codex) default to Computer Use disabled because third-party harnesses don't integrate with Warp's Computer Use tooling. You can control Computer Use per run or per configuration through several entry points:
+Computer Use is **enabled by default** for cloud agent runs: when a run's configuration doesn't specify a Computer Use setting, the agent runs with Computer Use available. Runs on a third-party harness have [additional requirements](#computer-use-with-third-party-harnesses). You can control Computer Use per run or per configuration through several entry points:
 
 ### Warp app settings
 
-Runs started from the Warp app don't use the server default: they always follow the app's **Computer use in Cloud Agents** setting ([`cloud_agent_computer_use_enabled`](/terminal/settings/all-settings/)), which is off by default. To control Computer Use for [Cloud Agents](/platform/) started from the Warp app, navigate to **Settings** > **Agents** > **Warp Agent** > **Experimental** > **Computer use in Cloud Agents**.
+Runs on the Warp Agent started from the Warp app don't use the server default: they always follow the app's **Computer use in Cloud Agents** setting ([`cloud_agent_computer_use_enabled`](/terminal/settings/all-settings/)), which is off by default. To control Computer Use for [Cloud Agents](/platform/) started from the Warp app, navigate to **Settings** > **Agents** > **Warp Agent** > **Experimental** > **Computer use in Cloud Agents**.
+
+This setting doesn't apply to runs on a third-party harness. Those runs use the default.
 
 ### CLI
 
@@ -53,7 +55,7 @@ oz agent run-cloud --no-computer-use --prompt "<task>"
 
 ### API
 
-When creating a cloud agent run with the [{VARS.WARP_PLATFORM_API}](/factories/api-and-sdk/), the optional `config.computer_use_enabled` field controls Computer Use. When omitted, it defaults to `true` for runs on Warp's built-in harness and `false` for runs on third-party harnesses. Set it to `false` to disable Computer Use for the run:
+When creating a cloud agent run with the [{VARS.WARP_PLATFORM_API}](/factories/api-and-sdk/), the optional `config.computer_use_enabled` field controls Computer Use. When omitted, it defaults to `true`. Set it to `false` to disable Computer Use for the run:
 
 ```json
 {
@@ -77,6 +79,22 @@ In the <a href={VARS.WEB_APP_URL}>{VARS.WEB_APP}</a>, you can enable or disable 
 
 ---
 
+## Computer Use with third-party harnesses
+
+Cloud agent runs on the Claude Code, Codex, and Pi [harnesses](/factories/harnesses/) can use Computer Use. For the length of the run, Warp gives the harness a built-in MCP server named `warp-computer-use`. The harness's own model calls the server's tools to take screenshots, control the mouse and keyboard, and record the screen.
+
+A third-party harness gets Computer Use when all of these conditions hold:
+
+* **The run is a cloud agent run** - A [third-party CLI agent](/agents/cli-agents/overview/) that runs locally in Warp doesn't get Computer Use.
+* **Computer Use is enabled for the run** - It's enabled by default. To turn it off for one run, pass `--no-computer-use` in the {VARS.WARP_AGENT_CLI} or set `config.computer_use_enabled` to `false` in the {VARS.WARP_PLATFORM_API}.
+* **Your team allows Computer Use without approval** - A third-party harness can't show Warp's approval prompt, so it gets Computer Use only when no approval is required. If a team admin sets "Computer Use" to **Never** in the Admin Panel's [Autonomy settings](/knowledge-and-collaboration/admin-panel/#autonomy-settings), the harness doesn't get Computer Use. Setting it to **Always Allow** doesn't turn Computer Use on for a run that disabled it.
+
+If a condition isn't met, the run starts without the `warp-computer-use` tools.
+
+The agent reports the screenshots it wants to keep, and it starts and stops its own recordings. Warp saves reported screenshots and finished recordings to the run, where the agent can attach them to pull requests or share them elsewhere. See [Screenshots and videos in pull requests](/agents/capabilities/computer-use/artifacts-in-prs/).
+
+---
+
 ## How Computer Use works
 
 ### Setup and requirements
@@ -87,7 +105,9 @@ Your cloud environment must include any desktop applications you want the agent 
 
 ### Model selection
 
-Computer Use currently supports Anthropic Claude models. Warp uses an auto model selector to choose the best-suited model for each Computer Use task.
+On the Warp Agent, Computer Use currently supports Anthropic Claude models. Warp uses an auto model selector to choose the best-suited model for each Computer Use task.
+
+On a third-party harness, the model selected for the harness operates Computer Use.
 
 ---
 
