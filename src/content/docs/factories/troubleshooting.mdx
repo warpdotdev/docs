@@ -187,7 +187,7 @@ network policy blocks the registry host.
 
 ### Network requests fail during a run
 
-**Cause:** A factory or worker [network policy](/factories/factory-as-code/#networkpolicy) blocks hosts outside its allowed set. This can prevent package downloads, API calls, or inference requests.
+**Cause:** A factory or worker [network policy](/factories/factory-as-code/#networkpolicy) blocks hosts outside its compiled allowlist (configured hosts plus [always-allowed platform services](/factories/factory-as-code/#always-allowed-platform-services)). This can prevent package downloads, API calls, or inference requests.
 
 **Fix:**
 
