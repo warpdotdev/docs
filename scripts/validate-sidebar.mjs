@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseHTML } from 'linkedom';
@@ -52,6 +52,32 @@ for (const [route, topic] of listedRoutes) {
 }
 
 const factories = documentAt('factories');
+function groupNamed(document, label) {
+	return [...document.querySelectorAll('.sidebar-pane details')]
+		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === label);
+}
+const configurationGroup = groupNamed(factories, 'Factory configuration');
+const infrastructureGroup = groupNamed(factories, 'Infrastructure');
+const hostingGroup = groupNamed(factories, 'Hosting');
+assert.ok(infrastructureGroup?.hasAttribute('open'), 'Infrastructure must be expanded on entry');
+assert.equal(infrastructureGroup.parentElement.closest('details'), null, 'Infrastructure must be first-level');
+assert.ok(!hostingGroup.hasAttribute('open'), 'Hosting must be collapsed on entry');
+assert.equal(hostingGroup.parentElement.closest('details'), infrastructureGroup);
+for (const route of ['infrastructure', 'security', 'zero-data-retention']) {
+	const links = factories.querySelectorAll(`.sidebar-pane sl-sidebar-state-persist a[href="/factories/${route}/"]`);
+	assert.equal(links.length, 1, `duplicate infrastructure entry: ${route}`);
+	assert.equal(links[0].closest('details'), infrastructureGroup, `security discovery hidden: ${route}`);
+}
+for (const route of ['warp-hosting', 'runners', 'self-hosting/security-and-networking']) {
+	const links = factories.querySelectorAll(`.sidebar-pane sl-sidebar-state-persist a[href="/factories/${route}/"]`);
+	assert.equal(links.length, 1, `duplicate hosting entry: ${route}`);
+	assert.equal(links[0].closest('details'), hostingGroup, `wrong hosting owner: ${route}`);
+}
+assert.equal(groupNamed(factories, 'Environments').parentElement.closest('details'), hostingGroup);
+assert.equal(groupNamed(factories, 'Managed self-hosting').parentElement.closest('details'), hostingGroup);
+assert.equal(groupNamed(factories, 'Secrets').parentElement.closest('details'), infrastructureGroup);
+assert.equal(factories.querySelector('.sidebar-pane a[href="/factories/mcp/"]').closest('details'),
+	configurationGroup, 'MCP belongs with factory configuration');
 const automation = [...factories.querySelectorAll('.sidebar-pane details')]
 	.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Automations');
 assert.ok(automation?.querySelector('a[href="/factories/automations/"]'));
@@ -153,4 +179,59 @@ for (const [source, destination] of [
 	assert.equal(matches[0].destination, destination);
 	assert.equal(matches[0].statusCode, 308);
 }
-console.log(`Sidebar OK: ${entries.length} tabs, ${groups} groups, ${listedRoutes.size} active paths, ${hiddenTerminal.length} retained Terminal URLs, and Platform ownership.`);
+const security = documentAt('factories/security');
+assert.equal(security.querySelector('h1').textContent.trim(), 'Factory security');
+assert.ok(security.querySelector('.sidebar-pane a[href="/factories/security/"]'));
+assert.equal(security.querySelector('link[rel="canonical"]')?.getAttribute('href'),
+	'https://docs.warp.dev/factories/security/');
+assert.ok(!existsSync(join(output, 'factories/infrastructure-and-security/index.html')));
+assert.ok(!existsSync(join(output, 'factories/infrastructure-and-security.md')));
+assert.ok(readFileSync(join(output, 'factories/security.md'), 'utf8').includes('# Factory security'));
+for (const [source, destination] of [
+	['/factories/infrastructure-and-security(/?)', '/factories/security/'],
+	['/factories/infrastructure-and-security.md', '/factories/security.md'],
+]) {
+	const matches = redirects.filter((rule) => rule.source === source);
+	assert.equal(matches.length, 1, `missing or duplicate security redirect: ${source}`);
+	assert.equal(matches[0].destination, destination);
+	assert.equal(matches[0].statusCode, 308);
+	assert.ok(!destination.includes('#'), 'security redirect must preserve the incoming fragment');
+}
+assert.ok(!redirects.some((rule) => rule.destination.includes('/factories/infrastructure-and-security')),
+	'legacy security redirect chain');
+const selfHosted = documentAt('factories/self-hosting/security-and-networking');
+assert.equal(selfHosted.querySelector('h1').textContent.trim(), 'Self-hosted security and networking');
+assert.equal(security.querySelector('.sidebar-pane a[href="/factories/self-hosting/security-and-networking/"]')
+	?.textContent.trim(), 'Self-hosted security and networking');
+assert.ok(security.querySelector('main a[href="/factories/self-hosting/security-and-networking/"]'));
+assert.ok(selfHosted.querySelector('main a[href="/factories/security/"]'));
+for (const id of ['control-plane-and-execution-plane', 'network-controls', 'runners',
+	'choose-an-execution-host', 'managed-self-hosting-structures', 'choose-inference-independently',
+	'inference-options-for-factory-runs', 'zero-data-retention-zdr-for-factory-inference',
+	'provider-retention', 'choose-inference-covered-by-provider-zdr', 'understand-collection-and-storage',
+	'configure-your-factory', 'networking-for-byo-inference-endpoints', 'credential-boundaries',
+	'factory-roles-and-permissions', 'metering', 'deployment-checklist', 'related-pages']) {
+	assert.ok(security.getElementById(id), `lost original security fragment: ${id}`);
+}
+const infrastructure = documentAt('factories/infrastructure');
+for (const id of ['choose-an-execution-model', 'warp-hosted-execution', 'what-it-looks-like',
+	'send-work-to-a-factory', 'managed-self-hosting', 'related-pages']) {
+	assert.ok(infrastructure.getElementById(id), `lost deployment fragment: ${id}`);
+}
+assert.ok(infrastructure.querySelector('main img[src*="cloud-agents-infra"]'), 'lost hosted diagram');
+assert.ok(security.querySelector('main a[href="/factories/infrastructure/"]'));
+assert.ok(infrastructure.querySelector('main a[href="/factories/security/"]'));
+for (const prefix of ['/factories', '/platform', '/agent-platform/platform', '/agent-platform/cloud-agents']) {
+	for (const [suffix, destination] of [
+		['(/?)', '/factories/infrastructure/'], ['.md', '/factories/infrastructure.md'],
+	]) {
+		const source = `${prefix}/deployment-patterns${suffix}`;
+		const matches = redirects.filter((rule) => rule.source === source);
+		assert.equal(matches.length, 1, `missing or duplicate deployment redirect: ${source}`);
+		assert.equal(matches[0].destination, destination);
+		assert.equal(matches[0].statusCode, 308);
+	}
+}
+assert.ok(!redirects.some((rule) => rule.destination.replace(/\/$/, '') === '/factories/deployment-patterns'),
+	'legacy deployment redirect chain');
+console.log(`Sidebar OK: ${entries.length} tabs, ${groups} groups, ${listedRoutes.size} active paths, ${hiddenTerminal.length} retained Terminal URLs, security fragments, and deployment redirects.`);

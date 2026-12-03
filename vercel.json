@@ -64,6 +64,41 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/factories/infrastructure-and-security(/?)",
+      "destination": "/factories/security/",
+      "statusCode": 308
+    },
+    {
+      "source": "/factories/infrastructure-and-security.md",
+      "destination": "/factories/security.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/factories/deployment-patterns(/?)",
+      "destination": "/factories/infrastructure/",
+      "statusCode": 308
+    },
+    {
+      "source": "/factories/deployment-patterns.md",
+      "destination": "/factories/infrastructure.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/agent-platform/platform/deployment-patterns.md",
+      "destination": "/factories/infrastructure.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/agent-platform/cloud-agents/deployment-patterns.md",
+      "destination": "/factories/infrastructure.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/platform/deployment-patterns.md",
+      "destination": "/factories/infrastructure.md",
+      "statusCode": 308
+    },
+    {
       "source": "/platform/triggers(/?)",
       "destination": "/platform/integrations/",
       "statusCode": 308
@@ -1860,7 +1895,7 @@
     },
     {
       "source": "/agent-platform/platform/deployment-patterns(/?)",
-      "destination": "/factories/deployment-patterns/",
+      "destination": "/factories/infrastructure/",
       "statusCode": 308
     },
     {
@@ -7005,7 +7040,7 @@
     },
     {
       "source": "/agent-platform/cloud-agents/deployment-patterns(/?)",
-      "destination": "/factories/deployment-patterns/",
+      "destination": "/factories/infrastructure/",
       "statusCode": 308
     },
     {
@@ -7110,7 +7145,7 @@
     },
     {
       "source": "/platform/deployment-patterns(/?)",
-      "destination": "/factories/deployment-patterns/",
+      "destination": "/factories/infrastructure/",
       "statusCode": 308
     },
     {
