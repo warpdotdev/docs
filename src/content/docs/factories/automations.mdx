@@ -68,7 +68,7 @@ This example reviews pull requests in `acme/api-service` targeting `main`, exclu
 ```markdown title="automations/pr-opened/automation.md"
 ---
 enabled: true
-agent: foreman
+worker: foreman
 triggers:
   - provider: github
     event: pull_request_opened

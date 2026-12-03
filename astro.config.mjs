@@ -208,14 +208,19 @@ export default defineConfig({
 					// (`GET https://docs.warp.dev/retrieve/?q=<question>`).
 					optionalLinks: [
 						{
-							label: 'Oz Agent API (OpenAPI spec, YAML)',
+							label: 'Warp Platform API (OpenAPI spec, YAML)',
 							url: 'https://docs.warp.dev/openapi.yaml',
-							description: `Machine-readable OpenAPI ${openApiVersion} specification for the Oz Agent API.`,
+							description: `Machine-readable OpenAPI ${openApiVersion} specification for the Warp Platform API.`,
 						},
 						{
-							label: 'Oz Agent API (OpenAPI spec, JSON)',
+							label: 'Warp Platform API (OpenAPI spec, JSON)',
 							url: 'https://docs.warp.dev/openapi.json',
-							description: `Machine-readable OpenAPI ${openApiVersion} specification (JSON format) for the Oz Agent API.`,
+							description: `Machine-readable OpenAPI ${openApiVersion} specification (JSON format) for the Warp Platform API.`,
+						},
+						{
+							label: 'Warp Platform API authentication',
+							url: 'https://docs.warp.dev/auth.md',
+							description: 'How agents and scripts authenticate to the Warp Platform API: Bearer API keys, personal vs. agent keys, and the operations that need no key.',
 						},
 					],
 				// The error page is not documentation. The licenses page is excluded

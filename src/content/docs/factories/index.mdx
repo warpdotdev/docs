@@ -88,6 +88,17 @@ The [Factory MCP](/factories/factory-mcp/) lets a local coding agent send work t
 
 Every worker run in a factory is an ordinary [cloud agent run](/platform/) on the {VARS.WARP_AUTOMATION_PLATFORM}. Runs execute on Warp-hosted compute by default; Enterprise teams can keep checkout and execution on their own infrastructure with [managed self-hosting](/factories/self-hosting/). See [infrastructure and security](/factories/security/) for runners, inference, and credential boundaries.
 
+Factory cloud workers do not use a personal ChatGPT, Claude.ai, or Codex
+*subscription* sign-in. Fund inference with Warp-hosted models,
+team-managed keys, or
+[third-party harness auth secrets](/factories/harnesses/authentication/).
+See
+[inference for factory workers](/factories/managing-plans-and-billing/#inference-for-factory-workers).
+
+While a sandbox is alive,
+[preview URLs](/factories/preview-urls/) expose services running in that
+sandbox so you can open UI or API changes in a browser before merge.
+
 ### Evaluate and improve factory work
 
 Use the [factory dashboard](/factories/factory-dashboard/) to inspect PR activity, autonomy, cycle time, and cost. To evaluate and improve the work:
@@ -107,6 +118,11 @@ Group the repositories that ship together into one factory, and keep separate pr
 * One factory for your data pipelines
 
 Don't split the same repositories across factories by team or task, such as frontend and platform. Add [custom workers](/factories/factory-agents/creating-custom-agents/) and [skills](/factories/factory-skills/) to specialize instead.
+
+Warp Factories does not add a separate "projects" product layer. A factory
+owns its repositories, workers, automations, and integrations. Issue
+trackers still use their own projects or teams as intake filters (for
+example Jira project keys or Linear teams).
 
 ## Related pages
 

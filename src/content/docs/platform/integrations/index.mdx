@@ -1,21 +1,23 @@
 ---
 title: Triggers and integrations
 description: >-
-  Choose schedules, team-tool events, CI workflows, or API calls to start
-  standalone cloud agents on the {{WARP_AUTOMATION_PLATFORM}}.
+  Connect standalone cloud agents to team tools with integrations, and choose
+  triggers to start runs on the {{WARP_AUTOMATION_PLATFORM}}.
 ---
 import VideoEmbed from '@components/VideoEmbed.astro';
 import { VARS } from '@data/vars';
 
-A trigger starts a cloud agent run. On the {VARS.WARP_AUTOMATION_PLATFORM}, you can start standalone work from a recurring schedule, a team tool, a CI workflow, the CLI, or the API. For example, a schedule can check issues every Monday, while a Slack mention can start an investigation when someone reports a problem.
+Triggers start standalone cloud agent runs on the [{VARS.WARP_AUTOMATION_PLATFORM}](/platform/overview/). Integrations connect those agents to tools such as Slack, Linear, Jira, and GitHub.
 
-Integrations connect agents to tools such as Slack, Linear, Jira, and GitHub. They provide conversation or issue context so an agent can investigate a request, run code in its configured environment, and return results such as a pull request.
+An integration supplies conversation or issue context so an agent can investigate a request, run code in its configured environment, and return results such as a pull request. For example, mention an agent in Slack to start an investigation and receive updates in the thread.
 
-For requests that must follow a factory's workers and blueprint, use [factory automations](/factories/automations/) and [factory integrations](/factories/connect-your-factory/) instead. [Custom webhooks](/factories/webhooks/) receive JSON deliveries for factory automations; they are not a separate standalone cloud-agent trigger.
+For work that follows a factory's workers and blueprint, use [factory automations](/factories/automations/) and [factory integrations](/factories/connect-your-factory/) instead.
+
+<VideoEmbed url="https://www.youtube.com/watch?v=ahFfInVD0HQ" title="Cloud agents integrations overview video" />
 
 ## Available trigger types
 
-| Start work when you need to… | Use |
+| To… | Use |
 | --- | --- |
 | Run a recurring task on a cron schedule | [Scheduled agents](/platform/triggers/scheduled-agents/) |
 | Respond to a conversation or issue | [Slack](/platform/integrations/slack/), [Linear](/platform/integrations/linear/), or [Jira](/platform/integrations/jira/) |
@@ -24,19 +26,11 @@ For requests that must follow a factory's workers and blueprint, use [factory au
 | Start a cloud run from your terminal | [{VARS.WARP_AGENT_CLI}](/agents/cli/oz-cli/) |
 | Start and manage runs from an application or service | [API and SDKs](/factories/developer-tools/) |
 
-The GitHub integration starts work when someone mentions `@warp-agent`, using the Warp Factories GitHub App. GitHub Actions is a different route: it runs agents from workflows you define in your own CI pipeline.
+The GitHub integration uses the Warp Factories GitHub App: mention `@warp-agent` to start work and receive replies in the thread. GitHub Actions runs agents from workflows you define in your own CI pipeline.
+
+[Custom webhooks](/factories/webhooks/) receive JSON deliveries for factory automations, not standalone cloud-agent runs.
 
 For workflow examples and help choosing a route, see [Run agents unattended with schedules and triggers](/guides/agent-workflows/how-to-run-unattended-agents/).
-
-## Get started
-
-For a recurring task, follow the [Scheduled Agents quickstart](/platform/triggers/scheduled-agents-quickstart/). For a first event-driven run, use the [Integrations quickstart](/platform/integrations/quickstart/) to send a request from Slack and inspect the result.
-
-The walkthrough shows how environments connect to integrations.
-
-<VideoEmbed url="https://www.youtube.com/watch?v=ahFfInVD0HQ" title="Cloud agents integrations overview video" />
-
-For environment configuration, GitHub authorization, and CLI options, see [Integration setup](/agents/cli/oz-cli/integration-setup/).
 
 ## Configure access separately from triggers
 
@@ -45,7 +39,13 @@ A trigger decides when work starts. It does not grant access to repositories or 
 * [GitLab](/platform/integrations/gitlab/), [Azure DevOps](/platform/integrations/azure-devops/), and [Bitbucket](/platform/integrations/bitbucket/) - Configure code-forge access for standalone cloud-agent environments
 * [Cloud-provider access](/platform/integrations/cloud-providers/) - Configure AWS, GCP, and other cloud-service authentication
 
-The Code forges and Cloud-provider access entries live under **Cloud Agents** > **Agent configuration** in the docs sidebar. Shared [environments](/factories/environments/), [harnesses](/factories/harnesses/), and [MCP server](/factories/mcp/) references live in the Factories docs and also cover standalone runs.
+For execution configuration, see [environments](/factories/environments/), [harnesses](/factories/harnesses/), and [MCP servers](/factories/mcp/).
+
+## Get started
+
+* [Integrations quickstart](/platform/integrations/quickstart/) - Connect Slack, send a request, and inspect the result
+* [Scheduled Agents quickstart](/platform/triggers/scheduled-agents-quickstart/) - Create and test a recurring agent
+* [Integration setup](/agents/cli/oz-cli/integration-setup/) - Configure environments, GitHub authorization, and CLI options
 
 ## Inspect the results
 
@@ -53,6 +53,4 @@ Use the [Agent Management Panel or the {VARS.WEB_APP} Runs page](/platform/manag
 
 ## Related pages
 
-* [Scheduled Agents quickstart](/platform/triggers/scheduled-agents-quickstart/) - Create and test a recurring agent
-* [Integrations quickstart](/platform/integrations/quickstart/) - Start an agent from Slack
 * [API and SDKs](/factories/developer-tools/) - Choose factory or standalone endpoints
