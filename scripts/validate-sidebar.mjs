@@ -14,9 +14,20 @@ function documentAt(route) {
 const entries = ['', 'agents', 'factories', 'platform/overview', 'changelog/2026',
 	'support-and-community', 'enterprise', 'guides'];
 let groups = 0;
+const listedRoutes = new Map();
 for (const route of entries) {
-	const sidebar = documentAt(route).querySelector('.sidebar-pane');
+	const document = documentAt(route);
+	const sidebar = document.querySelector('.sidebar-pane');
 	assert.ok(sidebar, `missing sidebar: /${route}`);
+	const topic = document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href');
+	for (const link of sidebar.querySelectorAll('sl-sidebar-state-persist a[href]')) {
+		const href = link.getAttribute('href');
+		if (!href.startsWith('/') || href.startsWith('//')) continue;
+		const path = href.split(/[?#]/)[0].replace(/^\/|\/$/g, '');
+		// The Scalar API reference has its own shell, not a Starlight sidebar.
+		if (path === 'api') continue;
+		if (!listedRoutes.has(path)) listedRoutes.set(path, topic);
+	}
 	for (const group of sidebar.querySelectorAll('details')) {
 		const nested = Boolean(group.parentElement.closest('details'));
 		const active = Boolean(group.querySelector('a[aria-current="page"]'));
@@ -26,15 +37,29 @@ for (const route of entries) {
 	}
 }
 
+for (const [route, topic] of listedRoutes) {
+	const document = documentAt(route);
+	const sidebar = document.querySelector('.sidebar-pane');
+	assert.equal(document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'),
+		topic, `wrong owning topic: /${route}`);
+	const active = sidebar?.querySelector('a[aria-current="page"]');
+	assert.ok(active, `listed page missing current sidebar link: /${route}`);
+	assert.equal(active.getAttribute('href').replace(/^\/|\/$/g, ''), route,
+		`wrong highlighted page: /${route}`);
+	for (let group = active.closest('details'); group; group = group.parentElement.closest('details')) {
+		assert.ok(group.hasAttribute('open'), `active ancestor closed: /${route}`);
+	}
+}
+
 const factories = documentAt('factories');
 const automation = [...factories.querySelectorAll('.sidebar-pane details')]
-	.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Factory Automations');
+	.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Automations');
 assert.ok(automation?.querySelector('a[href="/factories/automations/"]'));
 assert.ok(automation?.querySelector('a[href="/factories/automation-triggers/"]'));
 assert.ok(!automation.hasAttribute('open'));
 for (const route of ['factories/automations', 'factories/automation-triggers']) {
 	const activeGroup = [...documentAt(route).querySelectorAll('.sidebar-pane details')]
-		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Factory Automations');
+		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Automations');
 	assert.ok(activeGroup?.hasAttribute('open'), `active automation ancestor closed: ${route}`);
 }
 
@@ -52,8 +77,6 @@ const hiddenTerminal = [
 	'terminal/blocks', 'terminal/entry', 'terminal/command-completions',
 	'terminal/windows', 'terminal/sessions', 'terminal/appearance',
 	'terminal/more-features', 'terminal/warpify', 'terminal/sessions/launch-configurations',
-	...['claude-code', 'cursor', 'ghostty', 'iterm2', 'macos-terminal', 'vs-code-terminal', 'windows-terminal']
-		.map((name) => `getting-started/migrate-to-warp/migrate-to-warp-from-${name}`),
 ];
 for (const route of hiddenTerminal) {
 	const document = documentAt(route);
@@ -65,7 +88,32 @@ for (const route of hiddenTerminal) {
 	assert.ok(readFileSync(join(output, `${route}.md`), 'utf8').includes('# '), `missing Markdown: ${route}`);
 }
 const migrationHub = documentAt('getting-started/migrate-to-warp');
-for (const route of hiddenTerminal.filter((route) => route.startsWith('getting-started/'))) {
+const migrationRoutes = ['claude-code', 'cursor', 'ghostty', 'iterm2', 'macos-terminal',
+	'vs-code-terminal', 'windows-terminal']
+	.map((name) => `getting-started/migrate-to-warp/migrate-to-warp-from-${name}`);
+function migrationGroup(document) {
+	return [...document.querySelectorAll('.sidebar-pane details')]
+		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Migrate to Warp');
+}
+const collapsedMigration = migrationGroup(documentAt(''));
+assert.ok(collapsedMigration, 'missing migration subgroup');
+assert.ok(!collapsedMigration.hasAttribute('open'), 'migration subgroup must default to collapsed');
+assert.equal(collapsedMigration.querySelectorAll('a[href]').length, migrationRoutes.length + 1);
+assert.equal(collapsedMigration.querySelector('a[href]')?.getAttribute('href'),
+	'/getting-started/migrate-to-warp/');
+for (const route of ['getting-started/migrate-to-warp', ...migrationRoutes]) {
+	const document = documentAt(route);
+	assert.ok(document.querySelector('h1'), `migration page missing: ${route}`);
+	assert.equal(document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'), '/',
+		`migration page left Terminal topic: ${route}`);
+	const group = migrationGroup(document);
+	assert.ok(group?.hasAttribute('open'), `active migration subgroup closed: ${route}`);
+	assert.ok(group.querySelector(`a[href="/${route}/"][aria-current="page"]`),
+		`active migration guide missing: ${route}`);
+	assert.ok(readFileSync(join(output, `${route}.md`), 'utf8').includes('# '),
+		`missing migration Markdown: ${route}`);
+}
+for (const route of migrationRoutes) {
 	assert.ok(migrationHub.querySelector(`main a[href="/${route}/"]`), `migration hub lost ${route}`);
 }
 for (const route of ['terminal/entry/command-history', 'terminal/blocks/find',
@@ -105,4 +153,4 @@ for (const [source, destination] of [
 	assert.equal(matches[0].destination, destination);
 	assert.equal(matches[0].statusCode, 308);
 }
-console.log(`Sidebar OK: ${entries.length} tabs, ${groups} groups, ${hiddenTerminal.length} retained Terminal URLs, Platform ownership, redirects, and discovery.`);
+console.log(`Sidebar OK: ${entries.length} tabs, ${groups} groups, ${listedRoutes.size} active paths, ${hiddenTerminal.length} retained Terminal URLs, and Platform ownership.`);
