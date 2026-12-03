@@ -186,7 +186,7 @@ Each row typically shows:
 * When it happened (for example, "8 min ago", "3 days ago")
 * Working directory (when relevant)
 
-Use **Past** to restore a previous conversation. When you select a past conversation, Warp reopens it in a new tab or your active pane, letting you continue where you left off.
+Use **Past** to restore a previous conversation. When you select a past conversation, Warp reopens it in a new tab by default (configurable to **Split Pane** under **Settings** > **Agents** > **Warp Agent** via "Preferred layout when opening existing agent conversations", or `agents.warp_agent.other.open_conversation_layout_preference` set to `"new_tab"` or `"split_pane"`), letting you continue where you left off.
 
 ### Conversation storage
 
@@ -220,9 +220,9 @@ Starting a new conversation creates a fresh thread in the **Active** dropdown, w
 Switch directly between [Terminal and Agent modes](/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/):
 
 * **Clicking an active conversation** - Takes you directly to that conversation view.
-* **Clicking a past conversation** - Opens the conversation in a **new pane**, preserving your current context.
+* **Clicking a past conversation** - Opens the conversation in a **new tab** by default (configurable to **Split Pane** under **Settings** > **Agents** > **Warp Agent**, or `agents.warp_agent.other.open_conversation_layout_preference` set to `"split_pane"`), preserving your current context.
 * **Command Palette** - Open the Command Palette and type `conversations:` to filter and navigate directly to any conversation.
-* **`⌘Y` conversation selector** - Opens a dedicated menu showing your existing and past conversations. This works in both terminal view and agent view.
+* **`⌘+Y` (macOS) / `Ctrl+Shift+Y` (Windows/Linux) conversation selector** - Opens a dedicated menu showing your existing and past conversations. This works in both terminal view and agent view.
 * **Up-arrow history** - Shows both past shell commands and past prompts you've sent in recent conversations. The behavior differs by context:
   * **In terminal view** - Shows both past shell commands and recent conversations.
   * **In agent view** - Shows past prompts you've sent in conversations.
@@ -231,14 +231,14 @@ Switch directly between [Terminal and Agent modes](/agents/local-agents/interact
 
 ### Ways to move around
 
-Use `esc` or the back button to return to terminal mode, `⌘Y` to open the conversation selector, or `⌘↩` to start a new conversation. For a complete list of keyboard shortcuts and slash commands, see [Terminal and Agent modes - Keyboard shortcuts](/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/#keyboard-shortcuts-quick-reference).
+Use `Esc` or the back button to return to terminal mode, `⌘+Y` (macOS) or `Ctrl+Shift+Y` (Windows/Linux) to open the conversation selector, or `⌘+Enter` (macOS) or `Ctrl+Shift+Enter` (Windows/Linux) to start a new conversation. For a complete list of keyboard shortcuts and slash commands, see [Terminal and Agent modes - Keyboard shortcuts](/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/#keyboard-shortcuts-quick-reference).
 
 ### Exit confirmation for in-progress conversations
 
 Exiting a conversation that is still in progress will **cancel** the agent's current work. To prevent accidental cancellations, Warp shows a confirmation hint:
 
 * **First exit attempt** - The hint changes to "Press again to exit" (or similar).
-* **Confirmation window** - You have about 2 seconds to press `esc` or `^C` again to confirm.
+* **Confirmation window** - You have about 2 seconds to press `Esc` or `⌃+C` (`Ctrl+C` on Windows/Linux) again to confirm.
 * **After confirmation** - Warp exits the conversation and cancels the in-progress request.
 
 This confirmation step ensures you don't accidentally lose work when the agent is mid-task.

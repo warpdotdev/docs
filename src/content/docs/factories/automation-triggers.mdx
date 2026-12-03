@@ -72,7 +72,7 @@ Subscribing to `issue_labeled` does **not** subscribe to comments. These separat
 
 ```markdown title="automations/linear-intake/automation.md"
 ---
-agent: foreman
+worker: foreman
 triggers:
   - provider: linear
     event: issue_labeled
@@ -86,7 +86,7 @@ unresolved requirements. Do not merge changes.
 
 ```markdown title="automations/linear-comments/automation.md"
 ---
-agent: foreman
+worker: foreman
 triggers:
   - provider: linear
     event: comment_created

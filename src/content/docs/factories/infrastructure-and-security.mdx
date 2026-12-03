@@ -30,13 +30,13 @@ Isolation depends on the backend. The [Direct backend](/factories/self-hosting/m
 
 ## Network controls
 
-Restrict outbound access with [`networkPolicy` in the factory definition](/factories/factory-as-code/#networkpolicy). The reference covers factory and agent scope, deny precedence, built-in policies, and pending Kubernetes support.
+Restrict outbound access with [`networkPolicy` in the factory definition](/factories/factory-as-code/#networkpolicy). When any policy is active, Warp still allows [required platform and run-scoped services](/factories/factory-as-code/#always-allowed-platform-services) such as Warp endpoints, attached repository forges, and configured MCP servers. The reference also covers factory and agent scope, deny precedence, built-in policies, and pending Kubernetes support.
 
 For failed network requests, [fetch and interpret blocked-host diagnostics](/factories/troubleshooting/#network-requests-fail-during-a-run).
 
 ## Runners
 
-A runner compute configuration selects the operating system, architecture, sandbox image, and vCPU and memory shape. The factory's [definition](/factories/factory-as-code/) supplies repositories, setup commands, and secrets. The factory definition sets the default runner with `agentDefaults.runner`. Individual agents and automations can override that default.
+A runner compute configuration selects the operating system, architecture, sandbox image, and vCPU and memory shape. The factory's [definition](/factories/factory-as-code/) supplies repositories, setup commands, and secrets. The factory definition sets the default runner with `workerDefaults.runner` (or legacy `agentDefaults.runner`). Individual workers and automations can override that default.
 
 The execution host determines how runner compute settings apply. These settings don't provision capacity for self-hosted execution. See [Runner settings by execution host](/factories/runners/#runner-settings-by-execution-host) for a settings comparison.
 

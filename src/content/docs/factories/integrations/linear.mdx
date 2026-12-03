@@ -14,8 +14,9 @@ When the factory needs an answer, reply in Linear, or open the live run to steer
 
 ## Prerequisites
 
-* A factory with the agents and repositories needed for Linear work. See the [Warp Factories quickstart](/factories/quickstart/).
-* A Linear workspace admin to authorize the Warp app and permission to connect workspace integrations in Warp.
+* A factory with the workers and repositories needed for Linear work. See the [Warp Factories quickstart](/factories/quickstart/).
+* A Warp team owner or admin on self-serve, or workspace owner or admin on Enterprise, to establish a new shared Linear connection. Once Linear is connected, a factory [Editor](/factories/permissions/) can attach it to a factory.
+* A Linear workspace admin to authorize the Warp app for the workspace.
 * A Warp account linked to your Linear user to start agent sessions.
 * Repository access through the factory's [GitHub connection](/factories/integrations/github/) for code changes and pull requests.
 
@@ -32,18 +33,7 @@ Authorize the workspace connection once, then select the Linear teams each facto
 
 Linear app authorization is separate from linking a teammate's Warp account. With Linear's `actor=app` authorization model, a workspace admin installs the app, and updates are attributed to the app rather than the installer.
 
-The table lists the scopes in Warp's staging configuration recorded on 2026-10-29, which uses `actor=app`. It describes that configuration, not production authorization or existing workspace grants. Review Linear's consent screen before approving workspace access.
-
-| Configured scope | Granted access | Function in Warp | Boundary |
-| --- | --- | --- | --- |
-| `app:assignable` | Let the app be delegated issues and made a project member | Delegate work to the factory | Doesn't grant repository access |
-| `app:mentionable` | Let the app be mentioned in issues, documents, and other editor surfaces | Start an agent session with a mention | Not itself a grant to edit those resources |
-| `comments:create` | Create issue comments | Acknowledge requests and post results | Narrower than the separately listed `write` scope |
-| `issues:create` | Create and update issues, and create their attachments | Create or update tracked work | Despite its name, this scope isn't create-only |
-| `read` | Read data available to the app | Retrieve issue context and workspace metadata | Subject to the app's team access in Linear |
-| `write` | Broad write access available to the app | Update issues, workflow state, and delegation | Broader than comment creation; trigger filters don't narrow this grant |
-
-These scope meanings follow [Linear's OAuth reference](https://linear.app/developers/oauth-2-0-authentication) and [app authentication model](https://linear.app/developers/agents#actor-and-scopes). A workspace admin can change or revoke the app's team access in Linear. Selecting teams for a factory's automations controls routing, not the underlying OAuth grant.
+Review Linear's OAuth consent screen before approving workspace access to inspect the exact scopes requested for your installation. For scope definitions and actor behavior, see [Linear's OAuth reference](https://linear.app/developers/oauth-2-0-authentication) and [app authentication model](https://linear.app/developers/agents#actor-and-scopes). A workspace admin can change or revoke the app's team access in Linear. Selecting teams for a factory's automations controls routing, not the underlying OAuth grant.
 
 ## Connect Linear
 
