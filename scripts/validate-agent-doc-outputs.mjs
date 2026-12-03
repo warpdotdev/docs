@@ -51,4 +51,15 @@ for (const file of aggregates) {
 	}
 }
 
+// The closed Copy page menu must ship with `hidden` so crawlers and reader-mode
+// extractors (which ignore stylesheet visibility) don't read its labels as page text.
+for (const page of ['index.html', 'quickstart/index.html']) {
+	const html = await readFile(new URL(page, output), 'utf8');
+	const panel = html.match(/<div[^>]*id="copy-dropdown-panel"[^>]*>/);
+	assert.ok(panel, `${page} must render the Copy page menu`);
+	assert.match(panel[0], /\shidden(?=[\s>=])/, `${page}: closed Copy page menu must have the hidden attribute`);
+	const toast = html.match(/<span[^>]*id="copy-toast"[^>]*>/);
+	assert.ok(toast && /\shidden(?=[\s>=])/.test(toast[0]), `${page}: Copy toast must have the hidden attribute`);
+}
+
 console.log(`Validated ${aggregates.length} agent documentation sets; HTML 404 preserved and error-page Markdown excluded.`);

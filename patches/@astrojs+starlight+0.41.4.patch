@@ -1,0 +1,82 @@
+diff --git a/node_modules/@astrojs/starlight/user-components/Tabs.astro b/node_modules/@astrojs/starlight/user-components/Tabs.astro
+index 66f1b2e..08b8650 100644
+--- a/node_modules/@astrojs/starlight/user-components/Tabs.astro
++++ b/node_modules/@astrojs/starlight/user-components/Tabs.astro
+@@ -60,10 +60,10 @@ if (isSynced) {
+ 			if (tabIndexToRestore < 1 || !newTab || !newPanel) return;
+ 			tabs[0]?.setAttribute('aria-selected', 'false');
+ 			tabs[0]?.setAttribute('tabindex', '-1');
+-			panels?.[0]?.setAttribute('hidden', 'true');
++			panels?.[0]?.setAttribute('data-sl-tab-inactive', '');
+ 			newTab.removeAttribute('tabindex');
+ 			newTab.setAttribute('aria-selected', 'true');
+-			newPanel.removeAttribute('hidden');
++			newPanel.removeAttribute('data-sl-tab-inactive');
+ 		}
+ 	}
+ 	customElements.define('starlight-tabs-restore', StarlightTabsRestore);
+@@ -139,6 +139,11 @@ if (isSynced) {
+ 		.tablist-wrapper ~ :global([role='tabpanel']) {
+ 			margin-top: 1rem;
+ 		}
++
++		/* Before the custom element upgrades (or without JS), hide panels marked inactive at build time. */
++		starlight-tabs:not(:defined) > :global([role='tabpanel'][data-sl-tab-inactive]) {
++			display: none;
++		}
+ 	}
+ </style>
+ 
+@@ -160,6 +165,14 @@ if (isSynced) {
+ 			this.panels = [...this.querySelectorAll<HTMLElement>(':scope > [role="tabpanel"]')];
+ 			this.#syncKey = this.dataset.syncKey;
+ 
++			// Panels ship without `hidden` so their text stays in the static HTML. Now that JS is
++			// running, hide every panel whose tab is not selected and show the selected one.
++			this.panels.forEach((panel, i) => {
++				const isSelected = this.tabs[i]?.getAttribute('aria-selected') === 'true';
++				panel.hidden = !isSelected;
++				panel.toggleAttribute('data-sl-tab-inactive', !isSelected);
++			});
++
+ 			if (this.#syncKey) {
+ 				const syncedTabs = StarlightTabs.#syncedTabs.get(this.#syncKey) ?? [];
+ 				syncedTabs.push(this);
+@@ -215,11 +228,15 @@ if (isSynced) {
+ 			});
+ 			this.panels.forEach((oldPanel) => {
+ 				oldPanel.hidden = true;
++				oldPanel.setAttribute('data-sl-tab-inactive', '');
+ 			});
+ 
+ 			// Show new panel and mark new tab as selected.
+ 			const newPanel = this.panels[index];
+-			if (newPanel) newPanel.hidden = false;
++			if (newPanel) {
++				newPanel.hidden = false;
++				newPanel.removeAttribute('data-sl-tab-inactive');
++			}
+ 			// Restore active tab to the default tab order.
+ 			newTab.removeAttribute('tabindex');
+ 			newTab.setAttribute('aria-selected', 'true');
+diff --git a/node_modules/@astrojs/starlight/user-components/rehype-tabs.ts b/node_modules/@astrojs/starlight/user-components/rehype-tabs.ts
+index 3419485..3ce4e19 100644
+--- a/node_modules/@astrojs/starlight/user-components/rehype-tabs.ts
++++ b/node_modules/@astrojs/starlight/user-components/rehype-tabs.ts
+@@ -86,12 +86,14 @@ const tabsProcessor = rehype()
+ 					node.properties.tabindex = 0;
+ 				}
+ 
+-				// Hide all panels except the first
++				// Mark all panels except the first as inactive. A data attribute (not
++				// `hidden`) keeps inactive panels in the static HTML for text extractors;
++				// CSS hides them until `<starlight-tabs>` upgrades and sets `hidden`.
+ 				// TODO: make initially visible tab configurable
+ 				if (isFirst) {
+ 					isFirst = false;
+ 				} else {
+-					node.properties.hidden = true;
++					node.properties.dataSlTabInactive = '';
+ 				}
+ 
+ 				// Skip over the tab panel’s children.
