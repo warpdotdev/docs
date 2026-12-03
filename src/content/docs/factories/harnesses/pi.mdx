@@ -32,7 +32,7 @@ For a Warp-managed factory:
 
 The saved settings show Pi, the selected model, and its authentication. Start a new task for this agent and inspect its run in the [factory dashboard](/factories/factory-dashboard/) to confirm that the intended harness and model were used and that the provider accepted the credential.
 
-For a GitHub-backed factory, edit the agent's definition files instead. Set `harness.type` to `pi`, use a `provider/model` identifier in `harness.model`, and select the credential with `harness.auth.source: managedSecret` and `harness.auth.secretName`. See [`agentDefaults.harness`](/factories/factory-as-code/#agentdefaultsharness) for factory defaults and per-agent overrides.
+For a GitHub-backed factory, edit the agent's definition files instead. Set `harness.type` to `pi`, use a `provider/model` identifier in `harness.model`, and select the credential with `harness.auth.source: managedSecret` and `harness.auth.secretName`. See [`workerDefaults.harness`](/factories/factory-as-code/#agentdefaultsharness) (or legacy `agentDefaults.harness`) for factory defaults and per-worker overrides.
 
 ## Using authentication from a self-hosted worker
 

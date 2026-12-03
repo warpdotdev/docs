@@ -44,7 +44,7 @@ Declare the `jira` integration in `factory.yaml` (`integrations: [{type: jira}]`
 ```markdown title="automations/jira-assignment/automation.md"
 ---
 enabled: true
-agent: foreman
+worker: foreman
 triggers:
   - provider: jira
     event: agent_session_created
