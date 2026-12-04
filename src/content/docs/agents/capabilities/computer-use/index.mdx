@@ -36,13 +36,13 @@ Computer Use is only available in Warp's sandboxed cloud environments, not in lo
 
 ## Enabling Computer Use
 
-Computer Use is **enabled by default** for cloud agent runs: when a run's configuration doesn't specify a Computer Use setting, the agent runs with Computer Use available. This default also applies to [runs on a third-party harness](#computer-use-with-third-party-harnesses). You can control Computer Use per run or per configuration through several entry points:
+Computer Use is enabled by default for cloud agent runs, including [runs on a third-party harness](#computer-use-with-third-party-harnesses): when a run's configuration doesn't specify a Computer Use setting, the agent runs with Computer Use available. You can control Computer Use per run or per configuration through several entry points:
 
 ### Warp app settings
 
 Runs on the Warp Agent started from the Warp app don't use the server default: they always follow the app's **Computer use in Cloud Agents** setting ([`cloud_agent_computer_use_enabled`](/terminal/settings/all-settings/)), which is off by default. To control Computer Use for [Cloud Agents](/platform/) started from the Warp app, navigate to **Settings** > **Agents** > **Warp Agent** > **Experimental** > **Computer use in Cloud Agents**.
 
-This setting doesn't apply to runs on a third-party harness. Those runs use the default.
+This setting doesn't apply to runs on a third-party harness, which use the server default.
 
 ### CLI
 
@@ -81,17 +81,16 @@ In the <a href={VARS.WEB_APP_URL}>{VARS.WEB_APP}</a>, you can enable or disable 
 
 ## Computer Use with third-party harnesses
 
-Cloud agent runs on the Claude Code, Codex, and Pi [harnesses](/factories/harnesses/) can use Computer Use. For the length of the run, Warp gives the harness a built-in MCP server named `warp-computer-use`. The harness's own model calls the server's tools to take screenshots, control the mouse and keyboard, and record the screen.
+Cloud agent runs on the Claude Code, Codex, and Pi [harnesses](/factories/harnesses/) can use Computer Use. During the run, Warp attaches a built-in `warp-computer-use` MCP server to the harness. The harness's model calls the server's tools to take screenshots, control the mouse and keyboard, and record the screen.
 
-A third-party harness gets Computer Use when all of these conditions hold:
+A third-party harness gets Computer Use when both conditions hold:
 
-* **The run is a cloud agent run** - A [third-party CLI agent](/agents/cli-agents/overview/) that runs locally in Warp doesn't get Computer Use.
-* **Computer Use is enabled for the run** - It's enabled by default. To turn it off for one run, pass `--no-computer-use` in the {VARS.WARP_AGENT_CLI} or set `config.computer_use_enabled` to `false` in the {VARS.WARP_PLATFORM_API}.
-* **Your team hasn't restricted Computer Use** - Computer Use is unrestricted by default, and no admin action is needed. A third-party harness can't show Warp's approval prompt, so it gets Computer Use only when no approval is required. If a team admin sets "Computer Use" to **Never** in the Admin Panel's [Autonomy settings](/knowledge-and-collaboration/admin-panel/#autonomy-settings), the harness doesn't get Computer Use. Setting it to **Always Allow** doesn't turn Computer Use on for a run that disabled it.
+* **Cloud agent run** - Local [third-party CLI agents](/agents/cli-agents/overview/) in Warp don't get Computer Use.
+* **Computer Use enabled** - Enabled by default. To disable it for a run, pass `--no-computer-use` in the {VARS.WARP_AGENT_CLI} or set `config.computer_use_enabled` to `false` in the {VARS.WARP_PLATFORM_API}.
 
-If a condition isn't met, the run starts without the `warp-computer-use` tools.
+If either condition isn't met, the run starts without the `warp-computer-use` tools.
 
-The agent reports the screenshots it wants to keep, and it starts and stops its own recordings. Warp saves reported screenshots and finished recordings to the run, where the agent can attach them to pull requests or share them elsewhere. See [Screenshots and videos in pull requests](/agents/capabilities/computer-use/artifacts-in-prs/).
+The agent reports the screenshots to keep and starts and stops its own recordings. Warp saves reported screenshots and finished recordings to the run, where the agent can attach them to pull requests or share them elsewhere. See [Screenshots and videos in pull requests](/agents/capabilities/computer-use/artifacts-in-prs/).
 
 ---
 

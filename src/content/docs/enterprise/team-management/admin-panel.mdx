@@ -94,14 +94,12 @@ Under "Autonomy", workspace approval controls such as "Apply Code Diffs", "Creat
 
 Click the dropdown, select the required value, and reload to confirm. See [Agent Profiles and permissions](/agents/capabilities/agent-profiles-permissions/).
 
-The "Computer Use" control offers **Never**, **Always Allow**, and **Respect Team Setting**. It defaults to **Respect Team Setting**, which leaves Computer Use unrestricted unless a team restricts it. The control applies to cloud agent runs, including runs on a [third-party harness](/agents/capabilities/computer-use/#computer-use-with-third-party-harnesses).
-
 ### Directory and command control
 
 Under **AI** > "Autonomy", enter a path in "Directory Allowlist" or a regex in "Command Allowlist" or "Command Denylist", press `Enter`, and reload to confirm. Team admins see workspace entries as read-only under "Added by your workspace".
 
 :::caution
-Autonomy denylist matches require explicit approval. The separate "Sandboxed Agents" denylist blocks matching commands. Autonomy settings other than "Computer Use" do not apply to sandboxed agents.
+Autonomy denylist matches require explicit approval. The separate "Sandboxed Agents" denylist blocks matching commands. Autonomy settings do not apply to sandboxed agents.
 :::
 
 ## Privacy settings
