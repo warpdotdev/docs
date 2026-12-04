@@ -1,0 +1,75 @@
+---
+/**
+ * Tracks site search queries (Starlight / Pagefind) as RudderStack
+ * `docs_search` for BigQuery / Metabase (GitBook Traffic → Search).
+ *
+ * Debounced input on the search dialog; ignores empty queries.
+ */
+---
+
+<script is:inline>
+	(function () {
+		var DEBOUNCE_MS = 800;
+		var MIN_LEN = 2;
+		var lastSent = '';
+		var timer = null;
+
+		function trackSearch(query) {
+			var q = String(query || '')
+				.trim()
+				.slice(0, 200);
+			if (q.length < MIN_LEN || q === lastSent) return;
+			lastSent = q;
+			if (!window.rudderanalytics || typeof window.rudderanalytics.track !== 'function') {
+				return;
+			}
+			var resultCount = null;
+			try {
+				var results = document.querySelectorAll(
+					'.pagefind-ui__result, [data-pagefind-results] [class*="result"]',
+				);
+				if (results && results.length) resultCount = results.length;
+			} catch (_e) {}
+			window.rudderanalytics.track('docs_search', {
+				query: q,
+				query_length: q.length,
+				result_count: resultCount,
+				source: 'pagefind',
+				page_path: window.location.pathname || '',
+			});
+		}
+
+		function onQueryChange(value) {
+			if (timer) clearTimeout(timer);
+			timer = setTimeout(function () {
+				trackSearch(value);
+			}, DEBOUNCE_MS);
+		}
+
+		function bindInput(input) {
+			if (!input || input.dataset.docsSearchTracked === '1') return;
+			input.dataset.docsSearchTracked = '1';
+			input.addEventListener('input', function () {
+				onQueryChange(input.value);
+			});
+			input.addEventListener('change', function () {
+				onQueryChange(input.value);
+			});
+		}
+
+		function scan() {
+			var nodes = document.querySelectorAll(
+				'input.pagefind-ui__search-input, dialog input[type="search"], [data-pagefind-root] input[type="search"], input[aria-label*="Search" i]',
+			);
+			for (var i = 0; i < nodes.length; i++) bindInput(nodes[i]);
+		}
+
+		scan();
+		try {
+			var obs = new MutationObserver(function () {
+				scan();
+			});
+			obs.observe(document.documentElement, { childList: true, subtree: true });
+		} catch (_e) {}
+	})();
+</script>
