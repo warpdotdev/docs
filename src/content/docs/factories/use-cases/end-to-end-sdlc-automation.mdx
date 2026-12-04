@@ -58,11 +58,11 @@ For this workflow, add a plan-review gate and route implementation only from app
    In the implementation stage's `prompt` and `outputs`, require a [merge-risk assessment](#assess-risk-before-handoff) for the delivered head. Have the foreman include the assessment with the PR link and verification results at handoff.
 
 5. For visual acceptance criteria, configure a verification worker on the Warp Agent harness with Warp-hosted execution. Add a verification stage that receives the PR head and criteria and returns observations and shareable media links from its own run. Require the foreman to post those links with the tested commit on the PR. If the head changes, mark the evidence stale. Report unavailable verification or sharing as a blocker, not a pass. Follow the [Computer Use verification recipe](/factories/use-cases/computer-use-verification/) for app setup, sample data, and test accounts.
-6. Configure the intake automation to send selected issues to your foreman. Set its `agent` field to the foreman's configured name; the example uses `agent: foreman`. Replace the repository and label below with your choices from step 1.
+6. Configure the intake automation to send selected issues to your foreman. Set its `worker` field to the foreman's configured name. The example below uses `worker: foreman`. Replace the repository and label with your choices from step 1.
 
    ```markdown title="automations/sdlc-intake/automation.md"
    ---
-   agent: foreman
+   worker: foreman
    triggers:
      - provider: github
        event: issue_labeled

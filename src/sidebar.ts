@@ -527,25 +527,11 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					],
 				},
 				{
-					label: 'Code forges',
-					items: [
-						// Keep these established URLs while grouping repository connections
-						// separately from the services that route work into a factory.
-						{ slug: 'factories/integrations/github', label: 'GitHub' },
-						{ slug: 'factories/integrations/gitlab', label: 'GitLab' },
-						{ slug: 'factories/integrations/azure-devops', label: 'Azure DevOps' },
-						{ slug: 'factories/code-forges/other-code-forges', label: 'Other code forges' },
-					],
-				},
-				{
 					// 'Integrations' per HYC (8/17), replacing 'Work intake'.
 					//
-					// Code forges have their own group above because repository access is
-					// distinct from a service that starts or routes factory work.
-					//
-					// The per-service pages are listed directly rather than in a nested
-					// Integrations subgroup, which would have rendered as
-					// Integrations > Integrations > Slack.
+					// Code forges are integrations too: native connections cover both
+					// repository access and work intake. Keep the repository-access-only
+					// fallback beside them without implying equivalent event support.
 					//
 					// 'Connect your factory' leads because it is the overview for this
 					// group. The direct developer interfaces live in Developer tools
@@ -553,7 +539,17 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					label: 'Integrations',
 					items: [
 						{ slug: 'factories/connect-your-factory', label: 'Connect your factory' },
-						{ slug: 'factories/integrations/permissions' },
+						{ slug: 'factories/integrations/permissions', label: 'Integration permissions' },
+						{
+							label: 'Code forges',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/integrations/github', label: 'GitHub' },
+								{ slug: 'factories/integrations/gitlab', label: 'GitLab' },
+								{ slug: 'factories/integrations/azure-devops', label: 'Azure DevOps' },
+								{ slug: 'factories/code-forges/other-code-forges', label: 'Other code forges' },
+							],
+						},
 						{ slug: 'factories/integrations/slack', label: 'Slack' },
 						{ slug: 'factories/integrations/teams', label: 'Microsoft Teams' },
 						{ slug: 'factories/integrations/linear', label: 'Linear' },
