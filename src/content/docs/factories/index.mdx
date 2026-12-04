@@ -57,22 +57,22 @@ Use [Finding and sharing artifacts](/factories/artifacts/) to retrieve its uploa
 
 ### Foreman and factory workers
 
-The foreman coordinates the top-level workflow: it sends requests to the assigned workers, relays questions and your answers, and returns results for your review. It continues the same worker conversations for follow-ups. See [Factory workers](/factories/factory-agents/) for their roles, and [Configuring factory workers](/factories/factory-agents/configuration/) to change their models, harnesses, and instructions.
+The foreman coordinates the top-level workflow: it sends requests to the assigned workers, relays questions and your answers, and returns results for your review. It continues the same worker conversations for follow-ups. See [Factory Workers](/factories/factory-agents/) for their roles, and [configuring factory workers](/factories/factory-agents/configuration/) to change their models, harnesses, and instructions.
 
 Setup gives the foreman the same handle as the factory, so `payments` is the factory and `@payments` reaches its foreman from Slack or Linear. See [Foreman name](/factories/factory-agents/#foreman-name).
 
 ### Stages and checkpoints
 
-Factory workers run the stages of the software development lifecycle. The default Blueprint covers triage, planning, implementation, and review.
+Factory workers run the stages of the software development lifecycle. [Factory Blueprints](/factories/blueprints/) define those stages, what happens in each stage, who does the work, and when a person needs to make a decision.
 
-A [Blueprint](/factories/blueprints/) defines the workflow's stages, what happens in each stage, who does the work, and when a person needs to make a decision. To change a review loop or approval requirement, edit the Blueprint. Configure worker resources and shared behavior in the worker definitions.
+The default blueprint covers triage, planning, implementation, and review. To change a review loop or approval requirement, edit the blueprint. Configure worker resources and shared behavior in the worker definitions.
 
 <figure style={{ maxWidth: "563px" }}>
 ![A circular diagram of the software factory loop: triage, spec, implement, review, verify, ship, and monitor, with human review checkpoints for the spec, code, and product.](../../../assets/factories/factories-concept-loop.png)
 <figcaption>The software factory loop.</figcaption>
 </figure>
 
-The coordinating worker follows the Blueprint's transitions to skip unnecessary stages or return work for revisions. A plan-review gate waits for your answer before the workflow continues. Workflow policy does not grant merge access; repository permissions and branch protection control approval and merging. See [How Warp Factories work](/factories/how-factories-work/).
+The coordinating worker follows the blueprint's transitions to skip unnecessary stages or return work for revisions. A plan-review gate waits for your answer before the workflow continues. Workflow policy does not grant merge access; repository permissions and branch protection control approval and merging. See [How Warp Factories work](/factories/how-factories-work/).
 
 ### Factory definition
 
@@ -86,7 +86,18 @@ The [Factory MCP](/factories/factory-mcp/) lets a local coding agent send work t
 
 ### Execution
 
-Every worker run in a factory is an ordinary [cloud agent run](/platform/) on the {VARS.WARP_AUTOMATION_PLATFORM}. Runs execute on Warp-hosted compute by default; Enterprise teams can keep checkout and execution on their own infrastructure with [managed self-hosting](/factories/self-hosting/). See [infrastructure and security](/factories/infrastructure-and-security/) for runners, inference, and credential boundaries.
+Every worker run in a factory is an ordinary [cloud agent run](/platform/) on the {VARS.WARP_AUTOMATION_PLATFORM}. Runs execute on Warp-hosted compute by default; Enterprise teams can keep checkout and execution on their own infrastructure with [managed self-hosting](/factories/self-hosting/). See [infrastructure and security](/factories/security/) for runners, inference, and credential boundaries.
+
+Factory cloud workers do not use a personal ChatGPT, Claude.ai, or Codex
+*subscription* sign-in. Fund inference with Warp-hosted models,
+team-managed keys, or
+[third-party harness auth secrets](/factories/harnesses/authentication/).
+See
+[inference for factory workers](/factories/managing-plans-and-billing/#inference-for-factory-workers).
+
+While a sandbox is alive,
+[preview URLs](/factories/preview-urls/) expose services running in that
+sandbox so you can open UI or API changes in a browser before merge.
 
 ### Evaluate and improve factory work
 
@@ -107,6 +118,11 @@ Group the repositories that ship together into one factory, and keep separate pr
 * One factory for your data pipelines
 
 Don't split the same repositories across factories by team or task, such as frontend and platform. Add [custom workers](/factories/factory-agents/creating-custom-agents/) and [skills](/factories/factory-skills/) to specialize instead.
+
+Warp Factories does not add a separate "projects" product layer. A factory
+owns its repositories, workers, automations, and integrations. Issue
+trackers still use their own projects or teams as intake filters (for
+example Jira project keys or Linear teams).
 
 ## Related pages
 

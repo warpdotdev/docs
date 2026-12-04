@@ -52,21 +52,21 @@ A run is a single agent execution. In a factory, the configured agent is called 
 
 Open a run to see its timeline, cost, and child runs. From there you can view the worker's full session, stop or score the run, or turn it into a benchmark task.
 
-To retrieve a report or share a plan, screenshot, or recording, see [Finding and sharing artifacts](/factories/artifacts/). A work item's results can come from several workers, not only the foreman's conversation.
+To retrieve a report or share a plan, screenshot, or recording, see [Finding and sharing artifacts](/factories/artifacts/). Alternatively, you can use [preview URLs](/factories/preview-urls/) to open a running sandbox server in your browser. A work item's results can come from several workers, not only the foreman's conversation.
 
 :::note
 Run pages don't include a chat input. **View worker** opens the worker's [shared agent session](/platform/viewing-cloud-agent-runs/), the conversation where you can inspect commands, outputs, and follow-up messages. You can send instructions while the sandbox is active; after it shuts down, the link opens the transcript.
 :::
 
-## View and edit a Blueprint
+## View and edit a blueprint
 
 {/* VERIFY: Confirm live Blueprint navigation, stage and transition inspection, and diagram editing before publication; no product UI capture is available yet. */}
 
-Select **Blueprint** in the factory dashboard's sidebar to view the workflow diagram. Select a stage to inspect its worker and instructions, or select a transition to read its condition.
+Select **Blueprint** in the factory dashboard's sidebar to view your [Factory Blueprints](/factories/blueprints/) workflow diagram. Select a stage to inspect its worker and instructions, or select a transition to read its condition.
 
-Edit the diagram to change the Blueprint, or edit it in the [definition files](#edit-definitions-in-the-factory-definition-tab). Definitions hosted by GitHub are read-only in the app; propose those changes in the repository instead. To change a worker's model, harness, or tools, edit its [worker configuration](/factories/factory-agents/configuration/).
+Edit the diagram to change the blueprint, or edit it in the [definition files](#edit-definitions-in-the-factory-definition-tab). Definitions hosted by GitHub are read-only in the app; propose those changes in the repository instead. To change a worker's model, harness, or tools, edit its [worker configuration](/factories/factory-agents/configuration/).
 
-A Blueprint graph describes the workflow; inspect the run conversation, PR diff, and check results to verify what actually happened. Existing work keeps the Blueprint selected when its run started.
+A blueprint graph describes the workflow; inspect the run conversation, PR diff, and check results to verify what actually happened. Existing work keeps the blueprint selected when its run started.
 
 <span id="manage-agents-and-automations" />
 
@@ -128,7 +128,10 @@ To update the factory, push your changes to a separate branch, then review and m
 
 **Settings** holds the configuration the factory owns:
 
-* **Identity** - The factory's name, avatar, and ["Foreman name"](/factories/factory-as-code/#alias), the handle your team @-mentions.
+* **Identity** - The factory's name, avatar, and
+  ["Foreman name"](/factories/factory-as-code/#alias), the handle your team
+  @-mentions. You can rename the factory's display name. The foreman alias is
+  fixed after creation; use a new factory if you need a different handle.
 * **Repositories** - The repos the factory works in.
 * **Pull request authorship** - Whether pull requests are authored by the worker or the run creator (the definition's [`credentialStrategy`](/factories/factory-as-code/#credentialstrategy)).
 * **Analysis model** - The model [Self-improvement](/factories/measure-and-improve/self-improvement/) uses to analyze failed runs.
@@ -143,8 +146,8 @@ For a file-managed factory, `runners/*.yaml` in the repository is the source of 
 * [Reviewing items on Home](/factories/factory-home/) - See and resolve the questions, spec approvals, and PR reviews waiting on you
 * [How Warp Factories work](/factories/how-factories-work/) - The stages work moves through and where humans stay in the loop
 * [Factory definition as code](/factories/factory-as-code/) - Define workers, automations, runners, and source ownership in code
-* [Factory workers](/factories/factory-agents/) - Understand default worker roles
+* [Factory Workers](/factories/factory-agents/) - Understand default worker roles
 * [Configuring factory workers](/factories/factory-agents/configuration/) - Edit worker instructions and runtime settings
 * [Measure and improve a factory](/factories/measure-and-improve/) - Configure Scorers and use them in an improvement loop
-* [Factory benchmarks](/factories/benchmarks/) - Create a benchmark suite and compare configurations on fixed tasks
+* [Benchmarking agent configurations](/factories/benchmarks/) - Create a benchmark suite and compare configurations on fixed tasks
 * [Troubleshooting Warp Factories](/factories/troubleshooting/) - Fixes for setup problems, work that doesn't start, and stuck runs

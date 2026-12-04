@@ -11,9 +11,7 @@ Warp's **Gemini Enterprise** BYOLLM integration routes agent inference through y
 
 Gemini Enterprise is one of the providers supported by [Bring Your Own LLM (BYOLLM)](/enterprise/enterprise-features/bring-your-own-llm/). For AWS-based routing, see the [AWS Bedrock BYOLLM setup](/enterprise/enterprise-features/byollm-aws-bedrock/).
 
-:::note
 Gemini Enterprise BYOLLM is only available on Warp's Enterprise plan. [Contact sales](https://www.warp.dev/contact-sales) to learn more.
-:::
 
 :::caution
 Gemini Enterprise BYOLLM currently applies to **interactive agent requests** in the Warp app. [Cloud agent](/platform/) runs don't route through Gemini Enterprise yet; cloud agent support is available today with [AWS Bedrock BYOLLM](/enterprise/enterprise-features/byollm-aws-bedrock/#enabling-byollm-for-cloud-agents).
@@ -66,9 +64,7 @@ Setting up Gemini Enterprise has two parts:
 
 Access is granted through **Workload Identity Federation**, so no long-lived service account key is ever created or shared with Warp. Step 2 covers two ways to grant that access: directly to your federated Warp identities, or through a service account you designate.
 
-:::note
 The Google Cloud steps use the Google Cloud console. If you prefer the command line, see [Alternative: configure Google Cloud with the gcloud CLI](#alternative-configure-google-cloud-with-the-gcloud-cli).
-:::
 
 ### Prerequisites
 
@@ -86,7 +82,7 @@ Collect these values before you start. You'll reuse them across Google Cloud and
 
 * **`PROJECT_ID`** - Your Google Cloud project's alphanumeric identifier, such as `my-gcp-project`.
 * **`PROJECT_NUMBER`** - Your Google Cloud project's numeric identifier, such as `123456789012`. Both identifiers appear on the **Welcome** page of the Google Cloud console.
-* **`TEAM_UID`** - Your Warp team UID, which is the path segment immediately after `/admin/` in your Admin Panel URL. In `https://app.warp.dev/admin/HzjUdNkg8Uiq8gp6FMgfxe/models`, the team UID is `HzjUdNkg8Uiq8gp6FMgfxe`.
+* **`TEAM_UID`** - The ID of the Warp team whose members should use this configuration. Follow [Finding your team ID](/platform/teams-and-admin-controls/#finding-your-team-id), and confirm the team name before copying it. In `/admin/workspace/teams/TEAM_UID/models`, use the value between `/teams/` and `/models`, not `workspace`.
 * **`POOL_ID`** and **`PROVIDER_ID`** - Names you choose for the workload identity pool and provider you create in Step 1, such as `warp-byollm` and `warp`.
 
 ### 1. Create a workload identity pool and provider (cloud admin)
@@ -115,7 +111,7 @@ Continue in the **Add a provider to pool** step:
 1. For **Select a provider**, choose **OpenID Connect (OIDC)**.
 2. For **Provider name**, enter your `PROVIDER_ID` value.
 3. For **Issuer (URL)**, enter `https://app.warp.dev`.
-4. Leave **Audience** set to **Default audience**, then click **Continue**.
+4. Leave "Audience" set to **Default audience**, then click **Continue**.
 
 The default audience requires Warp's OIDC token to name this provider in its `aud` claim, which takes this canonical form:
 
@@ -174,7 +170,7 @@ The principal set now appears in the project's IAM policy with both roles attach
 
 1. In the Google Cloud console, go to **IAM & Admin** > **Service Accounts**, then click **Create service account**.
 2. Enter a name for the account, such as `warp-byollm-sa`, then click **Create and continue**.
-3. Grant the service account the **Vertex AI User** (`roles/aiplatform.user`) and **Service Usage Consumer** (`roles/serviceusage.serviceUsageConsumer`) roles on your project, then click **Done**.
+3. Grant the service account the Vertex AI User (`roles/aiplatform.user`) and Service Usage Consumer (`roles/serviceusage.serviceUsageConsumer`) roles on your project, then click **Done**.
 4. Select the service account, open the **Principals with access** tab, then click **Grant access**.
 5. For **New principals**, enter your team's principal set:
 
@@ -193,10 +189,10 @@ Warp never receives the service account's keys. Each request carries a short-liv
 
 Connect Warp to the Google Cloud configuration you just created:
 
-1. In the [Admin Panel](https://app.warp.dev/admin/), go to the **Models** page.
+1. Open the [Admin Panel](https://app.warp.dev/admin/). Under "Team admin", click the team name, then **Models**. Confirm this is the team whose `TEAM_UID` you used in the Google Cloud bindings.
 2. Find the **Gemini Enterprise** host configuration and enable it.
-3. For **GCP project ID**, enter your `PROJECT_ID` value.
-4. For **Location**, choose the Vertex AI location that should serve requests.
+3. For "GCP project ID", enter your `PROJECT_ID` value.
+4. For "Location", choose the Vertex AI location that should serve requests.
 5. For **WIF audience**, enter the provider resource name in this form:
 
    ```text
@@ -354,16 +350,16 @@ Rates and credit pools follow your [Enterprise contract](/enterprise/support-and
 ### Credential security
 
 * **No long-lived credentials** - The only long-lived credential involved is the member's Warp session. Access tokens are short-lived, held in memory, and never persisted.
-* **Nothing sensitive leaves your boundary** - Warp stores only non-secret routing configuration (project ID, location, WIF audience, and optional service account email). Service account keys, refresh tokens, and credential files are never uploaded to Warp.
+* **No uploaded long-lived cloud credentials** - Service account keys, refresh tokens, and credential files are not uploaded to Warp. Eligible requests carry a short-lived access token through Warp's backend to Vertex AI, as described in [How it works](#how-it-works). Warp stores the routing configuration separately.
 * **Per-user identity** - Every token is minted for the individual signed-in member, so access control and revocation stay in your identity stack: remove a member from your Warp team (or restrict the WIF provider's attribute condition) and their tokens stop minting.
 
 ### Zero Data Retention (ZDR)
 
-Warp maintains **SOC 2 compliance** and has **Zero Data Retention (ZDR)** agreements with its contracted LLM providers.
+For Warp-managed inference, review the [provider retention policy and model exceptions](/support-and-community/privacy-and-security/privacy/#zero-data-retention-zdr).
 
 However, when using Gemini Enterprise:
 
-* **Your** Google Cloud project settings determine data retention policies.
+* Your Google Cloud project settings determine data retention policies.
 * Warp cannot enforce ZDR for requests routed through your infrastructure.
 * Review Vertex AI's data governance settings for your project to control retention.
 
@@ -395,7 +391,7 @@ However, when using Gemini Enterprise:
 
 ### How is this different from BYOK with a Google API key?
 
-**BYOK** routes requests to the Gemini Developer API using a personal API key stored on each member's device. **Gemini Enterprise BYOLLM** routes requests to Vertex AI in your organization's GCP project using short-lived federated credentials, configured centrally by an admin, with your project's IAM, quota, and billing. See [Bring Your Own API Key](/agents/inference/bring-your-own-api-key/) for the self-serve option.
+BYOK routes requests to the Gemini Developer API using a personal API key stored on each member's device. Gemini Enterprise BYOLLM routes requests to Vertex AI in your organization's GCP project using short-lived federated credentials, configured centrally by an admin, with your project's IAM, quota, and billing. See [Bring Your Own API Key](/agents/inference/bring-your-own-api-key/) for the self-serve option.
 
 ### Do members need the gcloud CLI installed?
 
@@ -422,5 +418,5 @@ Yes. Admins can disable Direct API access for models on the **Models** page so e
 * [Team-managed LLM API keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/) - Admin-configured shared provider keys and custom endpoints
 * [Bring Your Own API Key](/agents/inference/bring-your-own-api-key/) - Self-serve, user-level API keys
 * [Agent model choice](/agents/inference/model-choice/) - Full list of supported models
-* [Admin Panel for teams](/enterprise/team-management/admin-panel/) - Configure team settings
+* [Admin Panel](/enterprise/team-management/admin-panel/) - Configure team settings
 * [Contact sales](https://www.warp.dev/contact-sales) - Get help with Enterprise setup

@@ -10,7 +10,7 @@ next: false
 
 Use Warp Factories to coordinate work across repositories and deliver linked pull requests for a person to merge in a documented order. Cross-repository changes are not atomic: each repository has its own branch and pull request.
 
-Start with the Blueprint from [factory setup](/factories/quickstart/) and add the related repositories. Use [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/single-repo-quickstart) for repository and runner settings, not as a replacement for that workflow. Replace the illustrative `acme/api-service` and `acme/webapp` repositories with yours.
+Start with the [Factory Blueprints](/factories/blueprints/) workflow from [factory setup](/factories/quickstart/) and add the related repositories. Use [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/single-repo-quickstart) for repository and runner settings, not as a replacement for that workflow. Replace the illustrative `acme/api-service` and `acme/webapp` repositories with yours.
 
 ## How a change spans repositories
 
@@ -29,7 +29,7 @@ The example repositories share an API contract, so the provider changes first an
 ## Prerequisites
 
 * A [factory](/factories/quickstart/) connected to [GitHub](/factories/integrations/github/) with access to every repository.
-* A [Blueprint](/factories/blueprints/) with workers assigned to planning, implementation, and independent review.
+* A [blueprint](/factories/blueprints/) with workers assigned to planning, implementation, and independent review.
 * Documented bootstrap and test commands for every repository, plus a compatibility check such as a contract check.
 * Branch protection and required reviews on every repository for human-controlled merging.
 
@@ -39,7 +39,7 @@ List every repository a coordinated change can touch. This selects the checkouts
 
 1. Add each repository to the factory:
    * **Warp-managed factory:** Open the factory's **Settings** in the factory dashboard and update the repository selection under "Repos".
-   * **GitHub-backed factory:** Update `repositories` in the existing `factory.yaml` using the fragment below. Retain its Blueprint and other settings.
+   * **GitHub-backed factory:** Update `repositories` in the existing `factory.yaml` using the fragment below. Retain its blueprint and other settings.
 
    For repositories on different code hosts, specify each repository's `codeForge`. See [`codeForges`](/factories/factory-as-code/#codeforges).
 
@@ -52,7 +52,7 @@ List every repository a coordinated change can touch. This selects the checkouts
        name: api-service
      - owner: acme
        name: webapp
-   agentDefaults:
+   workerDefaults:
      model: auto
      runner: linux-services
    ```
@@ -84,7 +84,7 @@ List every repository a coordinated change can touch. This selects the checkouts
 
 ## Coordinate a change across repositories
 
-In `factory.yaml`, configure the [Blueprint stages](/factories/blueprints/stages/) below. Pass the ordered repository list and linked PRs between stages, and return review findings to implementation. Keep shared compatibility policy in a skill.
+In `factory.yaml`, configure the [blueprint stages](/factories/blueprints/stages/) below. Pass the ordered repository list and linked PRs between stages, and return review findings to implementation. Keep shared compatibility policy in a skill.
 
 1. Define repository roles and compatibility rules in a shared skill. Require the planning stage to use it:
    * Identify the provider and its consumers.
@@ -155,7 +155,7 @@ To revert the change, reverse the order: revert the consumer first, then the pro
 ```text title="Prompt"
 Read https://docs.warp.dev/factories/guides/multi-repository-factory.md and adapt
 https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/single-repo-quickstart
-for repository and runner settings in my existing Blueprint factory.
+for repository and runner settings in my existing blueprint factory.
 The repository others depend on is OWNER/PROVIDER; its consumers are
 CONSUMER_LIST. Replace acme/api-service and acme/webapp everywhere they
 appear (factory.yaml, the automation, the runner, and stage procedures),
@@ -165,7 +165,7 @@ every toolchain. Keep the rules: the provider changes first and only
 with backward-compatible additions, never new required request fields.
 Open one pull request per changed repository. For a pair, link both ways
 and state the merge order in each description. Put planning, implementation,
-review, and handoff in the Blueprint, with shared compatibility policy in a
+review, and handoff in the blueprint, with shared compatibility policy in a
 skill. Pass ordered repositories and linked PRs between stages, and return
 findings to the same implementation conversation. Require independent review
 of contract consistency and leave merging to a human.

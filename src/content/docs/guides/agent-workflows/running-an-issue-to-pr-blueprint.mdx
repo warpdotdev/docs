@@ -1,10 +1,10 @@
 ---
-title: Running an issue-to-PR Blueprint
+title: Running an issue-to-PR blueprint
 description: >-
   Configure an issue-to-PR workflow in Warp Factories, approve a plan, request a revision, and inspect the resulting draft pull request.
 ---
 
-Use a README improvement to test planning, approval, and revision in Warp Factories before changing application code. A [Blueprint](https://docs.warp.dev/factories/blueprints/) defines the stages and gates that wait for your answers. [Workers](https://docs.warp.dev/factories/factory-agents/) are the agents assigned to those stages: they propose, implement, and review the change on one draft PR. You approve the committed spec and decide whether to merge.
+Use a README improvement to test planning, approval, and revision in Warp Factories before changing application code. [Factory Blueprints](https://docs.warp.dev/factories/blueprints/) define the stages and gates that wait for your answers. [Workers](https://docs.warp.dev/factories/factory-agents/) are the agents assigned to those stages: they propose, implement, and review the change on one draft PR. You approve the committed spec and decide whether to merge.
 
 For smaller definitions with inline stage procedures, inspect the [linear workflow](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/blueprint-linear), [conditional routing and revision loop](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/blueprint-revision-loop), or [human decision gate](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/blueprint-human-gate).
 
@@ -36,7 +36,7 @@ Use the pinned starting commit below. Its README does not yet document the valid
    Replace `YOUR_GITHUB_USER` with the account that owns the fork.
 3. On GitHub, set the fork's default branch to `blueprint-demo`. Check that its root README does not yet explain single-example validation or exit code 2.
 
-## 2. Copy and configure the Blueprint definition
+## 2. Copy and configure the blueprint definition
 
 Copy the [issue-to-PR example](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/sdlc-issue-to-pr) into the definition repository. Keep the work fork at its starting commit.
 
@@ -54,12 +54,12 @@ Replace `DEFINITION_REPO_URL` with your separate, empty definition repository's 
 In that copied definition:
 
 1. In `factory.yaml`, set `alias` to `blueprint-demo` and replace the sample work repositories with your fork. Update the repository filters in both `automations/github-mention-assign/` and `automations/github-pr-closed-or-merged/` to the same fork. In both automations, change `factory:Acme` to `factory:blueprint-demo`; preserve the mention, assignment, label, and closed-or-merged constraints.
-2. Remove the optional iOS extension together: its repository, `agents/mobile-build/`, `runners/macos-build.yaml`, and the `mobile-build` Blueprint stage. Remove mobile-only routes from intake, triage, spec, review, and handoff. Set `implement.to: review` and remove mobile references from the remaining stage inputs, outputs, prompts, implementer worker, and closed-or-merged automation. Keep the non-mobile approval, revision, and completion routes.
+2. Remove the optional iOS extension together: its repository, `agents/mobile-build/`, `runners/macos-build.yaml`, and the `mobile-build` blueprint stage. Remove mobile-only routes from intake, triage, spec, review, and handoff. Set `implement.to: review` and remove mobile references from the remaining stage inputs, outputs, prompts, implementer worker, and closed-or-merged automation. Keep the non-mobile approval, revision, and completion routes.
 3. Keep this exercise GitHub-only. Remove the Slack and Linear integration declarations together with `automations/slack-app-mentions/`, `automations/slack-dms/`, and `automations/linear-agent-sessions/`. Update the factory description and the foreman's communication instructions to describe replies in the original GitHub issue.
 4. Set `platform.linux.dockerImage` to `python:3.12-bookworm` in both Linux runner files. Remove the Go `setupCommands` block from `runners/linux-build.yaml` and update its description. Confirm `git --version` and `python3 --version` in the actual runtime before running the exercise.
 5. In `skills/repository-conventions/SKILL.md`, name your fork and `blueprint-demo` PR base and require a draft through handoff. In `agents/implementer/skills/testing-standards/SKILL.md`, require `python3 scripts/check_conventions.py` and honest validator reporting for this prose-only change. Keep models, worker bindings, and scorers unchanged.
 
-Read `factory.yaml` beside the worker files. Keep stage procedures and routes in the Blueprint rather than duplicating them in worker prompts. The spec stage must wait for your `spec-review` answer, implementation must reuse the branch and PR, and the reviewer must return findings without merging.
+Read `factory.yaml` beside the worker files. Keep stage procedures and routes in the blueprint rather than duplicating them in worker prompts. The spec stage must wait for your `spec-review` answer, implementation must reuse the branch and PR, and the reviewer must return findings without merging.
 
 ## 3. Validate and apply the definition
 
@@ -79,7 +79,7 @@ Commit and push the definition. With separate authorization for a disposable fac
 
 {/* VERIFY: Confirm the exact create-or-select GitHub definition controls and live labels; verify runs check out blueprint-demo and target PRs to that default branch. */}
 
-Before sending work, confirm that the applied factory has your fork, the intended Blueprint, and only the GitHub automations from the example. Check that the work checkout and eventual PR base use `blueprint-demo`. A parser pass or a commit in the definition repository does not establish either result.
+Before sending work, confirm that the applied factory has your fork, the intended blueprint, and only the GitHub automations from the example. Check that the work checkout and eventual PR base use `blueprint-demo`. A parser pass or a commit in the definition repository does not establish either result.
 
 ## 4. Send a request that requires a plan
 
@@ -151,12 +151,12 @@ If someone closes the PR without merging, the foreman must report closure rather
 * **Work is waiting for you** - Answer the named gate in the original conversation. A question back or an unrelated message does not approve a plan.
 * **Approval is stale or the spec PR is closed** - Read and approve the current committed spec on an open PR. A replacement spec needs fresh approval.
 * **A required check fails** - Keep the PR draft, request a correction, and inspect the rerun and independent review of the new head.
-* **A definition change does not affect the current run** - Apply the definition and start separate test work. Follow-ups to the existing run keep its selected Blueprint.
+* **A definition change does not affect the current run** - Apply the definition and start separate test work. Follow-ups to the existing run keep its selected blueprint.
 
 ## Next steps
 
 The exercise connects a README issue to plan approval, independent review, and a same-PR revision, with merge left to you.
 
-* [Blueprints](https://docs.warp.dev/factories/blueprints/) - Adapt stages, transitions, and gates
+* [Factory Blueprints](https://docs.warp.dev/factories/blueprints/) - Adapt stages, transitions, and gates
 * [Factory definition as code](https://docs.warp.dev/factories/factory-as-code/#blueprint) - Change the versioned workflow configuration
 * [How to review AI-generated code](/guides/agent-workflows/how-to-review-ai-generated-code/) - Check a worker's proposed changes

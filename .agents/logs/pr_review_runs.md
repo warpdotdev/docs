@@ -45,6 +45,17 @@ This is a human-readable audit trail of `review-docs-pr` runs on agent-authored 
 
 ---
 
+## 2026-12-01 — monthly drafting improvement (partial coverage; 2 patterns addressed)
+
+- Frozen window: `[2026-11-01T15:00:00Z, 2026-12-01T15:00:00Z)`; 1 collection invocation, exit 2 (partial coverage).
+- GitHub: 132 merged PRs scanned, 130 agent-related candidates. 401 verified human review comments/verdicts across 33 PRs (360 new appended after `source_id` deduplication; 41 duplicates skipped; 400 `general`, 1 `terminology`, 0 explicit tags). Human-edit scan: 1,365 merge noise, 16 agent-assisted, 85 unresolved attribution (0 verified human edits).
+- Selected environment (`AWrdAM0xtGJxGatKSZ9Y5E`, Docs Factory V2): 582 runs, 579 conversations retrieved, 3 unavailable. 6 other staging docs environments checked: 0 runs. Historical production run history remains inaccessible from this staging sandbox (not zero findings).
+- Automated signals: 29 verified `[SIGNAL:style-lint]` records (0 `[SIGNAL:pr-review]` markers). Top recurring checks: `unrecognized-term` (26 runs/24 PRs), `factory-proper-noun` (17 runs/16 PRs), `screenshot-width` (9 runs/7 PRs), `header-case` (5 runs/3 PRs), `tone-buzzword` (4 runs/3 PRs).
+- Actionable improvements (draft PR #1125 on `docs/improve-drafting-skills`, 2 files touched): added `factory-proper-noun` and `screenshot-width` guidance to `.agents/skills/draft_docs/SKILL.md` and `.agents/templates/feature-doc.md`. Identical-input `style_lint.py` fixture dropped from 3 issues to 0.
+- Evidence: `drafting/2026-12-01-coverage.json`, `drafting/2026-12-01-automated-observations.jsonl`, `drafting/2026-12-01-outcome.json`.
+- Legacy standalone schedule (`LziMazxr8KQWQGL4lz14NC`) untouched; retirement remains a separate human gate.
+- Run: https://platform.staging.warp.dev/rBn42naTYeqJPuRZ7i7KOR/runs/01a2321e-ae09-7ef8-ab4b-fe1b0a4dbbfb
+
 ## 2026-11-01 — authorized November human-edit correction (source recovery complete; attribution partial)
 
 - Same frozen window and task: `[2026-10-02T15:00:00Z, 2026-11-01T15:00:00Z)`. Initial collection 1 + authorized corrective collection 1 = 2 total; this is not another monthly catch-up.

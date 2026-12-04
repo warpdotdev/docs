@@ -6,6 +6,7 @@ description: >-
   Review Warp's provider Zero Data Retention (ZDR) policy, analytics controls, and
   conversation storage across Terminal, cloud agents, and factories.
 ---
+import { VARS } from '@data/vars';
 
 Provider retention, Warp's analytics and content collection for service improvement, and conversation storage are governed by different policies and controls. For example, turning off analytics doesn't stop a factory from saving its run history.
 
@@ -33,7 +34,7 @@ For configuration steps and coverage limits, follow the [factory ZDR guidance](/
 
 In the Warp app, **Help improve Warp** controls product analytics and eligible content collection for service improvement, including AI interactions and console content. Turning it off stops that analytics and content collection, subject to [organization-enforced settings](/enterprise/team-management/admin-panel/#privacy-settings). **Send crash reports** is a separate control.
 
-Team admins manage content collection for service improvement in the [Admin Panel's Privacy settings](/enterprise/team-management/admin-panel/#managing-team-content-collection-in-the-admin-panel). Personal analytics and crash preferences are separate from this team control.
+Team admins manage content collection for service improvement in the Admin Panel. Follow the guidance for [Warp Terminal](/knowledge-and-collaboration/admin-panel/#managing-team-content-collection-in-the-admin-panel), [Warp Factories](/factories/teams-and-admin-controls/#shared-settings-and-usage), or [Enterprise workspaces](/enterprise/team-management/admin-panel/#managing-team-content-collection-in-the-admin-panel). Personal analytics and crash preferences are separate from this team control.
 
 Collection preferences don't change provider retention requirements or turn off product storage. See [what Warp collects](#what-telemetry-data-does-warp-collect-and-why) and [how to change collection preferences](#how-to-disable-telemetry-and-crash-reporting).
 
@@ -72,19 +73,30 @@ For how Warp uses collected data, read the [Privacy Notice](https://www.warp.dev
 
 ### How to disable telemetry and crash reporting
 
-Without the Warp app, Business and Enterprise admins can change [team content collection in the Admin Panel](/enterprise/team-management/admin-panel/#managing-team-content-collection-in-the-admin-panel). That control is separate from personal analytics and crash preferences. For a personal browser-only opt-out or a plan-locked control, ask [privacy@warp.dev](mailto:privacy@warp.dev) which options are available.
+In the {VARS.FACTORY_WEB_APP}, open **Settings** > **Privacy** and toggle **Help improve Warp** off to change your personal analytics preference. The server also uses this preference for eligible content collection on requests running as you, when organization policy defers to individual preferences. It does not disable content collection for factory runs executing as a service account or change run-data storage.
+
+Team admins using Warp Factories review [team content collection in the Admin Panel](/factories/teams-and-admin-controls/#shared-settings-and-usage). Plan-locked or organization-enforced values cannot be overridden through a personal preference. Contact [privacy@warp.dev](mailto:privacy@warp.dev) if you need help determining which policy applies.
 
 1. In the Warp app, open **Settings** > **Privacy**.
 2. Toggle off **Help improve Warp** to stop analytics and content collection for service improvement. Review **Send crash reports** separately.
 3. Review **Store AI conversations in the cloud** for personal Terminal conversation sync. If your organization manages a control, ask an admin to review it.
 
+<figure style={{ maxWidth: "563px" }}>
 ![Privacy Settings](../../../../assets/support-and-community/privacy-settings-after-signup-1.png)
+<figcaption>Privacy settings in Warp.</figcaption>
+</figure>
 
 For saved conversations, factory run history, and shared sessions, review the separate [product storage controls](#product-storage).
 
 ### Delete your account and data
 
-Warp provides a convenient way for you to delete your account and data. Any active Warp subscriptions associated with the account will also be cancelled when deleted. You can delete your Warp account and data in the following ways:
+Deleting your account also cancels active Warp subscriptions associated with it.
+
+:::caution
+If you own a self-serve team with other members, transfer ownership before deleting your account. Follow the [Warp Terminal procedure](/knowledge-and-collaboration/roles-and-permissions/#transferring-team-ownership) or [browser procedure for Warp Factories](/factories/teams-and-admin-controls/#managing-admins-and-ownership). Enterprise workspace owners follow [Changing workspace roles](/enterprise/team-management/workspaces/#changing-workspace-roles). Appointing another admin does not transfer ownership.
+:::
+
+You can delete your Warp account and data in the following ways:
 
 *   From Warp, go to **Settings** > **Privacy** > **"Visit the data management page"**
 
@@ -93,10 +105,6 @@ Warp provides a convenient way for you to delete your account and data. Any acti
 
 :::note
 Deletion jobs run every 24 hours, so if you deleted your account and want to sign up again with the same email, you won't be able to do so until that deletion job completes.
-:::
-
-:::caution
-If you're a [Team](/knowledge-and-collaboration/teams/) admin, the deletion flow will require that you assign a team member as the new admin.
 :::
 
 ### Exhaustive telemetry table
@@ -135,7 +143,6 @@ If you're a [Team](/knowledge-and-collaboration/teams/) admin, the deletion flow
 | `Agent Mode Setup Banner Dismissed` | Agent Mode setup banner dismissed |
 | `Agent Mode Setup Project Scoped Rules Action` | User clicked a button in the Agent Mode setup project scoped rules step |
 | `Agent Mode.Setup Codebase Context Action` | User clicked a button in the Agent Mode setup codebase context step |
-| `Agent Predict` | Completed an Agent Predict prediction |
 | `Agent Toolbar Dismissed` | User dismissed the use-agent toolbar |
 | `AgentManagement.AgentTypeSelectorOpened` | User opened the agent type selector from agent management |
 | `AgentManagement.ArtifactClicked` | User clicked an artifact button |
@@ -162,7 +169,6 @@ If you're a [Team](/knowledge-and-collaboration/teams/) admin, the deletion flow
 | `AgentManagement.ViewToggled` | User toggled the agent management view open or closed |
 | `AgentMode.AttachedContext` | Attached block as context to an Agent Mode query |
 | `AgentMode.AttachedImages` | Attached images to an Agent Mode query |
-| `AgentMode.ChangedInputType` | The input type was changed from shell -> AI or AI -> shell |
 | `AgentMode.ClickedEntrypoint` | Clicked on an Agent Mode entrypoint |
 | `AgentMode.CloudShellRecovery` | A cloud agent persistent shell recovery changed state |
 | `AgentMode.Code.DiffHunksNavigated` | Agent Mode Code diff hunks navigated |
@@ -200,7 +206,6 @@ If you're a [Team](/knowledge-and-collaboration/teams/) admin, the deletion flow
 | `AgentMode.Orchestration.RunAgentsCardDecision` | User accepted, accepted-without-orchestration, or rejected a run_agents confirmation card. Reports which config fields diverged from the original tool call and/or the active approved config. |
 | `AgentMode.Orchestration.RunAgentsCompleted` | A run_agents request completed with actual launched and failed child counts |
 | `AgentMode.Orchestration.TeamAgentCommunicationFailed` | Failed to send an orchestration message or lifecycle event for a TeamAgent |
-| `AgentMode.PotentialAutoDetectionFalsePositive` | Manually toggled input to shell mode after input was auto-detected as natural language. |
 | `AgentMode.RequestRetrySucceeded` | Agent Mode request succeeded after retrying following an initial error |
 | `AgentMode.SetupCreateEnvironmentAction` | User clicked a button in the Agent Mode setup create environment step |
 | `AgentMode.SurfacedCitations` | Agent mode used and cited external sources that were used in its response |
@@ -256,7 +261,6 @@ If you're a [Team](/knowledge-and-collaboration/teams/) admin, the deletion flow
 | `Block Creation` | Created Block |
 | `Block Filter Toolbelt Button Clicked` | Clicked the block filter icon in the top-right of a block |
 | `Block Selection` | Selected Block |
-| `Bootstrap Slow Contents` | Contents of the bootstrap block if bootstrapping is slow |
 | `Bootstrapping Slow` | Slow bootstrap on session startup |
 | `Bootstrapping Succeeded` | Successful bootstrap for session |
 | `CLI Subagent Action Executed` | User approved a blocked action from the CLI subagent |

@@ -13,8 +13,9 @@ Each factory appears in Slack as its own app with the factory's name and avatar.
 
 ## Prerequisites
 
-* Permission to install Slack apps in the target workspace.
-* Permission to update the factory's configuration.
+* [Editor access](/factories/permissions/) to the factory.
+* A [shared Slack manager connection](#connect-the-factory), established by your Warp admin before factory-app setup.
+* Permission to install Slack apps in the target Slack workspace, or a Slack administrator who can approve the installation.
 
 ## Permissions
 
@@ -62,37 +63,16 @@ These scopes authorize app management, not factory access to your personal messa
 
 ### Workspace manager bot configuration
 
-The workspace manager app requests bot authorization separately from the factory apps and the setup user's grant. The table records its saved bot request scopes in Warp's staging configuration on 2026-10-29, not a production installation or an issued token. Slack's token-type rules and your workspace's approval determine effective access.
-
-| Configured bot scope | Access category |
-| --- | --- |
-| `app_configurations:read` | Read configurations of apps created by the manager |
-| `app_configurations:write` | Create apps and change their configuration |
-| `app_mentions:read` | Read messages that mention the manager app |
-| `channels:history` | Read messages in public channels the manager app has joined |
-| `channels:read` | Read public-channel metadata |
-| `chat:write` | Send messages as the manager app |
-| `files:read` | Read files accessible to the manager app |
-| `files:write` | Upload, edit, and delete files as the manager app |
-| `groups:history` | Read messages in private channels the manager app has joined |
-| `groups:read` | Read metadata for joined private channels |
-| `im:history` | Read direct messages involving the manager app |
-| `im:read` | Read metadata for the manager app's direct messages |
-| `mpim:history` | Read group direct messages the manager app has joined |
-| `mpim:read` | Read metadata for accessible group direct messages |
-| `reactions:read` | Read reactions and associated content in accessible conversations |
-| `reactions:write` | Add and edit reactions as the manager app |
-| `users:read` | Read workspace member profiles |
-| `users:read.email` | Read workspace member email addresses |
-
-The manager bot scopes are separate from the user scopes above, even where names overlap. Review the manager app's consent and installed permissions independently of each factory app.
+The workspace manager app requests bot authorization separately from each factory app and the setup user's grant. Even where scope names overlap, manager bot scopes are separate from the user scopes above. Review the manager app's Slack consent screen and installed permissions independently of each factory app; Slack's token-type rules and your workspace's approval determine effective access.
 
 Channel invitations constrain bot access. Automation filters constrain which events start work, not what an authorized bot token can read. For example, a keyword filter doesn't remove the app's history access to other messages in a joined channel. See [disconnecting Slack](#troubleshooting-and-reconnection) to remove the factory app; review the manager authorization separately when withdrawing setup permissions.
 
 ## Connect the factory
 
-1. **Select Slack while creating a factory**, or connect it later from the factory's **Settings**. Warp installs its Slack app for you.
-2. **Complete the install if it can't finish on its own.** This usually happens when your workspace requires administrator approval. Click **Add to Slack** in factory setup to finish.
+Managed setup needs a shared Slack manager connection before it can create the factory's app. If Slack is not yet connected for your team, ask your Warp team owner or admin on self-serve, or workspace owner or admin on Enterprise, to complete the initial shared Slack authorization during factory setup. Then return to the factory's Slack setup. See [team administration and factory access](https://docs.warp.dev/knowledge-and-collaboration/roles-and-permissions/#factory-roles-and-team-administration).
+
+1. **Select Slack while creating a factory**, or connect it later from the factory's **Settings**. An Editor can create and attach the factory-specific app after the shared manager connection is established. Complete any requested app-provisioning authorization for your Slack account.
+2. **Complete the install if it can't finish on its own.** If the Slack workspace requires app approval, ask a Slack administrator to approve it. Click **Add to Slack** in factory setup to finish.
 3. **Invite the app to each channel it should listen in.** Private channels always need an invitation.
 4. **Confirm the connection.** Mention the app in one of those channels. It reacts with 👀 to show it picked up the request.
 
@@ -145,7 +125,7 @@ This automation runs every night at 2:00 AM UTC and tells the agent where to pos
 
 ```markdown title="automations/nightly-factory-digest/automation.md"
 ---
-agent: foreman
+worker: foreman
 triggers:
   - provider: schedule
     event: cron_fired

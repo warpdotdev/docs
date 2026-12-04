@@ -7,11 +7,9 @@ description: >-
 import VideoEmbed from '@components/VideoEmbed.astro';
 import { VARS } from '@data/vars';
 
-Run agents directly in your GitHub Actions workflows using `oz-agent-action`. The agent integrates seamlessly into your CI pipeline, automating tasks like code review, issue triage, bug fixing, and maintenance using your repository context and GitHub permissions. This page covers how the integration works, how to set it up, and common automation patterns for development teams.
+Run agents directly in your GitHub Actions workflows using `oz-agent-action`. The agent runs in your CI pipeline to review code, triage issues, fix bugs, and handle maintenance using your repository context and GitHub permissions.
 
-:::note
 **Getting started?** See the [GitHub Actions quickstart](/platform/integrations/quickstart-github-actions/) to set up your first workflow, or visit the [oz-agent-action repository](https://github.com/warpdotdev/oz-agent-action) for detailed setup instructions and ready-to-use workflow templates.
-:::
 
 :::note
 GitHub Actions is different from the [GitHub integration](/platform/integrations/github/). GitHub Actions runs agents inside workflows you define in your repository, and you control the trigger, permissions, and prompt in YAML. The GitHub integration starts agents when someone mentions `@warp-agent` on an issue, pull request, or review comment, using the [Warp Factories](/factories/) GitHub App with no workflow file.
@@ -70,11 +68,9 @@ You can specify a skill using the `skill` input parameter, either instead of or 
     warp_api_key: ${{ secrets.WARP_API_KEY }}
 ```
 
-:::tip
 If the action fails, use the returned error code to narrow the fix. Common errors include:
 
 * [`authentication_required`](/factories/api-and-sdk/troubleshooting/errors/authentication-required/) (missing, invalid, or expired `warp_api_key` secret)
-:::
 
 #### Skill format options
 
@@ -97,9 +93,7 @@ with:
 
 In this example, the `code-review` skill provides the base context and approach for code review, while the prompt narrows the focus to security concerns in authentication code.
 
-:::note
 Skills help maintain consistency across your workflows and can encapsulate best practices for common tasks like code review, issue triage, or automated testing.
-:::
 
 ---
 
@@ -112,9 +106,7 @@ The `oz-agent-action` supports several automation patterns commonly used in CI.
 * **File**: [`examples/respond-to-comment.yml`](https://github.com/warpdotdev/oz-agent-action/blob/main/examples/respond-to-comment.yml)
 * **Use case**: Add "@oz-agent fix this typo" or similar comments to a PR or Issue.
 
-:::note
 The [GitHub integration](/platform/integrations/github/) responds to `@warp-agent` mentions without a workflow file. Use this Actions pattern when you want the run to happen inside your CI pipeline with workflow-scoped permissions; use the GitHub integration when you want mention-triggered runs on every repository the [Warp Factories](/factories/) GitHub App can access.
-:::
 
 What it does:
 

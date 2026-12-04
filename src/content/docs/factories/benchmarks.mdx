@@ -1,5 +1,5 @@
 ---
-title: Benchmarks
+title: Benchmarking agent configurations
 description: >-
   Compare quality and cost by benchmarking factory configurations in
   Warp Factories on fixed tasks before changing production.
@@ -9,7 +9,7 @@ sidebar:
 import { VARS } from '@data/vars';
 import VideoEmbed from '@components/VideoEmbed.astro';
 
-Warp Factories benchmarks compare configurations for an agent or Blueprint stage on the same fixed tasks. Test a model, harness, runner, or definition-branch change before you apply it to your factory.
+Warp Factories benchmarks compare configurations for a worker, a Factory Blueprints stage, or a complete task on the same fixed tasks. Test a model, harness, runner, or definition-branch change before you apply it to your factory.
 
 This video shows how to compare benchmark results for quality and cost before changing a coding agent's configuration.
 
@@ -19,8 +19,9 @@ This video shows how to compare benchmark results for quality and cost before ch
 
 A benchmark suite is a reusable collection of tasks with one evaluation target:
 
-* **Agent** - Run each task as the selected factory agent.
-* **Stage** - For a factory with a [Blueprint](/factories/blueprints/), enter the selected stage directly and stop when it completes, rather than continuing through the rest of the workflow.
+* **Worker** - Run each task as the selected factory worker.
+* **Stage** - For a factory with a [blueprint](/factories/blueprints/), enter the selected stage directly and stop when it completes, rather than continuing through the rest of the workflow.
+* **Task** - Run each task through the factory's normal entry worker and evaluate the complete logical task tree, including executed descendants (excluding judge and self-improvement runs). In `suite.yaml`, set `scope_mode: task`.
 
 Each task has a prompt and "Correctness criteria," which tell the built-in Correctness Scorer what a successful trial must do. A trial executes one task under one configuration. Repetitions create additional trials.
 
@@ -51,7 +52,7 @@ This video shows how to turn your team's coding tasks into a reusable benchmark 
    <figcaption>The Benchmarks page for a factory.</figcaption>
    </figure>
 
-2. Enter a name and optional description. Choose the agent to evaluate, or choose **Stage** and select a Blueprint stage.
+2. Enter a name and optional description. Choose the agent to evaluate, or choose **Stage** and select a blueprint stage.
 
    <figure style={{ maxWidth: "563px" }}>
    ![The benchmark editor showing a documentation-link review suite, a selected triage agent, and the Add task action.](../../../assets/factories/benchmark-suite-editor.png)

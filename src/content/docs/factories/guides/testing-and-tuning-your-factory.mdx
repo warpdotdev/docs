@@ -10,14 +10,14 @@ import { VARS } from '@data/vars';
 
 Test your factory on small changes from your backlog before expanding its workload. Record output quality and cost as a baseline, change one setting, then compare a fresh trial from the same starting commit.
 
-The example adds a "Copy link" button to an existing app. If you do not have an app to test, use [the committed-spec exercise](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/product-change-implementation#exercise-edit-a-committed-spec) to document helper tests in a disposable fork. That draft exercise still needs setup and runtime verification. Configure approval and review in your Blueprint before sending a request.
+The example adds a "Copy link" button to an existing app. If you do not have an app to test, use [the committed-spec exercise](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/product-change-implementation#exercise-edit-a-committed-spec) to document helper tests in a disposable fork. That draft exercise still needs setup and runtime verification. Configure approval and review in [Factory Blueprints](/factories/blueprints/) before sending a request.
 
 ## Prerequisites
 
 * A [factory](/factories/quickstart/) connected to your repository, with workers assigned to planning, implementation, and independent review.
 * A [runner](/factories/runners/) with your project's toolchain and access to the repository's documented checks.
-* [Permission to edit the factory](/factories/infrastructure-and-security/#factory-roles-and-permissions).
-* A [Blueprint](/factories/blueprints/) with planning, implementation, independent review, and a [plan-review gate](/factories/blueprints/gates/) that waits for approval.
+* [Permission to edit the factory](/factories/security/#factory-roles-and-permissions).
+* A [blueprint](/factories/blueprints/) with planning, implementation, independent review, and a [plan-review gate](/factories/blueprints/gates/) that waits for approval.
 
 ## Test with a small change
 
@@ -66,6 +66,7 @@ For example, a missing assertion for a required fallback is a test gap. Choosing
 #### Handoff
 
 * The foreman returns the pull request, verification evidence, review summary, and remaining questions.
+* The handoff includes a [merge-risk assessment](/factories/use-cases/end-to-end-sdlc-automation/#assess-risk-before-handoff) explaining remaining verification gaps, potential impact, and what recovery would require.
 * The pull request remains unmerged.
 
 ### Check cost and quality
@@ -78,7 +79,7 @@ A [Scorer](/factories/measure-and-improve/scorers/) evaluates completed runs aga
 
 ## Tune one setting
 
-Test prompt and model changes separately.
+Use the table below to choose an adjustment based on a gap you found in the output. Keep required approvals and review in place while testing an adjustment. Compare prompt and model changes separately.
 
 | Observation | Adjustment to test | Stage or worker |
 | --- | --- | --- |
@@ -88,15 +89,17 @@ Test prompt and model changes separately.
 | Review reports irrelevant style findings | Narrow the blocking criteria without removing correctness checks | Review stage |
 | Review misses defects | Add the missed failure mode to the instructions | Review stage |
 | A worker skips a required check | Name the repository's exact check command | The worker that skipped it |
+| A UI result is described but not demonstrated | Require a capture of the changed interaction, not only the final screen | Verification stage |
+| A PR omits how to recover if the change fails | Require rollback cost and unresolved recovery decisions in the risk assessment | Implementation handoff |
 
-1. Edit the configuration that controls the result you want to change. For stage procedures, transitions, or gates, edit the Blueprint in `factory.yaml`. For shared procedures, edit the attached skill. For a worker's model or instructions shared across stages, open that worker on **Workers** and edit its "Model" setting or **Prompt**. In a GitHub-backed factory, edit the existing file under [`workers/` or `agents/`](/factories/factory-as-code/#directory-structure). Keep its directory and filename.
+1. Edit the configuration that controls the result you want to change. For stage procedures, transitions, or gates, edit the blueprint in `factory.yaml`. For shared procedures, edit the attached skill. For a worker's model or instructions shared across stages, open that worker on **Workers** and edit its "Model" setting or **Prompt**. In a GitHub-backed factory, edit the existing file under [`workers/` or `agents/`](/factories/factory-as-code/#directory-structure). Keep its directory and filename.
 2. Apply a definition-file change by saving **Factory definition** for a Warp-managed factory, or merging the definition pull request into its production branch for a GitHub-backed factory. Confirm validation passes. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
 
-   Change one worker's model, not `agentDefaults.model`, which also affects workers inheriting that default. For model comparisons, use a [benchmark](/factories/benchmarks/) before changing production; a completed run's page can supply a benchmark task.
+   Change one worker's model, not `workerDefaults.model` (or legacy `agentDefaults.model`), which also affects workers inheriting that default. For model comparisons, use a [benchmark](/factories/benchmarks/) before changing production; a completed run's page can supply a benchmark task.
 3. Start a fresh trial from **New Chat** using the same requirements and recorded starting commit. Ask for a new test branch and pull request, with no commits from the earlier trial. If you track tests in issues, use a separate test issue rather than continuing the old work item.
 4. Review the new spec and approve it separately. Compare outputs and the same stage's cost with the baseline.
 
-Existing work keeps its selected Blueprint. Closing a pull request or reapplying a trigger label is not a reset. Check the new branch's starting commit and diff before treating trials as comparable.
+Existing work keeps its selected blueprint. Closing a pull request or reapplying a trigger label is not a reset. Check the new branch's starting commit and diff before treating trials as comparable.
 
 ## Repeat, then widen the scope
 
@@ -130,14 +133,18 @@ this spec, even if a previous test was approved.
 After approval, implement on the spec's branch and pull request, run the
 documented checks, and run independent review. Correct actionable findings
 on the same PR, then independently review the revised head. Ask me about
-contract changes and get fresh approval of the revised spec. Return the pull request,
-verification results, and unresolved questions. Never merge. Report a
+contract changes and get fresh approval of the revised spec.
+Before handoff, assess alignment, impact, verification, rollback cost,
+and error detection for the delivered head. Mitigate gaps within the
+approved scope. Ask me about changes to behavior or rollout.
+Return the pull request, verification results, risk assessment, and
+unresolved questions. Never merge. Report a
 missing tool or permission rather than claiming an unrun check passed.
 ```
 
 ## Troubleshooting
 
-**Implementation starts before approval.** Stop the run and inspect its Blueprint. Check that the stage that writes the spec has an approval gate and that the route into implementation requires approval of the current committed spec. Also check [overlapping automations](/factories/troubleshooting/#one-action-starts-two-runs) before starting a fresh test.
+**Implementation starts before approval.** Stop the run and inspect its blueprint. Check that the stage that writes the spec has an approval gate and that the route into implementation requires approval of the current committed spec. Also check [overlapping automations](/factories/troubleshooting/#one-action-starts-two-runs) before starting a fresh test.
 
 **The new trial continues earlier work.** A follow-up retains context. Start through **New Chat**, remove references to the earlier work item, and verify the requested baseline and new branch before approving.
 

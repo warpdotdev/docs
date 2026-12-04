@@ -37,7 +37,7 @@ Use a concrete example to explain the mechanism, not an adjective to imply a ben
 Borrow directness and explicit reasoning from the reference writing, not an author's identity or personal experiences. Procedures use second-person instructions; references give precise lookup information. Neither needs a founder's anecdote, a slogan, or every positioning pillar.
 
 #### Define, show, link
-Introduce a concept in one to three plain sentences. Follow with a concrete example, then link out for depth. Choose a realistic case that resolves uncertainty about an option, a value to enter, or what happens next. Include the details that affect the outcome. Verify the example against the documented behavior.
+Introduce a concept in one to three plain sentences. Use a concrete example when it resolves uncertainty about an option, a value to enter, or what happens next, then link out for depth. An existing command, configuration, or procedure can serve as the example; do not add a paragraph that repeats it. Keep the details needed to explain the distinction, not every possible variation. Verify the example against the documented behavior.
 - ✅ "A workflow is an automated process that runs one or more jobs. For example, a workflow can label new issues automatically. For more information, see [Writing workflows](...)."
 - ❌ "Before diving into the components, it helps to align on a few terms:" followed by a glossary of everything the page explains later anyway.
 
@@ -122,7 +122,7 @@ A plain-language rewrite still under-cuts on the first pass. Follow it with a de
 - Recaps and comparison sections that restate what the reader just read.
 - Justifications for rules and defaults that don't change what the reader does.
 
-Apply the [reader-understanding test](#reader-understanding-test) before cutting instructional context. Brevity removes unnecessary material, not necessary teaching.
+Then tighten what remains by combining related actions or narrowing an example. Check both excess and omission: what can disappear without changing what the reader understands, decides, does, or verifies, and what would become unclear after the cut? Preserve the actor, required action, decisive context, and expected result where the reader needs them. A missing prerequisite may need an added sentence; an explicit action need not become a separate numbered step. Apply the [reader-understanding test](#reader-understanding-test). Brevity removes unnecessary material, not necessary teaching.
 
 ### Language guidelines
 - Use consistent terminology throughout (see [Terminology standards](#terminology-standards) and the full glossary in `.agents/references/terminology.md`)
@@ -503,7 +503,7 @@ Keyboard keys and shortcuts use backticks. Use `+` as the separator between keys
 **Use:**
 - ✅ Click your profile photo in the top-right corner, then click **Settings**.
 - ✅ In the sidebar, click **Platform**.
-- ✅ In the "Harness" dropdown, select **Claude Code** or **Codex**. ("Harness" labels the field but isn't itself clickable; the dropdown and its options are)
+- ✅ Click the "Harness" dropdown and select **Claude Code** or **Codex**. ("Harness" labels the field but isn't itself clickable; the dropdown and its options are)
 
 **Don't use:**
 - ❌ In the API Keys section, click `+ Create API Key`.
@@ -513,10 +513,10 @@ Keyboard keys and shortcuts use backticks. Use `+` as the separator between keys
 
 #### Verbs for UI interactions
 Use consistent verbs that match the type of UI element:
-- **Click** — buttons, links, tabs, and menu items
+- **Click** — buttons, links, tabs, menu items, and dropdowns to open them
 - **Enter** — text fields and input boxes
-- **Select** — checkboxes, list items, and option choices within a grouped list
-- **Choose** — dropdowns, date pickers, and permission levels
+- **Select** — checkboxes, list items, and options within dropdowns or grouped lists
+- **Choose** — date pickers and conceptual choices, not dropdown interactions
 - **Toggle** — switches and toggle controls
 
 **Use:**
@@ -528,7 +528,7 @@ Use consistent verbs that match the type of UI element:
 
 **Don't use:**
 - ❌ Select **Save**. (use Click for buttons)
-- ❌ Set the **Repository** permission to **Read**. (use Choose for permission levels)
+- ❌ Choose **Read** from the "Repository" dropdown. (write: Click the "Repository" dropdown and select **Read**.)
 - ❌ Check **read_repository**. (use Select for checkboxes)
 
 ## Drafting by content type
@@ -605,7 +605,7 @@ When readers can combine procedures from this page and related pages, read and c
 - Do NOT include step-by-step procedures — link to a procedural or quickstart page instead
 - Show real-world scenarios, not just abstract descriptions
 
-**Existing examples**: `factories/deployment-patterns.mdx`, `platform/index.mdx`
+**Existing examples**: `factories/infrastructure.mdx`, `platform/index.mdx`
 
 **Template**: `.agents/templates/conceptual.md`
 
@@ -641,7 +641,7 @@ When readers can combine procedures from this page and related pages, read and c
   - ❌ "Export your API key as an environment variable." (why?)
 - **Support existing configurations.** If the reader can reuse an agent or resource, show how to find and edit or select it as well as how to create a new one. For file-based setup, identify the existing file or agent directory to edit. Do not tell readers to create a duplicate or imply that a new resource takes over existing work.
 - **Orient within the step, not just on first mention.** The page-level rule above ("Orient the reader before UI, CLI, or URL instructions") also applies inside a single step: name the field, dropdown, or location the action happens in before naming the action itself. Don't rely on referring the reader back to an earlier section instead — a step should stand on its own for a reader who lands on it directly.
-  - ✅ "In the 'Harness' dropdown, select **Claude Code** or **Codex**."
+  - ✅ "Click the 'Harness' dropdown and select **Claude Code** or **Codex**."
   - ❌ "Choose **Claude Code** or **Codex** in the **Harness** field." (names the action before the location)
 - After key steps, state what readers should see or how to verify the result before moving on.
 - Test all instructions for accuracy.
@@ -888,17 +888,23 @@ Use these terms consistently throughout all documentation. For the full canonica
 
 Product feature names retain their standard capitalization. Match the exact casing shown in the UI.
 
-- **Warp** (not "Warp Terminal" unless specifically distinguishing)
+- **Warp Terminal** for the terminal experience; **Warp** for the overall offering
 - **agent** / **agents** (lowercase) - the generic concept, covering any agent on any surface. See [Capitalizing "agent"](#capitalizing-agent) for the full rule.
 - **Agent Mode** (not "agent mode" or "Agent-mode")
 - **Terminal and Agent modes** - The two distinct modes in Warp: terminal mode (for shell commands) and Agent Mode (for multi-turn agent conversations). Use "Terminal and Agent modes" on first reference; use "terminal mode" or "Agent Mode" individually in subsequent references. Do not use "agent modality" or "Agent Modality" — this was an internal name that is not user-facing.
 - **Cloud Agents** (capitalized as a product section/feature name; lowercase "cloud agents" in most contexts)
 - **Warp Drive** - Shared workspace for saving and organizing commands, workflows, and environment variables across your team.
 - **Codebase Context** - Warp indexes your Git-tracked codebase to help agents understand your code.
-- **Admin Panel** - Team management surface for controlling members, roles, and billing.
+- **Admin Panel** - Administration surface for a team or Enterprise workspace, including members, roles, and billing.
 - **Agent Management Panel** - Interface for viewing and managing running agents (not "agent dashboard" or "agent manager").
 - **Agent Memory** - Persistent, cross-harness memory layer for cloud agents that captures durable facts, decisions, and outcomes across conversations (currently in research preview). Capitalize as a feature name; use lowercase "memory store" for individual stores.
 - **Handoff** - Feature for moving agent work between a local Warp session and the cloud, or continuing a finished cloud run; supports local-to-cloud, cloud-to-cloud, and cloud-to-local. Capitalize as a feature name; lowercase "hand off" only as a verb.
+
+### Team and workspace terminology
+
+Use "team" by default for self-serve customers. Reserve "workspace" and workspace roles for Enterprise, except when matching a literal UI label or explaining an actual billing, permission, or policy scope. A self-serve team has one owner; additional admins depend on the plan and are not Enterprise-only. Adding an admin is not transferring ownership. Follow the [team and workspace glossary](.agents/references/terminology.md#team-and-workspace-terms) for scoped role definitions and literal-interface exceptions.
+
+Keep team and administration guidance scoped to the reader's product: Terminal collaboration, Automation Platform team controls, factory administration, or Enterprise workspace policies. Reuse the shared definitions, but link to the relevant product or setting rather than routing every reader through Terminal. Enterprise owns workspace-wide Admin Panel policy guidance.
 
 ### Capitalizing "agent"
 
@@ -909,16 +915,21 @@ This is the single most drifted term in the docs, so the rule is narrow on purpo
 - **agent** / **agents** - Lowercase everywhere else. This is the generic concept and covers any agent on any surface, including cloud agents and third-party CLI agents.
 - **Proper nouns keep their capital A.** `Agent Mode`, `Agent Profiles`, `Agent Memory`, `Agent Management Panel`, and `Warp Agent CLI` are feature names, not instances of the generic term.
 
-❌ **Avoid "Warp's agent" and "Warp's agents".** This is the ambiguous middle ground and the main source of drift. It reads as neither the proper noun nor the generic term, so it blurs exactly the distinction that matters. Rewrite instead:
+- **Warp's Agents** - Approved plural phrasing when referring to agents in Warp (for example, in overviews or descriptions such as "LLMs for Warp's Agents"), alongside generic "agents".
+- ❌ **Avoid singular "Warp's Agent", "Warp's agent", and "Warp's own agent".** Standardize on **"the Warp Agent"** (or **"The Warp Agent"** at the start of a sentence) for the built-in harness; `style_lint` enforces this with the `warp-agent-phrasing` check. Rewrite instead:
 
-- Referring to the built-in harness → "the Warp Agent"
-- Referring to agents generally → "agents" or "agents in Warp"
-- Referring to the server-side runtime → "the Warp Agent harness"
+  - Referring to the built-in harness → "the Warp Agent"
+  - Referring to agents generally → "agents" or "Warp's Agents"
+  - Referring to the server-side runtime → "the Warp Agent harness"
+
+  Exemptions: approved plurals ("Warp's Agents" / "Warp's agents"), possessive modifiers of other nouns or features ("Warp's Agent Mode", "Warp's Agent Management Panel", "Warp's agent observability", "Warp's agent interface", "Warp's agentic terminal"), and historical changelog entries.
 
 ✅ "The Warp Agent can run commands and edit files." (the built-in harness)
+✅ "Ask the Warp Agent to translate your settings." (standardized singular phrasing)
+✅ "Choose from top LLMs for Warp's Agents." (approved plural phrasing)
 ✅ "Profiles control how agents behave." (generic)
-❌ "Profiles control how Warp's agents behave." (ambiguous)
-❌ "Warp's agent can run commands." (ambiguous)
+❌ "Ask Warp's Agent to translate your settings." (use "the Warp Agent")
+❌ "Warp's agent can run commands." (ambiguous singular)
 
 ### Automation Platform terminology
 
@@ -974,6 +985,7 @@ The platform is not something you address — it runs and coordinates agents, an
 - ❌ "Ozzies" → Use "agents", "instances", or "subagents"
 - ❌ "Deploying an Oz" → Use "Deploying an agent"
 - ❌ "The Oz Agent" → Use "the agent" or "the Warp Agent"
+- ❌ "Warp's Agent" / "Warp's agent" / "Warp's own agent" → Use "the Warp Agent" (singular built-in harness) or "agents" / "Warp's Agents" (plural). Possessive modifiers of other nouns ("Warp's Agent Mode", "Warp's Agent Management Panel", "Warp's agentic terminal") and historical changelog entries are exempt.
 - ❌ "Oz is running" → Use "An agent is running" or "A run is in progress"
 - ❌ "AI agents" → Use "agents" (the "AI" prefix is redundant)
 - ❌ "Ambient Agents" / "ambient agents" → Use "Cloud Agents" / "cloud agents" ("ambient" is no longer a product term)
@@ -993,7 +1005,7 @@ The platform is not something you address — it runs and coordinates agents, an
 
 Sentence-initial capitals are positional, not proper nouns — a heading or sidebar label may begin "Factory agents" for the same reason it would begin "Cloud agents." The rule governs mid-sentence prose. `style_lint` enforces it with the `factory-proper-noun` check.
 
-**Exceptions, quoted as they ship:** **Factory MCP** is the feature's own name (the server registers as `warp-factory`). Verbatim UI strings — "Factory name," "Foreman name," "Factory integrations," "Add your Factory to your team," "Factory running!", and the **Factory definition** sidebar label — retain their displayed spelling. Non-clickable labels remain quoted rather than bold.
+**Exceptions, quoted as they ship:** **Factory Blueprints**, **Factory MCP**, and **Factory Workers** are public feature names (use lowercase "blueprint"/"blueprints" or "worker"/"workers" for individual items once context is clear; the MCP server registers as `warp-factory`). Verbatim UI strings — "Factory name," "Foreman name," "Factory integrations," "Add your Factory to your team," "Factory running!", and the **Factory definition** sidebar label — retain their displayed spelling. Non-clickable labels remain quoted rather than bold.
 
 See `.agents/references/terminology.md` → "Warp Factories terminology" for the full glossary.
 
@@ -1006,7 +1018,7 @@ See `.agents/references/terminology.md` → "Warp Factories terminology" for the
 - **macOS** (not "Mac OS" or "Mac")
 
 ### Billing and credits
-- Qualify plans by product and keep their billing flows separate. Follow [Product-qualified plans](.agents/references/terminology.md#billing-and-credits) for Warp Terminal and local agent subscriptions versus Warp Factories plans.
+- Prefer named tiers such as "the Build plan" or "the Business and Enterprise plans" when the context is clear. Use "Warp Agent plans" and "Warp Factories plans" to establish scope or distinguish the two families, not as a qualifier on every reference. Keep their billing flows separate. Use "Warp Terminal" for the terminal experience and "the Warp Agent" for the built-in agent. Shortening a plan reference does not change local versus cloud eligibility or funding rules. Follow [Product-qualified plans](.agents/references/terminology.md#billing-and-credits) for eligibility and billing terminology.
 - **usage** - the general term for metered inference, Warp-hosted compute, and platform activity. Explain the billing unit where it affects the reader's task, not in every paragraph. Name plans naturally: "Free," "Build," "Max," "Business," and "Enterprise," not "dollar-billed Free" or "self-serve dollar Max."
 - **included usage** / **purchased usage** - distinguish the monthly allowance from additional usage purchases and contract-specific pools.
 - **dollar usage** - a usage balance, not the subscription price or necessarily the amount paid for a purchase.
@@ -1158,7 +1170,7 @@ Apply this pass to new drafts and revisions before delivery:
 3. **Separate instructions**: Split sentences that bundle actions with different purposes, conditions, or places in the product. Check that the actor and next action remain clear in the surrounding paragraph.
 4. **Decisions and completeness**: At each choice, can readers tell which option applies and what to do next? Preserve the context, exceptions, consequences, and next steps needed to complete the task.
 5. **Accuracy and consistency**: Verify product terms, instructions, examples, and expected results against available authoritative sources. Flag uncertain details for verification under the existing verification contract. Check formatting against this guide.
-6. **Repetition**: Read once for repetition. Apply [Cut again](#cut-again) to remove sentences that add no information the reader needs.
+6. **Excess and omission**: Apply [Cut again](#cut-again) to remove repetition and narrow examples to the distinction being taught. Reread the revised passage and surrounding steps for missing actors, actions, decisive context, or expected results. Do not treat fewer words or more numbered steps as proof of clarity.
 7. **Review patterns**: Treat each comment as a possible pattern, not only a line edit. Check the canonical page, related tables, FAQs, procedures, and local-to-cloud guidance for the same problem; update warranted matches without a blanket terminology replacement. Record reusable lessons in this guide or the glossary, rather than in public product prose.
 
 ## Usability validation
