@@ -194,7 +194,7 @@ my production backlog.
 
 ## Test issue triage
 
-Use fresh issues for intake tests. Changing an automation's `worker` field doesn't switch the worker in an existing conversation. For an issue previously handled directly by a triage worker, start a separate foreman conversation with the issue link and make further requests there. Don't rely on label events to switch its worker.
+Use fresh issues for intake tests. Changing an automation's `worker` or `stage` field doesn't switch the worker in an existing conversation. For an issue previously handled directly by a triage worker, start a separate foreman conversation with the issue link and make further requests there. Don't rely on label events to switch its worker.
 
 1. Trigger the automation with a fresh issue or work item that describes a concrete symptom and matches every configured filter.
    * **Creation intake** - Create an issue for GitHub or Linear, or a work item for Azure DevOps. Include any labels required by the filter when creating it.
