@@ -452,6 +452,7 @@ POST /harness-support/commit-snapshot -> internal
 # Runtime support operations are x-internal upstream and absent from the
 # released export at warp-server e5b793f750. Recheck public publication and GA.
 POST /harness-support/publish-pr-media -> internal
+POST /harness-support/media-artifact-links -> internal
 POST /harness-support/screenshot-upload-target -> internal
 POST /harness-support/wait-for-events -> internal
 # Cumulative Claude Code / Codex usage snapshot for the current cloud execution
@@ -491,6 +492,7 @@ POST /factory/{uid}/scorers/{scorer_uid}/backfill/preview -> internal
 # Prototype queries are x-internal upstream and absent from the released
 # export at warp-server e5b793f750. No public API instructions.
 GET /metrics-prototype -> internal
+GET /metrics-prototype/automation-options -> internal
 GET /metrics-prototype/{metric} -> internal
 # Personal factory task inbox (router/handlers/public_api/factory_inbox.go).
 # Sibling of the unreleased `/factory` REST surface; released OpenAPI has no
@@ -556,6 +558,7 @@ POST /factory/{uid}/source/clone-url -> internal
 GET /factory/{uid}/source/link-readiness -> internal
 # Integrating production drift into, and discarding, a warp/code/* working
 # branch behind the factory definition editor.
+GET /factory/{uid}/source/branch -> internal
 POST /factory/{uid}/source/branch/sync -> internal
 DELETE /factory/{uid}/source/branch -> internal
 # Validates factory-as-code source overlays on the pinned tree
@@ -731,6 +734,7 @@ GET /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/trials -> src/content/d
 GET /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/trials/{trial_uid} -> src/content/docs/factories/factory-api.mdx
 POST /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/cancel -> src/content/docs/factories/factory-api.mdx
 POST /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/rescore -> internal
+POST /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/rerun -> internal
 # Name-update operations are x-internal upstream and absent from the released
 # export at warp-server 9b20e42237. Recheck publication by HTTP method as well
 # as path: a published GET does not release the PATCH on the same path.
@@ -759,6 +763,10 @@ POST /factory/{uid}/git-token -> internal
 # warp-server c5bcdce8ef on 2026-11-26. Recheck publication and rollout.
 GET /shared-factory-objects/warp -> internal
 GET /shared-factory-objects/warp/definition -> internal
+# External source folder browsing used during factory setup (listSourceFolders,
+# router/handlers/public_api/source_folders.go). Marked x-internal: true upstream
+# and absent from the released OpenAPI spec at warp-server 2063bdef58.
+GET /source/folders -> internal
 
 # Conversation steering and history routes marked `x-internal: true` upstream
 # (agent_conversation_steering.go, conversation_replay_history.go, agent_webhooks.go,
