@@ -12,7 +12,7 @@ A factory definition is a versioned tree of YAML and Markdown files rooted at `f
 
 Each worker file (`workers/<name>/worker.md`) defines a worker's role, execution settings, and shared instructions. A [blueprint](#blueprint) assigns a worker to a stage by its directory name (`stages.<name>.worker`), and supplies that stage's procedure, inputs, outputs, and gates.
 
-For copyable `workers/` definitions, see the [`blueprint` example](#blueprint) and [example factory definition](#example-factory-definition) on this page. For additional complete definitions using the legacy `agents/` layout and its CI validation script, see [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples).
+For copyable `workers/` definitions, see the [`blueprint` example](#blueprint) and [example factory definition](#example-factory-definition) on this page. For additional complete definitions (both `workers/` and legacy `agents/` layouts) and the CI validation script, see [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples).
 
 ## Where the definition lives
 
@@ -23,7 +23,7 @@ Choose where to host the definition when you create a factory:
 
 Both modes share the file format. You can link a Warp-managed factory to GitHub later. If the definition is already stored in a GitHub, GitLab, or Azure DevOps repository, [create the factory from that definition](/factories/link-existing-definition/).
 
-The definition repository stores configuration, not the execution environment or run data. Configure [execution hosting](/factories/infrastructure-and-security/#choose-an-execution-host) and [run-data storage](/factories/self-hosting/data-storage/) separately.
+The definition repository stores configuration, not the execution environment or run data. Configure [execution hosting](/factories/security/#choose-an-execution-host) and [run-data storage](/factories/self-hosting/data-storage/) separately.
 
 Work items, runs, and metrics live in the web app, not in the definition.
 
@@ -74,7 +74,7 @@ webhooks/
 
 `self-improvement/agent.md` keeps the filename `agent.md` even in `workers/` trees.
 
-See the [example factory definition](#example-factory-definition) for a copyable `workers/` setup, or browse legacy `agents/` examples such as [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/single-repo-quickstart) and [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/sdlc-issue-to-pr).
+See the [example factory definition](#example-factory-definition) or [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) for a copyable `workers/` setup, or browse legacy `agents/` examples such as [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart).
 
 ### Worker and agent field names
 
@@ -107,25 +107,25 @@ The `warp/factory-config` check validates definition changes against your team a
 
 ### Validate locally or in CI
 
-For `workers/` definitions, validate the complete tree by [opening a pull request](#pull-request-checks), saving changes in a Warp-managed factory, or calling [Factory MCP's `validate_factory_files` tool](/factories/factory-mcp/).
-
-For legacy `agents/` definitions, the [`warp-factory-examples`](https://github.com/warpdotdev/warp-factory-examples) repository includes [`validate_factory_files.py`](https://github.com/warpdotdev/warp-factory-examples/blob/main/scripts/validate_factory_files.py). Clone the repository, then run the script from the repository directory, passing the path to your factory definition's root directory. You'll need Python 3 and internet access to reach Warp's validation service. You don't need to log in to Warp or create a factory first.
+The [`warp-factory-examples`](https://github.com/warpdotdev/warp-factory-examples) repository includes [`validate_factory_files.py`](https://github.com/warpdotdev/warp-factory-examples/blob/main/scripts/validate_factory_files.py). Clone the repository, then run the script from the repository directory, passing the path to your factory definition's root directory. You'll need Python 3 and internet access to reach Warp's validation service. You don't need to log in to Warp or create a factory first.
 
 ```bash
 python3 scripts/validate_factory_files.py FACTORY_ROOT
 ```
 
-Replace `FACTORY_ROOT` with the directory containing `factory.yaml`. The script submits `factory.yaml`, `agents/<name>/agent.md`, automation, runner, and scorer files to Warp's validation service and reports errors by file and line. It skips `workers/` files without diagnostics, and doesn't submit routers, benchmarks, webhooks, or skills.
+Replace `FACTORY_ROOT` with the directory containing `factory.yaml`. The script submits factory, worker or agent, automation, runner, scorer, benchmark suite and task, webhook, and skill reference files to Warp's validation service. It reports errors by file and line when available. It doesn't submit router files, self-improvement files, or skill contents.
 
-A pass doesn't confirm runner references or team-dependent resources such as secrets and environments. Use the [factory pull request checks](#pull-request-checks) and validation when the definition is applied for the remaining checks.
+Exit `0` means validation passed, `1` means diagnostics were found, and `2` means the definition wasn't validated. Use `--json` for machine-readable results, including deferred name resolutions.
 
-For a CI job built on the script for `agents/` definitions, see the example repository's [validation workflow](https://github.com/warpdotdev/warp-factory-examples/blob/main/.github/workflows/validate.yml).
+A pass doesn't confirm runner references or team-dependent resources such as secrets and environments. Provider-name aliases can require resolution when you apply the definition. Use the [factory pull request checks](#pull-request-checks) and validation when the definition is applied for the remaining checks.
+
+For a CI job built on the script, see the example repository's [validation workflow](https://github.com/warpdotdev/warp-factory-examples/blob/main/.github/workflows/validate.yml).
 
 ### Validate with a coding agent
 
 * **Factory MCP** - Connect any coding agent (including the Warp Agent) to [Factory MCP](/factories/factory-mcp/) and use `validate_factory_files` for complete-tree validation of `workers/` and `agents/` definitions.
 * **Warp Agent (`factory-files` skill)** - For legacy `agents/` definitions, ask the Warp Agent to change or check the definition before opening a pull request. Its bundled validator script currently collects only `agents/` files.
-* **Other agents** - For legacy `agents/` definitions, have the agent run the [validator script](#validate-locally-or-in-ci).
+* **Other agents** - Have the agent run the [validator script](#validate-locally-or-in-ci).
 
 ## JSON Schema
 
@@ -654,7 +654,7 @@ The `oz` harness supplies its own credentials and rejects `auth` and `reasoningL
 
 Pi requires `model` in `provider/model` form. A managed secret or team default must match the model's provider. For credentials configured on your self-hosted worker, use `auth.source: workerEnvironment`. See [Configuring the Pi harness](/factories/harnesses/pi/).
 
-For per-agent harnesses and managed-secret authentication, see [`multi-harness`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/multi-harness). To use the dashboard instead, see [configuring a third-party harness](/factories/factory-agents/configuration/#configuring-a-third-party-harness).
+For per-agent harnesses and managed-secret authentication, see [`multi-harness`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/multi-harness). To use the dashboard instead, see [configuring a third-party harness](/factories/factory-agents/configuration/#configuring-a-third-party-harness).
 
 <span id="agentdefaultsworkerhost" />
 
@@ -849,7 +849,7 @@ The `harness` object uses the same sparse override as an agent. Automation-level
 ## `runners/<name>.yaml`
 
 **Optional resource.**
-Runner files define compute. Agents and automations select a file by name with `runner`. See [cloud agent runners](/factories/runners/) for runtime behavior and [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/sdlc-issue-to-pr) for Linux and macOS examples.
+Runner files define compute. Agents and automations select a file by name with `runner`. See [cloud agent runners](/factories/runners/) for runtime behavior and [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) for Linux and macOS examples.
 
 ```yaml title="runners/linux-build.yaml"
 description: Linux runner for payments builds and tests
@@ -1226,7 +1226,7 @@ include:
 
 This definition includes one repository, a foreman and reviewer under `workers/`, an automation triggered by a GitHub label, and a Linux runner. Replace `PAYMENTS_ENVIRONMENT_ID` and `SENTRY_MCP_SERVER_ID` with existing environment and MCP server IDs. Create a managed secret named `SENTRY_AUTH_TOKEN`, or replace that name with an existing secret.
 
-For additional complete definitions using the legacy `agents/` layout, see [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples).
+For additional complete definitions, see [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples).
 
 ```yaml title="factory.yaml"
 schemaVersion: v1alpha1
@@ -1310,11 +1310,11 @@ workerDefaults:
   workerHost: SELF_HOSTED_WORKER_ID
 ```
 
-Replace `SELF_HOSTED_WORKER_ID` with the worker's ID and pair it with a runner whose `platform` matches the worker. See the [Self-hosting quickstart](/factories/self-hosting/quickstart/) or copy [`self-hosted-worker`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/self-hosted-worker).
+Replace `SELF_HOSTED_WORKER_ID` with the worker's ID and pair it with a runner whose `platform` matches the worker. See the [Self-hosting quickstart](/factories/self-hosting/quickstart/) or copy [`self-hosted-worker`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/self-hosted-worker).
 
 ## Related pages
 
 * [Factory MCP for coding agents](/factories/factory-mcp/) - Read schemas and validate definitions through an agent
 * [Factory-definition pull request checks](/factories/integrations/github/#factory-definition-pull-request-checks) - Review validation results and protect merges
 * [Factory dashboard](/factories/factory-dashboard/#edit-definitions-in-the-factory-definition-tab) - Edit a Warp-managed definition
-* [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples) - Copy legacy `agents/` definitions and validation workflows
+* [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples) - Copy complete factory definitions and validation workflows

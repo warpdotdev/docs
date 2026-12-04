@@ -207,6 +207,7 @@ export default defineConfig({
 					// Agents discover the endpoint from the top `description` block
 					// (`GET https://docs.warp.dev/retrieve/?q=<question>`).
 					optionalLinks: [
+						{ label: 'Warp Platform API reference', url: 'https://docs.warp.dev/api/' },
 						{
 							label: 'Warp Platform API (OpenAPI spec, YAML)',
 							url: 'https://docs.warp.dev/openapi.yaml',
