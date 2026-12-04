@@ -115,7 +115,7 @@ for (const [name, text] of [
 
 for (const [name, text] of [
 	['punctuation', entry.requiredOpening.replace('.', '!')],
-	['apostrophe form', entry.requiredOpening.replace("'", '’')],
+	['apostrophe form', entry.requiredOpening.replaceAll("'", '’')],
 ]) {
 	test(`requires deliberate coordination for a change in ${name}`, (t) => {
 		const repo = fixture(t);
