@@ -11,9 +11,7 @@ MCP servers extend Warp's [local agents](/agents/local-agents/interacting-with-a
 
 MCP is an open source protocol. Check out the official [MCP documentation](https://modelcontextprotocol.io/introduction) for more detailed information on how this protocol is engineered.
 
-:::note
-This page covers MCP servers for local agents in the Warp app. For help choosing between local, cloud, and shared MCP workflows, see [Connect developer tools to agents with MCP workflows](/guides/external-tools/using-mcp-servers-with-warp/). If you're using cloud agents, see [Connecting MCP servers to agents](/factories/mcp/).
-:::
+Configure MCP servers for local agents in the Warp app. For help choosing between local, cloud, and shared MCP workflows, see [Connect developer tools to agents with MCP workflows](/guides/external-tools/using-mcp-servers-with-warp/). If you're using cloud agents, see [Connecting MCP servers to agents](/factories/mcp/).
 
 ### How to access MCP Server settings
 
@@ -46,9 +44,7 @@ MCP server types you can add:
     <figcaption>Adding a CLI MCP Server (Command).</figcaption>
     </figure>
 
-    :::note
     Always set `working_directory` explicitly when your MCP server command or args include relative paths. This ensures consistent and predictable behavior across machines and sessions.
-    :::
 
     **CLI Server (Command) MCP Configuration Properties**
 
@@ -159,9 +155,7 @@ MCP config files can start local commands and send data to external tools. Warp 
 * **Config edits require approval** - Warp prevents edits to MCP config files unless you explicitly approve the change. This keeps an agent or automation from silently adding a server that can run commands or access data.
 * **Project-scoped servers never auto-spawn** - Warp detects project-scoped MCP config files in cloned repos, but requires you to start each server manually. This prevents a cloned repo from automatically starting an MCP server that runs arbitrary local commands.
 
-:::note
 File-based servers that require OAuth show an authentication modal on their first spawn. Credentials are saved for future spawns, the same as manually configured MCP servers.
-:::
 
 ### Managing MCP servers
 
@@ -202,9 +196,7 @@ If you choose to share your MCP server logs with anybody, **make sure to remove 
 Many SSE based MCP servers will state that your URL should be treated like a password, and can be used with no additional authentication.
 :::
 
-:::note
 Tip: We've noticed that some models often work better with MCP servers than others. If you're having trouble calling or using an MCP server, try using a different model.
-:::
 
 #### Debugging MCP authentication issues
 
@@ -387,9 +379,7 @@ Below are examples for popular Model Context Protocol (MCP) servers.
     2. Warp will open a browser window to authenticate with Figma.
     3. After approving access, credentials are stored securely on your device.
 
-    :::note
     Note: A Figma account with [Dev Mode](https://www.figma.com/dev-mode/) enabled is required.
-    :::
 
     ```json
     {

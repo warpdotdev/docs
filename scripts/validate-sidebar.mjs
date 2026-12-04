@@ -1,0 +1,256 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseHTML } from 'linkedom';
+
+const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const output = resolve(repo, process.argv[2] ?? '.vercel/output/static');
+
+function documentAt(route) {
+	return parseHTML(readFileSync(join(output, route, 'index.html'), 'utf8')).document;
+}
+
+const entries = ['', 'agents', 'factories', 'platform/overview', 'changelog/2026',
+	'support-and-community', 'enterprise', 'guides'];
+let groups = 0;
+const listedRoutes = new Map();
+for (const route of entries) {
+	const document = documentAt(route);
+	const sidebar = document.querySelector('.sidebar-pane');
+	assert.ok(sidebar, `missing sidebar: /${route}`);
+	const topic = document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href');
+	for (const link of sidebar.querySelectorAll('sl-sidebar-state-persist a[href]')) {
+		const href = link.getAttribute('href');
+		if (!href.startsWith('/') || href.startsWith('//')) continue;
+		const path = href.split(/[?#]/)[0].replace(/^\/|\/$/g, '');
+		// The Scalar API reference has its own shell, not a Starlight sidebar.
+		if (path === 'api') continue;
+		if (!listedRoutes.has(path)) listedRoutes.set(path, topic);
+	}
+	for (const group of sidebar.querySelectorAll('details')) {
+		const nested = Boolean(group.parentElement.closest('details'));
+		const active = Boolean(group.querySelector('a[aria-current="page"]'));
+		assert.equal(group.hasAttribute('open'), !nested || active,
+			`wrong expansion state on /${route}: ${group.querySelector('summary')?.textContent.trim()}`);
+		groups++;
+	}
+}
+
+for (const [route, topic] of listedRoutes) {
+	const document = documentAt(route);
+	const sidebar = document.querySelector('.sidebar-pane');
+	assert.equal(document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'),
+		topic, `wrong owning topic: /${route}`);
+	const active = sidebar?.querySelector('a[aria-current="page"]');
+	assert.ok(active, `listed page missing current sidebar link: /${route}`);
+	assert.equal(active.getAttribute('href').replace(/^\/|\/$/g, ''), route,
+		`wrong highlighted page: /${route}`);
+	for (let group = active.closest('details'); group; group = group.parentElement.closest('details')) {
+		assert.ok(group.hasAttribute('open'), `active ancestor closed: /${route}`);
+	}
+}
+
+const factories = documentAt('factories');
+function groupNamed(document, label) {
+	return [...document.querySelectorAll('.sidebar-pane details')]
+		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === label);
+}
+const configurationGroup = groupNamed(factories, 'Factory configuration');
+const infrastructureGroup = groupNamed(factories, 'Infrastructure');
+const hostingGroup = groupNamed(factories, 'Hosting');
+assert.ok(infrastructureGroup?.hasAttribute('open'), 'Infrastructure must be expanded on entry');
+assert.equal(infrastructureGroup.parentElement.closest('details'), null, 'Infrastructure must be first-level');
+assert.ok(!hostingGroup.hasAttribute('open'), 'Hosting must be collapsed on entry');
+assert.equal(hostingGroup.parentElement.closest('details'), infrastructureGroup);
+for (const route of ['infrastructure', 'security', 'zero-data-retention']) {
+	const links = factories.querySelectorAll(`.sidebar-pane sl-sidebar-state-persist a[href="/factories/${route}/"]`);
+	assert.equal(links.length, 1, `duplicate infrastructure entry: ${route}`);
+	assert.equal(links[0].closest('details'), infrastructureGroup, `security discovery hidden: ${route}`);
+}
+for (const route of ['warp-hosting', 'runners', 'self-hosting/security-and-networking']) {
+	const links = factories.querySelectorAll(`.sidebar-pane sl-sidebar-state-persist a[href="/factories/${route}/"]`);
+	assert.equal(links.length, 1, `duplicate hosting entry: ${route}`);
+	assert.equal(links[0].closest('details'), hostingGroup, `wrong hosting owner: ${route}`);
+}
+assert.equal(groupNamed(factories, 'Environments').parentElement.closest('details'), hostingGroup);
+assert.equal(groupNamed(factories, 'Managed self-hosting').parentElement.closest('details'), hostingGroup);
+assert.equal(groupNamed(factories, 'Secrets').parentElement.closest('details'), infrastructureGroup);
+assert.equal(factories.querySelector('.sidebar-pane a[href="/factories/mcp/"]').closest('details'),
+	configurationGroup, 'MCP belongs with factory configuration');
+const definitionGroup = groupNamed(factories, 'Definition as code');
+assert.ok(definitionGroup, 'missing Definition as code group');
+assert.ok(!definitionGroup.hasAttribute('open'), 'Definition as code must default to collapsed');
+assert.equal(definitionGroup.parentElement.closest('details'), configurationGroup);
+assert.equal(definitionGroup.querySelector('a[href]')?.getAttribute('href'), '/factories/factory-as-code/');
+assert.equal(factories.querySelector('.sidebar-pane a[href="/factories/link-existing-definition/"]')
+	.closest('details'), definitionGroup, 'existing-definition setup belongs under Definition as code');
+for (const route of ['factories/factory-as-code', 'factories/link-existing-definition']) {
+	assert.ok(groupNamed(documentAt(route), 'Definition as code').hasAttribute('open'),
+		`active definition ancestor closed: ${route}`);
+}
+const managedGroup = groupNamed(factories, 'Managed self-hosting');
+assert.equal(managedGroup.closest('li').nextElementSibling?.querySelector(':scope > a')?.getAttribute('href'),
+	'/factories/self-hosting/security-and-networking/', 'Security and networking must follow Managed self-hosting');
+const sectionLabels = [...factories.querySelectorAll('.sidebar-pane sl-sidebar-state-persist > ul > li > details > summary')]
+	.map((summary) => summary.textContent.trim());
+assert.ok(sectionLabels.indexOf('Integrations') >= 0);
+assert.ok(sectionLabels.indexOf('Integrations') < sectionLabels.indexOf('Measure & improve'),
+	'Integrations must precede Measure & improve');
+const automation = [...factories.querySelectorAll('.sidebar-pane details')]
+	.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Automations');
+assert.ok(automation?.querySelector('a[href="/factories/automations/"]'));
+assert.ok(automation?.querySelector('a[href="/factories/automation-triggers/"]'));
+assert.ok(!automation.hasAttribute('open'));
+for (const route of ['factories/automations', 'factories/automation-triggers']) {
+	const activeGroup = [...documentAt(route).querySelectorAll('.sidebar-pane details')]
+		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Automations');
+	assert.ok(activeGroup?.hasAttribute('open'), `active automation ancestor closed: ${route}`);
+}
+
+for (const route of ['factories/developer-tools', 'factories/api-and-sdk']) {
+	const body = documentAt(route).querySelector('main .sl-markdown-content');
+	for (const sdk of ['python', 'typescript']) {
+		assert.ok([...body.querySelectorAll('a[href]')].some((link) =>
+			link.textContent.toLowerCase().includes(`${sdk} sdk`)), `missing ${sdk} SDK link: ${route}`);
+	}
+}
+assert.ok(documentAt('factories/developer-tools').querySelector(
+	'main a[href="/factories/api-and-sdk/demo-sentry-monitoring-with-sdk/"]'));
+assert.ok(documentAt('factories/api-and-sdk/demo-sentry-monitoring-with-sdk').querySelector('h1'));
+const hiddenTerminal = [
+	'terminal/blocks', 'terminal/entry', 'terminal/command-completions',
+	'terminal/windows', 'terminal/sessions', 'terminal/appearance',
+	'terminal/more-features', 'terminal/warpify', 'terminal/sessions/launch-configurations',
+];
+for (const route of hiddenTerminal) {
+	const document = documentAt(route);
+	assert.ok(document.querySelector('h1'), `retained page missing: ${route}`);
+	assert.equal(document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'), '/',
+		`retained page left Terminal topic: ${route}`);
+	assert.ok(!document.querySelector(`.sidebar-pane a[href="/${route}/"]`),
+		`hidden page still in sidebar: ${route}`);
+	assert.ok(readFileSync(join(output, `${route}.md`), 'utf8').includes('# '), `missing Markdown: ${route}`);
+}
+const migrationHub = documentAt('getting-started/migrate-to-warp');
+const migrationRoutes = ['claude-code', 'cursor', 'ghostty', 'iterm2', 'macos-terminal',
+	'vs-code-terminal', 'windows-terminal']
+	.map((name) => `getting-started/migrate-to-warp/migrate-to-warp-from-${name}`);
+function migrationGroup(document) {
+	return [...document.querySelectorAll('.sidebar-pane details')]
+		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Migrate to Warp');
+}
+const collapsedMigration = migrationGroup(documentAt(''));
+assert.ok(collapsedMigration, 'missing migration subgroup');
+assert.ok(!collapsedMigration.hasAttribute('open'), 'migration subgroup must default to collapsed');
+assert.equal(collapsedMigration.querySelectorAll('a[href]').length, migrationRoutes.length + 1);
+assert.equal(collapsedMigration.querySelector('a[href]')?.getAttribute('href'),
+	'/getting-started/migrate-to-warp/');
+for (const route of ['getting-started/migrate-to-warp', ...migrationRoutes]) {
+	const document = documentAt(route);
+	assert.ok(document.querySelector('h1'), `migration page missing: ${route}`);
+	assert.equal(document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'), '/',
+		`migration page left Terminal topic: ${route}`);
+	const group = migrationGroup(document);
+	assert.ok(group?.hasAttribute('open'), `active migration subgroup closed: ${route}`);
+	assert.ok(group.querySelector(`a[href="/${route}/"][aria-current="page"]`),
+		`active migration guide missing: ${route}`);
+	assert.ok(readFileSync(join(output, `${route}.md`), 'utf8').includes('# '),
+		`missing migration Markdown: ${route}`);
+}
+for (const route of migrationRoutes) {
+	assert.ok(migrationHub.querySelector(`main a[href="/${route}/"]`), `migration hub lost ${route}`);
+}
+for (const route of ['terminal/entry/command-history', 'terminal/blocks/find',
+	'terminal/appearance/pane-dimming', 'terminal/more-features/audible-bell']) {
+	const sidebar = documentAt(route).querySelector('.sidebar-pane');
+	const link = sidebar.querySelector(`a[href="/${route}/"]`);
+	assert.ok(link, `grouped feature missing: ${route}`);
+	for (let group = link.closest('details'); group; group = group.parentElement.closest('details')) {
+		assert.ok(group.hasAttribute('open'), `active Terminal ancestor closed: ${route}`);
+	}
+}
+const platform = documentAt('platform/overview');
+const intake = [...platform.querySelectorAll('.sidebar-pane details')]
+	.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Triggers & integrations');
+assert.equal(intake.querySelector(':scope > ul > li > a')?.getAttribute('href'), '/platform/integrations/');
+assert.equal(intake.querySelectorAll('a[href="/platform/integrations/"]').length, 1);
+assert.ok(!platform.querySelector('.sidebar-pane a[href="/platform/triggers/"]'));
+for (const name of ['azure-devops', 'bitbucket', 'gitlab']) {
+	const link = platform.querySelector(`.sidebar-pane a[href="/platform/integrations/${name}/"]`);
+	assert.equal(link.closest('details').querySelector(':scope > summary').textContent.trim(), 'Code forges');
+}
+const hub = documentAt('platform/integrations');
+assert.ok(hub.getElementById('available-trigger-types'), 'lost trigger overview fragment');
+assert.ok(hub.getElementById('get-started'), 'lost integrations overview fragment');
+for (const route of ['platform/triggers/scheduled-agents', 'platform/triggers/scheduled-agents-quickstart',
+	'platform/integrations/github', 'platform/integrations/github-actions']) {
+	assert.ok(hub.querySelector(`main a[href="/${route}/"]`), `hub lost ${route}`);
+	assert.ok(documentAt(route).querySelector('h1'), `lost setup/reference page: ${route}`);
+}
+const { redirects } = JSON.parse(readFileSync(join(repo, 'vercel.json'), 'utf8'));
+for (const [source, destination] of [
+	['/platform/triggers(/?)', '/platform/integrations/'],
+	['/platform/triggers.md', '/platform/integrations.md'],
+]) {
+	const matches = redirects.filter((rule) => rule.source === source);
+	assert.equal(matches.length, 1, `missing or duplicate redirect: ${source}`);
+	assert.equal(matches[0].destination, destination);
+	assert.equal(matches[0].statusCode, 308);
+}
+const security = documentAt('factories/security');
+assert.equal(security.querySelector('h1').textContent.trim(), 'Factory security');
+assert.ok(security.querySelector('.sidebar-pane a[href="/factories/security/"]'));
+assert.equal(security.querySelector('link[rel="canonical"]')?.getAttribute('href'),
+	'https://docs.warp.dev/factories/security/');
+assert.ok(!existsSync(join(output, 'factories/infrastructure-and-security/index.html')));
+assert.ok(!existsSync(join(output, 'factories/infrastructure-and-security.md')));
+assert.ok(readFileSync(join(output, 'factories/security.md'), 'utf8').includes('# Factory security'));
+for (const [source, destination] of [
+	['/factories/infrastructure-and-security(/?)', '/factories/security/'],
+	['/factories/infrastructure-and-security.md', '/factories/security.md'],
+]) {
+	const matches = redirects.filter((rule) => rule.source === source);
+	assert.equal(matches.length, 1, `missing or duplicate security redirect: ${source}`);
+	assert.equal(matches[0].destination, destination);
+	assert.equal(matches[0].statusCode, 308);
+	assert.ok(!destination.includes('#'), 'security redirect must preserve the incoming fragment');
+}
+assert.ok(!redirects.some((rule) => rule.destination.includes('/factories/infrastructure-and-security')),
+	'legacy security redirect chain');
+const selfHosted = documentAt('factories/self-hosting/security-and-networking');
+assert.equal(selfHosted.querySelector('h1').textContent.trim(), 'Security and networking');
+assert.equal(security.querySelector('.sidebar-pane a[href="/factories/self-hosting/security-and-networking/"]')
+	?.textContent.trim(), 'Security and networking');
+assert.ok(security.querySelector('main a[href="/factories/self-hosting/security-and-networking/"]'));
+assert.ok(selfHosted.querySelector('main a[href="/factories/security/"]'));
+for (const id of ['control-plane-and-execution-plane', 'network-controls', 'runners',
+	'choose-an-execution-host', 'managed-self-hosting-structures', 'choose-inference-independently',
+	'inference-options-for-factory-runs', 'zero-data-retention-zdr-for-factory-inference',
+	'provider-retention', 'choose-inference-covered-by-provider-zdr', 'understand-collection-and-storage',
+	'configure-your-factory', 'networking-for-byo-inference-endpoints', 'credential-boundaries',
+	'factory-roles-and-permissions', 'metering', 'deployment-checklist', 'related-pages']) {
+	assert.ok(security.getElementById(id), `lost original security fragment: ${id}`);
+}
+const infrastructure = documentAt('factories/infrastructure');
+for (const id of ['choose-an-execution-model', 'warp-hosted-execution', 'what-it-looks-like',
+	'send-work-to-a-factory', 'managed-self-hosting', 'related-pages']) {
+	assert.ok(infrastructure.getElementById(id), `lost deployment fragment: ${id}`);
+}
+assert.ok(infrastructure.querySelector('main img[src*="cloud-agents-infra"]'), 'lost hosted diagram');
+assert.ok(security.querySelector('main a[href="/factories/infrastructure/"]'));
+assert.ok(infrastructure.querySelector('main a[href="/factories/security/"]'));
+for (const prefix of ['/factories', '/platform', '/agent-platform/platform', '/agent-platform/cloud-agents']) {
+	for (const [suffix, destination] of [
+		['(/?)', '/factories/infrastructure/'], ['.md', '/factories/infrastructure.md'],
+	]) {
+		const source = `${prefix}/deployment-patterns${suffix}`;
+		const matches = redirects.filter((rule) => rule.source === source);
+		assert.equal(matches.length, 1, `missing or duplicate deployment redirect: ${source}`);
+		assert.equal(matches[0].destination, destination);
+		assert.equal(matches[0].statusCode, 308);
+	}
+}
+assert.ok(!redirects.some((rule) => rule.destination.replace(/\/$/, '') === '/factories/deployment-patterns'),
+	'legacy deployment redirect chain');
+console.log(`Sidebar OK: ${entries.length} tabs, ${groups} groups, ${listedRoutes.size} active paths, ${hiddenTerminal.length} retained Terminal URLs, security fragments, and deployment redirects.`);

@@ -184,6 +184,9 @@ jobs:
       - name: Validate agent documentation outputs
         run: npm run test:agent-doc-outputs
 
+      - name: Validate tab panels stay in static HTML
+        run: npm run test:tab-panels-ssr
+
       - name: Validate page title order
         run: npm run test:page-title-order
 

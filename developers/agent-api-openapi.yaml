@@ -6268,6 +6268,164 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /webhook-deliveries/events:
+    get:
+      operationId: listWebhookDeliveryEvents
+      tags:
+        - factory
+      summary: List webhook delivery events
+      description: |
+        Returns webhook deliveries that started a run (new_run) or added input to
+        an existing run (follow_up) in the selected team and its workspace. Each
+        outcome is a separate event. Results are ordered by occurred_at, newest first.
+
+        All query parameters are optional. Only factory_uid can be repeated.
+        Filters are combined with AND. A request without filters includes events
+        with no recorded item. The maximum time window is 31 days.
+
+        For example, to find runs started by GitHub activity on pull request 12:
+        `?event_type=new_run&provider=github&item_type=pull_request&container_id=123&item_ref=12`.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/TeamUidHeaderParam'
+        - name: factory_uid
+          in: query
+          description: 'Repeat to match any listed factory. If omitted, team members see all matching events, including events with no factory. Eligible service accounts see only their bound factory.'
+          style: form
+          explode: true
+          schema:
+            type: array
+            maxItems: 100
+            items:
+              type: string
+              minLength: 1
+        - name: automation_id
+          in: query
+          description: Match the automation ID exactly.
+          schema:
+            type: string
+            format: uuid
+        - name: start_date
+          in: query
+          description: 'Inclusive lower bound on occurred_at, in RFC3339 with a time zone. Defaults to seven days before end_date.'
+          schema:
+            type: string
+            format: date-time
+        - name: end_date
+          in: query
+          description: 'Exclusive upper bound on occurred_at, in RFC3339 with a time zone. Defaults to now.'
+          schema:
+            type: string
+            format: date-time
+        - name: event_type
+          in: query
+          description: Select a delivery event type. Omit to list all supported types.
+          schema:
+            $ref: '#/components/schemas/WebhookDeliveryEventType'
+        - name: provider
+          in: query
+          description: Select one webhook provider.
+          schema:
+            $ref: '#/components/schemas/WebhookDeliveryProvider'
+        - name: item_type
+          in: query
+          description: |
+            Kind of primary item. Omit provider to match this type across providers.
+            GitHub supports pull_request, issue, and commit; GitLab supports merge_request
+            and commit; Azure DevOps supports pull_request and work_item. Linear and Jira
+            support issue. Slack and Teams support thread. Custom webhooks have no item type.
+          schema:
+            $ref: '#/components/schemas/WebhookDeliveryItemType'
+        - name: item_ref
+          in: query
+          description: |
+            Requires both provider and item_type. For a GitHub issue or pull request,
+            use its number (for example, `12`) and set container_id to the repository ID.
+            For a Linear or Jira issue, use its key (for example, `ENG-123`).
+            No other provider or item type supports item_ref. For GitLab, filter by
+            project ID using container_id; for Azure DevOps, use the repository ID.
+          schema:
+            type: string
+        - name: container_id
+          in: query
+          description: 'Match the recorded container.id exactly. Requires provider. This is a repository ID for GitHub or Azure DevOps, a project ID for GitLab or Jira, a team ID for Linear, a channel ID for Slack or Teams, or a webhook ID for a custom webhook.'
+          schema:
+            type: string
+        - name: limit
+          in: query
+          description: Maximum events per page.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - name: cursor
+          in: query
+          description: Opaque next_cursor from the previous page. Repeat the same filters.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A page of matching delivery events. No matches returns an empty data array.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListWebhookDeliveryEventsResponse'
+        '400':
+          description: 'Invalid filters, time window, or cursor.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Factory access or the selected team is not authorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                properties:
+                  error:
+                    type: string
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: The requested factory does not exist or its tasks are not accessible.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: The caller has reached the webhook delivery events rate limit.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying.
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: A required dependency is unavailable or the request could not be completed.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
 components:
   securitySchemes:
     firebaseIDToken:
@@ -10252,9 +10410,12 @@ components:
           type:
             - string
             - 'null'
+          deprecated: true
           description: |
-            Optional runner UID, constrained to the Factory's existing runner
-            roster. Omitted or empty uses the agent's or environment's default.
+            Deprecated. Configure the runner in the Factory definition instead;
+            use an alternate factory_branch to compare runner configurations.
+            Still supported for compatibility. The runner must belong to this
+            Factory. Omitted or empty uses the agent's or environment's default.
         harness_auth_secret_name:
           type:
             - string
@@ -12341,6 +12502,10 @@ components:
         - owner
         - repo
       properties:
+        id:
+          type: string
+          readOnly: true
+          description: 'Provider repository ID, when recorded.'
         owner:
           type: string
           description: Repository owner (or full namespace for GitLab).
@@ -15090,6 +15255,7 @@ components:
         - run_id
         - title
         - stage
+        - blueprint_stage
         - created_at
         - updated_at
       properties:
@@ -15141,7 +15307,20 @@ components:
             - 'null'
           description: Optional description of the task.
         stage:
-          $ref: '#/components/schemas/FactoryTaskStage'
+          allOf:
+            - $ref: '#/components/schemas/FactoryTaskStage'
+          deprecated: true
+          description: |
+            Legacy task lifecycle stage that does not track Blueprint progress.
+            Use blueprint_stage instead.
+        blueprint_stage:
+          type:
+            - string
+            - 'null'
+          description: |
+            The task's current stage in its Blueprint (for example, work/implement).
+            Null if the task has no Blueprint, routing is unavailable, or the
+            Blueprint has not started or has completed.
         created_at:
           type: string
           format: date-time
@@ -15280,6 +15459,110 @@ components:
           description: |
             Optional URL of the ticket named by ticket_ref. Stamped onto
             the run as ticket_url metadata when given.
+    ListWebhookDeliveryEventsResponse:
+      type: object
+      required:
+        - data
+        - page_info
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/WebhookDeliveryEvent'
+        page_info:
+          $ref: '#/components/schemas/PageInfo'
+    WebhookDeliveryProvider:
+      type: string
+      enum:
+        - github
+        - gitlab
+        - azure_devops
+        - linear
+        - jira
+        - slack
+        - teams
+        - webhook
+    WebhookDeliveryItemType:
+      type: string
+      enum:
+        - pull_request
+        - issue
+        - merge_request
+        - work_item
+        - commit
+        - thread
+    WebhookDeliveryEventType:
+      type: string
+      enum:
+        - new_run
+        - follow_up
+    WebhookDeliveryEvent:
+      type: object
+      required:
+        - event_type
+        - occurred_at
+        - delivery_id
+        - task_id
+        - source_type
+      properties:
+        event_type:
+          $ref: '#/components/schemas/WebhookDeliveryEventType'
+        occurred_at:
+          type: string
+          format: date-time
+          description: UTC time of the webhook delivery event.
+        delivery_id:
+          type: string
+        task_id:
+          type: string
+          description: ID of the run that the delivery started or continued.
+        factory_uid:
+          type: string
+        automation_id:
+          type: string
+        automation_name:
+          type: string
+          description: 'Current readable name of the automation, when it is still available.'
+        actor_name:
+          type: string
+          description: Readable actor recorded on the run's triggering source. Omitted when unavailable.
+        provider_action:
+          type: string
+          description: 'The provider''s recorded action for this delivery, when available.'
+        provider:
+          $ref: '#/components/schemas/WebhookDeliveryProvider'
+        source_type:
+          type: string
+          description: 'Recorded source type, including sources without a known provider mapping.'
+        provider_event_type:
+          type: string
+          description: 'The provider''s event name, when recorded.'
+        container:
+          $ref: '#/components/schemas/WebhookDeliveryEntity'
+        item:
+          $ref: '#/components/schemas/WebhookDeliveryItem'
+        object:
+          $ref: '#/components/schemas/WebhookDeliveryEntity'
+    WebhookDeliveryEntity:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+        id:
+          type: string
+    WebhookDeliveryItem:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+        id:
+          type: string
+        ref:
+          type: string
     ClaudeHarnessUsagePayload:
       type: object
       additionalProperties: false

@@ -25,7 +25,7 @@ For a new shared Jira connection, involve your Warp team owner or admin on self-
 
 If the Warp admin needs someone else to approve Jira access, the Warp admin chooses **Someone else** during setup and emails the request or copies the approval link to a Jira site admin. The link expires after seven days. The requesting Warp admin can resend or revoke it while the request is pending.
 
-3. **Connect Jira to the factory.** In the factory dashboard, open **Settings** > **Integrations**, connect **Jira**, select the projects this factory works with, then click **Enable**. If you connected Jira while creating the factory, select the projects before finishing setup. Each factory opts in separately even though the Jira site is connected to the workspace.
+3. **Connect Jira to the factory.** In the factory dashboard, open **Settings** > **Integrations**, select **Jira**, choose the projects this factory works with, then click **Enable**. If you connected Jira while creating the factory, select the projects before finishing setup. Each factory opts in separately even though the Jira site is connected to the workspace.
 
 4. **Configure the Jira automation.** In the factory dashboard, open **Automations**. If you selected Jira projects during factory creation, edit the existing Jira agent-session automation. Otherwise, add a trigger for **Jira** > **Agent session created**. Choose the agent that handles the work, select the projects, and optionally add labels to narrow which sessions start runs.
 
@@ -44,7 +44,7 @@ Declare the `jira` integration in `factory.yaml` (`integrations: [{type: jira}]`
 ```markdown title="automations/jira-assignment/automation.md"
 ---
 enabled: true
-agent: foreman
+worker: foreman
 triggers:
   - provider: jira
     event: agent_session_created

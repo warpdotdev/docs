@@ -15,7 +15,7 @@ Agent Profiles let you configure how your Agent behaves in different situations.
 * **Default profile**: Every user starts with a default profile, you can edit it at any time, and new profiles will copy its settings as a starting point.
 * **Other profiles**: Set up different profiles for different workflows (e.g., "Safe & cautious", "YOLO mode", etc.). Manage them in the Profiles settings menu.
 
-<figure>
+<figure style={{ maxWidth: "736px" }}>
 ![Agent Profiles in Settings: define how your Agent operates.](../../../../assets/agent-platform/agent-profiles.png)
 <figcaption>Agent Profile settings.</figcaption>
 </figure>
@@ -26,7 +26,7 @@ Agent Profiles let you configure how your Agent behaves in different situations.
 * **Base model**: The core engine for your Agent. It handles most interactions and invokes other models when needed (e.g. for code generation). This model is also used for [Planning](/agents/capabilities/planning/) by default, though you can configure a separate planning model.
 * Agent autonomy and permissions
 
-<figure>
+<figure style={{ maxWidth: "736px" }}>
 ![Agent Profiles in Settings: editing a Profile.](../../../../assets/agent-platform/agent-profiles-settings.png)
 <figcaption>Editing an Agent Profile.</figcaption>
 </figure>
@@ -48,7 +48,9 @@ You can control how much autonomy the Agent has when performing different types 
 * Interact with running commands (via [Full Terminal Use](/agents/capabilities/full-terminal-use/))
 * Ask clarifying questions (via [Agent questions](/agents/local-agents/interacting-with-agents/agent-questions/))
 
+<figure style={{ maxWidth: "563px" }}>
 <div align="center">![Fine-tuning agent control: This permissions panel lets users customize how much autonomy the Agent has when applying code diffs, reading files, creating plans, and executing commands.](../../../../assets/agent-platform/agent-permissions-with-full-terminal-use.png)</div>
+</figure>
 
 **Each permission has different levels of autonomy:**
 
@@ -84,7 +86,7 @@ The Agent lets you define an allowlist of commands that run automatically withou
 
 You can add your own regular expressions to this list in **Settings** > **Agents** > **Profiles** > **Command allowlist**. Commands in the allowlist will always auto-execute, even if they are not read-only operations.
 
-<figure>
+<figure style={{ maxWidth: "736px" }}>
 ![Command allowlist and denylists as part of an Agent Profile.](../../../../assets/agent-platform/agent-profiles-allow-and-denylists.png)
 <figcaption>Command allowlist and denylists as part of an Agent Profile.</figcaption>
 </figure>
@@ -110,7 +112,7 @@ In this settings menu, you can configure which MCP servers the Agent is allowed 
 * Use the MCP denylist to require approval before calling certain servers, even if they’re also in the allowlist.
 * Or set the Agent to “decide” — it will act autonomously when confident, and ask for confirmation when uncertain.
 
-<figure>
+<figure style={{ maxWidth: "736px" }}>
 ![Customize how the Agent interacts with MCP servers by choosing between “Agent decides,” allowlist, or denylist settings.](../../../../assets/agent-platform/MCP_servers_agent_permissions.png)
 <figcaption>MCP server interaction settings in an Agent Profile.</figcaption>
 </figure>
@@ -135,7 +137,7 @@ During an Agent interaction, you can give the Agent full autonomy for the curren
   </TabItem>
 </Tabs>
 
-<figure>
+<figure style={{ maxWidth: "736px" }}>
 ![A button overlay in the lower-right corner lets you enable auto-approve or end the Agent interaction.](../../../../assets/agent-platform/run-until-completion.png)
 <figcaption>Auto-approve and take-over controls.</figcaption>
 </figure>

@@ -10,7 +10,7 @@ A custom worker is an agent configured for your factory. Create one when work ne
 
 ## Prerequisites
 
-* [Editor access to this factory, or team or workspace admin access](/factories/infrastructure-and-security/#factory-roles-and-permissions).
+* [Editor access to this factory, or team or workspace admin access](/factories/security/#factory-roles-and-permissions).
 * An existing factory. Follow the [Warp Factories quickstart](/factories/quickstart/) to create one.
 
 <span id="create-an-agent-in-the-web-app" />
@@ -174,8 +174,8 @@ The setup example uses `backend` and `frontend` profiles with the same implement
 3. In the foreman instructions, tell the foreman to select a setup profile for each task. Put the profile in `agent_run_configs[].metadata`.
 
    ```text
-   Select the configured implementation agent from the list of available agents.
-   Set agent_identity_uid to the UID of that agent.
+   Select the configured implementation worker from the list of available workers.
+   Set agent_identity_uid to the UID of that worker.
 
    For service work, set setup_profile to backend.
    For UI work, set setup_profile to frontend.
@@ -188,7 +188,7 @@ The setup example uses `backend` and `frontend` profiles with the same implement
 
    ```json
    {
-     "summary": "Delegate backend work to the configured implementation agent",
+     "summary": "Delegate backend work to the configured implementation worker",
      "base_prompt": "Implement the task and verify the change.",
      "remote": {},
      "agent_run_configs": [

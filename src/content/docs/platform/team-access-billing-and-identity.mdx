@@ -92,9 +92,7 @@ Your team must meet the following requirements to run integrations:
 
 See [billing for cloud agent runs](#billing-for-cloud-agent-runs) for run attribution and what happens when usage runs out.
 
-:::note
 If you're on an Enterprise plan, please reach out to [contact sales](https://www.warp.dev/contact-sales) with any billing questions related to integrations.
-:::
 
 ### Identity mapping
 
@@ -145,14 +143,14 @@ There are two places you may encounter this installation flow:
    Each installation is scoped to a single GitHub organization or personal account — you can install the app to multiple orgs separately.
 :::
 
-   <figure>
+   <figure style={{ maxWidth: "563px" }}>
    ![Warp Factories GitHub App installation page showing repository access options](../../../assets/agent-platform/oz-github-app-installation.png)
    <figcaption>Installing the Warp Factories GitHub App.</figcaption>
    </figure>
 
 2. **Enable the GitHub org for your Warp team.** A team admin opens the [Admin Panel](https://app.warp.dev/admin/), confirms the team, and clicks **Platform**. Under **Enabled GitHub Orgs**, add the GitHub organization. This associates the GitHub App installation with your Warp team.
 
-   <figure>
+   <figure style={{ maxWidth: "736px" }}>
    ![Enabled GitHub Orgs setting in the Admin Panel Platform section](../../../assets/agent-platform/admin-panel-enabled-github-orgs.png)
    <figcaption>Enabled GitHub Orgs setting in the Admin Panel.</figcaption>
    </figure>
@@ -182,9 +180,7 @@ These flows can coexist on the same team. A trigger's requester, execution ident
 GitHub App installation tokens are scoped to a single GitHub organization at a time. If your team works across repos in multiple GitHub organizations, the agent can only use the installation token for the organization enabled in the Admin Panel. Repos in other organizations require user-triggered runs with a personal API key.
 :::
 
-:::note
 To change which repositories the GitHub App can access, edit the app installation in your [GitHub settings](https://github.com/settings/installations).
-:::
 
 ---
 
