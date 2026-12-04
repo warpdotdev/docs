@@ -25,6 +25,8 @@ Global Rules apply across all projects and contexts. They're ideal for:
 
 Warp may also suggest Global Rules based on your usage patterns to make future interactions smarter and more consistent.
 
+You can also store global rules in a Markdown file at `~/.agents/AGENTS.md`. Warp indexes this file automatically and includes it alongside your project rules.
+
 ## Project Rules
 
 Project Rules live in your codebase and apply automatically when working within that project. They're stored in an `AGENTS.md` file (or `WARP.md` for backwards compatibility) and can be:
@@ -36,8 +38,8 @@ Warp uses `AGENTS.md` as the default project rules file. Existing `WARP.md` file
 
 If both `WARP.md` and `AGENTS.md` exist in the same directory, `WARP.md` takes priority.
 
-:::caution
-The filename must be in **all caps** for Warp to recognize it (e.g., `AGENTS.md`, not `agents.md` or `Agents.md`). We recommend creating `AGENTS.md` for new projects.
+:::note
+Warp discovers `AGENTS.md` and `WARP.md` case-insensitively, but `/init` checks for uppercase `AGENTS.md` and `WARP.md` on case-sensitive filesystems. Use `AGENTS.md` for new projects.
 :::
 
 **When you're in a directory:**
@@ -81,10 +83,10 @@ This ensures the most specific, project-relevant rules take priority over broade
 
 * From [Warp Drive](/knowledge-and-collaboration/warp-drive/): **Personal** > **Rules**
 * From the [Command Palette](/terminal/command-palette/): search for "Open AI Rules"
-* From the Settings panel: **Settings** > **Agents** > **Knowledge** > **Manage Rules**
+* From the Settings panel: **Settings** > **Agents** > **Knowledge** > **Manage rules**
   * Here, you can manage both Global as well as Project Rules.
 * From the Warp menu bar: **AI** > **Open AI Rules**
-* From the Slash Commands menu: `/open-project-rules` to open Project Rules directly in Warp's code editor
+* From the Slash Commands menu: `/open-rules` to view all global and project rules, or `/open-project-rules` to open Project Rules directly in Warp's code editor
 
 <figure style={{ maxWidth: "736px" }}>
 ![Project Rules UI open in a Rules pane](../../../../assets/agent-platform/project-scoped-rules-pane.png)

@@ -187,6 +187,9 @@ jobs:
       - name: Test agent-facing hygiene
         run: npm run test:agent-hygiene
 
+      - name: Validate tab panels stay in static HTML
+        run: npm run test:tab-panels-ssr
+
       - name: Validate page title order
         run: npm run test:page-title-order
 

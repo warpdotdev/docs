@@ -6275,16 +6275,16 @@ paths:
         - factory
       summary: List webhook delivery events
       description: |
-        Returns events in the selected team and its workspace. Currently only
-        new_run events are supported. A delivery can start more than one run. Results are
-        ordered by occurred_at, newest first.
+        Returns webhook deliveries that started a run (new_run) or added input to
+        an existing run (follow_up) in the selected team and its workspace. Each
+        outcome is a separate event. Results are ordered by occurred_at, newest first.
 
         All query parameters are optional. Only factory_uid can be repeated.
         Filters are combined with AND. A request without filters includes events
         with no recorded item. The maximum time window is 31 days.
 
         For example, to find runs started by GitHub activity on pull request 12:
-        `?provider=github&item_type=pull_request&container_id=123&item_ref=12`.
+        `?event_type=new_run&provider=github&item_type=pull_request&container_id=123&item_ref=12`.
       security:
         - bearerAuth: []
       parameters:
@@ -15495,6 +15495,7 @@ components:
       type: string
       enum:
         - new_run
+        - follow_up
     WebhookDeliveryEvent:
       type: object
       required:
@@ -15514,11 +15515,20 @@ components:
           type: string
         task_id:
           type: string
-          description: ID of the run that the delivery started.
+          description: ID of the run that the delivery started or continued.
         factory_uid:
           type: string
         automation_id:
           type: string
+        automation_name:
+          type: string
+          description: 'Current readable name of the automation, when it is still available.'
+        actor_name:
+          type: string
+          description: Readable actor recorded on the run's triggering source. Omitted when unavailable.
+        provider_action:
+          type: string
+          description: 'The provider''s recorded action for this delivery, when available.'
         provider:
           $ref: '#/components/schemas/WebhookDeliveryProvider'
         source_type:
