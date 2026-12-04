@@ -163,7 +163,7 @@ These rules are frequently violated by agents. Apply them carefully during draft
 - **Bold per-segment for Settings paths** — Use `**Settings** > **AI** > **Knowledge**` not `` `Settings > AI > Knowledge` ``
 - **Orient the reader before every Settings path, CLI command, or URL** — On first reference in the page, name the app or tool. ✅ `In the Warp app, go to **Settings** > **AI** > **Knowledge**.` ❌ `Go to **Settings** > **AI** > **Knowledge**.`
 - **Verify labels, flags, and defaults against source** — Before documenting a button name, Settings path, CLI flag, permission default, or eligibility rule, confirm it in `warp-internal` / `warp-server` or the live UI. ✅ `warp --auto-approve` after checking `TuiArgs` ❌ inventing `--fast-forward` from memory or an old PR description
-- **Qualify plans by product** — Follow the glossary's product-qualified plan rule. Separate Warp Terminal and local agent plans from Warp Factories plans before describing eligibility, balances, upgrades, or seat billing. Write “the Scale plan for Warp Factories,” not “Warp Factories Scale,” and never blend plan names from the two offerings into one list. Keep each product's billing path beside its instructions.
+- **Qualify plans by product** — Follow the glossary's product-qualified plan rule. Separate Warp Agent plans from Warp Factories plans before describing eligibility, balances, upgrades, or seat billing. Write “the Scale plan for Warp Factories,” not “Warp Factories Scale,” and never blend plan names from the two offerings into one list. Keep each product's billing path beside its instructions.
 - **Document durable behavior, not ephemeral chrome** — Prefer workflows, shortcuts, and outcomes that stay true when styling shifts. Drop glyph colors, pixel-level layout narration, and other pure presentation detail unless the reader must recognize them to succeed. ✅ "Press `Ctrl+C` once to stop the in-progress response." ❌ a full inventory of pending/running/failed glyph colors
 - **State availability honestly** — If a capability is preview-only, platform-limited, interactive-only, or not yet in cloud agents, say so next to the claim. Never describe limited-preview behavior as generally available. ✅ "Linux post-processing adds smart cut; macOS applies a uniform speedup." ❌ listing smart cut as a property of every recording
 - **Cover team-wide and admin effects** — For integrations and team features, state who can install, whether every teammate gets access immediately, and any per-user auth or admin steps on the external system. ✅ "A Jira admin must install the app; each teammate links their own account for run attribution." ❌ setup steps that only describe the installer's happy path
@@ -172,7 +172,7 @@ These rules are frequently violated by agents. Apply them carefully during draft
 - **Use callouts sparingly** — Prefer body prose. At most one or two callouts per page unless the content type template requires more, never two callouts back to back, and at most one per section. ✅ a single `:::note` for a non-obvious prerequisite ❌ a `:::note` / `:::tip` after every subsection
 - **No AI-ism buzzwords or meta-openers** — Never open with "This page covers/explains/walks through..."; state the thing itself. Avoid marketing adjectives (seamless, powerful, robust, comprehensive), inflated verbs (leverage, streamline, empower, unlock), restated cause-and-effect ("This process ensures..."), and recap lines. See AGENTS.md → Voice & tone for the full lists. ✅ "Run agents directly in your GitHub Actions workflows using `oz-agent-action`." ❌ "This page covers how the integration works, how to set it up, and common automation patterns."
 - **Keep source comments rare** — Do not add comments that restate a sidebar item's hierarchy, label, or obvious grouping. Add a short comment only for a non-obvious invariant, compatibility constraint, or behavior that the code cannot make clear. Never compare unrelated sidebar sections merely to justify a local choice. ✅ no comment next to a straightforward `label: "Benchmarks"` entry in `src/sidebar.ts` ❌ `// Benchmarks sits outside Measure and improve because…` restating navigation the sidebar already shows
-- **Define in plain language, then show one concrete example** — Before product jargon (Scorers, self-improvement, subject templates, federation claims), give one to three plain sentences a new reader can grok, then one concrete example, then deeper detail. Do not open a section with schema, thresholds, or internal validation flow. ✅ "A scorer is an eval that grades a sample of agent runs. For example, if the sample rate is 10%, about 1 in 10 runs of that agent is judged by this scorer." ❌ jumping straight into sample-rate configuration, failure thresholds, or how the platform validates a config file
+- **Define in plain language; use examples to resolve uncertainty** — Before jargon-heavy configuration, give one to three plain sentences explaining the concept. Check whether a nearby command, configuration, or procedure already demonstrates it before adding an example. Follow AGENTS.md → Define, show, link; an example earns its place by clarifying a choice or result, not by repeating the definition.
 - **Cut length before shipping** — Brevity is a drafting rule, not only a review checklist item. After the first complete draft, run a deletion-only "Cut again" pass (AGENTS.md → Voice & tone → Cut again): remove framing lines, restated cause-and-effect, internal implementation detail the reader cannot act on, and boilerplate a parent page already owns. Prefer one concrete sentence over a paragraph that re-explains the same step. A page past ~1500 words usually still has padding — cut first; split only if the remaining content still does not fit. ✅ a setup section that states only the required clicks and links out for credential types ❌ a multi-paragraph walkthrough of harness internals on a how-to page
 - **Document the user-visible model, not internal architecture** — Internal components (orchestrators, control planes, lifecycle state machines) get at most one sentence, and only when the reader can act on them. ✅ "Warp tracks every run. Check its status from the CLI, the API, or the dashboard." ❌ "The orchestration layer runs on Warp's servers (cloud control plane) and tracks lifecycle state (created → running → completed/failed)." / ❌ a public how-to that narrates how validation walks the AST
 - **Descriptive link text, and no dead-end pages** — Never use "here", "this page", or a bare URL as link text. End every new page with `## Next steps` (quickstarts and tutorials) or `## Related pages` (every other type), containing at least one internal link whose anchor names the destination topic. Do not use "Further reading" or "See also". ✅ `Learn more about [Codebase Context](/code/codebase-context/)` ❌ `Click [here](/code/codebase-context/)` ❌ ending a new feature page with no cross-links
@@ -185,7 +185,7 @@ These rules are frequently violated by agents. Apply them carefully during draft
 ### 7. Draft the doc
 Create the documentation using the appropriate template from `.agents/templates/`. Follow the structure for the identified content type and all rules in `AGENTS.md`. Each template includes visible bracketed instructions explaining what to put in each section.
 
-During the deletion pass, apply AGENTS.md → Procedural → Reader-understanding test. A concept explained elsewhere may still be necessary beside a step for a direct-arrival reader. Omit optional scaffold sections rather than filling them with repetition.
+During the final edit, apply AGENTS.md → Cut again and Procedural → Reader-understanding test. Check both excess and omission: remove detail that adds no understanding, then reread for missing actors, required actions, decisive context, and expected results. Combine related actions or narrow an example when deletion alone leaves clumsy prose. A concept explained elsewhere may still be necessary beside a step for a direct-arrival reader. Omit optional scaffold sections rather than filling them with repetition.
 
 At each decision point, explain when to use each option and where to make the change. State consequences beside the choice. Use a realistic example to resolve uncertainty about an option, value, or expected result. Verify the details that affect its outcome (AGENTS.md → Reader goals, control, and evidence and Define, show, link).
 
@@ -249,8 +249,8 @@ Before presenting the draft, verify against the quality checklist in `AGENTS.md`
 - [ ] Callouts are sparse (usually 0–2 per page), never consecutive, and not used as a substitute for body prose
 - [ ] Prose passes the tone rules: no marketing buzzwords, no meta-openers ("This page covers..."), no restated cause-and-effect or recap lines, and it reads naturally aloud (AGENTS.md → Voice & tone)
 - [ ] Internal architecture (orchestrators, control planes, lifecycle states) appears only where the reader can act on it, and relocated detail landed on a maintainer-facing surface instead of being deleted
-- [ ] A deletion-only second pass removed framing lines, self-commentary, rule justifications, and boilerplate a parent page already covers (AGENTS.md → Voice & tone → Cut again)
-- [ ] New product terms were defined in plain language with one concrete example before configuration or internals
+- [ ] The final edit removed unnecessary detail and checked the revised passage for missing actors, actions, decisive context, and expected results (AGENTS.md → Voice & tone → Cut again)
+- [ ] New product terms were defined in plain language; examples resolve an uncertainty rather than repeat nearby prose, commands, or procedures
 - [ ] `check_compression_contract.py` was run for quickstart/feature-doc pages (or Cut again covered other types); over-budget pages were cut or justified in the PR body
 - [ ] Terminology matches the glossary (`.agents/references/terminology.md`)
 - [ ] Headers use sentence case (with proper feature name capitalization)
@@ -320,6 +320,19 @@ All redirects live in that one file, including redirects between top-level secti
 
 Always check the current list of redirects before adding a new one to avoid duplicates.
 
+### 11. Validate reader journeys
+
+After drafting, updating navigation, and running mechanical checks, run
+`.agents/skills/validate_docs_usability/SKILL.md` before presenting substantive
+content as ready for review. Use the audience and scenarios from the content
+design plan. Follow `.agents/references/docs-usability-validation.md` for
+scope, readiness, and evidence limits, including the browser fallback.
+
+Include the `## Usability validation` record in the interactive handoff and
+carry it into the PR body through `create_pr`. If a draft PR is needed to
+obtain a preview, record validation as pending until the walkthrough is done.
+After fixes, retest the same affected questions and connected journeys.
+
 ## Output
 
-Write the draft to its chosen path under `src/content/docs/`. Present the editorial verdict and unverified claims for review.
+Write the draft to its chosen path under `src/content/docs/`. Present the editorial verdict, unverified claims, and usability validation record for review.

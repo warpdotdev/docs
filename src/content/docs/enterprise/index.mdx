@@ -12,16 +12,16 @@ Warp supports interactive development, cloud automation, and customer-defined so
 
 * **Warp Terminal** - Run commands, edit code, and work with agents interactively.
 * **The {VARS.WARP_AUTOMATION_PLATFORM}** - Run and coordinate cloud agents from triggers, schedules, and APIs.
-* **Warp Factories** - Build and operate your own software factories on Warp's infrastructure. Define workflows as code and use [evaluation and benchmarks](/factories/measure-and-improve/) to compare results.
+* [**Warp Factories**](/factories/) - Build and operate your own software factories on Warp's infrastructure. Define workflows as code and use [evaluation and benchmarks](/factories/measure-and-improve/) to compare results.
 
-Warp Terminal and agent plans are separate from Warp Factories plans. For plan guidance, see [plans, pricing, and refunds](/support-and-community/plans-and-billing/plans-pricing-refunds/); for current commercial details, see [Warp pricing](https://www.warp.dev/pricing). Enterprise usage pools, spending controls, and charges follow your [billing agreement](/enterprise/support-and-resources/billing/).
+Warp Agent plans are separate from Warp Factories plans. For plan guidance, see [plans, pricing, and refunds](/support-and-community/plans-and-billing/plans-pricing-refunds/); for current commercial details, see [Warp pricing](https://www.warp.dev/pricing). Enterprise usage pools, spending controls, and charges follow your [billing agreement](/enterprise/support-and-resources/billing/).
 
 ## Key capabilities
 
 ### Enterprise administration
 * **Single Sign-On (SSO)** - Authenticate via your existing identity provider (Okta, Microsoft Entra ID, Google Workspace, and more)
 * **Centralized Admin Panel** - Manage team settings, user permissions, and feature controls from one location
-* **User roles and permissions** - Control access with Team Owner, Team Admin, and Member roles
+* **User roles and permissions** - Separate [workspace-wide administration](/enterprise/team-management/workspaces/#workspace-roles) from [team and factory access](/enterprise/team-management/roles-and-permissions/)
 * **Usage visibility** - Monitor team adoption and agent usage across your organization, and pull usage data programmatically with the [Analytics API](/enterprise/enterprise-features/analytics-api/)
 
 ### Security and compliance
@@ -42,7 +42,7 @@ Warp Terminal and agent plans are separate from Warp Factories plans. For plan g
 ### Agent capabilities
 * **Agent tools** - Run commands, edit code, and configure autonomy for agent tasks
 * **Cloud agents** - Run background tasks in parallel, such as PR reviews across repositories. Warp-hosted runs have [concurrency limits and queuing](/factories/warp-hosting/#concurrency).
-* **Run visibility** - Track cloud agent activity from the {VARS.DASHBOARD}
+* **Run management** - Inspect team-owned cloud runs in the {VARS.DASHBOARD}. Access follows the applicable team and workspace roles.
 * **Agent Profiles** - Customize agent behavior, models, autonomy levels, and permissions
 * **Rules and guardrails** - Guide agents with team-wide or project-specific instructions for coding standards, tech stack preferences, and security practices. Use repository checks, permissions, and approval policies to enforce specific requirements.
 * **Harness choice** - Use the Warp Agent or supported third-party agents such as Claude Code and Codex. See [factory harness options](/factories/harnesses/).

@@ -16,7 +16,7 @@ Unlike [personal BYOK](/agents/inference/bring-your-own-api-key/) and [personal 
 
 | Product | Plans that include team-managed keys and endpoints |
 | --- | --- |
-| Warp Terminal and local agents | Business and Enterprise |
+| Warp Terminal | Business and Enterprise |
 | Warp Factories | Scale and Enterprise |
 
 For Warp Factories, these credentials configure inference for the Warp Agent, not a third-party harness. See [harness authentication](/factories/harnesses/authentication/) for those credentials.
@@ -33,8 +33,8 @@ For Warp Factories, these credentials configure inference for the Warp Agent, no
 | Name | Configured by | Stored | Works with cloud agents | Plans |
 | --- | --- | --- | --- | --- |
 | **Team-managed API keys and endpoints** | Team admin (Admin Panel) | Server-side by Warp | Yes | See [eligibility by product](#plan-eligibility) |
-| **[Personal BYOK](/agents/inference/bring-your-own-api-key/)** | Each member | Locally on the member's device | No | Free and eligible paid plans for Warp Terminal and local agents |
-| **[Personal custom inference endpoint](/agents/inference/custom-inference-endpoint/)** | Each member | Locally on the member's device | No | Free and eligible paid plans for Warp Terminal and local agents |
+| **[Personal BYOK](/agents/inference/bring-your-own-api-key/)** | Each member | Locally on the member's device | No | Free and eligible paid plans |
+| **[Personal custom inference endpoint](/agents/inference/custom-inference-endpoint/)** | Each member | Locally on the member's device | No | Free and eligible paid plans |
 | **[BYOLLM — AWS Bedrock](/enterprise/enterprise-features/byollm-aws-bedrock/)** | Team admin (Admin Panel) | Cloud-native IAM (no stored keys) | Yes | Enterprise agreement |
 | **[BYOLLM — Gemini Enterprise](/enterprise/enterprise-features/byollm-gemini-enterprise/)** | Team admin (Admin Panel) | Cloud-native IAM (no stored keys) | No (interactive sessions only) | Enterprise agreement |
 
@@ -54,6 +54,8 @@ For local runs, a permitted personal provider key normally takes precedence over
 * **First-party keys** - Outside team-enabled Claude linked billing, a permitted personal key is used first, then the team key, then Warp-managed inference if allowed.
 * **Custom endpoints** - A member's own endpoint and a team endpoint never collide, even if they share a name. The member's endpoint is used when they select it; team endpoints resolve to the team's stored credential.
 
+These provider-key precedence rules do not override an enforced [Claude Platform linked-billing configuration](/agents/inference/claude-platform-linked-billing/).
+
 ### Cloud agents
 
 [Cloud Warp Agent runs](/platform/) can use team keys and endpoints when you select a configured model or endpoint. **Auto** doesn't use those keys but preserves [Claude linked billing](#billing-behavior). Personal credentials on a member's device aren't copied to cloud runs.
@@ -69,7 +71,7 @@ For local runs, a permitted personal provider key normally takes precedence over
 
 Configure team providers from the [Admin Panel](/enterprise/team-management/admin-panel/) **Models** page, where a **First-party API keys** card and a **Custom endpoints** card sit alongside the Direct API and AWS Bedrock cards.
 
-1. In the [Admin Panel](/enterprise/team-management/admin-panel/), go to the **Models** page.
+1. Open the [Admin Panel](https://app.warp.dev/admin/) and confirm the team. In an Enterprise workspace, under "Team admin", click the team name, then **Models**. For a self-serve team, open **Models** for that team.
 2. To add a team API key, use the **First-party API keys** card: enter the key for a provider (OpenAI, Anthropic, or Google) and save it. Each provider row shows whether a key is configured without revealing the stored value.
 3. To add a team custom endpoint, use the **Custom endpoints** card: enter a name, a base URL, an API key, and at least one model (a model name plus an optional alias), then save. An endpoint can't be saved without a name, a valid base URL, an API key, and at least one model.
 4. Choose whether members may add their own keys and endpoints. When this is off, Warp won't use any key or endpoint a member adds, even if they've saved one — their saved keys are preserved for when it's turned back on.
@@ -77,14 +79,14 @@ Configure team providers from the [Admin Panel](/enterprise/team-management/admi
 The team's enabled models appear in members' model pickers when their team settings refresh.
 
 :::note
-A team endpoint's base URL must be reachable from Warp's hosted services, even with self-hosted runners. See [Networking for BYO inference endpoints](https://docs.warp.dev/factories/infrastructure-and-security/#networking-for-byo-inference-endpoints) for IP allowlisting, or [connect a private LLM gateway through private networking](/enterprise/enterprise-features/private-networking/).
+A team endpoint's base URL must be reachable from Warp's hosted services, even with self-hosted runners. See [Networking for BYO inference endpoints](https://docs.warp.dev/factories/security/#networking-for-byo-inference-endpoints) for IP allowlisting, or [connect a private LLM gateway through private networking](/enterprise/enterprise-features/private-networking/).
 :::
 
 <span id="keep-inference-on-your-teams-providers" />
 
 ### Disabling Warp-managed inference
 
-Configuring team providers doesn't remove Warp-managed models from the model picker. If your plan permits changing **Direct API** access, turn it off on the Admin Panel's **Models** page to remove those models from the picker.
+Configuring team providers doesn't remove Warp-managed models from the model picker. If your plan permits changing Direct API access, turn it off on the Admin Panel's **Models** page to remove those models from the picker.
 
 This doesn't disable member-managed keys and endpoints. Review that separate setting in [Configure keys and endpoints](#configure-keys-and-endpoints) if members must use team-managed credentials.
 
@@ -122,10 +124,10 @@ Review [run-data storage options](/support-and-community/privacy-and-security/pr
 
 ## Related pages
 
-* [Bring Your Own API Key](/agents/inference/bring-your-own-api-key/) — Self-serve, user-level API keys for OpenAI, Anthropic, and Google.
-* [Custom inference endpoint](/agents/inference/custom-inference-endpoint/) — Self-serve, user-level OpenAI-compatible endpoints.
-* [Bring Your Own LLM](/enterprise/enterprise-features/bring-your-own-llm/) — BYOLLM overview: route inference through [AWS Bedrock](/enterprise/enterprise-features/byollm-aws-bedrock/) or [Gemini Enterprise (Vertex AI)](/enterprise/enterprise-features/byollm-gemini-enterprise/).
-* [Private networking](/enterprise/enterprise-features/private-networking/) — Connect a private team-managed LLM gateway without a public endpoint.
-* [Admin Panel](/enterprise/team-management/admin-panel/) — Configure team settings and model routing.
-* [Model Choice](/agents/inference/model-choice/) — Full list of supported models.
-* [Contact sales](https://www.warp.dev/contact-sales) — Get help with Enterprise setup.
+* [Bring Your Own API Key](/agents/inference/bring-your-own-api-key/) - Self-serve, user-level API keys for OpenAI, Anthropic, and Google
+* [Custom inference endpoint](/agents/inference/custom-inference-endpoint/) - Self-serve, user-level OpenAI-compatible endpoints
+* [Bring Your Own LLM](/enterprise/enterprise-features/bring-your-own-llm/) - BYOLLM overview: route inference through [AWS Bedrock](/enterprise/enterprise-features/byollm-aws-bedrock/) or [Gemini Enterprise (Vertex AI)](/enterprise/enterprise-features/byollm-gemini-enterprise/)
+* [Private networking](/enterprise/enterprise-features/private-networking/) - Connect a private team-managed LLM gateway without a public endpoint
+* [Admin Panel](/enterprise/team-management/admin-panel/) - Configure team settings and model routing
+* [Agent model choice](/agents/inference/model-choice/) - Full list of supported models
+* [Contact sales](https://www.warp.dev/contact-sales) - Get help with Enterprise setup

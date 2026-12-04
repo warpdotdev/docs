@@ -48,7 +48,7 @@ A trigger supplies the request and its context, such as an issue description or 
 
 The [{VARS.WARP_AUTOMATION_PLATFORM} overview](/platform/overview/) explains the shared execution model in more detail.
 
-For factory execution options, see [Deployment patterns for Warp Factories](/factories/deployment-patterns/).
+For factory execution options, see [Factory infrastructure](/factories/infrastructure/).
 
 To keep execution on your infrastructure, use a [managed worker](/factories/self-hosting/) when the {VARS.WARP_AUTOMATION_PLATFORM} routes the run. For standalone agents started directly with `oz agent run` in CI, Kubernetes, or a dev environment, see [Unmanaged execution](/platform/unmanaged-execution/).
 
@@ -70,7 +70,7 @@ Codebase Context provides indexed repository search to help an agent locate rele
 
 ### Centralized configuration
 
-Reusable configuration keeps instructions, tools, and access settings with the workflow instead of repeating them in each request. For factory-wide and per-agent settings, use [definitions as code](/factories/factory-as-code/) and [factory secrets](/factories/secrets/). Standalone resources have their own scopes; the [legacy secrets reference](/platform/secrets/) retains CLI and personal-secret workflows.
+Reusable configuration keeps instructions, tools, and access settings with the workflow instead of repeating them in each request. For factory-wide and per-agent settings, use [factory definition files](/factories/factory-as-code/) and [factory secrets](/factories/secrets/). Standalone resources have their own scopes; the [legacy secrets reference](/platform/secrets/) retains CLI and personal-secret workflows.
 
 <span id="api-access-to-tasks" />
 
@@ -89,7 +89,7 @@ Use [Handoff](/platform/handoff/) to continue work between local and cloud sessi
 <span id="for-cloud-agents-via-cliapi" />
 <span id="for-integrations-slacklinear" />
 
-Check [access, billing, and identity requirements](/platform/team-access-billing-and-identity/) before starting runs or integrations. [Platform usage](/support-and-community/plans-and-billing/platform-credits/) owns the charge details, and [factory infrastructure and security](/factories/infrastructure-and-security/#choose-inference-independently) explains inference and credential options.
+Check [access, billing, and identity requirements](/platform/team-access-billing-and-identity/) before starting runs or integrations. [Platform usage](/support-and-community/plans-and-billing/platform-credits/) owns the charge details, and [factory infrastructure and security](/factories/security/#choose-inference-independently) explains inference and credential options.
 
 <span id="learn-more" />
 
@@ -105,7 +105,7 @@ Check [access, billing, and identity requirements](/platform/team-access-billing
 * [Agent harnesses](/factories/harnesses/) - Choose a coding-agent runtime
 * [Environments for factory agents](/factories/environments/) - Configure repositories and dependencies
 * [Connecting MCP servers to agents](/factories/mcp/) - Give agents access to external tools
-* [Deployment patterns for Warp Factories](/factories/deployment-patterns/) - Compare Warp-hosted and managed self-hosted factory execution
+* [Factory infrastructure](/factories/infrastructure/) - Compare Warp-hosted and managed self-hosted factory execution
 
 ### Runs, interfaces, and access
 

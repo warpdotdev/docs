@@ -26,7 +26,8 @@ Each factory identity consists of a separate Microsoft Entra application and ser
 
 ## Requirements
 
-* Membership in a [Warp team](/knowledge-and-collaboration/teams/).
+* Membership in a [Warp team](/factories/teams-and-admin-controls/).
+* A team-wide [Editor role or inherited Admin access](/factories/permissions/) to create a factory.
 * An Azure DevOps Services organization at `dev.azure.com` with the project and repositories the factory needs.
 * An Azure DevOps account with read access to the organization, project, and selected repositories.
 * Access to Microsoft Entra and Azure DevOps administrators with the [required permissions](#required-administrator-permissions).
@@ -51,7 +52,7 @@ Start from factory setup to connect your account, select repositories, and provi
 1. Sign in to the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>. Next to the factory list, click **+** to create a factory.
 2. In the code host step, find the Azure DevOps row and click **Connect**. Complete the Microsoft sign-in to connect your Azure DevOps user.
 3. Choose an Azure DevOps organization and project, then select the repositories the factory will use. Only resources your connected user can read appear.
-4. If the organization already has an active Azure DevOps Manager, continue setup. Otherwise, connect the Manager yourself or send the setup link to the required administrators.
+4. If the organization already has an active Azure DevOps Manager, continue setup. Otherwise, involve your Warp team owner or admin on self-serve, or workspace owner or admin on Enterprise, to coordinate the shared connection and approval links.
 
    Different people can complete the Microsoft Entra and Azure DevOps approvals. Each administrator can use the setup link without a Warp account.
 5. Complete the Manager approval in this order:
@@ -65,7 +66,7 @@ When setup confirms that the identity is ready, the factory uses that identity f
 
 An Azure DevOps automation starts a factory run when a supported event matches its filters. Before starting a run, Warp checks the automation creator's Azure DevOps connection. Each creator must keep their own OAuth connection active with the required scopes. New Azure DevOps factories include a default automation for pull request mentions, work item mentions, and work item assignments.
 
-To configure an automation as code, ask the Warp Agent to update the factory definition or edit its `automations/` files directly. See [definitions as code](/factories/factory-as-code/).
+To configure an automation as code, ask the Warp Agent to update the factory definition or edit its `automations/` files directly. See [Factory definition as code](/factories/factory-as-code/).
 
 To add or change a trigger in the factory dashboard:
 
@@ -73,7 +74,7 @@ To add or change a trigger in the factory dashboard:
 2. Add an Azure DevOps trigger, then choose an event and its filters.
 3. Click **Save**. Perform a matching action in Azure DevOps and confirm that a run starts in the factory dashboard.
 
-For general filter behavior, see [Factory automations](/factories/automations/).
+For general filter behavior, see [factory automations](/factories/automations/).
 
 ### Supported events and filters
 
@@ -141,8 +142,8 @@ Definition files accept `source_repos` for pull request events. Use it to match 
 
 ## Related pages
 
-* [Warp Factories quickstart](/factories/quickstart/) - Create a factory and send its first work item.
-* [Factory automations](/factories/automations/) - Configure triggers, filters, and routing.
-* [Azure DevOps access for standalone cloud agents](/platform/integrations/azure-devops/) - Configure a PAT, Warp-managed secret, and environment clone command.
-* [Other code forges](/factories/code-forges/other-code-forges/) - Connect repositories that don't have a first-class integration, including Azure DevOps Server.
-* [Infrastructure and security](/factories/infrastructure-and-security/) - Review how factories handle execution, credentials, and access.
+* [Warp Factories quickstart](/factories/quickstart/) - Create a factory and send its first work item
+* [Factory automations](/factories/automations/) - Configure triggers, filters, and routing
+* [Azure DevOps access for standalone cloud agents](/platform/integrations/azure-devops/) - Configure a PAT, Warp-managed secret, and environment clone command
+* [Other code forges](/factories/code-forges/other-code-forges/) - Connect repositories that don't have a first-class integration, including Azure DevOps Server
+* [Factory security](/factories/security/) - Review how factories handle execution, credentials, and access
