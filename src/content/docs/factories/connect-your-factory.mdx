@@ -34,7 +34,9 @@ Pick the sources that match where work starts for your team. You can connect mul
 
 ## Connect a source
 
-Grant only the access your factory needs. Most connections add default [automations](/factories/automations/) that you can adjust.
+For built-in integrations, a factory Editor can attach a connection your team already uses. If the shared connection is missing, ask your team owner or admin on self-serve, or a workspace owner or admin on Enterprise, to coordinate setup and provider approval. Personal account linking is separate from connecting a shared integration. See [team administration and factory access](https://docs.warp.dev/knowledge-and-collaboration/roles-and-permissions/#factory-roles-and-team-administration).
+
+Follow the integration's setup guide and review its [provider permissions](/factories/integrations/permissions/) before granting access. Most connections add default [automations](/factories/automations/) that you can adjust or extend for your workflow.
 
 If you don't administer the external service, send a setup request to someone who does. They approve the workspace connection; you finish choosing the repositories, projects, teams, or channels for your factory.
 
@@ -101,7 +103,7 @@ Factory setup adds default automations for connected tools:
 * **Slack** - Handles [app mentions and messages](/factories/integrations/slack/#start-and-continue-work-from-slack).
 * **Microsoft Teams** - Handles [app mentions in configured channels](/factories/integrations/teams/#start-and-continue-work), subject to the [shared-channel rules](/factories/integrations/teams/#use-shared-channels).
 
-These defaults are starting points. Review each automation's filters, agent, and run settings, and adjust them to match your workflow. For automation files you can adapt, such as CI failure triage, a scheduled dependency audit, and Slack reaction intake, see [`06-common-automations`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/06-common-automations) in the [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples) repository.
+These defaults are starting points. Review each automation's filters, agent, and run settings, and adjust them to match your workflow. For automation files you can adapt, such as CI failure triage, a scheduled dependency audit, and Slack reaction intake, see [`common-automations`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/common-automations) in the [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples) repository.
 
 ## Custom webhooks
 
@@ -120,9 +122,9 @@ The [Factory MCP](/factories/factory-mcp/) connects local coding agents and othe
 Not every task starts in an external tool:
 
 * Start a direct run for one-off work. Click **New** on the factory's Runs page and describe the task to the foreman, the same way you would from Slack or an issue tracker.
-* Create a scheduled automation for recurring work, such as maintenance or reports. See the [Triggers overview](/platform/triggers/) for how schedules and other triggers work across the platform.
+* Create a scheduled automation for recurring work, such as maintenance or reports. See [Triggers and integrations](/platform/integrations/) for how schedules and other triggers work across the platform.
 
-This automation from [`06-common-automations`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/06-common-automations) runs a dependency audit every Monday:
+This automation from [`common-automations`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/common-automations) runs a dependency audit every Monday:
 
 ```markdown title="automations/weekly-dependency-audit/automation.md"
 ---

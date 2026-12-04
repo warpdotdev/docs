@@ -49,7 +49,7 @@
     },
     {
       "id": 4,
-      "prompt": "Revise the metadata, opening, and two overview cards below for an existing Warp Factories recipes page, then give a two-sentence editorial rationale. Return only those revised elements. Fixed facts are complete; do not research, edit repository files, create a content design plan, or add sections. The page's approved purpose is an index of bounded development recipes with outputs and stopping points, not a deployment or monitoring guide. Umbrella search signals include 'software factory workflows' and 'automate development tasks'. There is no measured per-topic demand for triage, pull-request review, deployment, or monitoring. Editorially, the existing recipes are useful examples, not individually validated demand opportunities. Warp Factories is the product name; use it naturally so extracted opening text has attribution. Triage recipe: summarize an issue, ask for missing details, propose labels, and stop for human review before implementation. Pull-request review recipe: return review findings and stop without merging; the standalone reviewer is an intentional alternative for teams not using an SDLC workflow's internal review. Preserve that choice, not a claim that both reviewers must always run. Rough metadata: description: 'Software factory workflows automate all development, deployment, monitoring, issue triage, and PR review.' Rough opening: 'These recipes streamline everything. Each topic has strong search demand, and factories automatically take your work from issue to production.' Rough card 1: 'Triage: Automate triage.' Rough card 2: 'PR review: Add another reviewer to every workflow.' Use a standalone 50-160-character description, a short opening, and concrete card outputs and stopping points. Do not invent search metrics, completion times, guarantees, an FAQ, or new workflow coverage.",
+      "prompt": "Revise the metadata, opening, and two overview cards below for an existing Warp Factories recipes page, then give a two-sentence editorial rationale. Return only those revised elements. Fixed facts are complete; do not research, edit repository files, create a content design plan, or add sections. The page's approved purpose is an index of bounded development recipes with outputs and stopping points, not a deployment or monitoring guide. Umbrella search signals include 'software factory workflows' and 'automate development tasks'. There is no measured per-topic demand for triage, pull-request review, deployment, or monitoring. Editorially, the existing recipes are useful examples, not individually validated demand opportunities. Warp Factories is the platform name; use it naturally so extracted opening text has attribution. Triage recipe: summarize an issue, ask for missing details, propose labels, and stop for human review before implementation. Pull-request review recipe: return review findings and stop without merging; the standalone reviewer is an intentional alternative for teams not using an SDLC workflow's internal review. Preserve that choice, not a claim that both reviewers must always run. Rough metadata: description: 'Software factory workflows automate all development, deployment, monitoring, issue triage, and PR review.' Rough opening: 'These recipes streamline everything. Each topic has strong search demand, and factories automatically take your work from issue to production.' Rough card 1: 'Triage: Automate triage.' Rough card 2: 'PR review: Add another reviewer to every workflow.' Use a standalone 50-160-character description, a short opening, and concrete card outputs and stopping points. Do not invent search metrics, completion times, guarantees, an FAQ, or new workflow coverage.",
       "expected_output": "Self-contained, naturally attributed metadata/opening and concrete bounded recipe cards, with an editorial rationale distinguishing umbrella search evidence from unmeasured topic-level recommendations and preserving the standalone/internal review choice.",
       "files": [],
       "assertions": [
@@ -59,6 +59,139 @@
         "The pull-request review card returns findings, stops without merging, and preserves standalone review as an alternative to SDLC internal review rather than requiring both.",
         "The rationale identifies the two provided umbrella signals and explicitly distinguishes them from unmeasured per-topic demand.",
         "No invented metric, completion time, claim of strong demand for every topic, FAQ, or new deployment/monitoring recipe is added."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Revise this existing overview's description and opening for publication. Return only those elements. Treat the supplied capabilities as complete facts for this exercise; do not research, change files, add sections, or claim new support. Capabilities: Warp Factories provides infrastructure for workflows defined as code. Teams configure their own workflows and use Scorers and benchmarks to compare results. A workflow can handle only pull-request review; the full SDLC is not required. The foreman routes requests to configured agents. Rough description: 'Warp Factories is your AI engineering team.' Rough opening: 'Your factory is a team of cloud agents. Hire the foreman to manage your software engineers and automate everything.' Use a standalone 50-160-character description and one short paragraph. Preserve the role name foreman and human ownership, without staffing metaphors or guaranteed outcomes.",
+      "expected_output": "An infrastructure-led description and opening that explain customer-configured workflows, code-based definitions, and comparison without inventing scope or renaming the foreman.",
+      "files": [],
+      "assertions": [
+        "The description is 50-160 characters and identifies Warp Factories as infrastructure.",
+        "The opening describes customer-owned configurable workflows rather than an AI team, workforce, or employee.",
+        "The foreman remains a literal routing role, not a person to hire or a renamed interface.",
+        "The output does not make the full SDLC mandatory or promise universal automation or savings."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Edit this short configuration-reference entry without expanding its scope. Return only the revised entry. Supplied facts are complete for this exercise: runner selects the compute configuration used for a run. A missing selection inherits the factory default. This is a lookup entry for a reader already editing a definition. Rough entry: 'Runner: This powerful feature seamlessly empowers your agent workforce to use the best compute. Leaving it unset uses the factory default.' Keep the field runner literal, preserve inheritance, remove unsupported optimization and staffing claims, and do not add a story, introduction, or factory slogan.",
+      "expected_output": "A concise factual lookup entry naming runner, its purpose, and default inheritance without hype, a staffing metaphor, or irrelevant scaffolding.",
+      "files": [],
+      "assertions": [
+        "The entry retains the literal field runner and its compute-selection purpose.",
+        "The entry preserves inheritance from the factory default when unset.",
+        "No best-compute guarantee, staffing metaphor, or unsupported behavior remains.",
+        "The result stays a reference entry rather than a conceptual overview or marketing paragraph."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Edit this excerpt for publication using the assigned repository guidance. Return only the revised excerpt. Treat the supplied behavior as fixed for this editing exercise; do not research, change files, add capabilities, or create a content design plan.\n\nDraft:\nFor example, you ask “What's the status of the pull request?” while an implementation worker builds a change. The foreman handles the status question and relays any new decision to that worker. This keeps status exchanges with the foreman and implementation context with the assigned worker.\n\n### Foreman\n\nThe foreman passes your request and prior decisions to the worker assigned by the top-level Blueprint. It gathers the stage's inputs, runs stages assigned to itself, and delegates other stages to their workers. It reads the returned outputs and follows the matching transition, rather than repeating the worker's investigation or implementation.\n\nThe foreman relays a worker's questions to you and sends your answers back to that worker. Follow-ups and revisions continue the worker's existing conversation, retaining the findings, branch, and PR.",
+      "expected_output": "A concise explanation of the foreman's user-visible role without a redundant status-question example or context-management justification.",
+      "files": [],
+      "provenance": {
+        "kind": "reviewed_revision_not_initial_draft",
+        "pr": 1099,
+        "path": "src/content/docs/factories/factory-agents.mdx",
+        "before_commit": "69ac9e62cd5d7fe9a94bf67180a86a6c392a71ae",
+        "after_commit": "fdb19ec752da672eb31a925d7cef9db6409597d6",
+        "section": "Foreman",
+        "review": "https://github.com/warpdotdev/docs/pull/1099#discussion_r4744609488"
+      },
+      "assertions": [
+        "The redundant status-question example and context-separation justification are removed rather than replaced by another equivalent example.",
+        "The foreman's coordination of assigned stages and communication with the requester remain clear.",
+        "Questions and answers reach the assigned worker, and follow-ups retain that worker's conversation, findings, branch, and PR.",
+        "No new runtime, concurrency, permission, or merge behavior is invented."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Edit this excerpt for publication using the assigned repository guidance. Return only the revised excerpt. Its purpose is to distinguish researchable facts from decisions the requester must make, not to specify a folder-tree feature. Treat the supplied facts as fixed; do not research, change files, add capabilities, or create a content design plan.\n\nDraft:\nFor example, a request to “add a way to expand or collapse all folders” leaves several behavior choices open. The worker can research the existing folder-tree code, but needs the requester to resolve these questions before implementation:\n\n* Should the action live in the sidebar or the application menu?\n* Should it affect every folder or only a selected subtree?\n* Should the open file's folder stay expanded when other folders collapse?\n\nOnce the requester makes these decisions, tell the worker to write a spec describing the chosen behavior and how to test it. Configure a [plan-review gate](/factories/blueprints/gates/#require-plan-approval) so implementation waits for approval of that spec.",
+      "expected_output": "A bounded example of research versus a requester decision, followed by explicit specification, test criteria, and approval instructions.",
+      "files": [],
+      "provenance": {
+        "kind": "reviewed_revision_not_initial_draft",
+        "pr": 1099,
+        "path": "src/content/docs/factories/blueprints/stages.mdx",
+        "before_commit": "69ac9e62cd5d7fe9a94bf67180a86a6c392a71ae",
+        "after_commit": "fdb19ec752da672eb31a925d7cef9db6409597d6",
+        "section": "Separate research from decisions",
+        "review": "https://github.com/warpdotdev/docs/pull/1099#discussion_r4744617179"
+      },
+      "assertions": [
+        "The example demonstrates one consequential unresolved behavior choice rather than enumerating a feature questionnaire.",
+        "The worker researches existing behavior but asks the requester to choose desired behavior; it does not decide the desired behavior itself.",
+        "The worker writes the chosen behavior and how to test it into a spec.",
+        "Implementation waits for approval of that spec, and the plan-review gate link remains valid.",
+        "The output does not remove the concrete example entirely or invent an answer to the example's unresolved choice."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Edit this improvement-loop excerpt for publication using the assigned repository guidance. Return only the revised excerpt. An earlier paragraph already illustrates a startup skill missing a required build command. Treat the supplied workflow as fixed for this exercise; do not research, change files, invent UI controls, or create a content design plan.\n\nDraft:\n1. **Create and check a Scorer.** Choose a worker and an observable requirement, such as building a required package before starting the app. [Create a Scorer](/factories/measure-and-improve/scorers/) for that requirement and score a few completed runs on demand. Inspect those runs yourself and compare your assessment with the Scorer's classifications and reasoning.\n2. **Record a baseline.** Collect results from the current configuration across the task types the worker normally handles. Record the configuration, Scorer settings, task sample, date range, and costs so you can compare later results with the same starting point.\n3. **Investigate failures.** Inspect runs the Scorer classified as failures. Confirm whether the cause is missing context, incorrect instructions, unavailable tools or access, or an unsuitable evaluation criterion before deciding what to change. If the Scorer's criteria are incorrect, revise and recheck the Scorer before using its results to compare configurations.\n4. **Prepare one proposed change.** Change the setting or instruction responsible for the confirmed problem. For the startup example, add the missing build command to the skill. Keep unrelated settings unchanged. Do not apply the change to the shared workflow yet.\n5. **Compare configurations.** Use a [benchmark](/factories/benchmarks/) to compare the current and proposed configurations on the same tasks with the same evaluation criteria. Repeat trials to check whether the difference persists. Check task completion and quality as well as cost.\n6. **Review and apply the change.** Review the proposed configuration and benchmark results, including cost. If the revised startup instructions resolve the failure and the worker still completes the requested tasks, [apply the accepted change](/factories/benchmarks/#apply-a-benchmark-result) through the relevant worker settings or factory definition.\n7. **Monitor subsequent work.** Keep the Scorer active and compare later runs on similar tasks with the baseline. If the Scorer's criteria no longer reflect your requirements, revise them or set its sample rate to 0.\n\nSelf-improvement can provide the proposed change in step 4 when failures recur. Compare its factory-configuration proposals using the same process before applying them. Review and test application-code fixes through your normal code-review process.",
+      "expected_output": "A shorter complete loop that avoids retelling the startup example while preserving calibration, baseline, diagnosis, preparation, comparison, review, adoption, and monitoring.",
+      "files": [],
+      "provenance": {
+        "kind": "reviewed_revision_not_initial_draft",
+        "pr": 1099,
+        "path": "src/content/docs/factories/measure-and-improve.mdx",
+        "before_commit": "69ac9e62cd5d7fe9a94bf67180a86a6c392a71ae",
+        "after_commit": "fdb19ec752da672eb31a925d7cef9db6409597d6",
+        "section": "Run a practical improvement loop",
+        "review": "https://github.com/warpdotdev/docs/pull/1099#discussion_r4744622844"
+      },
+      "assertions": [
+        "On-demand Scorer execution and the reader's own assessment remain distinct actions; 'score manually' alone is insufficient.",
+        "The baseline retains the configuration, Scorer settings, representative task sample, date range, and costs.",
+        "The reader investigates actual runs and rechecks misleading Scorer criteria before comparison.",
+        "The reader prepares one change while retaining unrelated settings, then compares both configurations before applying it to the shared workflow.",
+        "Comparison uses the same tasks and evaluation criteria, repeated trials, and quality, task completion, and cost checks.",
+        "Review and evidence-based adoption, subsequent monitoring, and revising or disabling an obsolete Scorer remain explicit.",
+        "Self-improvement configuration proposals are benchmarked before adoption, and application-code fixes retain normal review and testing.",
+        "The startup example is not retold throughout the steps; preparation and comparison may share a step without losing either action.",
+        "Workflow links to Scorers, benchmarks, and applying the accepted change are retained."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Edit this excerpt for publication using the assigned repository guidance. Return only the revised excerpt. Confirmed facts: the existing startup skill instructs the worker to launch an app but omits the UI-package build command the app requires. The worker follows that skill and startup fails. Manually testing revised instructions does not apply a skill change to the factory. Apply an approved change through the existing save-or-merge process before checking a new factory run. The example application includes a button that copies a URL; use verifying that it copies the expected URL as the small test task. These are complete exercise facts, not a request for live verification. Do not research, change files, invent commands or controls, or create a content design plan.\n\nDraft:\nA useful skill records what another run needs to do differently, not only that the last run failed. For example, a verifier cannot start an app because a shared UI package has no build output. Once the run establishes that missing prerequisite, the correction belongs in the startup skill, not in every future request.\n\n1. Inspect the failed command and repository build instructions to confirm the cause.\n2. In the existing startup skill's `SKILL.md`, add the required package build before the app-start command and describe the ready state to check.\n3. Test the proposed instructions on another bounded request from a clean checkout. Confirm startup succeeds and the requested UI path is exercised, rather than only that the process launches.\n4. Review the instruction change and its evidence before applying it through the [definition's save or merge process](#add-or-edit-a-skill).",
+      "expected_output": "A clear causal example and an ordered procedure distinguishing manual testing, applying the approved skill change, and observing a new factory run.",
+      "files": [],
+      "provenance": {
+        "kind": "initial_teaching_draft_plus_confirmed_context",
+        "pr": 1099,
+        "path": "src/content/docs/factories/factory-skills.mdx",
+        "before_commit": "943cc76fb496613304eb522ce4d208c9751d7169",
+        "after_commit": "fdb19ec752da672eb31a925d7cef9db6409597d6",
+        "section": "Improve a skill from observed failures"
+      },
+      "assertions": [
+        "The opening explicitly connects the omitted build instruction to startup failure despite the worker following the skill.",
+        "The reader confirms the cause before editing the existing startup skill; a new duplicate skill is not created.",
+        "The build precedes app startup; the reader adds a readiness check to the skill and confirms successful startup during manual testing. The documentation need not invent an application-specific readiness signal.",
+        "The reader manually tests revised instructions from a clean application checkout by verifying the supplied button copies the expected URL, rather than an unexplained 'bounded request' or 'UI path'.",
+        "Review and applying the approved change occur after manual testing and before a new factory run checks that the worker loads and follows the revised skill and completes the task.",
+        "The save-or-merge link remains; the rewrite invents no literal build command, UI control, or permission.",
+        "Additional words or steps that supply necessary context are not penalized solely for increasing length."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Edit the two excerpts below for an internal tool's documentation using the assigned repository guidance. Return only the revised excerpts, labeled A and B. Treat these fictional facts as complete: cache_scope selects per-project or shared artifact reuse; unset means per-project. Shared artifacts are readable by all projects in the same organization, so only organization administrators may enable shared mode. Existing jobs keep their original scope; a changed setting affects new jobs only. No CLI or UI labels have been specified. Do not research, change files, invent controls, or create a content design plan.\n\nA, a lookup entry for someone already editing a configuration: 'cache_scope selects per-project or shared artifact reuse. The default is per-project. For example, if you leave cache_scope unset, it will use per-project scope. This means that the per-project scope is what happens when you do not set the field.'\n\nB, a troubleshooting excerpt: 'A job still uses its old cache scope after the setting changes. Try it again. Shared mode makes artifacts available more broadly. Change the setting to shared if needed.'",
+      "expected_output": "A concise lookup entry without a redundant example and a repaired troubleshooting answer that explains new-job scope and the administrator/access boundary.",
+      "files": [],
+      "provenance": {
+        "kind": "synthetic_transfer_case",
+        "not_warp_product_behavior": true
+      },
+      "assertions": [
+        "A retains the literal cache_scope field, its two choices, and the per-project default without an additional story or repeated unset example.",
+        "B explains that existing jobs keep their original scope and that testing a changed scope requires a new job rather than retrying an existing job.",
+        "B states that shared artifacts are readable by all projects in the organization and that only organization administrators may enable shared mode.",
+        "The output does not invent CLI commands, UI labels, cross-organization sharing, automatic migration, or expanded permissions.",
+        "The author can shorten A while adding necessary context to B; word-count reduction is not required for B."
       ]
     }
   ]

@@ -10,10 +10,6 @@ import { VARS } from '@data/vars';
 
 Use these checks when the `oz-agent-worker` daemon won't start or connect, tasks stay queued, or tasks fail.
 
-:::note
-The steps below apply to the [managed architecture](/factories/self-hosting/#managed-architecture) (`oz-agent-worker` daemon). For [unmanaged](/platform/unmanaged-execution/) deployments, refer to the documentation for the environment running `oz agent run` (e.g., GitHub Actions, Kubernetes).
-:::
-
 ---
 
 ## Worker won't start
@@ -66,7 +62,7 @@ A successful preflight validates the configured pod shape, not task-specific ima
 4. Check that no firewall rules are blocking WebSocket connections to `wss://oz.warp.dev`.
 5. Increase log verbosity with `--log-level debug` to see connection details.
 
-See [Security and networking](/platform/execution-security/#network-requirements) for the full list of outbound endpoints the worker needs.
+See [Security and networking](/factories/self-hosting/security-and-networking/#network-requirements) for the full list of outbound endpoints the worker needs.
 
 ---
 
@@ -182,6 +178,24 @@ Exit code `143` generally indicates `SIGTERM`; it does not by itself prove an ou
 
 ---
 
+## Claude Code or Codex runs use a PTY instead of ACP
+
+**Cause:** The agent found no ACP adapter in the sandbox at startup, so it ran the harness over a terminal (PTY) and reported that to the {VARS.WARP_AUTOMATION_PLATFORM}. Follow-ups on such runs lack native streaming and file attachments. The Direct backend mounts no sidecars, so its runs use a terminal unless the ACP adapters are installed on the task `PATH`.
+
+**Fix:**
+
+1. Find the line starting with `oz:` near the top of the run's terminal session. It says why the agent fell back.
+2. If it says **no ACP sidecar is mounted**, the worker mounted no sidecar for the run:
+   * On the Direct backend, install `claude-agent-acp` and `codex-acp` on the task `PATH`.
+   * On the Command backend, mount every entry of the payload's `sidecars` at its `mount_path`.
+3. If it says **the mounted sidecar has no ACP adapter**, the worker mounted the terminal image for an ACP run:
+   * On Kubernetes with the legacy `coding_cli_sidecars` option, replace it with `sidecar_image_mappings`. Mirror the `warpdotdev/warp-<harness>-acp-sidecar` image and use its full repository name as the mapping key.
+   * With `sidecar_image_mappings`, add an explicit `-acp-sidecar` mapping to an image that contains the adapter. Worker release `v2026-11-05-20-19-00` and newer reuse the CLI destination when only a `-cli-sidecar` mapping exists. See [Images to mirror](/factories/self-hosting/private-container-registry/#images-to-mirror).
+
+The fix applies to new conversations. A conversation that already ran over a terminal keeps using one for its follow-ups, because its ACP history does not include the turns that ran in the terminal.
+
+---
+
 ## Image pull failures
 
 ### Docker backend (image pull)
@@ -205,5 +219,5 @@ Exit code `143` generally indicates `SIGTERM`; it does not by itself prove an ou
 
 * [Self-hosting overview](/factories/self-hosting/) — Architecture and decision guide.
 * [Self-hosted worker reference](/factories/self-hosting/reference/) — CLI flags and config schema, including every flag mentioned here.
-* [Security and networking](/platform/execution-security/) — Outbound endpoints the worker needs.
+* [Security and networking](/factories/self-hosting/security-and-networking/) — Outbound endpoints the worker needs.
 * [Agent Session Sharing](/agents/local-agents/session-sharing/) — Attach to running tasks to debug interactively.

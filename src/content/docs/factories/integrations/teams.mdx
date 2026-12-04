@@ -12,13 +12,33 @@ Connect a factory to Microsoft Teams so mentions in standard and shared channels
 
 ## Who completes each part
 
-* **Warp workspace admin** - Starts the connection or sends a setup request.
-* **Teams approver** - Uploads, approves, and installs the Warp app under your organization's Teams policies, then connects the installation to Warp. Different people can handle app approval and adding the app to a team.
-* **Factory editor** - Selects the connected teams and channels for the factory.
+* **Warp workspace admin** - Starts the connection or sends a setup request, and connects the installed team to the workspace.
+* **Teams approver (Teams admin or team owner)** - Downloads, uploads, approves, and installs the Warp app under your organization's Teams policies, then connects the installation to Warp. Different people can handle app approval and adding the app to a team.
+* **Factory Editor** - Selects the connected teams and channels for the factory.
 
 :::caution
 The integration supports standard and shared channels. Private channels and direct messages are not supported.
 :::
+
+## Permissions
+
+Microsoft account linking and Teams app installation are separate authorizations. The account-linking flow requests OpenID Connect identity scopes; it doesn't describe the bot's Microsoft Graph access.
+
+The table separates account-linking scopes from the Teams app's declared permissions. Compare the app version you're installing with these declarations, and review any additional Microsoft Entra API permissions and tenant grants separately.
+
+| Scope or permission surface | Granted access | Function in Warp | Boundary |
+| --- | --- | --- | --- |
+| `openid` in account linking | Authenticate the Microsoft user with an ID token | Verify the Microsoft account being linked | Doesn't authorize reading Teams messages |
+| `profile` in account linking | Basic identity claims, including the user's object ID | Match the user and Microsoft organization to Warp | The linking request doesn't include `offline_access` |
+| `identity` in manifest `permissions` | Legacy declaration for user identity | Declare the app's identity capability | Not an OpenID Connect or Microsoft Graph scope |
+| `messageTeamMembers` in manifest `permissions` | Legacy declaration for messaging team members | Declare the app's messaging capability | Doesn't mean Warp exposes direct-message tools |
+| `team` in `bots[].scopes` | Bot installation context, not an API permission | Receive activity and send bot replies in teams | No `personal` or `groupChat` bot scope is declared; `supportsFiles` is `false` |
+| `ChannelMessage.Read.Group` | Application resource-specific consent (RSC): read the installed team's channel messages without a signed-in user | Receive channel activity and retrieve thread history | Includes messages without an **@Warp** mention; limited to the team where consent is granted, not the entire tenant |
+| `ChannelSettings.Read.Group` | Application RSC: read the installed team's channel names, descriptions, and settings | Resolve channel metadata when retrieving context | Read-only; limited to the team where consent is granted |
+
+The two RSC permissions are declared as `Application`, not `Delegated`, under `authorization.permissions.resourceSpecific`. [RSC](https://learn.microsoft.com/en-us/microsoftteams/platform/graph-api/rsc/resource-specific-consent) is granted during installation or upgrade in a specific team. Non-RSC Graph permissions are [managed separately in Microsoft Entra ID](https://learn.microsoft.com/en-us/microsoftteams/platform/graph-api/app-permissions/teams-app-permissions) and aren't established by this manifest. Microsoft [deprecates the top-level `permissions` field](https://learn.microsoft.com/en-us/microsoft-365/extensibility/schema/root?view=m365-app-1.25#permissions); its legacy entries aren't additional Graph grants.
+
+Warp's [shared-channel rules](#use-shared-channels) and [tool limitations](#what-agents-can-do-in-teams) describe runtime restrictions, not the full authority granted to the installed app. To withdraw access, review the Teams installation and Entra grants as well as [disconnecting Microsoft Teams in Warp](#disconnect-microsoft-teams). Signing out unlinks your account; it doesn't uninstall the bot.
 
 ## Set up Microsoft Teams
 
@@ -78,7 +98,7 @@ Connecting Microsoft Teams gives factory agents Warp-managed Teams tools. An age
 * Post a new top-level channel message.
 * Resolve a Teams member.
 
-These tools are separate from [configured MCP servers](/platform/mcp/). They cannot list channels, read private channels, send direct messages, add reactions, upload files, or read other shared-channel threads.
+These tools are separate from [configured MCP servers](/factories/mcp/). They cannot list channels, read private channels, send direct messages, add reactions, upload files, or read other shared-channel threads.
 
 ## Configure Microsoft Teams as code
 
@@ -96,7 +116,7 @@ Omit `autoRespondToThreadReplies`, or set it to `true`, for the default-on behav
 ```markdown title="automations/teams-app-mentions/automation.md"
 ---
 enabled: true
-agent: foreman
+worker: foreman
 triggers:
   - provider: teams
     event: app_mention
@@ -119,13 +139,13 @@ For UI-selected teams and standard channels, copy these values from the seeded a
 
 Optional `keywords` and `user_ids` filters narrow matching by message content and author.
 
-See the [Factory definition syntax](/factories/factory-as-code/#integrations) for integration settings, triggers, and filter shapes.
+See [Factory definition as code](/factories/factory-as-code/#integrations) for integration settings, triggers, and filter shapes.
 
 ## Troubleshooting
 
 * **Microsoft Teams is missing in Warp** - Ask a workspace admin to confirm the integration is enabled. If it isn't available, <a href={VARS.CONTACT_SALES_URL}>contact sales</a>.
-* **An installed team is missing in Warp** - Confirm the app is approved and added to that team in Microsoft Teams, then return to setup to connect the installation to Warp. For an inactive approval link, see [managing pending requests](/factories/connect-your-factory/#manage-pending-requests).
-* **Warp says, "This Microsoft Teams channel isn't connected to a Warp Factory. Connect this team to a Factory, then mention this bot again."** - Finish connecting the installation to Warp, then select the team and channel in the factory's **Settings** and click **Enable**. Mention **@Warp** again.
+* **An installed team is missing in Warp** - Confirm the app is approved, then click **Add** for that team from **Apps** > **Built for your org** in Teams. A Warp workspace admin or delegated approver must then connect the team to the workspace. For an inactive approval link, see [managing pending requests](/factories/connect-your-factory/#manage-pending-requests).
+* **Warp asks you to connect your account and team to Microsoft Teams** - Finish connecting the team on the top-level **Integrations** page, select the team and channel in the factory's **Settings** and click **Enable**, then mention **@Warp** again.
 * **Warp doesn't acknowledge a mention** - Confirm the team and channel are selected, mention **@Warp**, and follow any private account-linking prompt. For a shared channel, check the [shared-channel rules](#use-shared-channels).
 * **A channel is missing from the picker** - The picker lists standard channels only. Add a shared channel through the [factory definition](#configure-microsoft-teams-as-code).
 * **One mention starts two runs** - Narrow or remove overlapping **App mentioned** and **Message posted in channel** triggers.
@@ -141,7 +161,8 @@ The factory's app uses message content and supported attachments from the channe
 
 ## Related pages
 
-* [**Connect your factory**](/factories/connect-your-factory/) - Choose the sources that route work into the factory.
-* [**Factory automations**](/factories/automations/) - Edit trigger filters and avoid overlapping Teams triggers.
-* [**Factory definition**](/factories/factory-as-code/) - Declare `microsoft-teams` and `teams` triggers as code.
-* [**Slack**](/factories/integrations/slack/) - The other chat intake path for factories.
+* [Permissions for factory integrations](/factories/integrations/permissions/) - Compare grants and review status across providers
+* [Connect your factory](/factories/connect-your-factory/) - Choose the sources that route work into the factory
+* [Factory automations](/factories/automations/) - Edit trigger filters and avoid overlapping Teams triggers
+* [Factory definition as code](/factories/factory-as-code/) - Declare `microsoft-teams` and `teams` triggers as code
+* [Slack](/factories/integrations/slack/) - The other chat intake path for factories

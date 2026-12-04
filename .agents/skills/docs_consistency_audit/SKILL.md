@@ -96,9 +96,16 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py prefl
   --docs-repo /workspace/docs \
   --warp-repo /workspace/warp \
   --warp-server /workspace/warp-server \
+  --sync-sources \
   --fetch-state-branch \
   --output /tmp/docs-consistency-preflight.json
 ```
+
+`--sync-sources` fetches `origin`'s default branch and fast-forwards clean default-branch
+checkouts of `/workspace/docs`, `/workspace/warp`, and `/workspace/warp-server` so
+prewarmed sandboxes do not block on stale commits. It never edits, commits, or pushes to
+any source repository, and blocks if a checkout is dirty, on a non-default branch, or
+cannot fast-forward.
 
 Record all three commits and branches. Do not use a non-default source branch as proof of
 released behavior. When the state branch exists, check it out in a temporary worktree or
@@ -115,12 +122,14 @@ Run the owning checks and save their machine-readable output:
 ```bash
 python3 .agents/skills/style_lint/style_lint.py --all --output /tmp/style-lint.json
 python3 .agents/skills/validate_ui_refs/validate_ui_refs.py --all --output /tmp/ui-refs.json
-python3 .agents/skills/missing_docs/scripts/test_audit_docs.py
 ```
 
 Import only relevant ownership and delegation signals. A failure in an adjacent check
 blocks only when its missing output can change the audit answer; record other
-unavailability in the full artifact and lower confidence.
+unavailability in the full artifact and lower confidence. Do not run unit test suites
+(`test_audit_consistency.py`, `test_audit_docs.py`) or `benchmark` during routine
+scheduled runs; those belong in `## Verification` when changing audit code, rules, or
+schedules.
 
 ### 3. Inventory pages and plan extraction
 
@@ -135,10 +144,14 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py inven
   --output /tmp/docs-consistency-inventory.json
 ```
 
-The script excludes changelog history, release notes, the 404 page, redirect stubs, and
-reviewed historical migration text before model work. It records route, title, headings,
-role, source hash, and candidate factual sections. Only new, changed, deleted, or
-invalidated pages enter extraction.
+Keep `--max-pages 80 --max-characters 750000` on scheduled runs; do not shrink
+`--max-pages` to small ad-hoc subsets (such as 4–12 pages). The script prioritizes
+previously deferred `backlog_pages` ahead of newly changed pages so backlogs drain
+deterministically instead of starving behind alphabetical churn. It excludes changelog
+history, release notes, the 404 page, third-party open-source license notices, redirect
+stubs, and reviewed historical migration text before model work. It records route, title,
+headings, role, source hash, and candidate factual sections. Only new, changed, deleted,
+or invalidated pages enter extraction.
 
 If the configured page or character budget is exhausted, finish the current shard, mark
 coverage `partial`, retain the backlog, and do not resolve findings. For every deferred
@@ -175,7 +188,40 @@ turn an internal route into a public claim.
 
 ### 5. Extract claims from changed sections
 
-Send one bounded candidate section plus page metadata to the model. Require JSON only.
+Process all `selected_pages` from the inventory plan in bounded batches until
+`remaining_selected_pages` reaches `0`:
+
+```bash
+python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py extract-batch \
+  --inventory /tmp/docs-consistency-inventory.json \
+  --docs-repo /workspace/docs \
+  --claims /tmp/docs-consistency-claims.json \
+  --batch-pages 15 \
+  --batch-characters 120000 \
+  --output /tmp/docs-consistency-batch.json
+```
+
+Each packet supplies page metadata (`path`, `route`, `title`, `role`, `source_sha256`),
+exact numbered source lines for every candidate section, and any `zero_candidate_pages`
+requiring no model claims. Extract claims for the batch into
+`/tmp/docs-consistency-batch-claims.json`, then validate and merge immediately:
+
+```bash
+python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py merge-claims \
+  --base /tmp/docs-consistency-claims.json \
+  --batch /tmp/docs-consistency-batch-claims.json \
+  --inventory /tmp/docs-consistency-inventory.json \
+  --include-zero-candidate-pages \
+  --repository-root warpdotdev/docs=/workspace/docs \
+  --redirects /workspace/docs/vercel.json \
+  --output /tmp/docs-consistency-claims.json
+```
+
+Repeat `extract-batch` and `merge-claims` until all `selected_pages` are extracted. Only
+if the session genuinely approaches execution limits after completing multiple batches,
+pass `--defer-unprocessed` to `run` in step 7 so remaining selected pages move cleanly
+into `backlog_pages` with `coverage: partial` instead of losing completed batches.
+
 Each claim must contain:
 
 - `source`: repository, path, route, heading, stable heading anchor, exact line range,
@@ -220,6 +266,24 @@ public `scope_quotes`, `qualifier_status`, `context_complete`, one allowed verdi
 rationale, authority reason, and suggested resolution class. A candidate without a
 matching valid adjudication remains unverified and cannot enter findings or notifications.
 The script rejects unsupported quotes and schema-incomplete adjudications.
+
+When consulting saved finding metadata, use the candidate's `candidate_id` from the
+prepass output, not its array index or category:
+
+```bash
+python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py prior-finding \
+  --candidates /tmp/docs-consistency-candidates.json \
+  --candidate-id CANDIDATE_ID \
+  --state-dir STATE_WORKTREE/.agents/state/docs_consistency_audit
+```
+
+Replace `CANDIDATE_ID` with the selected candidate's ID. This read-only command prints
+JSON with `finding` set to the saved finding for the same stable claim pair, or `null`
+when none exists. Categories describe findings, not identities; a `cli` topic can have
+a `permissions` category. A missing match is normal: write a fresh adjudication without
+saved metadata. Multiple matches or an unknown candidate block comparison. Treat saved
+metadata as history only; recheck current public scope, verdict, severity, and confidence
+before submitting an adjudication. Do not copy a prior decision as current evidence.
 
 Two narrower claims with disjoint qualifiers do not conflict. A universal claim can
 conflict with a narrower counterexample unless the universal claim contains matching

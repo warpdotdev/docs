@@ -23,7 +23,7 @@ Run the `oz-agent-worker` daemon with the **Docker backend** — the default man
 * Managed self-hosting access, network connectivity, and credentials. See the [shared managed prerequisites](/factories/self-hosting/#managed-prerequisites).
 * A Linux VM, server, or workstation, or a macOS or Windows host using a native worker binary.
 * A `linux/amd64` or `linux/arm64` Docker daemon running Linux containers. Windows containers are not supported.
-* A glibc-based task image with the required tools and dependencies. See [custom environment images](/platform/environments/). Musl-based images such as Alpine Linux are not supported.
+* A glibc-based task image with the required tools and dependencies. See [custom environment images](/factories/environments/). Musl-based images such as Alpine Linux are not supported.
 
 ### Install Docker
 
@@ -157,6 +157,16 @@ Pass it with `--config-file config.yaml`. See the [Self-hosted worker reference]
 
 ---
 
+## Harness transport
+
+Claude Code and Codex runs on a Docker worker use the Agent Client Protocol (ACP), which gives follow-ups native streaming and file attachments. The worker mounts the `warpdotdev/warp-<harness>-acp-sidecar` image for such a run. Mounting the assigned ACP image does not require a worker upgrade.
+
+If the agent finds no ACP adapter in the sandbox, for example because a mirror maps that repository to the terminal image, it falls back to a terminal (PTY) and reports the transport so the {VARS.WARP_AUTOMATION_PLATFORM} can deliver follow-ups accordingly.
+
+For mirrored registries, see [Images to mirror](/factories/self-hosting/private-container-registry/#images-to-mirror).
+
+---
+
 ## Docker connectivity
 
 The worker uses the standard Docker client discovery mechanism to find the Docker daemon.
@@ -234,7 +244,7 @@ Once your Docker worker is connected, route tasks to it with `--host "<your-work
 
 * [Self-hosting quickstart](/factories/self-hosting/quickstart/) — ~10-minute path to a running Docker worker.
 * [Self-hosted worker reference](/factories/self-hosting/reference/) — Full CLI flag and config file schema.
-* [Environments](/platform/environments/) — Define the Docker image, repos, and setup commands for tasks.
+* [Environments](/factories/environments/) — Define the Docker image, repos, and setup commands for tasks.
 * [Private container registry](/factories/self-hosting/private-container-registry/) — Mirror worker and task images and configure private-registry pulls.
-* [Security and networking](/platform/execution-security/) — Data boundaries, egress, and Docker socket considerations.
+* [Security and networking](/factories/self-hosting/security-and-networking/) — Data boundaries, egress, and Docker socket considerations.
 * [Troubleshooting](/factories/self-hosting/troubleshooting/) — Common issues with the Docker backend.
