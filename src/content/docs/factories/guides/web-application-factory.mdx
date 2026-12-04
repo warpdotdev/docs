@@ -130,7 +130,7 @@ One implement worker can serve both areas when it knows where each lives and how
    :::
 
 2. Reuse your verification worker, keeping its existing file. If you need a new worker, preserve the definition's [root](/factories/factory-as-code/#directory-structure): create `workers/verify/worker.md` in a `workers/` tree or `agents/verify/agent.md` in an `agents/` tree. Adapt the verifier in `ui-verification` without adding a second root:
-   * Set `agentType: VERIFY`, `model: auto`, and `workerHost: warp`.
+   * Set `workerRole: VERIFY`, `model: auto`, and `workerHost: warp`.
    * Provide a skill with the app's start command, readiness URL, sample data, and visible states to capture.
    * If sign-in is required, configure a test account through [factory secrets](/factories/secrets/) and document its use in the skill. Do not use production credentials or customer data. Writing instructions does not grant access.
    * Add a blueprint verification stage assigned to this worker, with the PR, commit, and visible criteria as inputs. Require the tested commit, observations, check results, and evidence links as outputs for the foreman's handoff stage.
