@@ -6,6 +6,27 @@
       "firstParagraphOfSection": "## How Warp compares to other terminals and editors"
     },
     "experimentId": "AR-20261125-5",
-    "reviewBy": "2026-12-27"
+    "firstReviewOn": "2026-12-12",
+    "reviewBy": "2026-12-27",
+    "owner": "rachaelrenk",
+    "trackingIssue": "https://github.com/warpdotdev/docs/issues/1170",
+    "measurement": {
+      "projectId": "or_d61b3836-8f64-45ea-ac1d-5b80502a6164",
+      "modelChannelId": "openai-0",
+      "metric": "citation_count / retrieval_count",
+      "baseline": {
+        "start": "2026-11-11",
+        "end": "2026-11-24",
+        "citationCount": 6,
+        "retrievalCount": 49
+      },
+      "treatmentObservedAt": "2026-11-28T06:20:47.840Z",
+      "minimumObservationDays": 14,
+      "targetCitationsPerRetrieval": 0.35,
+      "suggestedFirstWindow": {
+        "start": "2026-11-29",
+        "end": "2026-12-12"
+      }
+    }
   }
 ]

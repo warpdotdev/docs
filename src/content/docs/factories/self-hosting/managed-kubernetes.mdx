@@ -136,7 +136,7 @@ Each release runs a single worker replica. To scale out, install more releases w
 * `kubernetesBackend.useImageVolumes` — Use native Kubernetes image volumes instead of root init containers to materialize sidecars. Defaults to `false`.
 * `kubernetesBackend.preflightImage` — Image for the startup preflight Job. Set this if your cluster restricts allowed registries.
 * `kubernetesBackend.preflightResources` — CPU and memory requests and limits for preflight containers.
-* `kubernetesBackend.sidecarImage` — Internal-registry override for the Warp agent sidecar image.
+* `kubernetesBackend.sidecarImage` — Internal-registry override for the Warp Agent sidecar image.
 * `kubernetesBackend.sidecarImageMappings` — Map of Warp sidecar repositories to mirrored image references, applied to every assigned sidecar. See [Pulling self-hosted images from a private registry](/factories/self-hosting/private-container-registry/).
 * `kubernetesBackend.unschedulableTimeout` — How long a task Pod can stay unschedulable before the worker fails the task. Defaults to `10m`. Set to `0s` to disable.
 * `kubernetesBackend.setupCommand` — Shell command to run before each task.
@@ -156,6 +156,16 @@ Each release runs a single worker replica. To scale out, install more releases w
 * `warp.apiKeySecret.key` — Key within the Secret. Defaults to `WARP_API_KEY`.
 
 See the [Self-hosted worker reference](/factories/self-hosting/reference/#kubernetes-backend-config) for the full config file schema.
+
+---
+
+## Harness transport
+
+Claude Code and Codex runs on a Kubernetes worker use the Agent Client Protocol (ACP), which gives follow-ups native streaming and file attachments. The worker mounts the `warpdotdev/warp-<harness>-acp-sidecar` image for such a run.
+
+If the agent finds no ACP adapter in the sandbox, for example because a mirror maps that repository to the terminal image, it falls back to a terminal (PTY) and reports the transport so the {VARS.WARP_AUTOMATION_PLATFORM} can deliver follow-ups accordingly.
+
+For mirrored registries, see [Images to mirror](/factories/self-hosting/private-container-registry/#images-to-mirror).
 
 ---
 

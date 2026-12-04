@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -20,6 +20,10 @@ function fixture(t, entries = registry) {
 	t.after(() => rmSync(repo, { recursive: true, force: true }));
 	mkdirSync(join(repo, 'scripts'));
 	copyFileSync(new URL('./validate-aeo-answer-openings.mjs', import.meta.url), join(repo, 'scripts/validate-aeo-answer-openings.mjs'));
+	for (const name of ['aeo-answer-openings.mjs', 'aeo-experiment-registry.mjs']) {
+		copyFileSync(new URL(`./${name}`, import.meta.url), join(repo, 'scripts', name));
+	}
+	symlinkSync(new URL('../node_modules', import.meta.url), join(repo, 'node_modules'), 'dir');
 	writeFileSync(join(repo, 'scripts/aeo-answer-openings.json'), JSON.stringify(entries));
 	return {
 		writePage(text) {
@@ -39,6 +43,32 @@ test('preserves an opening through whitespace changes and surrounding copyedits'
 	const result = repo.run();
 	assert.equal(result.status, 0, result.stderr);
 	assert.match(result.stdout, /AEO answer opening validation passed \(1 entries\)/);
+});
+
+for (const [name, text] of [
+	['a hidden MDX expression', section(`{false && ${JSON.stringify(entry.requiredOpening)}}`)],
+	['an indented later heading', section(`Other opening.\n   ## Another section\n${entry.requiredOpening}`)],
+	['an inline code example', section(`\`${entry.requiredOpening}\``)],
+	['a JSX component', section(`<span hidden>${entry.requiredOpening}</span>`)],
+	['an MDX comment', section(`{/* ${entry.requiredOpening} */}`)],
+]) {
+	test(`does not count ${name} as the protected prose`, (t) => {
+		const repo = fixture(t);
+		repo.writePage(text);
+		assertFailure(repo.run(), 'first prose paragraph');
+	});
+}
+
+test('allows harmless inline formatting around the literal treatment', (t) => {
+	const repo = fixture(t);
+	repo.writePage(section(`**${entry.requiredOpening}**`));
+	assert.equal(repo.run().status, 0);
+});
+
+test('invalid MDX HTML-comment syntax fails rather than hiding a treatment', (t) => {
+	const repo = fixture(t);
+	repo.writePage(section(`<!-- ${entry.requiredOpening} -->`));
+	assertFailure(repo.run(), 'could not be parsed');
 });
 
 function assertFailure(result, reason, guarded = entry) {
@@ -94,13 +124,14 @@ for (const [name, text] of [
 	});
 }
 
-test('an intact but expired treatment prompts judging, retirement, or deliberate extension', (t) => {
+test('an intact treatment past its review date warns without blocking CI', (t) => {
 	const expired = { ...entry, reviewBy: '2000-01-01' };
 	const repo = fixture(t, [expired]);
 	repo.writePage(section(entry.requiredOpening));
 	const result = repo.run();
-	assertFailure(result, 'review-by date has passed', expired);
-	assert.ok(result.stderr.includes('Judge the experiment and retire its registry entry, or extend reviewBy deliberately'));
+	assert.equal(result.status, 0, result.stderr);
+	assert.match(result.stderr, /due or overdue/);
+	assert.match(result.stderr, /Dates do not block CI/);
 });
 
 test('an intact treatment remains valid on its UTC review-by date', (t) => {

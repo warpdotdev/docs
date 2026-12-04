@@ -14,7 +14,7 @@ Connect a factory to Microsoft Teams so mentions in standard and shared channels
 
 * **Warp workspace admin** - Starts the connection and connects the installed team to the workspace.
 * **Teams admin or team owner** - Downloads and adds the Warp app. A Teams admin uploads and approves it.
-* **Factory editor** - Selects the connected teams and channels for the factory.
+* **Factory Editor** - Selects the connected teams and channels for the factory.
 
 :::caution
 The integration supports standard and shared channels. Private channels and direct messages are not supported.
@@ -114,7 +114,7 @@ Omit `autoRespondToThreadReplies`, or set it to `true`, for the default-on behav
 ```markdown title="automations/teams-app-mentions/automation.md"
 ---
 enabled: true
-agent: foreman
+worker: foreman
 triggers:
   - provider: teams
     event: app_mention

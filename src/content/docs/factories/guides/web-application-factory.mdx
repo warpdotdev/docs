@@ -10,7 +10,7 @@ next: false
 
 Use Warp Factories to coordinate frontend and backend changes that ship together. Workers run the app's checks and verify user-facing changes in a browser.
 
-Start with the [Factory Blueprints](/factories/blueprints/) workflow from [factory setup](/factories/quickstart/). Adapt repository settings from [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/single-repo-quickstart) and the verifier's resources from [`ui-verification`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/ui-verification), keeping your workflow in the blueprint.
+Start with the [Factory Blueprints](/factories/blueprints/) workflow from [factory setup](/factories/quickstart/). Adapt repository settings from [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart) and the verifier's resources from [`ui-verification`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/ui-verification), keeping your workflow in the blueprint.
 
 ## How a web application factory is organized
 
@@ -52,7 +52,7 @@ The factory checks out the repositories it lists on every run, so list every rep
    repositories:
      - owner: acme
        name: storefront
-   agentDefaults:
+   workerDefaults:
      model: auto
      runner: linux-app
    ```
@@ -130,7 +130,7 @@ One implement worker can serve both areas when it knows where each lives and how
    :::
 
 2. Reuse your verification worker, keeping its existing file. If you need a new worker, preserve the definition's [root](/factories/factory-as-code/#directory-structure): create `workers/verify/worker.md` in a `workers/` tree or `agents/verify/agent.md` in an `agents/` tree. Adapt the verifier in `ui-verification` without adding a second root:
-   * Set `agentType: VERIFY`, `model: auto`, and `workerHost: warp`.
+   * Set `workerRole: VERIFY`, `model: auto`, and `workerHost: warp`.
    * Provide a skill with the app's start command, readiness URL, sample data, and visible states to capture.
    * If sign-in is required, configure a test account through [factory secrets](/factories/secrets/) and document its use in the skill. Do not use production credentials or customer data. Writing instructions does not grant access.
    * Add a blueprint verification stage assigned to this worker, with the PR, commit, and visible criteria as inputs. Require the tested commit, observations, check results, and evidence links as outputs for the foreman's handoff stage.
@@ -191,9 +191,9 @@ One implement worker can serve both areas when it knows where each lives and how
 Read https://docs.warp.dev/factories/guides/web-application-factory.md and
 configure my existing blueprint factory for the web application in OWNER/REPO.
 Adapt repository and runner settings from
-https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/single-repo-quickstart
+https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart
 and the verification worker's resources from
-https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/ui-verification.
+https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/ui-verification
 Keep my definition's existing workers/ or agents/ root and worker filenames.
 Put worker-scoped skills beside the worker file. Do not mix roots when
 adapting the examples.
