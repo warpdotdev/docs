@@ -539,7 +539,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					label: 'Integrations',
 					items: [
 						{ slug: 'factories/connect-your-factory', label: 'Connect your factory' },
-						{ slug: 'factories/integrations/permissions' },
+						{ slug: 'factories/integrations/permissions', label: 'Integration permissions' },
 						{
 							label: 'Code forges',
 							collapsed: true,

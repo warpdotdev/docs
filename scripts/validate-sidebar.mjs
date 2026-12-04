@@ -107,6 +107,8 @@ assert.ok(!sectionLabels.includes('Code forges'), 'Code forges must not remain f
 const integrationGroups = [...factories.querySelectorAll('.sidebar-pane details')]
 	.filter((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Integrations');
 assert.equal(integrationGroups.length, 1, 'duplicate Integrations group');
+assert.equal(integrationsGroup.querySelector('a[href="/factories/integrations/permissions/"]')
+	?.textContent.trim(), 'Integration permissions', 'wrong integration permissions label');
 const forgeRoutes = [
 	'factories/integrations/github', 'factories/integrations/gitlab',
 	'factories/integrations/azure-devops', 'factories/code-forges/other-code-forges',
