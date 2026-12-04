@@ -1460,6 +1460,420 @@ class BlockedReportTests(unittest.TestCase):
             self.assertEqual(target.read_bytes(), before)
 
 
+class TestFalconerAuditHardening(unittest.TestCase):
+    def test_sync_authorities_fast_forwards_clean_repo_and_rejects_dirty(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            origin = root / "origin.git"
+            work = root / "work"
+            subprocess.run(["git", "init", "--bare", "-b", "main", str(origin)], check=True, capture_output=True)
+            subprocess.run(["git", "clone", str(origin), str(work)], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(work), "config", "user.email", "test@example.com"], check=True)
+            subprocess.run(["git", "-C", str(work), "config", "user.name", "Test"], check=True)
+            (work / "file.txt").write_text("v1\n")
+            subprocess.run(["git", "-C", str(work), "add", "file.txt"], check=True)
+            subprocess.run(["git", "-C", str(work), "commit", "-m", "v1"], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(work), "push", "origin", "main"], check=True, capture_output=True)
+            # Push a second commit from another clone so work is behind origin/main
+            other = root / "other"
+            subprocess.run(["git", "clone", str(origin), str(other)], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(other), "config", "user.email", "test@example.com"], check=True)
+            subprocess.run(["git", "-C", str(other), "config", "user.name", "Test"], check=True)
+            (other / "file.txt").write_text("v2\n")
+            subprocess.run(["git", "-C", str(other), "add", "file.txt"], check=True)
+            subprocess.run(["git", "-C", str(other), "commit", "-m", "v2"], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(other), "push", "origin", "main"], check=True, capture_output=True)
+            expected_head = subprocess.run(
+                ["git", "-C", str(other), "rev-parse", "HEAD"],
+                check=True, capture_output=True, text=True,
+            ).stdout.strip()
+
+            synced = audit.sync_read_only_repo(work)
+            self.assertTrue(synced["synced"])
+            self.assertEqual(synced["default_branch"], "main")
+            self.assertEqual(synced["commit"], expected_head)
+
+            # Dirty tree must fail loud
+            (work / "file.txt").write_text("dirty\n")
+            with self.assertRaises(audit.AuditError):
+                audit.sync_read_only_repo(work)
+
+    def test_inventory_prioritizes_backlog_and_tracks_full_corpus(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs_repo = root / "docs"
+            content = docs_repo / "src/content/docs"
+            content.mkdir(parents=True)
+            subprocess.run(["git", "init", "-b", "main", str(docs_repo)], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(docs_repo), "config", "user.email", "t@e.com"], check=True)
+            subprocess.run(["git", "-C", str(docs_repo), "config", "user.name", "T"], check=True)
+            for name in ("a.mdx", "b.mdx", "c.mdx"):
+                (content / name).write_text(f"---\ntitle: {name}\n---\nDefault is true.\n")
+            subprocess.run(["git", "-C", str(docs_repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(docs_repo), "commit", "-m", "init"], check=True, capture_output=True)
+
+            inv1 = root / "inv1.json"
+            self.assertEqual(audit.main([
+                "inventory", "--docs-repo", str(docs_repo),
+                "--max-pages", "1", "--output", str(inv1),
+            ]), 0)
+            d1 = json.loads(inv1.read_text())
+            self.assertEqual(d1["extraction_plan"]["selected_pages"], ["src/content/docs/a.mdx"])
+            self.assertEqual(d1["extraction_plan"]["backlog_pages"], ["src/content/docs/b.mdx", "src/content/docs/c.mdx"])
+            self.assertEqual(d1["extraction_plan"]["deterministic_full_corpus_count"], 3)
+
+            # Round-trip through run_pipeline writing persisted state/manifest.json
+            state_dir = root / "state"
+            claims_path = root / "claims.json"
+            claims_path.write_text(json.dumps({
+                "schema_version": 1,
+                "processed_pages": ["src/content/docs/a.mdx"],
+                "claims": [],
+                "adjudicated_findings": [],
+                "extraction_failures": [],
+            }))
+            self.assertEqual(audit.main([
+                "run",
+                "--claims", str(claims_path),
+                "--inventory", str(inv1),
+                "--repository-root", f"warpdotdev/docs={docs_repo}",
+                "--state-dir", str(state_dir),
+                "--artifact-json", str(root / "art.json"),
+                "--artifact-markdown", str(root / "art.md"),
+                "--source-commit", "abc123",
+            ]), 0)
+            saved_manifest = json.loads((state_dir / "manifest.json").read_text())
+            self.assertEqual(
+                saved_manifest["backlog_pages"],
+                ["src/content/docs/b.mdx", "src/content/docs/c.mdx"],
+            )
+
+            # Second inventory using the persisted state/manifest.json prioritizes top-level backlog_pages
+            inv2 = root / "inv2.json"
+            self.assertEqual(audit.main([
+                "inventory", "--docs-repo", str(docs_repo),
+                "--previous-manifest", str(state_dir / "manifest.json"),
+                "--full", "--max-pages", "1", "--output", str(inv2),
+            ]), 0)
+            d2 = json.loads(inv2.read_text())
+            self.assertEqual(d2["extraction_plan"]["selected_pages"], ["src/content/docs/b.mdx"])
+            self.assertEqual(d2["extraction_plan"]["deterministic_full_corpus_count"], 3)
+
+    def test_deterministic_full_corpus_source_vs_docs_outside_extraction_window(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs_repo = root / "docs"
+            content = docs_repo / "src/content/docs"
+            content.mkdir(parents=True)
+            subprocess.run(["git", "init", "-b", "main", str(docs_repo)], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(docs_repo), "config", "user.email", "t@e.com"], check=True)
+            subprocess.run(["git", "-C", str(docs_repo), "config", "user.name", "T"], check=True)
+            # Page a.mdx is selected by --max-pages 1; pages b/c/d are in backlog_pages (outside LLM window)
+            (content / "a.mdx").write_text("---\ntitle: Clean\n---\nNothing wrong here.\n")
+            (content / "b-settings.mdx").write_text(
+                "---\ntitle: Settings\n---\n## Privacy\n"
+                "* `agents.cloud_conversation_storage_enabled` — Default: `false`.\n"
+            )
+            (content / "c-slash.mdx").write_text(
+                "---\ntitle: Forking\n---\n## Slash\n"
+                "Type `/fork from` to branch from an earlier query.\n"
+            )
+            (content / "d-shortcuts.mdx").write_text(
+                "---\ntitle: Shortcuts\n---\n## Keys\n"
+                "* **Open conversation selector** - `⌘Y` (macOS) / `Ctrl+Y` (Windows/Linux)\n"
+            )
+            subprocess.run(["git", "-C", str(docs_repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(docs_repo), "commit", "-m", "init"], check=True, capture_output=True)
+
+            # Real temporary warp source repo parsed by the actual adapters
+            warp_repo = root / "warp"
+            (warp_repo / "app/src/settings").mkdir(parents=True)
+            (warp_repo / "app/src/settings/privacy.rs").write_text(
+                'define_settings_group!(WarpDrivePrivacySettings, settings: [\n'
+                '    is_cloud_conversation_storage_enabled: IsCloudConversationStorageEnabled {\n'
+                '        type: bool,\n'
+                '        default: true,\n'
+                '        private: false,\n'
+                '        toml_path: "agents.cloud_conversation_storage_enabled",\n'
+                '    },\n'
+                ']);\n'
+            )
+            sc_dir = warp_repo / "app/src/search/slash_command_menu/static_commands"
+            sc_dir.mkdir(parents=True)
+            (sc_dir / "commands.rs").write_text(
+                'pub const FORK_FROM: StaticCommand = StaticCommand {\n'
+                '    name: "/fork-from",\n'
+                '};\n'
+            )
+            (sc_dir / "bindings.rs").write_text(
+                'pub fn default_binding_for_command(name: &\'static str) {\n'
+                '    match name {\n'
+                '        "/conversations" => DefaultSlashCommandBinding::PerPlatform(PerPlatformKeystroke {\n'
+                '            mac: "cmd-y",\n'
+                '            linux_and_windows: "ctrl-shift-Y",\n'
+                '        }),\n'
+                '        _ => DefaultSlashCommandBinding::None,\n'
+                '    }\n'
+                '}\n'
+            )
+
+            settings_defaults = audit.parse_settings_defaults(warp_repo)
+            slash_cmds, slash_shortcuts = audit.parse_static_slash_commands(warp_repo)
+            records = []
+            for item in settings_defaults:
+                records.append(audit.authority_record(
+                    topic="settings-default",
+                    entity=item["toml_path"],
+                    predicate="default-value",
+                    value=item["value"],
+                    qualifiers={"release_statuses": ["ga"]},
+                    source_class="public-source-derived",
+                    visibility="public",
+                    release_scope="public-ga",
+                    repository="warpdotdev/warp",
+                    path=item["path"],
+                    source_commit="warp123",
+                    evidence_hash=item["evidence_hash"],
+                    quote=item["quote"],
+                    line_start=item["line_start"],
+                    line_end=item["line_end"],
+                ))
+            for item in slash_cmds:
+                records.append(audit.authority_record(
+                    topic="slash-command",
+                    entity=item["name"],
+                    predicate="defined",
+                    value={"type": "boolean", "normalized": True},
+                    qualifiers={"release_statuses": ["ga"]},
+                    source_class="public-source-derived",
+                    visibility="public",
+                    release_scope="public-ga",
+                    repository="warpdotdev/warp",
+                    path=item["path"],
+                    source_commit="warp123",
+                    evidence_hash=item["evidence_hash"],
+                    quote=item["quote"],
+                    line_start=item["line_start"],
+                    line_end=item["line_end"],
+                ))
+            for item in slash_shortcuts:
+                records.append(audit.authority_record(
+                    topic="keyboard-shortcut",
+                    entity=item["command"],
+                    predicate="default-shortcut",
+                    value={"type": "free-text", "normalized": item["keystroke"]},
+                    qualifiers={"operating_systems": item["operating_systems"]},
+                    source_class="public-source-derived",
+                    visibility="public",
+                    release_scope="public-ga",
+                    repository="warpdotdev/warp",
+                    path=item["path"],
+                    source_commit="warp123",
+                    evidence_hash=item["evidence_hash"],
+                    quote=item["quote"],
+                    line_start=item["line_start"],
+                    line_end=item["line_end"],
+                ))
+
+            inv_path = root / "inv.json"
+            self.assertEqual(audit.main([
+                "inventory", "--docs-repo", str(docs_repo),
+                "--max-pages", "1", "--output", str(inv_path),
+            ]), 0)
+            inv = json.loads(inv_path.read_text())
+            self.assertEqual(inv["extraction_plan"]["selected_pages"], ["src/content/docs/a.mdx"])
+            self.assertEqual(len(inv["extraction_plan"]["backlog_pages"]), 3)
+
+            auth_path = root / "authorities.json"
+            auth_path.write_text(json.dumps({"authority_records": records}))
+            claims_path = root / "claims.json"
+            claims_path.write_text(json.dumps({
+                "schema_version": 1,
+                "processed_pages": ["src/content/docs/a.mdx"],
+                "claims": [],
+                "adjudicated_findings": [],
+                "extraction_failures": [],
+            }))
+            cand_path = root / "candidates.json"
+
+            # 1. Prepass run with both warpdotdev/docs and warpdotdev/warp registered
+            self.assertEqual(audit.main([
+                "run",
+                "--claims", str(claims_path),
+                "--inventory", str(inv_path),
+                "--authorities", str(auth_path),
+                "--repository-root", f"warpdotdev/docs={docs_repo}",
+                "--repository-root", f"warpdotdev/warp={warp_repo}",
+                "--state-dir", str(root / "state"),
+                "--candidate-output", str(cand_path),
+                "--artifact-json", str(root / "prepass.json"),
+                "--artifact-markdown", str(root / "prepass.md"),
+                "--source-commit", "abc123",
+                "--no-state-write",
+            ]), 0)
+            cands = json.loads(cand_path.read_text())["candidates"]
+            topics = {c["left"]["topic"] for c in cands}
+            self.assertEqual(topics, {"settings-default", "slash-command", "keyboard-shortcut"})
+            self.assertTrue(all(c["exact_typed_mismatch"] for c in cands))
+            self.assertTrue(all(c["deterministic_source_check"] for c in cands))
+            # Verify source quotes are real file excerpts, not fabricated line 1-1 placeholders
+            for c in cands:
+                self.assertGreater(c["left"]["source"]["line_start"], 1)
+                self.assertNotIn(" = ", c["left"]["quote"])
+
+            # 2. Adjudicate all 3 source-backed candidates and persist state
+            adjudications = []
+            for c in cands:
+                adjudications.append({
+                    "candidate_id": c["candidate_id"],
+                    "title": f"Source mismatch: {c['left']['topic']}",
+                    "severity": "high",
+                    "confidence": "high",
+                    "verdict": "contradiction",
+                    "rationale": "Public source contradicts public docs.",
+                    "rationale_class": "verified-context",
+                    "canonical_source": "public-source-derived",
+                    "authority_reason": "Public client source is authoritative.",
+                    "suggested_resolution": "Update docs to match public client source.",
+                    "suggested_resolution_class": "align-prose",
+                    "claim_ids": sorted([c["left"]["claim_id"], c["right"]["claim_id"]]),
+                    "scope_quotes": [
+                        {"source": c["left"]["source"], "quote": c["left"]["quote"]},
+                        {"source": c["right"]["source"], "quote": c["right"]["quote"]},
+                    ],
+                    "qualifier_status": "complete",
+                    "context_complete": True,
+                })
+            claims_path.write_text(json.dumps({
+                "schema_version": 1,
+                "processed_pages": ["src/content/docs/a.mdx"],
+                "claims": [],
+                "adjudicated_findings": adjudications,
+                "extraction_failures": [],
+            }))
+            state_dir = root / "state"
+            self.assertEqual(audit.main([
+                "run",
+                "--claims", str(claims_path),
+                "--inventory", str(inv_path),
+                "--authorities", str(auth_path),
+                "--repository-root", f"warpdotdev/docs={docs_repo}",
+                "--repository-root", f"warpdotdev/warp={warp_repo}",
+                "--state-dir", str(state_dir),
+                "--candidate-output", str(cand_path),
+                "--artifact-json", str(root / "art.json"),
+                "--artifact-markdown", str(root / "art.md"),
+                "--source-commit", "abc123",
+            ]), 0)
+            self.assertEqual(audit.main(["validate-state", "--state-dir", str(state_dir)]), 0)
+            saved_findings = json.loads((state_dir / "findings.json").read_text())["findings"]
+            self.assertEqual(len(saved_findings), 3)
+            self.assertEqual({f["topic"] for f in saved_findings.values()}, {"settings-default", "slash-command", "keyboard-shortcut"})
+
+    def test_api_parameter_authority_matches_normalized_claim(self):
+        auth = audit.authority_record(
+            topic="api-parameter",
+            entity="GET /agent/runs:name",
+            predicate="query-parameter",
+            value={"type": "parameter", "normalized": "name"},
+            qualifiers={"release_statuses": ["ga"]},
+            source_class="released-openapi",
+            visibility="public",
+            release_scope="released-public-openapi",
+            repository="warpdotdev/docs",
+            path="developers/agent-api-openapi.yaml",
+            source_commit="abc123",
+            evidence_hash="h-api",
+        )
+        left_claim = audit.normalize_claim(claim(
+            path="api.mdx",
+            topic="api-parameter",
+            entity="GET /agent/runs:name",
+            predicate="query-parameter",
+            value="name",
+            value_type="parameter",
+            qualifiers={"release_statuses": ["ga"]},
+            quote="Use name on GET /agent/runs.",
+            source_class="released-openapi",
+        ))
+        right_claim = audit.normalize_claim(claim(
+            path="guide.mdx",
+            topic="api-parameter",
+            entity="GET /agent/runs:name",
+            predicate="query-parameter",
+            value="config_name",
+            value_type="parameter",
+            qualifiers={"release_statuses": ["ga"]},
+            quote="Filter by config_name.",
+            source_class="docs-prose",
+        ))
+        candidate = {"left": left_claim, "right": right_claim}
+        matched = audit.matching_authorities(candidate, [auth])
+        self.assertEqual(len(matched), 1)
+        self.assertEqual(matched[0]["entity"], "get-/agent/runs:name")
+
+    def test_new_authority_parsers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            warp_repo = Path(directory) / "warp"
+            settings_dir = warp_repo / "app/src/settings"
+            settings_dir.mkdir(parents=True)
+            (settings_dir / "privacy.rs").write_text(
+                'define_settings_group!(G, settings: [\n'
+                '  flag: Flag {\n'
+                '    type: bool,\n'
+                '    default: true,\n'
+                '    private: false,\n'
+                '    toml_path: "agents.cloud_conversation_storage_enabled",\n'
+                '  },\n'
+                '  secret: Secret {\n'
+                '    type: bool,\n'
+                '    default: false,\n'
+                '    private: true,\n'
+                '    toml_path: "internal.secret",\n'
+                '  },\n'
+                ']);\n'
+            )
+            defaults = audit.parse_settings_defaults(warp_repo)
+            self.assertEqual(len(defaults), 1)
+            self.assertEqual(defaults[0]["toml_path"], "agents.cloud_conversation_storage_enabled")
+            self.assertEqual(defaults[0]["value"], {"type": "boolean", "normalized": True})
+
+            sc_dir = warp_repo / "app/src/search/slash_command_menu/static_commands"
+            sc_dir.mkdir(parents=True)
+            (sc_dir / "commands.rs").write_text(
+                'pub const FORK_FROM: StaticCommand = StaticCommand {\n'
+                '    name: "/fork-from",\n'
+                '};\n'
+            )
+            (sc_dir / "bindings.rs").write_text(
+                'match name {\n'
+                '    "/conversations" => DefaultSlashCommandBinding::PerPlatform(PerPlatformKeystroke {\n'
+                '        mac: "cmd-y",\n'
+                '        linux_and_windows: "ctrl-shift-Y",\n'
+                '    }),\n'
+                '}\n'
+            )
+            cmds, shortcuts = audit.parse_static_slash_commands(warp_repo)
+            self.assertEqual([c["name"] for c in cmds], ["/fork-from"])
+            self.assertEqual(len(shortcuts), 2)
+            self.assertEqual(shortcuts[1]["keystroke"], "ctrl-shift-Y")
+            self.assertEqual(shortcuts[1]["operating_systems"], ["windows", "linux"])
+
+            openapi_yaml = (
+                "openapi: 3.0.3\n"
+                "paths:\n"
+                "  /agent/runs:\n"
+                "    get:\n"
+                "      parameters:\n"
+                "        - name: name\n"
+                "          in: query\n"
+                "        - name: runId\n"
+                "          in: path\n"
+            )
+            params = audit.parse_openapi_query_parameters(openapi_yaml)
+            self.assertEqual(params, [{"method": "GET", "path": "/agent/runs", "name": "name"}])
+
+
 class PreflightSyncTests(unittest.TestCase):
     def _git(self, repo: Path, *args: str) -> str:
         result = subprocess.run(
