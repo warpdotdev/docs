@@ -49,7 +49,7 @@ Follow [Privacy and data control](/support-and-community/privacy-and-security/pr
 * **Agent requests** - Provider retention depends on the model and provider account. See the [provider ZDR policy](/support-and-community/privacy-and-security/privacy/#zero-data-retention-zdr).
 * **BYOLLM** - Requests pass through Warp's servers to your cloud infrastructure, where inference runs. See [retention for requests through your provider account](/support-and-community/privacy-and-security/privacy/#zero-data-retention-zdr).
 * **Team-managed API keys and endpoints** - When an admin configures [team-managed API keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/), the keys are encrypted and stored server-side, never synced to member devices, and never delivered to cloud agent environments. They're decrypted only in memory when serving a request.
-* **Self-hosted cloud agent execution** - Repository checkouts and execution workspaces stay on your infrastructure. Prompts, transcripts, attachments, and uploaded artifacts can contain code context. Inference and run-data storage have [separate boundaries](/factories/infrastructure-and-security/).
+* **Self-hosted cloud agent execution** - Repository checkouts and execution workspaces stay on your infrastructure. Prompts, transcripts, attachments, and uploaded artifacts can contain code context. Inference and run-data storage have [separate boundaries](/factories/security/).
 
 ### Encryption
 
@@ -87,7 +87,7 @@ Warp has obtained a [SOC 2 Type 2 attestation](https://www.warp.dev/legal/securi
 
 ### Warp-hosted infrastructure
 
-For compute, sandbox isolation, networking, and capacity, see [Warp-hosted execution](/factories/warp-hosting/). Review [inference and data-storage boundaries](/factories/infrastructure-and-security/) separately from execution hosting.
+For compute, sandbox isolation, networking, and capacity, see [Warp-hosted execution](/factories/warp-hosting/). Review [inference and data-storage boundaries](/factories/security/) separately from execution hosting.
 
 ### Self-hosted deployments
 

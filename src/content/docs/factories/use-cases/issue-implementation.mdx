@@ -40,11 +40,11 @@ The foreman coordinates implementation and independent review in this [recipe](/
    * Tests for behavior changes and visual evidence for user-facing changes.
    * Missing requirements or decisions that need a maintainer's input.
 
-   The [`sdlc-issue-to-pr` example](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/sdlc-issue-to-pr) uses the `agents/` layout: shared guidance in `skills/repository-conventions/` and implementation-only instructions in `agents/implementer/skills/testing-standards/`. Adapt those instructions to your existing layout.
+   The [`sdlc-issue-to-pr` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) uses the `workers/` layout: shared guidance in `skills/repository-conventions/` and implementation-only instructions in `workers/implementer/skills/testing-standards/`. Adapt those instructions to your existing layout.
 
 4. In `factory.yaml`, configure blueprint entry transitions for approved implementation and unresolved decisions. Add a planning-approval gate when needed. Connect implementation to independent review, and return findings to the same implementation conversation and PR. Pass the issue, acceptance criteria, and existing PR between stages.
 
-   Send intake to your foreman with `agent: foreman`. The blueprint selects the entry stage; the automation supplies the issue context and filters.
+   Send intake to your foreman with `worker: foreman`. The blueprint selects the entry stage; the automation supplies the issue context and filters.
 
    Choose your issue source below.
 
@@ -55,7 +55,7 @@ The foreman coordinates implementation and independent review in this [recipe](/
 
    ```markdown title="automations/implement-approved-issues/automation.md"
    ---
-   agent: foreman
+   worker: foreman
    triggers:
      - provider: github
        event: issue_labeled
@@ -79,12 +79,12 @@ The foreman coordinates implementation and independent review in this [recipe](/
 
    For events sent by bots, see the published [GitHub bot-event policy](https://docs.warp.dev/factories/integrations/github/#events-from-bots-dont-start-work).
 
-   The [`single-repo-quickstart` example](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/single-repo-quickstart) supplies a GitHub label trigger and implementation instructions. Adapt those parts to your existing blueprint, retaining independent review.
+   The [`single-repo-quickstart` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart) supplies a GitHub label trigger and implementation instructions. Adapt those parts to your existing blueprint, retaining independent review.
 
    </TabItem>
    <TabItem label="Linear">
 
-   Copy `agent: foreman` and the implementation prompt from the GitHub tab's `automations/implement-approved-issues/automation.md` example. Replace its entire `triggers` list with the configuration below. Replace `Payments` and `Ready for Engineering` with the team and approved workflow-state names in your connected Linear workspace.
+   Copy `worker: foreman` and the implementation prompt from the GitHub tab's `automations/implement-approved-issues/automation.md` example. Replace its entire `triggers` list with the configuration below. Replace `Payments` and `Ready for Engineering` with the team and approved workflow-state names in your connected Linear workspace.
 
    ```yaml title="Linear implementation trigger"
    triggers:
@@ -100,7 +100,7 @@ The foreman coordinates implementation and independent review in this [recipe](/
    </TabItem>
    <TabItem label="Jira">
 
-   Copy `agent: foreman` and the implementation prompt from the GitHub tab's `automations/implement-approved-issues/automation.md` example. Replace its entire `triggers` list with the configuration below, using your Jira project key in place of `ENG`.
+   Copy `worker: foreman` and the implementation prompt from the GitHub tab's `automations/implement-approved-issues/automation.md` example. Replace its entire `triggers` list with the configuration below, using your Jira project key in place of `ENG`.
 
    ```yaml title="Jira implementation trigger"
    triggers:
@@ -135,9 +135,9 @@ The foreman coordinates implementation and independent review in this [recipe](/
 Read https://docs.warp.dev/factories/use-cases/issue-implementation.md and
 set up issue implementation in my factory for OWNER/REPO, started when a
 maintainer applies the READINESS_LABEL label. Use
-https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/single-repo-quickstart
+https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart
 for the trigger and implementation instructions, and the skill layout in
-https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/sdlc-issue-to-pr
+https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr
 for shared conventions and implementation procedures.
 Keep my existing workers/ or agents/ root and worker filenames. Put
 worker-scoped skills beside the worker file, without mixing roots.
@@ -163,7 +163,7 @@ Then walk me through the page's test plan on a small, approved issue.
 
 ## Test issue implementation
 
-Use fresh issues for initial-intake tests. For an issue already coordinated by the foreman, request implementation in its existing conversation. Changing the automation's `agent` field doesn't migrate a conversation created for another worker; for older direct-triage intake, continue the work in a separate foreman conversation with the issue link.
+Use fresh issues for initial-intake tests. For an issue already coordinated by the foreman, request implementation in its existing conversation. Changing the automation's `worker` field doesn't migrate a conversation created for another worker. For older direct-triage intake, continue the work in a separate foreman conversation with the issue link.
 
 1. Trigger the automation with an approved documentation or configuration issue that matches every filter.
    * **GitHub** - Apply the readiness label.
@@ -194,6 +194,14 @@ The implementation worker adds validation and regression tests, runs the service
   See [an event that should start work doesn't](/factories/troubleshooting/#an-event-that-should-start-work-doesnt).
 * **No pull request appears** - The foreman may be waiting for input or approval, or the factory may be unable to push. Check **Waiting on you** on the [Home page](/factories/factory-home/) for unanswered questions or specification approval, then confirm the code-host connection has write access. See [no pull request appears](/factories/troubleshooting/#no-pull-request-appears).
 * **Validation results are missing** - The implementation skill may omit commands, or the runner may lack the toolchain. Name the build, test, lint, and formatting commands in the skill and choose a [runner](/factories/factory-as-code/#runnersnameyaml) with the required toolchain. Retain the instruction to report failed or unverified checks.
+* **The implement worker cannot install npm or other packages** - Package
+  installs use the worker's [environment](/factories/environments/) and
+  [runner](/factories/runners/), not packages from your laptop. Put install
+  and setup commands in the environment or repository setup, and allow
+  registry hosts in the factory or worker
+  [network policy](/factories/factory-as-code/#networkpolicy). If diagnostics
+  show `network/egress_blocked`, follow
+  [network requests fail during a run](/factories/troubleshooting/#network-requests-fail-during-a-run).
 
 ## Related pages
 

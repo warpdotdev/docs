@@ -29,16 +29,14 @@ The first step is to configure your AWS account to trust OIDC tokens produced by
 1. Open the [AWS IAM console](https://console.aws.amazon.com/iam).
 2. Click **Identity Providers**, then click **Add provider**.
 3. Set the provider type to **OpenID Connect**.
-4. Set the **Provider URL** to `https://app.warp.dev`.
-5. Set the **Audience** to `sts.amazonaws.com`.
+4. Set the "Provider URL" to `https://app.warp.dev`.
+5. Set the "Audience" to `sts.amazonaws.com`.
 6. Copy the ARN of the new identity provider, which will look like: `arn:aws:iam::<account-id>:oidc-provider/app.warp.dev`.
 
-:::note
 Verify that the provider was created correctly by:
 1. Clicking on the `app.warp.dev` link in the list of identity providers.
 2. Clicking on **Endpoint verification**
 3. Checking that the thumbprint is `08745487e891c19e3078c1f2a07e452950ef36f6`
-:::
 
 ---
 
@@ -136,13 +134,11 @@ Currently, AWS federation can only be configured in the {VARS.WEB_APP}, not the 
 Agents running in this environment will now automatically assume the configured role when using
 the `aws` CLI or a compatible SDK.
 
-:::note
 The {VARS.WARP_AUTOMATION_PLATFORM} uses the [**Assume role with web identity**](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html#cli-configure-role-oidc)
 AWS authentication mechanism. The following environment variables are set while the agent is running:
 * `AWS_ROLE_ARN`: the ARN of the role configured above
 * `AWS_WEB_IDENTITY_TOKEN_FILE`: the path to a temporary file containing the agent's {VARS.WARP_AUTOMATION_PLATFORM} OIDC token
 * `AWS_ROLE_SESSION_NAME`: a derived session name, of the form `Oz_Run_<run-id>`.
-:::
 
 ---
 
@@ -213,9 +209,7 @@ Finally, configure the cloud agent environment to use your Workload Identity Fed
 3. Expand the **GCP** section and enter the project number, pool ID, and provider ID from Step 1.
 4. Save the environment.
 
-:::caution
 Currently, Workload Identity Federation can only be configured in the {VARS.WEB_APP}, not the CLI.
-:::
 
 Agents running in this environment will now automatically configure
 [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials)
