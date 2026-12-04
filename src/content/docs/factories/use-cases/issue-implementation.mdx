@@ -40,11 +40,11 @@ The foreman coordinates implementation and independent review in this [recipe](/
    * Tests for behavior changes and visual evidence for user-facing changes.
    * Missing requirements or decisions that need a maintainer's input.
 
-   The [`sdlc-issue-to-pr` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) uses the `agents/` layout: shared guidance in `skills/repository-conventions/` and implementation-only instructions in `agents/implementer/skills/testing-standards/`. Adapt those instructions to your existing layout.
+   The [`sdlc-issue-to-pr` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) uses the `workers/` layout: shared guidance in `skills/repository-conventions/` and implementation-only instructions in `workers/implementer/skills/testing-standards/`. Adapt those instructions to your existing layout.
 
 4. In `factory.yaml`, configure blueprint entry transitions for approved implementation and unresolved decisions. Add a planning-approval gate when needed. Connect implementation to independent review, and return findings to the same implementation conversation and PR. Pass the issue, acceptance criteria, and existing PR between stages.
 
-   Send intake to your foreman with `agent: foreman`. The blueprint selects the entry stage; the automation supplies the issue context and filters.
+   Send intake to your foreman with `worker: foreman`. The blueprint selects the entry stage; the automation supplies the issue context and filters.
 
    Choose your issue source below.
 
@@ -55,7 +55,7 @@ The foreman coordinates implementation and independent review in this [recipe](/
 
    ```markdown title="automations/implement-approved-issues/automation.md"
    ---
-   agent: foreman
+   worker: foreman
    triggers:
      - provider: github
        event: issue_labeled
@@ -84,7 +84,7 @@ The foreman coordinates implementation and independent review in this [recipe](/
    </TabItem>
    <TabItem label="Linear">
 
-   Copy `agent: foreman` and the implementation prompt from the GitHub tab's `automations/implement-approved-issues/automation.md` example. Replace its entire `triggers` list with the configuration below. Replace `Payments` and `Ready for Engineering` with the team and approved workflow-state names in your connected Linear workspace.
+   Copy `worker: foreman` and the implementation prompt from the GitHub tab's `automations/implement-approved-issues/automation.md` example. Replace its entire `triggers` list with the configuration below. Replace `Payments` and `Ready for Engineering` with the team and approved workflow-state names in your connected Linear workspace.
 
    ```yaml title="Linear implementation trigger"
    triggers:
@@ -100,7 +100,7 @@ The foreman coordinates implementation and independent review in this [recipe](/
    </TabItem>
    <TabItem label="Jira">
 
-   Copy `agent: foreman` and the implementation prompt from the GitHub tab's `automations/implement-approved-issues/automation.md` example. Replace its entire `triggers` list with the configuration below, using your Jira project key in place of `ENG`.
+   Copy `worker: foreman` and the implementation prompt from the GitHub tab's `automations/implement-approved-issues/automation.md` example. Replace its entire `triggers` list with the configuration below, using your Jira project key in place of `ENG`.
 
    ```yaml title="Jira implementation trigger"
    triggers:
@@ -163,7 +163,7 @@ Then walk me through the page's test plan on a small, approved issue.
 
 ## Test issue implementation
 
-Use fresh issues for initial-intake tests. For an issue already coordinated by the foreman, request implementation in its existing conversation. Changing the automation's `agent` field doesn't migrate a conversation created for another worker; for older direct-triage intake, continue the work in a separate foreman conversation with the issue link.
+Use fresh issues for initial-intake tests. For an issue already coordinated by the foreman, request implementation in its existing conversation. Changing the automation's `worker` field doesn't migrate a conversation created for another worker. For older direct-triage intake, continue the work in a separate foreman conversation with the issue link.
 
 1. Trigger the automation with an approved documentation or configuration issue that matches every filter.
    * **GitHub** - Apply the readiness label.
