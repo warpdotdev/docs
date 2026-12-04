@@ -10,6 +10,7 @@
     "excluded_paths": [
       "404.md",
       "404.mdx",
+      "support-and-community/community/open-source-licenses.mdx",
       "support-and-community/troubleshooting-and-support/session-sharing.mdx"
     ],
     "historical_migration_allowlist": [

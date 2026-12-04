@@ -54,7 +54,11 @@ const claudeUrl = `https://claude.ai/new?q=${prompt}`;
     </svg>
   </button>
 
-  <div class="copy-dropdown-panel" id="copy-dropdown-panel">
+  <!-- `hidden` in the server HTML keeps the closed menu out of the text that
+       crawlers and reader-mode extractors take from the page (they ignore
+       stylesheet visibility). initCopyDropdown() removes it, so browsers with
+       JS keep the CSS open/close transition unchanged. -->
+  <div class="copy-dropdown-panel" id="copy-dropdown-panel" hidden>
     <button class="copy-dropdown-item" id="copy-as-markdown">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
@@ -133,7 +137,7 @@ const claudeUrl = `https://claude.ai/new?q=${prompt}`;
     </button>
   </div>
 
-  <span class="copy-toast" id="copy-toast" role="status" aria-live="polite">Copied!</span>
+  <span class="copy-toast" id="copy-toast" role="status" aria-live="polite" hidden>Copied!</span>
 </div>
 
 <!-- Store the agent prompt in a hidden element so client JS can read it -->
@@ -157,6 +161,11 @@ const claudeUrl = `https://claude.ai/new?q=${prompt}`;
     const promptTemplate = document.getElementById('agent-prompt-content') as HTMLTemplateElement | null;
 
     if (!wrapper || !trigger || !panel) return;
+
+    // Server HTML ships these with `hidden` (see markup); CSS classes handle
+    // visibility once the script runs.
+    panel.removeAttribute('hidden');
+    toast?.removeAttribute('hidden');
 
     // Toggle dropdown
     trigger.addEventListener('click', (e) => {

@@ -37,7 +37,7 @@ The bot uses the Warp API key to call factory endpoints, the bot token to post r
 From **Product menu** > **Integrations** > **Outgoing Webhooks** in Mattermost:
 
 1. Select **Add Outgoing Webhook** and choose the channel to watch. Outgoing webhooks only work in public channels; use a [slash command](https://developers.mattermost.com/integrate/slash-commands/) instead for private channels or DMs.
-2. Set the trigger word (for example `factory:`) and set **Trigger When** to "first word starts with a trigger word."
+2. Set the trigger word (for example `factory:`) and set "Trigger When" to "first word starts with a trigger word."
 3. Set the callback URL to the endpoint your bot serves, and set the content type to `application/x-www-form-urlencoded`.
 4. Save the webhook and copy the generated token into `MATTERMOST_WEBHOOK_TOKEN`.
 

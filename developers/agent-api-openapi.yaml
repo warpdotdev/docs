@@ -1461,12 +1461,35 @@ paths:
               $ref: '#/components/schemas/RunState'
           style: form
           explode: true
+        - name: pr_status
+          in: query
+          description: |
+            Match any linked pull request in one of these states, before pagination.
+            Uses the latest observed forge facts; webhook and snapshot updates are eventually consistent.
+            `none` means no live linked pull request artifact. `unknown` means a linked
+            pull request has no readable live forge fact. Omit this parameter to include all runs.
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - draft
+                - open
+                - merged
+                - closed
+                - none
+                - unknown
+          style: form
+          explode: true
         - name: task_status
           in: query
           description: |
             Filter by high-level task status. Can be specified multiple times to match any value.
             `running` matches when the root or any descendant is queued, pending, claimed, or in progress.
             `failed`, `blocked`, `cancelled`, and `complete` match the root state only.
+            `needs_attention` matches conversations with an unresolved inbox request
+            visible to the authenticated user, read or unread. Service accounts match none.
           required: false
           schema:
             type: array
@@ -1478,6 +1501,7 @@ paths:
                 - blocked
                 - cancelled
                 - complete
+                - needs_attention
           style: form
           explode: true
         - name: name
@@ -5941,6 +5965,150 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+  '/factory/{uid}/tasks/{task_uid}/link':
+    post:
+      summary: Re-link a previously linked artifact's external key mapping on a factory task
+      description: |
+        Restore an existing inactive external key mapping associated with a
+        task artifact or linked artifact URL back to active so future
+        automation events on that provider object resume routing to this task.
+        Accepts either `artifact_uid` or `reference` (canonical URL), mutually
+        exclusive. Only operates on mappings previously bound to the task;
+        never creates a novel external key mapping. Idempotent when already
+        active.
+      operationId: linkFactoryTaskArtifact
+      tags:
+        - factory
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: uid
+          in: path
+          description: The public UID of the factory.
+          required: true
+          schema:
+            type: string
+        - name: task_uid
+          in: path
+          description: The public UID of the task.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryTaskLinkRequest'
+      responses:
+        '200':
+          description: Confirmation that the artifact's external key mapping is active
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FactoryTaskLinkResponse'
+        '400':
+          description: 'Malformed request body, invalid artifact UID, or non-linkable artifact type'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          $ref: '#/components/responses/FactoryAccessDenied'
+        '404':
+          description: 'Factory, task, artifact, or existing external key mapping not found, or artifact unlinking is disabled'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: |
+            Another task in this factory currently holds an active external
+            key mapping for this artifact. When the owning task exists and
+            the caller is authorized to view it, the response includes an
+            `active_owner_task` extension member (`uid`, `title`, `run_id`).
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  '/factory/{uid}/tasks/{task_uid}/unlink':
+    post:
+      summary: Unlink an artifact's external key mapping from a factory task
+      description: |
+        Mark the external key mapping associated with a task artifact or linked
+        artifact URL inactive so future automation events on that provider
+        object no longer route to this task. Accepts either `artifact_uid` or
+        `reference` (canonical URL), mutually exclusive. Preserves the mapping
+        record with inactive status and is idempotent when already inactive.
+      operationId: unlinkFactoryTaskArtifact
+      tags:
+        - factory
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: uid
+          in: path
+          description: The public UID of the factory.
+          required: true
+          schema:
+            type: string
+        - name: task_uid
+          in: path
+          description: The public UID of the task.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryTaskUnlinkRequest'
+      responses:
+        '200':
+          description: Confirmation that the artifact's external key mapping is inactive
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FactoryTaskUnlinkResponse'
+        '400':
+          description: 'Malformed request body, invalid artifact UID, or non-linkable artifact type'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          $ref: '#/components/responses/FactoryAccessDenied'
+        '404':
+          description: 'Factory, task, artifact, or matching external key mapping not found, or artifact unlinking is disabled'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
   '/factory/{uid}/tasks/{task_uid}/cancel':
     post:
       summary: Stop a factory task
@@ -6264,6 +6432,166 @@ paths:
           $ref: '#/components/responses/FactoryMetricsRateLimited'
         '500':
           description: Internal server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /webhook-deliveries/events:
+    get:
+      operationId: listWebhookDeliveryEvents
+      tags:
+        - factory
+      summary: List webhook delivery events
+      description: |
+        Returns webhook deliveries that started a run (new_run), added input to
+        an existing run (follow_up), matched an automation that did not run
+        (skipped), or matched an automation that failed to run (action_failed)
+        in the selected team and its workspace. Each outcome is a separate
+        event. Results are ordered by occurred_at, newest first.
+
+        All query parameters are optional. Only factory_uid can be repeated.
+        Filters are combined with AND. A request without filters includes events
+        with no recorded item. The maximum time window is 31 days.
+
+        For example, to find runs started by GitHub activity on pull request 12:
+        `?event_type=new_run&provider=github&item_type=pull_request&container_id=123&item_ref=12`.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/TeamUidHeaderParam'
+        - name: factory_uid
+          in: query
+          description: 'Repeat to match any listed factory. If omitted, team members see all matching events, including events with no factory. Eligible service accounts see only their bound factory.'
+          style: form
+          explode: true
+          schema:
+            type: array
+            maxItems: 100
+            items:
+              type: string
+              minLength: 1
+        - name: automation_id
+          in: query
+          description: Match the automation ID exactly.
+          schema:
+            type: string
+            format: uuid
+        - name: start_date
+          in: query
+          description: 'Inclusive lower bound on occurred_at, in RFC3339 with a time zone. Defaults to seven days before end_date.'
+          schema:
+            type: string
+            format: date-time
+        - name: end_date
+          in: query
+          description: 'Exclusive upper bound on occurred_at, in RFC3339 with a time zone. Defaults to now.'
+          schema:
+            type: string
+            format: date-time
+        - name: event_type
+          in: query
+          description: Select a delivery event type. Omit to list all supported types.
+          schema:
+            $ref: '#/components/schemas/WebhookDeliveryEventType'
+        - name: provider
+          in: query
+          description: Select one webhook provider.
+          schema:
+            $ref: '#/components/schemas/WebhookDeliveryProvider'
+        - name: item_type
+          in: query
+          description: |
+            Kind of primary item. Omit provider to match this type across providers.
+            GitHub supports pull_request, issue, and commit; GitLab supports merge_request
+            and commit; Azure DevOps supports pull_request and work_item. Linear and Jira
+            support issue. Slack and Teams support thread. Custom webhooks have no item type.
+          schema:
+            $ref: '#/components/schemas/WebhookDeliveryItemType'
+        - name: item_ref
+          in: query
+          description: |
+            Requires both provider and item_type. For a GitHub issue or pull request,
+            use its number (for example, `12`) and set container_id to the repository ID.
+            For a Linear or Jira issue, use its key (for example, `ENG-123`).
+            No other provider or item type supports item_ref. For GitLab, filter by
+            project ID using container_id; for Azure DevOps, use the repository ID.
+          schema:
+            type: string
+        - name: container_id
+          in: query
+          description: 'Match the recorded container.id exactly. Requires provider. This is a repository ID for GitHub or Azure DevOps, a project ID for GitLab or Jira, a team ID for Linear, a channel ID for Slack or Teams, or a webhook ID for a custom webhook.'
+          schema:
+            type: string
+        - name: limit
+          in: query
+          description: Maximum events per page.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - name: cursor
+          in: query
+          description: Opaque next_cursor from the previous page. Repeat the same filters.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A page of matching delivery events. No matches returns an empty data array.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListWebhookDeliveryEventsResponse'
+        '400':
+          description: 'Invalid filters, time window, or cursor.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                properties:
+                  error:
+                    type: string
+        '403':
+          description: Factory access or the selected team is not authorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error
+                properties:
+                  error:
+                    type: string
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: The requested factory does not exist or its tasks are not accessible.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: The caller has reached the webhook delivery events rate limit.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying.
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: A required dependency is unavailable or the request could not be completed.
           content:
             application/problem+json:
               schema:
@@ -6690,6 +7018,36 @@ components:
         branch:
           type: string
           description: Branch name for the pull request
+    ArtifactLinkStatus:
+      type: string
+      description: |
+        Whether an artifact's external key mapping actively routes inbound
+        automation events to its factory task (`active`) or has been unlinked
+        (`inactive`).
+      enum:
+        - active
+        - inactive
+    FactoryTaskArtifactActiveOwnerTask:
+      type: object
+      description: |
+        Summary of another live factory task in the same factory that currently
+        holds the active external key mapping for an unlinked artifact.
+      required:
+        - uid
+        - title
+        - run_id
+      properties:
+        uid:
+          type: string
+          description: Public UID of the owning factory task.
+        title:
+          type: string
+          description: Human-readable title of the owning factory task.
+        run_id:
+          type: string
+          description: |
+            Run ID to navigate to the owning task (its current top-level run
+            when resolvable, otherwise its creation run_id).
     PullRequestArtifactResponseData:
       allOf:
         - $ref: '#/components/schemas/PullRequestArtifactData'
@@ -6713,6 +7071,31 @@ components:
                 - merged
                 - closed
                 - unknown
+            link_status:
+              allOf:
+                - $ref: '#/components/schemas/ArtifactLinkStatus'
+              readOnly: true
+              description: |
+                Inbound automation routing status for this pull request on a
+                single-task response (`active` or `inactive`). Omitted when no
+                external key mapping exists for the artifact, on list
+                responses, or when artifact unlinking is disabled.
+            link_conflict:
+              type: boolean
+              readOnly: true
+              description: |
+                True on an inactive single-task output when another task in
+                the same factory currently holds an active external key
+                mapping for this pull request. Omitted otherwise.
+            active_owner_task:
+              allOf:
+                - $ref: '#/components/schemas/FactoryTaskArtifactActiveOwnerTask'
+              readOnly: true
+              description: |
+                Present on an inactive single-task output when another task in
+                the same factory holds an active external key mapping for this
+                pull request and the caller is authorized to view that task.
+                Omitted when unresolvable or unauthorized.
     ScreenshotArtifactData:
       type: object
       required:
@@ -7766,6 +8149,10 @@ components:
         - reference_type
         - url
       properties:
+        artifact_uid:
+          type: string
+          readOnly: true
+          description: Unique identifier for the external reference artifact.
         reference_type:
           type: string
           maxLength: 256
@@ -7785,6 +8172,31 @@ components:
           type: object
           additionalProperties: true
           description: Optional category-specific extra fields.
+        link_status:
+          allOf:
+            - $ref: '#/components/schemas/ArtifactLinkStatus'
+          readOnly: true
+          description: |
+            Inbound automation routing status for this reference on a
+            single-task response (`active` or `inactive`). Omitted when no
+            external key mapping exists for the artifact, on list responses,
+            or when artifact unlinking is disabled.
+        link_conflict:
+          type: boolean
+          readOnly: true
+          description: |
+            True on an inactive single-task output when another task in the
+            same factory currently holds an active external key mapping for
+            this reference. Omitted otherwise.
+        active_owner_task:
+          allOf:
+            - $ref: '#/components/schemas/FactoryTaskArtifactActiveOwnerTask'
+          readOnly: true
+          description: |
+            Present on an inactive single-task output when another task in the
+            same factory holds an active external key mapping for this
+            reference and the caller is authorized to view that task. Omitted
+            when unresolvable or unauthorized.
     SecretRef:
       type: object
       description: |
@@ -9217,6 +9629,19 @@ components:
           description: 'Requested run ID, echoed from the request.'
         error:
           $ref: '#/components/schemas/Error'
+    RunPreferences:
+      type: object
+      required:
+        - archived
+        - unread
+      properties:
+        pinned_at:
+          type: string
+          format: date-time
+        archived:
+          type: boolean
+        unread:
+          type: boolean
     RunItem:
       type: object
       required:
@@ -9240,6 +9665,8 @@ components:
         title:
           type: string
           description: Human-readable title for the run
+        preferences:
+          $ref: '#/components/schemas/RunPreferences'
         state:
           $ref: '#/components/schemas/RunState'
         waiting_on_run_ids:
@@ -10252,9 +10679,12 @@ components:
           type:
             - string
             - 'null'
+          deprecated: true
           description: |
-            Optional runner UID, constrained to the Factory's existing runner
-            roster. Omitted or empty uses the agent's or environment's default.
+            Deprecated. Configure the runner in the Factory definition instead;
+            use an alternate factory_branch to compare runner configurations.
+            Still supported for compatibility. The runner must belong to this
+            Factory. Omitted or empty uses the agent's or environment's default.
         harness_auth_secret_name:
           type:
             - string
@@ -12341,6 +12771,10 @@ components:
         - owner
         - repo
       properties:
+        id:
+          type: string
+          readOnly: true
+          description: 'Provider repository ID, when recorded.'
         owner:
           type: string
           description: Repository owner (or full namespace for GitLab).
@@ -14912,13 +15346,7 @@ components:
           type: string
           description: Target commit SHA for the sync attempt.
         trigger:
-          type: string
-          description: What initiated the sync attempt.
-          enum:
-            - webhook
-            - explicit_apply
-            - anti_entropy
-            - source_link
+          $ref: '#/components/schemas/FactorySyncItemTrigger'
         status:
           $ref: '#/components/schemas/FactorySyncItemStatus'
         plan_summary:
@@ -14942,6 +15370,17 @@ components:
           type: string
           format: date-time
           description: Time the sync row was last updated.
+    FactorySyncItemTrigger:
+      type: string
+      description: What initiated the sync attempt.
+      enum:
+        - webhook
+        - explicit_apply
+        - anti_entropy
+        - source_link
+        - factory_forge_identity_ready
+        - merge
+        - catalog_release
     FactorySyncItemStatus:
       type: string
       description: Outcome of a sync attempt.
@@ -15090,6 +15529,7 @@ components:
         - run_id
         - title
         - stage
+        - blueprint_stage
         - created_at
         - updated_at
       properties:
@@ -15141,7 +15581,20 @@ components:
             - 'null'
           description: Optional description of the task.
         stage:
-          $ref: '#/components/schemas/FactoryTaskStage'
+          allOf:
+            - $ref: '#/components/schemas/FactoryTaskStage'
+          deprecated: true
+          description: |
+            Legacy task lifecycle stage that does not track Blueprint progress.
+            Use blueprint_stage instead.
+        blueprint_stage:
+          type:
+            - string
+            - 'null'
+          description: |
+            The task's current stage in its Blueprint (for example, work/implement).
+            Null if the task has no Blueprint, routing is unavailable, or the
+            Blueprint has not started or has completed.
         created_at:
           type: string
           format: date-time
@@ -15174,6 +15627,105 @@ components:
             on single-task reads (by uid, by conversation, and after a stop
             request), and on list responses when include_current_run=true;
             omitted when no current root run can be resolved.
+        can_unlink_artifacts:
+          type: boolean
+          description: |
+            Whether the authenticated caller is authorized to unlink external
+            key mappings for this task's artifacts. Present on single-task
+            reads when artifact unlinking is enabled; omitted on list
+            responses or when artifact unlinking is disabled.
+    FactoryTaskLinkRequest:
+      type: object
+      description: |
+        Request body for re-linking a previously linked external mapping on a
+        factory task. Supply exactly one of `artifact_uid` or `reference`.
+      properties:
+        artifact_uid:
+          type: string
+          description: |
+            UUID of the previously linked PULL_REQUEST or EXTERNAL_REFERENCE
+            artifact on this task whose external key mapping should be
+            restored to active. Mutually exclusive with `reference`.
+        reference:
+          type: string
+          format: uri
+          description: |
+            Canonical URL of an artifact-type external key mapping on this task
+            (pull request, merge request, or issue) whose mapping should be
+            restored to active. Mutually exclusive with `artifact_uid`.
+    FactoryTaskLinkResponse:
+      type: object
+      description: Confirmation that a previously linked artifact's external key mapping on a factory task is active.
+      required:
+        - task_uid
+        - status
+        - updated_at
+      properties:
+        artifact_uid:
+          type: string
+          description: 'UUID of the re-linked artifact, when targeted by artifact_uid.'
+        reference:
+          type: string
+          format: uri
+          description: 'Canonical URL of the re-linked external key mapping, when available.'
+        task_uid:
+          type: string
+          description: Public UID of the factory task.
+        status:
+          type: string
+          enum:
+            - active
+          description: Mapping status after re-linking (always `active`).
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the mapping was last updated (RFC3339).
+    FactoryTaskUnlinkRequest:
+      type: object
+      description: |
+        Request body for unlinking an external mapping from a factory task.
+        Supply exactly one of `artifact_uid` or `reference`.
+      properties:
+        artifact_uid:
+          type: string
+          description: |
+            UUID of the PULL_REQUEST or EXTERNAL_REFERENCE artifact on this
+            task whose external key mapping should be marked inactive.
+            Mutually exclusive with `reference`.
+        reference:
+          type: string
+          format: uri
+          description: |
+            Canonical URL of an artifact-type external key mapping on this task
+            (pull request, merge request, or issue) whose mapping should be
+            marked inactive. Mutually exclusive with `artifact_uid`.
+    FactoryTaskUnlinkResponse:
+      type: object
+      description: Confirmation that an artifact's external key mapping on a factory task is inactive.
+      required:
+        - task_uid
+        - status
+        - unlinked_at
+      properties:
+        artifact_uid:
+          type: string
+          description: 'UUID of the unlinked artifact, when targeted by artifact_uid.'
+        reference:
+          type: string
+          format: uri
+          description: 'Canonical URL of the unlinked external key mapping, when available.'
+        task_uid:
+          type: string
+          description: Public UID of the factory task.
+        status:
+          type: string
+          enum:
+            - inactive
+          description: Mapping status after unlinking (always `inactive`).
+        unlinked_at:
+          type: string
+          format: date-time
+          description: Timestamp when the mapping became inactive (RFC3339).
     FactoryTaskNotificationKind:
       type: string
       description: The action requested by a Factory notification.
@@ -15280,6 +15832,136 @@ components:
           description: |
             Optional URL of the ticket named by ticket_ref. Stamped onto
             the run as ticket_url metadata when given.
+    ListWebhookDeliveryEventsResponse:
+      type: object
+      required:
+        - data
+        - page_info
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/WebhookDeliveryEvent'
+        page_info:
+          $ref: '#/components/schemas/PageInfo'
+    WebhookDeliveryProvider:
+      type: string
+      enum:
+        - github
+        - gitlab
+        - azure_devops
+        - linear
+        - jira
+        - slack
+        - teams
+        - webhook
+    WebhookDeliveryItemType:
+      type: string
+      enum:
+        - pull_request
+        - issue
+        - merge_request
+        - work_item
+        - commit
+        - thread
+    WebhookDeliveryEventType:
+      type: string
+      enum:
+        - new_run
+        - follow_up
+        - skipped
+        - action_failed
+    WebhookDeliveryEvent:
+      type: object
+      required:
+        - event_type
+        - occurred_at
+        - delivery_id
+        - source_type
+      properties:
+        event_type:
+          $ref: '#/components/schemas/WebhookDeliveryEventType'
+        occurred_at:
+          type: string
+          format: date-time
+          description: UTC time just before Warp attempted the action or follow-up for this delivery. Use `delivery_admitted_at` for the time Warp accepted the webhook.
+        delivery_id:
+          type: string
+        delivery_admitted_at:
+          type: string
+          format: date-time
+          description: 'UTC time when Warp admitted the incoming delivery, when recorded.'
+        task_id:
+          type: string
+          description: ID of the run that the delivery started or continued. Present only on new_run and follow_up events.
+        skip_reason:
+          type: string
+          description: |
+            Code for why the automation did not run, for example `automation_disabled`
+            or `account_binding_required`. Present only on skipped events. New codes
+            can be added, so handle unknown values.
+        failure_reason:
+          type: string
+          description: |
+            Code for why the automation failed to run, for example `insufficient_credits`,
+            `internal_error`, or `timeout`. Present only on action_failed events. New
+            codes can be added, so handle unknown values.
+        factory_uid:
+          type: string
+        automation_id:
+          type: string
+        automation_name:
+          type: string
+          description: 'Current readable name of the automation, when it is still available.'
+        actor_name:
+          type: string
+          description: Readable actor recorded on the run's triggering source. Omitted when unavailable.
+        external_id:
+          type: string
+          description: 'Provider tenant identifier recorded for this delivery, when available.'
+        subscription_id:
+          type: string
+          description: 'Subscription selected for this delivery, when recorded.'
+        action_type:
+          type: string
+          description: 'Recorded Warp processing action, distinct from the provider action.'
+        provider_action:
+          type: string
+          description: 'The provider''s recorded action for this delivery, when available.'
+        provider:
+          $ref: '#/components/schemas/WebhookDeliveryProvider'
+        source_type:
+          type: string
+          description: 'Recorded source type, including sources without a known provider mapping.'
+        provider_event_type:
+          type: string
+          description: 'The provider''s event name, when recorded.'
+        container:
+          $ref: '#/components/schemas/WebhookDeliveryEntity'
+        item:
+          $ref: '#/components/schemas/WebhookDeliveryItem'
+        object:
+          $ref: '#/components/schemas/WebhookDeliveryEntity'
+    WebhookDeliveryEntity:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+        id:
+          type: string
+    WebhookDeliveryItem:
+      type: object
+      required:
+        - type
+      properties:
+        type:
+          type: string
+        id:
+          type: string
+        ref:
+          type: string
     ClaudeHarnessUsagePayload:
       type: object
       additionalProperties: false

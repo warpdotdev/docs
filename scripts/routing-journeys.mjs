@@ -1,5 +1,12 @@
 // Cases shared by the build-output model and the deployed HTTP verifier.
 export const routingJourneys = [
+	{ path: '/factories/infrastructure-and-security', final: '/factories/security/', hops: 2 },
+	{ path: '/factories/infrastructure-and-security/', final: '/factories/security/', hops: 1 },
+	{ path: '/factories/infrastructure-and-security/?utm_source=security-routing-check', final: '/factories/security/?utm_source=security-routing-check', hops: 1 },
+	{ path: '/factories/infrastructure-and-security.md', final: '/factories/security.md', hops: 1, type: 'text/markdown' },
+	{ path: '/factories/security', final: '/factories/security/', hops: 1 },
+	{ path: '/factories/security/', final: '/factories/security/', hops: 0 },
+	{ path: '/factories/security.md', final: '/factories/security.md', hops: 0, type: 'text/markdown' },
 	{ path: '/factories', final: '/factories/', hops: 1 },
 	{ path: '/factories/', final: '/factories/', hops: 0 },
 	{ path: '/factories?utm_source=routing-check', final: '/factories/?utm_source=routing-check', hops: 1 },

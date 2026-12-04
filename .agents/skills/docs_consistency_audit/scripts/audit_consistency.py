@@ -240,6 +240,70 @@ def repo_ref(repo: Path) -> dict[str, str]:
     }
 
 
+def default_remote_branch(repo: Path) -> str:
+    symbolic = subprocess.run(
+        ["git", "-C", str(repo), "symbolic-ref", "refs/remotes/origin/HEAD"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    prefix = "refs/remotes/origin/"
+    if symbolic.returncode == 0:
+        ref = symbolic.stdout.strip()
+        if ref.startswith(prefix) and len(ref) > len(prefix):
+            return ref[len(prefix):]
+    remote_head = subprocess.run(
+        ["git", "-C", str(repo), "ls-remote", "--symref", "origin", "HEAD"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if remote_head.returncode == 0:
+        for line in remote_head.stdout.splitlines():
+            match = re.match(r"^ref:\s+refs/heads/(\S+)\s+HEAD$", line.strip())
+            if match:
+                return match.group(1)
+    raise AuditError(f"Cannot determine remote default branch for {repo}")
+
+
+def sync_repo_to_default(repo: Path) -> dict[str, Any]:
+    if not (repo / ".git").exists():
+        raise AuditError(f"Required Git repository is missing: {repo}")
+    dirty = git_value(repo, "status", "--porcelain")
+    if dirty:
+        raise AuditError(
+            f"Repository has uncommitted changes and cannot be safely synced: {repo}"
+        )
+    default_branch = default_remote_branch(repo)
+    branch = git_value(repo, "rev-parse", "--abbrev-ref", "HEAD")
+    if branch != default_branch:
+        raise AuditError(
+            f"Repository {repo} is on branch {branch!r}, expected default branch {default_branch!r}"
+        )
+    previous_commit = git_value(repo, "rev-parse", "HEAD")
+    remote_ref = f"refs/remotes/origin/{default_branch}"
+    git_value(repo, "fetch", "origin", f"+{default_branch}:{remote_ref}")
+    git_value(repo, "merge", "--ff-only", remote_ref)
+    commit = git_value(repo, "rev-parse", "HEAD")
+    remote_commit = git_value(repo, "rev-parse", remote_ref)
+    if commit != remote_commit:
+        raise AuditError(
+            f"Repository {repo} at {commit} does not match origin/{default_branch} ({remote_commit})"
+        )
+    info: dict[str, Any] = {
+        "path": str(repo),
+        "commit": commit,
+        "branch": branch,
+        "default_branch": default_branch,
+        "remote_commit": remote_commit,
+        "synced": commit != previous_commit,
+        "up_to_date": True,
+    }
+    if commit != previous_commit:
+        info["previous_commit"] = previous_commit
+    return info
+
+
 def stable_heading_anchor(heading: str) -> str:
     value = heading.strip().lower()
     value = re.sub(r"[`*_~]", "", value)
@@ -2220,12 +2284,7 @@ def validate_extraction_document(
 def run_pipeline(args: argparse.Namespace) -> int:
     run_id = args.run_id or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     claims_document = load_json(Path(args.claims))
-    roots: dict[str, Path] = {}
-    for value in args.repository_root:
-        name, separator, path = value.partition("=")
-        if not separator:
-            raise AuditError("--repository-root values must use NAME=PATH")
-        roots[name] = Path(path).resolve()
+    roots = parse_repository_roots(args.repository_root)
     docs_root = roots.get("warpdotdev/docs")
     redirect_path = (
         Path(args.redirects)
@@ -2255,10 +2314,17 @@ def run_pipeline(args: argparse.Namespace) -> int:
         }
     missing_selected = selected_pages - processed_pages
     if missing_selected:
-        raise AuditError(
-            "Selected pages lack validated extraction results: "
-            + ", ".join(sorted(missing_selected))
-        )
+        if getattr(args, "defer_unprocessed", False):
+            if selected_pages and not (selected_pages & processed_pages):
+                raise AuditError(
+                    "Cannot defer unprocessed pages when no selected pages were extracted"
+                )
+            backlog_pages |= missing_selected
+        else:
+            raise AuditError(
+                "Selected pages lack validated extraction results: "
+                + ", ".join(sorted(missing_selected))
+            )
     previous_manifest = (
         load_json(state_dir / "manifest.json", {})
         if state_dir.exists()
@@ -3175,6 +3241,185 @@ def sync_read_only_repo(repo_path: Path) -> dict[str, Any]:
     }
 
 
+def parse_repository_roots(values: Iterable[str]) -> dict[str, Path]:
+    roots: dict[str, Path] = {}
+    for value in values:
+        name, separator, path = value.partition("=")
+        if not separator:
+            raise AuditError("--repository-root values must use NAME=PATH")
+        roots[name] = Path(path).resolve()
+    return roots
+
+
+def extract_batch_command(args: argparse.Namespace) -> int:
+    docs_repo = Path(args.docs_repo).resolve()
+    inventory = load_json(Path(args.inventory))
+    selected_pages = inventory.get("extraction_plan", {}).get("selected_pages", [])
+    existing_processed: set[str] = set()
+    if args.claims and Path(args.claims).exists():
+        existing_doc = load_json(Path(args.claims))
+        if isinstance(existing_doc, dict):
+            existing_processed = set(existing_doc.get("processed_pages", []))
+    remaining = [page for page in selected_pages if page not in existing_processed]
+    pages_meta = inventory.get("pages", {})
+    zero_candidate_pages = [
+        page for page in remaining
+        if not pages_meta.get(page, {}).get("candidate_sections")
+    ]
+    extractable = [
+        page for page in remaining
+        if pages_meta.get(page, {}).get("candidate_sections")
+    ]
+    batch_pages: list[dict[str, Any]] = []
+    batch_characters = 0
+    for page in extractable:
+        meta = pages_meta[page]
+        page_chars = sum(
+            section.get("character_count", 0)
+            for section in meta.get("candidate_sections", [])
+        )
+        page_limit_hit = args.batch_pages and len(batch_pages) >= args.batch_pages
+        char_limit_hit = (
+            args.batch_characters
+            and batch_pages
+            and batch_characters + page_chars > args.batch_characters
+        )
+        if page_limit_hit or char_limit_hit:
+            break
+        file_path = docs_repo / page
+        if not file_path.exists():
+            raise AuditError(f"Selected page is missing from docs checkout: {page}")
+        lines = file_path.read_text().splitlines()
+        sections = []
+        for section in meta.get("candidate_sections", []):
+            start = max(1, int(section["line_start"]))
+            end = min(len(lines), int(section["line_end"]))
+            sections.append({
+                "heading": section["heading"],
+                "anchor": section["anchor"],
+                "line_start": start,
+                "line_end": end,
+                "numbered_lines": [
+                    f"{line_no}|{lines[line_no - 1]}"
+                    for line_no in range(start, end + 1)
+                ],
+            })
+        batch_pages.append({
+            "path": page,
+            "route": meta["route"],
+            "title": meta["title"],
+            "role": meta["role"],
+            "source_sha256": meta["source_sha256"],
+            "character_count": meta["character_count"],
+            "candidate_sections": sections,
+        })
+        batch_characters += page_chars
+    packet = {
+        "schema_version": SCHEMA_VERSION,
+        "selected_total": len(selected_pages),
+        "processed_count": len(existing_processed & set(selected_pages)),
+        "remaining_extractable_count": len(extractable),
+        "zero_candidate_pages": zero_candidate_pages,
+        "batch_pages": batch_pages,
+        "batch_characters": batch_characters,
+    }
+    write_json(Path(args.output), packet)
+    print(canonical_json({
+        "batch_pages": len(batch_pages),
+        "batch_characters": batch_characters,
+        "zero_candidate_pages": len(zero_candidate_pages),
+        "remaining_after_batch": len(extractable) - len(batch_pages),
+    }))
+    return 0
+
+
+def merge_claims_command(args: argparse.Namespace) -> int:
+    if not args.batch and not args.include_zero_candidate_pages:
+        raise AuditError("Provide --batch or --include-zero-candidate-pages")
+    roots = parse_repository_roots(args.repository_root)
+    docs_root = roots.get("warpdotdev/docs")
+    redirect_path = (
+        Path(args.redirects)
+        if args.redirects
+        else docs_root / "vercel.json"
+        if docs_root
+        else None
+    )
+    redirects = load_verified_redirects(redirect_path)
+    incoming_claims: list[dict[str, Any]] = []
+    incoming_processed: set[str] = set()
+    incoming_adjudications: list[dict[str, Any]] = []
+    if args.batch:
+        batch_doc = load_json(Path(args.batch))
+        validated = validate_extraction_document(batch_doc, roots, redirects)
+        incoming_claims = validated["claims"]
+        incoming_processed = set(validated["processed_pages"]) | {
+            item["source"]["path"] for item in incoming_claims
+        }
+        incoming_adjudications = validated["adjudicated_findings"]
+    inventory = load_json(Path(args.inventory)) if args.inventory else {}
+    if args.include_zero_candidate_pages:
+        if not inventory:
+            raise AuditError("--include-zero-candidate-pages requires --inventory")
+        pages_meta = inventory.get("pages", {})
+        for page in inventory.get("extraction_plan", {}).get("selected_pages", []):
+            if not pages_meta.get(page, {}).get("candidate_sections"):
+                incoming_processed.add(page)
+    base_doc = (
+        load_json(Path(args.base))
+        if args.base and Path(args.base).exists()
+        else {"claims": [], "processed_pages": [], "adjudicated_findings": []}
+    )
+    if not isinstance(base_doc, dict):
+        raise AuditError("Base claims file must be a JSON object")
+    kept_claims = [
+        item for item in base_doc.get("claims", [])
+        if item.get("source", {}).get("path") not in incoming_processed
+    ]
+    merged_claims = kept_claims + incoming_claims
+    merged_processed = sorted(set(base_doc.get("processed_pages", [])) | incoming_processed)
+    adjudications_by_id: dict[str, dict[str, Any]] = {}
+    for item in base_doc.get("adjudicated_findings", []):
+        candidate_id = item.get("candidate_id")
+        if candidate_id:
+            adjudications_by_id[candidate_id] = item
+    for item in incoming_adjudications:
+        candidate_id = item.get("candidate_id")
+        if candidate_id:
+            adjudications_by_id[candidate_id] = item
+    merged = {
+        "schema_version": SCHEMA_VERSION,
+        "claims": merged_claims,
+        "processed_pages": merged_processed,
+        "adjudicated_findings": [
+            adjudications_by_id[key] for key in sorted(adjudications_by_id)
+        ],
+    }
+    output_path = Path(args.output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp_name = tempfile.mkstemp(prefix=".claims-merge-", dir=output_path.parent)
+    os.close(fd)
+    temp_path = Path(temp_name)
+    try:
+        write_json(temp_path, merged)
+        os.replace(temp_path, output_path)
+    except Exception:
+        if temp_path.exists():
+            temp_path.unlink()
+        raise
+    summary: dict[str, Any] = {
+        "merged_pages": len(incoming_processed),
+        "merged_claims": len(incoming_claims),
+        "total_processed_pages": len(merged_processed),
+        "total_claims": len(merged_claims),
+    }
+    if inventory:
+        selected = set(inventory.get("extraction_plan", {}).get("selected_pages", []))
+        summary["remaining_selected_pages"] = len(selected - set(merged_processed))
+    print(canonical_json(summary))
+    return 0
+
+
 def preflight_command(args: argparse.Namespace) -> int:
     repos = {
         "docs": Path(args.docs_repo).resolve(),
@@ -3182,10 +3427,14 @@ def preflight_command(args: argparse.Namespace) -> int:
         "warp_server": Path(args.warp_server).resolve(),
     }
     synced_authorities: dict[str, Any] = {}
-    if getattr(args, "sync_authorities", False):
-        for name in ("warp", "warp_server"):
-            synced_authorities[name] = sync_read_only_repo(repos[name])
-    result: dict[str, Any] = {"repositories": {name: repo_ref(path) for name, path in repos.items()}}
+    if getattr(args, "sync_sources", False):
+        repositories = {name: sync_repo_to_default(path) for name, path in repos.items()}
+    else:
+        if getattr(args, "sync_authorities", False):
+            for name in ("warp", "warp_server"):
+                synced_authorities[name] = sync_read_only_repo(repos[name])
+        repositories = {name: repo_ref(path) for name, path in repos.items()}
+    result: dict[str, Any] = {"repositories": repositories}
     if synced_authorities:
         result["synced_authorities"] = synced_authorities
     if args.fetch_state_branch:
@@ -3223,6 +3472,11 @@ def build_parser() -> argparse.ArgumentParser:
     preflight.add_argument("--docs-repo", default="/workspace/docs")
     preflight.add_argument("--warp-repo", default="/workspace/warp")
     preflight.add_argument("--warp-server", default="/workspace/warp-server")
+    preflight.add_argument(
+        "--sync-sources",
+        action="store_true",
+        help="Fetch and fast-forward clean default-branch source checkouts to origin/<default>",
+    )
     preflight.add_argument("--fetch-state-branch", action="store_true")
     preflight.add_argument("--sync-authorities", action="store_true")
     preflight.add_argument("--output", required=True)
@@ -3289,6 +3543,35 @@ def build_parser() -> argparse.ArgumentParser:
     prior_finding.add_argument("--state-dir", required=True)
     prior_finding.set_defaults(func=prior_finding_command)
 
+    extract_batch = subparsers.add_parser(
+        "extract-batch",
+        help="Package the next bounded batch of unprocessed selected pages with numbered lines",
+    )
+    extract_batch.add_argument("--inventory", required=True)
+    extract_batch.add_argument("--docs-repo", default="/workspace/docs")
+    extract_batch.add_argument("--claims", help="Cumulative claims file to skip already-processed pages")
+    extract_batch.add_argument("--batch-pages", type=int, default=15)
+    extract_batch.add_argument("--batch-characters", type=int, default=120000)
+    extract_batch.add_argument("--output", required=True)
+    extract_batch.set_defaults(func=extract_batch_command)
+
+    merge_claims = subparsers.add_parser(
+        "merge-claims",
+        help="Validate a batch of extracted claims and merge into the cumulative claims file",
+    )
+    merge_claims.add_argument("--base", help="Existing cumulative claims JSON file")
+    merge_claims.add_argument("--batch", help="Batch extraction JSON file to validate and merge")
+    merge_claims.add_argument("--inventory", help="Inventory JSON for progress and zero-candidate pages")
+    merge_claims.add_argument(
+        "--include-zero-candidate-pages",
+        action="store_true",
+        help="Mark selected pages with zero factual candidate sections as processed",
+    )
+    merge_claims.add_argument("--repository-root", action="append", default=[], metavar="NAME=PATH")
+    merge_claims.add_argument("--redirects")
+    merge_claims.add_argument("--output", required=True)
+    merge_claims.set_defaults(func=merge_claims_command)
+
     run = subparsers.add_parser("run", help="Compare validated claims and update generated state")
     run.add_argument("--claims", required=True)
     run.add_argument("--inventory")
@@ -3309,6 +3592,11 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--model-calls", default=0)
     run.add_argument("--pages", default=0)
     run.add_argument("--characters", default=0)
+    run.add_argument(
+        "--defer-unprocessed",
+        action="store_true",
+        help="Move unprocessed selected pages into backlog_pages and force partial coverage",
+    )
     run.add_argument("--no-state-write", action="store_true")
     run.set_defaults(func=run_pipeline)
 
