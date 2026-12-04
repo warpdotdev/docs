@@ -52,37 +52,53 @@ export function experimentRecords(entries, repository) {
 
 export async function sendReminders(entries, { repository, today, reviewers, client, runUrl }) {
 	const records = experimentRecords(entries, repository);
-	const results = [];
+	const issues = new Map();
 	for (const entry of records) {
+		if (!issues.has(entry.issueNumber)) issues.set(entry.issueNumber, []);
+		issues.get(entry.issueNumber).push(entry);
+	}
+	const results = [];
+	for (const [issueNumber, experiments] of issues) {
 		try {
-			const issue = await client.getIssue(entry.issueNumber);
+			const issue = await client.getIssue(issueNumber);
 			if (issue.state === 'closed') {
-				results.push({ experimentId: entry.experimentId, status: 'closed; reminders stopped, registry unchanged' });
+				for (const entry of experiments) results.push({ experimentId: entry.experimentId, status: 'closed; reminders stopped, registry unchanged' });
 				continue;
 			}
-			const comments = await client.listComments(entry.issueNumber);
-			for (const checkpoint of checkpoints(entry, today)) {
-				if (!checkpoint.phase || completedCheckpoint(comments, entry, checkpoint, reviewers)) continue;
-				const alreadyPosted = comments.some((comment) => comment.user?.login === 'github-actions[bot]'
-					&& comment.user.type === 'Bot' && comment.body?.includes(checkpoint.marker));
-				if (alreadyPosted) continue;
-				const label = checkpoint.phase.startsWith('overdue') ? 'overdue' : checkpoint.phase;
-				const body = [
-					checkpoint.marker,
-					`### AEO ${checkpoint.name} ${label}: ${entry.experimentId}`,
-					`@${entry.owner}: the ${checkpoint.name} checkpoint is **${checkpoint.date} UTC**. Checked ${today} UTC.`,
-					'Review the production treatment and comparable Peec counts. Record retain/retire, revise/revert, or extend observation with a reason.',
-					'This is a reminder, not a CI expiry or an automatic experiment decision. No dates, registry entries, or issue state were changed.',
-					`To acknowledge this checkpoint, an authorized Docs human can comment:\n\nAEO checkpoint completed: ${entry.experimentId}/${checkpoint.name}/${checkpoint.date}\nReason: YOUR_DECISION_AND_EVIDENCE`,
-					'Closing this tracking issue stops all reminders but does not automatically retire the source guard.',
-					...(runUrl ? [`[Daily check run](${runUrl})`] : []),
-				].join('\n\n');
-				await client.postComment(entry.issueNumber, body);
-				comments.push({ user: { login: 'github-actions[bot]', type: 'Bot' }, body });
-				results.push({ experimentId: entry.experimentId, checkpoint: checkpoint.name, status: label });
+			const comments = await client.listComments(issueNumber);
+			const pending = [];
+			for (const entry of experiments) {
+				for (const checkpoint of checkpoints(entry, today)) {
+					if (!checkpoint.phase || completedCheckpoint(comments, entry, checkpoint, reviewers)) continue;
+					const alreadyPosted = comments.some((comment) => comment.user?.login === 'github-actions[bot]'
+						&& comment.user.type === 'Bot' && comment.body?.includes(checkpoint.marker));
+					if (!alreadyPosted) pending.push({
+						entry, checkpoint,
+						label: checkpoint.phase.startsWith('overdue') ? 'overdue' : checkpoint.phase,
+					});
+				}
 			}
+			if (pending.length === 0) continue;
+			const owners = [...new Set(pending.map(({ entry }) => entry.owner))].map((owner) => `@${owner}`).join(', ');
+			const sections = pending.map(({ entry, checkpoint, label }) => [
+				`### ${entry.experimentId}: ${checkpoint.name} ${label}`,
+				`Checkpoint: **${checkpoint.date} UTC**.`,
+				`To acknowledge this checkpoint, an authorized Docs human can comment:\n\nAEO checkpoint completed: ${entry.experimentId}/${checkpoint.name}/${checkpoint.date}\nReason: YOUR_DECISION_AND_EVIDENCE`,
+			].join('\n\n'));
+			// Preserve all markers even if the write succeeds but its response is lost.
+			const body = [
+				pending.map(({ checkpoint }) => checkpoint.marker).join('\n'),
+				`## AEO review reminders (${today} UTC)`,
+				`${owners}: review the checkpoints below using production content and comparable Peec counts. Record retain/retire, revise/revert, or extend observation with a reason.`,
+				'This is a reminder, not a CI expiry or an automatic experiment decision. No dates, registry entries, or issue state were changed.',
+				...sections,
+				'Closing this tracking issue stops all reminders but does not automatically retire the source guard.',
+				...(runUrl ? [`[Daily check run](${runUrl})`] : []),
+			].join('\n\n');
+			await client.postComment(issueNumber, body);
+			for (const { entry, checkpoint, label } of pending) results.push({ experimentId: entry.experimentId, checkpoint: checkpoint.name, status: label });
 		} catch (error) {
-			results.push({ experimentId: entry.experimentId, status: 'error', error: error.message });
+			for (const entry of experiments) results.push({ experimentId: entry.experimentId, status: 'error', error: error.message });
 		}
 	}
 	return results;

@@ -22,7 +22,7 @@ The blocking guard is PR-scoped. Pushes to main do not re-fail a human-approved 
 ## Review checkpoints
 The quickstart experiment `AR-20261125-5` belongs to `rachaelrenk` and is tracked in [issue #1170](https://github.com/warpdotdev/docs/issues/1170). Its first review is December 12, 2026; its follow-up is December 27, 2026. Dates use UTC.
 
-The daily GitHub workflow runs at 09:00 UTC after this configuration merges to main. It compares dates without an agent or model call. It posts one upcoming reminder during the seven-day lead-in, one due-day reminder, then at most one overdue reminder per seven-day bucket for each unacknowledged checkpoint. Workflow concurrency and comment markers prevent duplicate posts on retries. API failures fail this separate reminder run; they do not fail unrelated PRs.
+The daily GitHub workflow runs at 09:00 UTC after this configuration merges to main. It compares dates without an agent or model call. It posts only to the tracking issue, not Slack: one upcoming reminder during the seven-day lead-in, one due-day reminder, then at most one overdue reminder per seven-day bucket for each unacknowledged checkpoint. Reminders due in the same run are combined into at most one comment per tracking issue, including when several experiments share that issue. Each checkpoint keeps its own acknowledgment and deduplication marker. Workflow concurrency and markers prevent duplicate posts on retries, including a lost response after a successful write. API failures fail this separate reminder run; they do not fail unrelated PRs.
 
 To acknowledge one checkpoint, an authorized Docs human comments on the tracking issue:
 

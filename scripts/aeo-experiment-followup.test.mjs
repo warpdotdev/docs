@@ -50,7 +50,7 @@ test('due and overdue retries deduplicate, then remind weekly', async () => {
 	for (const today of ['2026-12-12', '2026-12-12', '2026-12-13', '2026-12-19', '2026-12-20']) {
 		await sendReminders([entry], options(client, today));
 	}
-	assert.equal(client.state.posted.length, 4);
+	assert.equal(client.state.posted.length, 3);
 	assert.ok(client.state.posted[0].body.includes('@rachaelrenk'));
 	assert.ok(client.state.posted[0].body.includes('not a CI expiry'));
 });
@@ -88,6 +88,62 @@ test('several pages of one experiment share one reminder stream', async () => {
 	const client = service();
 	await sendReminders([entry, { ...entry, page: 'src/content/docs/other.mdx' }], options(client, '2026-12-12'));
 	assert.equal(client.state.posted.length, 1);
+});
+test('overlapping checkpoints produce one comment retaining both markers', async () => {
+	const client = service();
+	const results = await sendReminders([entry], options(client, '2026-12-27'));
+	assert.equal(client.state.posted.length, 1);
+	assert.equal(results.length, 2);
+	const body = client.state.posted[0].body;
+	for (const checkpoint of checkpoints(entry, '2026-12-27')) assert.ok(body.includes(checkpoint.marker));
+	assert.match(body, /first-review overdue/);
+	assert.match(body, /follow-up due/);
+	assert.equal(body.match(/@rachaelrenk/g).length, 1);
+	await sendReminders([entry], options(client, '2026-12-27'));
+	assert.equal(client.state.posted.length, 1);
+});
+test('different experiments sharing an issue produce one batch', async () => {
+	const client = service();
+	const other = { ...entry, experimentId: 'AR-TEST-2', page: 'src/content/docs/other.mdx' };
+	await sendReminders([entry, other], options(client, '2026-12-12'));
+	assert.equal(client.state.posted.length, 1);
+	assert.ok(client.state.posted[0].body.includes('AR-TEST-1: first-review due'));
+	assert.ok(client.state.posted[0].body.includes('AR-TEST-2: first-review due'));
+	await sendReminders([entry, other], options(client, '2026-12-12'));
+	assert.equal(client.state.posted.length, 1);
+});
+test('an old marker does not suppress a newly due checkpoint', async () => {
+	const [first, followup] = checkpoints(entry, '2026-12-27');
+	const client = service({ comments: [{ user: bot, body: first.marker }] });
+	await sendReminders([entry], options(client, '2026-12-27'));
+	assert.equal(client.state.posted.length, 1);
+	assert.ok(!client.state.posted[0].body.includes(first.marker));
+	assert.ok(client.state.posted[0].body.includes(followup.marker));
+});
+test('a lost response after a successful batch write cannot duplicate reminders', async () => {
+	const client = service();
+	const post = client.postComment;
+	let first = true;
+	client.postComment = async (number, body) => {
+		await post(number, body);
+		if (first) {
+			first = false;
+			throw new Error('Response lost after write');
+		}
+	};
+	const result = await sendReminders([entry], options(client, '2026-12-27'));
+	assert.ok(result.every((item) => item.status === 'error'));
+	await sendReminders([entry], options(client, '2026-12-27'));
+	assert.equal(client.state.posted.length, 1);
+});
+test('separate tracking issues each receive at most one batch', async () => {
+	const client = service();
+	const other = {
+		...entry, experimentId: 'AR-TEST-2', page: 'src/content/docs/other.mdx',
+		trackingIssue: 'https://github.com/example/docs/issues/124',
+	};
+	await sendReminders([entry, other], options(client, '2026-12-27'));
+	assert.deepEqual(client.state.posted.map((comment) => comment.number), [123, 124]);
 });
 test('bad dates, cross-repo targets, and inconsistent records fail before writes', async () => {
 	for (const entries of [
