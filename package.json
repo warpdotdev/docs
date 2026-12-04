@@ -40,6 +40,9 @@
     "test:platform-reference-migration": "node scripts/validate-platform-reference-migration.mjs",
     "test:article-retirements": "node scripts/validate-article-retirements.mjs",
     "test:page-title-order": "node scripts/validate-page-title-order.mjs",
+    "test:aeo-openings": "node scripts/validate-aeo-answer-openings.mjs",
+    "check:aeo-openings": "node scripts/check-aeo-answer-openings.mjs",
+    "test:aeo-policy": "node --test scripts/aeo-answer-openings.test.mjs scripts/aeo-policy.test.mjs scripts/aeo-experiment-followup.test.mjs",
     "postinstall": "patch-package",
     "test:kapa-agent-retrieval": "node --test src/lib/kapa-agent-retrieval.test.mjs src/lib/retrieve-routing.test.mjs",
     "test:markdown-negotiation": "node --test scripts/markdown-negotiation.test.mjs src/lib/docs-markdown-retrieve.test.mjs",
@@ -95,6 +98,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.8",
+    "@mdx-js/mdx": "^3.1.1",
     "patch-package": "^8.0.1",
     "typescript": "^5.9.3"
   }
