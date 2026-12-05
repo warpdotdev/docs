@@ -37,7 +37,7 @@ You don't need to ask the agent to record explicitly. Prompts like "test this ch
 4. **Agent stops and processes.** When the task is complete (or when the recording's configured time or size limit is reached), the agent stops capture. Before upload, the recording is post-processed: idle and thinking gaps are cut, leaving only the windows where real interaction happened, and action overlays are burned in so the video is annotated.
 5. **Artifact is published.** The processed video is uploaded as a run artifact, ready to view wherever the run's artifacts appear.
 
-Runs on a third-party harness record the same way. The agent starts and stops each recording, and Warp processes and uploads the video when the recording stops.
+On a third-party harness, the agent starts and stops each recording without showing Warp's Computer Use approval prompt, and Warp processes and uploads the video the same way when the recording stops.
 
 ## Where to find recordings
 
