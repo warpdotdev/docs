@@ -263,6 +263,10 @@ OscHyperlinks -> src/content/docs/terminal/more-features/files-and-links.mdx
 # MCP reference (and the cloud agent MCP schema page).
 WellKnownMcpIds -> src/content/docs/agents/cli/oz-cli/mcp-servers.mdx
 
+# Preview sharing is already documented; the GA MCP and proxy plumbing do not
+# introduce a separate customer configuration surface.
+PreviewUrlsMcp -> src/content/docs/factories/preview-urls.mdx
+
 # When the shell rebinds Ctrl+R / Ctrl+T / Alt-C to fzf, atuin, or fzf.fish, hand
 # those keypresses off to the shell widget instead of Warp's Command Search.
 # Promoted preview -> GA; behavior documented on the Command Search page. The
@@ -362,6 +366,16 @@ GET /agent/runs/{runId}/diagnostics -> src/content/docs/factories/api-and-sdk/in
 GET /agent/runs/{runId}/blueprint -> internal
 GET /agent/runs/{runId}/blueprint-routing -> internal
 GET /teams -> internal
+# Both artifact operations are x-internal upstream and absent from the
+# released export at warp-server 3fe1b5a9bb on 2026-11-24.
+# Recheck each method/path through the server publisher before documenting it.
+GET /agent/artifacts/{uid}/pull-request -> internal
+GET /agent/artifacts/{uid}/pull-request/files/{file_id} -> internal
+# Run debug archive operations are x-internal upstream, absent from the
+# released export, and gated by a server flag off in production at
+# warp-server c5bcdce8ef on 2026-11-26. Recheck publication and rollout.
+GET /agent/runs/{runId}/archive -> internal
+POST /agent/runs/{runId}/archive -> internal
 
 # OAuth device-flow / OIDC plumbing used by `oz login` — not a public REST surface.
 GET /oauth/authorize -> internal
@@ -438,6 +452,7 @@ POST /harness-support/commit-snapshot -> internal
 # Runtime support operations are x-internal upstream and absent from the
 # released export at warp-server e5b793f750. Recheck public publication and GA.
 POST /harness-support/publish-pr-media -> internal
+POST /harness-support/media-artifact-links -> internal
 POST /harness-support/screenshot-upload-target -> internal
 POST /harness-support/wait-for-events -> internal
 # Cumulative Claude Code / Codex usage snapshot for the current cloud execution
@@ -477,6 +492,7 @@ POST /factory/{uid}/scorers/{scorer_uid}/backfill/preview -> internal
 # Prototype queries are x-internal upstream and absent from the released
 # export at warp-server e5b793f750. No public API instructions.
 GET /metrics-prototype -> internal
+GET /metrics-prototype/automation-options -> internal
 GET /metrics-prototype/{metric} -> internal
 # Personal factory task inbox (router/handlers/public_api/factory_inbox.go).
 # Sibling of the unreleased `/factory` REST surface; released OpenAPI has no
@@ -542,6 +558,7 @@ POST /factory/{uid}/source/clone-url -> internal
 GET /factory/{uid}/source/link-readiness -> internal
 # Integrating production drift into, and discarding, a warp/code/* working
 # branch behind the factory definition editor.
+GET /factory/{uid}/source/branch -> internal
 POST /factory/{uid}/source/branch/sync -> internal
 DELETE /factory/{uid}/source/branch -> internal
 # Validates factory-as-code source overlays on the pinned tree
@@ -717,6 +734,7 @@ GET /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/trials -> src/content/d
 GET /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/trials/{trial_uid} -> src/content/docs/factories/factory-api.mdx
 POST /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/cancel -> src/content/docs/factories/factory-api.mdx
 POST /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/rescore -> internal
+POST /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/rerun -> internal
 # Name-update operations are x-internal upstream and absent from the released
 # export at warp-server 9b20e42237. Recheck publication by HTTP method as well
 # as path: a published GET does not release the PATCH on the same path.
@@ -736,6 +754,19 @@ GET /factory/{uid}/pr-test -> internal
 POST /factory/{uid}/routers -> internal
 PATCH /factory/{uid}/routers/{slug} -> internal
 GET /factory/{uid}/source/branches -> internal
+# x-internal upstream and absent from the released export on 2026-11-24.
+# Recheck each operation's public publication and GA availability.
+POST /factory/validate -> internal
+POST /factory/{uid}/git-token -> internal
+# Shared factory object endpoints are x-internal upstream, absent from the
+# released export, and gated by a server flag off in production at
+# warp-server c5bcdce8ef on 2026-11-26. Recheck publication and rollout.
+GET /shared-factory-objects/warp -> internal
+GET /shared-factory-objects/warp/definition -> internal
+# External source folder browsing used during factory setup (listSourceFolders,
+# router/handlers/public_api/source_folders.go). Marked x-internal: true upstream
+# and absent from the released OpenAPI spec at warp-server 2063bdef58.
+GET /source/folders -> internal
 
 # Conversation steering and history routes marked `x-internal: true` upstream
 # (agent_conversation_steering.go, conversation_replay_history.go, agent_webhooks.go,
@@ -1061,6 +1092,9 @@ CloudModeSetupV2
 CloudModeInputV2
 # Internal GitHub credential refresh during task runs (changelog-only behavior fix).
 GitCredentialRefresh
+# GA automatic refresh of existing managed MCP proxy credentials
+# (driver/managed_mcp_refresh.rs). No user-controlled lifetime or setup change.
+ManagedMcpCredentialRefresh
 # State-mutating recovery for abnormal terminal lifecycle sequences — an internal
 # reliability mechanism with no user-facing configuration or UI, so it needs no docs.
 TerminalLifecycleRecovery
@@ -1087,9 +1121,15 @@ FileBackedExecutionProfiles
 # rollout status (the audit computes that from code); entries here are ignored
 # because the toggle itself isn't a documentable surface, or because the
 # feature isn't user-facing yet — the snapshot diff flags promotions.
-# GA on current warp a45a951935, but a server flag remains off in production
-# at warp-server e5b793f750. Recheck production availability before drafting.
+# GA on current warp 4540015ee5, but server enforcement remains off in
+# production at warp-server 3fe1b5a9bb. Recheck before drafting.
 FactorySkillReferences
+# Third-party computer-use MCP injection is dogfood at warp 4540015ee5.
+# Retain the added-flag delta and recheck GA plus stable inclusion.
+ComputerUseMcp
+# Session agent messages capability is dogfood at warp e3cc805ec.
+# Retain the added-flag delta and recheck GA plus stable inclusion.
+SessionAgentMessages
 # Preview process-liveness sampling, not a customer configuration surface
 # (execute/shell_command.rs); retain its status-change delta until GA.
 LrcActivitySignal
@@ -1097,8 +1137,6 @@ LrcActivitySignal
 # these entries do not establish production availability or a terminal verdict.
 AgentPromptSteering
 GitMirrorCache
-ManagedMcpCredentialRefresh
-PreviewUrlsMcp
 RestoreLocalSubtree
 # Local/experimental cloud skill discovery in agent_sdk/driver.rs, not GA.
 CwdScopedCloudSkills
