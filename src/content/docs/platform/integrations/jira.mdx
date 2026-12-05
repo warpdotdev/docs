@@ -36,7 +36,7 @@ Choose the Jira Cloud site you want to connect, review the requested permissions
 
 In your Jira site, open **Manage apps**. Find **Warp**, open its three-dot actions menu, then click **Configure**.
 
-The configuration page URL for the production Marketplace app follows this pattern:
+The configuration page URL for the Marketplace app follows this pattern:
 
 ```text
 https://<your-site-subdomain>.atlassian.net/jira/settings/apps/configure/bd55734c-96fd-4fe2-afa1-02a49f1a1e7e/833449fa-55e2-4e90-8ce3-f06387f6e1a7
@@ -66,13 +66,11 @@ When the run finishes, Warp posts a summary comment to the issue with links to a
 
 This step is for any user who triggers runs — it doesn't require Jira admin permissions. The first time you trigger a run, Warp posts a comment prompting you to connect your Jira account to Warp. Connecting attributes your Jira-triggered runs to your Warp account; the run doesn't start until your account is connected. After connecting, re-add the `warp-agent` label to start the run.
 
-1. Follow the link in the comment to open the Warp page in your Jira personal settings. The link for the production Marketplace app follows this pattern:
+1. Follow the link in the comment to open the Warp page in your Jira personal settings. The link for the Marketplace app follows this pattern:
 
    ```text
    https://<your-site-subdomain>.atlassian.net/jira/settings/personal/apps/bd55734c-96fd-4fe2-afa1-02a49f1a1e7e/833449fa-55e2-4e90-8ce3-f06387f6e1a7
    ```
-
-   If your Jira site uses an earlier pre-Marketplace installation, use the link in the comment from Warp, which points to your site's installed app.
 
 2. Click **Connect to Warp**. A Warp page opens and links your account automatically. Sign in to Warp first if prompted.
 
