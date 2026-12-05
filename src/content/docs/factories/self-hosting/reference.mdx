@@ -199,13 +199,13 @@ backend:
 * `extra_labels` — Map of additional labels to add to task Jobs and Pods. Worker identity labels are applied last.
 * `extra_annotations` — Map of additional annotations to add to task Jobs and Pods.
 * `active_deadline_seconds` — Maximum task Job lifetime (Kubernetes `activeDeadlineSeconds`). The worker has no default; the Helm chart defaults `kubernetesBackend.activeDeadlineSeconds` to eight hours.
-* `ttl_seconds_after_finished` — Retention period in seconds for finished Jobs when cleanup is enabled. Defaults to `86400` (24 hours). Ignored when `cleanup: false`.
+* `ttl_seconds_after_finished` — Retention period in seconds for finished Jobs left behind by the worker, including failed and orphaned Jobs. Successful Jobs are deleted immediately. Defaults to `86400` (24 hours); ignored when `cleanup: false`.
 * `workspace_size_limit` — Size limit for the workspace `emptyDir` volume (e.g., `10Gi`). Cannot be combined with `task_volume` or `workspace_volume`.
-* `task_volume` — Provisions a dedicated generic ephemeral PVC for each task pod instead of an `emptyDir` workspace. Cannot be combined with `workspace_size_limit`. Subfields:
+* `task_volume` — Provisions a dedicated generic ephemeral PVC for each task pod instead of an `emptyDir` workspace. Requires dynamic volume provisioning for the chosen `StorageClass`, and adds a root `prepare-workspace` init container to every task pod (the namespace must admit root init containers). Cannot be combined with `workspace_size_limit`. Subfields:
   * `base_size` — Required positive Kubernetes quantity (e.g., `"32Gi"`).
-  * `size_per_compute_unit` — Optional non-negative Kubernetes quantity added once per compute unit of the task container, where one compute unit is `max(1 vCPU, 2 GiB memory)` rounded up.
+  * `size_per_compute_unit` — Optional non-negative Kubernetes quantity added once per compute unit of the task container. Requested disk size is `base_size + size_per_compute_unit × count`, where `count` is `max(ceil(CPU / 1 vCPU), ceil(memory / 2 GiB))` using the task container's resource requests (or limits where a request is absent) after run-shape overrides (for example, 8 vCPU and 32 GiB counts as 16 units).
   * `storage_class` — Optional dynamically provisioned `StorageClass` name. Defaults to the cluster default `StorageClass`.
-  * `paths` — Optional list of clean, absolute, non-overlapping paths in the task container backed by the volume. Defaults to `["/workspace"]` and must include `/workspace` when set.
+  * `paths` — Optional list of clean, absolute, non-overlapping paths in the task container backed by the volume. Defaults to `["/workspace"]` and must include `/workspace` when set. Rejects `/oz-task-volume` (reserved) and any path that overlaps a sidecar mount.
 * `workspace_volume` — Compatibility alias for `task_volume` with the same subfields. Setting both `task_volume` and `workspace_volume` is an error.
 * `unschedulable_timeout` — How long a task Pod can stay unschedulable before the worker fails the task. Defaults to `10m`, which leaves time for node autoscaling. Set to `0s` to disable.
 * `pod_template` — Raw Kubernetes PodSpec YAML merged with the worker's required fields at runtime. Use this to configure task pod scheduling, `serviceAccountName`, `imagePullSecrets`, `nodeSelector`, `tolerations`, resources, and environment variables (including `valueFrom.secretKeyRef` for Kubernetes Secrets). Define a container named `task` to customize the main task container directly; otherwise the worker appends its own.
