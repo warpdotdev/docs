@@ -8,7 +8,7 @@ Warp Factories can run a separate UI verification pass when tests alone don't sh
 
 In this [recipe](/factories/use-cases/), [Factory Blueprints](/factories/blueprints/) send work through verification and foreman publication, then end. The foreman posts observations and evidence links on the existing pull request. The workflow doesn't edit code, approve, or merge. UI evidence complements [code review](/factories/use-cases/code-review/), rather than replacing it.
 
-The verifier uses the Warp Agent harness in a Warp-hosted sandbox. Third-party harnesses don't integrate with Warp's Computer Use tools, but a foreman using another supported harness can still delegate to a Warp Agent verifier.
+The example verifier uses the Warp Agent harness in a Warp-hosted sandbox. A verifier on Claude Code, Codex, or Pi can also use [Computer Use](/agents/capabilities/computer-use/#computer-use-with-third-party-harnesses). The foreman can use any supported harness.
 
 ## Prerequisites
 
