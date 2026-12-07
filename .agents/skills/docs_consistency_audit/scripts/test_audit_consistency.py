@@ -1461,6 +1461,103 @@ class BlockedReportTests(unittest.TestCase):
 
 
 class TestFalconerAuditHardening(unittest.TestCase):
+    def test_api_authority_compares_singleton_claim_and_requires_adjudication(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            spec_path = root / "developers/agent-api-openapi.yaml"
+            spec_path.parent.mkdir()
+            spec_path.write_text(
+                "openapi: 3.0.3\npaths:\n  /agent/runs:\n    get:\n"
+                "      parameters:\n        - name: name\n          in: query\n"
+            )
+            item = audit.parse_openapi_query_parameters(spec_path.read_text())[0]
+            authority = audit.authority_record(
+                topic="api-parameter",
+                entity=f"{item['method']} {item['path']}:{item['name']}",
+                predicate="query-parameter",
+                value={"type": "parameter", "normalized": item["name"]},
+                qualifiers={"release_statuses": ["ga"]},
+                source_class="released-openapi",
+                visibility="public",
+                release_scope="released-public-openapi",
+                repository="warpdotdev/docs",
+                path="developers/agent-api-openapi.yaml",
+                source_commit="abc123",
+                evidence_hash=audit.sha256_text(spec_path.read_text()),
+                quote=item["quote"],
+                line_start=item["line_start"],
+                line_end=item["line_end"],
+            )
+            authorities = root / "authorities.json"
+            audit.write_json(authorities, {"authority_records": [authority]})
+            claims_path = root / "claims.json"
+            wrong_claim = write_claim_page(
+                root, "api.mdx", "GET /agent/runs filters by config_name.",
+                topic="api-parameter", entity="GET /agent/runs:name",
+                predicate="query-parameter", value="config_name",
+                value_type="parameter",
+            )
+            audit.write_json(claims_path, {"claims": [wrong_claim]})
+            args = run_args(root, claims_path, authorities=authorities)
+            self.assertEqual(audit.run_pipeline(args), 0)
+            candidates = audit.load_json(Path(args.candidate_output))["candidates"]
+            self.assertEqual(len(candidates), 1)
+            candidate = candidates[0]
+            self.assertTrue(candidate["exact_typed_mismatch"])
+            self.assertEqual(candidate["left"]["value"]["normalized"], "name")
+            self.assertEqual(candidate["right"]["value"]["normalized"], "config_name")
+            audit.validate_claim_quote(candidate["left"], {"warpdotdev/docs": root})
+            artifact = audit.load_json(Path(args.artifact_json))
+            self.assertEqual(artifact["coverage"], "partial")
+            self.assertEqual(artifact["summary"]["active"], 0)
+
+            adjudication = verification_for(
+                candidate, [candidate["left"], candidate["right"]],
+            )
+            audit.write_json(claims_path, {
+                "claims": [wrong_claim], "adjudicated_findings": [adjudication],
+            })
+            self.assertEqual(audit.run_pipeline(args), 0)
+            self.assertEqual(audit.validate_state_tree(Path(args.state_dir)), [])
+            artifact = audit.load_json(Path(args.artifact_json))
+            self.assertEqual(artifact["summary"]["active"], 1)
+
+            (root / "api.mdx").write_text("Changed page awaiting extraction.\n")
+            inventory = root / "inventory.json"
+            audit.write_json(inventory, {
+                "pages": {"api.mdx": {"extraction_status": "changed"}},
+                "extraction_plan": {
+                    "selected_pages": [], "backlog_pages": ["api.mdx"],
+                },
+            })
+            args.inventory = str(inventory)
+            audit.write_json(claims_path, {"claims": []})
+            self.assertEqual(audit.run_pipeline(args), 0)
+            artifact = audit.load_json(Path(args.artifact_json))
+            self.assertEqual(artifact["coverage"], "partial")
+            self.assertEqual(artifact["summary"]["active"], 1)
+            self.assertEqual(artifact["summary"]["candidate_pairs"], 0)
+            self.assertEqual(audit.validate_state_tree(Path(args.state_dir)), [])
+            args.inventory = None
+
+            for entity, value, qualifiers in (
+                ("GET /agent/runs:name", "name", {}),
+                ("POST /agent/runs:name", "config_name", {}),
+                ("GET /agent/runs:name", "config_name", {"release_statuses": ["beta"]}),
+            ):
+                with self.subTest(entity=entity, value=value, qualifiers=qualifiers):
+                    doc_claim = write_claim_page(
+                        root, "api.mdx", f"The query parameter is {value}.",
+                        topic="api-parameter", entity=entity,
+                        predicate="query-parameter", value=value,
+                        value_type="parameter", qualifiers=qualifiers,
+                    )
+                    audit.write_json(claims_path, {"claims": [doc_claim]})
+                    self.assertEqual(audit.run_pipeline(args), 0)
+                    self.assertEqual(
+                        audit.load_json(Path(args.candidate_output))["candidates"], [],
+                    )
+
     def test_sync_authorities_fast_forwards_clean_repo_and_rejects_dirty(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -1871,10 +1968,35 @@ class TestFalconerAuditHardening(unittest.TestCase):
                 "          in: path\n"
             )
             params = audit.parse_openapi_query_parameters(openapi_yaml)
-            self.assertEqual(params, [{"method": "GET", "path": "/agent/runs", "name": "name"}])
+            self.assertEqual(len(params), 1)
+            self.assertEqual(
+                {key: params[0][key] for key in ("method", "path", "name")},
+                {"method": "GET", "path": "/agent/runs", "name": "name"},
+            )
+            self.assertEqual(params[0]["line_start"], 6)
+            self.assertEqual(params[0]["line_end"], 7)
+            self.assertEqual(
+                params[0]["quote"],
+                "\n".join(openapi_yaml.splitlines()[5:7]),
+            )
 
 
 class PreflightSyncTests(unittest.TestCase):
+    def test_sync_authorities_rejects_clean_ahead_only_default_branch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            _, clone = self._create_remote_and_clone(Path(directory), "warp", "main")
+            (clone / "local.txt").write_text("unpublished\n")
+            self._git(clone, "add", "local.txt")
+            self._git(clone, "commit", "-m", "unpublished authority change")
+            local_head = self._git(clone, "rev-parse", "HEAD")
+            self.assertEqual(self._git(clone, "status", "--porcelain"), "")
+            with self.assertRaisesRegex(audit.AuditError, "does not match origin/main"):
+                audit.sync_read_only_repo(clone)
+            self.assertEqual(self._git(clone, "rev-parse", "HEAD"), local_head)
+            self.assertEqual(
+                self._git(clone, "rev-list", "--count", "origin/main..HEAD"), "1",
+            )
+
     def _git(self, repo: Path, *args: str) -> str:
         result = subprocess.run(
             ["git", "-C", str(repo), *args],

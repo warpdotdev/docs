@@ -792,6 +792,32 @@ class TestChangelogTriage(unittest.TestCase):
 
 
 class TestSurfaceScopedSlashAndOpenAPIQueryParams(unittest.TestCase):
+    def test_missing_required_slash_owners_are_not_covered(self):
+        cases = [
+            ({"gui"}, {}, {"cli": "CLI reference"}, ["GUI"]),
+            ({"gui", "cli"}, {"gui": "Use /usage"}, {}, ["CLI"]),
+            ({"gui", "cli"}, {}, {}, ["GUI", "CLI"]),
+        ]
+        for required, gui_docs, cli_docs, expected in cases:
+            with self.subTest(required=required, gui=gui_docs, cli=cli_docs):
+                self.assertEqual(audit_docs._slash_command_missing_surfaces(
+                    "/usage", required, gui_docs, cli_docs,
+                ), expected)
+
+    def test_gui_command_missing_when_only_cli_owner_exists(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            docs_root = root / "docs/src/content/docs"
+            cli_doc = docs_root / "agents/cli/reference.mdx"
+            cli_doc.parent.mkdir(parents=True)
+            cli_doc.write_text("CLI reference.\n")
+            findings = audit_docs.audit_slash_commands(
+                root / "warp", docs_root, {}, {"changelog": "Use /brand-new"},
+                slash_commands=["/brand-new"],
+            )
+            self.assertEqual(len(findings), 1)
+            self.assertEqual(findings[0]["missing_surfaces"], ["GUI"])
+
     def test_slash_commands_scoped_to_owning_gui_and_cli_docs(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

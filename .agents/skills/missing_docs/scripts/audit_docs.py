@@ -1833,18 +1833,13 @@ def _slash_command_missing_surfaces(
     required_surfaces: set[str],
     gui_docs: dict[str, str],
     cli_docs: dict[str, str],
-    fallback_docs_text: dict[str, str],
 ) -> list[str]:
     pattern = _slash_mention_re(name)
-    if not gui_docs and not cli_docs:
-        if any(pattern.search(content) for content in fallback_docs_text.values()):
-            return []
-        return ["docs"]
     missing: list[str] = []
-    if "gui" in required_surfaces and gui_docs:
+    if "gui" in required_surfaces:
         if not any(pattern.search(content) for content in gui_docs.values()):
             missing.append("GUI")
-    if "cli" in required_surfaces and cli_docs:
+    if "cli" in required_surfaces:
         if not any(pattern.search(content) for content in cli_docs.values()):
             missing.append("CLI")
     return missing
@@ -1870,7 +1865,7 @@ def audit_slash_commands(warp_repo: Path, docs_root: Path, surface_map: dict,
                 continue
         required_surfaces = surfaces_by_cmd.get(name, {"gui"})
         missing = _slash_command_missing_surfaces(
-            name, required_surfaces, gui_docs, cli_docs, docs_text
+            name, required_surfaces, gui_docs, cli_docs
         )
         if not missing:
             continue
@@ -2961,7 +2956,7 @@ def compute_accounting(docs_root: Path, surface_map: dict, findings: dict,
         elif name in slash_findings:
             sb["finding"] += 1
         elif not _slash_command_missing_surfaces(
-            name, {"gui"}, gui_slash_docs, cli_slash_docs, docs_text
+            name, {"gui"}, gui_slash_docs, cli_slash_docs
         ) or any(_slash_mention_re(name).search(t) for t in docs_text.values()):
             sb["doc_covered"] += 1
         else:

@@ -1567,9 +1567,9 @@ def parse_static_slash_commands(warp_repo: Path) -> tuple[list[dict[str, Any]], 
     return slash_commands, shortcuts
 
 
-def parse_openapi_query_parameters(openapi_text: str) -> list[dict[str, str]]:
+def parse_openapi_query_parameters(openapi_text: str) -> list[dict[str, Any]]:
     """Extract (method, path, param_name) for query parameters from an OpenAPI YAML document."""
-    results: list[dict[str, str]] = []
+    results: list[dict[str, Any]] = []
     seen: set[tuple[str, str, str]] = set()
     in_paths = False
     current_path: str | None = None
@@ -1578,9 +1578,12 @@ def parse_openapi_query_parameters(openapi_text: str) -> list[dict[str, str]]:
     param_indent = 0
     current_param_name: str | None = None
     current_param_in: str | None = None
+    parameter_start: int | None = None
+    parameter_end: int | None = None
+    lines = openapi_text.splitlines()
 
     def flush_param() -> None:
-        nonlocal current_param_name, current_param_in
+        nonlocal current_param_name, current_param_in, parameter_start, parameter_end
         if current_path and current_method and current_param_name and current_param_in == "query":
             key = (current_method.upper(), current_path, current_param_name)
             if key not in seen:
@@ -1589,11 +1592,16 @@ def parse_openapi_query_parameters(openapi_text: str) -> list[dict[str, str]]:
                     "method": current_method.upper(),
                     "path": current_path,
                     "name": current_param_name,
+                    "quote": "\n".join(lines[parameter_start - 1:parameter_end]),
+                    "line_start": parameter_start,
+                    "line_end": parameter_end,
                 })
         current_param_name = None
         current_param_in = None
+        parameter_start = None
+        parameter_end = None
 
-    for raw_line in openapi_text.splitlines():
+    for line_no, raw_line in enumerate(lines, 1):
         if not raw_line.strip() or raw_line.lstrip().startswith("#"):
             continue
         indent = len(raw_line) - len(raw_line.lstrip(" "))
@@ -1633,8 +1641,12 @@ def parse_openapi_query_parameters(openapi_text: str) -> list[dict[str, str]]:
                 stripped = stripped[2:].strip()
             if stripped.startswith("name:"):
                 current_param_name = stripped.split(":", 1)[1].strip().strip("'\"")
+                parameter_start = parameter_start or line_no
+                parameter_end = line_no
             elif stripped.startswith("in:"):
                 current_param_in = stripped.split(":", 1)[1].strip().strip("'\"")
+                parameter_start = parameter_start or line_no
+                parameter_end = line_no
     flush_param()
     return results
 
@@ -1833,6 +1845,9 @@ def authority_adapters(
             path="developers/agent-api-openapi.yaml",
             source_commit=refs["docs"]["commit"],
             evidence_hash=api["released_sha256"],
+            quote=item["quote"],
+            line_start=item["line_start"],
+            line_end=item["line_end"],
         ))
     validate_authority_contract({"authority_records": authority_records})
     return {
@@ -2354,7 +2369,38 @@ def run_pipeline(args: argparse.Namespace) -> int:
         if args.authorities
         else []
     )
+    api_source_claims = []
+    for record in authority_records:
+        if record["topic"] != "api-parameter" or record["visibility"] != "public":
+            continue
+        source_claim = normalize_claim(apply_redirect_identity(
+            _authority_as_public_claim(record), redirects,
+        ))
+        validate_claim_quote(source_claim, roots)
+        api_source_claims.append(source_claim)
     candidates = generate_candidates(normalized_claims, rules)
+    candidate_ids = {candidate["candidate_id"] for candidate in candidates}
+    api_docs_by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for doc_claim in normalized_claims:
+        if (
+            doc_claim["topic"] == "api-parameter"
+            and doc_claim["source"]["path"] not in backlog_pages
+        ):
+            api_docs_by_key[block_key(doc_claim)].append(doc_claim)
+    for source_claim in api_source_claims:
+        for doc_claim in api_docs_by_key[block_key(source_claim)]:
+            if source_claim["claim_id"] == doc_claim["claim_id"]:
+                continue
+            for candidate in generate_candidates([source_claim, doc_claim], rules):
+                if (
+                    not candidate["exact_typed_mismatch"]
+                    or candidate["candidate_id"] in candidate_ids
+                ):
+                    continue
+                validate_claim_quote(doc_claim, roots)
+                candidate["deterministic_source_check"] = True
+                candidates.append(candidate)
+                candidate_ids.add(candidate["candidate_id"])
     for candidate in candidates:
         candidate["authority_records"] = matching_authorities(
             candidate,
@@ -3234,10 +3280,16 @@ def sync_read_only_repo(repo_path: Path) -> dict[str, Any]:
         raise AuditError(
             f"Failed to fast-forward {repo_path.name} to origin/{default_branch}: {update.stderr.strip()}"
         )
+    commit = git_value(repo_path, "rev-parse", "HEAD")
+    remote_commit = git_value(repo_path, "rev-parse", f"origin/{default_branch}")
+    if commit != remote_commit:
+        raise AuditError(
+            f"Authority repository {repo_path.name} does not match origin/{default_branch}"
+        )
     return {
         "synced": True,
         "default_branch": default_branch,
-        "commit": git_value(repo_path, "rev-parse", "HEAD"),
+        "commit": commit,
     }
 
 
