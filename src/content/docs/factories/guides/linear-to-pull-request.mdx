@@ -54,7 +54,7 @@ Keep session acknowledgement, PR attachment, and the issue-state requirements be
    do not merge.
    ```
 
-   This example omits `agent`, so requests go to the foreman. Optional filters include `projects` for project names, `labels` for the issue's current labels, and `keywords` for the text that opened the session.
+   This example omits `worker`, so requests go to the foreman. Optional filters include `projects` for project names, `labels` for the issue's current labels, and `keywords` for the text that opened the session.
 
    `agent_session_created` does not accept a workflow-state filter. For state-based intake, use `issue_state_changed` with `states`, as shown in [implementing approved issues](/factories/use-cases/issue-implementation/). See [Linear events and filters](/factories/automation-triggers/#linear).
 
