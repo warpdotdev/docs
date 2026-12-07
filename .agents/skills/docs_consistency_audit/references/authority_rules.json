@@ -72,6 +72,46 @@
       ],
       "release_scope": "released-public-openapi"
     },
+    "api-parameter": {
+      "precedence": [
+        "released-openapi",
+        "generated-reference",
+        "canonical-doc",
+        "docs-prose"
+      ],
+      "excluded_source_classes": [
+        "internal-openapi",
+        "unreleased-server-route"
+      ],
+      "release_scope": "released-public-openapi"
+    },
+    "settings-default": {
+      "precedence": [
+        "public-source-derived",
+        "generated-reference",
+        "canonical-doc",
+        "docs-prose"
+      ],
+      "release_scope": "public-ga"
+    },
+    "slash-command": {
+      "precedence": [
+        "public-source-derived",
+        "generated-reference",
+        "canonical-doc",
+        "docs-prose"
+      ],
+      "release_scope": "public-ga"
+    },
+    "keyboard-shortcut": {
+      "precedence": [
+        "public-source-derived",
+        "generated-reference",
+        "canonical-doc",
+        "docs-prose"
+      ],
+      "release_scope": "public-ga"
+    },
     "cli": {
       "precedence": [
         "generated-visible-help",
