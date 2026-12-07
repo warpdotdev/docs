@@ -266,6 +266,67 @@
       "fixture_sha256": "8a397762366865aa2aa71d2658386d45af9e1fbd4a683fdeb802a48fc7d24814",
       "group": "negative-control",
       "id": "negative-intentional-exception"
+    },
+    {
+      "confidence": "high",
+      "expected": "contradiction",
+      "fixture": "benchmark_fixtures/falconer-25-shortcut-maximize-pane-conflict/extraction.json",
+      "fixture_sha256": "8f5e15dad41c53d2212120d9fccb20efc43a01c3f4844bc40246ad7c85ffad93",
+      "group": "falconer",
+      "id": "falconer-25-shortcut-maximize-pane-conflict",
+      "severity": "high"
+    },
+    {
+      "confidence": "high",
+      "expected": "contradiction",
+      "fixture": "benchmark_fixtures/falconer-26-cloud-storage-default/extraction.json",
+      "fixture_sha256": "9279131c6869045646feeb1d318d8325edefd82fd9aaa2b6b02834238cdfacc2",
+      "group": "falconer",
+      "id": "falconer-26-cloud-storage-default",
+      "policy_domain": "privacy",
+      "severity": "high"
+    },
+    {
+      "confidence": "high",
+      "expected": "contradiction",
+      "fixture": "benchmark_fixtures/falconer-27-fork-from-slash-command/extraction.json",
+      "fixture_sha256": "85c02d8683e65495191a8807a46d2387ce40a00c71cbe37accaa14c231006afe",
+      "group": "falconer",
+      "id": "falconer-27-fork-from-slash-command",
+      "severity": "medium"
+    },
+    {
+      "confidence": "high",
+      "expected": "contradiction",
+      "fixture": "benchmark_fixtures/falconer-28-openapi-name-parameter/extraction.json",
+      "fixture_sha256": "29361c4fe684b01612d8e7bbdaa8d949deb7c5060b32bbd69e1a5eebf8bd2826",
+      "group": "falconer",
+      "id": "falconer-28-openapi-name-parameter",
+      "severity": "high"
+    },
+    {
+      "confidence": "high",
+      "delegated_to": "style_lint",
+      "expected": "delegated",
+      "group": "falconer",
+      "id": "falconer-29-unrendered-admonition",
+      "severity": "medium"
+    },
+    {
+      "confidence": "high",
+      "delegated_to": "style_lint",
+      "expected": "delegated",
+      "group": "falconer",
+      "id": "falconer-30-windows-linux-mac-symbol",
+      "severity": "medium"
+    },
+    {
+      "confidence": "high",
+      "delegated_to": "style_lint",
+      "expected": "delegated",
+      "group": "falconer",
+      "id": "falconer-31-fish-config-dir",
+      "severity": "medium"
     }
   ],
   "source": "https://falconer.com/audits/warp.html",
