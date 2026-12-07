@@ -18,7 +18,7 @@ Index a project and see the difference in agent responses in a few minutes.
 git clone https://github.com/vercel/next.js.git && cd next.js
 ```
 
-1. **Open a project folder in Warp.** Navigate to a Git repository using `cd` or open a folder from the file tree. Warp automatically detects the Git repo and begins indexing.
+1. **Open and index a project folder in Warp.** Navigate to a Git repository using `cd` or open a folder from the file tree, then index the repository (see [Indexing your codebase](#indexing-your-codebase) to start indexing or enable auto-indexing).
 2. **Verify indexing status.** In Warp, go to **Settings** > **Code** > **Indexing and projects** and check the status under "Initialized / indexed folders." Once the status shows **Synced**, your codebase is ready.
 3. **Ask the Agent a question about your code.** Start an Agent conversation (`⌘+Enter` on macOS, `Ctrl+Shift+Enter` on Windows/Linux) and try a prompt like:
    * "Explain the architecture of this project"
@@ -30,7 +30,7 @@ git clone https://github.com/vercel/next.js.git && cd next.js
 
 ## Indexing your codebase
 
-When you open a directory in Warp, we check if it is part of a Git repository. If it is, Warp begins indexing the source code to provide rich context for Agents. Warp also detects [Git worktree](/code/git-worktrees/) checkouts — each worktree is indexed as its own repository, so Agents always have accurate context for the branch you're working on.
+When you open a directory in Warp, Warp checks whether it is part of a Git repository. Automatic indexing of newly opened Git repositories is off by default (`agent_mode_codebase_context_auto_indexing = false`). You can turn on auto-indexing or index individual repositories manually in **Settings** > **Code** > **Indexing and projects**. Warp also detects [Git worktree](/code/git-worktrees/) checkouts — each worktree is indexed as its own repository, so Agents always have accurate context for the branch you're working on.
 
 :::note
 Code indexed with Codebase Context is never stored on our servers. Codebase Context works with both local agent sessions and [cloud agent runs](/platform/). Without Codebase Context enabled, agents will still be able use terminal commands (i.e. `grep`, `sed`) to navigate your code.
@@ -84,7 +84,7 @@ In large projects (e.g. after a branch switch), there may be a short delay where
 
 ### File and codebase limits
 
-The number of codebases you can index and the maximum number of files per repository vary by plan. The Free plan supports indexing **up to 5,000 files per repository**. Higher tiers support larger repositories and additional codebases.
+The number of codebases you can index and the maximum number of files per repository vary by plan. The Free plan supports indexing **up to 5,000 files per repository**. The Build, Max, and Business plans support **up to 100,000 files per repository**, and Enterprise plans support larger repositories.
 
 For full details, visit our [pricing page](https://www.warp.dev/pricing).
 
