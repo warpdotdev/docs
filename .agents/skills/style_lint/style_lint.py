@@ -40,6 +40,8 @@ PROPER_FEATURE_NAMES = {
     "Oz CLI", "Oz Platform", "Project Rules",
     "Slash Commands", "Warp Drive",
     "Warp Platform", "Automation Platform", "Warp Factories", "Factory Blueprints", "Factory MCP", "Factory Workers",
+    "Factory Skills", "Factory Automations",
+    "Skills", "Benchmarks", "Scorer", "Scorers", "Self-improvement", "Metrics", "Artifacts",
     "Computer Use", "Full Terminal Use", "Zero Data Retention", "Single Sign-On",
     "Blocks", "Block", "Tab Configs", "Tab Config",
     "Launch Configuration", "Launch Configurations",
@@ -1568,14 +1570,15 @@ def check_platform_determiner(lines: List[str], filepath: str) -> List[Issue]:
 
 # "Warp Factories" is the infrastructure platform; a "factory" is an instance. A bare
 # capitalized "Factory" is never a proper noun, with two classes of exception:
-# the feature's own name (Factory MCP) and verbatim product strings the docs
+# approved feature names and verbatim product strings the docs
 # quote from the app. Both are matched on the word that FOLLOWS "Factory".
 FACTORY_ALLOWED_NEXT_WORDS = {
     # Feature names, capitalized as public feature names.
     "Blueprints",
     "MCP",
     "Workers",
-    "workers",
+    "Skills",
+    "Automations",
     # Verbatim UI strings. Changing these would make the docs disagree with the
     # screen, so they are quoted as-is until the app copy changes.
     "name",          # **Factory name** field in the setup wizard
