@@ -971,6 +971,7 @@
       "audit_run_id": "01a21e2a-0953-79a5-b1c3-eb35fc5b99e7",
       "authority_reason": "The dedicated public setup page contains executable plugin installation and restart instructions. Public client source implements plugin installation and a feature-gated native fallback, so source presence does not establish the shipped default; the integration owner must confirm release scope.",
       "canonical_source": "src/content/docs/agents/cli-agents/codex.mdx#setting-up-notifications",
+      "carried_forward_due_to_incomplete_run": true,
       "category": "product-behavior",
       "claims": [
         {

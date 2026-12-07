@@ -4,7 +4,7 @@
       "claim_content_fingerprint": "sha256:06959a0476ac0414154ba5af5dd53717dcd8d2d0703e5a51248592e19146583f",
       "claim_id": "sha256:1499f00b489c2af159cb974e5b8199a94ee57b2ecc8cdfed24e3c94cd90e8b2b",
       "entity": "sso-login",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "supported-protocols",
       "qualifiers": {
@@ -24,11 +24,11 @@
       "quote": "Any SAML 2.0 or OpenID Connect (OIDC) compatible provider",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/sso.mdx",
-        "content_sha256": "3f44898b5913707252fa6ddbd333ee727dc9b719e6aa86b466e0092da985d44a",
+        "content_sha256": "dcd0af6c2aa119ba54610c8b9913aaa8df6ec5f276d2e8d4dae5627ecd0149d1",
         "heading": "Supported identity providers",
         "heading_anchor": "supported-identity-providers",
-        "line_end": 18,
-        "line_start": 18,
+        "line_end": 20,
+        "line_start": 20,
         "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/security-and-compliance/sso/",
@@ -48,7 +48,7 @@
       "claim_content_fingerprint": "sha256:1ccc14ca4d27f1259f273999343cbe0bce9864beaa2dc252c016c679282ebda6",
       "claim_id": "sha256:5bd4571299c11ff45181cfd9de09a7935e8231b1bb5447cc59781c48a679d293",
       "entity": "sso-setup",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "requires-warp-coordination",
       "qualifiers": {
@@ -68,11 +68,11 @@
       "quote": "SSO is configured through [WorkOS](https://workos.com) in coordination with Warp's team",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/sso.mdx",
-        "content_sha256": "3f44898b5913707252fa6ddbd333ee727dc9b719e6aa86b466e0092da985d44a",
+        "content_sha256": "dcd0af6c2aa119ba54610c8b9913aaa8df6ec5f276d2e8d4dae5627ecd0149d1",
         "heading": "Setting up SSO",
         "heading_anchor": "setting-up-sso",
-        "line_end": 28,
-        "line_start": 28,
+        "line_end": 30,
+        "line_start": 30,
         "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/security-and-compliance/sso/",
@@ -89,7 +89,7 @@
       "claim_content_fingerprint": "sha256:b57ba713d058953a94b18c6ab4c1fb2cd3a0687a0e02a37c487ae408c4eac351",
       "claim_id": "sha256:441901716b021bfaa8a03f33584e37d39cb2bf16b9cf032bd16c541e64b3e4ca",
       "entity": "sso-existing-accounts",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "linking-required",
       "qualifiers": {
@@ -109,11 +109,11 @@
       "quote": "existing users who signed up with email or OAuth need to link their accounts.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/sso.mdx",
-        "content_sha256": "3f44898b5913707252fa6ddbd333ee727dc9b719e6aa86b466e0092da985d44a",
+        "content_sha256": "dcd0af6c2aa119ba54610c8b9913aaa8df6ec5f276d2e8d4dae5627ecd0149d1",
         "heading": "Setting up SSO",
         "heading_anchor": "setting-up-sso",
-        "line_end": 36,
-        "line_start": 36,
+        "line_end": 38,
+        "line_start": 38,
         "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/security-and-compliance/sso/",
@@ -130,7 +130,7 @@
       "claim_content_fingerprint": "sha256:a29afcea993a76783daebdf5b98673251f6f36a2791126345aaeb22f8a19ead8",
       "claim_id": "sha256:5c6eca8c77468cd604ce12b1da7cc9244f9fde46ba37a6ac0bbcb08934a73d37",
       "entity": "sso-login",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "idp-initiated-login-supported",
       "qualifiers": {
@@ -150,11 +150,11 @@
       "quote": "Warp cannot be launched directly from your SSO provider's app portal (e.g., Okta dashboard).",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/sso.mdx",
-        "content_sha256": "3f44898b5913707252fa6ddbd333ee727dc9b719e6aa86b466e0092da985d44a",
+        "content_sha256": "dcd0af6c2aa119ba54610c8b9913aaa8df6ec5f276d2e8d4dae5627ecd0149d1",
         "heading": "Testing SSO",
         "heading_anchor": "testing-sso",
-        "line_end": 49,
-        "line_start": 49,
+        "line_end": 51,
+        "line_start": 51,
         "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/security-and-compliance/sso/",
@@ -168,53 +168,10 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:0e71caa6515cef6e5d43decd30178eb292f85a08e93ec8b938f5d0ba21d85f79",
-      "claim_id": "sha256:734ab7671929f2a8ce842fe91c1ce18806f20e7b96152b6fc0701b4afdf418bb",
-      "entity": "sso-user-provisioning",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "creation-time",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "users appear in your Warp workspace after their first SSO login, not at the time they are assigned in your identity provider.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/sso.mdx",
-        "content_sha256": "3f44898b5913707252fa6ddbd333ee727dc9b719e6aa86b466e0092da985d44a",
-        "heading": "SCIM provisioning",
-        "heading_anchor": "scim-provisioning",
-        "line_end": 61,
-        "line_start": 61,
-        "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/security-and-compliance/sso/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "security",
-      "value": {
-        "normalized": [
-          "first-sso-login"
-        ],
-        "type": "enum"
-      }
-    },
-    {
       "claim_content_fingerprint": "sha256:a00f27e0a93cd1d6a998cd147a7d81409be994cfe8b2972ff086c17b462c809b",
-      "claim_id": "sha256:bd8a3159314beef83e0519aa4c665388258042bf66cdae2ea4fcf04b0592cf3a",
+      "claim_id": "sha256:8ac8a3bf81e88f93608da9343145ff9ddcce17e93da344ed81b036c62d3b4bbd",
       "entity": "sso-deprovisioning",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "immediately-revokes-existing-sessions",
       "qualifiers": {
@@ -234,52 +191,11 @@
       "quote": "Existing sessions are not immediately revoked.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/sso.mdx",
-        "content_sha256": "3f44898b5913707252fa6ddbd333ee727dc9b719e6aa86b466e0092da985d44a",
-        "heading": "SCIM provisioning",
-        "heading_anchor": "scim-provisioning",
-        "line_end": 58,
-        "line_start": 58,
-        "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/security-and-compliance/sso/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "security",
-      "value": {
-        "normalized": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:b9279d673717f783ea3839f15dcb327a4db9cead86cc34a1a4c6807c9dcc3d78",
-      "claim_id": "sha256:0b6bbc6080a54183733033eaaf29779c1f00c69846e3283d14275f9eb3cee950",
-      "entity": "sso-scim",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "group-sync-supported",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Warp does not currently support SCIM group sync.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/sso.mdx",
-        "content_sha256": "3f44898b5913707252fa6ddbd333ee727dc9b719e6aa86b466e0092da985d44a",
-        "heading": "SCIM provisioning",
-        "heading_anchor": "scim-provisioning",
-        "line_end": 61,
-        "line_start": 61,
+        "content_sha256": "dcd0af6c2aa119ba54610c8b9913aaa8df6ec5f276d2e8d4dae5627ecd0149d1",
+        "heading": "User provisioning",
+        "heading_anchor": "user-provisioning",
+        "line_end": 60,
+        "line_start": 60,
         "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/security-and-compliance/sso/",
@@ -296,7 +212,7 @@
       "claim_content_fingerprint": "sha256:d05a89a0d82f93fc06ad6b2392570e5b23dfd7091cd9d2fe8bacd6893a3d9661",
       "claim_id": "sha256:d9a2f5d9360fabaf1dc903bf099ee550bac99a74861d657927addcae110cad42",
       "entity": "sso-domain-auto-join",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "requires-warp-domain-configuration",
       "qualifiers": {
@@ -316,11 +232,11 @@
       "quote": "Domain configuration is set up by the Warp team during onboarding.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/sso.mdx",
-        "content_sha256": "3f44898b5913707252fa6ddbd333ee727dc9b719e6aa86b466e0092da985d44a",
+        "content_sha256": "dcd0af6c2aa119ba54610c8b9913aaa8df6ec5f276d2e8d4dae5627ecd0149d1",
         "heading": "Domain auto-join",
         "heading_anchor": "domain-auto-join",
-        "line_end": 77,
-        "line_start": 77,
+        "line_end": 75,
+        "line_start": 75,
         "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/security-and-compliance/sso/",
@@ -337,7 +253,7 @@
       "claim_content_fingerprint": "sha256:2654b17ea5acee3976ee033226cf45971953aeef6d434332d84bdbdf415b97f9",
       "claim_id": "sha256:27c8a36ec1c734747f9e12ee0d21812ff054a56b0fa91ef4269772e30c01f7a1",
       "entity": "sso-enforcement",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "blocks-other-login-methods",
       "qualifiers": {
@@ -357,11 +273,11 @@
       "quote": "Workspace admins can require SSO for all workspace members, preventing login via other methods.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/sso.mdx",
-        "content_sha256": "3f44898b5913707252fa6ddbd333ee727dc9b719e6aa86b466e0092da985d44a",
+        "content_sha256": "dcd0af6c2aa119ba54610c8b9913aaa8df6ec5f276d2e8d4dae5627ecd0149d1",
         "heading": "SSO enforcement and session management",
         "heading_anchor": "sso-enforcement-and-session-management",
-        "line_end": 22,
-        "line_start": 22,
+        "line_end": 24,
+        "line_start": 24,
         "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/security-and-compliance/sso/",
@@ -378,7 +294,7 @@
       "claim_content_fingerprint": "sha256:8602c299c26a39e56f09c21bc887afdd4fb5a6ea4165e8413a44fbb15c949e5d",
       "claim_id": "sha256:ef5751c8932bc552c9c97652618b49c7b2983299ce8ec9fb8627a99f39fb7566",
       "entity": "sso-mfa",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "enforced-by-idp",
       "qualifiers": {
@@ -398,11 +314,11 @@
       "quote": "MFA is enforced through your identity provider's policies.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/sso.mdx",
-        "content_sha256": "3f44898b5913707252fa6ddbd333ee727dc9b719e6aa86b466e0092da985d44a",
+        "content_sha256": "dcd0af6c2aa119ba54610c8b9913aaa8df6ec5f276d2e8d4dae5627ecd0149d1",
         "heading": "SSO enforcement and session management",
         "heading_anchor": "sso-enforcement-and-session-management",
-        "line_end": 23,
-        "line_start": 23,
+        "line_end": 25,
+        "line_start": 25,
         "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/security-and-compliance/sso/",
@@ -414,9 +330,142 @@
         "normalized": true,
         "type": "boolean"
       }
+    },
+    {
+      "claim_content_fingerprint": "sha256:02377f7cec2d1b52fe2f6d727244dfc900910272ba26e3e71d5270b042465c5d",
+      "claim_id": "sha256:837ef74bc864783bf3b51be55910ff1f17a1df7d744b07359a8bac68abc17cf3",
+      "entity": "saml-sso",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "local-terminal"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "business",
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For Warp Terminal and local agents, SAML SSO is included with Business and Enterprise plans.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/sso.mdx",
+        "content_sha256": "dcd0af6c2aa119ba54610c8b9913aaa8df6ec5f276d2e8d4dae5627ecd0149d1",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 10,
+        "line_start": 10,
+        "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/sso/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d63ce247445dbf946de9f14448d1ed28a2cefae3d147e35f258b713dbb2761e9",
+      "claim_id": "sha256:45b57f50199fea7089a8cb00e39d387788ef1a4605b671de2cb721df94e27ae0",
+      "entity": "saml-sso",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "factory"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise",
+          "scale"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For Warp Factories, it is included with Scale and Enterprise plans.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/sso.mdx",
+        "content_sha256": "dcd0af6c2aa119ba54610c8b9913aaa8df6ec5f276d2e8d4dae5627ecd0149d1",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 10,
+        "line_start": 10,
+        "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/sso/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2654b17ea5acee3976ee033226cf45971953aeef6d434332d84bdbdf415b97f9",
+      "claim_id": "sha256:276c134fa9875b3bc6ed954c393c5d3b56e8927fea221691b40c7da93d428a43",
+      "entity": "sso-enforcement",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "workspace-admin-can-require",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Workspace admins can require SSO for all workspace members, preventing login via other methods.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/sso.mdx",
+        "content_sha256": "dcd0af6c2aa119ba54610c8b9913aaa8df6ec5f276d2e8d4dae5627ecd0149d1",
+        "heading": "SSO enforcement and session management",
+        "heading_anchor": "sso-enforcement-and-session-management",
+        "line_end": 24,
+        "line_start": 24,
+        "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/sso/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
     }
   ],
-  "page_sha256": "3f44898b5913707252fa6ddbd333ee727dc9b719e6aa86b466e0092da985d44a",
+  "page_sha256": "dcd0af6c2aa119ba54610c8b9913aaa8df6ec5f276d2e8d4dae5627ecd0149d1",
   "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
   "schema_version": 1
 }

@@ -1,100 +1,10 @@
 {
   "claims": [
     {
-      "claim_content_fingerprint": "sha256:26ed2f3347537de11ef03ae2cbf18554d79da84e28125ef1cf6ada938828b2b5",
-      "claim_id": "sha256:d6a63fd86f60d1e32555a8a59db54d21d940f2c4266657b1bf0faaf9ea58a96c",
-      "entity": "team-managed-inference",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "available",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "business",
-          "enterprise"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Team-managed API keys and endpoints are available on Warp's Business and Enterprise plans.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
-        "heading": "",
-        "heading_anchor": "",
-        "line_end": 16,
-        "line_start": 16,
-        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "plan-gating",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:09dabb2c0f4e0ab38e7e80aef224a0eb5be5499a0db9787d17011b2523bba2dd",
-      "claim_id": "sha256:e09173987d0269389b05c4d41341d5b458e533194e79d42bd02d9b8a7fe3e627",
-      "entity": "team-managed-inference",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "available-to-cloud-agents",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "cloud"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "business",
-          "enterprise"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Business and Enterprise admins can configure shared provider API keys and OpenAI-compatible endpoints for local and [cloud Warp Agent runs](/platform/).",
-      "source": {
-        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
-        "heading": "",
-        "heading_anchor": "",
-        "line_end": 9,
-        "line_start": 9,
-        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
       "claim_content_fingerprint": "sha256:eead22d20c1eec187460be4c4acf00f60bf960e1685d1612a1ee450b14a4a99f",
       "claim_id": "sha256:a202986b2b93865659810caca5ae1fde3036709067aa4b923666179915303cdc",
       "entity": "team-managed-providers",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "credential-storage",
       "qualifiers": {
@@ -116,7 +26,7 @@
       "quote": "team-managed configuration is stored securely by Warp and is available to cloud agents.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
         "heading": "",
         "heading_anchor": "",
         "line_end": 11,
@@ -137,7 +47,7 @@
       "claim_content_fingerprint": "sha256:b1c1e7dc956c1ff616eca0cfe4fefa17f16eeff8fd76ef61d0120415ea41d3dc",
       "claim_id": "sha256:648fd9603b2bae00e2eedfe107b424867e3dc32965e0b144ac06e7e0320bd8cd",
       "entity": "team-managed-first-party-keys",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "supported-providers",
       "qualifiers": {
@@ -157,11 +67,11 @@
       "quote": "Configure API keys for OpenAI, Anthropic, and Google",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
         "heading": "Key features",
         "heading_anchor": "key-features",
-        "line_end": 23,
-        "line_start": 23,
+        "line_end": 28,
+        "line_start": 28,
         "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
@@ -182,7 +92,7 @@
       "claim_content_fingerprint": "sha256:b1ef86e85e70f045377e7365ce0984fed6737bcce489d8eb9c31ebd1d154b3e0",
       "claim_id": "sha256:fecc9d0c6ea4946a5bc06bf63ccbf874ee0d0845fecd70d7c760b5564bf099bf",
       "entity": "team-managed-endpoints",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "required-protocol",
       "qualifiers": {
@@ -202,11 +112,11 @@
       "quote": "The admin adds one or more OpenAI-compatible Chat Completions endpoints.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
         "heading": "First-party keys and custom endpoints",
         "heading_anchor": "first-party-keys-and-custom-endpoints",
-        "line_end": 45,
-        "line_start": 45,
+        "line_end": 50,
+        "line_start": 50,
         "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
@@ -220,10 +130,10 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:406586c99dac765b64e3d661c62c743e637413f1ca427f47d34c568517f255de",
-      "claim_id": "sha256:4f1c6cf98ae2e677aeafca20678b9883da691e9a8a100104aa6ac8ed5a6e3bb5",
+      "claim_content_fingerprint": "sha256:c763288858babdb0bc3bbba11d866c943f8ccc621f3ca59fa4380c9e567056ba",
+      "claim_id": "sha256:0bfd5547d7f5ddea804f7dd63b4e5d6d3cbbbe216b8881cf23f9c23abd7edc70",
       "entity": "provider-key-routing",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "precedence",
       "qualifiers": {
@@ -231,8 +141,12 @@
           "member-keys-allowed"
         ],
         "architectures": [],
-        "environments": [],
-        "exceptions": [],
+        "environments": [
+          "local"
+        ],
+        "exceptions": [
+          "enforced-claude-platform-linked-billing"
+        ],
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
@@ -245,11 +159,11 @@
       "quote": "If a member has their own key for a provider, requests route through the member's key; otherwise the team key is used; otherwise Warp-managed inference is used (if allowed).",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
         "heading": "Member key precedence",
         "heading_anchor": "member-key-precedence",
-        "line_end": 51,
-        "line_start": 51,
+        "line_end": 56,
+        "line_start": 56,
         "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
@@ -270,7 +184,7 @@
       "claim_content_fingerprint": "sha256:261c95d3fd19f7e5dacdc19ac14b2af3a19b46660a379b3c1c8e071a1e314480",
       "claim_id": "sha256:8b1841ee5b57ed3183491402f386674c3bec99963fa12aeabd84c9a881d8c4ca",
       "entity": "personal-inference",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "available-to-cloud-agents",
       "qualifiers": {
@@ -292,93 +206,11 @@
       "quote": "Personal keys and endpoints stored on a member's device aren't copied to cloud runs.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
         "heading": "Cloud agents",
         "heading_anchor": "cloud-agents",
-        "line_end": 56,
-        "line_start": 56,
-        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:dacfb66f27f348dd65864c16f022f463166ff63d88df270f9416a50c00ec362a",
-      "claim_id": "sha256:2391533b6b541e1419e1c25cc6dd63f91c5e9b116e4cbeb2bed51f5966e55dd4",
-      "entity": "team-managed-inference-endpoints",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "reachable-from-hosted-services",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "A team endpoint's base URL must be reachable from Warp's hosted services, even with self-hosted workers.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
-        "heading": "Configure keys and endpoints",
-        "heading_anchor": "configure-keys-and-endpoints",
-        "line_end": 77,
-        "line_start": 77,
-        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "networking",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:480afbb30c83059a970e100cf9f0c181be294f381d4277cbc14eb7635feef2a1",
-      "claim_id": "sha256:300475d01c5b0bba4c12bb2961434c8265739554766bb3c04be844e867ce9735",
-      "entity": "team-managed-inference",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "disables-warp-models-by-default",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "By default, members can still choose Warp-managed models even when team providers are configured.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
-        "heading": "Keep inference on your team's providers",
-        "heading_anchor": "keep-inference-on-your-teams-providers",
-        "line_end": 82,
-        "line_start": 82,
+        "line_end": 63,
+        "line_start": 63,
         "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
@@ -395,7 +227,7 @@
       "claim_content_fingerprint": "sha256:c6b5e5a4230eeb96576976646e5c69d39c6b2fba44af561b322cc5cbee2009a1",
       "claim_id": "sha256:1c29d33db7a5040303beeb03331af74557db75b2b9d81204f0e0b40007f5614f",
       "entity": "disabled-member-keys",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "saved-keys-preserved",
       "qualifiers": {
@@ -415,11 +247,11 @@
       "quote": "their saved keys are preserved for when it's turned back on.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
         "heading": "Configure keys and endpoints",
         "heading_anchor": "configure-keys-and-endpoints",
-        "line_end": 72,
-        "line_start": 72,
+        "line_end": 79,
+        "line_start": 79,
         "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
@@ -433,142 +265,10 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:9a7566f3c261fe83c0f9a1ab00589b4581d35f0d09e77d632f00f15eb372df96",
-      "claim_id": "sha256:e43f464d14fbe039b58f6389c2bad5fb706bb9302a3e889b0a345b80c5d35e09",
-      "entity": "auto-models",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "consumes-warp-credits",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "team-managed-inference"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "**Auto** consumes Warp usage.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
-        "heading": "Billing behavior",
-        "heading_anchor": "billing-behavior",
-        "line_end": 96,
-        "line_start": 96,
-        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "billing-policy",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:3a2c1afa2dc33c293528e3ed0c543598c684e3086f6f0da3a6adf85ee62bfe9f",
-      "claim_id": "sha256:11d90a8835c671bac24fb7eda41b97f3f485382aaf13fa1899d71a3ccbe362b5",
-      "entity": "customer-supplied-inference",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "consumes-platform-usage",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "local"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "business",
-          "enterprise"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Customer-supplied inference incurs [platform charges](/support-and-community/plans-and-billing/platform-credits/) for local Business and Enterprise runs and all cloud runs.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
-        "heading": "Billing behavior",
-        "heading_anchor": "billing-behavior",
-        "line_end": 97,
-        "line_start": 97,
-        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "billing-policy",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:5da69ad0e13dac769ea972f6b6d516e1b0348c2d559321f2a300331e7315a798",
-      "claim_id": "sha256:634a30cfeb33c2372107f62135ca0d83c020c8b5ab3aa1ab44e9af81acbcda7c",
-      "entity": "customer-supplied-inference",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "consumes-platform-usage",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "cloud"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Customer-supplied inference incurs [platform charges](/support-and-community/plans-and-billing/platform-credits/) for local Business and Enterprise runs and all cloud runs.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
-        "heading": "Billing behavior",
-        "heading_anchor": "billing-behavior",
-        "line_end": 97,
-        "line_start": 97,
-        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "billing-policy",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
       "claim_content_fingerprint": "sha256:dbd9290d872d8e22eee7eb8df46e826cf955696c7cf554e4cc55132a17f0601c",
       "claim_id": "sha256:a98459187494f06adc436912ff87e42ece4b62eb90269e069561699114a473ab",
       "entity": "team-managed-inference",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "consumes-warp-inference-usage",
       "qualifiers": {
@@ -588,11 +288,11 @@
       "quote": "Your provider or endpoint bills team-routed inference directly rather than consuming Warp-provided inference usage.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
         "heading": "Billing behavior",
         "heading_anchor": "billing-behavior",
-        "line_end": 95,
-        "line_start": 95,
+        "line_end": 106,
+        "line_start": 106,
         "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
@@ -609,7 +309,7 @@
       "claim_content_fingerprint": "sha256:a18ef03f8f09f6f09e1782a9dbaab3b36f5c21138d12b7c4154dafa957fa888c",
       "claim_id": "sha256:ed3a7d6d06d206b72daa3c7f5fbd6739bc7d9d2776d3e39b3e55e6303db45c59",
       "entity": "custom-routers",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "supports-custom-endpoint-models",
       "qualifiers": {
@@ -629,11 +329,11 @@
       "quote": "Routers cannot target endpoint models.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
         "heading": "Billing behavior",
         "heading_anchor": "billing-behavior",
-        "line_end": 96,
-        "line_start": 96,
+        "line_end": 107,
+        "line_start": 107,
         "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
@@ -650,7 +350,7 @@
       "claim_content_fingerprint": "sha256:fed0bca5a439172095c04680c0d5bdf3abfffbd3e04844e4e60dda6cef411ce7",
       "claim_id": "sha256:94bf5e69897bf2a248dbc6db46a2e278b75070297e47e9500f17ff3bbc72ec3d",
       "entity": "team-managed-providers",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "credentials-delivered-to-member-or-agent",
       "qualifiers": {
@@ -670,11 +370,11 @@
       "quote": "Warp uses the stored credentials to call your provider without delivering them to member devices or cloud agent environments.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
         "heading": "Security and data handling",
         "heading_anchor": "security-and-data-handling",
-        "line_end": 107,
-        "line_start": 107,
+        "line_end": 118,
+        "line_start": 118,
         "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
@@ -691,7 +391,7 @@
       "claim_content_fingerprint": "sha256:25dfa6a81201114766c13f9dc9f6dffb50275f49d73e2efc18cf85e57958d4ed",
       "claim_id": "sha256:53d9770b63295803d1520053bc364e69d697be71bace510de26c843c6ebb4319",
       "entity": "team-managed-providers",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "encrypted-at-rest",
       "qualifiers": {
@@ -711,11 +411,11 @@
       "quote": "Warp encrypts team API keys and endpoint URLs at rest.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
         "heading": "Security and data handling",
         "heading_anchor": "security-and-data-handling",
-        "line_end": 105,
-        "line_start": 105,
+        "line_end": 116,
+        "line_start": 116,
         "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
@@ -729,12 +429,231 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:d9dc0d55e9e593b05d0b50dae2119a7b664ba34cee12daabbce8d36d3ebfa30a",
-      "claim_id": "sha256:feb9133a940a9febc984441e6830be3a07f0ce8cbb89d15133b8146d9ff8dc55",
+      "claim_content_fingerprint": "sha256:6529663a4092f7eb2be323acabbab31e8c05b7bc86be099c5561c5e82ddf7154",
+      "claim_id": "sha256:ff4816a8b4839f5be313be6504fc703be7be6e7710816145515da87e29c5f208",
       "entity": "team-managed-inference",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "warp-enforces-provider-zdr",
+      "predicate": "available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "local-terminal"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "business",
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| Warp Terminal | Business and Enterprise |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
+        "heading": "Plan eligibility",
+        "heading_anchor": "plan-eligibility",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7a78af57659fab221c56f3da0921efd39e298a147228e9cc751c80904e7c16c8",
+      "claim_id": "sha256:3099f9fc2fcf363fdaa526dc203e6965a8d7c248461e385c482233392800c223",
+      "entity": "team-managed-inference",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "factory"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise",
+          "scale"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| Warp Factories | Scale and Enterprise |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
+        "heading": "Plan eligibility",
+        "heading_anchor": "plan-eligibility",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b059a05e71bc1a8554f2404afed29d93e441e79d3f5ca4509f5dca2690fb1731",
+      "claim_id": "sha256:1eda8b941d4b1b5a8977a45ce7378a736c061b0ad46980d4f429fd9eec867413",
+      "entity": "team-managed-inference",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "available-to-cloud-agents",
+      "qualifiers": {
+        "actors": [
+          "warp-agent-harness"
+        ],
+        "architectures": [],
+        "environments": [
+          "cloud"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Team admins can configure shared provider API keys and OpenAI-compatible endpoints for local and [cloud Warp Agent runs](/platform/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 9,
+        "line_start": 9,
+        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5baa783927d6d582cf0b67a23a43bc7fd01b91f376b5dc264a7c11229e011836",
+      "claim_id": "sha256:2391533b6b541e1419e1c25cc6dd63f91c5e9b116e4cbeb2bed51f5966e55dd4",
+      "entity": "team-managed-inference-endpoints",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "reachable-from-hosted-services",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A team endpoint's base URL must be reachable from Warp's hosted services, even with self-hosted runners.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
+        "heading": "Configure keys and endpoints",
+        "heading_anchor": "configure-keys-and-endpoints",
+        "line_end": 84,
+        "line_start": 84,
+        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "networking",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:82fde670af411a71af6cf174e79b2881446c328ea5b20e36e134c02eff8ed952",
+      "claim_id": "sha256:b853e9f6d05bc4e743a45419a09da77eeadd890ed37c9a2c7fe62b3b36a2e89c",
+      "entity": "team-managed-inference",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "disables-warp-models-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Configuring team providers doesn't remove Warp-managed models from the model picker.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
+        "heading": "Disabling Warp-managed inference",
+        "heading_anchor": "disabling-warp-managed-inference",
+        "line_end": 91,
+        "line_start": 91,
+        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:308bc6e4dda37ccc6650c1405a1f3f0bc9cda65fd8a6b2c6a5534e0bea118856",
+      "claim_id": "sha256:e43f464d14fbe039b58f6389c2bad5fb706bb9302a3e889b0a345b80c5d35e09",
+      "entity": "auto-models",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "consumes-warp-credits",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -751,41 +670,80 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Warp **cannot enforce ZDR** for requests sent through your keys or endpoints.",
+      "quote": "Auto consumes Warp usage.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
-        "heading": "Zero Data Retention (ZDR)",
-        "heading_anchor": "zero-data-retention-zdr",
-        "line_end": 114,
-        "line_start": 114,
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
+        "heading": "Billing behavior",
+        "heading_anchor": "billing-behavior",
+        "line_end": 107,
+        "line_start": 107,
         "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "privacy",
+      "source_class": "docs-prose",
+      "topic": "billing-policy",
       "value": {
-        "normalized": false,
+        "normalized": true,
         "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:3c1f6fa9d38bc110bd3550f478683523502586cd2ac3a944e802af21e5eb34b8",
-      "claim_id": "sha256:14e04d9b23d71d788cac34334a733d5e84aa88c8a64ae5ae83bee6ff16678d54",
-      "entity": "warp-managed-inference",
-      "extraction_confidence": "high",
+      "claim_content_fingerprint": "sha256:a51dcd8a5d10a099826849a53e9812472f8946dcb2f1f96f5f07a0b832de8a44",
+      "claim_id": "sha256:d64dc9cd9812d85495cd6e74c65b31e0adc4e10f8316a8cad2211665d0fdd8f3",
+      "entity": "customer-supplied-inference",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "zero-data-retention-available",
+      "predicate": "consumes-platform-usage",
       "qualifiers": {
-        "actors": [
-          "contracted-model-providers"
-        ],
+        "actors": [],
         "architectures": [],
-        "environments": [
-          "warp-managed-inference"
+        "environments": [],
+        "exceptions": [
+          "product-and-plan-eligibility"
         ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Customer-supplied inference incurs [platform charges](/support-and-community/plans-and-billing/platform-credits/#when-platform-charges-apply) according to the product and plan billed for the run.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
+        "heading": "Billing behavior",
+        "heading_anchor": "billing-behavior",
+        "line_end": 108,
+        "line_start": 108,
+        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing-policy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c0199f78ed686b8fada7f183c379ea8df3d93773019a9b72d7b0851c4b4b4d60",
+      "claim_id": "sha256:181f3f36ffd1686fee940c2f24a81cf7213bc512084a27b3f6312fa78811c9cc",
+      "entity": "team-managed-inference",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "warp-enforces-provider-zdr",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -796,65 +754,61 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "has **Zero Data Retention (ZDR)** agreements with its contracted LLM providers.",
+      "quote": "Warp cannot enforce provider ZDR for these requests.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
         "heading": "Zero Data Retention (ZDR)",
         "heading_anchor": "zero-data-retention-zdr",
-        "line_end": 111,
-        "line_start": 111,
+        "line_end": 122,
+        "line_start": 122,
         "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "privacy",
       "value": {
-        "normalized": true,
+        "normalized": false,
         "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:9952e8bde65aaaab8505ccaa54b39f42d5a9facd92e5439a4737be03c26ad955",
-      "claim_id": "sha256:09f2bc91eec963eeb63e94785da74f591c11baecdede32cd826c19053d866fd5",
+      "claim_content_fingerprint": "sha256:62ae42187e9f7fea4048a019b01f29820e9562bb8f601c4c652ec79d92d7b616",
+      "claim_id": "sha256:f366c837d0e4932d0ba643cd0381028dea98272ec18b9ce4008f56fcd7b0459a",
       "entity": "bedrock-byollm",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "cloud-agents-supported",
       "qualifiers": {
         "actors": [],
         "architectures": [],
-        "environments": [
-          "cloud"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
-        "plans": [
-          "enterprise"
-        ],
+        "plans": [],
         "release_statuses": [],
         "shells": [],
         "time_scope": null,
         "versions": []
       },
-      "quote": "| **[BYOLLM \u2014 AWS Bedrock](/enterprise/enterprise-features/byollm-aws-bedrock/)** | Team admin (Admin Panel) | Cloud-native IAM (no stored keys) | Yes | Enterprise only |",
+      "quote": "| **[BYOLLM \u2014 AWS Bedrock](/enterprise/enterprise-features/byollm-aws-bedrock/)** | Team admin (Admin Panel) | Cloud-native IAM (no stored keys) | Yes | Enterprise agreement |",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
         "heading": "How team-managed providers differ from self-serve BYOK and BYOLLM",
         "heading_anchor": "how-team-managed-providers-differ-from-self-serve-byok-and-byollm",
-        "line_end": 35,
-        "line_start": 35,
+        "line_end": 40,
+        "line_start": 40,
         "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
         "normalized": true,
@@ -862,52 +816,217 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:ecfd9af6b9a563796275d2e21d5fa2e404e9d58505a288fcf911c2c1ed54fd27",
-      "claim_id": "sha256:5355b04e320a7b8230aaf1f10446fb8be8d258dce85312615bdd9dd8f21f9e75",
+      "claim_content_fingerprint": "sha256:f248bacc7295d2e95a5c11063fceb77f2b0a5a22e3b2da76f6fc817d7f9c0ec9",
+      "claim_id": "sha256:314384090dc6131ae81eb051f2d4f02f9997fc93d379832722f162958b8def24",
       "entity": "gemini-enterprise-byollm",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "cloud-agents-supported",
       "qualifiers": {
         "actors": [],
         "architectures": [],
-        "environments": [
-          "cloud"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
-        "plans": [
-          "enterprise"
-        ],
+        "plans": [],
         "release_statuses": [],
         "shells": [],
         "time_scope": null,
         "versions": []
       },
-      "quote": "Gemini Enterprise BYOLLM supports interactive sessions only, with cloud agent support planned.",
+      "quote": "| **[BYOLLM \u2014 Gemini Enterprise](/enterprise/enterprise-features/byollm-gemini-enterprise/)** | Team admin (Admin Panel) | Cloud-native IAM (no stored keys) | No (interactive sessions only) | Enterprise agreement |",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-        "content_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
         "heading": "How team-managed providers differ from self-serve BYOK and BYOLLM",
         "heading_anchor": "how-team-managed-providers-differ-from-self-serve-byok-and-byollm",
-        "line_end": 38,
-        "line_start": 38,
+        "line_end": 41,
+        "line_start": 41,
         "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
         "normalized": false,
         "type": "boolean"
       }
+    },
+    {
+      "claim_content_fingerprint": "sha256:55c95d276bd15cd66c3bfe91b4064da7c6eccda8a7e1b406b510442d3467e03f",
+      "claim_id": "sha256:93b5072da47155c6395b98a825abda7b098c92b49679085d540e1f78a165797f",
+      "entity": "team-content-collection",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "disabling-stops-cloud-run-storage",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Disabling it doesn't stop storage of cloud agent transcripts, attachments, or artifacts.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
+        "heading": "Zero Data Retention (ZDR)",
+        "heading_anchor": "zero-data-retention-zdr",
+        "line_end": 124,
+        "line_start": 124,
+        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8413500d43b1dd68d9904e5527de018713914e801864e53d808185f0f87443f0",
+      "claim_id": "sha256:f96ad09c5bf4ffc0c5552c2c333b28dd8895e8cb0fe92321c24badb722cdc61d",
+      "entity": "team-managed-providers",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "members-receive-endpoint-urls",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Members receive model names, endpoint names, aliases, and whether a provider key is configured, not the stored keys or endpoint URLs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
+        "heading": "Security and data handling",
+        "heading_anchor": "security-and-data-handling",
+        "line_end": 116,
+        "line_start": 116,
+        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:22f9a81c334e80ad2367220879f8aabc4bc31c11972ce12fb7663c47ac09200b",
+      "claim_id": "sha256:0938364752e1ff3e62cbc575d7c6b2b02dd097e326f8d35eab9c10a69601d189",
+      "entity": "personal-and-team-endpoints",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "same-name-collides",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A member's own endpoint and a team endpoint never collide, even if they share a name.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
+        "heading": "Member key precedence",
+        "heading_anchor": "member-key-precedence",
+        "line_end": 57,
+        "line_start": 57,
+        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c7a4f233511da78ce4944c22ca89157c14d863bb9f26149141bad6beaec81707",
+      "claim_id": "sha256:fac8eb1d8af34bec7e7700a94fd63cca9dfdf4ea962cf5cc0690ad71740ebdab",
+      "entity": "team-managed-endpoints",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "required-fields",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "An endpoint can't be saved without a name, a valid base URL, an API key, and at least one model.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "content_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
+        "heading": "Configure keys and endpoints",
+        "heading_anchor": "configure-keys-and-endpoints",
+        "line_end": 78,
+        "line_start": 78,
+        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "name",
+          "base-url",
+          "api-key",
+          "model"
+        ],
+        "type": "enum"
+      }
     }
   ],
-  "page_sha256": "18d534eb3c0d283a05cd5a253e42f7d643a92388448fc537cdf3ea7dc21d62b0",
+  "page_sha256": "637237dbfcc85fe7accad76e0eeb8dd39c3ff66dbab406c59550d06679760f3b",
   "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
   "schema_version": 1
 }
