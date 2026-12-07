@@ -50,6 +50,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 						},
 						{ slug: 'getting-started/supported-shells', label: 'Supported shells' },
 						{ slug: 'getting-started/keyboard-shortcuts', label: 'Keyboard shortcuts' },
+						{ label: 'Usage and billing', link: '/support-and-community/plans-and-billing/credits/#what-youre-charged-for' },
 					],
 				},
 				{
@@ -259,6 +260,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 			icon: 'puzzle',
 			items: [
 				{ slug: 'agents', label: 'Overview' },
+				{ label: 'Usage and billing', link: '/support-and-community/plans-and-billing/credits/#what-youre-charged-for' },
 				{
 					label: 'Warp Agents',
 					items: [
@@ -604,7 +606,8 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					label: 'Plans & support',
 					items: [
 						{ slug: 'factories/teams-and-admin-controls', label: 'Teams' },
-						{ slug: 'factories/managing-plans-and-billing', label: 'Plans' },
+						{ slug: 'factories/managing-plans-and-billing', label: 'Plans and billing' },
+						{ label: 'Usage and billing', link: '/support-and-community/plans-and-billing/credits/#what-youre-charged-for' },
 						{ slug: 'platform/transitioning-from-oz', label: 'Transitioning from Oz' },
 						{ slug: 'factories/troubleshooting', label: 'Troubleshooting' },
 					],
@@ -781,6 +784,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					label: 'Teams and administration',
 					items: [
 						{ slug: 'platform/teams-and-admin-controls', label: 'Teams and admin controls' },
+						{ label: 'Usage and billing', link: '/support-and-community/plans-and-billing/credits/#what-youre-charged-for' },
 					],
 				},
 			],
@@ -805,6 +809,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 			// moved to the bottom of this tab in the same pass: the tab is entered
 			// for help far more often than for community links, so troubleshooting,
 			// billing, and privacy now come first.
+			id: 'support',
 			label: 'Support',
 			link: '/support-and-community/',
 			icon: 'comment',
@@ -828,8 +833,8 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					label: 'Plans & billing',
 					items: [
 						{ slug: 'support-and-community/plans-and-billing', label: 'Overview' },
-						{ slug: 'support-and-community/plans-and-billing/plans-pricing-refunds', label: 'Plans, pricing, and refunds' },
 						'support-and-community/plans-and-billing/credits',
+						{ slug: 'support-and-community/plans-and-billing/plans-pricing-refunds', label: 'Plans, pricing, and refunds' },
 						'support-and-community/plans-and-billing/add-on-credits',
 						{ slug: 'support-and-community/plans-and-billing/platform-credits', label: 'Platform usage' },
 						'support-and-community/plans-and-billing/pricing-faqs',
