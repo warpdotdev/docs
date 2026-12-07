@@ -1868,6 +1868,210 @@ def check_callout_density(lines: List[str], filepath: str) -> List[Issue]:
     return issues
 
 
+ADMONITION_OPEN_RE = re.compile(
+    r"^([ \t]*)(:{3,})(note|tip|caution|danger)(?:\[[^\]]*\])?(?:\s+.*)?$"
+)
+ADMONITION_CLOSE_RE = re.compile(r"^([ \t]*)(:{3,})\s*$")
+FENCE_RE = re.compile(r"^([ \t]*)(`{3,}|~{3,})")
+
+
+def check_admonition_malformed(lines: List[str], filepath: str) -> List[Issue]:
+    """Flag Starlight ::: admonitions with mismatched indentation or unclosed fences."""
+    issues: List[Issue] = []
+    in_code_block = False
+    fence_char = ""
+    fence_len = 0
+
+    in_admonition = False
+    open_line = 0
+    open_indent_len = 0
+    open_colons_len = 0
+    reported_body_mismatch = False
+
+    for i, line in enumerate(lines, 1):
+        fence_match = FENCE_RE.match(line)
+        if fence_match:
+            marker = fence_match.group(2)
+            if not in_code_block:
+                in_code_block = True
+                fence_char = marker[0]
+                fence_len = len(marker)
+            elif marker[0] == fence_char and len(marker) >= fence_len and not line[fence_match.end():].strip():
+                in_code_block = False
+                fence_char = ""
+                fence_len = 0
+            continue
+
+        if in_code_block:
+            continue
+
+        if not in_admonition:
+            m_open = ADMONITION_OPEN_RE.match(line)
+            if m_open:
+                in_admonition = True
+                open_line = i
+                open_indent_len = len(m_open.group(1).expandtabs(4))
+                open_colons_len = len(m_open.group(2))
+                reported_body_mismatch = False
+            continue
+
+        m_close = ADMONITION_CLOSE_RE.match(line)
+        if m_close and len(m_close.group(2)) >= open_colons_len:
+            close_indent_len = len(m_close.group(1).expandtabs(4))
+            if close_indent_len != open_indent_len:
+                issues.append(Issue(
+                    filepath, i, "admonition-malformed",
+                    f"Closing ':::' fence indentation ({close_indent_len} spaces) does not "
+                    f"match opening admonition on line {open_line} ({open_indent_len} spaces)",
+                    "error",
+                ))
+            in_admonition = False
+            continue
+
+        if line.strip() and open_indent_len > 0 and not reported_body_mismatch:
+            line_indent_len = len(line[:len(line) - len(line.lstrip(" \t"))].expandtabs(4))
+            if line_indent_len < open_indent_len:
+                issues.append(Issue(
+                    filepath, i, "admonition-malformed",
+                    f"Admonition body line indentation ({line_indent_len} spaces) is less than "
+                    f"opening fence on line {open_line} ({open_indent_len} spaces); Starlight "
+                    "will not render this callout",
+                    "error",
+                ))
+                reported_body_mismatch = True
+
+    if in_admonition:
+        issues.append(Issue(
+            filepath, open_line, "admonition-malformed",
+            f"Unclosed Starlight admonition fence opened on line {open_line}",
+            "error",
+        ))
+    return issues
+
+
+TAB_ITEM_OPEN_RE = re.compile(r'<TabItem\b[^>]*\blabel\s*=\s*["\']([^"\']+)["\'][^>]*>', re.IGNORECASE)
+TAB_ITEM_CLOSE_RE = re.compile(r"</TabItem\s*>", re.IGNORECASE)
+MAC_SYMBOL_RE = re.compile(r"[⌘⌥]")
+INLINE_CODE_SPAN_RE = re.compile(r"`([^`]+)`")
+MAC_MODIFIER_IN_CODE_RE = re.compile(r"(?:^|[\s+])(?:Cmd|Option)\+|\+(?:Cmd|Option)(?:$|[\s+])")
+PLATFORM_CONTRAST_RE = re.compile(r"\b(?:macos|mac\s+os|on\s+mac|instead\s+of|mac-only|macos-only)\b", re.IGNORECASE)
+
+
+def check_platform_tab_shortcut_mismatch(lines: List[str], filepath: str) -> List[Issue]:
+    """Flag macOS-only key symbols inside Windows or Linux <TabItem> blocks."""
+    issues: List[Issue] = []
+    in_code_block = False
+    fence_char = ""
+    fence_len = 0
+    current_tab_label: Optional[str] = None
+
+    for i, line in enumerate(lines, 1):
+        fence_match = FENCE_RE.match(line)
+        if fence_match:
+            marker = fence_match.group(2)
+            if not in_code_block:
+                in_code_block = True
+                fence_char = marker[0]
+                fence_len = len(marker)
+            elif marker[0] == fence_char and len(marker) >= fence_len and not line[fence_match.end():].strip():
+                in_code_block = False
+                fence_char = ""
+                fence_len = 0
+            continue
+
+        if in_code_block:
+            continue
+
+        m_tab = TAB_ITEM_OPEN_RE.search(line)
+        if m_tab:
+            label = m_tab.group(1).strip()
+            lower = label.lower()
+            if ("windows" in lower or "linux" in lower) and "mac" not in lower:
+                current_tab_label = label
+            else:
+                current_tab_label = None
+            continue
+
+        if TAB_ITEM_CLOSE_RE.search(line):
+            current_tab_label = None
+            continue
+
+        if not current_tab_label:
+            continue
+
+        if PLATFORM_CONTRAST_RE.search(line):
+            continue
+
+        sym_match = MAC_SYMBOL_RE.search(line)
+        if sym_match:
+            issues.append(Issue(
+                filepath, i, "platform-tab-shortcut-mismatch",
+                f"macOS-only key symbol '{sym_match.group(0)}' inside '{current_tab_label}' tab",
+                "error",
+            ))
+            continue
+
+        for code_match in INLINE_CODE_SPAN_RE.finditer(line):
+            mod_match = MAC_MODIFIER_IN_CODE_RE.search(code_match.group(1))
+            if mod_match:
+                issues.append(Issue(
+                    filepath, i, "platform-tab-shortcut-mismatch",
+                    f"macOS-only shortcut modifier '{mod_match.group(0).strip()}' inside '{current_tab_label}' tab",
+                    "error",
+                ))
+                break
+
+    return issues
+
+
+SHELL_CONFIG_DIR_CMD_RE = re.compile(
+    r"(?:^|[;&|]\s*|\$\s+)(?:nano|vim|vi|code|cat|source|\.)\s+"
+    r"['\"]?~/\.config/fish/?['\"]?(?=$|[\s;&|)`\"'])"
+)
+
+
+def check_shell_config_directory_target(lines: List[str], filepath: str) -> List[Issue]:
+    """Flag shell commands targeting ~/.config/fish directory instead of ~/.config/fish/config.fish."""
+    issues: List[Issue] = []
+    in_code_block = False
+    fence_char = ""
+    fence_len = 0
+
+    for i, line in enumerate(lines, 1):
+        fence_match = FENCE_RE.match(line)
+        if fence_match:
+            marker = fence_match.group(2)
+            if not in_code_block:
+                in_code_block = True
+                fence_char = marker[0]
+                fence_len = len(marker)
+            elif marker[0] == fence_char and len(marker) >= fence_len and not line[fence_match.end():].strip():
+                in_code_block = False
+                fence_char = ""
+                fence_len = 0
+            continue
+
+        if in_code_block:
+            if SHELL_CONFIG_DIR_CMD_RE.search(line.strip()):
+                issues.append(Issue(
+                    filepath, i, "shell-config-directory-target",
+                    "Command targets directory '~/.config/fish' instead of config file '~/.config/fish/config.fish'",
+                    "error",
+                ))
+            continue
+
+        for code_match in INLINE_CODE_SPAN_RE.finditer(line):
+            if SHELL_CONFIG_DIR_CMD_RE.search(code_match.group(1).strip()):
+                issues.append(Issue(
+                    filepath, i, "shell-config-directory-target",
+                    "Command targets directory '~/.config/fish' instead of config file '~/.config/fish/config.fish'",
+                    "error",
+                ))
+                break
+
+    return issues
+
+
 # Cache glossary terms once at module level
 _glossary_cache: Optional[set] = None
 
@@ -1893,6 +2097,9 @@ def run_all_checks(filepath: Path) -> List[Issue]:
     issues.extend(check_screenshot_widths(lines, str(filepath)))
     issues.extend(check_video_embed_titles(lines, str(filepath)))
     issues.extend(check_callout_syntax(lines, str(filepath)))
+    issues.extend(check_admonition_malformed(lines, str(filepath)))
+    issues.extend(check_platform_tab_shortcut_mismatch(lines, str(filepath)))
+    issues.extend(check_shell_config_directory_target(lines, str(filepath)))
     issues.extend(check_tone_buzzwords(lines, str(filepath)))
     issues.extend(check_meta_openers(lines, str(filepath)))
     issues.extend(check_callout_density(lines, str(filepath)))

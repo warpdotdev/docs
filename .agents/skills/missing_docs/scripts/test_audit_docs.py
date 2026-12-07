@@ -791,5 +791,105 @@ class TestChangelogTriage(unittest.TestCase):
                 "2026.08.18")
 
 
+class TestSurfaceScopedSlashAndOpenAPIQueryParams(unittest.TestCase):
+    def test_missing_required_slash_owners_are_not_covered(self):
+        cases = [
+            ({"gui"}, {}, {"cli": "CLI reference"}, ["GUI"]),
+            ({"gui", "cli"}, {"gui": "Use /usage"}, {}, ["CLI"]),
+            ({"gui", "cli"}, {}, {}, ["GUI", "CLI"]),
+        ]
+        for required, gui_docs, cli_docs, expected in cases:
+            with self.subTest(required=required, gui=gui_docs, cli=cli_docs):
+                self.assertEqual(audit_docs._slash_command_missing_surfaces(
+                    "/usage", required, gui_docs, cli_docs,
+                ), expected)
+
+    def test_gui_command_missing_when_only_cli_owner_exists(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            docs_root = root / "docs/src/content/docs"
+            cli_doc = docs_root / "agents/cli/reference.mdx"
+            cli_doc.parent.mkdir(parents=True)
+            cli_doc.write_text("CLI reference.\n")
+            findings = audit_docs.audit_slash_commands(
+                root / "warp", docs_root, {}, {"changelog": "Use /brand-new"},
+                slash_commands=["/brand-new"],
+            )
+            self.assertEqual(len(findings), 1)
+            self.assertEqual(findings[0]["missing_surfaces"], ["GUI"])
+
+    def test_slash_commands_scoped_to_owning_gui_and_cli_docs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            warp_repo = root / "warp"
+            sc_dir = warp_repo / "app/src/search/slash_command_menu/static_commands"
+            sc_dir.mkdir(parents=True)
+            (sc_dir / "commands.rs").write_text(
+                'pub const USAGE: StaticCommand = StaticCommand {\n'
+                '    name: "/usage",\n'
+                '    supported_surfaces: SlashCommandSurfaces::GuiAndTui { icon_path: "a" },\n'
+                '};\n'
+                'pub const FORK_FROM: StaticCommand = StaticCommand {\n'
+                '    name: "/fork-from",\n'
+                '    supported_surfaces: SlashCommandSurfaces::GuiOnly { icon_path: "b" },\n'
+                '};\n',
+                encoding="utf-8",
+            )
+            docs_root = root / "docs/src/content/docs"
+            gui_doc = docs_root / "agents/capabilities/slash-commands.mdx"
+            cli_doc = docs_root / "agents/cli/reference.mdx"
+            gui_doc.parent.mkdir(parents=True)
+            cli_doc.parent.mkdir(parents=True)
+            gui_doc.write_text("Use `/usage` and `/fork-from`.\n", encoding="utf-8")
+            cli_doc.write_text("CLI reference without usage.\n", encoding="utf-8")
+
+            findings = audit_docs.audit_slash_commands(
+                warp_repo, docs_root, {}, {}, slash_commands=["/usage", "/fork-from"]
+            )
+            self.assertEqual(len(findings), 1)
+            self.assertEqual(findings[0]["command"], "/usage")
+            self.assertEqual(findings[0]["missing_surfaces"], ["CLI"])
+
+            cli_doc.write_text("CLI reference includes `/usage`.\n", encoding="utf-8")
+            findings_after = audit_docs.audit_slash_commands(
+                warp_repo, docs_root, {}, {}, slash_commands=["/usage", "/fork-from"]
+            )
+            self.assertEqual(findings_after, [])
+
+    def test_openapi_query_parameter_drift_detection(self):
+        openapi_yaml = (
+            "openapi: 3.0.3\n"
+            "paths:\n"
+            "  /agent/runs:\n"
+            "    get:\n"
+            "      parameters:\n"
+            "        - name: state\n"
+            "          in: query\n"
+            "        - name: name\n"
+            "          in: query\n"
+            "        - name: model_id\n"
+            "          in: query\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            api_dir = Path(tmp) / "api-and-sdk"
+            api_dir.mkdir(parents=True)
+            doc = api_dir / "index.mdx"
+            doc.write_text(
+                "* `GET /agent/runs`\n"
+                "  List runs with pagination and filters for state, config\\_name, model\\_id.\n",
+                encoding="utf-8",
+            )
+            findings = audit_docs.audit_api_query_parameters(openapi_yaml, api_dir)
+            self.assertEqual(len(findings), 1)
+            self.assertEqual(findings[0]["parameter"], "config_name")
+
+            doc.write_text(
+                "* `GET /agent/runs`\n"
+                "  List runs with pagination and filters for state, name, model\\_id.\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(audit_docs.audit_api_query_parameters(openapi_yaml, api_dir), [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
