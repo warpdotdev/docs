@@ -595,7 +595,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					label: 'Management & observability',
 					items: [
 						{ slug: 'factories/factory-home' },
-						{ slug: 'factories/factory-dashboard', label: 'Dashboard' },
+						{ slug: 'factories/factory-dashboard', label: 'Metrics' },
 						{ slug: 'factories/artifacts', label: 'Artifacts' },
 						{ slug: 'factories/preview-urls', label: 'Preview URLs' },
 					],

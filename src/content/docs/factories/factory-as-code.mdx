@@ -538,18 +538,18 @@ For issue discovery and routing, use automation filters such as `team_ids` and `
 ### `scorerDefaults`
 
 **Optional.**
-Sets `runner`, `secrets`, and `mcpServers` for file-defined scorers. A scorer can override each value. The `mcpServers` map uses the [factory-level transport syntax](#mcpservers).
+Sets `runner`, `secrets`, and `mcpServers` for file-defined Scorers. A Scorer can override each value. The `mcpServers` map uses the [factory-level transport syntax](#mcpservers).
 
 ### `selfImprovement`
 
 **Optional.**
-Configures scheduled self-improvement for a GitHub-backed factory:
+Configures scheduled Self-improvement for a GitHub-backed factory:
 
-* `failedRunThreshold` - Distinct scored failures per agent required before a scheduled self-improvement run. Use a value from 1 through 50, or omit it for the server default.
+* `failedRunThreshold` - Distinct scored failures per agent required before a scheduled Self-improvement run. Use a value from 1 through 50, or omit it for the server default.
 * `reviewerType` - The pool used to request one reviewer: `admins` (the default), `team`, `custom`, or `none`.
 * `reviewerEmails` - Required when `reviewerType` is `custom` and invalid otherwise. Values must be active members of the factory's team.
 
-Loop policy stays under `selfImprovement` in `factory.yaml`. To configure execution resources, custom guidance, or skills for self-improvement runs, use [`self-improvement/agent.md`](#self-improvementagentmd) and `self-improvement/skills/`.
+Loop policy stays under `selfImprovement` in `factory.yaml`. To configure execution resources, custom guidance, or skills for Self-improvement runs, use [`self-improvement/agent.md`](#self-improvementagentmd) and `self-improvement/skills/`.
 
 <span id="agentdefaults" />
 
@@ -1020,7 +1020,7 @@ The GitHub or GitLab repositories and commits used as the task's starting state.
 ## `scorers/<name>/scorer.md`
 
 **Optional resource.**
-Scorer files classify sampled runs against a rubric. The directory is a stable slug; `name` identifies the scorer. Frontmatter defines the labels and scoring settings, and the Markdown body holds the rubric. See [Configuring Scorers](/factories/measure-and-improve/scorers/) for how scores are used.
+Scorer files classify sampled runs against a rubric. The directory is a stable slug; `name` identifies the Scorer. Frontmatter defines the labels and scoring settings, and the Markdown body holds the rubric. See [Configuring Scorers](/factories/measure-and-improve/scorers/) for how scores are used.
 
 ```markdown title="scorers/tests-run/scorer.md"
 ---
@@ -1045,21 +1045,21 @@ exactly one declared label.
 | Field | Required | Default | Description |
 | --- | --- | --- | --- |
 | <span id="name-2" />`name` | Yes | None | Scorer name. Changing it doesn't move the directory. |
-| <span id="description-3" />`description` | No | Not specified | What the scorer checks. |
+| <span id="description-3" />`description` | No | Not specified | What the Scorer checks. |
 | `stages` | Exactly one target | None | Globally unique blueprint stage names to evaluate. Requires a blueprint. Mutually exclusive with `workers`, `agents`, and `scope_mode`. |
 | `scope_mode` | Exactly one target | None | Set to `task` to evaluate the complete logical task tree (root run and descendants, excluding judge and self-improvement subtrees). Mutually exclusive with `workers`, `agents`, and `stages`. |
 | <span id="output" />`output` | No | Not specified | Output form; `classification` is the supported value. |
 | <span id="passingscore" />`passingScore` | Yes | None | Passing threshold, from 0 through 1. |
 | <span id="samplingrate" />`samplingRate` | No | `10` | Percentage of eligible runs to score, from 0 through 100. Rounds to two decimal places; `0` disables automatic scoring. |
 | <span id="model" />`model` | Yes | None | Model that judges runs. |
-| <span id="selfimprovement-1" />`selfImprovement` | No | `false` | When `true`, failing scores can feed self-improvement, which proposes definition changes in pull requests. |
+| <span id="selfimprovement-1" />`selfImprovement` | No | `false` | When `true`, failing scores can feed Self-improvement, which proposes definition changes in pull requests. |
 
 <span id="agents" />
 
 ### `workers`
 
 **Required as `workers` or `agents` for worker-scoped scoring.** Set only one.
-The workers whose runs the scorer evaluates. List workers as plain names, such as `workers: [reviewer]`; a `{name: <worker>}` object is also accepted.
+The workers whose runs the Scorer evaluates. List workers as plain names, such as `workers: [reviewer]`; a `{name: <worker>}` object is also accepted.
 
 Evidence membership follows the selected scope rather than an author-controlled descendant switch. Each worker invocation includes its connected ad hoc work and stops at named-worker boundaries; older runs without a recorded worker use anchor-only evidence.
 
@@ -1071,7 +1071,7 @@ workers:
 ### Scorer execution settings
 
 **Optional.**
-`runner`, `secrets`, and `mcpServers` override the factory's `scorerDefaults` for this scorer. Scorer-level `mcpServers` use the [factory-level transport syntax](#mcpservers). Set shared values under `scorerDefaults` in `factory.yaml`.
+`runner`, `secrets`, and `mcpServers` override the factory's `scorerDefaults` for this Scorer. Scorer-level `mcpServers` use the [factory-level transport syntax](#mcpservers). Set shared values under `scorerDefaults` in `factory.yaml`.
 
 ### `labels`
 
@@ -1097,17 +1097,17 @@ Prefer creating a reusable skill over growing agent.md.
 
 | Field | Required | When omitted | Description |
 | --- | --- | --- | --- |
-| `model` | No | Platform self-improvement model (independent of `workerDefaults`) | Model ID, `router:<slug>`, or `custom:<slug>` for a unique team endpoint model. |
+| `model` | No | Platform Self-improvement model (independent of `workerDefaults`) | Model ID, `router:<slug>`, or `custom:<slug>` for a unique team endpoint model. |
 | `runner` | No | Inherits `workerDefaults.runner` | Named runner under [`runners/`](#runnersnameyaml). |
-| `secrets` | No | Inherits `workerDefaults.secrets` | Managed secrets for self-improvement runs. Set `[]` to clear inherited secrets. |
-| `mcpServers` | No | Inherits `workerDefaults.mcpServers` | MCP servers for self-improvement runs, using the [`mcpServers`](#mcpservers) syntax. Set `{}` to clear inherited servers. |
-| `spawnableBy` | No | Foreman only | Factory workers allowed to request managed self-improvement, by directory name. `[]` allows none; a non-empty list is the exact allowlist. |
+| `secrets` | No | Inherits `workerDefaults.secrets` | Managed secrets for Self-improvement runs. Set `[]` to clear inherited secrets. |
+| `mcpServers` | No | Inherits `workerDefaults.mcpServers` | MCP servers for Self-improvement runs, using the [`mcpServers`](#mcpservers) syntax. Set `{}` to clear inherited servers. |
+| `spawnableBy` | No | Foreman only | Factory workers allowed to request managed Self-improvement, by directory name. `[]` allows none; a non-empty list is the exact allowlist. |
 
-Because self-improvement uses a platform-managed agent rather than a named worker, `workerRole`, `agentType`, `harness`, and other named-worker overrides aren't accepted. Adding `self-improvement/agent.md` doesn't enable self-improvement or change scorer participation; keep `failedRunThreshold`, `reviewerType`, and `reviewerEmails` under [`selfImprovement`](#selfimprovement) in `factory.yaml`.
+Because Self-improvement uses a platform-managed agent rather than a named worker, `workerRole`, `agentType`, `harness`, and other named-worker overrides aren't accepted. Adding `self-improvement/agent.md` doesn't enable Self-improvement or change Scorer participation; keep `failedRunThreshold`, `reviewerType`, and `reviewerEmails` under [`selfImprovement`](#selfimprovement) in `factory.yaml`.
 
 ### Self-improvement skills
 
-Place self-improvement-specific skills at `self-improvement/skills/<skill-name>/SKILL.md`, relative to the factory root. Managed self-improvement runs load skills from `self-improvement/skills/` and the shared `skills/` directory, without loading named workers' private skill directories. These skills don't require `self-improvement/agent.md`.
+Place Self-improvement-specific skills at `self-improvement/skills/<skill-name>/SKILL.md`, relative to the factory root. Managed Self-improvement runs load skills from `self-improvement/skills/` and the shared `skills/` directory, without loading named workers' private skill directories. These skills don't require `self-improvement/agent.md`.
 
 ## `webhooks/<name>.yaml`
 
