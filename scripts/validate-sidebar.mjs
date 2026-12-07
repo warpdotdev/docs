@@ -57,10 +57,24 @@ for (const [route, topic] of listedRoutes) {
 const factories = documentAt('factories');
 for (const route of ['', 'agents', 'factories', 'platform/overview']) {
 	const links = documentAt(route).querySelectorAll(
-		`.sidebar-pane a[href="/${billingRoute}/#what-youre-charged-for"]`);
-	assert.equal(links.length, 1, `missing or duplicate shared billing shortcut: /${route}`);
-	assert.equal(links[0].textContent.trim(), 'Usage and billing', `unclear billing shortcut: /${route}`);
+		`.sidebar-pane a[href^="/${billingRoute}/"]`);
+	assert.equal(links.length, route === '' ? 1 : 0, `unexpected billing shortcut count: /${route}`);
+	if (route === '') {
+		assert.equal(links[0].textContent.trim(), 'Usage and billing', 'unclear Terminal billing shortcut');
+		assert.equal(links[0].getAttribute('href'), `/${billingRoute}/#what-youre-charged-for`);
+	}
 }
+for (const route of ['agents/inference/model-choice', 'agents/cli/models-and-usage',
+	'factories/managing-plans-and-billing', 'factories/infrastructure',
+	'platform', 'platform/team-access-billing-and-identity']) {
+	assert.ok([...documentAt(route).querySelectorAll('main a[href]')].some((link) => {
+		const url = new URL(link.getAttribute('href'), `https://docs.warp.dev/${route}/`);
+		return url.origin === 'https://docs.warp.dev' && url.pathname === `/${billingRoute}/`;
+	}), `missing contextual billing handoff: /${route}`);
+}
+assert.ok(documentAt('platform/overview').querySelector(
+	'.sidebar-pane a[href="/platform/team-access-billing-and-identity/"]'),
+	'standalone access and billing must retain its existing entry point');
 const billing = documentAt(billingRoute);
 assert.equal(billing.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'),
 	'/support-and-community/', 'shared billing must keep Support ownership');

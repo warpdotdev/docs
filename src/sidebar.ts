@@ -260,7 +260,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 			icon: 'puzzle',
 			items: [
 				{ slug: 'agents', label: 'Overview' },
-				{ label: 'Usage and billing', link: '/support-and-community/plans-and-billing/credits/#what-youre-charged-for' },
 				{
 					label: 'Warp Agents',
 					items: [
@@ -607,7 +606,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					items: [
 						{ slug: 'factories/teams-and-admin-controls', label: 'Teams' },
 						{ slug: 'factories/managing-plans-and-billing', label: 'Plans and billing' },
-						{ label: 'Usage and billing', link: '/support-and-community/plans-and-billing/credits/#what-youre-charged-for' },
 						{ slug: 'platform/transitioning-from-oz', label: 'Transitioning from Oz' },
 						{ slug: 'factories/troubleshooting', label: 'Troubleshooting' },
 					],
@@ -784,7 +782,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					label: 'Teams and administration',
 					items: [
 						{ slug: 'platform/teams-and-admin-controls', label: 'Teams and admin controls' },
-						{ label: 'Usage and billing', link: '/support-and-community/plans-and-billing/credits/#what-youre-charged-for' },
 					],
 				},
 			],
