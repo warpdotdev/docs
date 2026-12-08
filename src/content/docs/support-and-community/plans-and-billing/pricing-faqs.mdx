@@ -8,13 +8,22 @@ description: >-
 ---
 import { VARS } from '@data/vars';
 
-Warp Agent plans are separate from Warp Factories plans. Start with [plan guidance](/support-and-community/plans-and-billing/plans-pricing-refunds/) to choose an offering, or [Warp pricing](https://www.warp.dev/pricing) for current prices.
+Warp Agent plans are separate from Warp Factories plans. Start with [plan guidance](/support-and-community/plans-and-billing/plans-pricing-refunds/) to choose an offering, or see [Warp Factories pricing](https://www.warp.dev/pricing) and [Warp Agent pricing](https://www.warp.dev/pricing?product=warp) for current prices.
 
 ## Warp Factories
 
 ### Which plan should my team choose for Warp Factories?
 
-Choose the Start plan for usage-based factory work without a subscription, the Scale plan for shared monthly usage and team-managed inference, or an Enterprise plan for custom terms and self-hosted execution. See [factory plan guidance](/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-factories-plans).
+* **Start** (up to 10 seats) - Pay-as-you-go runs with Warp-hosted
+  definitions and the Warp Agent harness.
+* **Scale** (up to 50 seats) - Shared monthly usage, self-hosted definitions,
+  third-party harnesses, multi-admin controls, SAML SSO, and team-managed
+  inference.
+* **Enterprise** - Custom terms and self-hosted execution.
+
+See the [Warp Factories plans][factory-plans] page to choose a plan.
+See [Warp Factories pricing](https://www.warp.dev/pricing) for current seats,
+features, and prices.
 
 <span id="does-my-warp-terminal-subscription-fund-factory-runs" />
 
@@ -37,7 +46,7 @@ In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open **Set
 You can subscribe to a paid plan as an individual or as part of a team. To upgrade:
 
 * In the app: Go to **Settings** > **Billing and usage**, then click the Upgrade link
-* Online: See [Warp pricing](https://www.warp.dev/pricing)
+* Online: See [Warp Agent pricing](https://www.warp.dev/pricing?product=warp)
 
 After entering your payment details, you’ll receive an invoice and confirmation via email.
 
@@ -50,7 +59,7 @@ Choose a plan based on usage and team controls:
 * **Business** - Per-seat billing, admin-configurable data controls, and SAML SSO.
 * **Enterprise** - Custom allowances and terms, managed [BYOLLM](/enterprise/enterprise-features/bring-your-own-llm/), and contract-specific administration and support.
 
-Check **Settings** > **Billing and usage** in the Warp app for your account's allowance and reset date. For automated workflows, compare the separate [Warp Factories plans](#which-plan-should-my-team-choose-for-warp-factories). See [Warp pricing](https://www.warp.dev/pricing) for current prices and limits.
+Check **Settings** > **Billing and usage** in the Warp app for your account's allowance and reset date. For automated workflows, compare the separate [Warp Factories plans](#which-plan-should-my-team-choose-for-warp-factories). See [Warp Agent pricing](https://www.warp.dev/pricing?product=warp) for current prices and limits.
 
 ### How can I subscribe to a Warp Enterprise plan?
 
@@ -66,7 +75,7 @@ Provider ZDR and analytics opt-out are separate from your plan's model controls.
 
 ### What counts as a team member and how does billing work for members?
 
-For Warp Agent subscriptions, a _team member_ is any seat with access to your team, including shared Warp Drive resources. Paid subscriptions apply to the team, including your own account and all active members. See [Warp pricing](https://www.warp.dev/pricing) for current plan limits.
+For Warp Agent subscriptions, a _team member_ is any seat with access to your team, including shared Warp Drive resources. Paid subscriptions apply to the team, including your own account and all active members. See [Warp Agent pricing](https://www.warp.dev/pricing?product=warp) for current plan limits.
 
 On the Free plan, you can share a limited number of Notebooks and Workflows with other Free users. If your team exceeds that limit, you’ll be prompted to [upgrade to a plan](https://app.warp.dev/upgrade).\
 \
@@ -85,7 +94,7 @@ Within a team's Warp Agent subscription, all members have the same plan. You can
 
 ### What is the value of joining or creating a team on Warp?
 
-Teams share [Warp Drive](/knowledge-and-collaboration/warp-drive/) resources and collaborate through features such as [Session Sharing](/agents/local-agents/session-sharing/). Access and limits depend on the plan; see [Warp pricing](https://www.warp.dev/pricing). For automated team workflows, see [Warp Factories](/factories/).
+Teams share [Warp Drive](/knowledge-and-collaboration/warp-drive/) resources and collaborate through features such as [Session Sharing](/agents/local-agents/session-sharing/). Access and limits depend on the plan; see [Warp Agent pricing](https://www.warp.dev/pricing?product=warp). For automated team workflows, see [Warp Factories](/factories/).
 
 ### My co-workers are using Warp but we’re not on a Team together yet. How does billing work?
 
@@ -193,7 +202,7 @@ For organization-scale needs (cloud-provider managed inference, granular admin c
 
 ### Can I buy usage on the Free plan without subscribing?
 
-Yes. Users on the Free plan can purchase usage without a subscription. See [current usage purchase prices](https://www.warp.dev/pricing).
+Yes. Users on the Free plan can purchase usage without a subscription. See [current usage purchase prices](https://www.warp.dev/pricing?product=warp).
 
 Use the purchase card on the [Warp upgrade page](https://app.warp.dev/upgrade).
 
@@ -243,7 +252,7 @@ Review [cloud run billing](/platform/team-access-billing-and-identity/#billing-f
 
 The Free plan uses pay-as-you-go for Warp-provided inference. Check **Settings** > **Billing and usage** in the Warp app for any allowance on your account. To use the Warp Agent, you can:
 
-* **Upgrade to a paid plan** - Paid plans include a monthly allowance of Warp-provided AI usage with no extra setup. See [Warp pricing](https://www.warp.dev/pricing).
+* **Upgrade to a paid plan** - Paid plans include a monthly allowance of Warp-provided AI usage with no extra setup. See [Warp Agent pricing](https://www.warp.dev/pricing?product=warp).
 * **Buy additional usage** - Purchase usage without subscribing. See [Free-plan purchases](#can-i-buy-usage-on-the-free-plan-without-subscribing).
 * **Bring your own inference** - Connect an [API key](/agents/inference/bring-your-own-api-key/), [ChatGPT subscription](/agents/inference/chatgpt-subscription/), [custom endpoint](/agents/inference/custom-inference-endpoint/), or [SuperGrok subscription](/agents/inference/grok-subscription/). Those requests do not consume Warp-provided inference usage; other eligible run charges still apply.
 
@@ -311,9 +320,9 @@ For lighter-weight routing through any OpenAI-compatible endpoint (OpenRouter, L
 
 ### What features are available during multi-harness orchestration beta?
 
-For factory runs, selecting [Claude Code](/factories/harnesses/claude-code/) or [Codex](/factories/harnesses/codex/) as a third-party harness requires the Scale or Enterprise plan for Warp Factories. Standalone cloud runs have separate eligibility rules. See [cloud agent harnesses](/factories/harnesses/) for both paths, authentication, and billing.
+For factory runs, selecting [Claude Code](/factories/harnesses/claude-code/), [Codex](/factories/harnesses/codex/), or [Pi](/factories/harnesses/pi/) as a third-party harness requires the Scale or Enterprise plan for Warp Factories. Standalone cloud runs have separate eligibility rules. See [cloud agent harnesses](/factories/harnesses/) for both paths, authentication, and billing.
 
-[Agent Memory](/agents/agent-memory/) is currently in Research Preview. It lets preferences, project knowledge, and learnings from past sessions carry across harnesses and future agent runs. [Contact our sales team](https://www.warp.dev/contact-sales) to request access.
+[Agent Memory](/agents/agent-memory/) is currently in Research Preview on Warp Agent Enterprise plans. It lets preferences, project knowledge, and learnings from past sessions carry across harnesses and future agent runs. [Join the waitlist](https://www.warp.dev/oz/agent-memory#waitlist) to request access.
 
 As these features move out of beta or Research Preview, availability, limits, and pricing may change.
 
@@ -369,7 +378,7 @@ The May 21, 2026 update introduced new seat limits, changed how add-on credits a
 
 #### Are there new seat limits per plan?
 
-The May 21, 2026 update introduced seat limits for Warp Agent plans. See [Warp pricing](https://www.warp.dev/pricing) for current membership limits; those limits do not determine whether a subscription bills per seat. The separate Scale plan for Warp Factories uses a team subscription.
+The May 21, 2026 update introduced seat limits for Warp Agent plans. See [Warp Agent pricing](https://www.warp.dev/pricing?product=warp) for current membership limits; those limits do not determine whether a subscription bills per seat. The separate Scale plan for Warp Factories uses a team subscription.
 
 #### What if my team is already above the new seat limit?
 
@@ -420,3 +429,5 @@ Review these settings in the Warp app:
 * **Explain the shared balance** - New purchases enter the team's shared balance. [Factory runs](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs) cannot use members' included personal allowances.
 * **Confirm the team's payment method** - Usage purchases charge the team's saved payment method, including purchases by members who aren't admins. Review it in the billing portal. See [which card is charged](#which-card-is-charged-when-a-team-member-buys-add-on-credits).
 * **Account for platform usage** - Local runs using customer-supplied inference incur [platform charges](/support-and-community/plans-and-billing/platform-credits/) on eligible plans.
+
+[factory-plans]: /support-and-community/plans-and-billing/plans-pricing-refunds/#warp-factories-plans
