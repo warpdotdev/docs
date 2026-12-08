@@ -12,7 +12,7 @@ A factory definition is a versioned tree of YAML and Markdown files rooted at `f
 
 Each worker file (`workers/<name>/worker.md`) defines a worker's role, execution settings, and shared instructions. A [blueprint](#blueprint) assigns a worker to a stage by its directory name (`stages.<name>.worker`), and supplies that stage's procedure, inputs, outputs, and gates.
 
-For copyable `workers/` definitions, see the [`blueprint` example](#blueprint) and [example factory definition](#example-factory-definition) on this page. For additional complete definitions (both `workers/` and legacy `agents/` layouts) and the CI validation script, see [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples).
+For copyable `workers/` definitions, see the [`blueprint` example](#blueprint) and [example factory definition](#example-factory-definition) on this page. For additional complete `workers/` definitions and the CI validation script, see [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples).
 
 ## Where the definition lives
 
@@ -74,7 +74,7 @@ webhooks/
 
 `self-improvement/agent.md` keeps the filename `agent.md` even in `workers/` trees.
 
-See the [example factory definition](#example-factory-definition) or [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) for a copyable `workers/` setup, or browse legacy `agents/` examples such as [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart).
+See the [example factory definition](#example-factory-definition) or examples such as [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) and [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart) for copyable `workers/` setups.
 
 ### Worker and agent field names
 
