@@ -13,7 +13,7 @@ import VideoEmbed from '@components/VideoEmbed.astro';
 
 Agents don't just write code; with [Computer Use](/agents/capabilities/computer-use/) enabled they can drive a real desktop GUI in an isolated sandbox, record everything they do, and hand you a trimmed, annotated video as concrete proof of the result.
 
-This page explains when to use Computer Use with recordings, how the recording pipeline works, where your recordings end up, what the finished video contains, and how to handle common recording failures.
+Use Computer Use with recordings to capture replayable video of browser or desktop flows, inspect where recordings are stored, and handle common recording failures.
 
 Here's Warp engineer Varoon Kodithala to walk you through it.
 
@@ -31,11 +31,13 @@ You don't need to ask the agent to record explicitly. Prompts like "test this ch
 
 ## How it works
 
-1. **Confirm Computer Use is enabled.** Computer Use is enabled by default for cloud agent runs on Warp's built-in harness, so no setup is needed unless it was turned off for your run. See the [Computer Use](/agents/capabilities/computer-use/#enabling-computer-use) page for how to control it via the Warp app, the {VARS.WARP_AGENT_CLI}, or the {VARS.WARP_AUTOMATION_PLATFORM} API.
+1. **Confirm Computer Use is enabled.** Computer Use is enabled by default for cloud agent runs, including [runs on Claude Code, Codex, or Pi](/agents/capabilities/computer-use/#computer-use-with-third-party-harnesses), so no setup is needed unless it was turned off for your run. See [Enabling Computer Use](/agents/capabilities/computer-use/#enabling-computer-use) for how to control it in the Warp app, the {VARS.WARP_AGENT_CLI}, or the {VARS.WARP_PLATFORM_API}.
 2. **Agent starts recording.** Once Computer Use is active, the agent begins a screen capture inside the sandbox. The recording is gated by your session's Computer Use approval. If you've already approved Computer Use for the run, recording starts automatically without a separate prompt.
 3. **Agent exercises the UI.** The agent takes screenshots, clicks, types, scrolls, and drives the interface. Each successful interaction is tracked: when it started, when it finished, what actions it contained, and where the cursor moved.
 4. **Agent stops and processes.** When the task is complete (or when the recording's configured time or size limit is reached), the agent stops capture. Before upload, the recording is post-processed: idle and thinking gaps are cut, leaving only the windows where real interaction happened, and action overlays are burned in so the video is annotated.
 5. **Artifact is published.** The processed video is uploaded as a run artifact, ready to view wherever the run's artifacts appear.
+
+On a third-party harness, the agent starts and stops each recording without showing Warp's Computer Use approval prompt, and Warp processes and uploads the video the same way when the recording stops.
 
 ## Where to find recordings
 

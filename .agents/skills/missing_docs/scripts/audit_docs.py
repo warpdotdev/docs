@@ -120,6 +120,14 @@ EXTRACTION_FLOORS = {
 # all-settings.mdx.
 CLI_DOCS_DIRS = ("agents/cli", "reference/cli")
 API_DOCS_DIRS = ("factories/api-and-sdk", "reference/api-and-sdk")
+GUI_SLASH_DOCS = (
+    "agents/capabilities/slash-commands.mdx",
+    "agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+)
+CLI_SLASH_DOCS = (
+    "agents/cli/reference.mdx",
+    "agents/cli/input-and-shell-commands.mdx",
+)
 
 
 def _resolve_docs_dir(docs_root: Path, candidates: tuple[str, ...]) -> Path | None:
@@ -1024,10 +1032,106 @@ def parse_openapi_paths(openapi_text: str) -> set[str]:
     every parameterized endpoint look absent from the spec.
     """
     paths = set()
-    for match in re.finditer(r"""(?m)^\s{2}(?:'(/[^']+)'|"(/[^"]+)"|(/[^\s:'"]+)):""", openapi_text):
+    for match in re.finditer(r"""(?m)^\s{2}(?:'(/[^']+)'|"(/[^\"]+)"|(/[^\s:'"]+)):""", openapi_text):
         path = match.group(1) or match.group(2) or match.group(3)
         paths.add(_normalize_path_params(path))
     return paths
+
+
+def parse_openapi_query_params(openapi_text: str) -> dict[str, set[str]]:
+    """Extract {normalized_path: {query_param_names}} from OpenAPI YAML text."""
+    params_by_path: dict[str, set[str]] = {}
+    in_paths = False
+    current_path: str | None = None
+    in_parameters = False
+    param_indent = 0
+    current_name: str | None = None
+    current_in: str | None = None
+
+    def flush() -> None:
+        nonlocal current_name, current_in
+        if current_path and current_name and current_in == "query":
+            params_by_path.setdefault(_normalize_path_params(current_path), set()).add(current_name)
+        current_name = None
+        current_in = None
+
+    for raw_line in openapi_text.splitlines():
+        if not raw_line.strip() or raw_line.lstrip().startswith("#"):
+            continue
+        indent = len(raw_line) - len(raw_line.lstrip(" "))
+        stripped = raw_line.strip()
+        if indent == 0:
+            flush()
+            in_paths = stripped == "paths:"
+            current_path = None
+            in_parameters = False
+            continue
+        if not in_paths:
+            continue
+        if indent == 2 and stripped.endswith(":"):
+            candidate = stripped[:-1].strip("'\"")
+            if candidate.startswith("/"):
+                flush()
+                current_path = candidate
+                in_parameters = False
+            continue
+        if indent == 4 and stripped[:-1].lower() in {"get", "post", "put", "patch", "delete"} and stripped.endswith(":"):
+            flush()
+            in_parameters = False
+            continue
+        if indent == 6 and stripped == "parameters:":
+            flush()
+            in_parameters = True
+            param_indent = indent
+            continue
+        if in_parameters and indent <= param_indent:
+            flush()
+            in_parameters = False
+            continue
+        if in_parameters:
+            if stripped.startswith("- "):
+                flush()
+                stripped = stripped[2:].strip()
+            if stripped.startswith("name:"):
+                current_name = stripped.split(":", 1)[1].strip().strip("'\"")
+            elif stripped.startswith("in:"):
+                current_in = stripped.split(":", 1)[1].strip().strip("'\"")
+    flush()
+    return params_by_path
+
+
+def parse_slash_command_surfaces(warp_repo: Path) -> dict[str, set[str]]:
+    """Map static slash command names to their supported surfaces ({'gui'}, {'cli'}, or both)."""
+    registry_dir = (
+        warp_repo / "app" / "src" / "search" / "slash_command_menu" / "static_commands"
+    )
+    if not registry_dir.exists():
+        return {}
+    surfaces: dict[str, set[str]] = {}
+    for rs_file in sorted(registry_dir.glob("*.rs")):
+        if rs_file.name.endswith("_tests.rs"):
+            continue
+        content = rs_file.read_text(encoding="utf-8", errors="replace")
+        constants = dict(re.findall(
+            r'\bconst\s+([A-Z][A-Z0-9_]*)\s*:\s*&(?:\'static\s+)?str\s*'
+            r'=\s*"(/[a-z0-9][a-z0-9-]*)"\s*;',
+            content,
+        ))
+        for match in re.finditer(r"StaticCommand\s*\{([^}]*)\}", content, re.DOTALL):
+            body = match.group(1)
+            name_m = re.search(r'name:\s*(?:"(/[a-z0-9][a-z0-9-]*)"|([A-Z][A-Z0-9_]*))', body)
+            if not name_m:
+                continue
+            cmd = name_m.group(1) or constants.get(name_m.group(2), "")
+            if not cmd:
+                continue
+            if "GuiAndTui" in body:
+                surfaces[cmd] = {"gui", "cli"}
+            elif "TuiOnly" in body:
+                surfaces[cmd] = {"cli"}
+            else:
+                surfaces[cmd] = {"gui"}
+    return surfaces
 
 # ---------------------------------------------------------------------------
 # Extraction: slash commands (warp client repo)
@@ -1046,8 +1150,17 @@ def parse_slash_commands(warp_repo: Path) -> list[str]:
     for rs_file in sorted(registry_dir.glob("*.rs")):
         if rs_file.name.endswith("_tests.rs"):
             continue
-        for match in re.finditer(r'name:\s*"(/[a-z0-9][a-z0-9-]*)"', rs_file.read_text()):
+        content = rs_file.read_text()
+        constants = dict(re.findall(
+            r'\bconst\s+([A-Z][A-Z0-9_]*)\s*:\s*&(?:\'static\s+)?str\s*'
+            r'=\s*"(/[a-z0-9][a-z0-9-]*)"\s*;',
+            content,
+        ))
+        for match in re.finditer(r'name:\s*"(/[a-z0-9][a-z0-9-]*)"', content):
             names.add(match.group(1))
+        for match in re.finditer(r'\bname:\s*([A-Z][A-Z0-9_]*)\b', content):
+            if match.group(1) in constants:
+                names.add(constants[match.group(1)])
     return sorted(names)
 
 # ---------------------------------------------------------------------------
@@ -1548,8 +1661,6 @@ def audit_api(warp_server: Path, docs_root: Path, surface_map: dict,
     The public docs API reference (docs.warp.dev/api) renders
     developers/agent-api-openapi.yaml, so a route missing from the spec is a
     docs gap. Spec matching is param-name-insensitive ({runId} == {run_id}).
-    Use the warp-server `update-open-api-spec` skill / docs `sync-openapi-spec`
-    skill to fix spec drift rather than hand-editing.
     """
     routes = api_routes if api_routes is not None else parse_public_api_routes(warp_server)
     api_to_doc = surface_map.get("api_to_doc", {})
@@ -1632,13 +1743,65 @@ def audit_api(warp_server: Path, docs_root: Path, surface_map: dict,
                 "severity": "medium",
                 "reason": (
                     f"Public API endpoint '{rel_route_str}' is missing from the "
-                    "OpenAPI spec (developers/agent-api-openapi.yaml) — run the "
-                    "sync-openapi-spec skill, or map it as internal in the "
+                    "OpenAPI spec (developers/agent-api-openapi.yaml) — report "
+                    "publication drift to warp-server's sync_public_openapi_to_docs "
+                    "workflow owner, or map it as internal in the "
                     "surface map"
                 ),
             })
 
+    findings.extend(audit_api_query_parameters(openapi_text, api_docs_dir))
     return findings
+
+
+_ENDPOINT_LINE_RE = re.compile(r"`(?:GET|POST|PUT|PATCH|DELETE)\s+(/[^`\s]+)`")
+_FILTERS_FOR_RE = re.compile(r"\bfilters\s+for\s+([^.\n]+)", re.IGNORECASE)
+_QUERY_PARAM_TOKEN_RE = re.compile(r"\b([a-z][a-z0-9]*(?:_[a-z0-9]+)+)\b")
+
+
+def audit_api_query_parameters(openapi_text: str, api_docs_dir: Path) -> list[dict]:
+    """Flag documented snake_case query filter parameters that are absent from the OpenAPI spec."""
+    if not openapi_text or not api_docs_dir.is_dir():
+        return []
+    params_by_path = parse_openapi_query_params(openapi_text)
+    if not params_by_path:
+        return []
+    findings: list[dict] = []
+    for doc_file in find_markdown_files(api_docs_dir):
+        try:
+            lines = doc_file.read_text(encoding="utf-8").splitlines()
+        except Exception:
+            continue
+        current_path: str | None = None
+        for line_no, raw_line in enumerate(lines, 1):
+            ep_match = _ENDPOINT_LINE_RE.search(raw_line)
+            if ep_match:
+                current_path = _normalize_path_params(ep_match.group(1))
+                continue
+            if not current_path or current_path not in params_by_path:
+                continue
+            unescaped = raw_line.replace("\\_", "_")
+            filter_match = _FILTERS_FOR_RE.search(unescaped)
+            if not filter_match:
+                continue
+            valid_params = params_by_path[current_path]
+            for token_match in _QUERY_PARAM_TOKEN_RE.finditer(filter_match.group(1)):
+                param_name = token_match.group(1)
+                if param_name not in valid_params:
+                    findings.append({
+                        "route": f"GET {current_path}",
+                        "parameter": param_name,
+                        "file": str(doc_file),
+                        "line": line_no,
+                        "severity": "medium",
+                        "reason": (
+                            f"Documented query parameter '{param_name}' for '{current_path}' "
+                            f"is not in developers/agent-api-openapi.yaml "
+                            f"(valid query params: {', '.join(sorted(valid_params))})"
+                        ),
+                    })
+    return findings
+
 
 # ---------------------------------------------------------------------------
 # Audit 4: Slash command coverage
@@ -1650,11 +1813,45 @@ def _slash_mention_re(name: str) -> re.Pattern:
     return re.compile(r"(?<!\w)" + re.escape(name) + r"(?![\w-])")
 
 
+def _load_surface_slash_docs(docs_root: Path) -> tuple[dict[str, str], dict[str, str]]:
+    """Load owning GUI and CLI slash-command reference docs when present."""
+    gui_docs: dict[str, str] = {}
+    cli_docs: dict[str, str] = {}
+    for rel in GUI_SLASH_DOCS:
+        p = docs_root.joinpath(*rel.split("/"))
+        if p.is_file():
+            gui_docs[str(p)] = p.read_text(encoding="utf-8", errors="replace").lower()
+    for rel in CLI_SLASH_DOCS:
+        p = docs_root.joinpath(*rel.split("/"))
+        if p.is_file():
+            cli_docs[str(p)] = p.read_text(encoding="utf-8", errors="replace").lower()
+    return gui_docs, cli_docs
+
+
+def _slash_command_missing_surfaces(
+    name: str,
+    required_surfaces: set[str],
+    gui_docs: dict[str, str],
+    cli_docs: dict[str, str],
+) -> list[str]:
+    pattern = _slash_mention_re(name)
+    missing: list[str] = []
+    if "gui" in required_surfaces:
+        if not any(pattern.search(content) for content in gui_docs.values()):
+            missing.append("GUI")
+    if "cli" in required_surfaces:
+        if not any(pattern.search(content) for content in cli_docs.values()):
+            missing.append("CLI")
+    return missing
+
+
 def audit_slash_commands(warp_repo: Path, docs_root: Path, surface_map: dict,
                          docs_text: dict[str, str],
                          slash_commands: list[str] | None = None) -> list[dict]:
-    """Audit static slash command coverage in docs."""
+    """Audit static slash command coverage in owning GUI and CLI reference docs."""
     names = slash_commands if slash_commands is not None else parse_slash_commands(warp_repo)
+    surfaces_by_cmd = parse_slash_command_surfaces(warp_repo)
+    gui_docs, cli_docs = _load_surface_slash_docs(docs_root)
     slash_to_doc = surface_map.get("slash_to_doc", {})
     repo_root = DOCS_REPO_ROOT[0] or docs_root.parent.parent.parent
 
@@ -1666,15 +1863,19 @@ def audit_slash_commands(warp_repo: Path, docs_root: Path, surface_map: dict,
                 continue
             if resolve_doc_path(doc_path, repo_root) is not None:
                 continue
-        pattern = _slash_mention_re(name)
-        if any(pattern.search(content) for content in docs_text.values()):
+        required_surfaces = surfaces_by_cmd.get(name, {"gui"})
+        missing = _slash_command_missing_surfaces(
+            name, required_surfaces, gui_docs, cli_docs
+        )
+        if not missing:
             continue
         findings.append({
             "command": name,
+            "missing_surfaces": missing,
             "severity": "medium",
             "reason": (
-                f"Slash command '{name}' is not mentioned in any docs page — "
-                "document it (slash-commands page) or map it as internal"
+                f"Slash command '{name}' is not documented in owning "
+                f"{'/'.join(missing)} reference docs — document it or map it as internal"
             ),
         })
     return findings
@@ -2275,8 +2476,8 @@ def diff_snapshots(old: dict, new: dict) -> list[dict]:
 
     _diff_sets(
         findings, old, new, "api_routes", "public API routes",
-        "New public API route '{item}' — add it to the OpenAPI spec "
-        "(sync-openapi-spec skill) or map it as internal",
+        "New public API route '{item}' — report publication drift to warp-server's "
+        "sync_public_openapi_to_docs workflow owner or map it as internal",
         "Public API route '{item}' was removed — verify the OpenAPI spec and "
         "API docs no longer document it",
     )
@@ -2746,15 +2947,18 @@ def compute_accounting(docs_root: Path, surface_map: dict, findings: dict,
     # Slash commands ----------------------------------------------------------
     slash_map = surface_map.get("slash_to_doc", {})
     slash_findings = {f.get("command") for f in findings.get("undocumented_slash_commands", [])}
+    gui_slash_docs, cli_slash_docs = _load_surface_slash_docs(docs_root)
     sb = {"total": len(slash_commands), "mapped": 0, "doc_covered": 0, "finding": 0}
     missing = []
     for name in slash_commands:
         if name in slash_map:
             sb["mapped"] += 1
-        elif any(_slash_mention_re(name).search(t) for t in docs_text.values()):
-            sb["doc_covered"] += 1
         elif name in slash_findings:
             sb["finding"] += 1
+        elif not _slash_command_missing_surfaces(
+            name, {"gui"}, gui_slash_docs, cli_slash_docs
+        ) or any(_slash_mention_re(name).search(t) for t in docs_text.values()):
+            sb["doc_covered"] += 1
         else:
             missing.append(name)
     if missing:

@@ -1,167 +1,206 @@
 ---
-title: Warp credits and billing
+title: Usage and billing
 sidebar:
-  label: "Credits"
+  label: "Usage and billing"
 description: >-
-  How Warp credits work: the AI, compute, and platform credit buckets, what
-  drives credit usage, and how limits and billing apply.
+  Track Warp usage, understand inference, compute, and platform costs, and
+  distinguish accounts billed in dollars from Enterprise contracts using credits.
 ---
 import { VARS } from '@data/vars';
 
-## What are Warp credits?
+Warp usage pays for model calls, hosted compute, and platform services. For Warp Terminal and local agents, open **Settings** > **Billing and usage** in the Warp app. For Warp Factories, open **Settings** > **Billing and usage** in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>.
 
-Warp credits pay for Warp-provided inference, hosted compute, and platform services. An agent run consumes from the credit buckets that apply to where it runs and who provides its inference.
+<span id="what-are-warp-credits" />
 
-Warp meters credits across three types of infrastructure — inference, compute, and platform — each with its own bucket. Credit types and where an agent runs (local or cloud) are independent: each agent run consumes from whichever credit types apply to it.
+## Dollar usage and credits
 
-* **AI credits** cover inference: the LLM call itself. Consumed when Warp pays for the model call through Warp-managed providers.
-* **Compute credits** cover compute: the sandbox an agent runs in. Consumed when an agent run uses Warp-hosted compute. In practice this is cloud agent runs; local agent runs use your own machine and don't consume compute credits. See [compute credits](/support-and-community/plans-and-billing/credits/#compute-credits).
-* **Platform credits** cover Warp's platform layer: run lifecycle, integrations, dashboard, APIs, and observability. Apply to every cloud agent run, plus local agent runs on Business and Enterprise plans that use customer-supplied inference, including BYOK, a [ChatGPT subscription](/agents/inference/chatgpt-subscription/), a custom inference endpoint, or BYOLLM. See [platform credits](/support-and-community/plans-and-billing/platform-credits/).
+Your plan determines the unit Warp uses to charge usage:
 
-All three buckets draw from the same Warp credit pool and [add-on credits](/support-and-community/plans-and-billing/add-on-credits/), so you can manage them as a single balance in the Warp app under **Settings** > **Billing and usage**.
+* **Dollar billing** - Your usage balance is an amount in US dollars. Usage charges draw from that balance.
+* **Credit billing** - Usage is measured and charged in credits. Enterprise contracts that use credits retain their rates and terms.
 
-When Warp provides inference, each interaction consumes **at least one AI credit**, though more complex interactions may use multiple credits. Because of factors such as codebase size, model choice, number of tool calls, and the nature of LLMs, credit usage is **non-deterministic** — two similar prompts can still use a different number of credits.
+Changing the display unit doesn't change your billing terms or charges. If you're unsure which unit your account bills in, check your billing terms or contact [billing@warp.dev](mailto:billing@warp.dev).
 
-:::note
-For a general breakdown of what factors contribute to how many credits are consumed, see [How are Warp credits calculated?](/support-and-community/plans-and-billing/credits/#how-are-warp-credits-calculated)
-:::
+Usage has three charge components:
 
-There's no exact formula for predicting usage. Experiment with different prompts and models and track how many credits they consume.
+* **Inference** - Model calls provided by Warp. If you use your own [API key](/agents/inference/bring-your-own-api-key/) or [inference endpoint](/agents/inference/custom-inference-endpoint/), your provider bills that inference separately.
+* **Compute** - The sandbox used by an agent on Warp-hosted compute. Local runs and self-hosted compute don't incur this charge.
+* **Platform** - Billable agent time for cloud runs and eligible local runs using customer-supplied inference. See [platform usage](/support-and-community/plans-and-billing/platform-credits/#when-platform-charges-apply) for product-specific eligibility and metering.
 
-### Tracking your credit usage
+For paid self-serve plans billed in dollars, Warp-provided inference is priced at public API rates. Compute and platform charges are separate. Enterprise terms follow your contract.
 
-In an agent conversation, a **turn** represents a single exchange (a response from the LLM). To see how many credits a turn consumed, hover over the **credit count chip** at the bottom of the agent's response:
+A credit is a usage unit, not a token or a fixed number of prompts.
 
-<figure style={{ maxWidth: "563px" }}>
-![The conversation usage footer shows how many credits a conversation has consumed, and breaks down the usage by credits, tool calls, context window, files changed, diffs applied, and more.](../../../../assets/support-and-community/inline-credit-usage-footer.png)
-<figcaption>Conversation usage footer.</figcaption>
-</figure>
+<span id="tracking-your-credit-usage" />
 
-:::note
-You can view your total credit usage, along with other billing details, in **Settings** > **Billing and usage**.
-:::
+## Tracking usage
 
-### Credit limits and billing
+* **Account usage** - Check your balance and reset date in **Settings** > **Billing and usage**.
+* **Turn usage** - Expand the usage amount below an agent response. Where detailed usage is available, expand a model to see input, output, cache-read, and cache-write tokens, plus web searches and their costs.
+* **Conversation usage** - Open the conversation's usage summary to see its total. **View account usage** opens Billing and usage.
 
-* **Seat-level allocation**: On team plans, credit limits apply per seat — each team member has their own allowance. Individual users (not on a team) also have their own credit allocation.
-* **Cloud agents and integrations**: Individual users can run cloud agents via the CLI and API, drawing from their Warp credits. Slack and Linear integrations require team membership.
-* **Credit limits by plan**: The Free plan doesn't include bundled AI usage for the Warp Agent. To use the Warp Agent, [upgrade to a paid plan](https://www.warp.dev/pricing), buy [add-on credits](/support-and-community/plans-and-billing/add-on-credits/) without subscribing, or bring your own inference with [Bring Your Own API Key (BYOK)](/agents/inference/bring-your-own-api-key/), a [ChatGPT subscription](/agents/inference/chatgpt-subscription/), a [custom inference endpoint](/agents/inference/custom-inference-endpoint/), or a [SuperGrok or X Premium subscription](/agents/inference/grok-subscription/). On paid plans, once you reach your monthly credit limit you can continue using AI with usage-based billing via [add-on credits](/support-and-community/plans-and-billing/add-on-credits/).
+The CLI has its own [usage display](/agents/cli/models-and-usage/#usage-and-cost).
 
-### Other features that use credits
+### Who can see team usage
 
-In addition to direct agent conversations, the following features also consume credits:
+Usage visibility depends on your plan family and role:
 
-* [Generate](/agents/local-agents/generate/) helps you look up commands and suggestions as you type. As you refine your input, multiple credits may be used before you select a final suggestion.
-* [AI Autofill in Workflows](/knowledge-and-collaboration/warp-drive/workflows/#ai-autofill) counts as a credit each time it is run.
+* **Warp Agent plans**
+  * **Free** - Individual usage only.
+  * **Build and Max** - Admins can view aggregate team usage.
+  * **Business** - Admins can view per-user and aggregate team usage.
+  * **Enterprise** - Admins get advanced per-user reporting with usage
+    breakdowns by usage type and harness (including AI, compute, and platform
+    costs), plus access to the Enterprise Analytics API.
+* **Warp Factories plans**
+  * **Start** - Team usage metrics are not included. Members see their own
+    usage.
+  * **Scale** - Non-admin members see their own usage. Team admins see
+    per-user team usage totals with unlimited history, scoped to the
+    [team or workspace they administer](/factories/teams-and-admin-controls/#team-roles-and-factory-access).
+  * **Enterprise** - Adds advanced per-user and cost-type breakdowns,
+    including workspace platform usage, plus the Enterprise Analytics API.
+    See [Enterprise billing](/enterprise/support-and-resources/billing/) for
+    contract-specific controls.
 
-:::tip
-Regular shell commands in Warp do not consume or count towards credits.
-:::
+### Charges and estimates
 
-## How are Warp credits calculated?
+Recorded dollar totals represent Warp usage charges, not the total price of your subscription or usage purchases. Older usage can have estimated costs, credit-only details, or no breakdown. An unavailable amount does not mean the run was free. Bills from your own inference provider are not fully represented in Warp's totals.
 
-A **credit** in Warp is a unit of work representing the total processing required to complete an interaction with an agent. It is **not** the same as "one user message" — instead, it scales with the number of tokens processed during the interaction.
+<span id="credit-limits-and-billing" />
 
-In short: **the more tokens used, the more credits consumed**.
+## Included and purchased usage
 
-Several factors influence how many credits are counted for a single interaction:
+<span id="warp-terminal-and-local-agents" />
 
-### 1. The LLM model used
+<span id="warp-terminal" />
 
-Smaller, faster models consume fewer credits than larger reasoning models. The largest frontier reasoning models (the latest Claude Opus models, for example) consume the most tokens and credits per interaction. Credit usage generally tracks the model's API pricing.
+### Warp Agent plans
 
-:::note
-**Tip**: If your task doesn't require deep reasoning, planning, or multi-step problem solving, choose a more lightweight model to reduce credit usage.
-:::
+The Build, Max, and Business plans allocate included usage per seat. Included usage resets monthly, including on annual subscriptions, and does not roll over. Check **Settings** > **Billing and usage** in the Warp app for your allowance rather than assuming it matches a new subscription.
 
-### 2. Tool calls triggered by the agent
+After a member's allowance runs out, eligible runs draw from purchased usage. The Free plan supports [usage purchases](/support-and-community/plans-and-billing/add-on-credits/#warp-terminal-and-local-agents) without subscribing, or [personal inference](/agents/inference/bring-your-own-api-key/).
 
-Agents in Warp make a variety of tool calls, including:
+### Warp Factories
 
-* Searching for files (grep)
-* Retrieving and reading files
-* Making and applying code diffs
-* Gathering web or documentation context
-* Running other utilities
+The Scale plan for Warp Factories includes a shared monthly allowance that does not roll over. The Start plan for Warp Factories uses purchased usage without a subscription. Factory runs require shared team or workspace funding, not a member's included personal allowance.
 
-Some prompts require only a couple of tool calls, while others may trigger many — especially if the agent needs to explore your development environment, navigate a large codebase, or apply complex changes. **More tool calls = more credits**.
+In the {VARS.FACTORY_WEB_APP}, open **Settings** > **Billing and usage** to check shared balances. After shared included usage runs out, factory runs use eligible purchased usage. See [funding factory runs](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs) for covered charges, exhaustion behavior, and Enterprise contract terms.
 
-### 3. Task complexity and number of steps
+### Purchased balances and contract pools
 
-Some tasks are straightforward and may require only a single quick response, without much thinking or reasoning. Others can involve multiple stages—such as planning, generating intermediate outputs, verifying results, applying changes, and self-correcting—each of which can add to the credits count.
+Purchased usage rolls over until its expiration and is shared across the team. Eligible shared purchases are spent before member-specific purchases usable on the same team. Dedicated cloud allowances can be used before the general balance. Enterprise pool sizes and allocation rules follow your contract.
 
-:::note
-**Tip**: Keep tasks that you give to the agent well-scoped, work incrementally, and break large changes into smaller, contained steps.
-:::
+<span id="other-features-that-use-credits" />
 
-### 4. Amount of context passed to the model
+## Other metered features
 
-Prompts that include large amounts of context (such as [attached blocks](/agents/local-agents/agent-context/blocks-as-context/), long user query messages, etc.) or file attachments like [images](/agents/local-agents/agent-context/images-as-context/) may also increase the number of credits used due to increased token consumption.
+[Generate](/agents/local-agents/generate/) and [AI Autofill in Workflows](/knowledge-and-collaboration/warp-drive/workflows/#ai-autofill) also use inference. Regular shell commands and non-AI terminal features do not consume agent usage.
 
-:::note
-**Tip**: When sharing logs, code, or other large pieces of content, attach only the most relevant portions instead of full outputs.
-:::
+<span id="how-are-warp-credits-calculated" />
+<span id="1-the-llm-model-used" />
+<span id="2-tool-calls-triggered-by-the-agent" />
+<span id="3-task-complexity-and-number-of-steps" />
+<span id="4-amount-of-context-passed-to-the-model" />
+<span id="5-prompt-caching-hits-and-misses" />
 
-### 5. Prompt caching (hits and misses)
+## How usage is calculated
 
-Many model prompts include repeated content, like system instructions:
+Inference cost depends on the model's rates and the work required to complete your request:
 
-* **Cache hits**: if the model provider can match a prefix or a part of the prompt from a past request, it can reuse results from the cache, reducing both tokens consumed and latency.
-* **Cache misses**: if no match is found, the full prompt may be processed again, which can increase credit consumption.
+* **Model choice** - Models have different input, output, and cache prices. A lower-cost model can reduce spending without reducing the number of tokens.
+* **Input and output** - Your prompt, conversation history, attached context, and generated response contribute to token usage.
+* **Caching** - Cached input can cost less than new input. Cache-read and cache-write tokens are reported separately.
+* **Task complexity** - A task can require several model calls, including calls made while using tools or summarizing a long conversation.
+* **Provider tools** - Features such as web search can add charges beyond token costs.
 
-Because cache results depend on model provider behavior and timing, two similar prompts may still have different credit counts, depending on when you run the commands.
+Two similar prompts can use different amounts. Use the reported breakdown to compare tasks rather than treating a prompt as a fixed-price unit. See [using tokens efficiently](/guides/configuration/how-to-use-tokens-efficiently-with-ai-coding-agents/) for ways to reduce usage.
 
-:::note
-**Tip**: Work in a continuous session when possible to improve cache hit rates.
-:::
+<span id="compute-credits" />
+<span id="eligible-for-compute-credits" />
+<span id="not-eligible-for-compute-credits" />
 
-These are the most common factors affecting credit usage, though there are others. Understanding them can help you manage your credits more efficiently and get the most from your plan.
+## Compute usage
 
-## Compute credits
+Cloud runs on Warp-hosted compute incur compute charges, whether started from the Warp app, an integration, the CLI, or the {VARS.WARP_PLATFORM_API}. Compute cost is the sandbox's rate multiplied by its metered lifetime, not its CPU utilization or billable agent hours.
 
-Compute credits cover Warp-hosted compute consumed by an agent run. Cloud agent runs on Warp-hosted workers consume them; local agent runs don't, since they run on your own machine.
+Local runs, CI jobs on your own runners, and [self-hosted workers](/factories/self-hosting/) do not incur Warp-hosted compute charges. Platform charges can still apply.
 
-Compute credits are sometimes called **cloud agent credits**, since only cloud agent runs consume them. Both names refer to the same bucket.
+<span id="hosted-compute-rates" />
 
-### Eligible for compute credits
+### Hosted compute pricing and examples
 
-The following scenarios use compute credits:
+The Start and Scale plans for Warp Factories use passthrough pricing for Warp-hosted compute. Inference and platform usage are billed separately. See [Warp pricing](https://www.warp.dev/pricing) for current plan rates.
 
-* **First-party integrations** - Running agents through Warp's integrations (Slack, Linear, GitHub, and others)
-* **Cloud agent runs** - Using `oz agent run-cloud` via the CLI
-* **{VARS.WARP_PLATFORM_API}** - Running agents through Warp's API
-* **Cloud Mode** - Running an agent from Cloud Mode in the Warp app
+Compute rates depend on the runner and hosting configuration. The US-dollar examples below illustrate configured rates for common shapes, not a universal quote for every hosted runner or provider. If your runner's rate is not available, confirm it with [billing@warp.dev](mailto:billing@warp.dev) before estimating spend. Enterprise margins, discounts, and credit conversions follow your contract.
 
-### Not eligible for compute credits
+Match the operating system, architecture, and shape to your [runner configuration](/factories/runners/). Available shapes and defaults depend on your plan. [Usage purchase premiums](/support-and-community/plans-and-billing/add-on-credits/#purchasing-usage) affect the amount paid to buy usage, not the compute rate.
 
-* **Local agent runs** - Using `oz agent run` on your local machine
-* **Self-hosted compute** - Using `oz agent run` on GitHub Actions, CI/CD pipelines, or other self-hosted infrastructure
-* **Self-hosted workers** - Cloud agent runs on your own infrastructure through Enterprise self-hosted workers. These runs still use platform credits.
+#### Linux and Windows
 
-## Platform credits
+In these examples, Linux x86-64 and aarch64 use the same rate. Windows x86-64 costs twice the Linux rate for the same shape.
 
-Platform credits are billed by the agent hour, the time an agent spends working on a task. They cover Warp's platform layer (run lifecycle, integrations, dashboard, APIs, and observability) and apply to every cloud agent run, plus local agent runs on Business and Enterprise plans that use customer-supplied inference.
+To calculate these example per-minute rates, take the greater of the vCPU count and half the memory in GB. Multiply by $0.0015 for Linux or $0.003 for Windows. At those rates, 4 vCPUs with 16 GB costs $0.012 per minute on Linux.
 
-### Eligible for platform credits
+Example shapes:
 
-Platform credits are used in the following scenarios:
+| vCPUs | Memory | Linux per minute | Linux per hour | Windows per minute | Windows per hour |
+| --- | --- | --- | --- | --- | --- |
+| 2 | 4 GB | $0.003 | $0.18 | $0.006 | $0.36 |
+| 4 | 8 GB | $0.006 | $0.36 | $0.012 | $0.72 |
+| 8 | 16 GB | $0.012 | $0.72 | $0.024 | $1.44 |
+| 16 | 32 GB | $0.024 | $1.44 | $0.048 | $2.88 |
 
-* **Cloud agents on any plan** use platform credits for every cloud agent run, whichever harness, inference source, or compute source it uses.
-* **Local agents on Business or Enterprise with customer-supplied inference** use platform credits when the local agent run uses [Bring Your Own API Key (BYOK)](/agents/inference/bring-your-own-api-key/), a [ChatGPT subscription](/agents/inference/chatgpt-subscription/), a [custom inference endpoint](/agents/inference/custom-inference-endpoint/), or [BYOLLM](/enterprise/enterprise-features/bring-your-own-llm/).
+#### macOS
 
-### Not eligible for platform credits
+These macOS examples use Apple Silicon with a fixed rate for each listed shape:
 
-The following scenarios do **not** use platform credits:
+| vCPUs | Memory | Per minute | Per hour |
+| --- | --- | --- | --- |
+| 4 | 7 GB | $0.075 | $4.50 |
+| 6 | 14 GB | $0.09 | $5.40 |
+| 8 | 14 GB | $0.135 | $8.10 |
+| 12 | 28 GB | $0.18 | $10.80 |
+| 12 | 56 GB | $0.27 | $16.20 |
 
-* **Local agents on Free, Build, or Max plans** don't use platform credits, whichever inference source they use.
-* **Local agents on Business or Enterprise using Warp-managed inference** don't use platform credits because Warp is already paying for the model call through AI credits.
-* **Regular terminal usage** doesn't use platform credits. Shell commands and non-AI Warp features don't consume credits.
-* **Third-party agent CLIs run directly** don't use platform credits when you run `claude`, `codex`, or another agent CLI outside of Warp.
+### Compute metering
 
-For a full breakdown of how platform credits work, see [platform credits](/support-and-community/plans-and-billing/platform-credits/).
+For a newly created sandbox, compute is metered from creation to destruction. This includes setup, command execution, and idle time while the sandbox remains running. If a run receives a prewarmed sandbox, that run's metering starts when the sandbox is assigned to it.
+
+Elapsed time is charged proportionally, including partial minutes; it isn't rounded up to whole minutes or hours. Compute can continue after the agent stops responding if the sandbox stays available. Compute charges are recorded when the sandbox is finalized.
+
+<span id="platform-credits" />
+<span id="eligible-for-platform-credits" />
+<span id="not-eligible-for-platform-credits" />
+
+## Platform usage
+
+Cloud runs, including factory runs and third-party harnesses, incur platform usage for billable agent time. For Warp Terminal and local agents, Business and Enterprise plans also incur platform charges when local runs use customer-supplied inference. The same local-run rule applies to work billed under a team's Scale plan for Warp Factories. See [product-specific platform billing](/support-and-community/plans-and-billing/platform-credits/#when-platform-charges-apply) for other billing contexts and Enterprise contract terms.
+
+See [platform usage](/support-and-community/plans-and-billing/platform-credits/) for billable time, exceptions, and the distinction between agent hours and run time.
+
+### Example cloud run
+
+For a dollar-billed Warp Agent run, suppose a 4 vCPU / 8 GB Linux sandbox exists for 10 minutes, with 6 billable agent minutes and $0.40 of Warp-provided inference. Using illustrative rates of $0.006 per compute minute and $3 per agent hour:
+
+* **Compute** - 10 minutes × $0.006 = $0.06.
+* **Platform** - 6 minutes × $0.05 = $0.30.
+* **Inference** - $0.40.
+
+At those example rates, the run consumes $0.76 from the eligible usage balance. Use the actual compute and platform rates for your configuration when estimating your own run. Subscription payments, usage purchase premiums, and bills from your own inference provider are separate.
 
 ## Cloud agent runs on team plans
 
-Cloud agent runs that aren't initiated by a specific team member — for example, scheduled runs or runs triggered through an agent API key — follow plan-specific billing rules. On self-serve plans (Build, Max, Business), these runs are billed to the team owner: the owner's plan-included credits first, then the team's shared add-on credit pool. With auto-reload off, the request is blocked when both are depleted (insufficient credits error). With auto-reload on, usage can trigger a reload into the team's shared pool subject to the team-wide spend cap. On Enterprise plans, these runs draw from the team-scoped credit pool per your contract.
+For factory runs, see [shared funding requirements](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs). The following rules apply to standalone cloud runs.
 
-For the full waterfall, see [How are cloud agent runs on team plans billed when no individual user triggered them?](/support-and-community/plans-and-billing/pricing-faqs/#how-are-cloud-agent-runs-on-team-plans-billed-when-no-individual-user-triggered-them) in the Pricing FAQs.
+Agent API key runs follow the [team billing rules for cloud runs](/platform/team-access-billing-and-identity/#billing-for-cloud-agent-runs).
+
+By default, user-created schedules use the creator's eligible included and purchased usage. A schedule configured to run as a cloud agent uses shared team usage instead. Enterprise pools and charges follow your contract.
+
+If no usable balance remains, a run can fail with an [insufficient credits](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/) error.
+
+## Related pages
+
+* [Plans, pricing, and refunds](/support-and-community/plans-and-billing/plans-pricing-refunds/) - Allowances, existing balances, and refund policies
+* [Purchasing additional usage](/support-and-community/plans-and-billing/add-on-credits/) - One-time purchases, auto-reload, and team limits
+* [Platform usage](/support-and-community/plans-and-billing/platform-credits/) - Agent-hour billing and eligibility

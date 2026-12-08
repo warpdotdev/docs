@@ -57,7 +57,9 @@ There is a known issue that can occur that causes online features to break ([Age
 
 ### English-only UI
 
-Nov 2021: We have added character support for Chinese, Korean, and Japanese, but our UI currently only supports English.
+Warp's interface is English-only. There is no language or locale setting in **Settings**, and no supported workaround to switch the UI to another language.
+
+The terminal can display Chinese, Korean, and Japanese characters in command output and editor text. For localization requests and status, see open [GitHub issues about language support](https://github.com/warpdotdev/Warp/issues?q=is%3Aissue+is%3Aopen+language+OR+i18n+OR+locale).
 
 ### Abnormal rendering of Chinese characters
 
@@ -214,7 +216,7 @@ The following non-exhaustive list of plugins, prompts, or tools can cause potent
     On macOS, you may be [denied permission to SSH](https://github.com/warpdotdev/Warp/issues/5550) from Warp into other devices in your local network and see an error like: `ssh: connect to host <host_name> port 22: Undefined error: 0`.\
     To resolve this issue, go to  > **System Settings** > **Privacy & Security** > **Local Network** and add Warp.
 
-    <figure>
+    <figure style={{ maxWidth: "736px" }}>
     ![macOS SSH permission error](../../../../assets/support-and-community/mac-ssh-permission.png)
     <figcaption>An SSH permission error on macOS.</figcaption>
     </figure>
@@ -223,7 +225,7 @@ The following non-exhaustive list of plugins, prompts, or tools can cause potent
 
     On macOS, you may see an `Operation not permitted` error when trying to run commands in directories that have already been granted macOS permissions (Documents, Downloads, Desktop, etc). The best workaround at this time is to [apply any pending updates](/support-and-community/troubleshooting-and-support/updating-warp/) so that the new Warp binary has the correct permissions. We are tracking this issue in [GitHub issue #3009](https://github.com/warpdotdev/Warp/issues/3009).
 
-    <figure>
+    <figure style={{ maxWidth: "563px" }}>
     ![Permission error on macOS](../../../../assets/support-and-community/permission-error-macos.png)
     <figcaption>A file permission error dialog on macOS.</figcaption>
     </figure>
@@ -277,7 +279,7 @@ The following non-exhaustive list of plugins, prompts, or tools can cause potent
     * System
       * Installing or Updating [Xorg](https://www.x.org/wiki/) / [Wayland](https://wayland.freedesktop.org/): `sudo apt install xserver-xorg` / `sudo apt install wayland`
       * Installing [Hack font](https://sourcefoundry.org/hack/) on WSL and VMs: `sudo apt install fonts-hack`
-      * Install [WSL utilities](https://github.com/wslutilities/wslu): `sudo apt install wslu`
+      * Install [WSL utilities](https://wslu.wedotstud.io/): `sudo apt install wslu`
       * Install Mesa utilities: `sudo apt install mesa-utils`
       * Install Mesa Vulkan drivers: `sudo apt install mesa-vulkan-drivers`
       * If unable to use the file picker: `sudo apt install xdg-desktop-portal xdg-desktop-portal-gtk zenity`

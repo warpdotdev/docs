@@ -35,11 +35,11 @@ EXCLUDED_DIRS = {"_book", "node_modules", ".docs"}
 # Feature names that are correctly Title Case (exceptions to sentence-case rule)
 PROPER_FEATURE_NAMES = {
     "Admin Panel", "Agent Management Panel", "Agent Mode", "Agent Profiles",
-    "Cloud Agents",
+    "Cloud Agents", "Warp Terminal", "Warp Agent",
     "Codebase Context", "Code Review", "Command Palette", "Global Rules",
     "Oz CLI", "Oz Platform", "Project Rules",
     "Slash Commands", "Warp Drive",
-    "Warp Platform", "Automation Platform", "Warp Factories", "Factory MCP",
+    "Warp Platform", "Automation Platform", "Warp Factories", "Factory Blueprints", "Factory MCP", "Factory Workers",
     "Computer Use", "Full Terminal Use", "Zero Data Retention", "Single Sign-On",
     "Blocks", "Block", "Tab Configs", "Tab Config",
     "Launch Configuration", "Launch Configurations",
@@ -51,6 +51,9 @@ PROPER_FEATURE_NAMES = {
     "Bitbucket Data Center", "Workload Identity Pool and Provider",
     "Workload Identity Federation", "Direct backend",
     "Homebrew", "Linuxbrew",
+    "Gemini Enterprise", "Google Cloud Private Service Connect",
+    "Azure Private Link", "Model Context Protocol", "Microsoft Teams",
+    "Claude Pro",
 }
 
 # Standalone proper nouns that must keep their capital even mid-sentence.
@@ -58,11 +61,30 @@ PROPER_FEATURE_NAMES = {
 # that set only protects a word when the full multi-word name appears as an
 # exact sequence (e.g. "Warp Drive"), which leaves a bare "Warp" unprotected
 # and vulnerable to being sentence-cased like any other Title Case word.
-STANDALONE_PROPER_NOUNS = {"Warp"}
+STANDALONE_PROPER_NOUNS = {
+    "Warp",
+    "Slack", "Linear", "Docker", "Playwright", "ChatGPT", "Markdown", "Finder",
+}
+
+# Keyboard key names required in backticks per AGENTS.md -> Keys and shortcuts.
+KEYBOARD_KEY_NAMES = {
+    "Enter", "Return", "Esc", "Escape", "Tab", "Space", "Backspace", "Delete",
+    "Shift", "Ctrl", "Cmd", "Alt", "Option", "Up", "Down", "Left", "Right",
+    "Home", "End", "PageUp", "PageDown",
+    *(f"F{n}" for n in range(1, 13)),
+}
+KEYBOARD_SYMBOLS = set("⌘⌥⇧⌃↑↓←→↩")
+FILENAME_OR_EXT_RE = re.compile(r"^(?:\.[A-Za-z0-9_]+|[A-Za-z0-9_.-]+\.[a-z0-9]{1,8})$")
+CODE_AFTER_BACKTICK_RE = re.compile(
+    r"^\s+(?:field|key|property|header|parameter|param|column|variable|file|command|value|flag|endpoint|object|array|response)\b",
+    re.IGNORECASE,
+)
+
+# Files whose headers are generated third-party text rather than hand-authored docs.
+HEADER_CASE_EXCLUDED_FILES = {"open-source-licenses.mdx"}
 
 # Terminology: wrong → right (case-sensitive checks)
 PRODUCT_CASING = {
-    "Warp Terminal": ("Warp", "Use 'Warp' unless specifically distinguishing from Oz"),
     "Cloud Agent Credits": ("cloud agent credits", "Use lowercase 'cloud agent credits' (host-context) or 'compute credits' (bucket-context); capitalize first letter only at start of a sentence/bullet"),
     "Platform Credits": ("platform credits", "Use lowercase 'platform credits'; capitalize first letter only at start of a sentence/bullet/heading"),
     "agent mode": ("Agent Mode", "Capitalize as a feature name"),
@@ -132,7 +154,7 @@ RENAME_TRANSITION_MARKERS: Tuple[str, ...] = (
     "Oz is now",
     "was called Oz",
     "renamed from Oz",
-    # Explains why "Oz" still appears in commands and URLs before 10/6.
+    # Explains why legacy names remain in commands and URLs.
     "the Oz name",
 )
 
@@ -213,6 +235,48 @@ OZ_TERMS_TO_AVOID = [
     (r"\bOz agents?\b", "Use 'agent(s)' or 'Warp Agent(s)' depending on context"),
     (r"\b[Aa]mbient [Aa]gents?\b", "Use 'cloud agent(s)' — 'ambient' is no longer a product term"),
 ]
+
+# Singular possessive references to the Warp Agent ("Warp's Agent",
+# "Warp's agent", "Warp's own agent") should use "the Warp Agent".
+# Allows a single line wrap (e.g. folded YAML or wrapped prose) without
+# bridging across blank lines or Markdown block markers.
+_SINGLE_WRAP_WS = r"(?:[ \t]+|[ \t]*\n[ \t]*)"
+WARP_AGENT_POSSESSIVE_RE = re.compile(
+    rf"\bWarp['\u2019]s(?:{_SINGLE_WRAP_WS}own)?{_SINGLE_WRAP_WS}agent\b",
+    re.IGNORECASE,
+)
+_WARP_AGENT_NEXT_WORD_RE = re.compile(rf"{_SINGLE_WRAP_WS}([A-Za-z]+)")
+# When followed by one of these words, "agent" modifies a feature or noun
+# (e.g. "Warp's Agent Mode", "Warp's Agent Management Panel", "Warp's agent
+# observability") rather than naming the Warp Agent itself.
+WARP_AGENT_MODIFIER_NEXT_WORDS = {
+    "capabilities",
+    "cli",
+    "context",
+    "conversation",
+    "conversations",
+    "dashboard",
+    "experience",
+    "feature",
+    "features",
+    "input",
+    "interface",
+    "management",
+    "memory",
+    "mode",
+    "notification",
+    "notifications",
+    "observability",
+    "panel",
+    "platform",
+    "profile",
+    "profiles",
+    "session",
+    "sessions",
+    "settings",
+    "workflow",
+    "workflows",
+}
 
 # Tone: AI-generated-sounding words from AGENTS.md → Voice & tone → "Words to
 # avoid". Report-only (never auto-fixed): every hit needs a human rewrite that
@@ -371,6 +435,11 @@ COMMON_BOLD_WORDS = {
     "Configuration", "Preferences", "References", "Visibility",
     "Execution", "Task", "Steer", "Templates", "Knowledge",
     "Docker", "Sentry", "Puppeteer",  # Third-party tools commonly mentioned
+    # Shipped Warp UI surfaces, controls, and dashboard metric labels
+    "Home", "Workers", "New Team", "Team Discovery", "Help improve Warp",
+    "Enabled GitHub Orgs", "Code Review panel", "Conversations Menu",
+    "Cost per PR", "Autonomy", "Other…", "Embed",
+    "Accepted", "Duplicate", "View Warp Logs",
 }
 
 
@@ -451,13 +520,19 @@ def check_frontmatter(content: str, filepath: str) -> List[Issue]:
     return issues
 
 
-def _strip_markdown_formatting(text: str) -> str:
-    """Remove lightweight Markdown/HTML formatting from link text."""
-    text = re.sub(r"`([^`]*)`", r"\1", text)
+def _strip_markdown_emphasis(text: str) -> str:
+    """Remove bold/italic delimiters without removing wrapped prose newlines."""
     text = re.sub(r"\*\*([^*]*)\*\*", r"\1", text)
     text = re.sub(r"__([^_]*)__", r"\1", text)
     text = re.sub(r"\*([^*]*)\*", r"\1", text)
     text = re.sub(r"_([^_]*)_", r"\1", text)
+    return text
+
+
+def _strip_markdown_formatting(text: str) -> str:
+    """Remove lightweight Markdown/HTML formatting from link text."""
+    text = re.sub(r"`([^`]*)`", r"\1", text)
+    text = _strip_markdown_emphasis(text)
     text = re.sub(r"<[^>]+>", "", text)
     return text
 
@@ -599,8 +674,23 @@ def check_ui_element_backticks(lines: List[str], filepath: str) -> List[Issue]:
     for i, line in enumerate(lines, 1):
         for m in pattern.finditer(line):
             backtick_text = m.group(1)
-            # Skip things that look like code (paths, flags, CamelCase identifiers)
+            # Skip things that look like code (paths, flags, env vars, snake_case)
             if "/" in backtick_text or backtick_text.startswith("-") or backtick_text.startswith("$"):
+                continue
+            if "_" in backtick_text:
+                continue
+            # Skip keyboard keys and shortcuts (AGENTS.md requires backticks)
+            if (
+                backtick_text in KEYBOARD_KEY_NAMES
+                or "+" in backtick_text
+                or any(ch in KEYBOARD_SYMBOLS for ch in backtick_text)
+            ):
+                continue
+            # Skip file extensions (.dmg, .command) and filenames (settings.toml)
+            if FILENAME_OR_EXT_RE.match(backtick_text):
+                continue
+            # Skip API/JSON/config identifiers explicitly followed by a code noun
+            if CODE_AFTER_BACKTICK_RE.match(line[m.end():]):
                 continue
             issues.append(Issue(
                 filepath, i, "ui-backtick",
@@ -655,8 +745,9 @@ def _to_sentence_case(text: str) -> str:
         if not clean or clean in skip_words or len(clean) <= 1:
             result.append(w)
             continue
-        # Preserve standalone proper nouns (e.g. "Warp") regardless of position.
-        if clean in STANDALONE_PROPER_NOUNS:
+        # Preserve standalone proper nouns (e.g. "Warp", "Warp-managed") regardless of position.
+        leading_hyphen_part = re.sub(r"[^a-zA-Z]", "", w.split("-")[0])
+        if clean in STANDALONE_PROPER_NOUNS or leading_hyphen_part in STANDALONE_PROPER_NOUNS:
             result.append(w)
             continue
         # Preserve all-caps words (acronyms not in skip_words)
@@ -670,6 +761,8 @@ def _to_sentence_case(text: str) -> str:
 
 def check_header_case(lines: List[str], filepath: str) -> List[Issue]:
     """Detect Title Case in H2-H4 headers (should be sentence case)."""
+    if Path(filepath).name in HEADER_CASE_EXCLUDED_FILES:
+        return []
     issues = []
     header_pattern = re.compile(r"^(#{2,4})\s+(.+)$")
     for i, line in enumerate(lines, 1):
@@ -693,6 +786,9 @@ def check_header_case(lines: List[str], filepath: str) -> List[Issue]:
                 continue
             clean = re.sub(r"[^a-zA-Z]", "", w)
             if not clean or clean in skip_words or len(clean) <= 2:
+                continue
+            leading_hyphen_part = re.sub(r"[^a-zA-Z]", "", w.split("-")[0])
+            if clean in STANDALONE_PROPER_NOUNS or leading_hyphen_part in STANDALONE_PROPER_NOUNS:
                 continue
             # Check if it's part of a known feature name
             is_feature_name = any(clean in fn for fn in PROPER_FEATURE_NAMES)
@@ -1022,6 +1118,56 @@ def check_oz_terms(lines: List[str], filepath: str) -> List[Issue]:
     return issues
 
 
+def check_warp_agent_phrasing(lines: List[str], filepath: str) -> List[Issue]:
+    """Flag singular possessive 'Warp's Agent' / 'Warp's agent' / 'Warp's own agent'.
+
+    Matches across contiguous wrapped prose and folded frontmatter lines while
+    preserving original line numbers and block boundaries. Tracks fenced code
+    blocks by fence character and opening length (backticks and tildes), and
+    skips inline code, Markdown link/image destinations, changelogs, and
+    possessive modifiers of other nouns or feature names. Normalizes bold and
+    italic emphasis and exempts hyphenated modifiers such as "agent-based".
+    """
+    if "changelog" in Path(filepath).parts:
+        return []
+    masked: List[str] = []
+    fence: Optional[str] = None
+    for line in lines:
+        stripped = line.strip()
+        marker = re.match(r"^(`{3,}|~{3,})", stripped)
+        if marker:
+            value = marker.group(1)
+            if fence is None:
+                fence = value
+            elif value[0] == fence[0] and len(value) >= len(fence) and stripped == value:
+                fence = None
+            masked.append("")
+            continue
+        if fence is not None or stripped == "---":
+            masked.append("")
+            continue
+        masked.append(_strip_inline_code(_strip_markdown_destinations(line)))
+
+    content = _strip_markdown_emphasis("\n".join(masked))
+    issues = []
+    for m in WARP_AGENT_POSSESSIVE_RE.finditer(content):
+        # A hyphen joined to a word forms a modifier, not the singular name.
+        # Include Unicode hyphen/non-breaking hyphen, but not sentence dashes.
+        if re.match(r"[-\u2010\u2011][A-Za-z]", content[m.end():]):
+            continue
+        next_word_match = _WARP_AGENT_NEXT_WORD_RE.match(content[m.end():])
+        if next_word_match and next_word_match.group(1).lower() in WARP_AGENT_MODIFIER_NEXT_WORDS:
+            continue
+        line_num = content.count("\n", 0, m.start()) + 1
+        matched = re.sub(r"\s+", " ", m.group(0))
+        issues.append(Issue(
+            filepath, line_num, "warp-agent-phrasing",
+            f'Avoid "{matched}" → Use "the Warp Agent" (or "The Warp Agent" at sentence start)',
+            "warning",
+        ))
+    return issues
+
+
 def check_deprecated_terms(lines: List[str], filepath: str) -> List[Issue]:
     """Check for deprecated terminology (whitelist/blacklist/blocklist).
 
@@ -1056,15 +1202,41 @@ def load_glossary_terms() -> set:
     if not TERMINOLOGY_FILE.exists():
         return terms
     content = TERMINOLOGY_FILE.read_text(encoding="utf-8")
-    # Match bolded terms: - **Term** or - **Term** / **Variant**
-    for m in re.finditer(r"- \*\*([^*]+)\*\*", content):
-        raw = m.group(1)
-        # Handle "Term / Variant" entries
-        for part in raw.split("/"):
-            terms.add(part.strip())
+    # Match bolded terms on glossary bullet lines, including slash-separated
+    # variants like "- **Workflow** / **Workflows** — ...".
+    for line in content.splitlines():
+        if not re.match(r"^\s*-\s+\*\*", line):
+            continue
+        head = re.split(r"\s+[—–-]\s+|\s+\(", line, maxsplit=1)[0]
+        for m in re.finditer(r"\*\*([^*]+)\*\*", head):
+            for part in m.group(1).split("/"):
+                terms.add(part.strip())
     # Also add proper feature names
     terms.update(PROPER_FEATURE_NAMES)
     return terms
+
+
+_UI_LABEL_BEFORE_RE = re.compile(
+    r"\b(?:click(?:s|ed|ing)?|select(?:s|ed|ing)?|toggl(?:e|es|ed|ing)(?:\s+(?:on|off))?|enable(?:s|d|ing)?|disable(?:s|d|ing)?|choos(?:e|es|ing)|chose|check(?:s|ed|ing)?|uncheck(?:s|ed|ing)?|expand(?:s|ed|ing)?|collapse(?:s|d|ing)?|open(?:s|ed|ing)?|close(?:s|d|ing)?|tap(?:s|ped|ping)?|press(?:es|ed|ing)?|hit(?:s|ting)?|use(?:s|d)?|using|visit(?:s|ed|ing)?|search(?:es|ed|ing)?\s+for|navigate\s+to|go\s+to|under|from|in|on|via|into|next\s+to|through|find|remains?|as|to|with|then|or|and|offer(?:s|ed|ing)?|review(?:s|ed|ing)?|including|compare|between|labeled|called|named|titled|marked|shows?|displays?|appears?\s+as|reads?|set\s+to|change\s+to|turn(?:s|ed|ing)?\s+(?:on|off))\s*(?:the\s+|a\s+|an\s+|your\s+)?[\"'(\[]?\s*$",
+    re.IGNORECASE,
+)
+_UI_LABEL_AFTER_RE = re.compile(
+    r"^[\"'.)\]]*\s*(?:button|tab|menu|panel|page|dropdown|toggle|option|section|icon|link|card|modal|dialog|sidebar|window|banner|badge|bar|checkbox|switch|settings?|view|list|column|header|footer|row|item|entry|box|area|pane|drawer|popover|toast|pill|chip|tag|status|role|plan|tier|mode|theme|models?|profile|action|command|shortcut|key|screen|step|wizard|flow|app|integration|provider|server|channel|workspace|team|filter|fallback|segment|segmented|control|source|in\s+the|and\s+\*\*)\b",
+    re.IGNORECASE,
+)
+
+
+def _in_glossary(term: str, glossary: set) -> bool:
+    """Return True if term (or its singular/case-matched form) is in the glossary."""
+    if term in glossary:
+        return True
+    if term.endswith("s") and term[:-1] in glossary:
+        return True
+    if term.lower() in {g.lower() for g in glossary}:
+        return True
+    if term.endswith("s") and term[:-1].lower() in {g.lower() for g in glossary}:
+        return True
+    return False
 
 
 def check_unrecognized_terms(lines: List[str], filepath: str, glossary: set) -> List[Issue]:
@@ -1089,12 +1261,24 @@ def check_unrecognized_terms(lines: List[str], filepath: str, glossary: set) -> 
         if in_code_block:
             continue
 
-        # Skip list-format definitions (bold term + dash/colon pattern)
-        # e.g., "- **Term** — definition" or "**Term**: description"
-        if re.match(r"\s*[-*]\s+\*\*", line) and ("—" in line or ": " in line.split("**")[-1][:5] if "**" in line else False):
+        stripped = line.strip()
+        # Skip headings, markdown table rows, and standalone bold labels
+        if stripped.startswith("#") or stripped.startswith("|"):
+            continue
+        if re.match(r"^\*\*[^*]+\*\*\\?$", stripped):
             continue
 
+        # Identify list-format definition lead so only the leading bold term
+        # is skipped, while any subsequent bold terms on the same line are still checked.
+        list_lead = re.match(
+            r"^(\s*(?:[-*+]|\d+\.)\s+)(\*\*[^*]+\*\*)(?:\s*(?:$|[-—–:(_*]))",
+            line,
+        )
+        list_lead_span = list_lead.span(2) if list_lead else None
+
         for m in bold_pattern.finditer(line):
+            if list_lead_span and m.span() == list_lead_span:
+                continue
             term = m.group(1).strip()
 
             # --- Strict filters to only catch product/feature names ---
@@ -1116,8 +1300,8 @@ def check_unrecognized_terms(lines: List[str], filepath: str, glossary: set) -> 
             # At least the first word must be capitalized, and for multi-word terms
             # at least 2 words should be capitalized
             if len(words) == 1:
-                # Single word: must start uppercase and not be all-caps (acronym)
-                if not words[0][0].isupper() or (words[0].isupper() and len(words[0]) <= 5):
+                # Single word: must start uppercase and not be all-caps (acronym/enum)
+                if not words[0][0].isupper() or (words[0].isupper() and len(words[0]) <= 6):
                     continue
             else:
                 # Multi-word: need at least 2 capitalized words (Title Case signal)
@@ -1139,13 +1323,37 @@ def check_unrecognized_terms(lines: List[str], filepath: str, glossary: set) -> 
             if any(c in term for c in ".,;:!?()[]{}\"'"):
                 continue
 
-            # Skip UI action patterns ("Click **Save**" — Save is a button, not a term)
-            prefix = line[:m.start()].rstrip()
-            if re.search(rf"{UI_ACTION_VERBS}\s*$", prefix, re.IGNORECASE):
+            before = line[:m.start()]
+            after = line[m.end():]
+
+            # Skip menu path segments (**Settings** > **Appearance** > **Themes**)
+            if before.rstrip().endswith(">") or after.lstrip().startswith(">"):
+                continue
+
+            # Skip bold text inside markdown links ([**Term**](...))
+            if before.endswith("[") or after.startswith("]("):
+                continue
+
+            # Skip inline bold lead-ins (**Term**: or **Term** - / —)
+            if re.match(r"^\s*(?::|[-—–]\s)", after):
+                continue
+
+            # Skip UI control/navigation labels in context ("Click **Save**",
+            # "the **Models** tab", "click **Reset links**, then **Reset**",
+            # or comma-separated UI options "**Active**, **Blocked**, or **Failed**")
+            if _UI_LABEL_BEFORE_RE.search(before.rstrip()):
+                continue
+            if _UI_LABEL_AFTER_RE.match(after):
+                continue
+            if before.rstrip().endswith("**,") and re.search(
+                r"\b(?:select|choose|click|toggle|review|offer|use|between|including|such\s+as|material)\b",
+                line[:m.start()],
+                re.IGNORECASE,
+            ):
                 continue
 
             # Check against glossary
-            if term not in glossary:
+            if not _in_glossary(term, glossary):
                 seen_terms.add(term)
                 issues.append(Issue(
                     filepath, i, "unrecognized-term",
@@ -1211,6 +1419,13 @@ def check_hardcoded_vars(lines: List[str], filepath: str) -> List[Issue]:
         is_transition_line = any(
             marker in prose_line for marker in RENAME_TRANSITION_MARKERS
         )
+        historical_spans = [
+            m.span()
+            for m in re.finditer(
+                r"\b(?:[Tt]ransitioning from Oz|existing Oz workflows)\b",
+                prose_line,
+            )
+        ]
         matched_spans: List[Tuple[int, int]] = []
         for literal, var_key, suggestion, pattern in compiled:
             for m in pattern.finditer(prose_line):
@@ -1223,6 +1438,11 @@ def check_hardcoded_vars(lines: List[str], filepath: str) -> List[Issue]:
                 # Only the old name is excused by transition phrasing; a
                 # hardcoded new name is still a bug on the same line.
                 if is_transition_line and literal.startswith(("Oz", "oz")):
+                    continue
+                if literal == "Oz" and any(
+                    start <= span[0] and span[1] <= end
+                    for start, end in historical_spans
+                ):
                     continue
                 # Distinct product names that happen to contain "Oz", or the
                 # literal "Oz Cloud API Keys" Settings label. Looked up by the
@@ -1346,38 +1566,51 @@ def check_platform_determiner(lines: List[str], filepath: str) -> List[Issue]:
     return issues
 
 
-# "Warp Factories" is the product; a "factory" is an instance. A bare
+# "Warp Factories" is the infrastructure platform; a "factory" is an instance. A bare
 # capitalized "Factory" is never a proper noun, with two classes of exception:
 # the feature's own name (Factory MCP) and verbatim product strings the docs
 # quote from the app. Both are matched on the word that FOLLOWS "Factory".
 FACTORY_ALLOWED_NEXT_WORDS = {
-    # Feature name, shipped as such: the server registers as `warp-factory`.
+    # Feature names, capitalized as public feature names.
+    "Blueprints",
     "MCP",
+    "Workers",
+    "workers",
     # Verbatim UI strings. Changing these would make the docs disagree with the
     # screen, so they are quoted as-is until the app copy changes.
-    "name",        # **Factory name** field in the setup wizard
-    "definition",  # **Factory definition** sidebar tab
+    "name",          # **Factory name** field in the setup wizard
+    "definition",    # **Factory definition** sidebar tab
     "integrations",  # **Factory integrations** section in Settings
-    "running",     # "Factory running!" on the setup summary screen
+    "running",       # "Factory running!" on the setup summary screen
+    # Sanctioned literal UI role labels (terminology.md -> Team and workspace terms).
+    "user",          # Factory user (factory role)
+    "User",          # **Factory User** (Admin Panel dropdown label)
+    "Editor",        # **Factory Editor** (Admin Panel dropdown label)
 }
 # Whole phrases that are correct despite containing a bare "Factory": verbatim
 # UI strings the docs quote, and references to unrelated products that happen to
 # be named Factory.
 FACTORY_ALLOWED_PHRASES = (
     "Add your Factory to your team",  # verbatim setup wizard heading
+    "Build your first Factory",       # verbatim onboarding button label
+    "Default Factory role",           # verbatim Settings section heading
+    "Factory API keys",               # verbatim UserSettings nav label (use-user-settings-sections.ts)
+    "Factory branch",                 # verbatim benchmark dialog field label (setup-branch-picker.tsx)
+    "Factory folder",                 # verbatim link-definition field label (link-existing-definition-form.tsx)
     "Factory's CLI coding agent",     # Factory.ai, the company behind Droid
 )
 FACTORY_BARE = re.compile(r"\bFactory\b")
-# Markup that can sit between the start of a sentence and the word itself:
-# heading hashes, list bullets, blockquotes, emphasis, link text, quotes, and
-# table cell pipes. Stripped before deciding whether the position is initial.
-FACTORY_LEADING_MARKUP = re.compile(r"[\s*_\[\(\"'|>#\-\u2014\u2013]+$")
+# Markup that can sit between the start of a sentence (or table cell) and the
+# word itself: heading hashes, list bullets, blockquotes, emphasis, link text,
+# and quotes. Table cell pipes (`|`) and em dashes (`—`) are intentionally
+# excluded so `prefix.endswith(("|", "—"))` still sees them after stripping.
+FACTORY_LEADING_MARKUP = re.compile(r"[\s*_\[(\"' >#\-\u2013]+$")
 
 
 def check_factory_proper_noun(lines: List[str], filepath: str) -> List[Issue]:
     """Flag a bare capitalized "Factory" used as a proper noun.
 
-    The rule works like GitHub Actions: "Warp Factories" is the product and is
+    "Warp Factories" is the infrastructure platform and is
     always written in full, an individual "factory" is a lowercase common noun,
     and there is no product called "Factory". See AGENTS.md -> Warp Factories
     terminology.
@@ -1444,18 +1677,18 @@ def check_factory_proper_noun(lines: List[str], filepath: str) -> List[Issue]:
                 continue
             if preceded_by_warp:
                 message = (
-                    'Singular "Warp Factory" used as a product name. The '
-                    'product is "Warp Factories", always plural and written in '
+                    'Singular "Warp Factory" used as a platform name. The '
+                    'platform is "Warp Factories", always plural and written in '
                     'full; one deployment of it is a lowercase "factory". '
-                    'Write "Warp Factories" for the product, or "a factory" '
+                    'Write "Warp Factories" for the platform, or "a factory" '
                     "for an instance."
                 )
             else:
                 message = (
                     'Bare "Factory" used as a proper noun. "Warp Factories" is '
-                    'the product and is written in full; an individual factory '
+                    'the platform and is written in full; an individual factory '
                     'is lowercase. Write "factory" (or "Warp Factories" if you '
-                    "mean the product)."
+                    "mean the platform)."
                 )
             issues.append(Issue(
                 filepath, i, "factory-proper-noun", message, "warning",
@@ -1470,6 +1703,68 @@ def check_factory_proper_noun(lines: List[str], filepath: str) -> List[Issue]:
 def _strip_inline_code(line: str) -> str:
     """Remove inline code spans so CLI flags and API fields never trip tone checks."""
     return re.sub(r"`[^`]*`", "", line)
+
+
+def check_factory_positioning(lines: List[str], filepath: str) -> List[Issue]:
+    """Report direct staffing definitions; semantic review handles paraphrases."""
+    if "changelog" in Path(filepath).parts:
+        return []
+    masked = []
+    fence = None
+    in_frontmatter = bool(lines and lines[0].strip() == "---")
+    in_comment = False
+    for index, line in enumerate(lines):
+        stripped = line.strip()
+        marker = re.match(r"^(`{3,}|~{3,})", stripped)
+        if marker:
+            value = marker.group(1)
+            if fence is None:
+                fence = value
+            elif value[0] == fence[0] and len(value) >= len(fence):
+                fence = None
+            masked.append("")
+            continue
+        if fence:
+            masked.append("")
+            continue
+        if index and stripped == "---" and in_frontmatter:
+            in_frontmatter = False
+        prose = re.sub(r"`+[^`]*`+", " ", line)
+        if not in_frontmatter:
+            if stripped.startswith(">"):
+                masked.append("")
+                continue
+            prose = re.sub(r'"[^"]*"|(?<!\w)\'[^\'\n]+\'(?!\w)', " ", prose)
+        result = []
+        for fragment in re.split(r"(<!--|--!?>|\{/\*|\*/\})", prose):
+            if fragment in ("<!--", "{/*"):
+                in_comment = True
+            elif fragment in ("-->", "--!>", "*/}"):
+                in_comment = False
+            elif not in_comment:
+                result.append(fragment)
+        prose = re.sub(r"<[^>]+>", " ", "".join(result))
+        masked.append(prose.replace("**", "").replace("__", ""))
+    content = "\n".join(masked)
+    pattern = re.compile(
+        r"\b(?:Warp Factories|(?:(?:a|your|the)\s+)?(?:software\s+)?factory)"
+        r"\s+is\s+(?:a\s+)?(?:team|workforce)\s+of\s+(?:cloud\s+)?agents\b",
+        re.IGNORECASE,
+    )
+    issues = []
+    for match in pattern.finditer(content):
+        prefix = content[:match.start()]
+        if re.search(r"\b(?:no|neither)\s+$", prefix, re.IGNORECASE):
+            continue
+        issues.append(Issue(
+            filepath, content.count("\n", 0, match.start()) + 1,
+            "factory-positioning",
+            "Staffing definition conflicts with positioning rule P1. "
+            "Describe infrastructure or configured workflows; preserve "
+            "shipped role names. Review context; do not auto-rewrite.",
+            "warning",
+        ))
+    return issues
 
 
 def check_tone_buzzwords(lines: List[str], filepath: str) -> List[Issue]:
@@ -1488,7 +1783,9 @@ def check_tone_buzzwords(lines: List[str], filepath: str) -> List[Issue]:
             continue
         if in_code_block:
             continue
-        prose = _strip_inline_code(line)
+        prose = _strip_markdown_destinations(_strip_inline_code(line))
+        # Exempt Sentry's "Empower Plant" / "Empower website" official demo app name.
+        prose = re.sub(r"\bEmpower(?:\s+(?:Plant|website))\b", "", prose)
         for pattern, suggestion in TONE_BUZZWORDS:
             for m in re.finditer(pattern, prose, re.IGNORECASE):
                 issues.append(Issue(
@@ -1568,6 +1865,210 @@ def check_callout_density(lines: List[str], filepath: str) -> List[Issue]:
     return issues
 
 
+ADMONITION_OPEN_RE = re.compile(
+    r"^([ \t]*)(:{3,})(note|tip|caution|danger)(?:\[[^\]]*\])?(?:\s+.*)?$"
+)
+ADMONITION_CLOSE_RE = re.compile(r"^([ \t]*)(:{3,})\s*$")
+FENCE_RE = re.compile(r"^([ \t]*)(`{3,}|~{3,})")
+
+
+def check_admonition_malformed(lines: List[str], filepath: str) -> List[Issue]:
+    """Flag Starlight ::: admonitions with mismatched indentation or unclosed fences."""
+    issues: List[Issue] = []
+    in_code_block = False
+    fence_char = ""
+    fence_len = 0
+
+    in_admonition = False
+    open_line = 0
+    open_indent_len = 0
+    open_colons_len = 0
+    reported_body_mismatch = False
+
+    for i, line in enumerate(lines, 1):
+        fence_match = FENCE_RE.match(line)
+        if fence_match:
+            marker = fence_match.group(2)
+            if not in_code_block:
+                in_code_block = True
+                fence_char = marker[0]
+                fence_len = len(marker)
+            elif marker[0] == fence_char and len(marker) >= fence_len and not line[fence_match.end():].strip():
+                in_code_block = False
+                fence_char = ""
+                fence_len = 0
+            continue
+
+        if in_code_block:
+            continue
+
+        if not in_admonition:
+            m_open = ADMONITION_OPEN_RE.match(line)
+            if m_open:
+                in_admonition = True
+                open_line = i
+                open_indent_len = len(m_open.group(1).expandtabs(4))
+                open_colons_len = len(m_open.group(2))
+                reported_body_mismatch = False
+            continue
+
+        m_close = ADMONITION_CLOSE_RE.match(line)
+        if m_close and len(m_close.group(2)) >= open_colons_len:
+            close_indent_len = len(m_close.group(1).expandtabs(4))
+            if close_indent_len != open_indent_len:
+                issues.append(Issue(
+                    filepath, i, "admonition-malformed",
+                    f"Closing ':::' fence indentation ({close_indent_len} spaces) does not "
+                    f"match opening admonition on line {open_line} ({open_indent_len} spaces)",
+                    "error",
+                ))
+            in_admonition = False
+            continue
+
+        if line.strip() and open_indent_len > 0 and not reported_body_mismatch:
+            line_indent_len = len(line[:len(line) - len(line.lstrip(" \t"))].expandtabs(4))
+            if line_indent_len < open_indent_len:
+                issues.append(Issue(
+                    filepath, i, "admonition-malformed",
+                    f"Admonition body line indentation ({line_indent_len} spaces) is less than "
+                    f"opening fence on line {open_line} ({open_indent_len} spaces); Starlight "
+                    "will not render this callout",
+                    "error",
+                ))
+                reported_body_mismatch = True
+
+    if in_admonition:
+        issues.append(Issue(
+            filepath, open_line, "admonition-malformed",
+            f"Unclosed Starlight admonition fence opened on line {open_line}",
+            "error",
+        ))
+    return issues
+
+
+TAB_ITEM_OPEN_RE = re.compile(r'<TabItem\b[^>]*\blabel\s*=\s*["\']([^"\']+)["\'][^>]*>', re.IGNORECASE)
+TAB_ITEM_CLOSE_RE = re.compile(r"</TabItem\s*>", re.IGNORECASE)
+MAC_SYMBOL_RE = re.compile(r"[⌘⌥]")
+INLINE_CODE_SPAN_RE = re.compile(r"`([^`]+)`")
+MAC_MODIFIER_IN_CODE_RE = re.compile(r"(?:^|[\s+])(?:Cmd|Option)\+|\+(?:Cmd|Option)(?:$|[\s+])")
+PLATFORM_CONTRAST_RE = re.compile(r"\b(?:macos|mac\s+os|on\s+mac|instead\s+of|mac-only|macos-only)\b", re.IGNORECASE)
+
+
+def check_platform_tab_shortcut_mismatch(lines: List[str], filepath: str) -> List[Issue]:
+    """Flag macOS-only key symbols inside Windows or Linux <TabItem> blocks."""
+    issues: List[Issue] = []
+    in_code_block = False
+    fence_char = ""
+    fence_len = 0
+    current_tab_label: Optional[str] = None
+
+    for i, line in enumerate(lines, 1):
+        fence_match = FENCE_RE.match(line)
+        if fence_match:
+            marker = fence_match.group(2)
+            if not in_code_block:
+                in_code_block = True
+                fence_char = marker[0]
+                fence_len = len(marker)
+            elif marker[0] == fence_char and len(marker) >= fence_len and not line[fence_match.end():].strip():
+                in_code_block = False
+                fence_char = ""
+                fence_len = 0
+            continue
+
+        if in_code_block:
+            continue
+
+        m_tab = TAB_ITEM_OPEN_RE.search(line)
+        if m_tab:
+            label = m_tab.group(1).strip()
+            lower = label.lower()
+            if ("windows" in lower or "linux" in lower) and "mac" not in lower:
+                current_tab_label = label
+            else:
+                current_tab_label = None
+            continue
+
+        if TAB_ITEM_CLOSE_RE.search(line):
+            current_tab_label = None
+            continue
+
+        if not current_tab_label:
+            continue
+
+        if PLATFORM_CONTRAST_RE.search(line):
+            continue
+
+        sym_match = MAC_SYMBOL_RE.search(line)
+        if sym_match:
+            issues.append(Issue(
+                filepath, i, "platform-tab-shortcut-mismatch",
+                f"macOS-only key symbol '{sym_match.group(0)}' inside '{current_tab_label}' tab",
+                "error",
+            ))
+            continue
+
+        for code_match in INLINE_CODE_SPAN_RE.finditer(line):
+            mod_match = MAC_MODIFIER_IN_CODE_RE.search(code_match.group(1))
+            if mod_match:
+                issues.append(Issue(
+                    filepath, i, "platform-tab-shortcut-mismatch",
+                    f"macOS-only shortcut modifier '{mod_match.group(0).strip()}' inside '{current_tab_label}' tab",
+                    "error",
+                ))
+                break
+
+    return issues
+
+
+SHELL_CONFIG_DIR_CMD_RE = re.compile(
+    r"(?:^|[;&|]\s*|\$\s+)(?:nano|vim|vi|code|cat|source|\.)\s+"
+    r"['\"]?~/\.config/fish/?['\"]?(?=$|[\s;&|)`\"'])"
+)
+
+
+def check_shell_config_directory_target(lines: List[str], filepath: str) -> List[Issue]:
+    """Flag shell commands targeting ~/.config/fish directory instead of ~/.config/fish/config.fish."""
+    issues: List[Issue] = []
+    in_code_block = False
+    fence_char = ""
+    fence_len = 0
+
+    for i, line in enumerate(lines, 1):
+        fence_match = FENCE_RE.match(line)
+        if fence_match:
+            marker = fence_match.group(2)
+            if not in_code_block:
+                in_code_block = True
+                fence_char = marker[0]
+                fence_len = len(marker)
+            elif marker[0] == fence_char and len(marker) >= fence_len and not line[fence_match.end():].strip():
+                in_code_block = False
+                fence_char = ""
+                fence_len = 0
+            continue
+
+        if in_code_block:
+            if SHELL_CONFIG_DIR_CMD_RE.search(line.strip()):
+                issues.append(Issue(
+                    filepath, i, "shell-config-directory-target",
+                    "Command targets directory '~/.config/fish' instead of config file '~/.config/fish/config.fish'",
+                    "error",
+                ))
+            continue
+
+        for code_match in INLINE_CODE_SPAN_RE.finditer(line):
+            if SHELL_CONFIG_DIR_CMD_RE.search(code_match.group(1).strip()):
+                issues.append(Issue(
+                    filepath, i, "shell-config-directory-target",
+                    "Command targets directory '~/.config/fish' instead of config file '~/.config/fish/config.fish'",
+                    "error",
+                ))
+                break
+
+    return issues
+
+
 # Cache glossary terms once at module level
 _glossary_cache: Optional[set] = None
 
@@ -1593,15 +2094,20 @@ def run_all_checks(filepath: Path) -> List[Issue]:
     issues.extend(check_screenshot_widths(lines, str(filepath)))
     issues.extend(check_video_embed_titles(lines, str(filepath)))
     issues.extend(check_callout_syntax(lines, str(filepath)))
+    issues.extend(check_admonition_malformed(lines, str(filepath)))
+    issues.extend(check_platform_tab_shortcut_mismatch(lines, str(filepath)))
+    issues.extend(check_shell_config_directory_target(lines, str(filepath)))
     issues.extend(check_tone_buzzwords(lines, str(filepath)))
     issues.extend(check_meta_openers(lines, str(filepath)))
     issues.extend(check_callout_density(lines, str(filepath)))
     issues.extend(check_product_casing(lines, str(filepath)))
     issues.extend(check_oz_terms(lines, str(filepath)))
+    issues.extend(check_warp_agent_phrasing(lines, str(filepath)))
     issues.extend(check_deprecated_terms(lines, str(filepath)))
     issues.extend(check_hardcoded_vars(lines, str(filepath)))
     issues.extend(check_platform_determiner(lines, str(filepath)))
     issues.extend(check_factory_proper_noun(lines, str(filepath)))
+    issues.extend(check_factory_positioning(lines, str(filepath)))
     issues.extend(check_unrecognized_terms(lines, str(filepath), _get_glossary()))
     return issues
 

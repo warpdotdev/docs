@@ -301,6 +301,39 @@ class TestSnapshotDispositions(unittest.TestCase):
 
 
 class TestConsistencyAudit(unittest.TestCase):
+    def test_team_deletion_seed_uses_consolidated_membership_page(self):
+        store = (
+            _DOCS_ROOT
+            / ".agents"
+            / "skills"
+            / "missing_docs"
+            / "references"
+            / "consistency_seeds.json"
+        )
+        seed = next(
+            item
+            for item in json.loads(store.read_text(encoding="utf-8"))["seeds"]
+            if item["id"] == "team-deletion-addon-credits"
+        )
+        canonical = "src/content/docs/knowledge-and-collaboration/teams.mdx"
+        retired_paths = (
+            "src/content/docs/enterprise/team-management/teams.mdx",
+            "src/content/docs/factories/teams.mdx",
+        )
+        self.assertIn(canonical, seed["affected_surfaces"])
+        self.assertEqual(seed["surface_dispositions"][canonical], "fixed")
+        self.assertTrue(any(
+            canonical in rule["paths"]
+            for rule in seed["deterministic_rules"]
+        ))
+        for retired in retired_paths:
+            self.assertNotIn(retired, seed["affected_surfaces"])
+            self.assertNotIn(retired, seed["surface_dispositions"])
+            self.assertTrue(all(
+                retired not in rule["paths"]
+                for rule in seed["deterministic_rules"]
+            ))
+
     def test_approved_seed_store_partitions_all_24_findings(self):
         result = audit_docs.audit_consistency(_DOCS_ROOT)
         self.assertEqual(result["total_seeds"], 24)
@@ -311,16 +344,26 @@ class TestConsistencyAudit(unittest.TestCase):
         )
         self.assertEqual(result["accounting"]["unaccounted"], [])
 
-    def test_current_placeholder_remains_a_deterministic_finding(self):
+    def test_removed_placeholder_keeps_owner_confirmation_at_canonical_owner(self):
         result = audit_docs.audit_consistency(_DOCS_ROOT)
         findings = [
             item
             for item in result["findings"]
             if item["seed_id"] == "cloud-concurrency-placeholder"
         ]
-        self.assertEqual(len(findings), 1)
-        self.assertEqual(findings[0]["rule_id"], "no-finalizing-concurrency-placeholder")
-        self.assertEqual(findings[0]["path"], "src/content/docs/platform/faqs.mdx")
+        self.assertEqual(findings, [])
+        blockers = [
+            item for item in result["blockers"]
+            if item["seed_id"] == "cloud-concurrency-placeholder"
+        ]
+        self.assertEqual(len(blockers), 1)
+        self.assertEqual(blockers[0]["status"], "owner_confirmation")
+        self.assertEqual(blockers[0]["owner"], "Product and Billing")
+        self.assertEqual(blockers[0]["inconsistent_surfaces"], [
+            "src/content/docs/platform/team-access-billing-and-identity.mdx"
+        ])
+        self.assertTrue(blockers[0]["unresolved_question"])
+        self.assertTrue(blockers[0]["recheck_condition"])
 
     def test_resolved_statements_pass_their_rules(self):
         result = audit_docs.audit_consistency(_DOCS_ROOT)
@@ -328,7 +371,7 @@ class TestConsistencyAudit(unittest.TestCase):
         self.assertIn("no-singular-create-run-example", passed)
         self.assertIn("no-five-file-cli-limit", passed)
         self.assertIn("no-old-session-sharing-links", passed)
-        self.assertNotIn("no-finalizing-concurrency-placeholder", passed)
+        self.assertIn("no-finalizing-concurrency-placeholder", passed)
 
     def test_policy_blockers_remain_visible_with_owner_metadata(self):
         result = audit_docs.audit_consistency(_DOCS_ROOT)
@@ -463,6 +506,31 @@ class TestConsistencyAudit(unittest.TestCase):
                     item["severity"] == "high"
                     for item in report["consistency_findings"]
                 )
+            )
+
+
+class TestSlashCommandExtraction(unittest.TestCase):
+    def test_literal_and_constant_backed_names_are_extracted(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            registry = root / "app/src/search/slash_command_menu/static_commands"
+            registry.mkdir(parents=True)
+            registry.joinpath("commands.rs").write_text(
+                'pub const PLAN_NAME: &str = "/plan";\n'
+                'pub const ORCHESTRATE_NAME: &\'static str = "/orchestrate";\n'
+                'pub const UNUSED_NAME: &str = "/unused";\n'
+                'StaticCommand { name: PLAN_NAME }\n'
+                'StaticCommand { name: ORCHESTRATE_NAME }\n'
+                'StaticCommand { name: "/agent" }\n'
+                'StaticCommand { name: UNKNOWN_NAME }\n',
+                encoding="utf-8",
+            )
+            registry.joinpath("commands_tests.rs").write_text(
+                'StaticCommand { name: "/test-only" }\n', encoding="utf-8",
+            )
+            self.assertEqual(
+                audit_docs.parse_slash_commands(root),
+                ["/agent", "/orchestrate", "/plan"],
             )
 
 
@@ -721,6 +789,106 @@ class TestChangelogTriage(unittest.TestCase):
                 audit_docs.read_last_processed_release(
                     refs / "surface_snapshot.json"),
                 "2026.08.18")
+
+
+class TestSurfaceScopedSlashAndOpenAPIQueryParams(unittest.TestCase):
+    def test_missing_required_slash_owners_are_not_covered(self):
+        cases = [
+            ({"gui"}, {}, {"cli": "CLI reference"}, ["GUI"]),
+            ({"gui", "cli"}, {"gui": "Use /usage"}, {}, ["CLI"]),
+            ({"gui", "cli"}, {}, {}, ["GUI", "CLI"]),
+        ]
+        for required, gui_docs, cli_docs, expected in cases:
+            with self.subTest(required=required, gui=gui_docs, cli=cli_docs):
+                self.assertEqual(audit_docs._slash_command_missing_surfaces(
+                    "/usage", required, gui_docs, cli_docs,
+                ), expected)
+
+    def test_gui_command_missing_when_only_cli_owner_exists(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            docs_root = root / "docs/src/content/docs"
+            cli_doc = docs_root / "agents/cli/reference.mdx"
+            cli_doc.parent.mkdir(parents=True)
+            cli_doc.write_text("CLI reference.\n")
+            findings = audit_docs.audit_slash_commands(
+                root / "warp", docs_root, {}, {"changelog": "Use /brand-new"},
+                slash_commands=["/brand-new"],
+            )
+            self.assertEqual(len(findings), 1)
+            self.assertEqual(findings[0]["missing_surfaces"], ["GUI"])
+
+    def test_slash_commands_scoped_to_owning_gui_and_cli_docs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            warp_repo = root / "warp"
+            sc_dir = warp_repo / "app/src/search/slash_command_menu/static_commands"
+            sc_dir.mkdir(parents=True)
+            (sc_dir / "commands.rs").write_text(
+                'pub const USAGE: StaticCommand = StaticCommand {\n'
+                '    name: "/usage",\n'
+                '    supported_surfaces: SlashCommandSurfaces::GuiAndTui { icon_path: "a" },\n'
+                '};\n'
+                'pub const FORK_FROM: StaticCommand = StaticCommand {\n'
+                '    name: "/fork-from",\n'
+                '    supported_surfaces: SlashCommandSurfaces::GuiOnly { icon_path: "b" },\n'
+                '};\n',
+                encoding="utf-8",
+            )
+            docs_root = root / "docs/src/content/docs"
+            gui_doc = docs_root / "agents/capabilities/slash-commands.mdx"
+            cli_doc = docs_root / "agents/cli/reference.mdx"
+            gui_doc.parent.mkdir(parents=True)
+            cli_doc.parent.mkdir(parents=True)
+            gui_doc.write_text("Use `/usage` and `/fork-from`.\n", encoding="utf-8")
+            cli_doc.write_text("CLI reference without usage.\n", encoding="utf-8")
+
+            findings = audit_docs.audit_slash_commands(
+                warp_repo, docs_root, {}, {}, slash_commands=["/usage", "/fork-from"]
+            )
+            self.assertEqual(len(findings), 1)
+            self.assertEqual(findings[0]["command"], "/usage")
+            self.assertEqual(findings[0]["missing_surfaces"], ["CLI"])
+
+            cli_doc.write_text("CLI reference includes `/usage`.\n", encoding="utf-8")
+            findings_after = audit_docs.audit_slash_commands(
+                warp_repo, docs_root, {}, {}, slash_commands=["/usage", "/fork-from"]
+            )
+            self.assertEqual(findings_after, [])
+
+    def test_openapi_query_parameter_drift_detection(self):
+        openapi_yaml = (
+            "openapi: 3.0.3\n"
+            "paths:\n"
+            "  /agent/runs:\n"
+            "    get:\n"
+            "      parameters:\n"
+            "        - name: state\n"
+            "          in: query\n"
+            "        - name: name\n"
+            "          in: query\n"
+            "        - name: model_id\n"
+            "          in: query\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            api_dir = Path(tmp) / "api-and-sdk"
+            api_dir.mkdir(parents=True)
+            doc = api_dir / "index.mdx"
+            doc.write_text(
+                "* `GET /agent/runs`\n"
+                "  List runs with pagination and filters for state, config\\_name, model\\_id.\n",
+                encoding="utf-8",
+            )
+            findings = audit_docs.audit_api_query_parameters(openapi_yaml, api_dir)
+            self.assertEqual(len(findings), 1)
+            self.assertEqual(findings[0]["parameter"], "config_name")
+
+            doc.write_text(
+                "* `GET /agent/runs`\n"
+                "  List runs with pagination and filters for state, name, model\\_id.\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(audit_docs.audit_api_query_parameters(openapi_yaml, api_dir), [])
 
 
 if __name__ == "__main__":

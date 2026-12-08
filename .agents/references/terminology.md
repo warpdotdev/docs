@@ -2,16 +2,30 @@
 
 Use this glossary everywhere you write about Warp. Keep definitions short, concrete, and consistent. If a term is likely unfamiliar outside developer audiences, include a short plain-language explanation you can reuse on first mention.
 
+This is the authoritative glossary for documentation. The unmaintained Notion Dictionary is not an input or a fallback. Positioning lives in `.agents/rules/warp-positioning.md`; naming changes do not establish changes to shipped behavior.
+
+## Maintaining this glossary
+
+Review terminology weekly and when a verified interface or approved name changes. Use the `sync_terminology` skill to compare the glossary with evidence from the owning UI, API, command, or approved positioning guidance. Keep the source revision and any deployment limits with the proposed change.
+
+Docs maintainers own the glossary and voice guidance. The docs maintainer reviewing the PR resolves naming and writing questions; changes to approved positioning require confirmation from Zach Lloyd or his designated delegate. Ask the relevant engineering source owner to resolve technical claims. If no responsible maintainer is identified, ask the requester rather than approving a policy yourself. This approval route does not authorize adding or re-requesting GitHub reviewers.
+
+Record a section's review date and source when materially changing it; do not claim that untouched entries were reverified. The `sync_terminology` skill defines the durable review record and the first-review path when no previous record exists.
+
+Keep each entry's preferred term, definition, usage note, and necessary UI, API, or historical exceptions together. Update any corresponding summary in `AGENTS.md` without creating a second full glossary. Do not synchronize from an external dictionary or silently remove repo-only terms.
+
 For the summary of the most critical terms (core features, Automation Platform terms, terms to avoid), see the [Terminology standards](../../AGENTS.md#terminology-standards) section of AGENTS.md. This file is the full canonical reference.
 
 > **Product name variables**: Product names are defined in `src/data/vars.ts`. When writing new content, use `{VARS.WARP_AGENT_CLI}` (body prose) or `{{WARP_AGENT_CLI}}` (frontmatter) rather than hardcoding product names. See the ["Content variables" section of AGENTS.md](../../AGENTS.md#content-variables) for full usage instructions.
 
 ## Core product terms
 
-- **Agent** / **Agents** — Warp's AI feature for turning natural language into actions (answers, commands, code changes, and workflows).
-  *Usage note:* Capitalize when referring to the feature: "Agent," "Agents."
+Naming and formatting reviewed November 10, 2026 against `AGENTS.md` and the approved clarification in docs PR #1012. This is not a re-verification of every technical definition.
 
-- **Agent Mode** — The mode where Warp interprets your input as a request to an Agent (not a shell command).
+- **agent** / **agents** — Coding agents that act on natural-language requests, commands, and code.
+  *Usage note:* Lowercase the generic term. Capitalize only as part of a proper feature name, such as "Warp Agent" or "Agent Mode," or to preserve an exact UI string or identifier. Agent names and roles are not bold in prose or list lead terms.
+
+- **Agent Mode** — The mode where Warp interprets your input as a request to an agent (not a shell command).
   *Usage note:* Not "agent mode" or "Agent-mode."
 
 - **Block** / **Blocks** — Warp's structured unit of terminal output and history.
@@ -20,25 +34,33 @@ For the summary of the most critical terms (core features, Automation Platform t
 - **Command** — A shell command you run in the terminal.
   *Usage note:* Keep distinct from "prompt."
 
-- **Prompt** — A natural-language request you give to an Agent.
+- **Prompt** — A natural-language request you give to an agent.
   *Usage note:* Keep distinct from "command."
 
 - **terminal mode** — The mode where Warp interprets your input as shell commands.
   *Usage note:* Use lowercase when contrasting with Agent Mode.
 
+- **Agentic Development Environment** — Warp's product category for professional software development built around a modern terminal and coding agents.
+
 - **Warp** — The agentic development environment for professional developers, built around a modern terminal and AI agents.
-  *Usage note:* Use "Warp" as the product name. Add "AI terminal" only when you need the positioning shorthand. Do not use "Warp Terminal" unless specifically distinguishing from the Automation Platform.
+  *Usage note:* Use "Warp" for the overall offering, "Warp Terminal" for the terminal experience, "the Warp Agent" for the built-in agent, and "Warp Agent plans" for the subscription family.
 
 ## Navigation and UI terms
 
-- **Admin Panel** — The team administration interface.
+- **Admin Panel** — The administration interface for a team or Enterprise workspace.
   *Usage note:* Capitalize as a UI name.
 
-- **Agent Management Panel** — The interface for managing Agent configurations, permissions, and activity.
+- **Agent Management Panel** — The interface for managing agent configurations, permissions, and activity.
   *Usage note:* Capitalize as a UI surface name. Avoid "agent dashboard," "dashboard of agents," or "agent manager."
 
 - **Command Palette** — The searchable menu for actions and navigation in Warp.
   *Usage note:* Capitalize as a UI name.
+
+- **Conversation Panel** — The left sidebar panel in Warp for browsing and switching between agent conversations.
+  *Usage note:* Capitalize as a UI surface name.
+
+- **MCP Panel** — The panel in Warp for viewing and managing configured MCP servers.
+  *Usage note:* Capitalize as a UI surface name.
 
 - **Session** — A terminal session context (often tied to a tab/pane).
   *Usage note:* Don't use "session" to mean "conversation."
@@ -67,34 +89,43 @@ For the summary of the most critical terms (core features, Automation Platform t
 - **Vertical Tabs** — The sidebar-based tab management panel that replaces the horizontal tab bar.
   *Usage note:* Capitalize as a feature name.
 
+- **Settings Sync** — Warp feature that syncs supported application settings across your devices.
+  *Usage note:* Capitalize as a feature name.
+
 ## Agent concepts
 
 - **Cloud Agents** — Agents that run in the cloud on a schedule, trigger, or integration, without interactive input. Managed by the Automation Platform.
   *Usage note:* Use lowercase "cloud agents" in most contexts. Capitalize as "Cloud Agents" only when referring to the product section or feature name.
 
-- **Agent Profiles** — Saved configurations that define how an Agent runs (for example, permissions and model selection).
-  *Usage note:* Use when describing "choose how your Agent behaves."
+- **Agent Profiles** — Saved configurations that define how an agent runs (for example, permissions and model selection).
+  *Usage note:* Use when describing "choose how your agent behaves."
 
 - **Context** — Inputs attached to a prompt to improve accuracy (files, Blocks, images, URLs, selections).
   *Usage note:* Prefer "attach context" / "add context."
 
-- **Conversation** — A threaded interaction with an Agent, including history and attached context.
+- **Conversation** — A threaded interaction with an agent, including history and attached context.
   *Usage note:* Use "conversation" consistently in product and support content.
 
 - **Global Rules** — Rules that apply across all projects.
 
-- **Permissions** — Controls for what an Agent is allowed to do (run commands, edit files, access tools).
+- **Permissions** — Controls for what an agent is allowed to do (run commands, edit files, access tools).
   *Usage note:* Use for safety, review, and trust messaging.
 
 - **Project Rules** — Rules that apply within a specific repo, stored in `WARP.md`.
 
-- **Rules** — Saved guidelines that steer how Agents respond and behave.
+- **Rules** — Saved guidelines that steer how agents respond and behave.
   *Usage note:* Treat as a feature name.
+
+- **Skill** / **Skills** — Reusable instruction packages (`SKILL.md` directories) that agents load on demand to perform specialized tasks.
+  *Usage note:* Capitalize when referring to the Warp feature; lowercase for individual skill files or generic skills.
 
 - **Slash Commands** — Built-in commands you run by typing `/` to trigger actions (or run saved prompts).
 
 - **Agent Memory** — The Automation Platform's persistent, cross-harness memory layer that lets agents read and write durable knowledge across conversations, harnesses, and devices. Currently in research preview.
   *Usage note:* Capitalize as a feature name. Lowercase "memory" only when describing the generic concept (e.g., "the memory layer").
+
+- **Auto-memory** — The Agent Memory setting that automatically creates and attaches a dedicated memory store for an agent.
+  *Usage note:* Capitalize as a UI setting name.
 
 - **memory store** — A named collection of memories owned by a user (personal) or team. Multiple agents can share a store, and per-agent attachments control read/write access.
   *Usage note:* Lowercase common noun. Capitalize the first letter only at the start of a sentence or bullet.
@@ -111,13 +142,24 @@ For the summary of the most critical terms (core features, Automation Platform t
 - **Full Terminal Use** — The capability that lets an agent attach to and drive interactive terminal programs (for example `psql`, `vim`, a dev server) by reading live PTY output.
   *Usage note:* Capitalize as a feature name, including in headings.
 
+## Inference configuration
+
+- **personal BYOK** — Provider API keys configured on a user's device for local Warp Agent runs. App and CLI keys are configured separately. Use "personal" when distinguishing these keys from team-managed BYOK.
+- **personal custom inference endpoint** — An OpenAI-compatible endpoint configured on a user's device for local Warp Agent runs. Distinguish it from an endpoint configured by a team admin.
+- **team-managed API keys and endpoints** — Shared provider configuration that Business and Enterprise admins manage centrally for local and cloud Warp Agent runs. Warp stores the credentials securely; personal-device storage guarantees do not apply.
+- **connected subscription** — A provider subscription connected through its own authentication flow, not a provider API key. Verify its model, surface, cloud, billing, and retention support separately from BYOK.
+- **third-party harness credentials** — Credentials used by a harness such as Claude Code or Codex. Don't infer their storage or cloud support from personal Warp Agent BYOK behavior.
+- **Custom Routers** — Warp feature for defining complexity-based or rule-based model routing across configured inference providers.
+
+Use local versus cloud to describe where a run executes, and interactive versus unattended to describe how the user participates. A local CLI run can be unattended; "interactive requests only" is not a substitute for "local runs only."
+
 ## Coding terms (Warp features)
 
 - **Code** — Warp's coding experience for agent-assisted changes (editing, diffs, code review).
   *Usage note:* Use when describing "prompt-to-change" workflows.
 
-- **Codebase Context** — Warp's ability to index a Git-tracked repo so Agents can understand the full codebase.
-  *Usage note:* Good first-mention explanation: "Codebase Context helps Agents find the right files and make accurate repo-wide changes."
+- **Codebase Context** — Warp's ability to index a Git-tracked repo so agents can understand the full codebase.
+  *Usage note:* Good first-mention explanation: "Codebase Context helps agents find the right files and make accurate repo-wide changes."
 
 - **Code Review** — Warp's diff review experience for inspecting, refining, and applying code changes.
   *Usage note:* Treat as the feature name.
@@ -130,7 +172,7 @@ For the summary of the most critical terms (core features, Automation Platform t
 - **Notebook** / **Notebooks** — Rich documents in Warp Drive for sharing instructions, runbooks, and runnable content.
 
 - **Prompt** / **Prompts** — Saved natural-language prompts in Warp Drive, reusable across conversations.
-  *Usage note:* Capitalize when referring to the Warp Drive object type. Use lowercase "prompt" when referring generically to any natural-language request given to an Agent.
+  *Usage note:* Capitalize when referring to the Warp Drive object type. Use lowercase "prompt" when referring generically to any natural-language request given to an agent.
 
 - **Warp Drive** — Warp's place to save and reuse developer artifacts (Workflows, Notebooks, Prompts, Rules, Environment Variables).
   *Usage note:* Good first-mention explanation: "Warp Drive is where Warp stores reusable pieces of your workflow."
@@ -139,14 +181,48 @@ For the summary of the most critical terms (core features, Automation Platform t
 
 ## Team and workspace terms
 
-- **workspace** — Warp's top-level organizational unit for enterprise accounts. It groups teams under one company account with shared roles, billing, SSO, and settings. See [Workspaces](/enterprise/team-management/workspaces/).
-  *Usage note:* Lowercase common noun, like "team." Distinguish it from a team's shared workspace in **Warp Drive** and a **Slack workspace**. If the context is unclear, write "Warp workspace" or "Slack workspace."
+Naming and role definitions reviewed November 19, 2026 against the team/workspace review supplied by the docs maintainer and Admin Panel source. HYC and Isaiah confirmed team-first self-serve terminology and the single-owner distinction; Jason confirmed standard factory-plan roles; Eugene confirmed factory-role definitions. This is not a live-account test or a review of unrelated glossary sections. Plan conditions and action-specific permissions belong in the linked references, not a second entitlement matrix here.
 
-- **Member** (workspace role) — The default workspace role: uses Warp within whatever teams they belong to and the settings admins configure. See [Workspace roles](/enterprise/team-management/workspaces/#workspace-roles).
+Documentation placement reviewed November 24, 2026 with HYC's feedback and docs-maintainer approval: keep shared definitions here, with product-specific guidance for [Warp Terminal](/knowledge-and-collaboration/teams/), [the Automation Platform](/platform/teams-and-admin-controls/), [Warp Factories](/factories/teams-and-admin-controls/), and [Enterprise administration](/enterprise/team-management/admin-panel/). This placement update does not create separate kinds of Warp teams or change role permissions.
 
-- **Admin** (workspace role) — Manages workspace membership, billing, and settings. Can view and manage every team in the workspace, including teams they don't belong to. A workspace can have any number of admins. See [Workspace roles](/enterprise/team-management/workspaces/#workspace-roles).
+- **role** — A role defines what you can access and which actions you can take in Warp.
+  *Usage note:* In team, workspace, and factory access guidance, describe roles in terms of both access and actions, not only administration. A person can have different roles at each scope. Effective permissions also depend on the plan, memberships, and applicable policies. Keep human access roles distinct from agent roles and agent execution permissions. See [Roles and permissions](/knowledge-and-collaboration/roles-and-permissions/).
 
-- **Owner** (workspace role) — The workspace's single highest-privilege role. Has every admin capability, plus the ability to transfer ownership to another member. Exactly one per workspace. See [Workspace roles](/enterprise/team-management/workspaces/#workspace-roles).
+- **team** — A Warp team groups people and resources so you can manage membership, access, and settings. Team members can share factories, environments, secrets, and Warp Drive content. Teams are available on self-serve and Enterprise plans.
+  *Usage note:* Define teams by their organizational purpose: managing membership, access, and settings. Describe resource sharing as something members can do, not the whole definition. Use "team" as the default customer-facing term for self-serve accounts: "your team," "team members," "team owner," and "team admin." Teams also exist within Enterprise workspaces. Use "Choose your team" unless the task needs more context. See [Managing team membership](/knowledge-and-collaboration/teams/).
+
+- **self-serve** — Non-Enterprise access, including free access and paid subscriptions.
+  *Usage note:* Does not mean paid, individual, or per-seat billing. Name the product and plan when eligibility matters. Underlying team and workspace roles are always mirrored one-to-one on self-serve; the workspace is hidden from the customer. Do not qualify this as applying only to "supported accounts" or introduce independently managed workspace roles into self-serve instructions.
+
+- **team owner** — The single owner of a self-serve team. Has team-admin authority and can transfer ownership.
+  *Usage note:* Adding admins does not add or replace the owner. Use this term for self-serve ownership; do not imply every Enterprise team has an owner. Preserve a legacy Owner label when instructions must identify it.
+
+- **team admin** — Administers one team's membership and configurable settings.
+  *Usage note:* Additional admins depend on the plan; they are not Enterprise-only. A team admin cannot transfer ownership. In Enterprise, a team-admin role does not grant workspace-wide administration. See [Roles and permissions](/knowledge-and-collaboration/roles-and-permissions/).
+
+- **team member** — A person who belongs to a team and uses its shared resources within applicable policies.
+  *Usage note:* A Member role does not grant administration, but does not mean read-only. Factory access is a separate role.
+
+- **workspace** — A workspace groups one or more teams under a single Enterprise account. Workspace admins manage membership, billing, and company-wide policies across those teams. See [Workspaces for Enterprise teams](/enterprise/team-management/workspaces/).
+  *Usage note:* Define workspaces by their Enterprise scope and administration across teams, including accounts with only one team. Keep individual controls such as SSO in the relevant settings explanation rather than the core definition. Reserve workspace and workspace-role terminology for Enterprise explanations. In self-serve instructions, retain "workspace" only to match a literal UI label or explain an actual billing, permission, or policy scope; do not imply it is a second group the customer manages. Lowercase common noun, like "team." Distinguish it from a team's shared workspace in **Warp Drive**, an agent's execution workspace, and third-party workspaces such as a **Slack workspace**.
+
+- **Member** (workspace role) — An Enterprise workspace member without workspace-wide administrative authority.
+  *Usage note:* Team membership and roles are separate. A workspace member can administer a particular team without becoming a workspace admin, and is not automatically a member of every team.
+
+- **Admin** (workspace role) — Administers Enterprise workspace membership, billing, and supported settings, and is an admin of every team in that workspace.
+  *Usage note:* Includes teams they do not personally belong to. Multiple workspace admins are supported; a team admin administers only their team.
+
+- **Owner** (workspace role) — The single owner of an Enterprise workspace. Has workspace-admin authority and can transfer ownership.
+  *Usage note:* Exactly one owner, distinct from additional admins. Use "workspace owner" to distinguish it from a self-serve team owner. See [Workspace roles](/enterprise/team-management/workspaces/#workspace-roles).
+
+- **Factory user** / **Factory User** (factory role) — Can view a factory and run work without directly configuring it.
+  *Usage note:* Not a synonym for team member. Preserve the exact capitalization of UI labels (**Factory User** in the Admin Panel dropdown; **Factory user** in factory settings).
+
+- **Editor** / **Factory Editor** (factory role) — Can configure a factory and attach existing resources.
+  *Usage note:* Does not grant team or workspace administration. Distinguish a team-wide assignment from access to one factory. Preserve **Factory Editor** when referencing the Admin Panel dropdown label.
+
+- **Admin** (inherited factory access) — Factory administration inherited from the applicable team or workspace owner/admin role.
+  *Usage note:* Not independently assigned alongside Factory user and Editor. A factory-role assignment cannot reduce inherited Admin access. See [Managing factory permissions](/factories/permissions/) for plan conditions, defaults, and overrides.
 
 - **Open** (team visibility) — A team any workspace member can see and join immediately. See [Teams inside a workspace](/enterprise/team-management/workspaces/#teams-inside-a-workspace).
 
@@ -156,9 +232,10 @@ For the summary of the most critical terms (core features, Automation Platform t
 
 ## Automation Platform terminology
 
-Renamed from "Oz" on 2026-08-18. Two surfaces keep the Oz name until 2026-10-06
-and are **not** stale in the meantime: the `oz` CLI binary and the Oz v1 web app
-at `oz.warp.dev`. See "What still says Oz" at the end of this section.
+Renamed from "Oz" on 2026-08-18. The `oz` binary and legacy web app retain
+their names. No retirement date or replacement command mapping is established
+here. See "What still says Oz"; product framing lives in
+`.agents/rules/warp-positioning.md`.
 
 ### The article rule
 
@@ -180,11 +257,11 @@ catches the literal, `platform-determiner` catches a missing article.
 ### Warp Agent vs the Automation Platform
 
 - **Warp Agent** — Warp's built-in agent harness. Capitalized, singular, treated as a proper noun. Use "Warp Agent" when specifically referring to the built-in harness, especially when contrasting with third-party agents (Claude Code, Codex, etc.), or when referencing the Settings label (**Settings** > **Agents** > **Warp Agent**). Use lowercase "agent" / "agents" everywhere else.
-  *Usage note:* Avoid "Warp's agent" and "Warp's agents" — the ambiguous middle ground, and the main source of capitalization drift in the docs. Rewrite as "the Warp Agent" (the built-in harness), "agents" or "agents in Warp" (generic), or "the Warp Agent harness" (the server-side runtime).
+  *Usage note:* Standardize singular references on **"the Warp Agent"** (or **"The Warp Agent"** at sentence start) rather than `"Warp's Agent"`, `"Warp's agent"`, or `"Warp's own agent"` (confirmed December 1, 2026, `@hongyi-chen`, PR #1123); use `"the Warp Agent harness"` for the server-side runtime. Exemptions: approved plural **"Warp's Agents"** / **"Warp's agents"** (confirmed November 30, 2026, `@hongyi-chen`) alongside generic `"agents"`, possessive modifiers of other nouns or features (`"Warp's Agent Mode"`, `"Warp's Agent Management Panel"`, `"Warp's agent observability"`, `"Warp's agent interface"`, `"Warp's agentic terminal"`), and historical changelog entries.
   *Usage note:* In prose the term takes the definite article — "the Warp Agent". Reserve the bare form for headings, sidebar labels, page titles, and the Settings path. "Runs the Warp Agent" reads correctly; "runs Warp Agent" reads as a different product.
 - **The Automation Platform is the platform, not the agent.** Never introduce it as "Warp's agent" or equate the two. The Automation Platform runs and coordinates agents; the Warp Agent is the agent.
 - **Warp Agent CLI** — The standalone terminal program (the `warp` binary) that runs the Warp Agent in any terminal, including over SSH and on machines without the Warp app. Documented at `/agents/cli/`.
-  *Usage note:* Distinct from the Oz CLI (the `oz` binary), which runs and manages cloud agents. The Oz CLI is retired and wrapped into the Warp Agent CLI on 2026-10-06, matching the `oz` binary holdout in "What still says Oz" below — not the 8/18 platform rename. Until that ships, keep the two clearly separate in prose; afterwards, "Warp Agent CLI" covers both. `oz` commands themselves remain supported through the end of September 2026; the successor `warp` CLI commands for CLI-scripted workflows (environments, secrets, integrations, schedules) haven't been defined yet.
+  *Usage note:* Distinct from the Oz CLI (`oz`), which runs and manages cloud agents. Keep the binaries separate. Verify command equivalence against the current references before changing scripts; a branding change does not establish compatibility, retirement, or a replacement command.
 - **Automation Platform** — Warp's programmable platform for running and coordinating agents at scale
 - There is typically one Warp environment per user session. The Automation Platform can run many agents concurrently, across machines, repos, and teams.
 
@@ -209,7 +286,7 @@ catches the literal, `platform-determiner` catches a missing article.
   *Usage note:* This is the platform-level default (HYC, 2026-08-17). Use `{VARS.PLATFORM_RUN}`, or "Warp cloud agent run" when you need to disambiguate from another vendor's runs. On pages that are specifically about a factory, write "factory run" directly instead — the variable holds the general term, so it cannot carry that distinction.
 
 - **Oz web app** — The web app for configuring agents and managing runs.
-  *Usage note:* Holds the Oz name until 2026-10-06. Use `{VARS.WEB_APP}`.
+  *Usage note:* Use `{VARS.WEB_APP}` for the legacy standalone surface. Verify a workflow's factory equivalent before retargeting a link; do not globally flip `{VARS.WEB_APP_URL}`.
 
 - **subagent** — A child agent created by a parent agent to parallelize or delegate work.
 
@@ -244,6 +321,7 @@ ended — "Ask the Automation Platform to..." is plainly wrong. Address the agen
 - ❌ "Ozzies" → Use "agents", "instances", or "subagents"
 - ❌ "Deploying an Oz" → Use "Deploying an agent"
 - ❌ "The Oz Agent" → Use "the agent" or "the Warp Agent"
+- ❌ "Warp's Agent" / "Warp's agent" / "Warp's own agent" → Use "the Warp Agent" (singular built-in harness) or "agents" / "Warp's Agents" (plural). Possessive modifiers of other nouns ("Warp's Agent Mode", "Warp's Agent Management Panel", "Warp's agentic terminal") and historical changelog entries are exempt.
 - ❌ "Oz is running" → Use "An agent is running" or "A run is in progress"
 - ❌ "AI agents" → Use "agents" (the "AI" prefix is redundant)
 - ❌ "Ambient Agents" / "ambient agents" → Use "Cloud Agents" / "cloud agents" ("ambient" is no longer a product term; acceptable only in code identifiers like `AmbientAgentConfig`)
@@ -253,8 +331,8 @@ ended — "Ask the Automation Platform to..." is plainly wrong. Address the agen
 
 ### What still says Oz
 
-Not every "Oz" in the docs is stale. These are deliberate and correct until
-2026-10-06, when they get their own value flip:
+Not every "Oz" in the docs is stale. These names change only when their
+specific interface changes, not on an inferred retirement date:
 
 - **The `oz` binary** and every `oz <command>` invocation. Commands inside code
   fences are never rewritten. `{VARS.WARP_AGENT_CLI}` renders "Oz CLI".
@@ -269,28 +347,30 @@ Not every "Oz" in the docs is stale. These are deliberate and correct until
   when the answer came back, rather than something a variable flip had already
   broken.*
 - **Changelog entries.** Historical records of what shipped under the old name.
+- **Transition explanations.** Historical product names identify what the reader is moving from; preserve "Transitioning from Oz" and existing Oz workflows.
 
 ## Platform terms
 
 - **Warp Platform API** — The HTTP API for sending work to factories and triggering and inspecting cloud agent runs programmatically.
   *Usage note:* Use `{VARS.WARP_PLATFORM_API}` in body prose and `{{WARP_PLATFORM_API}}` in frontmatter.
 
-- **Artifacts** — Files an agent produces during a run and uploads to Warp: screenshots, generated reports, build outputs, logs, or any other file the agent saves alongside its conversation. Retrieved with `oz artifact` (see the [Artifacts CLI reference](/agents/cli/oz-cli/artifacts/)) and one of the three data categories in [self-hosted agent data storage](/platform/data-storage/).
-  *Usage note:* Capitalize as **Artifacts** when referring to the named category (a CLI reference page, an Admin Panel storage category); lowercase "artifacts" as the generic noun for the files themselves.
+- **Artifacts** — Saved results and reported output references associated with agent runs: plans, screenshots, uploaded files (including recordings), pull requests, and external references. Uploaded file content is distinct from links to results hosted elsewhere; a sandbox file isn't automatically uploaded. See [Finding and sharing artifacts](/factories/artifacts/).
+  *Usage note:* The API uses `PLAN`, `PULL_REQUEST`, `SCREENSHOT`, `FILE`, and `EXTERNAL_REFERENCE`; a recording is a `FILE`, not a separate API type. Capitalize **Artifacts** for a named CLI or storage category; use lowercase for the generic noun. The file-storage category in [self-hosted agent data storage](/factories/self-hosting/data-storage/) doesn't imply Warp stores the contents of linked PRs or issues.
+  *Review record:* Artifact entry checked November 20, 2026 against `developers/agent-api-openapi.yaml` at `0074ba82260ecbbbd762e31fb3bb1730e13691ea`; this verifies the published API model, not live navigation or recipient access.
 
-- **Auth** — The agent settings field for choosing or creating the credential (a team-owned secret) a harness uses to authenticate with its provider, matched to that harness's supported credential types (Anthropic keys for Claude Code, an OpenAI key for Codex).
-  *Usage note:* Capitalize as **Auth** when referring to the settings field name.
+- "Auth" — The agent settings field for choosing or creating the credential (a team-owned secret) a harness uses to authenticate with its provider, matched to that harness's supported credential types (Anthropic keys for Claude Code, an OpenAI key for Codex).
+  *Usage note:* Preserve the field label's capitalization and use quotation marks, not bold, when the label is not clickable.
 
-- **Harness** — The agent runtime that executes a cloud agent's work, such as Warp Agent, Claude Code, or Codex. Configurable per agent, independent of the platform features (triggers, environments, secrets, observability) around the run.
-  *Usage note:* Capitalize as **Harness** when referring to the settings field name; lowercase "harness" as a generic noun.
+- "Harness" — The agent runtime that executes a cloud agent's work, such as Warp Agent, Claude Code, or Codex. Configurable per agent, independent of the platform features (triggers, environments, secrets, observability) around the run.
+  *Usage note:* Use the quoted label "Harness" for a non-clickable field name; lowercase "harness" as a generic noun.
 
 - **Host** — Where a task executes (Warp-hosted or customer-hosted).
 
 - **Integration** / **Integrations** — Configured connections between Warp and external tools (Slack, Linear, GitHub Actions) that trigger runs and post results back.
   *Usage note:* Use for the configured connection, not "plugin."
 
-- **Model** — The agent settings field for choosing which model a harness runs. Options come from the selected harness's own catalog, not Warp's, so changing harness clears the model and auth selections.
-  *Usage note:* Capitalize as **Model** when referring to the settings field name.
+- "Model" — The agent settings field for choosing which model a harness runs. Options come from the selected harness's own catalog, not Warp's, so changing harness clears the model and auth selections.
+  *Usage note:* Preserve the field label's capitalization and use quotation marks, not bold, when the label is not clickable.
 
 - **Outputs** — What a run produces (PRs, messages, reports, transcripts).
 
@@ -314,36 +394,38 @@ Not every "Oz" in the docs is stale. These are deliberate and correct until
 
 ## Warp Factories terminology
 
-### The product/instance rule
+Naming and formatting reviewed November 10, 2026 against `AGENTS.md` and `.agents/rules/warp-positioning.md`. Literal UI spelling is preserved; the formatting corrections do not certify interface availability.
 
-This works like GitHub Actions. **Warp Factories** is the product and is always
-written in full. An individual **factory** is a common noun and is always
-lowercase. A bare capitalized **Factory** is never a proper noun — there is no
-such product.
+### The platform/factory rule
 
-- ✅ "Warp Factories is in Early Access" (the product)
+**Warp Factories** names the infrastructure platform and is always written in
+full. An individual **factory** is a common noun and is always lowercase. A bare
+capitalized **Factory** is never a proper noun. Follow
+`.agents/rules/warp-positioning.md` for positioning.
+
+- ✅ "Warp Factories is in Early Access" (the platform name; verify availability separately)
 - ✅ "your factory", "each factory's agents", "set up a factory" (an instance)
 - ✅ "factory dashboard", "factory run", "factory agents", "factory definition"
 - ❌ "the Factory", "your Factory", "Factory runs", "Factory metrics"
-- ❌ "Factories" on its own to mean the product — write "Warp Factories"
+- ❌ "Factories" on its own to mean the platform — write "Warp Factories"
 
 Sentence-initial capitals are positional, not proper nouns: a heading, sidebar
 label, or page title may begin "Factory agents" or "Factory dashboard" for the
 same reason it would begin "Cloud agents." The rule governs mid-sentence prose.
 
 Verbatim product strings are quoted as they ship, even when they break the rule.
-The setup wizard currently renders **Factory name**, **Add your Factory to your
-team**, and "Factory running!", and the sidebar renders **Factory definition**.
+The setup wizard currently renders "Factory name", "Add your Factory to your
+team", and "Factory running!", and the sidebar renders **Factory definition**.
 Docs match the screen; the fix belongs in the app.
 
-- **Warp Factories** — Warp's product for deploying and operating cloud software factories: automation loops around the SDLC where cloud agents triage, spec, implement, review, and verify work, with humans in the loop at key decision points. Launched in Early Access 2026-08-18.
-  *Usage note:* Capitalize both words as the product name; plural "Factories." Always write it in full — never a bare "Factory" or "Factories." Distinct from "software factory" (see below), the generic industry term for the pattern.
+- **Warp Factories** — Warp's infrastructure platform on which teams build and operate their own software factories.
+  *Usage note:* Capitalize both words as the platform name; plural "Factories." Always write it in full — never a bare "Factory" or "Factories." Distinct from "software factory" (see below), the generic industry term for the pattern.
 
-- **software factory** — The generic, lowercase industry term for an automation loop around the SDLC (triage, spec, implement, review, verify). Warp Factories is Warp's product implementation of this pattern.
-  *Usage note:* Lowercase when used generically ("a software factory," "cloud software factories"). Capitalize only when part of the product name "Warp Factories."
+- **software factory** — The generic, lowercase industry term for a system of development workflows that automates parts of the software development lifecycle.
+  *Usage note:* Lowercase when used generically ("a software factory," "cloud software factories"). A team can build one on Warp Factories; the term does not require every lifecycle stage.
 
-- **factory** — An individual deployed instance of a software factory, built on Warp Factories infrastructure.
-  *Usage note:* Lowercase common noun ("your factory," "set up a factory").
+- **factory** — An individual software factory a team configures on Warp Factories infrastructure.
+  *Usage note:* Lowercase common noun ("your factory," "set up a factory"). Describe configured workflows, not a team of agents. Preserve literal agent role names, including foreman.
 
 - **factory definitions as code** — The practice of specifying a factory's repos, agent roles, skills, MCPs, and permissions as version-controlled code, similar to infrastructure-as-code. Enables rollback, canarying, and agentic self-improvement of the factory itself.
 
@@ -354,22 +436,31 @@ Docs match the screen; the fix belongs in the app.
   *Usage note:* Not a second concept. Use "task" only where the MCP surface forces it, and say once on the page that a task is the factory's work item. Never introduce "task" as a distinct unit of work.
 
 - **stages** — The phases a work item moves through, named as the factory dashboard's **Activity** view names them: **Triage**, **Planning**, **Building**, and **Reviewing**, plus the terminal stages **Complete** and **Cancelled**.
-  *Usage note:* Stage names are not agent names. The spec agent works the Planning stage, the implement agent works the Building stage, and the review agent works the Reviewing stage. Write stages with the dashboard's names so docs and screen agree; write agents with their own names (triage, spec, implement, review).
+  *Usage note:* Stage names are not agent names. The spec agent works the planning stage, the implement agent works the building stage, and the review agent works the reviewing stage. Use lowercase for stages in explanatory prose. Preserve the displayed spelling and capitalization when referencing exact UI labels, filters, or status values; sentence-initial and diagram labels may also begin with capitals. Write agents with their own names (triage, spec, implement, review).
 
-- **foreman agent** — The orchestrator agent that receives a work item's triggering context and dispatches subagents to move it through the factory, choosing model, harness, and context for each step.
-  *Usage note:* Lowercase "foreman" in prose. The foreman is an agent inside a factory, not the factory itself — never use the two interchangeably, and never call the foreman "the factory" even though setup gives them the same name by default.
+- foreman agent — The foreman is the agent that coordinates a factory's work and communicates with you. It delegates work to other agents, asks for your decisions when needed, and returns results.
+  *Usage note:* Lowercase "foreman" in prose and leave the name unbolded, including in list lead terms. The foreman is an agent inside a factory, not the factory itself — never use the two interchangeably, and never call the foreman "the factory" even though setup gives them the same name by default.
 
-- **Foreman name** / **`alias`** — The handle a team @-mentions to reach a factory's foreman from Slack and Linear. The factory dashboard labels the field **Foreman name** under **Settings** > **Identity**; the definition file key is [`alias`](/factories/factory-as-code/#alias).
-  *Usage note:* Bold **Foreman name** when referring to the field, and use `alias` when referring to the definition key. Factory setup defaults it to the factory's name, so the two usually match — say so wherever a reader could mistake the handle for the factory itself. This collision is the main reported source of foreman/factory confusion.
+- "Foreman name" / `alias` — The handle a team @-mentions to reach a factory's foreman from Slack and Linear. The factory dashboard labels the field "Foreman name" under **Settings** > **Identity**; the definition file key is [`alias`](/factories/factory-as-code/#alias).
+  *Usage note:* Use quotation marks, not bold, for the non-clickable field label "Foreman name", and use `alias` when referring to the definition key. Factory setup defaults it to the factory's name, so the two usually match — say so wherever a reader could mistake the handle for the factory itself. This collision is the main reported source of foreman/factory confusion.
+
+- **Factory Blueprints** — The feature for defining how work moves through a factory, with stages, assigned workers, transitions, and gates.
+  *Usage note:* Use **Factory Blueprints** for the feature name, page title, sidebar entry, and first mention on pages that introduce the feature. Once context is clear, use lowercase "blueprint" or "blueprints" for individual items (for example, "Factory Blueprints define how work moves through your factory... Choose a blueprint..."). Keep generic uses lowercase, and keep existing URLs (`/factories/blueprints/`) and code identifiers (`blueprint`) intact.
 
 - **Factory MCP** — The MCP server that lets any coding agent or MCP client interact with a factory: push work in, pull status, or guide sessions.
-  *Usage note:* The one sanctioned exception to the product/instance rule above, because it is the feature's own shipped name — the server registers as `warp-factory` and its skill calls itself "the Warp Factory MCP." Capitalize both words; do not generalize the exception to other phrases.
+  *Usage note:* Capitalize both words as the feature's own shipped name — the server registers as `warp-factory` and its skill calls itself "the Warp Factory MCP." Do not generalize the exception to generic phrases.
+
+- **Factory Workers** — Configured agents assigned to run stages in a factory.
+  *Usage note:* Capitalize **Factory Workers** (capital `F`, capital `W`) as the feature name; lowercase "worker" or "workers" for individual generic instances once context is clear. Confirmed November 30, 2026 (`@hongyi-chen`).
 
 - **`warp-factory`** — The conventional key for the Factory MCP server in an MCP client's configuration, as in `claude mcp add ... warp-factory` or a `"warp-factory": { "url": ... }` entry.
   *Usage note:* A name the reader chooses in their own client, not a Warp-owned identifier, and unrelated to a factory's name or a foreman's handle. Always code-formatted. Do not write it as `@warp-factory`, and do not introduce it as if it names a factory. Note that the same string also appears in the `warp-factory-examples` repository name and in an example IAM role — those are unrelated.
 
-- **factory dashboard** — The web app surface for operating a single factory: its work items, runs, agents, automations, and settings.
+- **factory dashboard** / **Dashboard** — The web app surface for operating a single factory: its work items, runs, agents, automations, and settings.
   *Usage note:* Lowercase common noun. Distinct from **Dashboard**, the metrics page inside it, which is also the factory's landing page — bold **Dashboard** when you mean that page, and leave "factory dashboard" unbolded when you mean the surface. Replaced "control room," a docs-only coinage that appeared nowhere in the product.
+
+- **webhook** / **Webhook** — A factory resource with a name, authentication mode, secret, and ingress URL that receives external HTTP events and triggers automations.
+  *Usage note:* Lowercase in prose; capitalize when quoting UI labels.
 
 - **automation** — A factory resource, defined by an `automations/<name>/automation.md` file, that starts runs on one or more triggers (a connected-tool event or a schedule) and routes them to a chosen agent, with optional filters and execution overrides.
   *Usage note:* Lowercase common noun. Distinct from the **Automation Platform**, the product; and from a **trigger**, the event that fires an automation.
@@ -377,8 +468,13 @@ Docs match the screen; the fix belongs in the app.
 - **runner** — A factory resource, defined by a `runners/<name>.yaml` file, that defines the compute a run executes on: operating system, architecture, sandbox image, and instance shape. Agents and automations select a runner by name, or inherit the factory's default.
   *Usage note:* Lowercase common noun. Scoped to a factory's definition; distinct from the general [cloud agent runner](/factories/runners/) reference, which covers the same concept for standalone cloud agents outside a factory.
 
-- **Scorer** — A configured LLM judge, scoped per factory to chosen agents and sampled at a set rate, that classifies completed runs against criteria you write, such as "did the agent run the tests before opening a PR?" A Scorer assigns a label (a classification with a score), not a freeform numeric grade. Feeds the **Dashboard** page's Scorer cards, benchmarks, and Self-improvement.
+- **Scorer** / **Scorers** — A configured LLM judge, scoped per factory to chosen agents and sampled at a set rate, that classifies completed runs against criteria you write, such as "did the agent run the tests before opening a PR?" A Scorer assigns a label (a classification with a score), not a freeform numeric grade. Feeds the **Dashboard** page's Scorer cards, benchmarks, and Self-improvement.
   *Usage note:* Capitalize "Scorer"/"Scorers" when referring to the feature or a configured instance ("create a Scorer," "Scorer cards"); lowercase only for a generic instance count or file listing ("two scorers," alongside "skills" in an example tree). Say "classify," never "grade" — the docs draw this distinction deliberately. The unit a Scorer evaluates is a **run** (a single agent execution), not a "conversation" or "completed work." `measure-and-improve/scorers.mdx` is the canonical page for what a Scorer is and how to configure one; other pages link there rather than repeating the definition.
+
+- **Self-improvement** — The factory dashboard view listing pull requests proposed to improve a factory's configuration based on Scorer results.
+  *Usage note:* Capitalize when referencing the dashboard page or feature name.
+
+*Glossary additions reviewed November 30, 2026 against existing published docs (`warpdotdev/docs@16b339f5`) during the full docs audit (`#1107`); this covers only the added entries (`Agentic Development Environment`, `Conversation Panel`, `MCP Panel`, `Settings Sync`, `Skill`/`Skills`, `Auto-memory`, `Custom Routers`, `Factory User`, `Factory Editor`, `Dashboard`, `Webhook`, `Scorers`, `Self-improvement`) and does not re-verify unrelated entries.*
 
 - **AI sovereignty** — Warp Factories' positioning around customer ownership and control of inference, hosting, and data exhaust (agent conversations, evals, memories) for their factory.
 
@@ -392,7 +488,7 @@ Docs match the screen; the fix belongs in the app.
 - **macOS** — not "Mac OS" or "Mac"
 - **Zero Data Retention (ZDR)** — Warp's agreements with contracted LLM providers not to train on or retain customer data. Capitalize as a proper term, including in headings ("Zero Data Retention (ZDR)"); keep the "(ZDR)" acronym on first mention in a section.
 - **SSO (Single Sign-On)** — Authentication through an organization's identity provider (Okta, Microsoft Entra ID, Google Workspace, or any SAML 2.0/OIDC provider). Always capitalize the acronym "SSO"; capitalize "Single Sign-On" when spelled out as the feature name.
-- **Bring Your Own LLM (BYOLLM)** — Warp Enterprise's routing of agent inference through a customer's own cloud infrastructure (AWS Bedrock or Google Cloud via Gemini Enterprise). Capitalize as a proper feature name, including in headings; keep the "(BYOLLM)" acronym on first mention in a section. Distinct from BYOK (Bring Your Own API Key), a self-serve, user-level feature.
+- **Bring Your Own LLM (BYOLLM)** — Warp Enterprise's routing of agent inference through a customer's own cloud infrastructure (AWS Bedrock or Google Cloud via Gemini Enterprise). Capitalize as a proper feature name, including in headings; keep the "(BYOLLM)" acronym on first mention in a section. Distinct from provider API-key BYOK, which can be personal or team-managed. Verify cloud support for each BYOLLM provider rather than treating them as interchangeable.
 
 ## Branded and informal terms
 
@@ -421,14 +517,31 @@ Docs match the screen; the fix belongs in the app.
 
 ## Billing and credits
 
-- **Add-on Credits** — capitalized as a product feature name
-- **Auto-reload** — the setting that automatically purchases another add-on credit pack when a user's balance drops below 100 credits. Hyphenated; capitalize the first letter only at the start of a sentence, bullet, or bolded list term.
-- **team-wide spend cap** — the admin-configured monthly ceiling on add-on credit spending across a whole team. Use instead of "budget" or "credit limit" when describing the cap. The per-account wording "monthly spend limit" refers to the same setting in single-user contexts.
-- **compute credits** — lowercase common noun; capitalize the first letter only at the start of a sentence or bullet. The compute bucket, consumed when an agent run uses Warp-hosted compute. Use alongside AI credits and platform credits when describing credit types.
-- **cloud agent credits** — lowercase common noun; capitalize the first letter only at the start of a sentence or bullet. Credits consumed by cloud agents, in contrast with local agent credits. Refers to the same compute bucket as compute credits; choose the term that fits the framing.
-- **platform credits** — lowercase common noun; capitalize the first letter only at the start of a sentence or bullet. The platform-infrastructure bucket, consumed for every cloud agent run plus local runs with customer-supplied inference.
-- **credits** — the unit of usage for AI features in Warp (lowercase, not "AI credits")
-- **Warp credits** — credits included with a subscription plan. Use in user-facing copy rather than "plan credits."
+Plan-family naming reviewed November 24, 2026 against HYC's PR #1067 review and the pricing page, with docs-maintainer approval. This naming update does not change eligibility or funding rules.
+
+- **Warp Agent plans** — The Free, Build, Max, Business, and Enterprise plan family for agent usage and included product features. Keep local versus cloud eligibility explicit; factory plans are separate.
+- **Warp Factories plans** — Plans for factory workflows, separate from Warp Agent plans.
+- **Product-qualified plans** — Prefer named tiers such as “the Build plan” once the page, heading, or surrounding prose establishes the plan family. Use “Warp Agent plans” or “Warp Factories plans” to establish scope or distinguish the offerings; do not repeat the family on every eligibility, funding, upgrade, or membership reference. When context alone is ambiguous, write “the Enterprise plan for Warp Factories,” not “Warp Factories Enterprise.” Keep each family's plans in separate sections or table columns; never blend names such as “Business, Scale, and Enterprise” into one list. Keep Enterprise contract exceptions and local versus cloud eligibility and billing explicit; shortening a plan reference does not change those rules.
+- **usage** — the general term for metered inference, Warp-hosted compute, and platform activity. Explain dollars versus credits when that distinction affects the task; use ordinary plan names elsewhere.
+- **usage balance** — usage available to the user or team billed for the work, subject to the applicable billing rules.
+  *Usage note:* Use "add usage" for the action of funding the balance, with "if needed" when an existing allowance may cover the work. Do not imply that every workflow uses a shared team balance or requires a new purchase.
+- **included usage** — the allowance included with a plan; distinguish it from purchased usage and contract-specific pools.
+- **purchased usage** — additional usage bought on an eligible plan. Distinguish the usage added to the balance from the payment amount.
+- **dollar usage** — a usage balance expressed in US dollars, not the subscription price or necessarily the amount paid for a purchase.
+- **purchase premium** — an additional payment cost when buying usage. Distinguish it from inference rates; don't describe it as an extra multiplier on each model call.
+- **Add-on Credits** — preserve this exact capitalization when quoting a shipped UI label or referring to a purchase shown in credits. Use "purchasing additional usage" for general guidance.
+- **auto-reload** — purchases the selected usage amount when the available balance runs low, subject to purchase controls. Do not make a credit threshold universal across billing units.
+- **monthly spend limit** — the team's control on additional usage purchases and auto-reloads. Match **Monthly spend limit** in UI instructions and preserve legacy anchors that use "monthly purchase limit." It is not an Enterprise consumption cap, a limit on spending an existing balance, or a guaranteed ceiling on payments or the whole invoice.
+- **Enterprise spending limits** — contract-specific controls on cloud, local, total, and per-user usage. Don't describe self-serve purchase controls as these separate consumption limits.
+- **compute usage** / **platform usage** — charge components, not necessarily separate balances. Platform usage measures billable agent time.
+- **credits**, **compute credits**, **cloud agent credits**, **platform credits**, **Warp credits** — use when an account bills in credits, for credit display units, and for exact UI labels. Keep common nouns lowercase; do not use the "AI credits" prefix.
+- **public identifiers** — retain credit-named API fields, error codes, CLI labels, and published URLs. A billing-unit change is not an identifier rename.
+
+### Billing usage notes
+
+- Keep current prices and purchase amounts on [Warp pricing](https://www.warp.dev/pricing). Link from the canonical billing pages; summaries and FAQs link to those pages rather than copying tables or contract rules.
+- Use "conversation usage" for the concept, and quote **Credit usage** when identifying the `/statusline` item. A credits/dollars display preference changes presentation, not charges, and isn't available on every account or surface.
+- Keep inference rates, purchase prices, included allowances, and recorded usage charges separate. "Public API rates" describes Warp-provided inference on eligible plans, not every cost on the invoice.
 
 ## External product names
 
@@ -441,6 +554,6 @@ Docs match the screen; the fix belongs in the app.
 - **Bitbucket Data Center** — Atlassian's official self-hosted Bitbucket edition name (alongside Bitbucket Server and Bitbucket Cloud). Capitalize all three words, including in headings ("Bitbucket Data Center / Server").
 - **Workload Identity Pool and Provider** — GCP's IAM resources for federating external identities. Capitalize as GCP's official term, including in headings.
 - **Workload Identity Federation** — GCP's mechanism for granting external identities access without a long-lived service account key. Capitalize as GCP's official term, including in headings.
-- **AWS S3** — Amazon's S3 object storage service, one of the providers for [self-hosted agent data storage](/platform/data-storage/). Warp's Admin Panel labels this option "AWS S3" to match its sibling entries (Google Cloud Storage, Azure Blob Storage); use "AWS S3" in Warp UI and docs contexts, and "Amazon S3" only when naming AWS's own documentation.
-- **Google Cloud Storage** — Google's object storage service, one of the providers for [self-hosted agent data storage](/platform/data-storage/).
-- **Azure Blob Storage** — Microsoft Azure's object storage service, one of the providers for [self-hosted agent data storage](/platform/data-storage/).
+- **AWS S3** — Amazon's S3 object storage service, one of the providers for [self-hosted agent data storage](/factories/self-hosting/data-storage/). Warp's Admin Panel labels this option "AWS S3" to match its sibling entries (Google Cloud Storage, Azure Blob Storage); use "AWS S3" in Warp UI and docs contexts, and "Amazon S3" only when naming AWS's own documentation.
+- **Google Cloud Storage** — Google's object storage service, one of the providers for [self-hosted agent data storage](/factories/self-hosting/data-storage/).
+- **Azure Blob Storage** — Microsoft Azure's object storage service, one of the providers for [self-hosted agent data storage](/factories/self-hosting/data-storage/).

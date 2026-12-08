@@ -12,7 +12,7 @@ import { VARS } from '@data/vars';
 The {VARS.WARP_AGENT_CLI} (the `oz` binary) is a supported legacy interface. Existing users do not need to change their workflows. For new multi-stage development workflows, use [Warp Factories](/factories/). Warp will publish guidance before any support change.
 :::
 
-This article describes the environment and integration setup that is required before you can trigger agents from external tools, like Slack or Linear. You will learn how to:
+Set up an environment and integration before triggering agents from external tools like Slack or Linear:
 
 * Create and configure the environment needed to run agents
 * Connect that environment to your team
@@ -24,9 +24,7 @@ This article describes the environment and integration setup that is required be
 Note: While cloud agents can be run individually via CLI without a team, integrations (Slack, Linear) require team membership.
 :::
 
-:::note
 For a quickstart guide to Warp integrations, see the [Integrations overview](/platform/integrations/).
-:::
 
 ## How integrations and environments work
 
@@ -35,7 +33,7 @@ Warp integrations connect external tools, like Slack or Linear, to agents that r
 There are three main components to know:
 
 * **Triggers** provide the context that tells Warp _what_ to run. A trigger could be a Slack message where you tag @warp, or a Linear issue or comment.
-* [**Integrations**](/platform/integrations/) are what connect the trigger surface (Slack, Linear) to Warp. An integration links the trigger to your [Warp team](/knowledge-and-collaboration/teams/) and handles posting results to the original tool, for example, replying in Slack.
+* [**Integrations**](/platform/integrations/) are what connect the trigger surface (Slack, Linear) to Warp. An integration links the trigger to your [Warp team](/platform/teams-and-admin-controls/) and handles posting results to the original tool, for example, replying in Slack.
 * **Environments** define how and where agents run your code. When an agent is triggered, Warp uses the environment to spin up a container, clone repositories, and execute the agent's workflow.
 
 ```
@@ -54,16 +52,14 @@ Agent
 Setting up an integration consists of three steps.
 
 1. **Create an environment** for the agent to run your code.
-2. **Authorize GitHub** so Warp can clone repositories, write code, debug issues, open pull requests, and more.
-3. **Configure** the Warp app with an integration.
+2. Authorize GitHub so Warp can clone repositories, write code, debug issues, open pull requests, and more.
+3. Configure the Warp app with an integration.
 
-:::tip
 If setup fails, use the returned error code to narrow the fix. Common errors include:
 
 * [`environment_setup_failed`](/factories/api-and-sdk/troubleshooting/errors/environment-setup-failed/) (environment initialization issues)
 * [`external_authentication_required`](/factories/api-and-sdk/troubleshooting/errors/external-authentication-required/) (missing GitHub or external-service authorization)
 * [`integration_not_configured`](/factories/api-and-sdk/troubleshooting/errors/integration-not-configured/) (incomplete integration setup)
-:::
 
 ---
 
@@ -88,9 +84,7 @@ Make sure you have:
 * A GitHub repository (or repositories) that the agent can work in.
 * A publicly-accessible Docker image that can build and run your code. Official images like `node`, `python`, or `rust` work for many projects.
 
-:::note
 You only need to create an environment once. It can be reused across Slack, Linear, and terminal triggers.
-:::
 
 ### Option 1: Guided environment setup (recommended)
 
@@ -191,15 +185,13 @@ You typically only need to handle this once per team, unless your repo access ch
 
 #### Team-level GitHub authorization
 
-For automated workflows that use an [agent API key](/agents/cli/oz-cli/api-keys/) (CI/CD pipelines, scheduled agents, SDK-triggered runs), you can configure team GitHub authorization so the agent authenticates with the Warp Factories GitHub App instead of an individual's personal token.
+For automated workflows that use an [agent API key](/agents/cli/oz-cli/api-keys/) (CI/CD pipelines, [scheduled agents](/platform/triggers/scheduled-agents/), SDK-triggered runs), you can configure team GitHub authorization so the agent authenticates with the Warp Factories GitHub App instead of an individual's personal token.
 
 This requires a Warp team admin to enable the GitHub organization in the Admin Panel (**Settings** > **Admin Panel** > **Platform**). Once configured, tasks initiated with an agent API key can clone repos and open pull requests using the GitHub App installation token.
 
 For full setup instructions, see [Team GitHub authorization](/platform/team-access-billing-and-identity/#team-github-authorization).
 
-:::note
 **Using API keys:** Personal API keys authenticate as you, so the agent runs with your GitHub permissions and code changes are attributed to your account. Agent API keys with [team GitHub authorization](/platform/team-access-billing-and-identity/#team-github-authorization) configured use the GitHub App token instead.
-:::
 
 ---
 
@@ -207,9 +199,7 @@ For full setup instructions, see [Team GitHub authorization](/platform/team-acce
 
 Once you have set up at least one environment, you can create integrations that connect it to Slack or Linear.
 
-:::note
 For easier setup, use the <a href={VARS.WEB_APP_URL}>{VARS.WEB_APP}</a> to configure integrations with a guided flow.
-:::
 
 Alternatively, use the CLI where `<ENV_ID>` is your environment ID:
 
@@ -219,9 +209,7 @@ oz integration create slack --environment <ENV_ID>
 oz integration create linear --environment <ENV_ID>
 ```
 
-:::note
 If you omit `--environment`, the CLI will show a list of environments and prompt you to choose one.
-:::
 
 The CLI then:
 
@@ -229,9 +217,7 @@ The CLI then:
 2. Opens a browser flow to install the Warp app into your Slack workspace or Linear workspace.
 3. Generates an **integration ID** you can later list or delete.
 
-:::note
 The [GitHub integration](/platform/integrations/github/), which starts agents from `@warp-agent` mentions on issues and pull requests, isn't created with `oz integration create`. It's set up by installing the Warp Factories GitHub App and enabling the GitHub organization in the Admin Panel.
-:::
 
 **Additional `integration create` flags:**
 
@@ -269,9 +255,7 @@ oz integration update slack \
 * `--model <MODEL_ID>` — update the default model.
 * `--host <WORKER_ID>` — update the execution host.
 
-:::note
 For more details, see the dedicated pages for [Slack](/platform/integrations/slack/) and [Linear](/platform/integrations/linear/) integrations.
-:::
 
 ## How are environments used at runtime?
 
@@ -294,19 +278,11 @@ At a high level, each run works like this:
 7. **The container is destroyed**\
    After the run completes, the container is torn down. Each run starts from a clean, isolated environment.
 
-## Next steps
+To extend your setup, you can adjust setup commands, switch to a custom Docker image, include additional repositories, add custom prompts for consistent agent behavior, or create separate environments for different workflows or teams.
 
-You now have everything needed to trigger agents from your team's tools. From here, you can:
-
-* Add or adjust setup commands
-* Switch to a custom Docker image
-* Include additional repositories
-* Add custom prompts for consistent agent behavior
-* Create separate environments for different workflows or teams
-
-**Additional reading**
+## Related pages
 
 * [Cloud Agents Overview](/platform/)
 * [{VARS.WARP_AUTOMATION_PLATFORM}](/platform/overview/)
-* [Slack](/platform/integrations/slack/), [Linear](/platform/integrations/linear/), [GitHub](/platform/integrations/github/), and [GitHub Actions](/platform/integrations/github-actions/) integrations
+* [Integrations](/platform/integrations/) - Connect agents to your team's tools
 * [Troubleshooting](/agents/cli/oz-cli/troubleshooting/)

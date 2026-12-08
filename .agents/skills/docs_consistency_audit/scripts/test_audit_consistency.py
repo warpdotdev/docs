@@ -5,10 +5,13 @@ from __future__ import annotations
 
 import copy
 import concurrent.futures
+import contextlib
 import datetime as dt
 import importlib.util
+import io
 import json
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -450,6 +453,50 @@ class ContextVerificationTests(unittest.TestCase):
             self.assertIsNone(result)
 
 
+class RedirectTests(unittest.TestCase):
+    def load(self, entries):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "vercel.json"
+            path.write_text(json.dumps({"redirects": [
+                {"source": source, "destination": destination}
+                for source, destination in entries
+            ]}))
+            return audit.load_verified_redirects(path)
+
+    def test_slash_canonicalization_is_not_a_cycle_in_either_direction(self):
+        for source, destination in (("/agents", "/agents/"), ("/agents/", "/agents")):
+            with self.subTest(source=source):
+                redirects = self.load([
+                    ("/old", "/older/"), ("/older", "/agents/"),
+                    (source, destination),
+                ])
+                self.assertNotIn("/agents", redirects)
+                self.assertEqual(audit.canonical_redirect_route("/old", redirects), "/agents")
+                old, new = claim(path="old.mdx"), claim(path="agents.mdx")
+                old["source"]["route"], new["source"]["route"] = "/old/", "/agents/"
+                self.assertEqual(
+                    audit.normalize_claim(audit.apply_redirect_identity(old, redirects))["claim_id"],
+                    audit.normalize_claim(audit.apply_redirect_identity(new, redirects))["claim_id"],
+                )
+
+    def test_genuine_self_and_multi_route_cycles_still_fail(self):
+        for entries in (
+            [("/agents", "/agents")],
+            [("/agents/", "/agents/")],
+            [("/a", "/b/"), ("/b", "/a/")],
+        ):
+            with self.subTest(entries=entries):
+                redirects = self.load(entries)
+                with self.assertRaisesRegex(audit.AuditError, "Redirect cycle"):
+                    audit.canonical_redirect_route(entries[0][0], redirects)
+
+    def test_repository_redirects_do_not_create_false_cycles(self):
+        redirects = audit.load_verified_redirects(SCRIPT.parents[4] / "vercel.json")
+        self.assertTrue(redirects)
+        for route in sorted(set(redirects) | set(redirects.values())):
+            audit.canonical_redirect_route(route, redirects)
+
+
 class FingerprintAndLifecycleTests(unittest.TestCase):
     def setUp(self):
         self.left = claim()
@@ -560,6 +607,90 @@ class FingerprintAndLifecycleTests(unittest.TestCase):
         self.assertEqual(carried["status"], "active")
         self.assertEqual(carried["lifecycle"], "existing")
         self.assertTrue(carried["carried_forward_due_to_incomplete_run"])
+
+
+class PriorFindingTests(unittest.TestCase):
+    def setUp(self):
+        self.claims = [
+            claim(path="overview.mdx", topic="cli", value=5000),
+            claim(path="reference.mdx", topic="cli", value=3000),
+        ]
+        self.candidate = audit.generate_candidates(self.claims, RULES)[0]
+        self.saved = audit.normalize_finding({
+            **finding(*reversed(self.claims)),
+            "category": "permissions",
+            "topic": "cli",
+        })
+        self.previous = {"findings": {self.saved["finding_id"]: self.saved}}
+
+    def test_matches_stable_claim_pair_not_category_or_claim_order(self):
+        result = audit.prior_finding_for_candidate(self.candidate, self.previous)
+        self.assertEqual(result, self.saved)
+        self.assertEqual(result["category"], "permissions")
+        self.assertEqual(self.candidate["left"]["topic"], "cli")
+        result["title"] = "Changed locally"
+        self.assertEqual(self.saved["title"], "Conflicting limit")
+
+    def test_no_match_returns_none_even_with_same_topic_and_category(self):
+        unrelated = audit.normalize_finding({
+            **finding(self.claims[0], claim(path="other.mdx", topic="cli")),
+            "category": "cli",
+            "topic": "cli",
+        })
+        previous = {"findings": {unrelated["finding_id"]: unrelated}}
+        self.assertIsNone(audit.prior_finding_for_candidate(self.candidate, previous))
+        self.assertIsNone(audit.prior_finding_for_candidate(self.candidate, {"findings": {}}))
+
+    def test_ambiguous_saved_claim_pairs_are_rejected(self):
+        duplicate = copy.deepcopy(self.saved)
+        duplicate["category"] = "cli"
+        duplicate = audit.normalize_finding(duplicate)
+        previous = copy.deepcopy(self.previous)
+        previous["findings"][duplicate["finding_id"]] = duplicate
+        with self.assertRaisesRegex(audit.AuditError, "Multiple saved findings"):
+            audit.prior_finding_for_candidate(self.candidate, previous)
+
+    def test_command_reads_saved_state_without_mutating_it(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            state = root / "state"
+            candidates = root / "candidates.json"
+            audit.write_json(candidates, {"candidates": [self.candidate]})
+            audit.write_json(state / "findings.json", self.previous)
+            before = {path: path.read_bytes() for path in state.rglob("*") if path.is_file()}
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                status = audit.main([
+                    "prior-finding", "--candidates", str(candidates),
+                    "--candidate-id", self.candidate["candidate_id"],
+                    "--state-dir", str(state),
+                ])
+            self.assertEqual(status, 0)
+            self.assertEqual(json.loads(output.getvalue()), {
+                "candidate_id": self.candidate["candidate_id"],
+                "finding": self.saved,
+            })
+            self.assertEqual(before, {
+                path: path.read_bytes() for path in state.rglob("*") if path.is_file()
+            })
+
+    def test_command_rejects_unknown_or_duplicate_candidate_ids(self):
+        with tempfile.TemporaryDirectory() as directory:
+            candidates = Path(directory) / "candidates.json"
+            for items in ([], [self.candidate, self.candidate]):
+                with self.subTest(candidates=len(items)):
+                    audit.write_json(candidates, {"candidates": items})
+                    output = io.StringIO()
+                    errors = io.StringIO()
+                    with contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors):
+                        status = audit.main([
+                            "prior-finding", "--candidates", str(candidates),
+                            "--candidate-id", self.candidate["candidate_id"],
+                            "--state-dir", directory,
+                        ])
+                    self.assertEqual(status, 2)
+                    self.assertEqual(output.getvalue(), "")
+                    self.assertIn("exactly one candidate", errors.getvalue())
 
 
 class PipelinePrepassTests(unittest.TestCase):
@@ -1141,6 +1272,1053 @@ class NotificationTests(unittest.TestCase):
         })
         self.assertTrue(result["should_post"])
         self.assertEqual(result["reason"], "blocked")
+        self.assertIn("could not check docs", result["message"])
+        self.assertIn("no failure reason was recorded", result["message"])
+        self.assertIn("count is unknown", result["message"])
+        self.assertNotIn("0 new", result["message"])
+
+    def test_blocked_run_explains_coverage_history_and_next_action(self):
+        result = self.render({
+            "run_id": "do-not-put-this-in-the-headline",
+            "coverage": "blocked",
+            "failure": {"stage": "redirect-normalization", "code": "redirect-cycle"},
+            "summary": {"active": 2},
+            "report_context": {
+                "pages_extracted": 0, "total_pages": 390,
+                "prior_state_available": True, "last_completed_run": None,
+            },
+            "lifecycle_changes": [],
+        })
+        message = result["message"]
+        for expected in (
+            "conflicting or stale claims", "redirect checker detected a loop",
+            "0/390 pages extracted", "No new results", "2 previously active",
+            "did not verify their current status", "Next action",
+            "no completed full audit", "<https://example.test/run|Run details>",
+            "<https://example.test/pr|Saved findings and audit history>",
+            "no documentation fixes",
+        ):
+            self.assertIn(expected, message)
+        self.assertNotIn("do-not-put-this-in-the-headline", message)
+
+    def artifact(self, coverage="complete", **changes):
+        item = finding(claim(path="one.mdx"), claim(path="two.mdx", value=3000))
+        item.update({
+            "lifecycle": "new",
+            "rationale": "The overview and reference give different file limits.",
+            "suggested_resolution": "Confirm the limit, then align the overview.",
+            **changes,
+        })
+        return {
+            "coverage": coverage,
+            "summary": {"new": 1, "changed": 0, "resolved": 0, "existing": 2, "active": 3},
+            "report_context": {"pages_extracted": 8, "total_pages": 390, "carried_forward": 2},
+            "lifecycle_changes": [item],
+        }
+
+    def test_complete_message_has_conflict_pages_and_action(self):
+        message = self.render(self.artifact())["message"]
+        for expected in (
+            "audit completed", "New · medium severity", "overview and reference",
+            "<https://docs.warp.dev/one.mdx|/one.mdx>", "Confirm the limit",
+            "2 unchanged active",
+        ):
+            self.assertIn(expected, message)
+
+    def test_partial_message_does_not_imply_complete_verification(self):
+        message = self.render(self.artifact("partial"))["message"]
+        self.assertIn("partial audit", message)
+        self.assertIn("8/390 pages extracted", message)
+        self.assertIn("2 active findings were carried forward without rechecking", message)
+        self.assertNotIn("audit completed", message)
+
+    def test_resolved_finding_does_not_request_an_edit(self):
+        message = self.render(self.artifact(lifecycle="resolved", reopened=True))["message"]
+        self.assertIn("Resolved · medium severity", message)
+        self.assertIn("No edits requested", message)
+        self.assertNotIn("Confirm the limit", message)
+
+    def test_partial_or_blocked_never_announces_resolution(self):
+        for coverage in ("partial", "blocked"):
+            artifact = self.artifact(coverage, lifecycle="resolved")
+            result = self.render(artifact)
+            self.assertEqual(result["actionable_finding_ids"], [])
+            if coverage == "partial":
+                self.assertFalse(result["should_post"])
+
+    def test_policy_findings_require_human_review(self):
+        message = self.render(self.artifact(requires_human_review=True))["message"]
+        self.assertIn("Human policy review required", message)
+        self.assertNotIn("Confirm the limit", message)
+        message = self.render(self.artifact(category="privacy"))["message"]
+        self.assertIn("Human policy review required", message)
+
+    def test_reopened_findings_are_named(self):
+        message = self.render(self.artifact(lifecycle="changed", reopened=True))["message"]
+        self.assertIn("Reopened ·", message)
+
+    def test_changes_are_severity_ordered_and_limited_to_three(self):
+        artifact = self.artifact()
+        artifact["lifecycle_changes"] = [
+            {**artifact["lifecycle_changes"][0], "finding_id": str(i),
+             "severity": severity, "title": f"Finding {i}"}
+            for i, severity in enumerate(("low", "high", "medium", "high"))
+        ]
+        message = self.render(artifact)["message"]
+        self.assertLess(message.index("Finding 1"), message.index("Finding 3"))
+        self.assertLess(message.index("Finding 3"), message.index("Finding 2"))
+        self.assertNotIn("Finding 0", message)
+        self.assertIn("1 more change is", message)
+
+    def test_low_confidence_and_existing_findings_remain_silent(self):
+        for changes in ({"confidence": "low"}, {"lifecycle": "existing"}):
+            result = self.render(self.artifact(**changes))
+            self.assertFalse(result["should_post"])
+            self.assertIsNone(result["message"])
+
+    def test_high_severity_medium_confidence_still_posts(self):
+        result = self.render(self.artifact(severity="high", confidence="medium"))
+        self.assertTrue(result["should_post"])
+
+    def test_private_evidence_is_rejected(self):
+        artifact = self.artifact()
+        artifact["lifecycle_changes"][0]["rationale"] = "warpdotdev/warp-server"
+        with self.assertRaises(audit.AuditError):
+            self.render(artifact)
+        artifact = self.artifact()
+        artifact["lifecycle_changes"][0]["claims"][0]["source"]["visibility"] = "private"
+        with self.assertRaises(audit.AuditError):
+            self.render(artifact)
+
+    def test_slack_markup_is_escaped_and_urls_are_validated(self):
+        message = self.render(self.artifact(title="<!channel> <https://evil.test|click>"))["message"]
+        self.assertNotIn("<!channel>", message)
+        self.assertIn("&lt;!channel&gt;", message)
+        for url in ("http://example.test", "https://user:password@example.test", "https://x|bad"):
+            with self.assertRaises(audit.AuditError):
+                audit.slack_link(url, "Run details")
+
+
+class BlockedReportTests(unittest.TestCase):
+    def test_early_failure_without_state_records_unknown_counts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "blocked.json"
+            self.assertEqual(audit.main([
+                "blocked-report", "--run-id", "run-1", "--stage", "preflight",
+                "--code", "state-unavailable", "--output", str(output),
+            ]), 0)
+            artifact = json.loads(output.read_text())
+            message = audit.render_notification(artifact)["message"]
+            self.assertIn("Saved audit history could not be loaded safely", message)
+            self.assertIn("Page coverage was not recorded", message)
+            self.assertNotIn("0/0", message)
+
+    def test_blocked_report_reads_but_does_not_modify_prior_state(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            state = root / "state"
+            state.mkdir()
+            audit.write_json(state / "manifest.json", {"last_completed_run": None})
+            audit.write_json(state / "findings.json", {"findings": {
+                "active": {"status": "active"}, "resolved": {"status": "resolved"},
+            }})
+            before = {path: path.read_bytes() for path in state.iterdir()}
+            output = root / "blocked.json"
+            self.assertEqual(audit.main([
+                "blocked-report", "--run-id", "run-1", "--stage", "comparison",
+                "--code", "comparison-failed", "--state-dir", str(state),
+                "--pages", "8", "--total-pages", "390", "--output", str(output),
+            ]), 0)
+            artifact = json.loads(output.read_text())
+            self.assertEqual(artifact["summary"]["active"], 1)
+            self.assertEqual(artifact["lifecycle_changes"], [])
+            self.assertEqual(before, {path: path.read_bytes() for path in state.iterdir()})
+
+    def test_invalid_counts_fail_without_writing_report(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "blocked.json"
+            for pages, total in (("-1", "390"), ("391", "390")):
+                self.assertEqual(audit.main([
+                    "blocked-report", "--run-id", "run-1", "--stage", "inventory",
+                    "--code", "unknown", "--pages", pages, "--total-pages", total,
+                    "--output", str(output),
+                ]), 2)
+                self.assertFalse(output.exists())
+
+
+    def test_report_cannot_overwrite_saved_state(self):
+        with tempfile.TemporaryDirectory() as directory:
+            state = Path(directory)
+            target = state / "manifest.json"
+            target.write_text('{"last_completed_run": null}')
+            before = target.read_bytes()
+            self.assertEqual(audit.main([
+                "blocked-report", "--run-id", "run-1", "--stage", "comparison",
+                "--code", "comparison-failed", "--state-dir", str(state),
+                "--output", str(target),
+            ]), 2)
+            self.assertEqual(target.read_bytes(), before)
+
+
+class TestFalconerAuditHardening(unittest.TestCase):
+    def test_api_authority_compares_singleton_claim_and_requires_adjudication(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            spec_path = root / "developers/agent-api-openapi.yaml"
+            spec_path.parent.mkdir()
+            spec_path.write_text(
+                "openapi: 3.0.3\npaths:\n  /agent/runs:\n    get:\n"
+                "      parameters:\n        - name: name\n          in: query\n"
+            )
+            item = audit.parse_openapi_query_parameters(spec_path.read_text())[0]
+            authority = audit.authority_record(
+                topic="api-parameter",
+                entity=f"{item['method']} {item['path']}:{item['name']}",
+                predicate="query-parameter",
+                value={"type": "parameter", "normalized": item["name"]},
+                qualifiers={"release_statuses": ["ga"]},
+                source_class="released-openapi",
+                visibility="public",
+                release_scope="released-public-openapi",
+                repository="warpdotdev/docs",
+                path="developers/agent-api-openapi.yaml",
+                source_commit="abc123",
+                evidence_hash=audit.sha256_text(spec_path.read_text()),
+                quote=item["quote"],
+                line_start=item["line_start"],
+                line_end=item["line_end"],
+            )
+            authorities = root / "authorities.json"
+            audit.write_json(authorities, {"authority_records": [authority]})
+            claims_path = root / "claims.json"
+            wrong_claim = write_claim_page(
+                root, "api.mdx", "GET /agent/runs filters by config_name.",
+                topic="api-parameter", entity="GET /agent/runs:name",
+                predicate="query-parameter", value="config_name",
+                value_type="parameter",
+            )
+            audit.write_json(claims_path, {"claims": [wrong_claim]})
+            args = run_args(root, claims_path, authorities=authorities)
+            self.assertEqual(audit.run_pipeline(args), 0)
+            candidates = audit.load_json(Path(args.candidate_output))["candidates"]
+            self.assertEqual(len(candidates), 1)
+            candidate = candidates[0]
+            self.assertTrue(candidate["exact_typed_mismatch"])
+            self.assertEqual(candidate["left"]["value"]["normalized"], "name")
+            self.assertEqual(candidate["right"]["value"]["normalized"], "config_name")
+            audit.validate_claim_quote(candidate["left"], {"warpdotdev/docs": root})
+            artifact = audit.load_json(Path(args.artifact_json))
+            self.assertEqual(artifact["coverage"], "partial")
+            self.assertEqual(artifact["summary"]["active"], 0)
+
+            adjudication = verification_for(
+                candidate, [candidate["left"], candidate["right"]],
+            )
+            audit.write_json(claims_path, {
+                "claims": [wrong_claim], "adjudicated_findings": [adjudication],
+            })
+            self.assertEqual(audit.run_pipeline(args), 0)
+            self.assertEqual(audit.validate_state_tree(Path(args.state_dir)), [])
+            artifact = audit.load_json(Path(args.artifact_json))
+            self.assertEqual(artifact["summary"]["active"], 1)
+
+            (root / "api.mdx").write_text("Changed page awaiting extraction.\n")
+            inventory = root / "inventory.json"
+            audit.write_json(inventory, {
+                "pages": {"api.mdx": {"extraction_status": "changed"}},
+                "extraction_plan": {
+                    "selected_pages": [], "backlog_pages": ["api.mdx"],
+                },
+            })
+            args.inventory = str(inventory)
+            audit.write_json(claims_path, {"claims": []})
+            self.assertEqual(audit.run_pipeline(args), 0)
+            artifact = audit.load_json(Path(args.artifact_json))
+            self.assertEqual(artifact["coverage"], "partial")
+            self.assertEqual(artifact["summary"]["active"], 1)
+            self.assertEqual(artifact["summary"]["candidate_pairs"], 0)
+            self.assertEqual(audit.validate_state_tree(Path(args.state_dir)), [])
+            args.inventory = None
+
+            for entity, value, qualifiers in (
+                ("GET /agent/runs:name", "name", {}),
+                ("POST /agent/runs:name", "config_name", {}),
+                ("GET /agent/runs:name", "config_name", {"release_statuses": ["beta"]}),
+            ):
+                with self.subTest(entity=entity, value=value, qualifiers=qualifiers):
+                    doc_claim = write_claim_page(
+                        root, "api.mdx", f"The query parameter is {value}.",
+                        topic="api-parameter", entity=entity,
+                        predicate="query-parameter", value=value,
+                        value_type="parameter", qualifiers=qualifiers,
+                    )
+                    audit.write_json(claims_path, {"claims": [doc_claim]})
+                    self.assertEqual(audit.run_pipeline(args), 0)
+                    self.assertEqual(
+                        audit.load_json(Path(args.candidate_output))["candidates"], [],
+                    )
+
+    def test_sync_authorities_fast_forwards_clean_repo_and_rejects_dirty(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            origin = root / "origin.git"
+            work = root / "work"
+            subprocess.run(["git", "init", "--bare", "-b", "main", str(origin)], check=True, capture_output=True)
+            subprocess.run(["git", "clone", str(origin), str(work)], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(work), "config", "user.email", "test@example.com"], check=True)
+            subprocess.run(["git", "-C", str(work), "config", "user.name", "Test"], check=True)
+            (work / "file.txt").write_text("v1\n")
+            subprocess.run(["git", "-C", str(work), "add", "file.txt"], check=True)
+            subprocess.run(["git", "-C", str(work), "commit", "-m", "v1"], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(work), "push", "origin", "main"], check=True, capture_output=True)
+            # Push a second commit from another clone so work is behind origin/main
+            other = root / "other"
+            subprocess.run(["git", "clone", str(origin), str(other)], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(other), "config", "user.email", "test@example.com"], check=True)
+            subprocess.run(["git", "-C", str(other), "config", "user.name", "Test"], check=True)
+            (other / "file.txt").write_text("v2\n")
+            subprocess.run(["git", "-C", str(other), "add", "file.txt"], check=True)
+            subprocess.run(["git", "-C", str(other), "commit", "-m", "v2"], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(other), "push", "origin", "main"], check=True, capture_output=True)
+            expected_head = subprocess.run(
+                ["git", "-C", str(other), "rev-parse", "HEAD"],
+                check=True, capture_output=True, text=True,
+            ).stdout.strip()
+
+            synced = audit.sync_read_only_repo(work)
+            self.assertTrue(synced["synced"])
+            self.assertEqual(synced["default_branch"], "main")
+            self.assertEqual(synced["commit"], expected_head)
+
+            # Dirty tree must fail loud
+            (work / "file.txt").write_text("dirty\n")
+            with self.assertRaises(audit.AuditError):
+                audit.sync_read_only_repo(work)
+
+    def test_inventory_prioritizes_backlog_and_tracks_full_corpus(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs_repo = root / "docs"
+            content = docs_repo / "src/content/docs"
+            content.mkdir(parents=True)
+            subprocess.run(["git", "init", "-b", "main", str(docs_repo)], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(docs_repo), "config", "user.email", "t@e.com"], check=True)
+            subprocess.run(["git", "-C", str(docs_repo), "config", "user.name", "T"], check=True)
+            for name in ("a.mdx", "b.mdx", "c.mdx"):
+                (content / name).write_text(f"---\ntitle: {name}\n---\nDefault is true.\n")
+            subprocess.run(["git", "-C", str(docs_repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(docs_repo), "commit", "-m", "init"], check=True, capture_output=True)
+
+            inv1 = root / "inv1.json"
+            self.assertEqual(audit.main([
+                "inventory", "--docs-repo", str(docs_repo),
+                "--max-pages", "1", "--output", str(inv1),
+            ]), 0)
+            d1 = json.loads(inv1.read_text())
+            self.assertEqual(d1["extraction_plan"]["selected_pages"], ["src/content/docs/a.mdx"])
+            self.assertEqual(d1["extraction_plan"]["backlog_pages"], ["src/content/docs/b.mdx", "src/content/docs/c.mdx"])
+            self.assertEqual(d1["extraction_plan"]["deterministic_full_corpus_count"], 3)
+
+            # Round-trip through run_pipeline writing persisted state/manifest.json
+            state_dir = root / "state"
+            claims_path = root / "claims.json"
+            claims_path.write_text(json.dumps({
+                "schema_version": 1,
+                "processed_pages": ["src/content/docs/a.mdx"],
+                "claims": [],
+                "adjudicated_findings": [],
+                "extraction_failures": [],
+            }))
+            self.assertEqual(audit.main([
+                "run",
+                "--claims", str(claims_path),
+                "--inventory", str(inv1),
+                "--repository-root", f"warpdotdev/docs={docs_repo}",
+                "--state-dir", str(state_dir),
+                "--artifact-json", str(root / "art.json"),
+                "--artifact-markdown", str(root / "art.md"),
+                "--source-commit", "abc123",
+            ]), 0)
+            saved_manifest = json.loads((state_dir / "manifest.json").read_text())
+            self.assertEqual(
+                saved_manifest["backlog_pages"],
+                ["src/content/docs/b.mdx", "src/content/docs/c.mdx"],
+            )
+
+            # Second inventory using the persisted state/manifest.json prioritizes top-level backlog_pages
+            inv2 = root / "inv2.json"
+            self.assertEqual(audit.main([
+                "inventory", "--docs-repo", str(docs_repo),
+                "--previous-manifest", str(state_dir / "manifest.json"),
+                "--full", "--max-pages", "1", "--output", str(inv2),
+            ]), 0)
+            d2 = json.loads(inv2.read_text())
+            self.assertEqual(d2["extraction_plan"]["selected_pages"], ["src/content/docs/b.mdx"])
+            self.assertEqual(d2["extraction_plan"]["deterministic_full_corpus_count"], 3)
+
+    def test_deterministic_full_corpus_source_vs_docs_outside_extraction_window(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs_repo = root / "docs"
+            content = docs_repo / "src/content/docs"
+            content.mkdir(parents=True)
+            subprocess.run(["git", "init", "-b", "main", str(docs_repo)], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(docs_repo), "config", "user.email", "t@e.com"], check=True)
+            subprocess.run(["git", "-C", str(docs_repo), "config", "user.name", "T"], check=True)
+            # Page a.mdx is selected by --max-pages 1; pages b/c/d are in backlog_pages (outside LLM window)
+            (content / "a.mdx").write_text("---\ntitle: Clean\n---\nNothing wrong here.\n")
+            (content / "b-settings.mdx").write_text(
+                "---\ntitle: Settings\n---\n## Privacy\n"
+                "* `agents.cloud_conversation_storage_enabled` — Default: `false`.\n"
+            )
+            (content / "c-slash.mdx").write_text(
+                "---\ntitle: Forking\n---\n## Slash\n"
+                "Type `/fork from` to branch from an earlier query.\n"
+            )
+            (content / "d-shortcuts.mdx").write_text(
+                "---\ntitle: Shortcuts\n---\n## Keys\n"
+                "* **Open conversation selector** - `⌘Y` (macOS) / `Ctrl+Y` (Windows/Linux)\n"
+            )
+            subprocess.run(["git", "-C", str(docs_repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(docs_repo), "commit", "-m", "init"], check=True, capture_output=True)
+
+            # Real temporary warp source repo parsed by the actual adapters
+            warp_repo = root / "warp"
+            (warp_repo / "app/src/settings").mkdir(parents=True)
+            (warp_repo / "app/src/settings/privacy.rs").write_text(
+                'define_settings_group!(WarpDrivePrivacySettings, settings: [\n'
+                '    is_cloud_conversation_storage_enabled: IsCloudConversationStorageEnabled {\n'
+                '        type: bool,\n'
+                '        default: true,\n'
+                '        private: false,\n'
+                '        toml_path: "agents.cloud_conversation_storage_enabled",\n'
+                '    },\n'
+                ']);\n'
+            )
+            sc_dir = warp_repo / "app/src/search/slash_command_menu/static_commands"
+            sc_dir.mkdir(parents=True)
+            (sc_dir / "commands.rs").write_text(
+                'pub const FORK_FROM: StaticCommand = StaticCommand {\n'
+                '    name: "/fork-from",\n'
+                '};\n'
+            )
+            (sc_dir / "bindings.rs").write_text(
+                'pub fn default_binding_for_command(name: &\'static str) {\n'
+                '    match name {\n'
+                '        "/conversations" => DefaultSlashCommandBinding::PerPlatform(PerPlatformKeystroke {\n'
+                '            mac: "cmd-y",\n'
+                '            linux_and_windows: "ctrl-shift-Y",\n'
+                '        }),\n'
+                '        _ => DefaultSlashCommandBinding::None,\n'
+                '    }\n'
+                '}\n'
+            )
+
+            settings_defaults = audit.parse_settings_defaults(warp_repo)
+            slash_cmds, slash_shortcuts = audit.parse_static_slash_commands(warp_repo)
+            records = []
+            for item in settings_defaults:
+                records.append(audit.authority_record(
+                    topic="settings-default",
+                    entity=item["toml_path"],
+                    predicate="default-value",
+                    value=item["value"],
+                    qualifiers={"release_statuses": ["ga"]},
+                    source_class="public-source-derived",
+                    visibility="public",
+                    release_scope="public-ga",
+                    repository="warpdotdev/warp",
+                    path=item["path"],
+                    source_commit="warp123",
+                    evidence_hash=item["evidence_hash"],
+                    quote=item["quote"],
+                    line_start=item["line_start"],
+                    line_end=item["line_end"],
+                ))
+            for item in slash_cmds:
+                records.append(audit.authority_record(
+                    topic="slash-command",
+                    entity=item["name"],
+                    predicate="defined",
+                    value={"type": "boolean", "normalized": True},
+                    qualifiers={"release_statuses": ["ga"]},
+                    source_class="public-source-derived",
+                    visibility="public",
+                    release_scope="public-ga",
+                    repository="warpdotdev/warp",
+                    path=item["path"],
+                    source_commit="warp123",
+                    evidence_hash=item["evidence_hash"],
+                    quote=item["quote"],
+                    line_start=item["line_start"],
+                    line_end=item["line_end"],
+                ))
+            for item in slash_shortcuts:
+                records.append(audit.authority_record(
+                    topic="keyboard-shortcut",
+                    entity=item["command"],
+                    predicate="default-shortcut",
+                    value={"type": "free-text", "normalized": item["keystroke"]},
+                    qualifiers={"operating_systems": item["operating_systems"]},
+                    source_class="public-source-derived",
+                    visibility="public",
+                    release_scope="public-ga",
+                    repository="warpdotdev/warp",
+                    path=item["path"],
+                    source_commit="warp123",
+                    evidence_hash=item["evidence_hash"],
+                    quote=item["quote"],
+                    line_start=item["line_start"],
+                    line_end=item["line_end"],
+                ))
+
+            inv_path = root / "inv.json"
+            self.assertEqual(audit.main([
+                "inventory", "--docs-repo", str(docs_repo),
+                "--max-pages", "1", "--output", str(inv_path),
+            ]), 0)
+            inv = json.loads(inv_path.read_text())
+            self.assertEqual(inv["extraction_plan"]["selected_pages"], ["src/content/docs/a.mdx"])
+            self.assertEqual(len(inv["extraction_plan"]["backlog_pages"]), 3)
+
+            auth_path = root / "authorities.json"
+            auth_path.write_text(json.dumps({"authority_records": records}))
+            claims_path = root / "claims.json"
+            claims_path.write_text(json.dumps({
+                "schema_version": 1,
+                "processed_pages": ["src/content/docs/a.mdx"],
+                "claims": [],
+                "adjudicated_findings": [],
+                "extraction_failures": [],
+            }))
+            cand_path = root / "candidates.json"
+
+            # 1. Prepass run with both warpdotdev/docs and warpdotdev/warp registered
+            self.assertEqual(audit.main([
+                "run",
+                "--claims", str(claims_path),
+                "--inventory", str(inv_path),
+                "--authorities", str(auth_path),
+                "--repository-root", f"warpdotdev/docs={docs_repo}",
+                "--repository-root", f"warpdotdev/warp={warp_repo}",
+                "--state-dir", str(root / "state"),
+                "--candidate-output", str(cand_path),
+                "--artifact-json", str(root / "prepass.json"),
+                "--artifact-markdown", str(root / "prepass.md"),
+                "--source-commit", "abc123",
+                "--no-state-write",
+            ]), 0)
+            cands = json.loads(cand_path.read_text())["candidates"]
+            topics = {c["left"]["topic"] for c in cands}
+            self.assertEqual(topics, {"settings-default", "slash-command", "keyboard-shortcut"})
+            self.assertTrue(all(c["exact_typed_mismatch"] for c in cands))
+            self.assertTrue(all(c["deterministic_source_check"] for c in cands))
+            # Verify source quotes are real file excerpts, not fabricated line 1-1 placeholders
+            for c in cands:
+                self.assertGreater(c["left"]["source"]["line_start"], 1)
+                self.assertNotIn(" = ", c["left"]["quote"])
+
+            # 2. Adjudicate all 3 source-backed candidates and persist state
+            adjudications = []
+            for c in cands:
+                adjudications.append({
+                    "candidate_id": c["candidate_id"],
+                    "title": f"Source mismatch: {c['left']['topic']}",
+                    "severity": "high",
+                    "confidence": "high",
+                    "verdict": "contradiction",
+                    "rationale": "Public source contradicts public docs.",
+                    "rationale_class": "verified-context",
+                    "canonical_source": "public-source-derived",
+                    "authority_reason": "Public client source is authoritative.",
+                    "suggested_resolution": "Update docs to match public client source.",
+                    "suggested_resolution_class": "align-prose",
+                    "claim_ids": sorted([c["left"]["claim_id"], c["right"]["claim_id"]]),
+                    "scope_quotes": [
+                        {"source": c["left"]["source"], "quote": c["left"]["quote"]},
+                        {"source": c["right"]["source"], "quote": c["right"]["quote"]},
+                    ],
+                    "qualifier_status": "complete",
+                    "context_complete": True,
+                })
+            claims_path.write_text(json.dumps({
+                "schema_version": 1,
+                "processed_pages": ["src/content/docs/a.mdx"],
+                "claims": [],
+                "adjudicated_findings": adjudications,
+                "extraction_failures": [],
+            }))
+            state_dir = root / "state"
+            self.assertEqual(audit.main([
+                "run",
+                "--claims", str(claims_path),
+                "--inventory", str(inv_path),
+                "--authorities", str(auth_path),
+                "--repository-root", f"warpdotdev/docs={docs_repo}",
+                "--repository-root", f"warpdotdev/warp={warp_repo}",
+                "--state-dir", str(state_dir),
+                "--candidate-output", str(cand_path),
+                "--artifact-json", str(root / "art.json"),
+                "--artifact-markdown", str(root / "art.md"),
+                "--source-commit", "abc123",
+            ]), 0)
+            self.assertEqual(audit.main(["validate-state", "--state-dir", str(state_dir)]), 0)
+            saved_findings = json.loads((state_dir / "findings.json").read_text())["findings"]
+            self.assertEqual(len(saved_findings), 3)
+            self.assertEqual({f["topic"] for f in saved_findings.values()}, {"settings-default", "slash-command", "keyboard-shortcut"})
+
+    def test_api_parameter_authority_matches_normalized_claim(self):
+        auth = audit.authority_record(
+            topic="api-parameter",
+            entity="GET /agent/runs:name",
+            predicate="query-parameter",
+            value={"type": "parameter", "normalized": "name"},
+            qualifiers={"release_statuses": ["ga"]},
+            source_class="released-openapi",
+            visibility="public",
+            release_scope="released-public-openapi",
+            repository="warpdotdev/docs",
+            path="developers/agent-api-openapi.yaml",
+            source_commit="abc123",
+            evidence_hash="h-api",
+        )
+        left_claim = audit.normalize_claim(claim(
+            path="api.mdx",
+            topic="api-parameter",
+            entity="GET /agent/runs:name",
+            predicate="query-parameter",
+            value="name",
+            value_type="parameter",
+            qualifiers={"release_statuses": ["ga"]},
+            quote="Use name on GET /agent/runs.",
+            source_class="released-openapi",
+        ))
+        right_claim = audit.normalize_claim(claim(
+            path="guide.mdx",
+            topic="api-parameter",
+            entity="GET /agent/runs:name",
+            predicate="query-parameter",
+            value="config_name",
+            value_type="parameter",
+            qualifiers={"release_statuses": ["ga"]},
+            quote="Filter by config_name.",
+            source_class="docs-prose",
+        ))
+        candidate = {"left": left_claim, "right": right_claim}
+        matched = audit.matching_authorities(candidate, [auth])
+        self.assertEqual(len(matched), 1)
+        self.assertEqual(matched[0]["entity"], "get-/agent/runs:name")
+
+    def test_new_authority_parsers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            warp_repo = Path(directory) / "warp"
+            settings_dir = warp_repo / "app/src/settings"
+            settings_dir.mkdir(parents=True)
+            (settings_dir / "privacy.rs").write_text(
+                'define_settings_group!(G, settings: [\n'
+                '  flag: Flag {\n'
+                '    type: bool,\n'
+                '    default: true,\n'
+                '    private: false,\n'
+                '    toml_path: "agents.cloud_conversation_storage_enabled",\n'
+                '  },\n'
+                '  secret: Secret {\n'
+                '    type: bool,\n'
+                '    default: false,\n'
+                '    private: true,\n'
+                '    toml_path: "internal.secret",\n'
+                '  },\n'
+                ']);\n'
+            )
+            defaults = audit.parse_settings_defaults(warp_repo)
+            self.assertEqual(len(defaults), 1)
+            self.assertEqual(defaults[0]["toml_path"], "agents.cloud_conversation_storage_enabled")
+            self.assertEqual(defaults[0]["value"], {"type": "boolean", "normalized": True})
+
+            sc_dir = warp_repo / "app/src/search/slash_command_menu/static_commands"
+            sc_dir.mkdir(parents=True)
+            (sc_dir / "commands.rs").write_text(
+                'pub const FORK_FROM: StaticCommand = StaticCommand {\n'
+                '    name: "/fork-from",\n'
+                '};\n'
+            )
+            (sc_dir / "bindings.rs").write_text(
+                'match name {\n'
+                '    "/conversations" => DefaultSlashCommandBinding::PerPlatform(PerPlatformKeystroke {\n'
+                '        mac: "cmd-y",\n'
+                '        linux_and_windows: "ctrl-shift-Y",\n'
+                '    }),\n'
+                '}\n'
+            )
+            cmds, shortcuts = audit.parse_static_slash_commands(warp_repo)
+            self.assertEqual([c["name"] for c in cmds], ["/fork-from"])
+            self.assertEqual(len(shortcuts), 2)
+            self.assertEqual(shortcuts[1]["keystroke"], "ctrl-shift-Y")
+            self.assertEqual(shortcuts[1]["operating_systems"], ["windows", "linux"])
+
+            openapi_yaml = (
+                "openapi: 3.0.3\n"
+                "paths:\n"
+                "  /agent/runs:\n"
+                "    get:\n"
+                "      parameters:\n"
+                "        - name: name\n"
+                "          in: query\n"
+                "        - name: runId\n"
+                "          in: path\n"
+            )
+            params = audit.parse_openapi_query_parameters(openapi_yaml)
+            self.assertEqual(len(params), 1)
+            self.assertEqual(
+                {key: params[0][key] for key in ("method", "path", "name")},
+                {"method": "GET", "path": "/agent/runs", "name": "name"},
+            )
+            self.assertEqual(params[0]["line_start"], 6)
+            self.assertEqual(params[0]["line_end"], 7)
+            self.assertEqual(
+                params[0]["quote"],
+                "\n".join(openapi_yaml.splitlines()[5:7]),
+            )
+
+
+class PreflightSyncTests(unittest.TestCase):
+    def test_sync_authorities_rejects_clean_ahead_only_default_branch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            _, clone = self._create_remote_and_clone(Path(directory), "warp", "main")
+            (clone / "local.txt").write_text("unpublished\n")
+            self._git(clone, "add", "local.txt")
+            self._git(clone, "commit", "-m", "unpublished authority change")
+            local_head = self._git(clone, "rev-parse", "HEAD")
+            self.assertEqual(self._git(clone, "status", "--porcelain"), "")
+            with self.assertRaisesRegex(audit.AuditError, "does not match origin/main"):
+                audit.sync_read_only_repo(clone)
+            self.assertEqual(self._git(clone, "rev-parse", "HEAD"), local_head)
+            self.assertEqual(
+                self._git(clone, "rev-list", "--count", "origin/main..HEAD"), "1",
+            )
+
+    def _git(self, repo: Path, *args: str) -> str:
+        result = subprocess.run(
+            ["git", "-C", str(repo), *args],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        return result.stdout.strip()
+
+    def _create_remote_and_clone(self, root: Path, name: str, branch: str) -> tuple[Path, Path]:
+        remote = root / f"{name}.git"
+        work = root / f"{name}-work"
+        clone = root / name
+        subprocess.run(["git", "init", "--bare", "-b", branch, str(remote)], check=True, capture_output=True)
+        subprocess.run(["git", "clone", str(remote), str(work)], check=True, capture_output=True)
+        self._git(work, "config", "user.name", "Test")
+        self._git(work, "config", "user.email", "test@example.com")
+        (work / "README.md").write_text(f"{name} v1\n")
+        self._git(work, "add", "README.md")
+        self._git(work, "commit", "-m", "initial")
+        self._git(work, "push", "-u", "origin", branch)
+        subprocess.run(["git", "clone", str(remote), str(clone)], check=True, capture_output=True)
+        self._git(clone, "config", "user.name", "Test")
+        self._git(clone, "config", "user.email", "test@example.com")
+        return work, clone
+
+    def _push_commit(self, work: Path, branch: str, filename: str, content: str) -> str:
+        (work / filename).write_text(content)
+        self._git(work, "add", filename)
+        self._git(work, "commit", "-m", f"update {filename}")
+        self._git(work, "push", "origin", branch)
+        return self._git(work, "rev-parse", "HEAD")
+
+    def test_preflight_sync_sources_fast_forwards_stale_checkouts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs_work, docs = self._create_remote_and_clone(root, "docs", "main")
+            warp_work, warp = self._create_remote_and_clone(root, "warp", "master")
+            server_work, server = self._create_remote_and_clone(root, "warp-server", "develop")
+            old_warp = self._git(warp, "rev-parse", "HEAD")
+            new_docs = self._push_commit(docs_work, "main", "README.md", "docs v2\n")
+            new_warp = self._push_commit(warp_work, "master", "README.md", "warp v2\n")
+            new_server = self._push_commit(server_work, "develop", "README.md", "server v2\n")
+            output = root / "preflight.json"
+            self.assertEqual(audit.main([
+                "preflight",
+                "--docs-repo", str(docs),
+                "--warp-repo", str(warp),
+                "--warp-server", str(server),
+                "--sync-sources",
+                "--output", str(output),
+            ]), 0)
+            payload = json.loads(output.read_text())["repositories"]
+            self.assertEqual(payload["docs"]["commit"], new_docs)
+            self.assertEqual(payload["warp"]["commit"], new_warp)
+            self.assertEqual(payload["warp"]["previous_commit"], old_warp)
+            self.assertTrue(payload["warp"]["synced"])
+            self.assertTrue(payload["warp"]["up_to_date"])
+            self.assertEqual(payload["warp_server"]["commit"], new_server)
+            self.assertEqual(payload["warp_server"]["default_branch"], "develop")
+
+            self.assertEqual(audit.main([
+                "preflight",
+                "--docs-repo", str(docs),
+                "--warp-repo", str(warp),
+                "--warp-server", str(server),
+                "--sync-sources",
+                "--output", str(output),
+            ]), 0)
+            second = json.loads(output.read_text())["repositories"]
+            self.assertFalse(second["warp"]["synced"])
+            self.assertTrue(second["warp"]["up_to_date"])
+
+    def test_preflight_sync_sources_rejects_dirty_non_default_and_diverged(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            _, docs = self._create_remote_and_clone(root, "docs", "main")
+            warp_work, warp = self._create_remote_and_clone(root, "warp", "master")
+            _, server = self._create_remote_and_clone(root, "warp-server", "develop")
+            output = root / "preflight.json"
+
+            (warp / "dirty.txt").write_text("uncommitted\n")
+            self.assertEqual(audit.main([
+                "preflight", "--docs-repo", str(docs), "--warp-repo", str(warp),
+                "--warp-server", str(server), "--sync-sources", "--output", str(output),
+            ]), 2)
+            (warp / "dirty.txt").unlink()
+
+            self._git(warp, "checkout", "-b", "feature/test")
+            self.assertEqual(audit.main([
+                "preflight", "--docs-repo", str(docs), "--warp-repo", str(warp),
+                "--warp-server", str(server), "--sync-sources", "--output", str(output),
+            ]), 2)
+            self._git(warp, "checkout", "master")
+
+            self._push_commit(warp_work, "master", "remote.txt", "remote\n")
+            (warp / "local.txt").write_text("local\n")
+            self._git(warp, "add", "local.txt")
+            self._git(warp, "commit", "-m", "diverged local commit")
+            self.assertEqual(audit.main([
+                "preflight", "--docs-repo", str(docs), "--warp-repo", str(warp),
+                "--warp-server", str(server), "--sync-sources", "--output", str(output),
+            ]), 2)
+
+
+class BatchExtractionAndThroughputTests(unittest.TestCase):
+    def test_inventory_excludes_open_source_licenses(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            licenses = root / "support-and-community/community/open-source-licenses.mdx"
+            licenses.parent.mkdir(parents=True)
+            licenses.write_text("# Open Source Licenses\nMIT License 2026 default\n")
+            (root / "guide.mdx").write_text("# Guide\nBuild supports 10 files.\n")
+            default_rules = audit.load_json(audit.DEFAULT_AUTHORITY_RULES)
+            inventory = audit.inventory_pages(root, default_rules)
+            self.assertEqual(set(inventory["pages"]), {"guide.mdx"})
+
+    def test_inventory_command_prioritizes_previous_backlog_pages(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs_repo = root / "docs"
+            content_root = docs_repo / "src/content/docs"
+            content_root.mkdir(parents=True)
+            subprocess.run(["git", "init", "-b", "main", str(docs_repo)], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(docs_repo), "config", "user.name", "Test"], check=True)
+            subprocess.run(["git", "-C", str(docs_repo), "config", "user.email", "t@example.com"], check=True)
+            (content_root / "a.mdx").write_text("# A\nBuild supports 10 files.\n")
+            (content_root / "z.mdx").write_text("# Z\nBuild supports 20 files.\n")
+            subprocess.run(["git", "-C", str(docs_repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(docs_repo), "commit", "-m", "init"], check=True, capture_output=True)
+            prior_manifest = root / "prior.json"
+            prior_manifest.write_text(json.dumps({
+                "extractor_version": audit.EXTRACTOR_VERSION,
+                "model_contract_version": audit.MODEL_CONTRACT_VERSION,
+                "pages": {},
+                "backlog_pages": ["src/content/docs/z.mdx"],
+            }))
+            output = root / "inventory.json"
+            self.assertEqual(audit.main([
+                "inventory",
+                "--docs-repo", str(docs_repo),
+                "--previous-manifest", str(prior_manifest),
+                "--max-pages", "1",
+                "--output", str(output),
+            ]), 0)
+            plan = json.loads(output.read_text())["extraction_plan"]
+            self.assertEqual(plan["selected_pages"], ["src/content/docs/z.mdx"])
+            self.assertEqual(plan["backlog_pages"], ["src/content/docs/a.mdx"])
+
+    def test_extract_batch_and_merge_claims_incremental_loop(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs_repo = root / "docs"
+            content_root = docs_repo / "src/content/docs"
+            content_root.mkdir(parents=True)
+            subprocess.run(["git", "init", "-b", "main", str(docs_repo)], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(docs_repo), "config", "user.name", "Test"], check=True)
+            subprocess.run(["git", "-C", str(docs_repo), "config", "user.email", "t@example.com"], check=True)
+            (content_root / "a.mdx").write_text("# A\nBuild supports 10 files.\n")
+            (content_root / "b.mdx").write_text("# B\nBuild supports 20 files.\n")
+            (content_root / "empty.mdx").write_text("# Overview\nWelcome to Warp.\n")
+            subprocess.run(["git", "-C", str(docs_repo), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(docs_repo), "commit", "-m", "init"], check=True, capture_output=True)
+
+            inventory_path = root / "inventory.json"
+            self.assertEqual(audit.main([
+                "inventory", "--docs-repo", str(docs_repo), "--output", str(inventory_path),
+            ]), 0)
+
+            packet_path = root / "batch1.json"
+            claims_path = root / "claims.json"
+            self.assertEqual(audit.main([
+                "extract-batch",
+                "--inventory", str(inventory_path),
+                "--docs-repo", str(docs_repo),
+                "--batch-pages", "1",
+                "--output", str(packet_path),
+            ]), 0)
+            packet1 = json.loads(packet_path.read_text())
+            self.assertEqual([p["path"] for p in packet1["batch_pages"]], ["src/content/docs/a.mdx"])
+            self.assertEqual(packet1["zero_candidate_pages"], ["src/content/docs/empty.mdx"])
+            self.assertEqual(
+                packet1["batch_pages"][0]["candidate_sections"][0]["numbered_lines"],
+                ["1|# A", "2|Build supports 10 files."],
+            )
+
+            batch1_claims = root / "batch1_claims.json"
+            batch1_claims.write_text(json.dumps({
+                "processed_pages": ["src/content/docs/a.mdx"],
+                "claims": [claim(
+                    path="src/content/docs/a.mdx",
+                    quote="Build supports 10 files.",
+                    line_start=2,
+                    line_end=2,
+                    entity="a",
+                    value=10,
+                )],
+            }))
+            self.assertEqual(audit.main([
+                "merge-claims",
+                "--batch", str(batch1_claims),
+                "--inventory", str(inventory_path),
+                "--include-zero-candidate-pages",
+                "--repository-root", f"warpdotdev/docs={docs_repo}",
+                "--output", str(claims_path),
+            ]), 0)
+            merged1 = json.loads(claims_path.read_text())
+            self.assertEqual(
+                merged1["processed_pages"],
+                ["src/content/docs/a.mdx", "src/content/docs/empty.mdx"],
+            )
+
+            bad_batch = root / "bad_batch.json"
+            bad_batch.write_text(json.dumps({
+                "processed_pages": ["src/content/docs/b.mdx"],
+                "claims": [claim(
+                    path="src/content/docs/b.mdx",
+                    quote="Nonexistent quote",
+                    line_start=2,
+                    line_end=2,
+                    entity="b",
+                    value=20,
+                )],
+            }))
+            self.assertEqual(audit.main([
+                "merge-claims",
+                "--base", str(claims_path),
+                "--batch", str(bad_batch),
+                "--repository-root", f"warpdotdev/docs={docs_repo}",
+                "--output", str(claims_path),
+            ]), 2)
+            self.assertEqual(json.loads(claims_path.read_text()), merged1)
+
+            packet2_path = root / "batch2.json"
+            self.assertEqual(audit.main([
+                "extract-batch",
+                "--inventory", str(inventory_path),
+                "--docs-repo", str(docs_repo),
+                "--claims", str(claims_path),
+                "--batch-pages", "1",
+                "--output", str(packet2_path),
+            ]), 0)
+            packet2 = json.loads(packet2_path.read_text())
+            self.assertEqual([p["path"] for p in packet2["batch_pages"]], ["src/content/docs/b.mdx"])
+            self.assertEqual(packet2["zero_candidate_pages"], [])
+
+            batch2_claims = root / "batch2_claims.json"
+            batch2_claims.write_text(json.dumps({
+                "processed_pages": ["src/content/docs/b.mdx"],
+                "claims": [claim(
+                    path="src/content/docs/b.mdx",
+                    quote="Build supports 20 files.",
+                    line_start=2,
+                    line_end=2,
+                    entity="b",
+                    value=20,
+                )],
+            }))
+            self.assertEqual(audit.main([
+                "merge-claims",
+                "--base", str(claims_path),
+                "--batch", str(batch2_claims),
+                "--inventory", str(inventory_path),
+                "--repository-root", f"warpdotdev/docs={docs_repo}",
+                "--output", str(claims_path),
+            ]), 0)
+            merged2 = json.loads(claims_path.read_text())
+            self.assertEqual(
+                merged2["processed_pages"],
+                ["src/content/docs/a.mdx", "src/content/docs/b.mdx", "src/content/docs/empty.mdx"],
+            )
+            self.assertEqual(len(merged2["claims"]), 2)
+
+    def test_run_defer_unprocessed_preserves_deferred_state_and_forces_partial(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs_root = root / "docs"
+            state = root / "state"
+            c_a = write_claim_page(docs_root, "a.mdx", "A supports 10 files.", entity="a", value=10)
+            write_claim_page(docs_root, "b.mdx", "B supports 20 files.", entity="b", value=20)
+            inventory = audit.inventory_pages(docs_root, RULES)
+            inventory["extraction_plan"] = {
+                "selected_pages": ["a.mdx", "b.mdx"],
+                "backlog_pages": [],
+                "selected_characters": 100,
+                "coverage": "complete",
+                "max_pages": 80,
+                "max_characters": 750000,
+            }
+            inventory_path = root / "inventory.json"
+            inventory_path.write_text(json.dumps(inventory))
+            claims_path = root / "claims.json"
+            claims_path.write_text(json.dumps({"claims": [c_a], "processed_pages": ["a.mdx"]}))
+
+            strict_args = run_args(
+                docs_root, claims_path, state_dir=state, inventory=inventory_path, output_root=root,
+            )
+            with self.assertRaises(audit.AuditError):
+                audit.run_pipeline(strict_args)
+
+            empty_claims_path = root / "empty_claims.json"
+            empty_claims_path.write_text(json.dumps({"claims": [], "processed_pages": []}))
+            empty_defer_args = run_args(
+                docs_root, empty_claims_path, state_dir=state, inventory=inventory_path, output_root=root,
+            )
+            empty_defer_args.defer_unprocessed = True
+            with self.assertRaises(audit.AuditError):
+                audit.run_pipeline(empty_defer_args)
+
+            defer_args = run_args(
+                docs_root, claims_path, state_dir=state, inventory=inventory_path, output_root=root,
+            )
+            defer_args.defer_unprocessed = True
+            audit.run_pipeline(defer_args)
+            manifest = json.loads((state / "manifest.json").read_text())
+            artifact = json.loads((root / "artifact.json").read_text())
+            self.assertEqual(artifact["coverage"], "partial")
+            self.assertEqual(manifest["coverage"], "partial")
+            self.assertEqual(manifest["backlog_pages"], ["b.mdx"])
+            self.assertIn("a.mdx", manifest["pages"])
+            self.assertNotIn("b.mdx", manifest["pages"])
+            self.assertEqual(artifact["report_context"]["pages_extracted"], 1)
 
 
 if __name__ == "__main__":

@@ -33,7 +33,7 @@ In the CLI and REST API, a cloud agent is represented as a **service account**. 
 
 ## Managing cloud agents
 
-Use the [{VARS.WEB_APP}'s Agents page](/platform/oz-web-app/#agents) for day-to-day management. Use the public API when you need to create or update agents from scripts, CI/CD, or internal tooling. Full request and response formats, including error codes, live on the [API Reference](/api) page under the **agent** tag.
+Use the [{VARS.WEB_APP}'s Agents page](/platform/oz-web-app/#agents) for day-to-day management. Use the public API when you need to create or update agents from scripts, CI/CD, or internal tooling. Full request and response formats, including error codes, live on the [API Reference](/api/) page under the **agent** tag.
 
 | Action | Endpoint | What it does |
 | --- | --- | --- |
@@ -58,26 +58,26 @@ When a team is over its plan limit (for example, after downgrading), the extra a
 ## Where cloud agents appear in the product
 
 * **Agents page** - The Agents page in the [{VARS.WEB_APP}](/platform/oz-web-app/) is where teams view, create, edit, and delete cloud agents.
-* **Agent picker** - Forms that start a new run or schedule include an **Agent** dropdown. **Quick run** is the default: runs execute as the calling user, and pull requests are authored by that person. Picking a cloud agent runs as that agent instead, so with [team GitHub authorization](/platform/team-access-billing-and-identity/#team-github-authorization) configured, pull requests are authored by the **Warp Factories** GitHub App. Choose a cloud agent for any schedule that opens pull requests. See [Run identity and pull request authorship](/platform/triggers/scheduled-agents-quickstart/#run-identity-and-pull-request-authorship).
+* **Agent picker** - Forms that start a new run or schedule include an **Agent** dropdown. **Quick run** is the default: runs execute as the calling user, and pull requests are authored by that person. Picking a cloud agent runs as that agent instead, so with [team GitHub authorization](/platform/team-access-billing-and-identity/#team-github-authorization) configured, pull requests are authored by the [Warp Factories](/factories/) GitHub App. Choose a cloud agent for any schedule that opens pull requests. See [Run identity and pull request authorship](/platform/triggers/scheduled-agents-quickstart/#run-identity-and-pull-request-authorship).
 * **Run filters and detail** - The Runs view lets you filter by cloud agent, and individual run detail pages show which agent executed the run.
-* **Admin Panel** - Billing usage in the [Admin Panel](/knowledge-and-collaboration/admin-panel/) attributes credits consumed by cloud agent runs to the team rather than to a person.
+* **Admin Panel** - Billing usage in the [Admin Panel](/platform/teams-and-admin-controls/) attributes usage consumed by cloud agent runs to the team rather than to a person.
 
 ## Capabilities
 
 Cloud agents — and individual runs — can also be granted specific capabilities:
 
-* [**Skills as agents**](/platform/skills-as-agents/) - Attach a skill directly to a cloud agent, or pass one at run time, so the agent starts from a reusable, version-controlled prompt instead of an ad hoc one.
-* [**MCP servers**](/platform/mcp/) - Connect a run to external tools and services (GitHub, dbt, Sentry, or a custom internal service) via Model Context Protocol.
+* [Skills for agents](/agents/capabilities/skills/#running-agents-from-skills) - Attach reusable instructions to an agent or select a skill for one run
+* [**MCP servers**](/factories/mcp/) - Connect a run to external tools and services (GitHub, dbt, Sentry, or a custom internal service) via Model Context Protocol.
 * [**Secrets**](/platform/secrets/) - Store and inject credentials into cloud agent runs without exposing secret values, scoped to a team, a person, or a specific cloud agent.
 
 ## Related pages
 
-* [Triggers](/platform/triggers/) - How schedules, integrations, and API calls invoke cloud agents.
-* [Environments](/platform/environments/) - The runtime context (Docker image, repos, setup commands) a cloud agent uses.
-* [Multi-agent orchestration](/platform/orchestration/) - Coordinate a parent cloud agent and its children across local and cloud runs.
-* [Warp Factories](/factories/) - Assemble named cloud agents into a standing triage-to-merge workflow.
-* [API keys](/agents/cli/oz-cli/api-keys/) - Create personal and agent API keys.
-* [{VARS.WARP_PLATFORM_API}](/factories/api-and-sdk/) - Programmatic access to the cloud agent endpoints.
-* [Federated identity tokens](/agents/cli/oz-cli/federate/) - Issue OIDC tokens from inside a run.
-* [{VARS.WEB_APP}](/platform/oz-web-app/) - Manage cloud agents and inspect their runs in the web UI.
-* [Admin Panel](/knowledge-and-collaboration/admin-panel/) - Team-level billing and access controls.
+* [Triggers and integrations](/platform/integrations/) - How schedules, integrations, and API calls invoke cloud agents
+* [Environments](/factories/environments/) - The runtime context (Docker image, repos, setup commands) a cloud agent uses
+* [Multi-agent orchestration](/platform/orchestration/) - Coordinate a parent cloud agent and its children across local and cloud runs
+* [Warp Factories](/factories/) - Assemble named cloud agents into a standing triage-to-merge workflow
+* [API keys](/agents/cli/oz-cli/api-keys/) - Create personal and agent API keys
+* [{VARS.WARP_PLATFORM_API}](/factories/api-and-sdk/) - Programmatic access to the cloud agent endpoints
+* [Federated identity tokens](/agents/cli/oz-cli/federate/) - Issue OIDC tokens from inside a run
+* [{VARS.WEB_APP}](/platform/oz-web-app/) - Manage cloud agents and inspect their runs in the web UI
+* [Admin Panel](/platform/teams-and-admin-controls/) - Team-level billing and access controls

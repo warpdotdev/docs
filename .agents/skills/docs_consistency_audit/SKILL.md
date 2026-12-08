@@ -26,7 +26,8 @@ it looks mechanical. Existing skills retain their ownership:
 - Surface coverage and code-surface extraction go to `missing_docs`.
 - Broken links and redirect gaps go to `check_for_broken_links` or
   `weekly-404-monitor`.
-- Public OpenAPI drift goes to `sync-openapi-spec`.
+- Public OpenAPI drift is reported to the server workflow owner through
+  `.agents/references/openapi-publication.md`; this audit never publishes a spec.
 
 Record delegated findings in the run artifact. Do not duplicate them as consistency
 findings.
@@ -95,9 +96,16 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py prefl
   --docs-repo /workspace/docs \
   --warp-repo /workspace/warp \
   --warp-server /workspace/warp-server \
+  --sync-sources \
   --fetch-state-branch \
   --output /tmp/docs-consistency-preflight.json
 ```
+
+`--sync-sources` fetches `origin`'s default branch and fast-forwards clean default-branch
+checkouts of `/workspace/docs`, `/workspace/warp`, and `/workspace/warp-server` so
+prewarmed sandboxes do not block on stale commits. It never edits, commits, or pushes to
+any source repository, and blocks if a checkout is dirty, on a non-default branch, or
+cannot fast-forward.
 
 Record all three commits and branches. Do not use a non-default source branch as proof of
 released behavior. When the state branch exists, check it out in a temporary worktree or
@@ -114,12 +122,14 @@ Run the owning checks and save their machine-readable output:
 ```bash
 python3 .agents/skills/style_lint/style_lint.py --all --output /tmp/style-lint.json
 python3 .agents/skills/validate_ui_refs/validate_ui_refs.py --all --output /tmp/ui-refs.json
-python3 .agents/skills/missing_docs/scripts/test_audit_docs.py
 ```
 
 Import only relevant ownership and delegation signals. A failure in an adjacent check
 blocks only when its missing output can change the audit answer; record other
-unavailability in the full artifact and lower confidence.
+unavailability in the full artifact and lower confidence. Do not run unit test suites
+(`test_audit_consistency.py`, `test_audit_docs.py`) or `benchmark` during routine
+scheduled runs; those belong in `## Verification` when changing audit code, rules, or
+schedules.
 
 ### 3. Inventory pages and plan extraction
 
@@ -134,16 +144,20 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py inven
   --output /tmp/docs-consistency-inventory.json
 ```
 
-The script excludes changelog history, release notes, the 404 page, redirect stubs, and
-reviewed historical migration text before model work. It records route, title, headings,
-role, source hash, and candidate factual sections. Only new, changed, deleted, or
-invalidated pages enter extraction.
+Keep `--max-pages 80 --max-characters 750000` on scheduled runs; do not shrink
+`--max-pages` to small ad-hoc subsets (such as 4–12 pages). The script prioritizes
+previously deferred `backlog_pages` ahead of newly changed pages so backlogs drain
+deterministically instead of starving behind alphabetical churn. It excludes changelog
+history, release notes, the 404 page, third-party open-source license notices, redirect
+stubs, and reviewed historical migration text before model work. It records route, title,
+headings, role, source hash, and candidate factual sections. Only new, changed, deleted,
+or invalidated pages enter extraction.
 
 If the configured page or character budget is exhausted, finish the current shard, mark
 coverage `partial`, retain the backlog, and do not resolve findings. For every deferred
 page, carry forward its prior page manifest entry, source hash, claim shard, and claims.
 Do not advance a deferred page to the newly observed hash until its extraction validates.
-The next run resumes those pages from `backlog_pages`.
+The next run prioritizes previously deferred `backlog_pages` ahead of alphabetical restarts so LLM extraction rotates through the entire corpus. Deterministic full-corpus checks (`deterministic_full_corpus_pages`) cover every non-excluded page on every run regardless of `--max-pages` or `--max-characters`.
 
 ### 4. Refresh structured authorities
 
@@ -157,10 +171,12 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py adapt
 ```
 
 This reuses the `missing_docs` CLI and OpenAPI extractors, parses effective self-serve
-billing policies with inheritance, records public and server OpenAPI hashes, and records
-terminology and content-variable hashes. Generated CLI help, when available, replaces
-source parsing as the stronger CLI authority. Record visible feature flags with generated
-help.
+billing policies with inheritance, extracts public settings defaults (`settings-default`),
+static slash commands (`slash-command`) and default slash-command shortcuts
+(`keyboard-shortcut`), and OpenAPI query parameters (`api-parameter`), records public and
+server OpenAPI hashes, and records terminology and content-variable hashes. Generated CLI
+help, when available, replaces source parsing as the stronger CLI authority. Record
+visible feature flags with generated help.
 
 Adapters emit `authority_records`, not public claims. Each record has a validated typed
 value, qualifiers, source class, visibility, and release scope. Private records stay in
@@ -174,7 +190,40 @@ turn an internal route into a public claim.
 
 ### 5. Extract claims from changed sections
 
-Send one bounded candidate section plus page metadata to the model. Require JSON only.
+Process all `selected_pages` from the inventory plan in bounded batches until
+`remaining_selected_pages` reaches `0`:
+
+```bash
+python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py extract-batch \
+  --inventory /tmp/docs-consistency-inventory.json \
+  --docs-repo /workspace/docs \
+  --claims /tmp/docs-consistency-claims.json \
+  --batch-pages 15 \
+  --batch-characters 120000 \
+  --output /tmp/docs-consistency-batch.json
+```
+
+Each packet supplies page metadata (`path`, `route`, `title`, `role`, `source_sha256`),
+exact numbered source lines for every candidate section, and any `zero_candidate_pages`
+requiring no model claims. Extract claims for the batch into
+`/tmp/docs-consistency-batch-claims.json`, then validate and merge immediately:
+
+```bash
+python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py merge-claims \
+  --base /tmp/docs-consistency-claims.json \
+  --batch /tmp/docs-consistency-batch-claims.json \
+  --inventory /tmp/docs-consistency-inventory.json \
+  --include-zero-candidate-pages \
+  --repository-root warpdotdev/docs=/workspace/docs \
+  --redirects /workspace/docs/vercel.json \
+  --output /tmp/docs-consistency-claims.json
+```
+
+Repeat `extract-batch` and `merge-claims` until all `selected_pages` are extracted. Only
+if the session genuinely approaches execution limits after completing multiple batches,
+pass `--defer-unprocessed` to `run` in step 7 so remaining selected pages move cleanly
+into `backlog_pages` with `coverage: partial` instead of losing completed batches.
+
 Each claim must contain:
 
 - `source`: repository, path, route, heading, stable heading anchor, exact line range,
@@ -208,7 +257,10 @@ The script compares only claims with the same `topic + entity + predicate`. It s
 blocks by incompatible qualifiers and centers large blocks on the highest compatible
 authority. Run exact typed detectors before model adjudication.
 
-Run a comparison prepass with the same `run` arguments shown in step 7, plus
+Run a comparison prepass with the same `run` arguments shown in step 7 (including both
+`--repository-root warpdotdev/docs=/workspace/docs` and
+`--repository-root warpdotdev/warp=/workspace/warp` so source-backed deterministic
+candidates validate and adjudicate against the public `warp` checkout), plus
 `--no-state-write` and
 `--candidate-output /tmp/docs-consistency-candidates.json`. Review every candidate,
 including exact typed mismatches, with the model and the context below. Exact comparison
@@ -219,6 +271,24 @@ public `scope_quotes`, `qualifier_status`, `context_complete`, one allowed verdi
 rationale, authority reason, and suggested resolution class. A candidate without a
 matching valid adjudication remains unverified and cannot enter findings or notifications.
 The script rejects unsupported quotes and schema-incomplete adjudications.
+
+When consulting saved finding metadata, use the candidate's `candidate_id` from the
+prepass output, not its array index or category:
+
+```bash
+python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py prior-finding \
+  --candidates /tmp/docs-consistency-candidates.json \
+  --candidate-id CANDIDATE_ID \
+  --state-dir STATE_WORKTREE/.agents/state/docs_consistency_audit
+```
+
+Replace `CANDIDATE_ID` with the selected candidate's ID. This read-only command prints
+JSON with `finding` set to the saved finding for the same stable claim pair, or `null`
+when none exists. Categories describe findings, not identities; a `cli` topic can have
+a `permissions` category. A missing match is normal: write a fresh adjudication without
+saved metadata. Multiple matches or an unknown candidate block comparison. Treat saved
+metadata as history only; recheck current public scope, verdict, severity, and confidence
+before submitting an adjudication. Do not copy a prior decision as current evidence.
 
 Two narrower claims with disjoint qualifiers do not conflict. A universal claim can
 conflict with a narrower counterexample unless the universal claim contains matching
@@ -251,6 +321,7 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py run \
   --claims /tmp/docs-consistency-claims.json \
   --inventory /tmp/docs-consistency-inventory.json \
   --repository-root warpdotdev/docs=/workspace/docs \
+  --repository-root warpdotdev/warp=/workspace/warp \
   --authorities /tmp/docs-consistency-authorities.json \
   --redirects /workspace/docs/vercel.json \
   --state-dir /tmp/docs-consistency-state \
@@ -306,7 +377,43 @@ After that local transaction:
 
 If extraction, verification, validation, commit, push, or remote-SHA verification fails,
 leave the prior branch authoritative, write the failure to run output, and report a
-blocked run.
+blocked run using the failure path below.
+
+#### Failure reporting, including early exits
+
+If any required step fails, stop extraction and comparison. Create a blocked artifact
+even when the normal `run` command never produced one:
+
+```bash
+python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py blocked-report \
+  --run-id RUN_ID \
+  --stage redirect-normalization \
+  --code redirect-cycle \
+  --state-dir STATE_WORKTREE/.agents/state/docs_consistency_audit \
+  --pages 0 \
+  --total-pages TOTAL_PAGES \
+  --output /tmp/docs-consistency-run.json
+```
+
+Use the actual failed stage and matching code, not the example's values. Stages are
+`preflight`, `inventory`, `redirect-normalization`, `authorities`, `extraction`,
+`comparison`, and `state-persistence`. Codes are `redirect-cycle`, `source-unavailable`,
+`state-unavailable`, `extraction-invalid`, `comparison-failed`,
+`state-persistence-failed`, and `unknown`. Use `unknown` when the cause is unverified.
+The helper maps codes to public-safe explanations and next actions; never put raw
+exceptions, private evidence, or credentials in a report.
+
+Pass `--state-dir` only for the authoritative state fetched in preflight, not a partial
+local replacement. Omit it when state cannot be read; do not fall back to default-branch
+state. Omit unknown page counts rather than supplying zero. The helper reads state but
+does not modify it. Write its output outside the state directory. If reading state for
+this report fails, regenerate without `--state-dir`; the message then says the saved
+count is unknown.
+
+Use this blocked artifact for step 9, including after a persistence failure. Do not post
+the earlier comparison artifact as a successful result. Preserve prior findings and
+receipts; no blocked run resolves a finding. Keep the blocker code, stage, known page
+counts, and recommended action consistent in Slack, the run log, and final run output.
 
 ### 9. Report only actionable changes
 
@@ -319,11 +426,23 @@ Post at most one top-level Slack message for:
 Unchanged findings, low-confidence candidates, successful no-change runs, and the
 inactive schedule guard do not post. The durable state and run log are their record.
 
-The message includes counts for new, changed, resolved, and unchanged active findings;
-up to three highest-severity titles; the standing state PR when it changed; and the
-environment-correct run URL. Resolve the run URL from the current run at runtime. Never
-hard-code a Warp host. Do not include all quotes or any private source path, symbol,
-identifier, configuration value, or secret.
+The message starts with the outcome: audit completed, partial audit, or could not check
+docs. It explains that this audit detects conflicting or stale claims without editing
+docs. For completed and partial audits, include counts for new, changed, resolved, and
+unchanged active findings, plus up to three highest-severity changes with a brief
+conflict explanation, public page links, and the action or human review needed.
+Distinguish resolved findings from work still needed.
+
+For blocked runs, explain the failed stage, blocker, known page coverage, and next
+action. State that no new results are available; label prior findings as saved history,
+not reverified results. Missing failure or coverage details are unknown, not evidence
+of zero findings or a successful check. Partial runs also name carried-forward findings
+that were not rechecked. Do not describe extracted pages as fully audited pages.
+
+Link to run details and saved findings and audit history. Explain that the standing
+draft PR contains audit state, not documentation fixes; do not ask readers to merge it.
+Resolve the environment-correct run URL at runtime. Never hard-code a Warp host or put
+the run UUID in the headline. Do not include full quotes or private source details.
 
 Generate the one decision and payload:
 
@@ -336,7 +455,8 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py notif
 ```
 
 Call the connected Slack MCP once only when `should_post` is true, using `message`
-verbatim. If posting fails, write the message to run output and report the delivery
+verbatim with Slack mrkdwn formatting. Use the same outcome and next action in the final
+run output. If posting fails, write the message to run output and report the delivery
 failure. Do not retry in a way that can duplicate the top-level message.
 
 ## Benchmark and rollout gate
@@ -409,12 +529,14 @@ Prepend one entry after the file header:
 ## YYYY-MM-DD — complete | partial | blocked
 - Run: environment-correct URL or run ID
 - Source commits: docs SHA; warp SHA; warp-server SHA
-- Coverage: complete | partial | blocked; PAGES/TOTAL pages
-- Findings: NEW new; CHANGED changed; RESOLVED resolved; ACTIVE active
+- Coverage: complete | partial | blocked; PAGES/TOTAL pages extracted | unknown
+- Findings: NEW new; CHANGED changed; RESOLVED resolved; ACTIVE active | prior count unknown
 - Suppressed: COUNT; expired: COUNT
 - Cost: CHARACTERS characters; CANDIDATES candidates; MODEL_CALLS model calls
-- Sources unavailable: none | comma-separated source classes
+- Sources unavailable / blocker: none | public-safe source class, failed stage, code, and next action
 - State PR: URL | unchanged | unavailable
 ```
 
-Keep the entry under 10 lines. Never include secrets or private source details.
+Keep the entry under 10 lines. For blocked runs, replace lifecycle counts with
+`no new results; ACTIVE previously active, not rechecked` (or `prior count unknown`).
+Never include secrets or private source details.

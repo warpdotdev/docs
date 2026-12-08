@@ -212,7 +212,7 @@ The {VARS.WARP_AGENT_CLI} offers two ways to run agents, depending on where you 
 * You need the agent to run independently of your local session
 * You're delegating work that doesn't require your immediate attention
 
-### Running locally: \`oz agent run\`
+### Running locally: `oz agent run`
 
 To start an agent, use the `oz agent run` subcommand. You'll need to specify a prompt and, optionally, the [MCP servers](/agents/capabilities/mcp/) and [agent profile](/agents/capabilities/agent-profiles-permissions/) to use.
 
@@ -236,7 +236,7 @@ The agent will automatically carry out the task you gave it, printing out tool c
 
 By default, the agent runs in your current working directory. To run from a different directory, use the `-C/--cwd` flag.
 
-### Running agents remotely: \`oz agent run-cloud\`
+### Running agents remotely: `oz agent run-cloud`
 
 Cloud runs dispatch tasks to remote environments. Use cloud runs for:
 
@@ -267,9 +267,9 @@ oz agent run-cloud \
 * `--host <WORKER_ID>` — run on a specific self-hosted worker instead of Warp-hosted infrastructure.
 * `--attach <PATH>` — attach a file to the agent query. You can attach up to 25 files, with a maximum size of 10 MB per file. For images in interactive local or cloud conversations, see [Images as Context](/agents/local-agents/agent-context/images-as-context/).
 * `--computer-use` / `--no-computer-use` — enable or disable [Computer Use](/agents/capabilities/computer-use/) for this run.
-* `--harness <HARNESS>` — choose the [execution harness](/platform/harnesses/) for the run: `oz` (default, the Warp Agent), `claude` (Claude Code), or `codex` (Codex). `claude-code` is accepted as an alias for `claude`. See [harness identifiers](/platform/harnesses/#harness-identifiers).
-* `--claude-auth-secret <NAME>` — name of the [Warp-managed secret](/platform/secrets/) that authenticates the Claude Code harness. Use with `--harness claude` or the `--harness claude-code` alias. See [Third-party cloud agent authentication](/platform/harnesses/authentication/).
-* `--codex-auth-secret <NAME>` — name of the [Warp-managed secret](/platform/secrets/) that authenticates the Codex harness. Only valid with `--harness codex`. See [Third-party cloud agent authentication](/platform/harnesses/authentication/).
+* `--harness <HARNESS>` — choose the [execution harness](/factories/harnesses/) for the run: `oz` (default, the Warp Agent), `claude` (Claude Code), or `codex` (Codex). `claude-code` is accepted as an alias for `claude`. See [harness identifiers](/factories/harnesses/#harness-identifiers).
+* `--claude-auth-secret <NAME>` — name of the [Warp-managed secret](/platform/secrets/) that authenticates the Claude Code harness. Use with `--harness claude` or the `--harness claude-code` alias. See [Third-party cloud agent authentication](/factories/harnesses/authentication/).
+* `--codex-auth-secret <NAME>` — name of the [Warp-managed secret](/platform/secrets/) that authenticates the Codex harness. Only valid with `--harness codex`. See [Third-party cloud agent authentication](/factories/harnesses/authentication/).
 * `--file <PATH>` (`-f`) — load run configuration from a YAML or JSON file.
 
 To run a third-party harness, first store the provider credential as a Warp-managed secret, then pass it with the matching flag:
@@ -348,7 +348,7 @@ Pass the run ID of the run doing the spawning. Omit the flag for ordinary standa
 **When cloud runs fail**
 
 * Verify your environment has the correct repository and context.
-* Check that your profile allows the commands and MCP servers needed.
+* For missing MCP tools, review the run's [`--mcp` configuration](/agents/cli/oz-cli/mcp-servers/) and the server's required credentials.
 * Ensure environment variables are set in the environment, not your local shell.
 
 #### Reusing saved prompts and Warp Drive objects
@@ -368,9 +368,9 @@ oz agent run-cloud \
   --prompt "review the latest PR"
 ```
 
-Run `oz model list` to list model IDs for the Warp Agent harness. For Claude Code, choose an ID from [available Claude Code models](/platform/harnesses/claude-code/#available-models). For Codex, choose an ID from [available Codex models](/platform/harnesses/codex/#available-models). If the model is not available for the selected harness, the command fails before the run starts.
+Run `oz model list` to list model IDs for the Warp Agent harness. For Claude Code, choose an ID from [available Claude Code models](/factories/harnesses/claude-code/#available-models). For Codex, choose an ID from [available Codex models](/factories/harnesses/codex/#available-models). If the model is not available for the selected harness, the command fails before the run starts.
 
-Create the auth secret first with `oz secret create claude api-key SECRET_NAME` (or `oz secret create codex api-key SECRET_NAME` for Codex). See [Third-party cloud agent authentication](/platform/harnesses/authentication/) for the full setup.
+Create the auth secret first with `oz secret create claude api-key SECRET_NAME` (or `oz secret create codex api-key SECRET_NAME` for Codex). See [Third-party cloud agent authentication](/factories/harnesses/authentication/) for the full setup.
 
 ## Using agent profiles
 
@@ -394,7 +394,7 @@ See [Skills](/agents/cli/oz-cli/skills/) for supported spec formats and examples
 
 In addition to text-based output, the CLI can share the agent's session for you to access on other devices or in a browser. To enable [Agent Session Sharing](/agents/local-agents/session-sharing/), use the `--share` flag.
 
-By default, the session is only accessible to the user running the CLI, but you can also share with [Teams](/knowledge-and-collaboration/teams/) or other Warp users:
+By default, the session is only accessible to the user running the CLI, but you can also share with [teams](/platform/teams-and-admin-controls/) or other Warp users:
 
 ```sh
 # Share the agent's session with yourself:

@@ -30,13 +30,21 @@ Deploy the `oz-agent-worker` daemon into a Kubernetes cluster with the included 
 
 ## Prerequisites
 
-Complete the shared [managed prerequisites](/factories/self-hosting/#managed-prerequisites), then prepare:
+* Managed self-hosting access, network connectivity, and credentials. See the [shared managed prerequisites](/factories/self-hosting/#managed-prerequisites).
+* A Kubernetes cluster whose API server is reachable from the worker, with the [required permissions](#cluster-permissions).
+* [Helm](https://helm.sh/docs/intro/install/) installed locally and `kubectl` authenticated to the target cluster.
+* A glibc-based task image with the required tools and dependencies. See [custom environment images](/factories/environments/). Musl-based images such as Alpine Linux are not supported.
 
-* **A Kubernetes cluster** - The worker process must reach the API server. The cluster must:
-  * Allow the task namespace to create Jobs with a **root init container**, unless you enable native image volumes with `kubernetesBackend.useImageVolumes=true`.
-  * Grant the worker these namespace-scoped permissions: `create`, `get`, `list`, `watch`, `delete` on `jobs`; `get`, `list`, `watch` on `pods`; `get` on `pods/log`; `list` on `events`.
-* **[Helm](https://helm.sh/docs/intro/install/)** - Install Helm locally and authenticate `kubectl` against the target cluster.
-* **Task images** - Use a glibc-based image, such as Debian, Ubuntu, or a non-Alpine variant of an official image. Musl-based images such as Alpine Linux are not supported. Add required tools, binaries, scripts, and system packages to the [environment's custom image](/platform/environments/).
+### Cluster permissions
+
+The task namespace must allow Jobs with a root init container unless native image volumes are enabled with `kubernetesBackend.useImageVolumes=true`.
+
+The worker needs these namespace-scoped permissions:
+
+* `create`, `get`, `list`, `watch`, and `delete` on `jobs`.
+* `get`, `list`, and `watch` on `pods`.
+* `get` on `pods/log`.
+* `list` on `events`.
 
 ---
 
@@ -123,12 +131,13 @@ Each release runs a single worker replica. To scale out, install more releases w
 **Kubernetes backend:**
 
 * `kubernetesBackend.namespace` — Namespace for task Jobs. Defaults to the release namespace.
-* `kubernetesBackend.defaultImage` — Default Docker image for task pods when no [Warp environment](/platform/environments/) has been supplied. Set it when all tasks use the same base image and you don't need a Warp environment. Leave empty (default) to fall back to `ubuntu:22.04`.
+* `kubernetesBackend.defaultImage` — Default Docker image for task pods when no [Warp environment](/factories/environments/) has been supplied. Set it when all tasks use the same base image and you don't need a Warp environment. Leave empty (default) to fall back to `ubuntu:22.04`.
 * `kubernetesBackend.imagePullPolicy` — Image pull policy for task pods. Defaults to `IfNotPresent`.
 * `kubernetesBackend.useImageVolumes` — Use native Kubernetes image volumes instead of root init containers to materialize sidecars. Defaults to `false`.
 * `kubernetesBackend.preflightImage` — Image for the startup preflight Job. Set this if your cluster restricts allowed registries.
 * `kubernetesBackend.preflightResources` — CPU and memory requests and limits for preflight containers.
-* `kubernetesBackend.sidecarImage` — Internal-registry override for the Warp agent sidecar image.
+* `kubernetesBackend.sidecarImage` — Internal-registry override for the Warp Agent sidecar image.
+* `kubernetesBackend.sidecarImageMappings` — Map of Warp sidecar repositories to mirrored image references, applied to every assigned sidecar. See [Pulling self-hosted images from a private registry](/factories/self-hosting/private-container-registry/).
 * `kubernetesBackend.unschedulableTimeout` — How long a task Pod can stay unschedulable before the worker fails the task. Defaults to `10m`. Set to `0s` to disable.
 * `kubernetesBackend.setupCommand` — Shell command to run before each task.
 * `kubernetesBackend.teardownCommand` — Shell command to run after each task.
@@ -146,7 +155,17 @@ Each release runs a single worker replica. To scale out, install more releases w
 * `warp.apiKeySecret.name` — Name of the Secret containing `WARP_API_KEY`. Defaults to `oz-agent-worker`.
 * `warp.apiKeySecret.key` — Key within the Secret. Defaults to `WARP_API_KEY`.
 
-See the [self-hosted worker reference](/factories/self-hosting/reference/#kubernetes-backend-config) for the full config file schema.
+See the [Self-hosted worker reference](/factories/self-hosting/reference/#kubernetes-backend-config) for the full config file schema.
+
+---
+
+## Harness transport
+
+Claude Code and Codex runs on a Kubernetes worker use the Agent Client Protocol (ACP), which gives follow-ups native streaming and file attachments. The worker mounts the `warpdotdev/warp-<harness>-acp-sidecar` image for such a run.
+
+If the agent finds no ACP adapter in the sandbox, for example because a mirror maps that repository to the terminal image, it falls back to a terminal (PTY) and reports the transport so the {VARS.WARP_AUTOMATION_PLATFORM} can deliver follow-ups accordingly.
+
+For mirrored registries, see [Images to mirror](/factories/self-hosting/private-container-registry/#images-to-mirror).
 
 ---
 
@@ -294,11 +313,11 @@ For the full list of Helm values, the metric catalog, and sample PromQL queries,
 ## Related pages
 
 * [Self-hosted worker reference](/factories/self-hosting/reference/) — CLI flags and the config file schema, including every Kubernetes backend field.
-* [Self-hosting overview](/factories/self-hosting/) — Managed versus unmanaged, and how to choose a backend.
+* [Self-hosting overview](/factories/self-hosting/) - Review worker requirements and choose a backend
 * [Routing runs to this worker](/factories/self-hosting/#routing-runs-to-self-hosted-workers) — Send tasks to your worker from the CLI, schedules, integrations, the API, and the web UI.
 * [Runners](/factories/runners/) — Assign instance shapes and route tasks to workers.
-* [Environments](/platform/environments/) — Define the task image, repos, and setup commands.
+* [Environments](/factories/environments/) — Define the task image, repos, and setup commands.
 * [Private container registry](/factories/self-hosting/private-container-registry/) — Mirror worker images into an internal registry.
 * [Monitoring](/factories/self-hosting/monitoring/) — Configure OpenTelemetry metrics and query worker health.
-* [Security and networking](/platform/execution-security/) — RBAC, admission policies, and data boundaries.
+* [Security and networking](/factories/self-hosting/security-and-networking/) — RBAC, admission policies, and data boundaries.
 * [Troubleshooting](/factories/self-hosting/troubleshooting/#kubernetes-backend) — Common Kubernetes backend problems.

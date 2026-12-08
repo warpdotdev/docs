@@ -12,10 +12,10 @@ Warp auto-detects supported CLI agents and enhances them with IDE-level features
 
 This feature set is also known as **universal agent support**.
 
-Looking for Warp's own CLI instead? The [Warp Agent CLI](/agents/cli/) runs the Warp Agent itself in any terminal. This page covers running third-party coding agents inside the Warp app.
+Looking for Warp's own CLI instead? The [Warp Agent CLI](/agents/cli/) runs the Warp Agent itself in any terminal. Use the integrations below to run third-party coding agents inside the Warp app.
 
 :::note
-Claude Code and Codex are also supported as harnesses in the {VARS.WARP_AUTOMATION_PLATFORM} for [multi-agent orchestration](/platform/orchestration/). See [Harnesses in the {VARS.WARP_AUTOMATION_PLATFORM}](/platform/harnesses/).
+Claude Code and Codex are also supported as harnesses in the {VARS.WARP_AUTOMATION_PLATFORM} for [multi-agent orchestration](/platform/orchestration/). See [Agent harnesses](/factories/harnesses/).
 :::
 
 ## Supported agents
@@ -33,17 +33,29 @@ Warp currently supports the following CLI coding agents:
 * **Droid** — Factory's CLI coding agent
 * **Pi** — Open-source CLI coding agent
 * **Goose** — Block's CLI coding agent
-* **Antigravity** — the Antigravity CLI coding agent (invoked with `agy`)
+* **Antigravity** — the Antigravity CLI coding agent (invoked with `agy` or `antigravity`)
 * **Hermes** — Nous Research's CLI coding agent
 * **Mistral Vibe** — Mistral's CLI coding agent
 * **Grok Build** — xAI's CLI coding agent (invoked with `grok`)
+* **Kiro CLI** — Amazon's CLI coding agent (invoked with `kiro-cli` or `kiro`)
 
 When you launch a supported agent inside Warp, the **agent toolbelt** appears automatically, giving you quick access to Warp's enhanced features.
 
-<figure>
+<figure style={{ maxWidth: "736px" }}>
 ![The agent toolbelt appearing at the bottom of the pane when a supported CLI agent is running in Warp](../../../../assets/agent-platform/cli-agent-toolbelt.png)
 <figcaption>The agent toolbelt for CLI agents.</figcaption>
 </figure>
+
+## Where third-party CLI agents appear
+
+Third-party CLI agents run inside a terminal pane. Warp detects the session and shows status on that pane and in [vertical tabs](/terminal/windows/vertical-tabs/), not as Warp Agent conversation threads.
+
+* **Conversation Panel** - Lists Warp Agent conversations and cloud agent runs. Claude Code, Codex, OpenCode, and other third-party CLI agents do **not** appear there.
+* **Agent Management Panel** - Manages Warp-managed agents and cloud runs. Third-party CLI agents do **not** appear there.
+* **Vertical tabs and the agent toolbelt** - Show live third-party CLI agent status while the process is running in a pane.
+* **Remote Control** - Publishes a running third-party session so you can monitor or steer it from another device. See [Remote Control](/agents/cli-agents/remote-control/).
+
+If you expected a Claude Code session in the Conversation Panel, that is expected behavior today. Keep the session in its tab, use vertical-tab status, or publish it with Remote Control.
 
 ## Feature support
 
@@ -51,7 +63,7 @@ Not every feature is available for every agent. The table below shows current su
 
 | Feature&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Claude Code | Codex | OpenCode | Amp | Auggie | Copilot CLI | Cursor | Gemini CLI | Droid | Pi |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Rich input editor (`Ctrl-G`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Rich input editor (`Ctrl+G`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Agent notifications | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | Code review comments | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Attach code as context | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -59,11 +71,11 @@ Not every feature is available for every agent. The table below shows current su
 | Tab Configs | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Remote Control | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-**Goose**, **Antigravity** (`agy`), **Hermes**, **Mistral Vibe**, and **Grok Build** (`grok`) are also recognized. They get the same enhanced features as the agents above — rich input editor, code review comments, attach code as context, vertical tabs and metadata, Tab Configs, and Remote Control — but don't support agent notifications yet.
+Goose, Hermes, Mistral Vibe, Grok Build (`grok`), and Kiro CLI (`kiro-cli` or `kiro`) are also recognized. They get the same enhanced features as the agents above — rich input editor, code review comments, attach code as context, vertical tabs and metadata, Tab Configs, and Remote Control — but don't support agent notifications yet.
 
-:::note
-Agent notifications require a one-time setup. Claude Code and OpenCode use a Warp notification plugin. Codex uses a native config change. See the individual agent pages for setup instructions. Amp, Auggie, Copilot CLI, Cursor, Gemini CLI, Droid, Pi, Goose, Antigravity, Hermes, Mistral Vibe, and Grok Build don't support notifications yet.
-:::
+Antigravity (`agy` or `antigravity`) also supports these features and can report task completion and requests for input when its CLI emits structured notifications.
+
+Agent notifications in Claude Code, OpenCode, and Codex require a one-time setup. Claude Code and OpenCode use a Warp notification plugin. Codex uses a native config change. See the individual agent pages for setup instructions.
 
 ## Customizing the toolbelt
 
@@ -78,7 +90,7 @@ In the Warp app, open the **Edit CLI agent toolbelt** modal in one of two ways:
 
 Run a supported agent inside Warp — that's it. Warp detects the agent automatically and activates the agent toolbelt with all available features.
 
-For **agent notifications**, each agent requires a one-time setup — either a notification plugin or a config change. See the individual agent pages for instructions.
+For **agent notifications** in Claude Code, OpenCode, or Codex, complete the one-time setup on the individual agent page.
 
 :::note
 If you don't see the agent toolbelt, make sure you're on the latest version of Warp.
@@ -88,9 +100,9 @@ If you don't see the agent toolbelt, make sure you're on the latest version of W
 
 ## Related pages
 
-* [Remote Control](/agents/cli-agents/remote-control/) — publish a CLI agent session to monitor and steer it from another device
-* [Cloud handoff and orchestration](/agents/cli/cloud-and-orchestration/) — hand off a {VARS.WARP_CLI} conversation to a cloud agent, or run multi-agent orchestration from the terminal
+* [Remote Control](/agents/cli-agents/remote-control/) - Publish a CLI agent session to monitor and steer it from another device
+* [Cloud handoff and orchestration](/agents/cli/cloud-and-orchestration/) - Hand off a {VARS.WARP_CLI} conversation to a cloud agent, or run multi-agent orchestration from the terminal
 * [Agent Notifications](/agents/capabilities/agent-notifications/)
-* [How to run multiple AI coding agents](/guides/agent-workflows/how-to-run-multiple-ai-coding-agents/) — run CLI agents in parallel with worktrees and cloud fan-out
+* [How to run multiple AI coding agents](/guides/agent-workflows/how-to-run-multiple-ai-coding-agents/) - Run CLI agents in parallel with worktrees and cloud fan-out
 * [Tabs](/terminal/windows/tabs/)
 * [Tab Configs](/terminal/windows/tab-configs/)

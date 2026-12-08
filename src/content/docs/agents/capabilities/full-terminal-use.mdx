@@ -34,7 +34,7 @@ You can either ask the agent to run an interactive command, or start one manuall
   * Example:
     * If you’ve already launched an interactive tool (for example `psql` or `npm run dev`), you can bring the agent into the running session using the **Use Agent** button in the terminal footer or via `Cmd+I`.
 
-    <figure>
+    <figure style={{ maxWidth: "736px" }}>
     ![Option to tag the agent into a running command.](../../../../assets/agent-platform/full-terminal-use-tag-hint.png)
     <figcaption>Option to tag the agent into a running command.</figcaption>
     </figure>
@@ -45,12 +45,12 @@ You can either ask the agent to run an interactive command, or start one manuall
 
 <VideoEmbed url="https://www.loom.com/share/bcedc521071a4b6a9bbcf74b5156f903" title="Tagging in the agent." />
 
-<figure>
+<figure style={{ maxWidth: "736px" }}>
 ![Running a build command.](../../../../assets/agent-platform/full-terminal-use-build.png)
 <figcaption>Running a build command.</figcaption>
 </figure>
 
-<figure>
+<figure style={{ maxWidth: "736px" }}>
 ![Tagging in the Agent to monitor the dev server.](../../../../assets/agent-platform/full-terminal-use-dev-monitor.png)
 <figcaption>Tagging in the Agent to monitor the dev server.</figcaption>
 </figure>
@@ -78,7 +78,7 @@ You can swap control at any time.
 * Use the Takeover control to stop the agent from typing or performing any actions.
 * The shell stays open, and you can type directly into the same session.
 
-<figure>
+<figure style={{ maxWidth: "563px" }}>
 ![Option to take over from agent in the footer.](../../../../assets/agent-platform/full-terminal-use-takeover.png)
 <figcaption>Option to take over from agent in the footer.</figcaption>
 </figure>
@@ -88,7 +88,7 @@ You can swap control at any time.
 * When you’re ready for the agent to continue, click the control again.
 * The agent resumes where you left off, with full access to the current terminal state.
 
-<figure>
+<figure style={{ maxWidth: "736px" }}>
 ![Option to hand-off to the agent in the conversation footer.](../../../../assets/agent-platform/full-terminal-use-handoff.png)
 <figcaption>Option to hand-off to the agent in the conversation footer.</figcaption>
 </figure>
@@ -162,12 +162,14 @@ Each time the agent wants to take an action inside an interactive shell, you’l
 * Refine the request with `Ctrl+C`, which clears the proposed action and lets you follow up with a different query.
 * Take over manually with `⌘+I`, which stops the agent from issuing any further PTY writes until you hand control back.
 
-<figure>
+<figure style={{ maxWidth: "563px" }}>
 ![Allow, Refine, or Take over an agent response.](../../../../assets/agent-platform/allow-refine-takeover.png)
 <figcaption>Allow, Refine, or Take over an agent response.</figcaption>
 </figure>
 
+<figure style={{ maxWidth: "563px" }}>
 ![Ability to accept or auto-approve future interactions.](../../../../assets/agent-platform/full-terminal-use-options-2.png)
+</figure>
 
 This lets you tighten or loosen control for the current task:
 
@@ -188,29 +190,17 @@ These settings apply to every session that uses Full Terminal Use. You can still
 **Note**: All [Secret Redaction](/support-and-community/privacy-and-security/secret-redaction/) features still apply during Full Terminal Use, so sensitive values in your environment or output remain protected.
 :::
 
-### Credits usage
+<span id="credits-usage" />
 
-All AI interactions from Full Terminal Use consume [credits](/support-and-community/plans-and-billing/credits/), including understanding your natural language requests.
+### Usage
 
-Credits are consumed in a similar way as other Warp actions that use the same model and a similar context size.
+Agent interactions during Full Terminal Use follow [standard usage billing](/support-and-community/plans-and-billing/credits/).
 
-**Interactive sessions can consume more credits if:**
+Interactive sessions can consume more usage if the agent runs many commands on your behalf or has a lot of terminal output to read and summarize.
 
-* The agent runs many commands in an interactive shell on your behalf.
-* There is a significant amount of terminal output to read and summarize.
+For example, asking the agent to explain an entire database can involve more work than asking it to describe the orders table. If you're running a large batch or reading long logs yourself, you can take manual control and hand control back when you want the agent's help again.
 
-**To manage credit usage:**
-
-* Use tighter scopes:
-  * “Describe just the orders table.” instead of “Explain the entire database.”
-* Pause autonomy for high-volume tasks with copious terminal output:
-  * Take over manual control when running large batches or long logs.
-* Use stricter permissions:
-  * Set global permissions to "Ask on first write" or "Always ask", then approve only what you need.
-
-:::note
-To learn more about what goes into a credit and how to get more value from AI usage in Warp, see: [_Getting the most out of credits in Warp_](https://www.warp.dev/blog/warp-ai-requests).
-:::
+You can also use **Ask on first write** or **Always ask** to choose when the agent needs your approval.
 
 ## Example workflows
 
