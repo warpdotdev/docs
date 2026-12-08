@@ -87,8 +87,8 @@ Write operations act as the connected Warp Forge app bot. Issue and discovery re
 | Tool | Description |
 | --- | --- |
 | `get_issue` | Fetch an issue by key or ID. Returns compact details and available transitions by default; accepts `fields` (including `attachment` or `*all`), `expand`, and `include_watchers`. |
-| `search_issues` | Search issues with raw JQL as the acting user (default 20 results, max 50). Returns compact issue summaries. |
-| `get_projects` | List Jira projects visible to the app bot (`id`, `key`, and `name`). |
+| `search_issues` | Search issues with raw JQL (default 20 results, max 50). Returns compact issue summaries. |
+| `get_projects` | List accessible Jira projects (`id`, `key`, and `name`). |
 | `create_issue` | Create an issue in a project, with optional `parent_key` and custom or system JSON fields via `additional_fields`. |
 | `edit_issue` | Edit an issue's summary, description, labels, assignee, or custom and system JSON `fields`. Omitted fields stay unchanged. |
 | `transition_issue` | Move an issue to a different workflow status using a valid `transition_id` from `get_issue`. |
@@ -96,7 +96,7 @@ Write operations act as the connected Warp Forge app bot. Issue and discovery re
 | `download_attachment` | Generate a single-file, credential-free download URL (valid for about 10 minutes) and `curl` command for an attachment by `attachment_id` (discoverable via `get_issue` with `fields: ["attachment"]`). |
 | `upload_attachment` | Attach a persisted file or screenshot from the current run to an existing issue (10 MiB limit). |
 | `watch_issue` | Add or remove a watcher on an issue by Atlassian `account_id` without changing the assignee. |
-| `lookup_account_id` | Look up active human Atlassian account IDs by display name or email as the acting user (default 10 results, max 50). Requires Jira's "Browse users and groups" permission. |
+| `lookup_account_id` | Look up active human Atlassian account IDs by display name or email (default 10 results, max 50). Requires Jira's "Browse users and groups" permission. |
 | `get_project_issue_types_metadata` | List a project's create issue types (IDs and exact names), paginated. |
 | `get_issue_type_fields_metadata` | List create-screen field schemas and allowed values for an issue type (defaults to required fields only), paginated. |
 | `update_status` | Update the interim progress status shown in Rovo chat for an active Jira-triggered run. Does not post a Jira comment. |
