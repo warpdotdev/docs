@@ -9,11 +9,13 @@ description: >-
 ---
 import { VARS } from '@data/vars';
 
-Warp usage pays for model calls, Warp-hosted compute, and platform services.
+Running agents consumes resources as models process requests, hosted sandboxes run code, and Warp runs and manages agents. Warp measures this activity as usage, with three charge components: inference, compute, and platform.
+
+Applicable charges depend on where your agent runs and who provides inference. Charges billed by Warp draw from your usage balance, which can include a plan allowance or purchased usage. Usage charges are separate from your subscription price.
 
 ## What you're charged for
 
-A cloud run using Warp-provided inference and Warp-hosted compute can incur all three charges below. These charges draw from your available usage, not three separate allowances.
+A cloud run using Warp-provided inference and Warp-hosted compute can incur all three charges listed below. These are charge components, not separate allowances.
 
 | Charge | What is measured | Pricing and details |
 | --- | --- | --- |
