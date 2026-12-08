@@ -11,7 +11,7 @@ import { VARS } from '@data/vars';
 The factory dashboard is the web app for operating a single factory. Open the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, then select a factory to track its work, inspect its runs and pull requests, and manage its workers, automations, and settings.
 
 :::note
-"Factory dashboard" names the whole surface. **Dashboard**, in bold, is one page inside it: the metrics page you land on when you open a factory.
+"Factory dashboard" names the whole surface. **Metrics** is the named metrics page inside it.
 :::
 
 ## Getting oriented
@@ -20,13 +20,15 @@ Select a factory in the sidebar to open its pages. **Runs**, **MCPs and apps**, 
 
 To send work to a factory's foreman, click **New Chat** in the sidebar. In the dropdown below the prompt input, choose your factory, enter a request, then click the send arrow.
 
-A factory opens on its **Dashboard** page, covered next. Use **Factory definition** to edit a definition hosted by Warp; edit a definition hosted by GitHub in its repository instead. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
+A factory opens on its **Metrics** page, covered next. Use **Factory definition** to edit a definition hosted by Warp; edit a definition hosted by GitHub in its repository instead. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
 
 To create credentials or grant workers access, see [managing secrets for factory workers](/factories/secrets/).
 
-## Read metrics on the Dashboard page
+<span id="read-metrics-on-the-dashboard-page" />
 
-**Dashboard** is the factory's landing page. It summarizes the factory over a date range you choose:
+## Read metrics on the Metrics page
+
+**Metrics** is the factory's landing page. It summarizes the factory over a date range you choose:
 
 * **Autonomy** - The share of the factory's merged PRs that needed no human code push before merging. Opening the PR counts as a push, so a human-authored PR that a factory run later revised doesn't count as autonomous; comments, reviews, requested changes, and the merge itself don't count as a push.
 * **PR cycle time** - The median time the factory's merged PRs took from run kickoff through PR, first review, and merge, with an independent median for each stage - the stage medians don't sum to the headline.
