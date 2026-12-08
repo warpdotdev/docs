@@ -841,6 +841,18 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '409':
+          description: Factory is managed by an external Git repository; Coordinator edits return `starter_markdown` and `suggested_path` metadata
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Operation requires a repository-backed Factory definition (`repository_required`) or is unsupported for this source mode (`operation_not_supported`)
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
         '500':
           description: Internal server error
           content:
@@ -1005,6 +1017,18 @@ paths:
           description: Agent not found
           content:
             application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Factory is managed by an external Git repository; Coordinator edits return `starter_markdown` and `suggested_path` metadata
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Operation requires a repository-backed Factory definition (`repository_required`) or is unsupported for this source mode (`operation_not_supported`)
+          content:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
         '500':
@@ -1651,10 +1675,26 @@ paths:
               - EXTERNAL_REFERENCE
         - name: q
           in: query
-          description: 'Search by full run ID or run URL, or fuzzy match across run title, prompt, and skill_spec'
+          description: 'Search by full run ID or run URL, or match text in run titles, prompts, and skill specs by default.'
           required: false
           schema:
             type: string
+        - name: search_fields
+          in: query
+          description: |
+            Match `q` against any selected text field. Repeat this parameter to select
+            multiple fields. Omit it or leave it empty to search all three fields.
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - title
+                - prompt
+                - skill_spec
+          style: form
+          explode: true
       responses:
         '200':
           description: List of runs
@@ -12688,11 +12728,69 @@ components:
             minLength: 1
             pattern: .*\S.*
     FactorySlackIntegrationSettings:
+      type: object
       description: |
         Persisted Slack settings on a factory integration. Omitted fields keep
-        their default-on behavior.
-      allOf:
-        - $ref: '#/components/schemas/FactoryThreadReplySettings'
+        their defaults. Reaction overrides accept Slack emoji names (optionally
+        wrapped in colons), Unicode emoji, or false to disable a slot.
+        Known base Unicode emoji and standard aliases are converted to Slack
+        names. Other strings are passed to Slack, which validates availability.
+      properties:
+        auto_respond_to_thread_replies:
+          type:
+            - boolean
+            - 'null'
+        bypass_thread_reply_classification:
+          type:
+            - boolean
+            - 'null'
+          description: |
+            Whether to skip automatic reply filtering and deliver all human
+            replies in the thread directly to the agent. Defaults to false when
+            omitted or null, and only applies when
+            auto_respond_to_thread_replies is enabled. Permission checks still
+            apply, and messages starting with # are still ignored.
+        reactions:
+          type: object
+          additionalProperties: false
+          properties:
+            message_received:
+              oneOf:
+                - type: string
+                  minLength: 1
+                  maxLength: 256
+                - type: boolean
+                  const: false
+            reply_acknowledged:
+              oneOf:
+                - type: string
+                  minLength: 1
+                  maxLength: 256
+                - type: boolean
+                  const: false
+            succeeded:
+              oneOf:
+                - type: string
+                  minLength: 1
+                  maxLength: 256
+                - type: boolean
+                  const: false
+            cancelled:
+              oneOf:
+                - type: string
+                  minLength: 1
+                  maxLength: 256
+                - type: boolean
+                  const: false
+            stages:
+              type: object
+              additionalProperties:
+                oneOf:
+                  - type: string
+                    minLength: 1
+                    maxLength: 256
+                  - type: boolean
+                    const: false
     FactoryTeamsIntegrationSettings:
       description: Persisted Teams reply settings on a factory integration.
       allOf:
@@ -12712,6 +12810,16 @@ components:
             reply-intent classifier. When false, those replies are ignored
             unless they @-mention the Factory. Each provider defines the
             omitted default. Direct messages are unchanged.
+        bypass_thread_reply_classification:
+          type:
+            - boolean
+            - 'null'
+          description: |
+            Whether to skip automatic reply filtering and deliver all human
+            replies in the thread directly to the agent. Defaults to false when
+            omitted or null, and only applies when
+            auto_respond_to_thread_replies is enabled. Permission checks still
+            apply, and messages starting with # are still ignored.
     FactoryJiraIntegrationSettings:
       type: object
       required:
@@ -15894,6 +16002,9 @@ components:
         task_id:
           type: string
           description: ID of the run that the delivery started or continued. Present only on new_run and follow_up events.
+        run_title:
+          type: string
+          description: 'Current title of the authorized linked run, including for follow-ups. Omitted when no usable title is available. Renames appear on the next read.'
         skip_reason:
           type: string
           description: |
@@ -15951,6 +16062,9 @@ components:
           type: string
         id:
           type: string
+        name:
+          type: string
+          description: 'Current readable container name, when available from the authorized provider connection or webhook source. Optional lookup failures omit the name.'
     WebhookDeliveryItem:
       type: object
       required:

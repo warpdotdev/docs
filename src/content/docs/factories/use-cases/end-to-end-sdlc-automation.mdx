@@ -173,7 +173,7 @@ For each gap, ask the worker to mitigate it within the approved scope before han
 
 For example, consider a hypothetical PR that changes how terminal tabs are saved per document. Its diff matches the spec, but the impact includes existing saved layouts. Fresh-install tests do not establish whether older layouts survive. Reverting the commit might not recover overwritten state, and a layout reset might produce no error log. The handoff needs compatibility-test evidence and a recovery decision, even if the diff is small.
 
-The assessment is advisory. It does not replace independent code review, configure a Scorer, or authorize approval or merging. See [Add verification and merge risk in Warp Learn](https://www.warp.dev/learn/build-a-self-improving-software-factory/add-verification-and-merge-risk) for a skill-based exercise.
+The assessment is advisory. It does not replace independent code review, configure a [Scorer](/factories/measure-and-improve/scorers/), or authorize approval or merging. See [Add verification and merge risk in Warp Learn](https://www.warp.dev/learn/build-a-self-improving-software-factory/add-verification-and-merge-risk) for a skill-based exercise.
 
 ## Scope across repositories
 
@@ -192,5 +192,5 @@ If work needs to pass between separate factories, define the receiving factory, 
 
 * [Factory use cases](/factories/use-cases/) - Test individual stages before connecting them
 * [How Warp Factories work](/factories/how-factories-work/) - Review the default lifecycle and human decision points
-* [Factory workers](/factories/factory-agents/)
+* [Factory Workers](/factories/factory-agents/)
 * [Measure and improve a factory](/factories/measure-and-improve/) - Evaluate outcomes after the workflow is working
