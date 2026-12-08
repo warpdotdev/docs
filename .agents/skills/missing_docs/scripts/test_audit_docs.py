@@ -891,5 +891,136 @@ class TestSurfaceScopedSlashAndOpenAPIQueryParams(unittest.TestCase):
             self.assertEqual(audit_docs.audit_api_query_parameters(openapi_yaml, api_dir), [])
 
 
+class TestManagedMCPTools(unittest.TestCase):
+    def test_parse_managed_mcp_tools_all_registration_styles(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "logic" / "ai" / "ambient_agents" / "managed_mcp"
+            jira = base / "warp_jira_mcp"
+            jira.mkdir(parents=True)
+            (jira / "catalog.go").write_text(
+                'package warp_jira_mcp\n'
+                'const (\n'
+                '\ttoolGetIssue = "get_issue"\n'
+                '\ttoolDownloadAttachment = "download_attachment"\n'
+                ')\n'
+                'func catalogToolDefs() []toolDef {\n'
+                '\treturn []toolDef{\n'
+                '\t\t{tool: mcp.Tool{Name: toolGetIssue, Description: "get"}},\n'
+                '\t\t{tool: mcp.Tool{Name: toolDownloadAttachment, Description: "dl"}},\n'
+                '\t\t{tool: mcp.Tool{Name: "inline_tool", Description: "lit"}},\n'
+                '\t}\n'
+                '}\n',
+                encoding="utf-8",
+            )
+            (jira / "catalog_test.go").write_text(
+                'package warp_jira_mcp\n'
+                'var _ = mcp.Tool{Name: "test_only_tool"}\n',
+                encoding="utf-8",
+            )
+
+            github = base / "warp_github_mcp"
+            github.mkdir(parents=True)
+            (github / "stacks.go").write_text(
+                'package warp_github_mcp\n'
+                'const toolStackRead = "pull_request_stack_read"\n',
+                encoding="utf-8",
+            )
+            (github / "catalog.go").write_text(
+                'package warp_github_mcp\n'
+                'func catalogToolDefs() []toolDef {\n'
+                '\treturn []toolDef{\n'
+                '\t\ttypedToolDef(toolStackRead, "desc", true, validate),\n'
+                '\t}\n'
+                '}\n',
+                encoding="utf-8",
+            )
+
+            sandbox = base / "warp_linear_sandbox_mcp"
+            sandbox.mkdir(parents=True)
+            (sandbox / "catalog.go").write_text(
+                'package warp_linear_sandbox_mcp\n'
+                'func catalogToolDefs() []toolDef {\n'
+                '\treturn []toolDef{\n'
+                '\t\ttool("get_issue", "Get issue.", reg),\n'
+                '\t}\n'
+                '}\n'
+                'func tool(name, desc string, reg func()) toolDef {\n'
+                '\treturn toolDef{tool: mcp.Tool{Name: name}}\n'
+                '}\n',
+                encoding="utf-8",
+            )
+
+            util = base / "mcputil"
+            util.mkdir(parents=True)
+            (util / "helper.go").write_text(
+                'package mcputil\n'
+                'var _ = mcp.Tool{Name: "ignored_helper"}\n',
+                encoding="utf-8",
+            )
+
+            parsed = audit_docs.parse_managed_mcp_tools(Path(tmp))
+            self.assertEqual(
+                parsed,
+                {
+                    "warp_github_mcp": ["pull_request_stack_read"],
+                    "warp_jira_mcp": ["download_attachment", "get_issue", "inline_tool"],
+                    "warp_linear_sandbox_mcp": ["get_issue"],
+                },
+            )
+
+    @unittest.skipUnless(SERVER.exists(), "requires sibling warp-server checkout")
+    def test_parse_managed_mcp_tools_real_server(self):
+        parsed = audit_docs.parse_managed_mcp_tools(SERVER)
+        self.assertIn("warp_jira_mcp", parsed)
+        self.assertIn("download_attachment", parsed["warp_jira_mcp"])
+        self.assertIn("get_issue", parsed["warp_jira_mcp"])
+        total = sum(len(v) for v in parsed.values())
+        self.assertGreaterEqual(
+            total,
+            audit_docs.EXTRACTION_FLOORS["managed MCP tools"],
+        )
+
+    def test_diff_snapshots_managed_mcp_tools(self):
+        base_snap = {
+            "flags": {},
+            "cli_commands": [],
+            "cli_flags": {},
+            "api_routes": [],
+            "slash_commands": [],
+            "settings": {},
+            "web_routes": [],
+            "server_tools": [],
+            "bundled_skills": {},
+        }
+        new_snap = {
+            **base_snap,
+            "managed_mcp_tools": {
+                "warp_jira_mcp": ["download_attachment", "get_issue"],
+                "warp_linear_sandbox_mcp": ["get_issue"],
+            },
+        }
+        first_run = audit_docs.diff_snapshots(base_snap, new_snap)
+        self.assertIn(
+            ("surface_type_added", "managed_mcp_tools", "low"),
+            [(f["change"], f["surface"], f["severity"]) for f in first_run],
+        )
+
+        old_snap = {
+            **base_snap,
+            "managed_mcp_tools": {
+                "warp_jira_mcp": ["get_issue", "legacy_tool"],
+                "warp_linear_sandbox_mcp": ["get_issue"],
+            },
+        }
+        delta = audit_docs.diff_snapshots(old_snap, new_snap)
+        self.assertEqual(
+            [(f["change"], f["surface"], f["severity"]) for f in delta],
+            [
+                ("managed_mcp_tool_added", "warp_jira_mcp: download_attachment", "medium"),
+                ("managed_mcp_tool_removed", "warp_jira_mcp: legacy_tool", "medium"),
+            ],
+        )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

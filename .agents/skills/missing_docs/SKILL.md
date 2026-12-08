@@ -210,9 +210,11 @@ The script performs these coverage audits:
 
 Snapshot-only surfaces (no standing coverage audit, but added/removed/changed items
 are reported by `--diff`): Oz web app routes (`AgentsApp.tsx`), server-side agent
-tools (multi_agent tool registries), bundled + channel-gated skills
-(`resources/bundled/skills`, `resources/channel-gated-skills`), and per-module CLI
-flags.
+tools (`multi_agent` tool registries), built-in managed MCP server tools
+(`logic/ai/ambient_agents/managed_mcp/warp_*_mcp` catalogs — `warp-server` surfaces
+subject to Gate 0 / `server_rollout.py` before documenting publicly), bundled +
+channel-gated skills (`resources/bundled/skills`, `resources/channel-gated-skills`),
+and per-module CLI flags.
 
 Present the report to the user, grouped by category and sorted by severity.
 
@@ -280,8 +282,8 @@ findings force pruning when code moves underneath the map.
 
 The snapshot at `references/surface_snapshot.json` records all extracted surfaces
 (flags + rollout status, CLI commands and per-module flags, API routes, slash
-commands, settings + status, Oz web app routes, server-side agent tools, bundled
-skills) plus the last-seen docs-changelog version. It makes change detection
+commands, settings + status, Oz web app routes, server-side agent tools, built-in
+managed MCP server tools, bundled skills) plus the last-seen docs-changelog version. It makes change detection
 possible: a feature flag that is deleted after stabilizing (per the warp repo's
 remove-feature-flag policy) would otherwise vanish from the audit's universe
 silently. When a new surface type is introduced, diffing against an older snapshot
@@ -295,8 +297,8 @@ Diff mode reports, since the snapshot was last updated:
 - **Added / removed / promoted surfaces** — e.g. a new GA flag (high), a flag promoted
   dogfood→ga (high), a removed flag ("feature stabilized or killed — verify docs and
   map entry"), new/removed CLI commands and `--flags`, API routes, slash commands,
-  settings (with status promotions), Oz web app routes, server-side agent tools, and
-  bundled skills.
+  settings (with status promotions), Oz web app routes, server-side agent tools,
+  built-in managed MCP server tools, and bundled skills.
 - **Changelog items to verify** — "New features", "Improvements", and "Oz updates"
   bullets from `src/content/docs/changelog/<year>.mdx` entries newer than the
   snapshot's last-seen version. This is the best signal for launches no static code
