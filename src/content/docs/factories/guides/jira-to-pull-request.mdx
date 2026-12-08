@@ -60,7 +60,7 @@ Connecting the Jira site to your workspace grants integration access; automation
    do not merge.
    ```
 
-   This example omits `agent`, so requests go to the foreman. Its project filter matches every agent session in that project.
+   This example omits `worker`, so requests go to the foreman. Its project filter matches every agent session in that project.
 
    For opt-in intake, add `labels: [factory-ready]` and apply the label before assigning Warp. The filter reads the work item's current labels when the session starts. Jira label names are case-sensitive. `keywords` does not restrict `agent_session_created`; use projects and labels to narrow sessions.
 
