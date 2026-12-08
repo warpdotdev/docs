@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   docs-editorial-quality:
@@ -112,6 +113,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -184,11 +187,21 @@ jobs:
       - name: Validate agent documentation outputs
         run: npm run test:agent-doc-outputs
 
+      - name: Test agent-facing hygiene
+        run: npm run test:agent-hygiene
+
       - name: Validate tab panels stay in static HTML
         run: npm run test:tab-panels-ssr
 
       - name: Validate page title order
         run: npm run test:page-title-order
+
+      - name: Validate AEO answer openings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm run test:aeo-policy
+          npm run check:aeo-openings
 
       - name: Validate migrated references and retired articles
         run: |

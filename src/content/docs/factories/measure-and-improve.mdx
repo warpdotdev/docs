@@ -11,9 +11,11 @@ Use Warp Factories to assess coding agent effectiveness by comparing output qual
 
 For example, suppose a verification run fails because its startup instructions omit a required build command. Revising those instructions changes how the factory verifies work, rather than changing the application. Compare the existing and revised instructions on the same tasks to check whether the revision resolves the startup failure without preventing the worker from completing the requested task. See [improving a skill from observed failures](/factories/factory-skills/#improve-a-skill-from-observed-failures).
 
-## Read metrics on the Dashboard page
+<span id="read-metrics-on-the-dashboard-page" />
 
-Use the **Dashboard** page to identify changes in activity, cost, and cycle time that need investigation. Review the underlying runs before attributing a change to a particular configuration.
+## Read metrics on the Metrics page
+
+Use the **Metrics** page to identify changes in activity, cost, and cycle time that need investigation. Review the underlying runs before attributing a change to a particular configuration.
 
 :::caution
 **PRs merged**, **Autonomy**, **PR cycle time**, and the detail in **Most expensive PRs** require a connected code host - the GitHub App, or the GitLab webhook Warp installs when you [connect GitLab](/factories/integrations/gitlab/) - and only cover activity from after you connect it. A PR's cost, creator, source, and requested model come from the run itself, so those still show without that connection.

@@ -26,6 +26,7 @@
     "test:tracking-redirect": "node --test scripts/tracking-redirect.test.mjs",
     "test:redirect-slashes": "node --test scripts/redirect-slashes.test.mjs",
     "test:agent-discovery": "node --test scripts/agent-discovery.test.mjs",
+    "test:agent-hygiene": "node --test scripts/agent-hygiene.test.mjs",
     "test:markdown-canonical": "node --test scripts/markdown-canonical-headers.test.mjs",
     "test:agent-doc-outputs": "node scripts/validate-agent-doc-outputs.mjs",
     "test:tracking-routes": "node scripts/validate-tracking-routes.mjs",
@@ -39,6 +40,9 @@
     "test:platform-reference-migration": "node scripts/validate-platform-reference-migration.mjs",
     "test:article-retirements": "node scripts/validate-article-retirements.mjs",
     "test:page-title-order": "node scripts/validate-page-title-order.mjs",
+    "test:aeo-openings": "node scripts/validate-aeo-answer-openings.mjs",
+    "check:aeo-openings": "node scripts/check-aeo-answer-openings.mjs",
+    "test:aeo-policy": "node --test scripts/aeo-answer-openings.test.mjs scripts/aeo-policy.test.mjs scripts/aeo-experiment-followup.test.mjs",
     "postinstall": "patch-package",
     "test:kapa-agent-retrieval": "node --test src/lib/kapa-agent-retrieval.test.mjs src/lib/retrieve-routing.test.mjs",
     "test:markdown-negotiation": "node --test scripts/markdown-negotiation.test.mjs src/lib/docs-markdown-retrieve.test.mjs",
@@ -57,7 +61,7 @@
     "@radix-ui/react-popover": "^1.1.15",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
-    "astro": "^7.4.5",
+    "astro": "^7.4.14",
     "astro-mermaid": "^2.1.0",
     "keymatch": "^1.0.5",
     "linkedom": "^0.18.12",
@@ -94,6 +98,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.8",
+    "@mdx-js/mdx": "^3.1.1",
     "patch-package": "^8.0.1",
     "typescript": "^5.9.3"
   }
