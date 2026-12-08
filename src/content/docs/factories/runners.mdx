@@ -33,6 +33,8 @@ In the [factory definition](/factories/factory-as-code/), `runners/*.yaml` files
 
 For Warp-managed factories, edit runner files in the [factory dashboard](/factories/factory-dashboard/#edit-definitions-in-the-factory-definition-tab). For GitHub-backed factories, edit them through pull requests in the definition repository. See [runner file syntax](/factories/factory-as-code/#runnersnameyaml) for fields and a complete example.
 
+To make additional CLI harnesses or Computer Use tools available in a Linux sandbox, set the runner's [`capabilities`](/factories/factory-as-code/#capabilities).
+
 ## How runners fit into cloud agent runs
 
 For Warp-hosted runs, Warp provisions a sandbox and clones the repositories before setup. The runner's `setupCommands` run in order, followed by the environment's setup commands, before the agent begins. A setup command that exits with a nonzero status or runs longer than 30 minutes fails the run during environment setup.

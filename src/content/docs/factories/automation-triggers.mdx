@@ -113,7 +113,7 @@ Use `provider: slack`. Connect [Slack](/factories/integrations/slack/); the app 
 | Event | Native filter keys | Example `filter` |
 | --- | --- | --- |
 | `app_mention` | `channel_ids`, `user_ids`, `keywords` | `{channels: [engineering], keywords: [review]}` |
-| `message_dm`, `message_im`, `message_mpim` | `channel_ids`, `user_ids`, `keywords` | `{users: [alex@example.com], keywords: [help]}` |
+| `message_dm`; legacy `message_im`, `message_mpim` | `channel_ids`, `user_ids`, `keywords` | `{users: [alex@example.com], keywords: [help]}` |
 | `message_posted` | `channel_ids`, `user_ids`, `keywords` | `{channels: ["#incidents"], keywords: [outage]}` |
 | `reaction_added` | `channel_ids`, `user_ids`, `keywords`, `emojis`, `item_user_ids` | `{channels: [engineering], emojis: [eyes]}` |
 | `member_joined_channel` | `channel_ids`, `user_ids` | `{channel_ids: [C0123456789]}` |
@@ -128,7 +128,9 @@ Definition-file aliases:
 
 Names must resolve to exactly one active object visible to the connection. To exclude a channel, use a native matcher such as `channel_ids: {not_in: [C0123456789]}`, not `channels: {not_in: [...]}`.
 
-`message_dm` covers one-to-one and group DMs; `message_im` and `message_mpim` select those separately. Channel messages that mention the app also emit `app_mention`, so subscribing to both can overlap. Message events cover new messages, not edits or deletions. Posts by the receiving app are ignored; other apps' posts can match.
+Use `message_dm` for new automations; it covers one-to-one and group DMs. Legacy definitions can keep `message_im` for one-to-one DMs or `message_mpim` for group DMs. These legacy events aren't offered when adding a trigger in the Automations UI.
+
+Channel messages that mention the app also emit `app_mention`, so subscribing to both can overlap. Message events cover new messages, not edits or deletions. Posts by the receiving app are ignored; other apps' posts can match.
 
 ## GitHub
 
