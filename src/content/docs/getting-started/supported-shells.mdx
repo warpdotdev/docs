@@ -13,9 +13,8 @@ Supported shells differ by platform. Warp loads your login shell when it is supp
 
 Warp tries to load your login shell by default. On macOS and Linux, Warp supports bash, fish, zsh, and PowerShell (pwsh). On Windows, use the [platform-specific list](#using-warp-with-shells-on-windows). If your login shell is not supported, Warp shows a banner and loads the default shell listed below:
 
-* On macOS, zsh is the default shell.
-* On Windows, PowerShell (pwsh) is the default shell.
-* On Linux, bash is the default shell.
+* On macOS and Linux, Warp falls back in order: `zsh` → `bash` → `fish`.
+* On Windows, Warp falls back in order: PowerShell 7 (`pwsh`) → PowerShell 5 → WSL.
 
 :::note
 If you run into issues configuring your RC files (`~/.bashrc`, `~/.zshrc`, `config.fish`, `Microsoft.PowerShell_profile.ps1`) with Warp, see [Configuring and debugging your RC files](/support-and-community/troubleshooting-and-support/known-issues/#configuring-and-debugging-your-rc-files).
@@ -63,11 +62,11 @@ Fish is a user-friendly shell with autosuggestions and syntax highlighting. Its 
 
 #### Editing the config.fish file
 
-Edit `~/.config/fish/config.fish` using `nano ~/.config/fish`. Use it to set environment variables, aliases, and functions.
+Edit `~/.config/fish/config.fish` using `nano ~/.config/fish/config.fish`. Use it to set environment variables, aliases, and functions.
 
 #### Reloading the config.fish file
 
-Apply changes by running `source ~/.config/fish` or restarting Warp/opening a new session.
+Apply changes by running `source ~/.config/fish/config.fish` or restarting Warp/opening a new session.
 
 Unlike Bash and Zsh, Fish does not use `export VAR=value`. Use `set -Ux VAR value` for persistent environment variables.
 
