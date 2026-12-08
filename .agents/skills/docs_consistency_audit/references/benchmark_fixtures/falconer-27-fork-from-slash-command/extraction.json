@@ -1,0 +1,117 @@
+{
+  "adjudicated_findings": [
+    {
+      "authority_reason": "Reviewed Nov 24 Falconer benchmark authority precedence.",
+      "candidate_id": "sha256:581d3ac6ea698eae5b1cf2953cbd62422b8814d379a266a29cef498e3e81ae1b",
+      "canonical_source": "public-source-derived",
+      "claim_ids": [
+        "sha256:c0671d912eb0b709844405b39aa73b6fa13ff29864d7a02cfa720d7f1552bfcc",
+        "sha256:70bd8bf6c81ab9b9355b5f732ebf4c3b679dd235a2a2125343127233e1b4c4e8"
+      ],
+      "confidence": "high",
+      "context_complete": true,
+      "qualifier_status": "complete",
+      "rationale": "Reviewed Nov 24 Falconer benchmark context adjudication.",
+      "rationale_class": "benchmark-context",
+      "scope_quotes": [
+        {
+          "quote": "Use /fork-from to fork from a specific query",
+          "source": {
+            "content_sha256": "71774b85cbc6ffea7c77620cffa448da20ba41309beb5ae770973ca386ee4be0",
+            "heading": "Claim",
+            "heading_anchor": "claim",
+            "line_end": 5,
+            "line_start": 5,
+            "path": "left.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/benchmark/falconer-27-fork-from-slash-command-left",
+            "visibility": "public"
+          }
+        },
+        {
+          "quote": "Type /fork from and press Enter",
+          "source": {
+            "content_sha256": "0584c170dafea7f44c067f8185b8cf149b8009ed3298dde95cf8c1e646ccae0c",
+            "heading": "Claim",
+            "heading_anchor": "claim",
+            "line_end": 5,
+            "line_start": 5,
+            "path": "right.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/benchmark/falconer-27-fork-from-slash-command-right",
+            "visibility": "public"
+          }
+        }
+      ],
+      "severity": "medium",
+      "suggested_resolution": "Review the conflicting public claims.",
+      "suggested_resolution_class": "human-review",
+      "title": "falconer-27-fork-from-slash-command",
+      "verdict": "contradiction"
+    }
+  ],
+  "claims": [
+    {
+      "category": "slash-command",
+      "entity": "fork-from-command",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "command-name",
+      "qualifiers": {},
+      "quote": "Use /fork-from to fork from a specific query",
+      "source": {
+        "content_sha256": "71774b85cbc6ffea7c77620cffa448da20ba41309beb5ae770973ca386ee4be0",
+        "heading": "Claim",
+        "heading_anchor": "claim",
+        "line_end": 5,
+        "line_start": 5,
+        "path": "left.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/benchmark/falconer-27-fork-from-slash-command-left",
+        "visibility": "public"
+      },
+      "source_class": "public-source-derived",
+      "topic": "slash-command",
+      "value": {
+        "normalized": "/fork-from",
+        "type": "free-text"
+      }
+    },
+    {
+      "category": "slash-command",
+      "entity": "fork-from-command",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "command-name",
+      "qualifiers": {},
+      "quote": "Type /fork from and press Enter",
+      "source": {
+        "content_sha256": "0584c170dafea7f44c067f8185b8cf149b8009ed3298dde95cf8c1e646ccae0c",
+        "heading": "Claim",
+        "heading_anchor": "claim",
+        "line_end": 5,
+        "line_start": 5,
+        "path": "right.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/benchmark/falconer-27-fork-from-slash-command-right",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "slash-command",
+      "value": {
+        "normalized": "/fork from",
+        "type": "free-text"
+      }
+    }
+  ],
+  "evidence_manifest": {
+    "left.mdx": "71774b85cbc6ffea7c77620cffa448da20ba41309beb5ae770973ca386ee4be0",
+    "right.mdx": "0584c170dafea7f44c067f8185b8cf149b8009ed3298dde95cf8c1e646ccae0c"
+  },
+  "extraction_failures": [],
+  "processed_pages": [
+    "left.mdx",
+    "right.mdx"
+  ],
+  "schema_version": 1
+}
