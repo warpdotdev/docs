@@ -51,6 +51,9 @@ python3 .agents/skills/style_lint/style_lint.py --all --fix --create-pr
 - **Image alt text**: `<img>` or `<figure>` without alt text or with generic alt text ("screenshot", "image")
 - **Screenshot widths**: Likely UI/product screenshots must use `<figure style={{ maxWidth: "..." }}>` with a standard width (`300px`, `350px`, `375px`, or `563px`)
 - **Callout syntax**: Leftover GitBook `{% hint %}` tags that should be migrated to Starlight `:::note` / `:::caution` / `:::danger` asides
+- **Malformed admonitions** (`admonition-malformed`, report-only): Starlight `:::` callout fences with mismatched body/closing indentation (e.g. inside list items) or unclosed fences outside fenced code blocks
+- **Platform tab shortcut mismatches** (`platform-tab-shortcut-mismatch`, report-only): macOS-only key symbols (`⌘`, `⌥`) or modifiers (`Cmd+`, `Option+`) inside Windows or Linux `<TabItem>` blocks, ignoring explicit platform-contrast prose
+- **Shell config directory targets** (`shell-config-directory-target`, report-only): Shell commands (`nano`, `vim`, `vi`, `code`, `cat`, `source`, `.`) targeting `~/.config/fish` instead of `~/.config/fish/config.fish`
 - **List format**: Bulleted feature/capability lists use the bold term + dash pattern, except agent names and non-clickable UI field labels; see `AGENTS.md` (report only, never auto-fixed)
 
 ### Terminology checks
@@ -107,6 +110,7 @@ python3 .agents/skills/style_lint/test_proper_feature_names_third_party.py
 python3 .agents/skills/style_lint/test_tone_checks.py
 python3 .agents/skills/style_lint/test_context_aware_terminology.py
 python3 .agents/skills/style_lint/test_warp_agent_phrasing.py
+python3 -m unittest discover -s .agents/skills/style_lint -p 'test_*.py'
 ```
 
 ## Dependencies

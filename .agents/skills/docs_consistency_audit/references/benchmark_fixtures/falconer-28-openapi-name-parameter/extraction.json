@@ -1,0 +1,117 @@
+{
+  "adjudicated_findings": [
+    {
+      "authority_reason": "Reviewed Nov 24 Falconer benchmark authority precedence.",
+      "candidate_id": "sha256:fe7ed6436888b8dbceffd3b59fc76b64633d5f846f51cd636c5d5c991060a443",
+      "canonical_source": "released-openapi",
+      "claim_ids": [
+        "sha256:34cb9e326f99ff8dd08ad0571fdc138e7bb33236cc2fde5ebc530d0c02951ef1",
+        "sha256:771b7506f6fe73966e6cf831701f2b28014437508cd8ac13fbe66ebc9576a547"
+      ],
+      "confidence": "high",
+      "context_complete": true,
+      "qualifier_status": "complete",
+      "rationale": "Reviewed Nov 24 Falconer benchmark context adjudication.",
+      "rationale_class": "benchmark-context",
+      "scope_quotes": [
+        {
+          "quote": "GET /agent/runs accepts the name query parameter",
+          "source": {
+            "content_sha256": "4199748aa177ce3c382d86f589327b37ca93011ecd3d1f04f75670605f739693",
+            "heading": "Claim",
+            "heading_anchor": "claim",
+            "line_end": 5,
+            "line_start": 5,
+            "path": "left.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/benchmark/falconer-28-openapi-name-parameter-left",
+            "visibility": "public"
+          }
+        },
+        {
+          "quote": "GET /agent/runs filters by config_name",
+          "source": {
+            "content_sha256": "c3e48d792e2c3d3a68666d7970d244962562f12701ec6398078b5be6f0cbe469",
+            "heading": "Claim",
+            "heading_anchor": "claim",
+            "line_end": 5,
+            "line_start": 5,
+            "path": "right.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/benchmark/falconer-28-openapi-name-parameter-right",
+            "visibility": "public"
+          }
+        }
+      ],
+      "severity": "high",
+      "suggested_resolution": "Review the conflicting public claims.",
+      "suggested_resolution_class": "human-review",
+      "title": "falconer-28-openapi-name-parameter",
+      "verdict": "contradiction"
+    }
+  ],
+  "claims": [
+    {
+      "category": "api-parameter",
+      "entity": "GET /agent/runs:config-name-filter",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "query-parameter",
+      "qualifiers": {},
+      "quote": "GET /agent/runs accepts the name query parameter",
+      "source": {
+        "content_sha256": "4199748aa177ce3c382d86f589327b37ca93011ecd3d1f04f75670605f739693",
+        "heading": "Claim",
+        "heading_anchor": "claim",
+        "line_end": 5,
+        "line_start": 5,
+        "path": "left.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/benchmark/falconer-28-openapi-name-parameter-left",
+        "visibility": "public"
+      },
+      "source_class": "released-openapi",
+      "topic": "api-parameter",
+      "value": {
+        "normalized": "name",
+        "type": "parameter"
+      }
+    },
+    {
+      "category": "api-parameter",
+      "entity": "GET /agent/runs:config-name-filter",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "query-parameter",
+      "qualifiers": {},
+      "quote": "GET /agent/runs filters by config_name",
+      "source": {
+        "content_sha256": "c3e48d792e2c3d3a68666d7970d244962562f12701ec6398078b5be6f0cbe469",
+        "heading": "Claim",
+        "heading_anchor": "claim",
+        "line_end": 5,
+        "line_start": 5,
+        "path": "right.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/benchmark/falconer-28-openapi-name-parameter-right",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api-parameter",
+      "value": {
+        "normalized": "config_name",
+        "type": "parameter"
+      }
+    }
+  ],
+  "evidence_manifest": {
+    "left.mdx": "4199748aa177ce3c382d86f589327b37ca93011ecd3d1f04f75670605f739693",
+    "right.mdx": "c3e48d792e2c3d3a68666d7970d244962562f12701ec6398078b5be6f0cbe469"
+  },
+  "extraction_failures": [],
+  "processed_pages": [
+    "left.mdx",
+    "right.mdx"
+  ],
+  "schema_version": 1
+}
