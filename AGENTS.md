@@ -1005,7 +1005,15 @@ The platform is not something you address — it runs and coordinates agents, an
 
 Sentence-initial capitals are positional, not proper nouns — a heading or sidebar label may begin "Factory agents" for the same reason it would begin "Cloud agents." The rule governs mid-sentence prose. `style_lint` enforces it with the `factory-proper-noun` check.
 
-**Exceptions, quoted as they ship:** **Factory Blueprints**, **Factory MCP**, and **Factory Workers** are public feature names (use lowercase "blueprint"/"blueprints" or "worker"/"workers" for individual items once context is clear; the MCP server registers as `warp-factory`). Verbatim UI strings — "Factory name," "Foreman name," "Factory integrations," "Add your Factory to your team," "Factory running!", and the **Factory definition** sidebar label — retain their displayed spelling. Non-clickable labels remain quoted rather than bold.
+**Approved feature names:** **Factory Blueprints**, **Factory Workers**, **Factory Skills**, **Factory Automations**, and **Factory MCP** retain their capitalization in prose and headings. Use lowercase "blueprint," "worker," "skill," and "automation" for individual resources, including plurals: "Use Factory Automations" but "edit your factory's automations." The general **Skills** feature keeps its name outside factory-specific contexts. The MCP server registers as `warp-factory`.
+
+Keep contextual sidebar labels short: **Blueprints**, **Workers**, **Skills**, and **Automations**. These labels do not rename the features. Headings and labels use sentence case; their leading capital does not make a generic resource a proper noun.
+
+Capitalize **Benchmarks** for the feature, but lowercase "a benchmark" and "benchmark suite"; do not introduce "Factory Benchmarks." Retain **Scorer**/**Scorers** for the feature and configured instances ("create a Scorer"), with lowercase generic counts and file listings ("two scorers"). Capitalize **Self-improvement** for the feature or named view, and **Artifacts** for exact named categories; lowercase generic concepts and artifacts.
+
+**Metrics** names the metrics page in the production desktop web app. Lowercase "factory dashboard" describes the broader management surface, not that page. Do not replace generic "dashboard" references with "Metrics" or change `/dashboard` routes. Match the actual displayed label in surface-specific instructions.
+
+Verbatim UI strings — "Factory name," "Foreman name," "Factory integrations," "Add your Factory to your team," "Factory running!", and the **Factory definition** sidebar label — retain their displayed spelling. Non-clickable labels remain quoted rather than bold. Generic resources and roles, such as runners, environments, secrets, webhooks, foreman, and agents, remain lowercase.
 
 See `.agents/references/terminology.md` → "Warp Factories terminology" for the full glossary.
 

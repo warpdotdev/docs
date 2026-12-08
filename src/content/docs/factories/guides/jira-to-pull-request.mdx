@@ -19,7 +19,7 @@ This guide applies to Jira Cloud. Jira Server and Data Center are not supported.
 
 * A [factory](/factories/quickstart/) with access to the target repository and permission to push branches and open pull requests.
 * Warp for Jira installed on your Jira Cloud site and connected to your Warp workspace by a Jira site admin.
-* Jira [connected to the factory](/factories/integrations/jira/#connect-jira-and-add-an-automation). A factory connects to Jira or Linear, not both.
+* Jira [connected to the factory](/factories/integrations/jira/#connect-jira-and-add-an-automation).
 * An [Atlassian account linked to Warp](/platform/integrations/jira/#connecting-your-jira-account-to-warp) for each requester.
 * Available shared team usage for factory runs. Add usage if needed. See [funding factory runs](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs).
 * Permission to edit the [factory definition](/factories/factory-as-code/#where-the-definition-lives).
@@ -60,7 +60,7 @@ Connecting the Jira site to your workspace grants integration access; automation
    do not merge.
    ```
 
-   This example omits `agent`, so requests go to the foreman. Its project filter matches every agent session in that project.
+   This example omits `worker`, so requests go to the foreman. Its project filter matches every agent session in that project.
 
    For opt-in intake, add `labels: [factory-ready]` and apply the label before assigning Warp. The filter reads the work item's current labels when the session starts. Jira label names are case-sensitive. `keywords` does not restrict `agent_session_created`; use projects and labels to narrow sessions.
 
@@ -152,4 +152,4 @@ reply. Check that no other factory or automation matches the test session.
 ## Related pages
 
 * [Connect Jira to your factory](/factories/integrations/jira/) - Permissions, what happens during a run, and which account the Jira tools use
-* [Factory automations](/factories/automations/) - How matching works and how to edit filters
+* [Factory Automations](/factories/automations/) - How matching works and how to edit filters

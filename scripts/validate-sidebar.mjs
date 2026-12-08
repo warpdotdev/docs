@@ -116,6 +116,14 @@ function groupNamed(document, label) {
 		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === label);
 }
 const configurationGroup = groupNamed(factories, 'Factory configuration');
+assert.equal(factories.querySelector('.sidebar-pane a[href="/factories/factory-dashboard/"]')
+	?.textContent.trim(), 'Metrics', 'metrics navigation must match the desktop web app');
+for (const route of ['factories/factory-dashboard', 'factories/measure-and-improve']) {
+	assert.ok(documentAt(route).getElementById('read-metrics-on-the-dashboard-page'),
+		`lost published dashboard fragment: ${route}`);
+	assert.ok(documentAt(route).getElementById('read-metrics-on-the-metrics-page'),
+		`missing Metrics heading fragment: ${route}`);
+}
 const infrastructureGroup = groupNamed(factories, 'Infrastructure');
 const hostingGroup = groupNamed(factories, 'Hosting');
 assert.ok(infrastructureGroup?.hasAttribute('open'), 'Infrastructure must be expanded on entry');
