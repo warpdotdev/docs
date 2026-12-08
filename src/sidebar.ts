@@ -50,7 +50,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 						},
 						{ slug: 'getting-started/supported-shells', label: 'Supported shells' },
 						{ slug: 'getting-started/keyboard-shortcuts', label: 'Keyboard shortcuts' },
-						{ label: 'Usage and billing', link: '/support-and-community/plans-and-billing/credits/#what-youre-charged-for' },
+						{ label: 'Usage and billing', link: '/support-and-community/plans-and-billing/credits/#_top' },
 					],
 				},
 				{

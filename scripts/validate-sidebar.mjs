@@ -61,7 +61,8 @@ for (const route of ['', 'agents', 'factories', 'platform/overview']) {
 	assert.equal(links.length, route === '' ? 1 : 0, `unexpected billing shortcut count: /${route}`);
 	if (route === '') {
 		assert.equal(links[0].textContent.trim(), 'Usage and billing', 'unclear Terminal billing shortcut');
-		assert.equal(links[0].getAttribute('href'), `/${billingRoute}/#what-youre-charged-for`);
+		assert.equal(links[0].getAttribute('href'), `/${billingRoute}/#_top`,
+			'Terminal billing shortcut must open the page title, not a content section');
 	}
 }
 for (const route of ['agents/inference/model-choice', 'agents/cli/models-and-usage',
@@ -76,6 +77,8 @@ assert.ok(documentAt('platform/overview').querySelector(
 	'.sidebar-pane a[href="/platform/team-access-billing-and-identity/"]'),
 	'standalone access and billing must retain its existing entry point');
 const billing = documentAt(billingRoute);
+assert.equal(billing.querySelector('h1')?.id, '_top',
+	'Terminal billing shortcut must target the page title');
 assert.equal(billing.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'),
 	'/support-and-community/', 'shared billing must keep Support ownership');
 assert.equal(billing.querySelector(`.sidebar-pane a[href="/${billingRoute}/"]`)?.getAttribute('aria-current'),
