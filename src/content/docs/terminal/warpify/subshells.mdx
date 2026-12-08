@@ -53,6 +53,8 @@ Some types of subshells are not compatible, and you may also want to control War
 
 To remember your preferences for a command and bypass the confirmation banner, you can manually paste the appropriate snippet to the end of the RC file corresponding to your subshell (bash, fish, or zsh).
 
+These snippets run only when `TERM_PROGRAM` is `WarpTerminal`, so they don't print Warp's control sequence in other terminals. Warp sets this variable for local shells, but SSH and containers don't automatically inherit it.
+
 ```bash
 # For zsh subshells, add to ~/.zshrc.
 if [[ "$TERM_PROGRAM" == "WarpTerminal" ]]; then
@@ -70,7 +72,13 @@ if status is-interactive; and test "$TERM_PROGRAM" = "WarpTerminal"
 end
 ```
 
-Once added, Warp will automatically "Warpify" subsequent subshell sessions for the corresponding shell on the machine with the newly updated RC file.
+Warp automatically "Warpifies" subsequent subshell sessions when the shell reads the updated RC file with `TERM_PROGRAM` set to `WarpTerminal`.
+
+For SSH sessions, run `printenv TERM_PROGRAM` in the remote shell to check its value. If it isn't `WarpTerminal`, use the [confirmation banner](#how-to-warpify-the-subshell) instead of automatic Warpification. See [SSH Warpification](./ssh.mdx) for the remote setup.
+
+For Docker containers, add `-e TERM_PROGRAM="$TERM_PROGRAM"` to your existing `docker run` or `docker exec` command before the image or container name. This passes the invoking terminal's value into the container. Add the appropriate snippet to the shell's RC file inside the container.
+
+Don't set `TERM_PROGRAM=WarpTerminal` unconditionally in a shared RC file or container image, because sessions opened from other terminals would also print the control sequence.
 
 Under the hood, this snippet prints a Device Control String ([DCS](https://vt100.net/docs/vt510-rm/chapter4.html)) to be read by Warp, signaling that a subshell session has started and is ready to be "Warpified." In turn, Warp executes a setup script in the session that enables the full suite of Warp features like blocks, completions, and the input editor.
 
