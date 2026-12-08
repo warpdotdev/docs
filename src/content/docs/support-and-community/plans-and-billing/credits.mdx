@@ -17,6 +17,11 @@ Applicable charges depend on where your agent runs and who provides inference. C
 
 A cloud run using Warp-provided inference and Warp-hosted compute can incur all three charges listed below. These are charge components, not separate allowances.
 
+<span id="platform-credits" />
+<span id="eligible-for-platform-credits" />
+<span id="not-eligible-for-platform-credits" />
+<span id="platform-usage" />
+
 | Charge | What is measured | Pricing and details |
 | --- | --- | --- |
 | Inference | Model calls and provider tools, such as web search | Depends on the model's rates and the work performed. See [inference cost factors](#how-usage-is-calculated), [Agent model choice](https://docs.warp.dev/agents/inference/model-choice/), and [Bring Your Own API Key](https://docs.warp.dev/agents/inference/bring-your-own-api-key/) |
@@ -57,9 +62,11 @@ These rates are illustrative, not a quote for every plan or runner. To estimate 
 <span id="4-amount-of-context-passed-to-the-model" />
 <span id="5-prompt-caching-hits-and-misses" />
 
-## How usage is calculated
+<span id="how-usage-is-calculated" />
 
-Inference cost depends on the model's rates and the work required to complete your request:
+## How inference cost is calculated
+
+Inference cost depends on the model's rates and the work needed to complete your request:
 
 * **Model choice** - Models have different input, output, and cache prices. Use [Agent model choice](https://docs.warp.dev/agents/inference/model-choice/) to compare model options.
 * **Input and output** - Your prompt, conversation history, attached context, and generated response contribute to token usage.
@@ -67,9 +74,17 @@ Inference cost depends on the model's rates and the work required to complete yo
 * **Task complexity** - A task can require several model calls, including calls made while using tools or summarizing a long conversation.
 * **Provider tools** - Features such as web search can add charges beyond token costs.
 
-Two similar prompts can use different amounts. Use the reported breakdown to compare tasks rather than treating a prompt as a fixed-price unit. See [using tokens efficiently](/guides/configuration/how-to-use-tokens-efficiently-with-ai-coding-agents/) for ways to reduce usage.
+Two similar prompts can cost different amounts. To see what contributed to a run's inference cost, check its [usage breakdown](#tracking-usage). For ways to reduce token usage, see [using tokens efficiently](/guides/configuration/how-to-use-tokens-efficiently-with-ai-coding-agents/).
 
-Personal BYOK keys apply to [local runs](https://docs.warp.dev/agents/inference/bring-your-own-api-key/#how-byok-works), not factory runs. [Auto models](https://docs.warp.dev/agents/inference/bring-your-own-api-key/#auto-model) use Warp-provided inference. If enabled, [BYOK fallback](https://docs.warp.dev/agents/inference/bring-your-own-api-key/#failover-and-fallback-behavior) can also consume Warp-provided inference. For factory credentials, see [inference for factory workers](https://docs.warp.dev/factories/managing-plans-and-billing/#inference-for-factory-workers).
+<span id="other-features-that-use-credits" />
+<span id="other-metered-features" />
+<span id="other-features-that-use-inference" />
+
+[Generate](/agents/local-agents/generate/) and [AI Autofill in Workflows](/knowledge-and-collaboration/warp-drive/workflows/#ai-autofill) also use inference.
+
+Personal BYOK keys apply to [local runs](https://docs.warp.dev/agents/inference/bring-your-own-api-key/#how-byok-works), not factory runs. [Auto models](https://docs.warp.dev/agents/inference/bring-your-own-api-key/#auto-model) use Warp-provided inference. If enabled, [BYOK fallback](https://docs.warp.dev/agents/inference/bring-your-own-api-key/#failover-and-fallback-behavior) can also consume Warp-provided inference.
+
+To use your own inference for factory runs, see [inference for factory workers](https://docs.warp.dev/factories/managing-plans-and-billing/#inference-for-factory-workers) for team-managed keys, endpoints, and third-party harness authentication.
 
 <span id="compute-credits" />
 <span id="eligible-for-compute-credits" />
@@ -77,7 +92,7 @@ Personal BYOK keys apply to [local runs](https://docs.warp.dev/agents/inference/
 
 ## Compute usage
 
-Cloud runs on Warp-hosted compute incur compute charges, whether started from the Warp app, an integration, the CLI, or the {VARS.WARP_PLATFORM_API}. Compute cost is the sandbox's rate multiplied by its metered lifetime, not its CPU utilization or billable agent hours.
+Cloud runs on Warp-hosted compute incur compute charges. Compute cost is the sandbox's rate multiplied by its metered lifetime, not its CPU utilization or billable agent hours.
 
 Local runs, CI jobs on your own runners, and [self-hosted workers](/factories/self-hosting/) do not incur Warp-hosted compute charges. Platform charges can still apply.
 
@@ -85,19 +100,21 @@ Local runs, CI jobs on your own runners, and [self-hosted workers](/factories/se
 
 ### Hosted compute pricing and examples
 
-The Start and Scale plans for Warp Factories use passthrough pricing for Warp-hosted compute. Inference and platform usage are billed separately. See [Warp pricing](https://www.warp.dev/pricing) for current plan rates.
+The Start and Scale plans for Warp Factories pass through the cost of Warp-hosted compute without an additional markup. See [Warp pricing](https://www.warp.dev/pricing) for current plan rates.
 
-Compute rates depend on the runner and hosting configuration. The US-dollar examples below illustrate configured rates for common shapes, not a universal quote for every hosted runner or provider. If your runner's rate is not available, confirm it with [billing@warp.dev](mailto:billing@warp.dev) before estimating spend. Enterprise margins, discounts, and credit conversions follow your contract.
+Compute rates depend on the runner and hosting configuration. The US-dollar examples below show rates for several CPU and memory configurations, not a universal quote for every hosted runner or provider. If your runner's rate is not available, confirm it with [billing@warp.dev](mailto:billing@warp.dev) before estimating a run's cost. Enterprise margins, discounts, and credit conversions follow your contract.
 
-Match the operating system, architecture, and shape to your [runner configuration](/factories/runners/). Available shapes and defaults depend on your plan. [Usage purchase premiums](/support-and-community/plans-and-billing/add-on-credits/#purchasing-usage) affect the amount paid to buy usage, not the compute rate.
+To estimate costs from these examples, use the operating system, architecture, CPU count, and memory in your [runner configuration](/factories/runners/). Available configurations and defaults depend on your plan.
+
+[Usage purchase premiums](/support-and-community/plans-and-billing/add-on-credits/#purchasing-usage) affect the amount paid to buy usage, not the compute rate.
 
 #### Linux and Windows
 
-In these examples, Linux x86-64 and aarch64 use the same rate. Windows x86-64 costs twice the Linux rate for the same shape.
+In these examples, Linux x86-64 and aarch64 use the same rate. Windows x86-64 costs twice the Linux rate for the same CPU and memory configuration.
 
 To calculate these example per-minute rates, take the greater of the vCPU count and half the memory in GB. Multiply by $0.0015 for Linux or $0.003 for Windows. At those rates, 4 vCPUs with 16 GB costs $0.012 per minute on Linux.
 
-Example shapes:
+Example configurations:
 
 | vCPUs | Memory | Linux per minute | Linux per hour | Windows per minute | Windows per hour |
 | --- | --- | --- | --- | --- | --- |
@@ -108,7 +125,7 @@ Example shapes:
 
 #### macOS
 
-These macOS examples use Apple Silicon with a fixed rate for each listed shape:
+These macOS examples use Apple Silicon with a fixed rate for each listed CPU and memory configuration:
 
 | vCPUs | Memory | Per minute | Per hour |
 | --- | --- | --- | --- |
@@ -120,17 +137,9 @@ These macOS examples use Apple Silicon with a fixed rate for each listed shape:
 
 ### Compute metering
 
-For a newly created sandbox, compute is metered from creation to destruction. This includes setup, command execution, and idle time while the sandbox remains running. If a run receives a prewarmed sandbox, that run's metering starts when the sandbox is assigned to it.
+For a newly created sandbox, compute is metered from creation to destruction. This includes setup, command execution, and idle time while the sandbox remains running. If a run receives a sandbox prepared in advance, metering starts when the sandbox is assigned.
 
 Elapsed time is charged proportionally, including partial minutes; it isn't rounded up to whole minutes or hours. Compute can continue after the agent stops responding if the sandbox stays available. Compute charges are recorded when the sandbox is finalized.
-
-<span id="platform-credits" />
-<span id="eligible-for-platform-credits" />
-<span id="not-eligible-for-platform-credits" />
-
-## Platform usage
-
-Platform usage measures billable agent time for cloud runs and eligible local runs. See [Platform usage](/support-and-community/plans-and-billing/platform-credits/) for eligibility by product and plan, metering by harness, and contract exceptions.
 
 <span id="what-are-warp-credits" />
 
@@ -147,11 +156,17 @@ Changing the display unit doesn't change your billing terms or charges. A credit
 
 ## Tracking usage
 
-For Warp Terminal and local agents, open **Settings** > **Billing and usage** in the Warp app. For Warp Factories, open **Settings** > **Billing and usage** in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>.
+### Checking your balance
 
-* **Account usage** - Check your balance and reset date in **Settings** > **Billing and usage**.
+To see your balance and reset date, open billing settings for the product you're using:
+
+* **Warp Terminal and local agents** - In the Warp app, open **Settings** > **Billing and usage**.
+* **Warp Factories** - In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open **Settings** > **Billing and usage**.
+
+### Reviewing response and conversation costs
+
 * **Turn usage** - Expand the usage amount below an agent response. Where detailed usage is available, expand a model to see input, output, cache-read, and cache-write tokens, plus web searches and their costs.
-* **Conversation usage** - Open the conversation's usage summary to see its total. **View account usage** opens Billing and usage.
+* **Conversation usage** - Open the conversation's usage summary to see its total. Click **View account usage** to open **Billing and usage**.
 
 The CLI has its own [usage display](/agents/cli/models-and-usage/#usage-and-cost).
 
@@ -163,11 +178,15 @@ Enterprise admin reporting adds user and cost-type breakdowns, including workspa
 
 ### Charges and estimates
 
-Recorded dollar totals represent Warp usage charges, not the total price of your subscription or usage purchases. Older usage can have estimated costs, credit-only details, or no breakdown. An unavailable amount does not mean the run was free. Bills from your own inference provider are not fully represented in Warp's totals.
+Recorded dollar totals represent Warp usage charges, not the total price of your subscription or usage purchases. Bills from your own inference provider are not fully represented in Warp's totals.
+
+Older usage can have estimated costs, credit-only details, or no breakdown. An unavailable amount does not mean the run was free.
 
 <span id="credit-limits-and-billing" />
 
 ## Included and purchased usage
+
+Included usage is the allowance provided by your plan. Purchased usage is additional usage you buy separately. To see your allowance and available balance, follow [Checking your balance](#checking-your-balance).
 
 <span id="warp-terminal-and-local-agents" />
 
@@ -175,35 +194,36 @@ Recorded dollar totals represent Warp usage charges, not the total price of your
 
 ### Warp Agent plans
 
-The Build, Max, and Business plans allocate included usage per seat. Included usage resets monthly, including on annual subscriptions, and does not roll over. Check **Settings** > **Billing and usage** in the Warp app for your allowance rather than assuming it matches a new subscription.
+The Build, Max, and Business plans include a usage allowance for each seat. Included usage resets monthly, including on annual subscriptions, and does not roll over. Existing subscriptions can have different allowances from new ones.
 
-After a member's allowance runs out, eligible runs draw from purchased usage. The Free plan supports [usage purchases](/support-and-community/plans-and-billing/add-on-credits/#warp-terminal-and-local-agents) without subscribing, or [personal inference](/agents/inference/bring-your-own-api-key/).
+After a member's allowance runs out, eligible runs draw from purchased usage. On the Free plan, you can [purchase additional usage](/support-and-community/plans-and-billing/add-on-credits/#warp-terminal-and-local-agents) or [use personal inference](/agents/inference/bring-your-own-api-key/) without subscribing.
 
 ### Warp Factories
 
-The Scale plan for Warp Factories includes a shared monthly allowance that does not roll over. The Start plan for Warp Factories uses purchased usage without a subscription. Factory runs require shared team or workspace funding, not a member's included personal allowance.
+The Scale plan includes a shared monthly allowance that does not roll over. The Start plan uses purchased usage without a subscription. Factory runs use shared team or workspace balances, not a member's included personal allowance.
 
-In the {VARS.FACTORY_WEB_APP}, open **Settings** > **Billing and usage** to check shared balances. After shared included usage runs out, factory runs use eligible purchased usage. See [funding factory runs](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs) for covered charges, exhaustion behavior, and Enterprise contract terms.
+After shared included usage runs out, factory runs use eligible purchased usage. See [funding factory runs](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs) for which charges those balances cover, what happens when they run out, and Enterprise contract terms.
 
-### Purchased balances and contract pools
+<span id="cloud-agent-runs-on-team-plans" />
 
-Purchased usage rolls over until its expiration and is shared across the team. Eligible shared purchases are spent before member-specific purchases usable on the same team. Dedicated cloud allowances can be used before the general balance. Enterprise pool sizes and allocation rules follow your contract.
+### Funding standalone cloud runs
 
-<span id="other-features-that-use-credits" />
+For runs started with an agent API key, see [billing for cloud agent runs](/platform/team-access-billing-and-identity/#billing-for-cloud-agent-runs) to check which team's balance is used.
 
-## Other metered features
+For scheduled runs:
 
-[Generate](/agents/local-agents/generate/) and [AI Autofill in Workflows](/knowledge-and-collaboration/warp-drive/workflows/#ai-autofill) also use inference.
+* **User-created schedule** - Uses the creator's eligible included and purchased usage by default.
+* **Schedule configured to run as a cloud agent** - Uses shared team usage instead.
 
-## Cloud agent runs on team plans
+If no usable balance remains, a run can fail with an insufficient credits error. To resolve it, follow the [insufficient usage recovery steps](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/).
 
-For factory runs, see [shared funding requirements](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs). The following rules apply to standalone cloud runs.
+<span id="purchased-balances-and-contract-pools" />
 
-Agent API key runs follow the [team billing rules for cloud runs](/platform/team-access-billing-and-identity/#billing-for-cloud-agent-runs).
+### Purchased balances and Enterprise allowances
 
-By default, user-created schedules use the creator's eligible included and purchased usage. A schedule configured to run as a cloud agent uses shared team usage instead. Enterprise pools and charges follow your contract.
+Purchased usage rolls over across billing cycles until it expires. New purchases enter a shared team balance.
 
-If no usable balance remains, a run can fail with an [insufficient credits](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/) error.
+If shared team purchases and a member's individual purchased balance can both fund a run, Warp uses the shared balance first. An allowance reserved for cloud runs can be used before the general usage balance. Enterprise contracts set allowance sizes and allocation rules.
 
 ## Related pages
 
