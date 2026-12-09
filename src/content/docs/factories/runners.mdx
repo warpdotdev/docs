@@ -56,6 +56,8 @@ Self-hosted runner settings don't provision capacity. Worker configuration contr
 
 ## Operating systems
 
+Check [preinstalled software](#preinstalled-software) before writing setup commands.
+
 <Tabs>
   <TabItem label="Linux">
     Warp-hosted Linux runners execute the agent in a fresh Docker container. The selected image provides the agent's base filesystem and toolchain.
@@ -110,6 +112,88 @@ Self-hosted runner settings don't provision capacity. Worker configuration contr
     Self-hosted Docker and Kubernetes backends run Linux tasks, even when the worker process runs on another OS. Use [Warp-hosted execution](/factories/warp-hosting/) for Windows runners.
   </TabItem>
 </Tabs>
+
+## Preinstalled software
+
+Use the inventories below to decide which dependencies to add to your runner's `setupCommands`. They describe tools available before project setup, including tools supplied by Warp.
+
+These snapshots were collected on December 9, 2026, from fresh Windows and macOS 26 runners without repositories or setup commands. Versions can change as images are updated. Install the versions your project requires in setup commands rather than relying on an observed version remaining the default.
+
+{/* VERIFY: Confirm that the Windows and macOS 26 software inventories observed on staging match production runner images before publishing. */}
+
+### Windows software
+
+The inspected runner used Windows Server 2022 Standard, x86-64, build `20348.5761`.
+
+| Category | Installed software observed |
+| --- | --- |
+| Shells | PowerShell 7.6.8, Windows PowerShell 5.1, Git Bash 5.3.15 |
+| Source control and utilities | Git 2.56.0, GitHub CLI 2.103.0, GitLab CLI 1.126.0, jq 1.8.2 |
+| Package managers | Chocolatey 2.7.4, npm 10.9.9, Yarn 1.22.22 |
+| Visual Studio | Visual Studio Enterprise 2022, version 17.14.42 |
+| Native build tools | MSVC toolsets 14.29 and 14.44, MSBuild 17.14, CMake 3.31.6, Ninja 1.13.2, LLVM 20.1.8 |
+| Windows SDKs | 10.0.17763.0, 10.0.19041.0, 10.0.22621.0, 10.0.26100.0 |
+| .NET SDKs | 8.0, 9.0, and 10.0 SDK families, with multiple feature bands installed |
+| .NET runtimes | .NET, ASP.NET Core, and Windows Desktop runtime families 8.0, 9.0, and 10.0 |
+| Rust | Rust and Cargo 1.99.1 in an installed MSVC toolchain |
+| Node.js | 22.23.4 on PATH; 24.22.1 also installed |
+| Python | 3.12.10 on PATH; 3.11, 3.13, 3.14, and 3.15 versions also installed |
+| Java | Temurin JDK 8 on PATH; JDKs 11, 17, 21, and 25 also installed |
+| Other language tools | Go, Ruby, Maven, Gradle |
+| Cloud tools | AWS CLI, Azure CLI |
+| Browsers | Chrome, Edge, Firefox binaries |
+
+MSVC's `cl.exe` and MSBuild were installed but weren't on the default PATH. Initialize the Visual Studio developer environment in your setup script before invoking them by name. Use `vswhere` to locate Visual Studio instead of assuming an installation path.
+
+The inspection didn't find `winget`, Scoop, pnpm, `protoc`, `cargo-nextest`, or `gcloud` on PATH or in the additional installation locations checked. Add required tools to setup rather than assuming they're available.
+
+Run these commands in a Windows runner to check command resolution, installed .NET versions, and Visual Studio:
+
+```powershell
+Get-Command git, pwsh, dotnet, node, python, cmake
+dotnet --list-sdks
+dotnet --list-runtimes
+vswhere -all -products '*' -format json -utf8
+```
+
+`Get-Command` reports the selected executable's path. An unresolved command doesn't prove the tool isn't installed.
+
+### macOS software
+
+The inspected runner used macOS 26.6.2, build `25G83`, on Apple Silicon. This snapshot doesn't describe macOS 14, 15, or 27 images.
+
+| Category | Installed software observed |
+| --- | --- |
+| Shells | zsh 5.9, system Bash 3.2.57, Homebrew Bash 5.3.20 |
+| Source control and utilities | Git 2.56.0, GitHub CLI 2.103.3, GitLab CLI 1.126.0, jq 1.8.2 |
+| Package managers | Homebrew 7.0.12, npm, Yarn, pnpm, Bundler, CocoaPods |
+| Xcode | 26.2, 26.3, 26.4.1, 26.5, 26.6, 27.0, 27.1, and 27.2 applications |
+| Selected Apple toolchain | Xcode 26.4.1, Swift 6.3.1, Apple Clang 21.0.0 |
+| Apple SDKs | macOS, iOS, tvOS, watchOS, visionOS, and DriverKit SDKs in the selected Xcode |
+| Simulator runtimes | iOS, tvOS, watchOS, and visionOS runtimes |
+| Build tools | CMake 4.4.5, additional Homebrew LLVM packages |
+| Rust | Rust and Cargo 1.99.1 installed |
+| Node.js | 26.13.0 on PATH |
+| Python | Homebrew Python 3.15.2 and 3.14.10; Command Line Tools Python 3.9.6 |
+| Java | Homebrew JDKs 17 and 27 |
+| Other language tools | Go, Ruby, Maven, Gradle |
+| Cloud tools | AWS CLI, Azure CLI, Google Cloud CLI |
+| Browsers | Chrome, Safari applications |
+
+Multiple Xcode versions can coexist. The newest installed Xcode isn't necessarily selected. Check the selected developer directory before building or selecting SDKs.
+
+The inspection didn't find Ninja, `protoc`, or `cargo-nextest` on PATH or in the additional installation locations checked. Docker's CLI was present, but a working daemon wasn't verified.
+
+Run these commands in a macOS runner to check the OS, selected Xcode, and registered simulator runtimes:
+
+```bash
+sw_vers
+xcode-select -p
+xcodebuild -version
+xcrun simctl list runtimes
+```
+
+The Xcode commands report the selected toolchain, not every installed Xcode. A listed simulator runtime hasn't necessarily been tested with your project's Xcode version.
 
 ## Managing runners with the legacy CLI
 
