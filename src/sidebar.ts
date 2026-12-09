@@ -831,7 +831,8 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 						'support-and-community/plans-and-billing/credits',
 						{ slug: 'support-and-community/plans-and-billing/plans-pricing-refunds', label: 'Plans and funding' },
 						{ slug: 'support-and-community/plans-and-billing/add-on-credits', label: 'Purchases and spending' },
-						{ slug: 'support-and-community/plans-and-billing/pricing-faqs', label: 'Managing billing' },
+						{ slug: 'support-and-community/plans-and-billing/managing-billing', label: 'Managing billing' },
+						{ slug: 'support-and-community/plans-and-billing/pricing-faqs', label: 'Pricing FAQs' },
 					],
 				},
 				{
@@ -904,7 +905,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 				{
 					label: 'Support & resources',
 					items: [
-						{ label: 'Billing', link: '/support-and-community/plans-and-billing/pricing-faqs/#enterprise-billing' },
+						{ label: 'Billing', link: '/support-and-community/plans-and-billing/managing-billing/#enterprise-billing' },
 						{ slug: 'enterprise/support-and-resources/troubleshooting-login', label: 'Troubleshooting login' },
 						{ slug: 'enterprise/support-and-resources/feedback-and-feature-requests', label: 'Feedback and feature requests' },
 						{ slug: 'enterprise/getting-started/faq', label: 'FAQ' },

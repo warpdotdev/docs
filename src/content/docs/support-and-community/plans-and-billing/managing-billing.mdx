@@ -1,0 +1,146 @@
+---
+title: Managing billing
+topic: support
+description: >-
+  Manage Warp invoices, payment methods, upgrades, cancellations, refunds, tax exemptions, and billing problems.
+---
+import { VARS } from '@data/vars';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import BillingNavigation from '@components/BillingNavigation.astro';
+
+Use the billing portal for invoices, payment details, and self-serve subscription changes. For charge calculations, balances, or additional purchases, use [Usage and billing](/support-and-community/plans-and-billing/credits/), [Plans and funding](/support-and-community/plans-and-billing/plans-pricing-refunds/), or [Purchasing usage and controlling spending](/support-and-community/plans-and-billing/add-on-credits/).
+
+For questions about plans, balances, and inference choices, see [Pricing and billing FAQs](/support-and-community/plans-and-billing/pricing-faqs/).
+
+## Opening the billing portal
+
+A self-serve team's owner or admin can open the portal. Non-admin members must ask an admin; permission to purchase eligible shared usage is separate. Enterprise customers use their account manager for payment and contract changes.
+
+<Tabs syncKey="billing-product">
+<TabItem label="Warp Agent">
+
+### Warp Agent billing portal
+
+In the Warp app, open **Settings** > **Billing and usage**, then click **Manage billing**.
+
+For browser-only access, open the [Warp Admin Panel](https://app.warp.dev/admin/) or [Warp upgrade page](https://app.warp.dev/upgrade). Click your profile in the top-right corner, then click **Manage billing**.
+
+</TabItem>
+<TabItem label="Warp Factories">
+
+### Warp Factories billing portal
+
+1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, confirm the team that owns your factory.
+2. Open **Settings** > **Billing and usage**.
+3. As an admin, click **Open billing** to reach that team's or workspace's billing page in the Admin Panel.
+
+You can also click **Admin panel** in the factory account menu or open the [Warp Admin Panel](https://app.warp.dev/admin/) directly. Confirm the team or workspace, then open **Billing**.
+
+</TabItem>
+</Tabs>
+
+## Payment methods
+
+Warp uses Stripe and accepts credit cards, debit cards, Link, Apple Pay, and Google Pay for self-serve plans. ACH, checks, PayPal, cryptocurrency, and other alternative methods are not supported.
+
+For Apple Pay, use Safari on an Apple device. For Google Pay, use Chrome while signed into Google Wallet with "Save and fill payment methods" enabled.
+
+Team admins change or remove the team's saved card through the [billing portal](#opening-the-billing-portal). If you are a non-admin who added a card during a usage purchase, ask an admin to remove it or email [billing@warp.dev](mailto:billing@warp.dev).
+
+If you do not recognize a usage purchase, check purchases in **Settings** > **Billing and usage** in the Warp app. Ask an admin to review portal invoices, which identify each purchase and the member who made it. Email billing if the charge still looks wrong.
+
+## Upgrading a Warp Agent plan
+
+To subscribe as an individual or team, open **Settings** > **Billing and usage** in the Warp app and click the upgrade link, or use the [Warp upgrade page](https://app.warp.dev/upgrade). Enter payment details and complete checkout. You will receive an invoice and confirmation by email.
+
+Check [member billing](/support-and-community/plans-and-billing/plans-pricing-refunds/#member-billing) before upgrading a team: a paid per-seat subscription covers all active members, not only the admin.
+
+## Upgrading your factory plan
+
+Upgrade to Scale when you need its shared monthly usage, third-party harnesses, team-managed inference, or a factory-definition repository you own. Compare current [factory plans](/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-factories-plans) before changing the subscription.
+
+1. In the {VARS.FACTORY_WEB_APP}, open **Settings** > **Billing and usage**.
+2. Click **Upgrade to Scale**.
+3. If you manage billing, click **Select plan** and complete checkout or confirm the update. Otherwise, click **Ask your Warp admin to upgrade** and confirm "Request sent" appears. An admin must complete the upgrade.
+4. Return to **Billing and usage** and confirm the plan and included usage have updated.
+
+For self-hosted execution, custom terms, or an existing Enterprise agreement, contact your account team or [sales](https://www.warp.dev/contact-sales).
+
+## Changing or cancelling a subscription
+
+Open the [billing portal](#opening-the-billing-portal) to change or cancel your subscription. Review the effects below before confirming.
+
+### Downgrading
+
+Downgrades take effect immediately. Warp issues an account balance for the prorated difference based on the time remaining in the billing cycle, not on unused included usage. The portal's invoice history shows that balance, which can apply to future subscription payments or usage purchases.
+
+### Cancelling
+
+Cancellation stops renewal; paid features remain until the current monthly or annual period ends. It does not immediately refund unused time. For eligibility, see [Requesting a refund](#requesting-a-refund).
+
+On per-seat subscriptions, members added before cancellation takes effect are billed immediately for the remaining period. A member added halfway through the final monthly cycle incurs half a seat's monthly charge.
+
+### Switching from monthly to annual
+
+On Build, Max, and Business, the annual subscription accounts for unused time on the current monthly subscription rather than charging for overlapping time twice. Review the prorated adjustment and annual price in checkout or the portal before confirming.
+
+The Scale plan for Warp Factories is a monthly team subscription, not an annual per-seat plan.
+
+## Requesting a refund
+
+Email [billing@warp.dev](mailto:billing@warp.dev) with details of the charge and your situation. Enterprise changes follow your contract.
+
+### Subscription refunds
+
+* **Monthly subscriptions** - If you subscribed by mistake, cancel or downgrade within 24 hours of being charged and consume no usage during that cycle to qualify for a full refund. After 24 hours, or after usage is consumed, Warp cancels future renewal and leaves access until the cycle ends.
+* **Annual subscriptions** - If you subscribed by mistake, cancel or downgrade within 15 days and consume no usage during that period to qualify for a full refund. After 15 days, Warp refunds the remaining full months, excluding the first month.
+
+### Purchased usage refunds
+
+Unused additional-usage purchases made by mistake can be refunded only if none of that purchase has been used. Warp cannot refund a purchase after any usage is consumed. Purchased usage remains available for up to 12 months, including after cancelling a subscription.
+
+For an unexpected saved card, first review [purchase payment attribution](/support-and-community/plans-and-billing/add-on-credits/#payment-attribution-and-expiration).
+
+### Refunds for product defects
+
+Include your [Conversation ID and logs](/support-and-community/troubleshooting-and-support/sending-us-feedback/#gathering-ai-conversation-id). **Help improve Warp** must be enabled so Support can identify the issue before issuing a refund or credit. See [telemetry controls](/support-and-community/privacy-and-security/privacy/#how-to-disable-telemetry-and-crash-reporting).
+
+Warp does not offer a formal guaranteed uptime SLA. Check [Warp Status](https://status.warp.dev/) for live incidents or [GitHub Issues](https://github.com/warpdotdev/warp/issues) for open issues.
+
+## Payment problems
+
+Stripe emails you if a payment fails, and Warp Team Settings shows a past-due alert. Certain paid features and invitations are locked until unpaid invoices are paid. Open the [billing portal](#opening-the-billing-portal) to pay all unpaid invoices. Payment restores the affected paid features and invitations. Contact billing if you need help with several invoices.
+
+Some businesses cannot subscribe because Stripe and card networks restrict payment processing. Check [Stripe's restricted businesses](https://stripe.com/legal/restricted-businesses).
+
+## Tax exemptions
+
+Complete the exemption review before paying:
+
+1. Create a Warp account, sign in, and choose a plan on the [upgrade page](https://app.warp.dev/upgrade), but do not complete checkout or pay yet. This prepares your billing account.
+2. Email [billing@warp.dev](mailto:billing@warp.dev) with proof of tax-exempt status and the Warp account email.
+3. Wait for Warp to verify the documents and update the account.
+4. Subscribe after confirmation. Confirm the bill has no taxes applied.
+
+## Promotion codes
+
+Each account can redeem one promotion code. Codes can be plan-specific and have expiration dates. Upgrading to another plan does not transfer a promotion; the new plan uses its full price.
+
+Warp can disable promotion codes and cancel associated subscriptions for abuse.
+
+## Enterprise billing
+
+To explore an Enterprise subscription, [contact sales](https://www.warp.dev/contact-sales). For an existing contract, your Warp account manager handles invoices, payment changes, contract modifications, and allowance adjustments. Contact the account manager or dedicated Slack/Teams channel. Permission to change team usage limits does not imply permission to change a contract or payment details.
+
+## Billing help
+
+For payment or invoice questions, email [billing@warp.dev](mailto:billing@warp.dev). For a failed run caused by funding, follow [insufficient usage recovery](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/). Use [Support](/support-and-community/#contact-support) for technical issues and other contact routes.
+
+<BillingNavigation page="support-and-community/plans-and-billing/managing-billing" />
+
+## Related pages
+
+* [Usage and billing](/support-and-community/plans-and-billing/credits/) - Understand charges and inspect usage
+* [Plans and funding](/support-and-community/plans-and-billing/plans-pricing-refunds/) - Choose a plan and identify which balance funds a run
+* [Purchasing usage and controlling spending](/support-and-community/plans-and-billing/add-on-credits/) - Add usage and configure purchase or consumption limits
+* [Pricing and billing FAQs](/support-and-community/plans-and-billing/pricing-faqs/) - Find a short answer by question

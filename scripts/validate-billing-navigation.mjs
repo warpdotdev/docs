@@ -7,7 +7,7 @@ const repo = resolve(import.meta.dirname, '..');
 const output = join(repo, '.vercel/output/static');
 const migration = JSON.parse(readFileSync(join(repo, 'src/data/billing-migration.json'), 'utf8'));
 const base = 'support-and-community/plans-and-billing/';
-const owners = ['credits', 'plans-pricing-refunds', 'add-on-credits', 'pricing-faqs'].map(name => base + name);
+const owners = ['credits', 'plans-pricing-refunds', 'add-on-credits', 'managing-billing', 'pricing-faqs'].map(name => base + name);
 const load = path => parseHTML(readFileSync(join(output, path, 'index.html'), 'utf8')).document;
 let anchors = 0;
 function checkDestination(href, visited = new Set()) {
@@ -60,4 +60,41 @@ assert.ok(usage.getElementById('factory-platform-charges')?.closest('[role="tabp
 assert.equal(usage.getElementById('what-youre-charged-for').closest('[role="tabpanel"]'), null);
 assert.ok(load(owners[2]).getElementById('purchase-limits-versus-usage-limits'));
 assert.ok(load(owners[2]).getElementById('enterprise-spending-controls'));
+const coverage = JSON.parse(readFileSync(join(repo, 'src/data/billing-faq-coverage.json'), 'utf8'));
+assert.equal(coverage.originalQuestionCount, 52);
+assert.equal(coverage.questions.length, coverage.originalQuestionCount);
+assert.equal(new Set(coverage.questions.map(question => question.originalId)).size, coverage.originalQuestionCount);
+const faq = load(owners[4]);
+assert.equal(faq.querySelectorAll('main h3').length, 36);
+assert.equal(faq.querySelectorAll('main starlight-tabs').length, 0, 'FAQ questions must remain visible');
+for (const question of coverage.questions) {
+	const source = base + 'pricing-faqs';
+	const mapping = migration[source].anchors[question.originalId];
+	const expected = question.disposition === 'retained' ? undefined : question.destination;
+	assert.equal(mapping, expected, `original question routed away from its answer: ${question.question}`);
+	checkDestination(question.destination);
+	const url = new URL(question.destination, 'https://docs.warp.dev');
+	const page = load(url.pathname);
+	let heading = page.getElementById(decodeURIComponent(url.hash.slice(1)));
+	if (!/^H[1-6]$/.test(heading.tagName)) {
+		while (heading && !/^H[1-6]$/.test(heading.tagName)) heading = heading.nextElementSibling;
+	}
+	assert.ok(heading, `answer heading missing: ${question.question}`);
+	const level = Number(heading.tagName.slice(1));
+	const block = heading.closest('.sl-heading-wrapper') ?? heading;
+	let text = '';
+	for (let next = block.nextElementSibling; next; next = next.nextElementSibling) {
+		const nextHeading = /^H[1-6]$/.test(next.tagName) ? next : next.querySelector('h1, h2, h3, h4, h5, h6');
+		if (nextHeading && Number(nextHeading.tagName.slice(1)) <= level) break;
+		text += ' ' + next.textContent;
+	}
+	assert.ok(text.trim().length > 80, `question has no substantive answer: ${question.question}`);
+	for (const term of question.requiredTerms) {
+		assert.ok(text.toLowerCase().includes(term.toLowerCase()),
+			`answer lost "${term}": ${question.question}`);
+	}
+	const detail = new URL(question.detailOwner, 'https://docs.warp.dev');
+	if (detail.origin === 'https://docs.warp.dev') checkDestination(detail.pathname + detail.hash);
+}
 console.log(`Billing migration validated: ${owners.length} Support owners, ${anchors} legacy anchors, canonical destinations and product tabs.`);
+console.log(`FAQ coverage validated: ${coverage.questions.length} original questions, 36 visible answers, 14 task-guide destinations, 2 consolidated equivalents.`);

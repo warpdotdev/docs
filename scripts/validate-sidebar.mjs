@@ -112,8 +112,9 @@ assert.deepEqual([...supportBilling.querySelectorAll('a[href]')].map(link => lin
 	'/support-and-community/plans-and-billing/credits/',
 	'/support-and-community/plans-and-billing/plans-pricing-refunds/',
 	'/support-and-community/plans-and-billing/add-on-credits/',
+	'/support-and-community/plans-and-billing/managing-billing/',
 	'/support-and-community/plans-and-billing/pricing-faqs/',
-], 'Support must expose exactly four canonical task-based billing pages');
+], 'Support must expose four task-based billing pages and the question-based FAQ');
 function groupNamed(document, label) {
 	return [...document.querySelectorAll('.sidebar-pane details')]
 		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === label);
