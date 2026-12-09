@@ -40,7 +40,8 @@
     "test:kapa-agent-retrieval": "node --test src/lib/kapa-agent-retrieval.test.mjs src/lib/retrieve-routing.test.mjs",
     "test:markdown-negotiation": "node --test scripts/markdown-negotiation.test.mjs src/lib/docs-markdown-retrieve.test.mjs",
     "test:markdown-negotiation-routes": "node scripts/validate-markdown-negotiation-routes.mjs",
-    "test:page-helpfulness": "node --test src/components/PageHelpfulness.test.mjs"
+    "test:page-helpfulness": "node --test src/components/PageHelpfulness.test.mjs",
+    "test:docs-analytics": "node --test src/lib/docs-search-analytics.test.mjs src/lib/docs-site-analytics.test.mjs"
   },
   "engines": {
     "node": "^20.19.0 || ^22.12.0 || ^24"

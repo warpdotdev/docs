@@ -19,57 +19,6 @@ export const DOCS_ANALYTICS_EVENTS = Object.freeze({
 });
 
 /**
- * First path segment as a coarse section label for Metabase breakdowns.
- * @param {string} pathname
- * @returns {string}
- */
-export function pageSectionFromPath(pathname) {
-	if (!pathname || typeof pathname !== 'string') return 'unknown';
-	const parts = pathname.split('/').filter(Boolean);
-	return parts[0] || 'home';
-}
-
-/**
- * Build page-view properties shared by `page()` and `docs_page_view`.
- * @param {{
- *   pathname?: string,
- *   href?: string,
- *   title?: string,
- *   referrer?: string,
- *   search?: string,
- * }} [input]
- */
-export function buildPageViewProperties(input = {}) {
-	const pathname = input.pathname || '/';
-	return {
-		page_path: pathname,
-		page_url: input.href || '',
-		page_title: input.title || '',
-		page_section: pageSectionFromPath(pathname),
-		referrer: input.referrer || '',
-		search: input.search || '',
-	};
-}
-
-/**
- * Search event properties. Query is capped; empty queries are not tracked.
- * @param {{ query: string, result_count?: number | null, source?: string }} input
- */
-export function buildSearchProperties(input) {
-	const query = String(input.query || '').trim().slice(0, 200);
-	return {
-		query,
-		query_length: query.length,
-		result_count:
-			typeof input.result_count === 'number' && Number.isFinite(input.result_count)
-				? input.result_count
-				: null,
-		source: input.source || 'pagefind',
-		page_path: typeof input.page_path === 'string' ? input.page_path : '',
-	};
-}
-
-/**
  * Agent retrieve properties — no raw query text (privacy).
  * @param {{
  *   query_length: number,

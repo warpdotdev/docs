@@ -1,11 +1,82 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
 import { parseHTML } from 'linkedom';
 import {
 	buildDocsSearchProperties,
+	installDocsSearchTracking,
 	parsePagefindResultCount,
 } from './docs-search-analytics.js';
 import { handleRetrieveGet } from './kapa-agent-retrieval.js';
+
+function mountSearchDom({
+	pathname = '/agents/',
+	initialMessage = '',
+} = {}) {
+	const { window, document } = parseHTML(`<!doctype html><html><body>
+		<dialog open>
+			<div class="pagefind-ui">
+				<input class="pagefind-ui__search-input" type="search" />
+				<p class="pagefind-ui__message">${initialMessage}</p>
+				<ol class="pagefind-ui__results"></ol>
+			</div>
+		</dialog>
+	</body></html>`);
+
+	const tracked = [];
+	const prevGlobals = {
+		window: globalThis.window,
+		document: globalThis.document,
+		MutationObserver: globalThis.MutationObserver,
+	};
+
+	const win = Object.assign(window, {
+		location: { pathname },
+		rudderanalytics: {
+			track(eventName, payload) {
+				tracked.push({
+					eventName,
+					payload: JSON.parse(JSON.stringify(payload)),
+				});
+			},
+		},
+	});
+
+	globalThis.window = win;
+	globalThis.document = document;
+	globalThis.MutationObserver = window.MutationObserver;
+
+	const cleanup = installDocsSearchTracking();
+	const input = document.querySelector('input.pagefind-ui__search-input');
+	const messageEl = document.querySelector('.pagefind-ui__message');
+
+	return {
+		window: win,
+		document,
+		input,
+		messageEl,
+		tracked,
+		setQuery(value) {
+			input.value = value;
+			input.dispatchEvent(new window.Event('input', { bubbles: true }));
+		},
+		teardown() {
+			cleanup();
+			globalThis.window = prevGlobals.window;
+			globalThis.document = prevGlobals.document;
+			globalThis.MutationObserver = prevGlobals.MutationObserver;
+		},
+	};
+}
+
+test('DocsSearchTracking.astro wires installDocsSearchTracking from docs-search-analytics.js', () => {
+	const source = fs.readFileSync(
+		new URL('../components/DocsSearchTracking.astro', import.meta.url),
+		'utf8',
+	);
+	assert.match(source, /import\s+\{\s*installDocsSearchTracking\s*\}\s+from\s+['"]\.\.\/lib\/docs-search-analytics\.js['"]/);
+	assert.match(source, /installDocsSearchTracking\(\)/);
+});
 
 test('parsePagefindResultCount returns 0 for No results message', () => {
 	const { document } = parseHTML(`
@@ -68,7 +139,7 @@ test('parsePagefindResultCount ignores nested result title/excerpt classes', () 
 	assert.equal(parsePagefindResultCount(document), 1);
 });
 
-test('buildDocsSearchProperties always emits numeric result_count including 0', () => {
+test('buildDocsSearchProperties trims, caps at 200 chars, and emits numeric result_count including 0', () => {
 	assert.deepEqual(
 		buildDocsSearchProperties({
 			query: '  factories  ',
@@ -83,6 +154,139 @@ test('buildDocsSearchProperties always emits numeric result_count including 0', 
 			page_path: '/factories/',
 		},
 	);
+	const capped = buildDocsSearchProperties({
+		query: `  ${'q'.repeat(250)}  `,
+		result_count: 3,
+		page_path: '/factories/',
+	});
+	assert.equal(capped.query.length, 200);
+	assert.equal(capped.query_length, 200);
+	assert.equal(capped.result_count, 3);
+});
+
+test('installDocsSearchTracking waits for slow Pagefind completion instead of emitting 0', async (t) => {
+	t.mock.timers.enable({ apis: ['setTimeout'] });
+	const env = mountSearchDom({ initialMessage: 'Searching…' });
+	try {
+		env.setQuery('skills');
+		t.mock.timers.tick(800);
+		t.mock.timers.tick(200);
+		assert.equal(env.tracked.length, 0);
+
+		env.messageEl.textContent = '12 results for skills';
+		await Promise.resolve();
+
+		assert.deepEqual(env.tracked, [
+			{
+				eventName: 'docs_search',
+				payload: {
+					query: 'skills',
+					query_length: 6,
+					result_count: 12,
+					source: 'pagefind',
+					page_path: '/agents/',
+				},
+			},
+		]);
+	} finally {
+		env.teardown();
+	}
+});
+
+test('installDocsSearchTracking cancels superseded query and ignores stale query summaries', async (t) => {
+	t.mock.timers.enable({ apis: ['setTimeout'] });
+	const env = mountSearchDom({ initialMessage: 'Searching for ski...' });
+	try {
+		env.setQuery('ski');
+		t.mock.timers.tick(800);
+		assert.equal(env.tracked.length, 0);
+
+		env.setQuery('skills');
+		t.mock.timers.tick(100);
+		env.messageEl.textContent = '4 results for ski';
+		await Promise.resolve();
+		assert.equal(env.tracked.length, 0);
+
+		t.mock.timers.tick(700);
+		assert.equal(env.tracked.length, 0);
+
+		env.messageEl.textContent = '12 results for skills';
+		await Promise.resolve();
+
+		assert.deepEqual(env.tracked, [
+			{
+				eventName: 'docs_search',
+				payload: {
+					query: 'skills',
+					query_length: 6,
+					result_count: 12,
+					source: 'pagefind',
+					page_path: '/agents/',
+				},
+			},
+		]);
+	} finally {
+		env.teardown();
+	}
+});
+
+test('installDocsSearchTracking records true zero results once Pagefind finishes', async (t) => {
+	t.mock.timers.enable({ apis: ['setTimeout'] });
+	const env = mountSearchDom({ initialMessage: 'Searching for xyzzy...' });
+	try {
+		env.setQuery('xyzzy');
+		t.mock.timers.tick(800);
+		assert.equal(env.tracked.length, 0);
+
+		env.messageEl.textContent = 'No results for "xyzzy"';
+		await Promise.resolve();
+
+		assert.deepEqual(env.tracked, [
+			{
+				eventName: 'docs_search',
+				payload: {
+					query: 'xyzzy',
+					query_length: 5,
+					result_count: 0,
+					source: 'pagefind',
+					page_path: '/agents/',
+				},
+			},
+		]);
+	} finally {
+		env.teardown();
+	}
+});
+
+test('installDocsSearchTracking cancels pending tracking when query is cleared', async (t) => {
+	t.mock.timers.enable({ apis: ['setTimeout'] });
+	const env = mountSearchDom({ initialMessage: 'Searching for skills...' });
+	try {
+		env.setQuery('skills');
+		t.mock.timers.tick(800);
+		env.setQuery('');
+
+		env.messageEl.textContent = '12 results for skills';
+		await Promise.resolve();
+		assert.equal(env.tracked.length, 0);
+	} finally {
+		env.teardown();
+	}
+});
+
+test('installDocsSearchTracking deduplicates identical completed query and count', async (t) => {
+	t.mock.timers.enable({ apis: ['setTimeout'] });
+	const env = mountSearchDom({ initialMessage: '12 results for skills' });
+	try {
+		env.setQuery('skills');
+		t.mock.timers.tick(800);
+		env.setQuery('skills');
+		t.mock.timers.tick(800);
+
+		assert.equal(env.tracked.length, 1);
+	} finally {
+		env.teardown();
+	}
 });
 
 test('handleRetrieveGet registers analytics with waitUntil when provided', async () => {

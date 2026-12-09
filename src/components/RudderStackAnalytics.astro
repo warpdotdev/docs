@@ -11,6 +11,8 @@
  * - `polyfill-fastly.io` is intentionally allowlisted instead of the now-
  *   compromised `cdn.polyfill.io` host.
  */
+import { DOCS_ANALYTICS_EVENTS } from '../lib/docs-site-analytics.js';
+
 const writeKey = import.meta.env.PUBLIC_RUDDERSTACK_WRITE_KEY;
 const dataplaneUrl = import.meta.env.PUBLIC_RUDDERSTACK_DATA_PLANE_URL;
 const enabled = !!(writeKey && dataplaneUrl);
@@ -105,7 +107,7 @@ const scriptBody = enabled
 			'            search: window.location.search || ""',
 			'          };',
 			'          rudderanalytics.page(section, document.title || path, props);',
-			'          rudderanalytics.track("docs_page_view", props);',
+			`          rudderanalytics.track(${JSON.stringify(DOCS_ANALYTICS_EVENTS.PAGE_VIEW)}, props);`,
 			'        } catch (err) {}',
 			'      })();',
 			'    }',

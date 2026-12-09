@@ -2,104 +2,11 @@
 /**
  * Tracks site search queries (Starlight / Pagefind) as RudderStack
  * `docs_search` for BigQuery / Metabase.
- *
- * Debounced input; waits for Pagefind UI to settle, then records a numeric
- * result_count including 0 (never null) from the summary message when present.
  */
 ---
 
-<script is:inline>
-	(function () {
-		var DEBOUNCE_MS = 800;
-		var SETTLE_MS = 200;
-		var MIN_LEN = 2;
-		var lastSentKey = '';
-		var timer = null;
+<script>
+	import { installDocsSearchTracking } from '../lib/docs-search-analytics.js';
 
-		function parsePagefindResultCount(root) {
-			var scope = root && root.querySelector ? root : document;
-			var messageEl =
-				scope.querySelector('.pagefind-ui__message') ||
-				scope.querySelector('[data-pagefind-meta]');
-			var message = messageEl && messageEl.textContent
-				? String(messageEl.textContent).replace(/\s+/g, ' ').trim()
-				: '';
-			if (message) {
-				// Prefer leading counts so query text like "no results" cannot
-				// zero out a real total (e.g. "12 results for no results").
-				var match = message.match(/^(?:found\s+)?([\d,]+)\s+results?\b/i);
-				if (match) {
-					var n = parseInt(String(match[1]).replace(/,/g, ''), 10);
-					return isFinite(n) && n >= 0 ? n : 0;
-				}
-				if (/^no results\b/i.test(message)) return 0;
-			}
-			// Top-level result rows only (not title/excerpt child classes).
-			var rows = scope.querySelectorAll(
-				'.pagefind-ui__result, [data-pagefind-result]',
-			);
-			return rows.length;
-		}
-
-		function trackSearch(query) {
-			var q = String(query || '')
-				.trim()
-				.slice(0, 200);
-			if (q.length < MIN_LEN) return;
-			if (
-				!window.rudderanalytics ||
-				typeof window.rudderanalytics.track !== 'function'
-			) {
-				return;
-			}
-
-			// Allow Pagefind to finish rendering after the debounce window.
-			setTimeout(function () {
-				var resultCount = parsePagefindResultCount(document);
-				var key = q + '\0' + String(resultCount);
-				if (key === lastSentKey) return;
-				lastSentKey = key;
-				window.rudderanalytics.track('docs_search', {
-					query: q,
-					query_length: q.length,
-					result_count: resultCount,
-					source: 'pagefind',
-					page_path: window.location.pathname || '',
-				});
-			}, SETTLE_MS);
-		}
-
-		function onQueryChange(value) {
-			if (timer) clearTimeout(timer);
-			timer = setTimeout(function () {
-				trackSearch(value);
-			}, DEBOUNCE_MS);
-		}
-
-		function bindInput(input) {
-			if (!input || input.dataset.docsSearchTracked === '1') return;
-			input.dataset.docsSearchTracked = '1';
-			input.addEventListener('input', function () {
-				onQueryChange(input.value);
-			});
-			input.addEventListener('change', function () {
-				onQueryChange(input.value);
-			});
-		}
-
-		function scan() {
-			var nodes = document.querySelectorAll(
-				'input.pagefind-ui__search-input, dialog input[type="search"], [data-pagefind-root] input[type="search"], input[aria-label*="Search" i]',
-			);
-			for (var i = 0; i < nodes.length; i++) bindInput(nodes[i]);
-		}
-
-		scan();
-		try {
-			var obs = new MutationObserver(function () {
-				scan();
-			});
-			obs.observe(document.documentElement, { childList: true, subtree: true });
-		} catch (_e) {}
-	})();
+	installDocsSearchTracking();
 </script>
