@@ -1,42 +1,69 @@
 ---
 /**
  * Tracks site search queries (Starlight / Pagefind) as RudderStack
- * `docs_search` for BigQuery / Metabase (GitBook Traffic → Search).
+ * `docs_search` for BigQuery / Metabase.
  *
- * Debounced input on the search dialog; ignores empty queries.
+ * Debounced input; waits for Pagefind UI to settle, then records a numeric
+ * result_count including 0 (never null) from the summary message when present.
  */
 ---
 
 <script is:inline>
 	(function () {
 		var DEBOUNCE_MS = 800;
+		var SETTLE_MS = 200;
 		var MIN_LEN = 2;
-		var lastSent = '';
+		var lastSentKey = '';
 		var timer = null;
+
+		function parsePagefindResultCount(root) {
+			var scope = root && root.querySelector ? root : document;
+			var messageEl =
+				scope.querySelector('.pagefind-ui__message') ||
+				scope.querySelector('[data-pagefind-meta]');
+			var message = messageEl && messageEl.textContent
+				? String(messageEl.textContent).replace(/\s+/g, ' ').trim()
+				: '';
+			if (message) {
+				if (/no results/i.test(message)) return 0;
+				var match = message.match(/\b(\d+)\s+results?\b/i);
+				if (match) {
+					var n = parseInt(match[1], 10);
+					return isFinite(n) && n >= 0 ? n : 0;
+				}
+			}
+			var rows = scope.querySelectorAll(
+				'.pagefind-ui__result, [data-pagefind-result], [class*="pagefind-ui__result"]',
+			);
+			return rows.length;
+		}
 
 		function trackSearch(query) {
 			var q = String(query || '')
 				.trim()
 				.slice(0, 200);
-			if (q.length < MIN_LEN || q === lastSent) return;
-			lastSent = q;
-			if (!window.rudderanalytics || typeof window.rudderanalytics.track !== 'function') {
+			if (q.length < MIN_LEN) return;
+			if (
+				!window.rudderanalytics ||
+				typeof window.rudderanalytics.track !== 'function'
+			) {
 				return;
 			}
-			var resultCount = null;
-			try {
-				var results = document.querySelectorAll(
-					'.pagefind-ui__result, [data-pagefind-results] [class*="result"]',
-				);
-				if (results && results.length) resultCount = results.length;
-			} catch (_e) {}
-			window.rudderanalytics.track('docs_search', {
-				query: q,
-				query_length: q.length,
-				result_count: resultCount,
-				source: 'pagefind',
-				page_path: window.location.pathname || '',
-			});
+
+			// Allow Pagefind to finish rendering after the debounce window.
+			setTimeout(function () {
+				var resultCount = parsePagefindResultCount(document);
+				var key = q + '\0' + String(resultCount);
+				if (key === lastSentKey) return;
+				lastSentKey = key;
+				window.rudderanalytics.track('docs_search', {
+					query: q,
+					query_length: q.length,
+					result_count: resultCount,
+					source: 'pagefind',
+					page_path: window.location.pathname || '',
+				});
+			}, SETTLE_MS);
 		}
 
 		function onQueryChange(value) {
