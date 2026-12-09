@@ -15,6 +15,7 @@ Audited surfaces:
   - Settings (define_setting! toml_path registry vs all-settings.mdx)
   - Oz web app routes (AgentsApp.tsx) [snapshot/diff only]
   - Server-side agent tools (multi_agent ToolName constants) [snapshot/diff only]
+  - Built-in managed MCP server tools (managed_mcp/warp_*_mcp catalogs) [snapshot/diff only]
   - Bundled + channel-gated skills [snapshot/diff only]
   - Docs structure (pages missing from the sidebar)
   - Stale doc references (documented settings/keybinding actions removed from code)
@@ -105,6 +106,7 @@ EXTRACTION_FLOORS = {
     "slash commands": 10,
     "API routes": 10,
     "settings": 100,
+    "managed MCP tools": 20,
 }
 
 # Docs directories the CLI and API audits scope their prose search to, relative
@@ -120,6 +122,14 @@ EXTRACTION_FLOORS = {
 # all-settings.mdx.
 CLI_DOCS_DIRS = ("agents/cli", "reference/cli")
 API_DOCS_DIRS = ("factories/api-and-sdk", "reference/api-and-sdk")
+GUI_SLASH_DOCS = (
+    "agents/capabilities/slash-commands.mdx",
+    "agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+)
+CLI_SLASH_DOCS = (
+    "agents/cli/reference.mdx",
+    "agents/cli/input-and-shell-commands.mdx",
+)
 
 
 def _resolve_docs_dir(docs_root: Path, candidates: tuple[str, ...]) -> Path | None:
@@ -1024,10 +1034,106 @@ def parse_openapi_paths(openapi_text: str) -> set[str]:
     every parameterized endpoint look absent from the spec.
     """
     paths = set()
-    for match in re.finditer(r"""(?m)^\s{2}(?:'(/[^']+)'|"(/[^"]+)"|(/[^\s:'"]+)):""", openapi_text):
+    for match in re.finditer(r"""(?m)^\s{2}(?:'(/[^']+)'|"(/[^\"]+)"|(/[^\s:'"]+)):""", openapi_text):
         path = match.group(1) or match.group(2) or match.group(3)
         paths.add(_normalize_path_params(path))
     return paths
+
+
+def parse_openapi_query_params(openapi_text: str) -> dict[str, set[str]]:
+    """Extract {normalized_path: {query_param_names}} from OpenAPI YAML text."""
+    params_by_path: dict[str, set[str]] = {}
+    in_paths = False
+    current_path: str | None = None
+    in_parameters = False
+    param_indent = 0
+    current_name: str | None = None
+    current_in: str | None = None
+
+    def flush() -> None:
+        nonlocal current_name, current_in
+        if current_path and current_name and current_in == "query":
+            params_by_path.setdefault(_normalize_path_params(current_path), set()).add(current_name)
+        current_name = None
+        current_in = None
+
+    for raw_line in openapi_text.splitlines():
+        if not raw_line.strip() or raw_line.lstrip().startswith("#"):
+            continue
+        indent = len(raw_line) - len(raw_line.lstrip(" "))
+        stripped = raw_line.strip()
+        if indent == 0:
+            flush()
+            in_paths = stripped == "paths:"
+            current_path = None
+            in_parameters = False
+            continue
+        if not in_paths:
+            continue
+        if indent == 2 and stripped.endswith(":"):
+            candidate = stripped[:-1].strip("'\"")
+            if candidate.startswith("/"):
+                flush()
+                current_path = candidate
+                in_parameters = False
+            continue
+        if indent == 4 and stripped[:-1].lower() in {"get", "post", "put", "patch", "delete"} and stripped.endswith(":"):
+            flush()
+            in_parameters = False
+            continue
+        if indent == 6 and stripped == "parameters:":
+            flush()
+            in_parameters = True
+            param_indent = indent
+            continue
+        if in_parameters and indent <= param_indent:
+            flush()
+            in_parameters = False
+            continue
+        if in_parameters:
+            if stripped.startswith("- "):
+                flush()
+                stripped = stripped[2:].strip()
+            if stripped.startswith("name:"):
+                current_name = stripped.split(":", 1)[1].strip().strip("'\"")
+            elif stripped.startswith("in:"):
+                current_in = stripped.split(":", 1)[1].strip().strip("'\"")
+    flush()
+    return params_by_path
+
+
+def parse_slash_command_surfaces(warp_repo: Path) -> dict[str, set[str]]:
+    """Map static slash command names to their supported surfaces ({'gui'}, {'cli'}, or both)."""
+    registry_dir = (
+        warp_repo / "app" / "src" / "search" / "slash_command_menu" / "static_commands"
+    )
+    if not registry_dir.exists():
+        return {}
+    surfaces: dict[str, set[str]] = {}
+    for rs_file in sorted(registry_dir.glob("*.rs")):
+        if rs_file.name.endswith("_tests.rs"):
+            continue
+        content = rs_file.read_text(encoding="utf-8", errors="replace")
+        constants = dict(re.findall(
+            r'\bconst\s+([A-Z][A-Z0-9_]*)\s*:\s*&(?:\'static\s+)?str\s*'
+            r'=\s*"(/[a-z0-9][a-z0-9-]*)"\s*;',
+            content,
+        ))
+        for match in re.finditer(r"StaticCommand\s*\{([^}]*)\}", content, re.DOTALL):
+            body = match.group(1)
+            name_m = re.search(r'name:\s*(?:"(/[a-z0-9][a-z0-9-]*)"|([A-Z][A-Z0-9_]*))', body)
+            if not name_m:
+                continue
+            cmd = name_m.group(1) or constants.get(name_m.group(2), "")
+            if not cmd:
+                continue
+            if "GuiAndTui" in body:
+                surfaces[cmd] = {"gui", "cli"}
+            elif "TuiOnly" in body:
+                surfaces[cmd] = {"cli"}
+            else:
+                surfaces[cmd] = {"gui"}
+    return surfaces
 
 # ---------------------------------------------------------------------------
 # Extraction: slash commands (warp client repo)
@@ -1189,6 +1295,71 @@ def parse_server_tools(warp_server: Path) -> list[str]:
         for match in native_tool_re.finditer(content):
             names.add(match.group(1))
     return sorted(names)
+
+
+def parse_managed_mcp_tools(warp_server: Path) -> dict[str, list[str]]:
+    """Parse built-in managed MCP server tool catalogs from warp-server.
+
+    Scans each `logic/ai/ambient_agents/managed_mcp/warp_*_mcp` package and
+    resolves registered tool names from:
+    - `mcp.Tool{Name: ...}` struct literals (literal or package const)
+    - `typedToolDef(name, ...)` registrations (used by warp_github_mcp)
+    - `tool("name", ...)` catalog helpers (used by warp_linear_sandbox_mcp)
+
+    Upstream vendored tools imported from third-party modules (such as
+    github-mcp-server) are not expanded here.
+    """
+    base = warp_server / "logic" / "ai" / "ambient_agents" / "managed_mcp"
+    if not base.exists():
+        print(f"Warning: {base} not found", file=sys.stderr)
+        return {}
+
+    const_re = re.compile(r'\b([A-Za-z_]\w*)\s*(?:string\s*)?=\s*"([a-z0-9_]+)"')
+    mcp_tool_re = re.compile(
+        r'mcp\.Tool\s*\{[^}]*?\bName\s*:\s*(?:"([a-z0-9_]+)"|([A-Za-z_]\w*))',
+        re.DOTALL,
+    )
+    typed_tool_re = re.compile(
+        r'\btypedToolDef\s*\(\s*(?:"([a-z0-9_]+)"|([A-Za-z_]\w*))\s*,'
+    )
+    helper_tool_re = re.compile(
+        r'(?<![.\w])tool\s*\(\s*(?:"([a-z0-9_]+)"|([A-Za-z_]\w*))\s*,'
+    )
+
+    servers: dict[str, list[str]] = {}
+    for entry in sorted(base.iterdir()):
+        if not entry.is_dir():
+            continue
+        if not (entry.name.startswith("warp_") and entry.name.endswith("_mcp")):
+            continue
+
+        file_contents: list[str] = []
+        consts: dict[str, str] = {}
+        for go_file in iter_source_files([entry], ".go"):
+            if go_file.name.endswith("_test.go"):
+                continue
+            try:
+                content = go_file.read_text(encoding="utf-8")
+            except Exception:
+                continue
+            file_contents.append(content)
+            for match in const_re.finditer(content):
+                consts[match.group(1)] = match.group(2)
+
+        names: set[str] = set()
+        for content in file_contents:
+            for pattern in (mcp_tool_re, typed_tool_re, helper_tool_re):
+                for match in pattern.finditer(content):
+                    literal, ident = match.group(1), match.group(2)
+                    if literal:
+                        names.add(literal)
+                    elif ident and ident in consts:
+                        names.add(consts[ident])
+
+        if names:
+            servers[entry.name] = sorted(names)
+
+    return servers
 
 
 def parse_bundled_skills(warp_repo: Path) -> dict[str, str]:
@@ -1646,7 +1817,58 @@ def audit_api(warp_server: Path, docs_root: Path, surface_map: dict,
                 ),
             })
 
+    findings.extend(audit_api_query_parameters(openapi_text, api_docs_dir))
     return findings
+
+
+_ENDPOINT_LINE_RE = re.compile(r"`(?:GET|POST|PUT|PATCH|DELETE)\s+(/[^`\s]+)`")
+_FILTERS_FOR_RE = re.compile(r"\bfilters\s+for\s+([^.\n]+)", re.IGNORECASE)
+_QUERY_PARAM_TOKEN_RE = re.compile(r"\b([a-z][a-z0-9]*(?:_[a-z0-9]+)+)\b")
+
+
+def audit_api_query_parameters(openapi_text: str, api_docs_dir: Path) -> list[dict]:
+    """Flag documented snake_case query filter parameters that are absent from the OpenAPI spec."""
+    if not openapi_text or not api_docs_dir.is_dir():
+        return []
+    params_by_path = parse_openapi_query_params(openapi_text)
+    if not params_by_path:
+        return []
+    findings: list[dict] = []
+    for doc_file in find_markdown_files(api_docs_dir):
+        try:
+            lines = doc_file.read_text(encoding="utf-8").splitlines()
+        except Exception:
+            continue
+        current_path: str | None = None
+        for line_no, raw_line in enumerate(lines, 1):
+            ep_match = _ENDPOINT_LINE_RE.search(raw_line)
+            if ep_match:
+                current_path = _normalize_path_params(ep_match.group(1))
+                continue
+            if not current_path or current_path not in params_by_path:
+                continue
+            unescaped = raw_line.replace("\\_", "_")
+            filter_match = _FILTERS_FOR_RE.search(unescaped)
+            if not filter_match:
+                continue
+            valid_params = params_by_path[current_path]
+            for token_match in _QUERY_PARAM_TOKEN_RE.finditer(filter_match.group(1)):
+                param_name = token_match.group(1)
+                if param_name not in valid_params:
+                    findings.append({
+                        "route": f"GET {current_path}",
+                        "parameter": param_name,
+                        "file": str(doc_file),
+                        "line": line_no,
+                        "severity": "medium",
+                        "reason": (
+                            f"Documented query parameter '{param_name}' for '{current_path}' "
+                            f"is not in developers/agent-api-openapi.yaml "
+                            f"(valid query params: {', '.join(sorted(valid_params))})"
+                        ),
+                    })
+    return findings
+
 
 # ---------------------------------------------------------------------------
 # Audit 4: Slash command coverage
@@ -1658,11 +1880,45 @@ def _slash_mention_re(name: str) -> re.Pattern:
     return re.compile(r"(?<!\w)" + re.escape(name) + r"(?![\w-])")
 
 
+def _load_surface_slash_docs(docs_root: Path) -> tuple[dict[str, str], dict[str, str]]:
+    """Load owning GUI and CLI slash-command reference docs when present."""
+    gui_docs: dict[str, str] = {}
+    cli_docs: dict[str, str] = {}
+    for rel in GUI_SLASH_DOCS:
+        p = docs_root.joinpath(*rel.split("/"))
+        if p.is_file():
+            gui_docs[str(p)] = p.read_text(encoding="utf-8", errors="replace").lower()
+    for rel in CLI_SLASH_DOCS:
+        p = docs_root.joinpath(*rel.split("/"))
+        if p.is_file():
+            cli_docs[str(p)] = p.read_text(encoding="utf-8", errors="replace").lower()
+    return gui_docs, cli_docs
+
+
+def _slash_command_missing_surfaces(
+    name: str,
+    required_surfaces: set[str],
+    gui_docs: dict[str, str],
+    cli_docs: dict[str, str],
+) -> list[str]:
+    pattern = _slash_mention_re(name)
+    missing: list[str] = []
+    if "gui" in required_surfaces:
+        if not any(pattern.search(content) for content in gui_docs.values()):
+            missing.append("GUI")
+    if "cli" in required_surfaces:
+        if not any(pattern.search(content) for content in cli_docs.values()):
+            missing.append("CLI")
+    return missing
+
+
 def audit_slash_commands(warp_repo: Path, docs_root: Path, surface_map: dict,
                          docs_text: dict[str, str],
                          slash_commands: list[str] | None = None) -> list[dict]:
-    """Audit static slash command coverage in docs."""
+    """Audit static slash command coverage in owning GUI and CLI reference docs."""
     names = slash_commands if slash_commands is not None else parse_slash_commands(warp_repo)
+    surfaces_by_cmd = parse_slash_command_surfaces(warp_repo)
+    gui_docs, cli_docs = _load_surface_slash_docs(docs_root)
     slash_to_doc = surface_map.get("slash_to_doc", {})
     repo_root = DOCS_REPO_ROOT[0] or docs_root.parent.parent.parent
 
@@ -1674,15 +1930,19 @@ def audit_slash_commands(warp_repo: Path, docs_root: Path, surface_map: dict,
                 continue
             if resolve_doc_path(doc_path, repo_root) is not None:
                 continue
-        pattern = _slash_mention_re(name)
-        if any(pattern.search(content) for content in docs_text.values()):
+        required_surfaces = surfaces_by_cmd.get(name, {"gui"})
+        missing = _slash_command_missing_surfaces(
+            name, required_surfaces, gui_docs, cli_docs
+        )
+        if not missing:
             continue
         findings.append({
             "command": name,
+            "missing_surfaces": missing,
             "severity": "medium",
             "reason": (
-                f"Slash command '{name}' is not mentioned in any docs page — "
-                "document it (slash-commands page) or map it as internal"
+                f"Slash command '{name}' is not documented in owning "
+                f"{'/'.join(missing)} reference docs — document it or map it as internal"
             ),
         })
     return findings
@@ -2100,7 +2360,8 @@ def build_snapshot(flag_statuses: dict[str, str], cli_commands: list[dict],
                    slash_commands: list[str], settings: dict[str, dict],
                    web_routes: list[str], server_tools: list[str],
                    bundled_skills: dict[str, str],
-                   changelog_entries: list[dict]) -> dict:
+                   changelog_entries: list[dict],
+                   managed_mcp_tools: dict[str, list[str]] | None = None) -> dict:
     """Assemble the surface snapshot (deterministic ordering for clean diffs)."""
     cli_flat = []
     for cmd in cli_commands:
@@ -2124,6 +2385,9 @@ def build_snapshot(flag_statuses: dict[str, str], cli_commands: list[dict],
         "settings": dict(sorted(settings_status.items())),
         "web_routes": sorted(web_routes),
         "server_tools": sorted(server_tools),
+        "managed_mcp_tools": {
+            k: sorted(v) for k, v in sorted((managed_mcp_tools or {}).items())
+        },
         "bundled_skills": dict(sorted(bundled_skills.items())),
         "changelog_last_version": (
             changelog_entries[0]["version"] if changelog_entries else None
@@ -2308,6 +2572,45 @@ def diff_snapshots(old: dict, new: dict) -> list[dict]:
         "Agent tool '{item}' was removed — verify docs no longer describe it",
         severity="low",
     )
+
+    # Built-in managed MCP server tools (dict field: server -> [tool_name]).
+    if "managed_mcp_tools" not in old:
+        findings.append({
+            "change": "surface_type_added",
+            "surface": "managed_mcp_tools",
+            "severity": "low",
+            "reason": (
+                "The snapshot now tracks built-in managed MCP server tools — "
+                "baseline established this run; future runs will diff it"
+            ),
+        })
+    else:
+        old_mcp = old.get("managed_mcp_tools") or {}
+        new_mcp = new.get("managed_mcp_tools") or {}
+        for server in sorted(set(old_mcp) | set(new_mcp)):
+            old_set = set(old_mcp.get(server, []))
+            new_set = set(new_mcp.get(server, []))
+            for tool in sorted(new_set - old_set):
+                findings.append({
+                    "change": "managed_mcp_tool_added",
+                    "surface": f"{server}: {tool}",
+                    "severity": "medium",
+                    "reason": (
+                        f"New built-in managed MCP tool '{tool}' in {server} — "
+                        "verify public rollout (Gate 0 / server_rollout.py) before "
+                        "documenting on the integration page"
+                    ),
+                })
+            for tool in sorted(old_set - new_set):
+                findings.append({
+                    "change": "managed_mcp_tool_removed",
+                    "surface": f"{server}: {tool}",
+                    "severity": "medium",
+                    "reason": (
+                        f"Built-in managed MCP tool '{tool}' removed from {server} — "
+                        "verify the integration docs no longer describe it"
+                    ),
+                })
 
     # Settings (dict field: path -> status).
     if "settings" not in old:
@@ -2754,15 +3057,18 @@ def compute_accounting(docs_root: Path, surface_map: dict, findings: dict,
     # Slash commands ----------------------------------------------------------
     slash_map = surface_map.get("slash_to_doc", {})
     slash_findings = {f.get("command") for f in findings.get("undocumented_slash_commands", [])}
+    gui_slash_docs, cli_slash_docs = _load_surface_slash_docs(docs_root)
     sb = {"total": len(slash_commands), "mapped": 0, "doc_covered": 0, "finding": 0}
     missing = []
     for name in slash_commands:
         if name in slash_map:
             sb["mapped"] += 1
-        elif any(_slash_mention_re(name).search(t) for t in docs_text.values()):
-            sb["doc_covered"] += 1
         elif name in slash_findings:
             sb["finding"] += 1
+        elif not _slash_command_missing_surfaces(
+            name, {"gui"}, gui_slash_docs, cli_slash_docs
+        ) or any(_slash_mention_re(name).search(t) for t in docs_text.values()):
+            sb["doc_covered"] += 1
         else:
             missing.append(name)
     if missing:
@@ -3403,6 +3709,7 @@ def main():
     api_routes: list[dict] = []
     web_routes: list[str] = []
     server_tools: list[str] = []
+    managed_mcp_tools: dict[str, list[str]] = {}
     bundled_skills: dict[str, str] = {}
 
     if warp_repo and needs_internal:
@@ -3472,7 +3779,9 @@ def main():
         api_routes = parse_public_api_routes(warp_server)
         web_routes = parse_webapp_routes(warp_server)
         server_tools = parse_server_tools(warp_server)
+        managed_mcp_tools = parse_managed_mcp_tools(warp_server)
         api_ok = guard("API routes", len(api_routes))
+        guard("managed MCP tools", sum(len(v) for v in managed_mcp_tools.values()))
         if args.category in (None, "api") and api_ok:
             # gated:<Flag> deferral needs flag rollout statuses; compute them if a
             # full run hasn't already (e.g. an isolated `--category api` run).
@@ -3523,7 +3832,8 @@ def main():
             current_snapshot = build_snapshot(
                 flag_statuses, cli_commands, cli_flags, api_routes,
                 slash_commands, settings, web_routes, server_tools,
-                bundled_skills, changelog_entries)
+                bundled_skills, changelog_entries,
+                managed_mcp_tools=managed_mcp_tools)
             if args.diff:
                 previous = load_snapshot(snapshot_path)
                 if previous is None:

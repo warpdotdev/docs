@@ -101,6 +101,14 @@ Factory MCP has no read-only or per-factory scopes: a connected client acts with
 
 To create a task, your agent calls `send_task` with the target factory, a title, and a note. The note is what the foreman starts from, so a good one states the goal, the relevant context and constraints, and any work already done. The foreman takes it from there and reports progress on the task's conversation.
 
+Factory MCP is request and response over MCP tools. Your client calls a
+tool, then reads the result. It is not a live duplex channel that pushes
+every foreman message into your coding agent as it happens. To stay
+current, call `get_conversation` or `get_task` when you need an update,
+use `message_foreman` for questions and progress, and set a
+[notification route](#get-notified-when-a-task-needs-you) when you want
+Slack or tracker alerts instead of polling.
+
 If the new task builds on local changes, push the branch or open a pull request first and reference it in the note, so the factory can see that work.
 
 ## Pick up a task and work on it locally
@@ -151,7 +159,7 @@ The onboarding tools from `list_teams` through `create_factory` require browser 
 
 ## Related pages
 
-* [**Definitions as code**](/factories/factory-as-code/) - Every file and key in a factory definition, the JSON Schema behind them, and how to validate a change.
-* [**About factory agents**](/factories/factory-agents/) - The foreman and the other agents that carry out a factory's tasks.
-* [**How Warp Factories work**](/factories/how-factories-work/) - The task lifecycle and the agents that move work through it.
-* [**Warp Factories quickstart**](/factories/quickstart/) - Create a factory and send it its first work item.
+* [Factory definition as code](/factories/factory-as-code/) - Every file and key in a factory definition, the JSON Schema behind them, and how to validate a change
+* [Factory Workers](/factories/factory-agents/) - Understand the foreman and other factory workers
+* [How Warp Factories work](/factories/how-factories-work/) - The task lifecycle and the agents that move work through it
+* [Warp Factories quickstart](/factories/quickstart/) - Create a factory and send it its first work item

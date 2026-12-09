@@ -51,17 +51,13 @@ Before rolling out SSO to your workspace:
 Warp cannot be launched directly from your SSO provider's app portal (e.g., Okta dashboard). Users must log in through the [Warp login page](https://app.warp.dev/login) and select **Continue with SSO**.
 :::
 
-## SCIM provisioning
+## User provisioning
 
-Warp supports SCIM for user lifecycle management. Provisioning works through Just-In-Time (JIT) provisioning combined with SSO and domain capture:
+Provisioning works through Just-In-Time (JIT) provisioning combined with SSO and domain auto-join:
 
-* **User provisioning** - Add users to the Warp application in your identity provider. Once they sign in via SSO, they are automatically added to your Warp workspace.
+* **User provisioning** - Add users to the Warp application in your identity provider. Users appear in your Warp workspace automatically after their first SSO login.
 * **Domain auto-join** - Users who sign in with SSO from your configured domain are automatically joined to your workspace. See [Domain auto-join](#domain-auto-join) for setup details.
 * **User deprovisioning** - Removing a user from the Warp application in your identity provider prevents future SSO logins. Existing sessions are not immediately revoked.
-
-:::note
-Warp does not currently support SCIM group sync. User provisioning is handled via JIT — users appear in your Warp workspace after their first SSO login, not at the time they are assigned in your identity provider.
-:::
 
 ## Linking existing accounts
 
@@ -101,7 +97,9 @@ Once your workspace domain is configured, users who sign in via SSO from that do
 **Solution:**
 Log in directly through the [Warp login page](https://app.warp.dev/login) and select **Continue with SSO** instead.
 
-## Related resources
+<span id="related-resources" />
+
+## Related pages
 
 * [Security overview](/enterprise/security-and-compliance/security-overview/) - Enterprise security posture and compliance
 * [Getting started for admins](/enterprise/getting-started/getting-started-enterprise/) - Full admin onboarding guide

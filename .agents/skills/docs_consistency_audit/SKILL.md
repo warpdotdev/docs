@@ -96,9 +96,16 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py prefl
   --docs-repo /workspace/docs \
   --warp-repo /workspace/warp \
   --warp-server /workspace/warp-server \
+  --sync-sources \
   --fetch-state-branch \
   --output /tmp/docs-consistency-preflight.json
 ```
+
+`--sync-sources` fetches `origin`'s default branch and fast-forwards clean default-branch
+checkouts of `/workspace/docs`, `/workspace/warp`, and `/workspace/warp-server` so
+prewarmed sandboxes do not block on stale commits. It never edits, commits, or pushes to
+any source repository, and blocks if a checkout is dirty, on a non-default branch, or
+cannot fast-forward.
 
 Record all three commits and branches. Do not use a non-default source branch as proof of
 released behavior. When the state branch exists, check it out in a temporary worktree or
@@ -115,12 +122,14 @@ Run the owning checks and save their machine-readable output:
 ```bash
 python3 .agents/skills/style_lint/style_lint.py --all --output /tmp/style-lint.json
 python3 .agents/skills/validate_ui_refs/validate_ui_refs.py --all --output /tmp/ui-refs.json
-python3 .agents/skills/missing_docs/scripts/test_audit_docs.py
 ```
 
 Import only relevant ownership and delegation signals. A failure in an adjacent check
 blocks only when its missing output can change the audit answer; record other
-unavailability in the full artifact and lower confidence.
+unavailability in the full artifact and lower confidence. Do not run unit test suites
+(`test_audit_consistency.py`, `test_audit_docs.py`) or `benchmark` during routine
+scheduled runs; those belong in `## Verification` when changing audit code, rules, or
+schedules.
 
 ### 3. Inventory pages and plan extraction
 
@@ -135,16 +144,20 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py inven
   --output /tmp/docs-consistency-inventory.json
 ```
 
-The script excludes changelog history, release notes, the 404 page, redirect stubs, and
-reviewed historical migration text before model work. It records route, title, headings,
-role, source hash, and candidate factual sections. Only new, changed, deleted, or
-invalidated pages enter extraction.
+Keep `--max-pages 80 --max-characters 750000` on scheduled runs; do not shrink
+`--max-pages` to small ad-hoc subsets (such as 4–12 pages). The script prioritizes
+previously deferred `backlog_pages` ahead of newly changed pages so backlogs drain
+deterministically instead of starving behind alphabetical churn. It excludes changelog
+history, release notes, the 404 page, third-party open-source license notices, redirect
+stubs, and reviewed historical migration text before model work. It records route, title,
+headings, role, source hash, and candidate factual sections. Only new, changed, deleted,
+or invalidated pages enter extraction.
 
 If the configured page or character budget is exhausted, finish the current shard, mark
 coverage `partial`, retain the backlog, and do not resolve findings. For every deferred
 page, carry forward its prior page manifest entry, source hash, claim shard, and claims.
 Do not advance a deferred page to the newly observed hash until its extraction validates.
-The next run resumes those pages from `backlog_pages`.
+The next run prioritizes previously deferred `backlog_pages` ahead of alphabetical restarts so LLM extraction rotates through the entire corpus. Deterministic full-corpus checks (`deterministic_full_corpus_pages`) cover every non-excluded page on every run regardless of `--max-pages` or `--max-characters`.
 
 ### 4. Refresh structured authorities
 
@@ -158,10 +171,12 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py adapt
 ```
 
 This reuses the `missing_docs` CLI and OpenAPI extractors, parses effective self-serve
-billing policies with inheritance, records public and server OpenAPI hashes, and records
-terminology and content-variable hashes. Generated CLI help, when available, replaces
-source parsing as the stronger CLI authority. Record visible feature flags with generated
-help.
+billing policies with inheritance, extracts public settings defaults (`settings-default`),
+static slash commands (`slash-command`) and default slash-command shortcuts
+(`keyboard-shortcut`), and OpenAPI query parameters (`api-parameter`), records public and
+server OpenAPI hashes, and records terminology and content-variable hashes. Generated CLI
+help, when available, replaces source parsing as the stronger CLI authority. Record
+visible feature flags with generated help.
 
 Adapters emit `authority_records`, not public claims. Each record has a validated typed
 value, qualifiers, source class, visibility, and release scope. Private records stay in
@@ -175,7 +190,40 @@ turn an internal route into a public claim.
 
 ### 5. Extract claims from changed sections
 
-Send one bounded candidate section plus page metadata to the model. Require JSON only.
+Process all `selected_pages` from the inventory plan in bounded batches until
+`remaining_selected_pages` reaches `0`:
+
+```bash
+python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py extract-batch \
+  --inventory /tmp/docs-consistency-inventory.json \
+  --docs-repo /workspace/docs \
+  --claims /tmp/docs-consistency-claims.json \
+  --batch-pages 15 \
+  --batch-characters 120000 \
+  --output /tmp/docs-consistency-batch.json
+```
+
+Each packet supplies page metadata (`path`, `route`, `title`, `role`, `source_sha256`),
+exact numbered source lines for every candidate section, and any `zero_candidate_pages`
+requiring no model claims. Extract claims for the batch into
+`/tmp/docs-consistency-batch-claims.json`, then validate and merge immediately:
+
+```bash
+python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py merge-claims \
+  --base /tmp/docs-consistency-claims.json \
+  --batch /tmp/docs-consistency-batch-claims.json \
+  --inventory /tmp/docs-consistency-inventory.json \
+  --include-zero-candidate-pages \
+  --repository-root warpdotdev/docs=/workspace/docs \
+  --redirects /workspace/docs/vercel.json \
+  --output /tmp/docs-consistency-claims.json
+```
+
+Repeat `extract-batch` and `merge-claims` until all `selected_pages` are extracted. Only
+if the session genuinely approaches execution limits after completing multiple batches,
+pass `--defer-unprocessed` to `run` in step 7 so remaining selected pages move cleanly
+into `backlog_pages` with `coverage: partial` instead of losing completed batches.
+
 Each claim must contain:
 
 - `source`: repository, path, route, heading, stable heading anchor, exact line range,
@@ -209,7 +257,10 @@ The script compares only claims with the same `topic + entity + predicate`. It s
 blocks by incompatible qualifiers and centers large blocks on the highest compatible
 authority. Run exact typed detectors before model adjudication.
 
-Run a comparison prepass with the same `run` arguments shown in step 7, plus
+Run a comparison prepass with the same `run` arguments shown in step 7 (including both
+`--repository-root warpdotdev/docs=/workspace/docs` and
+`--repository-root warpdotdev/warp=/workspace/warp` so source-backed deterministic
+candidates validate and adjudicate against the public `warp` checkout), plus
 `--no-state-write` and
 `--candidate-output /tmp/docs-consistency-candidates.json`. Review every candidate,
 including exact typed mismatches, with the model and the context below. Exact comparison
@@ -270,6 +321,7 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py run \
   --claims /tmp/docs-consistency-claims.json \
   --inventory /tmp/docs-consistency-inventory.json \
   --repository-root warpdotdev/docs=/workspace/docs \
+  --repository-root warpdotdev/warp=/workspace/warp \
   --authorities /tmp/docs-consistency-authorities.json \
   --redirects /workspace/docs/vercel.json \
   --state-dir /tmp/docs-consistency-state \

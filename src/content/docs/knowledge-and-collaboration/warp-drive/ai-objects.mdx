@@ -18,9 +18,7 @@ Warp supports two types of rules:
 * **Global Rules** - Apply across all projects and contexts
 * **Project Rules** - Live in your codebase (as `AGENTS.md` or `WARP.md` files) and apply automatically when working within that project
 
-:::note
 For complete documentation on creating and managing rules, see [Rules](/agents/capabilities/rules/).
-:::
 
 ## MCP Servers
 
@@ -33,9 +31,7 @@ MCP servers can be:
 * **CLI-based** - Local commands that Warp launches and manages
 * **URL-based** - Remote endpoints using Streamable HTTP or SSE
 
-:::note
 For complete documentation on configuring and using MCP servers, see [Model Context Protocol (MCP)](/agents/capabilities/mcp/).
-:::
 
 ## Skills
 
@@ -46,26 +42,22 @@ Skills are file-based (stored as `SKILL.md` files in your project or home direct
 * **Project Skills** - Live in `.agents/skills/`, `.warp/skills/`, or similar directories in your repository
 * **Global Skills** - Live in `~/.agents/skills/` or similar directories in your home folder
 
-:::note
 For complete documentation on creating and using skills, see [Skills](/agents/capabilities/skills/).
-:::
 
 ## Prompts
 
-Prompts are parameterized natural language queries you can save and reuse with Agent Mode. They allow you to save complex AI workflows and execute them quickly from the Command Palette.
+Prompts are parameterized natural language queries you can save and reuse with Agent Mode. Save complex AI workflows once and run them from the Command Palette.
 
 **Access from Warp Drive:** Click **+** and select "Prompt", or browse existing prompts in your personal or team workspace.
 
-:::note
 For complete documentation on Prompts, see [Prompts](/knowledge-and-collaboration/warp-drive/prompts/).
-:::
 
 ## How agents use these objects
 
 When you start an agent conversation, Warp automatically provides relevant context from your Warp Drive objects:
 
 * **Rules** guide agent behavior and responses based on your preferences
-* **MCP Servers** give agents access to external tools and data sources
+* **MCP Servers** - Give agents access to external tools and data sources
 * **Skills** provide task-specific instructions agents can invoke
 * **Prompts** let you trigger predefined workflows quickly
 

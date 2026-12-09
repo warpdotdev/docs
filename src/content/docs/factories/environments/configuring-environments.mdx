@@ -7,7 +7,7 @@ import { VARS } from '@data/vars';
 
 Factories manage their workspace by default. Configure repositories in the [factory definition](/factories/factory-as-code/#repositories) and compute in [runners](/factories/runners/); creating a standalone environment is not a prerequisite.
 
-Create an environment when a standalone cloud workflow needs repositories, a toolchain, and setup commands, or when factory agents need an existing environment as an override. Use the {VARS.WARP_AGENT_CLI}, guided setup in Warp, or the legacy {VARS.WEB_APP}. To select an existing environment for factory agents, set [`agentDefaults.environmentId`](/factories/factory-as-code/#agentdefaultsenvironmentid).
+Create an environment when a standalone cloud workflow needs repositories, a toolchain, and setup commands, or when factory agents need an existing environment as an override. Use the {VARS.WARP_AGENT_CLI}, guided setup in Warp, or the legacy {VARS.WEB_APP}. To select an existing environment for factory agents, set [`workerDefaults.environmentId`](/factories/factory-as-code/#agentdefaultsenvironmentid) (or legacy `agentDefaults.environmentId`).
 
 ## Prerequisites
 
@@ -92,6 +92,24 @@ npm install
 If factory setup commands need credentials, configure [factory secrets](/factories/secrets/). For standalone workflows, use [Agent Secrets](https://docs.warp.dev/platform/secrets/). Don't hardcode tokens in setup commands.
 
 To use different setup profiles with one environment, [send the profile in run metadata](https://docs.warp.dev/factories/factory-agents/creating-custom-agents/#select-a-setup-profile-for-each-task).
+
+### Preserve variables after setup
+
+To make values computed during setup available to the agent, append `KEY=VALUE` lines to the file at `$WARP_VARS_FILE`. Warp reads the file after setup and applies the values to the run, including follow-ups, harnesses, and MCP servers.
+
+1. In your environment's setup commands, append the variables you need. For example, if your setup installs an SDK at `/opt/project-sdk`, preserve its location and add its executables to `PATH`:
+
+   ```bash
+   printf '%s\n' \
+     'SDK_ROOT=/opt/project-sdk' \
+     'PATH=/opt/project-sdk/bin' >> "$WARP_VARS_FILE"
+   ```
+
+2. Start a new run with the updated environment. Ask the agent to run `printenv SDK_ROOT` and `printenv PATH`. Check that `SDK_ROOT` is `/opt/project-sdk` and that `PATH` includes `/opt/project-sdk/bin` before the existing entries.
+
+Values are literal, not shell code: Warp doesn't expand `$HOME` or run command substitutions from the file. Expand a value in the setup command before writing it when needed. Use variable names containing ASCII letters, digits, and underscores, with a letter or underscore first.
+
+Setup variables don't override variables supplied by the run or managed secrets, and names beginning with `WARP_` or `OZ_` are reserved. `PATH` is the exception: its entries are prepended to the existing path, with duplicates removed. Keep credentials in the secret configuration linked above.
 
 ## Configure container users
 

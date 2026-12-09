@@ -14,7 +14,7 @@ The Jira integration lets your team kick off cloud agent runs directly from Jira
 ### Requirements
 
 * **Jira Cloud** - Jira Server and Data Center are not supported.
-* **Team membership** - The Jira integration requires you to be part of a [Warp team](/knowledge-and-collaboration/teams/). Teams can be created on any plan, including Free.
+* **Team membership** - The Jira integration requires you to be part of a [Warp team](/platform/teams-and-admin-controls/). Teams can be created on any plan, including Free.
 * **Plan access** - A team plan that supports [integrations](/platform/team-access-billing-and-identity/#requirements-for-integrations).
 * **Usage balance** - Available usage for integration-triggered runs. Add usage if needed. See [cloud agent billing](/platform/team-access-billing-and-identity/#billing-for-cloud-agent-runs).
 * **Infrastructure** - By default, agents run on Warp-hosted infrastructure. Enterprise teams can [self-host agents](/factories/self-hosting/) on their own infrastructure.
@@ -36,10 +36,10 @@ Choose the Jira Cloud site you want to connect, review the requested permissions
 
 In your Jira site, open **Manage apps**. Find **Warp**, open its three-dot actions menu, then click **Configure**.
 
-The configuration page URL for the production app follows this pattern:
+The configuration page URL for the Marketplace app follows this pattern:
 
 ```text
-https://<your-site-subdomain>.atlassian.net/jira/settings/apps/configure/40dbc167-16d9-4b68-9752-277c5a52aa01/34808a52-a321-44c2-bac4-a15eb316df50/static/warp-jira-configure/34808a52-a321-44c2-bac4-a15eb316df50
+https://<your-site-subdomain>.atlassian.net/jira/settings/apps/configure/bd55734c-96fd-4fe2-afa1-02a49f1a1e7e/833449fa-55e2-4e90-8ce3-f06387f6e1a7
 ```
 
 Replace `<your-site-subdomain>` with your Jira Cloud site subdomain.
@@ -66,10 +66,10 @@ When the run finishes, Warp posts a summary comment to the issue with links to a
 
 This step is for any user who triggers runs — it doesn't require Jira admin permissions. The first time you trigger a run, Warp posts a comment prompting you to connect your Jira account to Warp. Connecting attributes your Jira-triggered runs to your Warp account; the run doesn't start until your account is connected. After connecting, re-add the `warp-agent` label to start the run.
 
-1. Follow the link in the comment to open the Warp page in your Jira personal settings. The link for the production app follows this pattern:
+1. Follow the link in the comment to open the Warp page in your Jira personal settings. The link for the Marketplace app follows this pattern:
 
    ```text
-   https://<your-site-subdomain>.atlassian.net/jira/settings/personal/apps/40dbc167-16d9-4b68-9752-277c5a52aa01/34808a52-a321-44c2-bac4-a15eb316df50
+   https://<your-site-subdomain>.atlassian.net/jira/settings/personal/apps/bd55734c-96fd-4fe2-afa1-02a49f1a1e7e/833449fa-55e2-4e90-8ce3-f06387f6e1a7
    ```
 
 2. Click **Connect to Warp**. A Warp page opens and links your account automatically. Sign in to Warp first if prompted.

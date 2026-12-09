@@ -11,7 +11,7 @@ import VideoEmbed from '@components/VideoEmbed.astro';
 
 A harness is the agent runtime that works on a task. Choose the [Warp Agent](/factories/harnesses/warp-agent/), [Claude Code](/factories/harnesses/claude-code/), [Codex](/factories/harnesses/codex/), or [Pi](/factories/harnesses/pi/) for each factory agent. For example, use Claude Code for an implement agent and the Warp Agent for a review agent.
 
-Set the harness, model, and team-owned authentication in [Configuring factory agents](/factories/factory-agents/configuration/#configuring-a-third-party-harness). For file-based configuration, set a default or per-agent override in the [factory definition](/factories/factory-as-code/#agentdefaultsharness).
+Set the harness, model, and team-owned authentication in [Configuring factory workers](/factories/factory-agents/configuration/#configuring-a-third-party-harness). For file-based configuration, set a default or per-agent override in the [factory definition](/factories/factory-as-code/#agentdefaultsharness).
 
 You can also select a harness for a standalone cloud run without creating a factory. The walkthrough shows these standalone cloud-agent surfaces.
 
@@ -21,22 +21,28 @@ You can also select a harness for a standalone cloud run without creating a fact
 
 ## Shared cloud-run capabilities
 
-* **Triggers** - Select a harness for agents launched by [factory automations](/factories/automations/) or standalone [triggers](/platform/triggers/).
+* **Triggers** - Select a harness for agents launched by [factory automations](/factories/automations/) or standalone [triggers](/platform/integrations/).
 * **Environments and secrets** - Configure the run's [environment](/factories/environments/) and credentials. Factory agents use [factory secrets](/factories/secrets/); standalone runs have their own [secret configuration](/platform/secrets/).
 * **Instructions** - Use [skills](/agents/capabilities/skills/) for reusable work and [Rules](/agents/capabilities/rules/) for project guidance. Harnesses have their own tool and context behavior; selecting a harness does not make every local feature available in a cloud run.
 * **Observability** - Inspect factory runs in the factory dashboard, or standalone runs in the [{VARS.DASHBOARD}](/platform/managing-cloud-agents/).
+* **Computer Use** - Agents on each harness can test graphical apps and capture screenshots or recordings with [Computer Use](/agents/capabilities/computer-use/), which is enabled by default. See [Computer Use with third-party harnesses](/agents/capabilities/computer-use/#computer-use-with-third-party-harnesses) for requirements.
 
 ## Plan requirements
 
-For Warp Factories, the Scale and Enterprise plans include third-party harnesses. Existing paid-plan access depends on your plan and workspace settings. If a harness requires an upgrade, use the Warp Agent or review [Warp Factories plans](/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-factories-plans). A team admin can also disable a harness for the workspace.
+For Warp Factories, the Scale and Enterprise plans include third-party harnesses. Existing paid-plan access depends on your plan and team settings. If a harness requires an upgrade, use the Warp Agent or review [Warp Factories plans](/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-factories-plans). A team admin can also disable a harness for the team.
 
 ## Billing
 
 With the [provider credentials described here](/factories/harnesses/authentication/), your inference provider bills your account. Warp charges for [Warp-hosted compute](/support-and-community/plans-and-billing/credits/#compute-usage) and [platform usage](/support-and-community/plans-and-billing/platform-credits/) according to your plan or contract. External inference bills are not fully represented in Warp's [cost summaries](/support-and-community/plans-and-billing/credits/#charges-and-estimates).
 
+A ChatGPT, Claude.ai, or local Codex *subscription* sign-in is not a
+factory harness credential. Factory workers need a funded API key or
+team-managed endpoint, or a Warp-hosted model on the shared factory balance.
+See [inference for factory workers](/factories/managing-plans-and-billing/#inference-for-factory-workers).
+
 ## How to switch harnesses
 
-For a factory agent, follow [Configuring factory agents](/factories/factory-agents/configuration/). The following alternatives select a harness for a standalone run.
+For a factory agent, follow [Configuring factory workers](/factories/factory-agents/configuration/). The following alternatives select a harness for a standalone run.
 
 ### Warp app
 
@@ -71,7 +77,7 @@ Agent orchestration tools can use `claude-code` as their Claude Code label. Foll
 
 ## Related pages
 
-* [Configuring factory agents](/factories/factory-agents/configuration/) - Select a harness and its team-owned auth secret
+* [Configuring factory workers](/factories/factory-agents/configuration/) - Select a harness and its team-owned auth secret
 * [Warp Agent harness](/factories/harnesses/warp-agent/)
 * [Claude Code harness](/factories/harnesses/claude-code/)
 * [Codex harness](/factories/harnesses/codex/)

@@ -1,0 +1,123 @@
+{
+  "collection_invocations": 1,
+  "date": "2026-12-01",
+  "durable_paths": [
+    ".agents/logs/human_review_feedback.jsonl",
+    ".agents/logs/pr_review_runs.md",
+    ".agents/logs/drafting/2026-12-01-coverage.json",
+    ".agents/logs/drafting/2026-12-01-automated-observations.jsonl",
+    ".agents/logs/drafting/2026-12-01-outcome.json"
+  ],
+  "feedback_counts": {
+    "accepted_automated_records": 29,
+    "accepted_human_prs": 33,
+    "accepted_human_records": 401,
+    "actionable_targeted_patterns": 2,
+    "appended_human_records": 360,
+    "duplicate_human_records_skipped": 41,
+    "editorial_files_changed": 2,
+    "tagged_verified_human_records": 0,
+    "verified_human_edits": 0
+  },
+  "improvement_decision": {
+    "actionable_patterns": 2,
+    "editorial_files_changed": 2,
+    "identical_input_evaluation": "Paired synthetic feature-doc fixture: style_lint.py dropped from 3 issues (factory-proper-noun x2, screenshot-width x1) on baseline to 0 on revised while preserving all technical facts.",
+    "improvement_pr_created": true,
+    "improvement_pr_url": "https://github.com/warpdotdev/docs/pull/1125",
+    "standing_improvement_branch": "docs/improve-drafting-skills"
+  },
+  "legacy_schedule_retirement": {
+    "gate": "Separate human gate after validating this Factory-managed monthly automation.",
+    "legacy_schedule_id": "LziMazxr8KQWQGL4lz14NC",
+    "modified_or_retired": false
+  },
+  "patterns_addressed": [
+    {
+      "category": "factory-proper-noun",
+      "prs": 16,
+      "runs": 17,
+      "signal_type": "style-lint",
+      "targets": [
+        ".agents/skills/draft_docs/SKILL.md"
+      ],
+      "violations": 62
+    },
+    {
+      "category": "screenshot-width",
+      "prs": 7,
+      "runs": 9,
+      "signal_type": "style-lint",
+      "targets": [
+        ".agents/skills/draft_docs/SKILL.md",
+        ".agents/templates/feature-doc.md"
+      ],
+      "violations": 53
+    }
+  ],
+  "patterns_reviewed_not_acted_on": [
+    {
+      "category": "unrecognized-term",
+      "prs": 24,
+      "reason": "Glossary edits out of scope; bolding rules already covered in draft_docs/SKILL.md.",
+      "runs": 26,
+      "violations": 751
+    },
+    {
+      "category": "header-case",
+      "prs": 3,
+      "reason": "Already covered in draft_docs/SKILL.md Step 6.5 and Step 9.",
+      "runs": 5,
+      "violations": 12
+    },
+    {
+      "category": "tone-buzzword",
+      "prs": 3,
+      "reason": "Already covered in draft_docs/SKILL.md Step 6.5 and Step 9.",
+      "runs": 4,
+      "violations": 8
+    },
+    {
+      "category": "product-casing",
+      "prs": 2,
+      "reason": "Concentrated in 2 PRs (#1021, #1081).",
+      "runs": 3,
+      "violations": 97
+    },
+    {
+      "category": "callout-consecutive",
+      "prs": 2,
+      "reason": "Concentrated in 2 PRs (#1021, #1081); callout limits already covered.",
+      "runs": 3,
+      "violations": 7
+    },
+    {
+      "category": "callout-density",
+      "prs": 2,
+      "reason": "Concentrated in 2 PRs (#1021, #1081); callout limits already covered.",
+      "runs": 3,
+      "violations": 3
+    },
+    {
+      "category": "general",
+      "human_records": 400,
+      "prs": 33,
+      "reason": "Untyped general comments cannot alone justify targeted edits."
+    },
+    {
+      "category": "terminology",
+      "human_records": 1,
+      "prs": 1,
+      "reason": "Below 2+ PR threshold for untagged human feedback."
+    }
+  ],
+  "run_id": "01a2321e-ae09-7ef8-ab4b-fe1b0a4dbbfb",
+  "run_link": "https://platform.staging.warp.dev/rBn42naTYeqJPuRZ7i7KOR/runs/01a2321e-ae09-7ef8-ab4b-fe1b0a4dbbfb",
+  "session_link": "https://staging.warp.dev/conversation/ee95e93b-79c5-42fd-91e4-c500e037e687",
+  "status": "partial-with-actionable-improvements",
+  "window": {
+    "end": "2026-12-01T15:00:00Z",
+    "semantics": "[start,end) UTC",
+    "start": "2026-11-01T15:00:00Z"
+  }
+}

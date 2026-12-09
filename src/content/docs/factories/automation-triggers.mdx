@@ -45,7 +45,7 @@ Most native keys accept lists or matcher objects. Exceptions:
 * **Webhook `webhook_ids`** - Exactly one included UID; `payload` uses a [JSON pattern](/factories/automations/#payload-filters-for-webhook-triggers).
 * **Schedules** - Declare `schedule`, not a `schedule_ids` matcher.
 
-Lists aren't glob patterns unless a field explicitly supports globs. Where keyword filtering applies, it matches case-insensitive substrings, not regular expressions. See the [Jira session exception](#jira).
+Lists aren't glob patterns unless a field explicitly supports globs. Native `keywords` filters match case-insensitive substrings, not regular expressions. See the [Jira session exception](#jira). Webhook payload `contains` is case-sensitive.
 
 ## Linear
 
@@ -72,7 +72,7 @@ Subscribing to `issue_labeled` does **not** subscribe to comments. These separat
 
 ```markdown title="automations/linear-intake/automation.md"
 ---
-agent: foreman
+worker: foreman
 triggers:
   - provider: linear
     event: issue_labeled
@@ -86,7 +86,7 @@ unresolved requirements. Do not merge changes.
 
 ```markdown title="automations/linear-comments/automation.md"
 ---
-agent: foreman
+worker: foreman
 triggers:
   - provider: linear
     event: comment_created
@@ -113,7 +113,7 @@ Use `provider: slack`. Connect [Slack](/factories/integrations/slack/); the app 
 | Event | Native filter keys | Example `filter` |
 | --- | --- | --- |
 | `app_mention` | `channel_ids`, `user_ids`, `keywords` | `{channels: [engineering], keywords: [review]}` |
-| `message_dm`, `message_im`, `message_mpim` | `channel_ids`, `user_ids`, `keywords` | `{users: [alex@example.com], keywords: [help]}` |
+| `message_dm`; legacy `message_im`, `message_mpim` | `channel_ids`, `user_ids`, `keywords` | `{users: [alex@example.com], keywords: [help]}` |
 | `message_posted` | `channel_ids`, `user_ids`, `keywords` | `{channels: ["#incidents"], keywords: [outage]}` |
 | `reaction_added` | `channel_ids`, `user_ids`, `keywords`, `emojis`, `item_user_ids` | `{channels: [engineering], emojis: [eyes]}` |
 | `member_joined_channel` | `channel_ids`, `user_ids` | `{channel_ids: [C0123456789]}` |
@@ -128,7 +128,9 @@ Definition-file aliases:
 
 Names must resolve to exactly one active object visible to the connection. To exclude a channel, use a native matcher such as `channel_ids: {not_in: [C0123456789]}`, not `channels: {not_in: [...]}`.
 
-`message_dm` covers one-to-one and group DMs; `message_im` and `message_mpim` select those separately. Channel messages that mention the app also emit `app_mention`, so subscribing to both can overlap. Message events cover new messages, not edits or deletions. Posts by the receiving app are ignored; other apps' posts can match.
+Use `message_dm` for new automations; it covers one-to-one and group DMs. Legacy definitions can keep `message_im` for one-to-one DMs or `message_mpim` for group DMs. These legacy events aren't offered when adding a trigger in the Automations UI.
+
+Channel messages that mention the app also emit `app_mention`, so subscribing to both can overlap. Message events cover new messages, not edits or deletions. Posts by the receiving app are ignored; other apps' posts can match.
 
 ## GitHub
 
@@ -228,7 +230,7 @@ Use `provider: schedule`.
 | --- | --- | --- |
 | `cron_fired` | No authored filter; `schedule_ids` is server-managed | `{provider: schedule, event: cron_fired, schedule: {cron: "0 9 * * 1-5"}}` |
 
-The required `schedule.cron` uses five-field UTC cron or a descriptor such as `@daily` or `@every 1h`. Don't set `schedule_ids`. For optional schedule names and update semantics, see [inline schedules](/factories/factory-as-code/#triggersschedule).
+The required `schedule.cron` uses five-field UTC cron or a descriptor such as `@daily` or `@every 1h`. Don't set `schedule_ids`. For cron syntax restrictions, optional schedule names, and update semantics, see [inline schedules](/factories/factory-as-code/#triggersschedule).
 
 ## Custom webhooks
 
@@ -238,11 +240,11 @@ Use `provider: webhook`.
 | --- | --- | --- |
 | `received` | `webhook_ids`: exactly one webhook UID, `in` only; `payload`: optional JSON pattern | `{webhook_ids: [WEBHOOK_UID], payload: {status: [failed]}}` |
 
-Replace `WEBHOOK_UID` with the UID of a [configured webhook](/factories/webhooks/), not its file name. Use one trigger per webhook. Authentication applies before filtering. See [payload patterns](/factories/automations/#payload-filters-for-webhook-triggers) for `in`, `not_in`, `exists`, and nested objects.
+Replace `WEBHOOK_UID` with the UID of a [configured webhook](/factories/webhooks/), not its file name. Use one trigger per webhook. Authentication applies before filtering. See [payload patterns](/factories/automations/#payload-filters-for-webhook-triggers) for `in`, `not_in`, `exists`, `contains`, and nested objects.
 
 ## Related pages
 
-* [Factory automations](/factories/automations/) - Edit automations and diagnose matching
-* [Factory definition syntax](/factories/factory-as-code/) - Define the surrounding factory and agent files
+* [Factory Automations](/factories/automations/) - Edit automations and diagnose matching
+* [Factory definition as code](/factories/factory-as-code/) - Define the surrounding factory and agent files
 * [Connect Linear to your factory](/factories/integrations/linear/)
 * [Connect Slack to your factory](/factories/integrations/slack/)

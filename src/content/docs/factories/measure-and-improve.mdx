@@ -1,83 +1,88 @@
 ---
 title: Measure and improve a factory
 description: >-
-  Read factory activity and cost metrics, then find where to configure
-  Scorers, Self-improvement, and Benchmarks.
+  Measure coding agent effectiveness in Warp Factories with spend, efficiency,
+  productivity, autonomy, adoption, and Scorer metrics.
 sidebar:
   label: "Overview"
 ---
 
-Warp Factories tracks what your factory produces and how well it performs, so you can spot a problem, test a fix, and decide whether to keep it.
+Use Warp Factories to assess coding agent effectiveness by comparing output quality, cost, and cycle time across configurations. Record results for the current configuration, test a proposed change on the same tasks, and compare the results before deciding what to keep. To assess return on investment (ROI), also consider the time people spend reviewing and correcting the output.
 
-| Feature | What it tells you |
-| --- | --- |
-| Dashboard metrics | How much work the factory produced, and what it cost. |
-| Scorers | Whether completed runs meet criteria you define. |
-| Benchmarks | How different configurations perform on the same tasks. |
-| Self-improvement | Which repeated failures get investigated and turned into follow-up work. |
+For example, suppose a verification run fails because its startup instructions omit a required build command. Revising those instructions changes how the factory verifies work, rather than changing the application. Compare the existing and revised instructions on the same tasks to check whether the revision resolves the startup failure without preventing the worker from completing the requested task. See [improving a skill from observed failures](/factories/factory-skills/#improve-a-skill-from-observed-failures).
 
-## Read metrics on the Dashboard page
+<span id="read-metrics-on-the-dashboard-page" />
 
-The **Dashboard** page shows activity, cost, autonomy, and evaluation results:
+## Read metrics on the Metrics page
 
-| Metric | What it shows |
-| --- | --- |
-| **Total runs** | All agent runs, with breakdowns by agent type, status, source, model, and more. |
-| **PRs opened** | Pull requests created from factory work, counted once, in the period they were first observed. |
-| **PRs merged** | Of the PRs opened in a period, how many later merged. Opened and merged draw from different data sources, so a period's merged count can occasionally read higher than its opened count for that period. |
-| **Autonomy** | The share of the factory's merged PRs that needed no human code push before merging. Opening the PR counts as a push, so a human-authored PR that a factory run later revised doesn't count as autonomous. |
-| **PR cycle time** | The median time the factory's merged PRs took from run kickoff through PR, first review, and merge, with a median for each stage. |
-| **Cost per PR** | The median cost of PRs opened in the range. Each run's cost includes its child runs and splits evenly across its PRs. View it by cost component or PR size (S/M/L/XL, split at 100/500/1,000 changed lines). |
-| **Most expensive PRs** | The highest-cost pull requests. |
-| **Scorer cards** | Results from your Scorers. |
-| **Self-improvement PRs** | The three newest Self-improvement pull requests, regardless of the selected date range. |
+Open **Metrics** in the Warp Factories web app sidebar to track activity across all factories in your team, or select a factory and open its **Metrics** page to scope the view to that factory and access the **Scorers** tab. Review the underlying runs before attributing a change to a particular configuration.
 
-**Cost per PR** is a comparison metric, not a billing figure. Historical estimates and incomplete coverage of external inference can affect it. Inspect a run's [usage details](/factories/factory-dashboard/#inspect-runs) when investigating a cost.
+Use the header controls to slice the view:
+
+* **Filters** - Filter by factory on the team-wide **Metrics** page; a factory's **Metrics** page locks that filter to the selected factory. On **Spend**, **Efficiency**, **Productivity**, and **Scorers**, filter by **User** (root-run requester) and **Automation**.
+* **Date range** - Choose **Last 7 days** (default), **Last 30 days**, **Last 90 days**, or **Custom…** to select UTC calendar days. The selected range persists in the URL (`?from=YYYY-MM-DD&to=YYYY-MM-DD`). Trend charts bucket daily below 90 days and weekly at 90 days or longer. Summary cards with deltas compare against the preceding window of the same length.
 
 :::caution
-**PRs merged**, **Autonomy**, **PR cycle time**, and the detail in **Most expensive PRs** require a connected code host - the GitHub App, or the GitLab webhook Warp installs when you [connect GitLab](/factories/integrations/gitlab/) - and only cover activity from after you connect it. A PR's cost, creator, source, and requested model come from the run itself, so those still show without that connection.
+PR lifecycle metrics — including PRs shipped, PRs abandoned, median first review wait, cycle time, revert rate, cost per merged PR, human touchpoints per merged PR, factory adoption, and PR status in Most expensive PRs — require a connected code host (the GitHub App, or the GitLab webhook Warp installs when you [connect GitLab](/factories/integrations/gitlab/)) and only cover activity from after you connect it. Run spend, agent hours, and PR cost, owner, and cost drivers come from the runs themselves.
 :::
 
-Use the **Dashboard** page to pick which runs to investigate, not to conclude what caused a change. **Total runs** includes evaluation, benchmark, and Self-improvement runs, so a higher run count with a flat PR count could mean harder tasks, retries, or measurement activity.
+| Tab | What it shows |
+| --- | --- |
+| **Spend** | Total spend (with period delta), inference spend (Warp-billed model requests), compute spend (Warp-hosted runner time), and platform spend (platform fees and agent hours). Includes spend over time by factory, cost components, agent hours (total and average per run), spend by model, spend by harness (Warp, Claude Code, Codex, Gemini, and Pi), and background spend (Scoring, Self improvement, and Benchmarking runs). |
+| **Efficiency** | Cost per merged PR (lifetime attributed cost of factory PRs opened in the range, merged or not, divided by distinct PRs merged in the range; complete run-tree costs split evenly across all linked PRs, with series bucketing cost by opening time and PR counts by merge time), PRs merged per $1K (derived from the same calculation), and agent hours per merged PR. Includes a cost trend, breakdowns by named automation, requesting user (including `Automations` and `Unattributed`), and factory, plus the Most expensive PRs table (PR, factory, owner, cost, cost driver, and status). |
+| **Productivity** | PRs opened, PRs shipped (merged), PRs abandoned (closed without merging, or 7 days without a commit or human activity), and median first review wait (PR open to first human review, excluding bots and agents). Includes daily PR throughput, Cycle time (DORA) with independent stage medians (kickoff to PR open, PR open to first human review, first review to merge) plus an end-to-end kickoff-to-merge trend, and revert rate (share and count of merged factory PRs reverted by a later merged PR in the same repository). |
+| **Scorers** *(factory view only)* | Overall pass rate (weighted across all Scorers), runs evaluated (Scorer results bucketed by each scored run's last-update time rather than when scoring ran; a run evaluated by multiple Scorers counts once per Scorer), lowest Scorer, and improving Scorers (compared with the previous window). Includes a pass-rate trend by Scorer and per-Scorer cards linking to each Scorer's results. |
+| **Autonomy** | Human touchpoints per merged PR: the average number of observed human interactions per merged PR across PR activity and human follow-ups on linked factory tasks, shown as a headline figure and trend. |
+| **Adoption** | Factory adoption (share of merged PRs in configured factory repositories attributed to factories), factory PRs, non-factory PRs, and active factories. Includes an adoption percentage trend and two ranked charts of top contributors of merged non-factory PRs: one by repository and one by user (ranked by PR author, with unlinked authors grouped as `Unattributed`). |
 
-## Configure Scorers
+Spend and cost per merged PR are comparison metrics, not invoice totals. They reflect Warp-billed inference, hosted compute, and platform fees; historical estimates and unbilled external inference can affect them. Inspect a run's [usage details](/factories/factory-dashboard/#inspect-runs) when investigating a cost.
+
+Background spend tracks scoring, self-improvement, and benchmark runs separately when a charge source is recorded. In Cycle time (DORA), each stage computes its own median over measurable PRs, so the stage medians do not sum to the end-to-end cycle line.
+
+<span id="configure-scorers" />
+
+## Evaluate runs with Scorers
 
 A **Scorer** uses an LLM judge to classify completed runs against criteria you write — for example, "did the agent run the tests before opening a PR?" See [Configuring Scorers](/factories/measure-and-improve/scorers/) for its fields and how automatic and on-demand scoring work.
 
 ## Compare configurations with benchmarks
 
-A benchmark compares model and runner configurations for a single agent on the same fixed tasks. Use it to test a configuration change before you apply it to production. See [benchmarking factory agent configurations](/factories/benchmarks/) for the workflow.
+A benchmark compares configurations for an agent or [Factory Blueprints](/factories/blueprints/) stage on the same fixed tasks. Test model, harness, runner, or definition-branch changes before applying them to production. See [benchmarking factory configurations](/factories/benchmarks/) for the workflow.
 
-## Configure and review Self-improvement
+<span id="configure-and-review-self-improvement" />
 
-**Self-improvement** turns a Scorer's repeated failures into follow-up pull requests, against application code or the factory's own definition. See [Configuring and reviewing Self-improvement](/factories/measure-and-improve/self-improvement/) for how to turn it on and review its pull requests.
+## Propose fixes with Self-improvement
+
+When enabled for a Scorer, **Self-improvement** investigates recurring failures and proposes changes to application code or the factory's own definition in pull requests. Review and test those proposals before applying them. See [Configuring and reviewing Self-improvement](/factories/measure-and-improve/self-improvement/) for setup and review instructions.
 
 ## Run a practical improvement loop
 
-Change one measurable thing at a time:
+Test one configuration change at a time:
 
 ```mermaid
 flowchart LR
-  Define[Define a Scorer] --> Baseline[Collect a baseline]
-  Baseline --> Inspect[Inspect failures]
-  Inspect --> Benchmark[Benchmark a candidate]
-  Benchmark --> Adopt[Review and adopt]
+  Define[Create and check a Scorer] --> Baseline[Record a baseline]
+  Baseline --> Inspect[Investigate failures]
+  Inspect --> Benchmark[Prepare and benchmark a change]
+  Benchmark --> Adopt[Review and apply]
   Adopt --> Monitor[Keep monitoring]
   Monitor --> Inspect
-  Inspect -.->|Repeated failures| Improve[Self-improvement]
-  Improve -.-> Adopt
+  Inspect -.->|Recurring failures| Improve["Optional: Self-improvement<br/>configuration proposals"]
+  Improve -.-> Benchmark
 ```
 
-1. **Define a Scorer.** Pick one agent and one failure mode you can observe. Write the judge instructions and classifications, then score a few runs manually and compare the judge's results against your own review.
-2. **Collect a baseline.** Let automatic scoring run until results reflect normal work. Record the Scorer settings, date range, and relevant costs.
-3. **Inspect failures.** Read the judge's reasoning and the underlying runs. Look for causes like missing context, unclear instructions, or missing tools. Turn on Self-improvement when the same failure keeps repeating.
-4. **Benchmark a candidate.** Compare configurations of that agent on the same tasks, with enough repetitions to trust the difference.
-5. **Review and adopt.** If the evidence supports the change, make it. Review Self-improvement pull requests with the same standards as human-authored ones.
-6. **Keep monitoring.** Leave the Scorer active and compare new results against your baseline. Revise the Scorer, or set its sample rate to 0, when its criteria no longer match what your team needs.
+1. **Create and check a Scorer.** Choose a worker and an observable requirement. [Create a Scorer](/factories/measure-and-improve/scorers/) and score a few completed runs on demand. Compare its classifications and reasoning with your own review.
+2. **Record a baseline.** Collect results from representative tasks. Record the current configuration, Scorer settings, task sample, date range, and costs.
+3. **Investigate failures.** Read the Scorer's reasoning and the underlying runs to identify the cause. Correct and recheck misleading Scorer criteria before comparing configurations.
+4. **Prepare and benchmark a change.** Address one confirmed cause, keeping unrelated settings unchanged. Before applying the change to the shared workflow, [benchmark both configurations](/factories/benchmarks/) on the same tasks with the same evaluation criteria. Repeat trials and compare quality, completion, and cost.
+5. **Review and apply.** Review the proposed change and benchmark results. [Apply the change](/factories/benchmarks/#apply-a-benchmark-result) only if the evidence supports it.
+6. **Keep monitoring.** Compare subsequent work on similar tasks with the baseline. Revise the Scorer, or set its sample rate to 0, when its criteria no longer match your requirements.
+
+Self-improvement can propose changes for recurring failures. Benchmark factory-configuration proposals before applying them. Review and test application-code fixes through your normal code-review process.
 
 ## Related pages
 
-* [Configuring Scorers](/factories/measure-and-improve/scorers/) - What a Scorer is, its fields, and how it runs.
-* [Configuring and reviewing Self-improvement](/factories/measure-and-improve/self-improvement/) - Turn on Self-improvement and review its pull requests.
-* [Benchmarking factory agent configurations](/factories/benchmarks/) - Compare model and runner configurations on the same tasks.
-* [Definitions as code](/factories/factory-as-code/) - Record an adopted change so your team can review the factory configuration.
+* [Configuring Scorers](/factories/measure-and-improve/scorers/) - What a Scorer is, its fields, and how it runs
+* [Configuring and reviewing Self-improvement](/factories/measure-and-improve/self-improvement/) - Turn on Self-improvement and review its pull requests
+* [Benchmarking agent configurations](/factories/benchmarks/) - Compare candidate configurations on the same tasks
+* [Factory definition as code](/factories/factory-as-code/) - Record an adopted change so your team can review the factory configuration

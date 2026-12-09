@@ -26,6 +26,13 @@ contract in `.agents/references/doc-quality-policy.md`: apply the
 `## Unverified claims` (step 9.5 of `draft_docs`) current. A newly-drafted
 feature page is `engineering-review-required` by default per the allowlist.
 
+## Usability validation
+
+For substantive public drafts, run `.agents/skills/validate_docs_usability/SKILL.md`
+after mechanical checks and before readiness for review. Include the record
+and apply reduced scope for bookkeeping-only changes as defined in
+`.agents/references/docs-usability-validation.md`.
+
 ## Requirements
 
 The audit compares docs against code, so both source repos must be available:
@@ -96,8 +103,9 @@ Only document surfaces that are **publicly released**. This is the most importan
 Rules of thumb:
 - A `warp-server` API endpoint that is **not already in the OpenAPI spec** is treated as not-yet-public: do NOT hand-write docs for it. Either confirm public release and report the publication gap to the server workflow owner (see `.agents/references/openapi-publication.md`), or map it `-> internal` / defer it. When unsure, defer — never expose an unreleased endpoint or feature in public docs.
 - A CLI command or API route gated by a **non-GA feature flag** should be mapped `-> gated:<Flag>` (for example, `gated:AIMemories`) rather than `-> internal`: the audit auto-defers it while the flag is non-GA and auto-surfaces it for docs once the flag goes GA. (Feature flags and settings already auto-defer by rollout status; `gated:` extends that to CLI/API.)
-- **A published docs page is not evidence that an API is released.** Early Access features routinely have public pages describing what the product does while their REST routes stay out of the released spec, so "we already document this feature" does not clear Gate 0 for an endpoint. For API surfaces the released OpenAPI spec is the only test. The Factory pages describe dispatching a run, yet no `/factory` path appears in `developers/agent-api-openapi.yaml` — those routes are Gate 0 deferrals despite the prose.
+- **A published docs page is not evidence that an API is released.** Early Access features routinely have public pages describing what the product does while their REST routes stay out of the released spec, so "we already document this feature" does not clear Gate 0 for an endpoint. For API surfaces the released OpenAPI spec is the only test. When factory routes such as `/factory`, `/factory-inbox`, nested `/factory/{uid}/...` paths, or `/factory-files/schemas` are already listed in `developers/agent-api-openapi.yaml`, treat those listed routes as the released public surface. Routes that still appear only in warp-server and not in that file remain Gate 0 deferrals despite factories prose elsewhere in the docs.
 - **Server-side behavior follows `config/prod.yaml`, not the code.** warp-server ships code to production with the feature flag off, and staging runs with different values. Before treating any server-backed field, behavior, or error as released, run `python3 .agents/skills/doc_quality_policy/server_rollout.py check <user-facing names>`. A related flag that is off in production is a Gate 0 deferral. Record the blocking condition as "a server flag is off in production" and the `warp-server` revision; this repo is public, so keep the flag name and the script output out of the ledger, map, and PR body.
+- **Use rollout search terms of at least four characters.** For the ACP transport, search `harness-transport`, not `acp`; use `flag NAME` only when you know the exact server flag. Exit 1 is a normal Gate 0 result, not an invocation failure. Inspect code-only matches before deciding whether the flag gates the candidate or an unrelated branch.
 - **A schema field is not a released field.** The Factory file JSON schemas (`warp-server/logic/factoryfile/schema/`, served at `app.warp.dev/api/v1/factory-files/schemas`) are generated from source and published regardless of flag state, so they advertise fields the runtime ignores in production. Treat a schema field as a candidate and clear it with the server-flag check above.
 - The audit still *detects* these as gaps (useful signal), but detection is not permission to document. Every resolution must respect this boundary.
 
@@ -160,29 +168,26 @@ The script performs these coverage audits:
    `crates/warp_cli/src/` (recursive subcommands like `oz run message send`, skipping
    `hide = true`) and checks the CLI reference docs. Per-module `--long` flags are
    additionally tracked in the snapshot for change detection.
-4. **API endpoint coverage** — extracts public routes from warp-server
+4. **API endpoint and query parameter coverage** — extracts public routes from warp-server
    `router/handlers/public_api/*.go` (nested gin groups resolved, caller-passed group
-   prefixes matched positionally) and checks them against
+   prefixes matched positionally), checks them against
    `developers/agent-api-openapi.yaml` (param-name-insensitive: `{runId}` matches
-   `{run_id}`) and the API reference docs. Report publication drift through
+   `{run_id}`) and the API reference docs, and verifies documented query filter parameter
+   names in `src/content/docs/factories/api-and-sdk/` match released OpenAPI query
+   parameters (catching unknown or renamed parameters such as `config_name` vs `name`).
+   Report publication drift through
    `.agents/references/openapi-publication.md`; fix canonical contract errors
    with warp-server's `update-open-api-spec`. **warp-server is private** (see
    Public vs. private surfaces): a flagged endpoint is documentable only once it
    is part of the released public Oz Agent API. Never hand-draft API docs or reveal an unreleased
    endpoint — route released endpoint gaps to the server workflow owner, and
    map the rest `-> internal` or defer them.
-5. **Slash command coverage** — parses the static registry in the warp client repo's
-   `app/src/search/slash_command_menu/static_commands/` and checks each `/command`
-   is mentioned in docs.
-
-   **Known limitation: this check is repo-wide, not surface-scoped.** A command counts as
-   covered when *any* page mentions it (`audit_slash_commands` in `scripts/audit_docs.py`
-   searches every docs page), so a command documented on the GUI slash-commands page reads
-   as covered even when the CLI reference omits it. That is how `/usage` reached a release
-   undocumented for CLI users — only the changelog cross-check caught it. The CLI and
-   settings audits scope their search to the pages that own those surfaces; this one does
-   not. Until that is fixed, do not read a slash command's `doc_covered` bucket as
-   "documented in the right place."
+5. **Slash command coverage (surface-scoped)** — parses the static registry in the warp
+   client repo's `app/src/search/slash_command_menu/static_commands/` along with each
+   command's `SlashCommandSurfaces` (`GuiOnly`, `TuiOnly`, `GuiAndTui`) and checks that
+   each `/command` is documented in its owning GUI (`agents/capabilities/slash-commands.mdx`,
+   `agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx`) and/or CLI
+   (`agents/cli/reference.mdx`, `agents/cli/input-and-shell-commands.mdx`) reference pages.
 6. **Settings coverage** — parses every `toml_path: "section.key"` setting
    registration in the warp client repo (the same registry the JSON-schema generator uses)
    and checks the all-settings reference page documents it. Private and
@@ -205,9 +210,11 @@ The script performs these coverage audits:
 
 Snapshot-only surfaces (no standing coverage audit, but added/removed/changed items
 are reported by `--diff`): Oz web app routes (`AgentsApp.tsx`), server-side agent
-tools (multi_agent tool registries), bundled + channel-gated skills
-(`resources/bundled/skills`, `resources/channel-gated-skills`), and per-module CLI
-flags.
+tools (`multi_agent` tool registries), built-in managed MCP server tools
+(`logic/ai/ambient_agents/managed_mcp/warp_*_mcp` catalogs — `warp-server` surfaces
+subject to Gate 0 / `server_rollout.py` before documenting publicly), bundled +
+channel-gated skills (`resources/bundled/skills`, `resources/channel-gated-skills`),
+and per-module CLI flags.
 
 Present the report to the user, grouped by category and sorted by severity.
 
@@ -275,8 +282,8 @@ findings force pruning when code moves underneath the map.
 
 The snapshot at `references/surface_snapshot.json` records all extracted surfaces
 (flags + rollout status, CLI commands and per-module flags, API routes, slash
-commands, settings + status, Oz web app routes, server-side agent tools, bundled
-skills) plus the last-seen docs-changelog version. It makes change detection
+commands, settings + status, Oz web app routes, server-side agent tools, built-in
+managed MCP server tools, bundled skills) plus the last-seen docs-changelog version. It makes change detection
 possible: a feature flag that is deleted after stabilizing (per the warp repo's
 remove-feature-flag policy) would otherwise vanish from the audit's universe
 silently. When a new surface type is introduced, diffing against an older snapshot
@@ -290,8 +297,8 @@ Diff mode reports, since the snapshot was last updated:
 - **Added / removed / promoted surfaces** — e.g. a new GA flag (high), a flag promoted
   dogfood→ga (high), a removed flag ("feature stabilized or killed — verify docs and
   map entry"), new/removed CLI commands and `--flags`, API routes, slash commands,
-  settings (with status promotions), Oz web app routes, server-side agent tools, and
-  bundled skills.
+  settings (with status promotions), Oz web app routes, server-side agent tools,
+  built-in managed MCP server tools, and bundled skills.
 - **Changelog items to verify** — "New features", "Improvements", and "Oz updates"
   bullets from `src/content/docs/changelog/<year>.mdx` entries newer than the
   snapshot's last-seen version. This is the best signal for launches no static code
