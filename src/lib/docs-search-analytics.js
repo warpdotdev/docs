@@ -209,9 +209,7 @@ export function installDocsSearchTracking() {
 
 		const tryEmit = () => {
 			if (disposed || seq !== searchSeq) return true;
-			const currentQuery = String(input?.value || '')
-				.trim()
-				.slice(0, 200);
+			const currentQuery = String(input?.value || '').trim();
 			if (currentQuery !== query) return true;
 
 			const count = readPagefindCompletion(scope, query, { previousSummary });
@@ -261,9 +259,7 @@ export function installDocsSearchTracking() {
 
 	function onQueryChange(input) {
 		cancelPending();
-		const q = String(input?.value || '')
-			.trim()
-			.slice(0, 200);
+		const q = String(input?.value || '').trim();
 		if (q.length < MIN_QUERY_LEN) return;
 
 		const seq = searchSeq;

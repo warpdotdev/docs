@@ -274,6 +274,35 @@ test('installDocsSearchTracking cancels pending tracking when query is cleared',
 	}
 });
 
+test('installDocsSearchTracking matches >200-char Pagefind summaries and caps telemetry payload at 200 chars', async (t) => {
+	t.mock.timers.enable({ apis: ['setTimeout'] });
+	const longQuery = 'q'.repeat(201);
+	const env = mountSearchDom({ initialMessage: `Searching for ${longQuery}...` });
+	try {
+		env.setQuery(longQuery);
+		t.mock.timers.tick(800);
+		assert.equal(env.tracked.length, 0);
+
+		env.messageEl.textContent = `No results for "${longQuery}"`;
+		await Promise.resolve();
+
+		assert.deepEqual(env.tracked, [
+			{
+				eventName: 'docs_search',
+				payload: {
+					query: 'q'.repeat(200),
+					query_length: 200,
+					result_count: 0,
+					source: 'pagefind',
+					page_path: '/agents/',
+				},
+			},
+		]);
+	} finally {
+		env.teardown();
+	}
+});
+
 test('installDocsSearchTracking deduplicates identical completed query and count', async (t) => {
 	t.mock.timers.enable({ apis: ['setTimeout'] });
 	const env = mountSearchDom({ initialMessage: '12 results for skills' });
