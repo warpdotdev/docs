@@ -853,6 +853,8 @@ Runner files define compute. Agents and automations select a file by name with `
 
 ```yaml title="runners/linux-build.yaml"
 description: Linux runner for payments builds and tests
+setupCommands:
+  - node --version
 instanceShape:
   vcpus: 4
   memoryGb: 8
@@ -860,8 +862,10 @@ platform:
   os: linux
   arch: x86_64
   linux:
-    dockerImage: ubuntu:22.04
+    dockerImage: node:22-bookworm
 ```
+
+The image supplies Node.js; the setup command checks that it's available. Use an image containing your project's toolchain, and add its dependency installation and build commands as needed. See [Linux image requirements](/factories/runners/#operating-systems).
 
 | Field | Required | When omitted | Description |
 | --- | --- | --- | --- |
@@ -1071,7 +1075,7 @@ exactly one declared label.
 | --- | --- | --- | --- |
 | <span id="name-2" />`name` | Yes | None | Scorer name. Changing it doesn't move the directory. |
 | <span id="description-3" />`description` | No | Not specified | What the Scorer checks. |
-| `stages` | Exactly one target | None | Globally unique blueprint stage names to evaluate. Requires a blueprint. Mutually exclusive with `workers`, `agents`, and `scope_mode`. |
+| `stages` | Exactly one target | None | Non-empty list of globally unique blueprint stage names to evaluate. Requires a blueprint. Mutually exclusive with `workers`, `agents`, and `scope_mode`. |
 | `scope_mode` | Exactly one target | None | Set to `task` to evaluate the complete logical task tree (root run and descendants, excluding judge and self-improvement subtrees). Mutually exclusive with `workers`, `agents`, and `stages`. |
 | <span id="output" />`output` | No | Not specified | Output form; `classification` is the supported value. |
 | <span id="passingscore" />`passingScore` | Yes | None | Passing threshold, from 0 through 1. |
@@ -1312,6 +1316,8 @@ issue's acceptance criteria and return unresolved product questions to a human.
 
 ```yaml title="runners/linux-build.yaml"
 description: Linux runner for payments builds and tests
+setupCommands:
+  - node --version
 instanceShape:
   vcpus: 4
   memoryGb: 8
@@ -1319,7 +1325,7 @@ platform:
   os: linux
   arch: x86_64
   linux:
-    dockerImage: ubuntu:22.04
+    dockerImage: node:22-bookworm
 ```
 
 ### Routing to a self-hosted worker
