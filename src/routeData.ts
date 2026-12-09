@@ -1,10 +1,8 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 import config from 'virtual:starlight/user-config';
 import { getMarkdownPathFromHtmlPath } from './lib/docs-markdown.js';
-import { getShallowBoundaryDates } from './lib/git-history.js';
+import { getGitModifiedDate } from './lib/git-history.js';
 import { socialImageMeta } from './lib/social-image.js';
-
-const shallowBoundaryDates = getShallowBoundaryDates();
 
 /**
  * Per-page head augmentation.
@@ -19,18 +17,14 @@ const shallowBoundaryDates = getShallowBoundaryDates();
  */
 export const onRequest = defineRouteMiddleware((context) => {
 	const route = context.locals.starlightRoute;
-	if (!(route.entry.data.lastUpdated instanceof Date) &&
-		route.lastUpdated && shallowBoundaryDates.has(route.lastUpdated.getTime())) {
-		route.lastUpdated = undefined;
-	}
 	const head = route.head;
-	// Reuse Starlight's git-derived date, including its frontmatter overrides.
-	// The sitemap serializer reads this from the generated page, so it never
-	// substitutes build time or guesses a source file from a URL.
-	if (route.lastUpdated) {
+	// Metadata and sitemap share the source file's full-history git date.
+	// Leave route.lastUpdated and the existing sidebar footer unchanged.
+	const modified = getGitModifiedDate(route.entry.filePath);
+	if (modified) {
 		head.push({
 			tag: 'meta',
-			attrs: { property: 'article:modified_time', content: route.lastUpdated.toISOString() },
+			attrs: { property: 'article:modified_time', content: modified.toISOString() },
 		});
 	}
 

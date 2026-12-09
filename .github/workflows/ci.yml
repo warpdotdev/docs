@@ -166,6 +166,9 @@ jobs:
       - name: Build site
         run: npm run build
 
+      - name: Validate full-history page and sitemap dates
+        run: npm run test:sitemap-lastmod-output
+
       - name: Validate heading tables of contents
         run: npm run test:heading-tocs
 

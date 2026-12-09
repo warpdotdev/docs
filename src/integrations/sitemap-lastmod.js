@@ -35,6 +35,7 @@ export default function sitemapLastmod() {
 export function withLastmod(item, html) {
 	const { document } = parseHTML(html);
 	const value = document.querySelector('meta[property="article:modified_time"]')?.getAttribute('content');
-	if (!value || !Number.isFinite(Date.parse(value))) return item;
+	if (!value || !/T\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(value) ||
+		!Number.isFinite(Date.parse(value))) return item;
 	return { ...item, lastmod: new Date(value).toISOString() };
 }

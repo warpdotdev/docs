@@ -15,6 +15,8 @@ test('sitemap uses the exact rendered Starlight date, not build time', () => {
 test('pages without a valid Starlight date do not invent lastmod', () => {
 	const item = { url: 'https://docs.warp.dev/api/' };
 	for (const html of ['', '<time datetime="2026-10-09">A content example</time>',
+		'<meta property="article:modified_time" content="2026-10-09">',
+		'<meta property="article:modified_time" content="2026-10-09T12:00:00">',
 		'<meta property="article:modified_time" content="invalid">']) {
 		assert.equal(withLastmod(item, html), item);
 	}

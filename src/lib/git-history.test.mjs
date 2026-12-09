@@ -1,70 +1,66 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { getShallowBoundaryDates } from './git-history.js';
+import { getGitModifiedDate } from './git-history.js';
 
-test('unavailable history is nonfatal and boundary dates are identifiable', () => {
-	const root = process.cwd();
-	const repo = path.join(mkdtempSync(path.join(tmpdir(), 'docs-history-test-')), 'repo');
-	const init = spawnSync('git', ['init', repo], { encoding: 'utf8' });
-	assert.equal(init.status, 0, init.stderr);
-	const objects = spawnSync('git', ['rev-parse', '--git-path', 'objects'], { encoding: 'utf8' });
-	const head = spawnSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).stdout.trim();
-	writeFileSync(path.join(repo, '.git/objects/info/alternates'), `${path.resolve(root, objects.stdout.trim())}\n`);
-	const git = (...args) => {
-		const result = spawnSync('git', args, { cwd: repo, encoding: 'utf8' });
-		assert.equal(result.status, 0, result.stderr);
-		return result.stdout.trim();
-	};
-	process.chdir(repo);
-	try {
-		git('update-ref', 'HEAD', head);
-		writeFileSync(path.join(repo, '.git/shallow'), `${head}\n`);
-		const timestamp = Number(git('show', '--no-patch', '--format=%ct', 'HEAD')) * 1000;
-		assert.deepEqual(getShallowBoundaryDates(), new Set([timestamp]));
-		const result = spawnSync('node', [path.join(root, 'scripts/ensure-git-history.mjs')], {
-			cwd: repo,
-			encoding: 'utf8',
-			env: { ...process.env, VERCEL_GIT_REPO_OWNER: '', VERCEL_GIT_REPO_SLUG: '' },
-		});
-		assert.equal(result.status, 0, result.stderr);
-		assert.match(result.stderr, /shallow-boundary page dates will be omitted/);
-		assert.ok(readFileSync(path.join(repo, '.git/shallow'), 'utf8').trim());
-		unlinkSync(path.join(repo, '.git/shallow'));
-		assert.deepEqual(getShallowBoundaryDates(), new Set());
-	} finally {
-		process.chdir(root);
-	}
-});
+const historyScript = new URL('../../scripts/ensure-git-history.mjs', import.meta.url).pathname;
 
-test('a shallow clone with a reachable origin gets its full history back', () => {
-	const root = process.cwd();
-	const dir = mkdtempSync(path.join(tmpdir(), 'docs-history-unshallow-'));
+function fixture() {
+	const dir = mkdtempSync(path.join(tmpdir(), 'docs-history-'));
 	const origin = path.join(dir, 'origin');
-	const run = (cwd, ...args) => {
+	const git = (cwd, ...args) => {
 		const result = spawnSync('git', args, { cwd, encoding: 'utf8' });
 		assert.equal(result.status, 0, result.stderr);
 		return result.stdout.trim();
 	};
-	run(dir, 'init', '-q', origin);
-	run(origin, 'config', 'uploadpack.allowFilter', 'true');
-	for (const [i, date] of ['2026-01-01T00:00:00Z', '2026-02-01T00:00:00Z', '2026-03-01T00:00:00Z'].entries()) {
-		writeFileSync(path.join(origin, `page-${i}.md`), `# Page ${i}\n`);
-		run(origin, 'add', '.');
-		const env = { ...process.env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date };
-		const commit = spawnSync('git', ['-c', 'user.name=test', '-c', 'user.email=test@example.com', 'commit', '-q', '-m', `page ${i}`], { cwd: origin, encoding: 'utf8', env });
+	git(dir, 'init', '-q', origin);
+	git(origin, 'config', 'uploadpack.allowFilter', 'true');
+	// A later commit can have an older clock. Use git's latest change, not the
+	// maximum timestamp seen anywhere in the file's history.
+	for (const [i, date] of ['2026-02-01T00:00:00Z', '2026-01-01T00:00:00Z', '2026-03-01T00:00:00Z'].entries()) {
+		writeFileSync(path.join(origin, i < 2 ? 'old.md' : 'new.md'), `# Revision ${i}\n`);
+		git(origin, 'add', '.');
+		const commit = spawnSync('git', ['commit', '-q', '-m', `page ${i}`], {
+			cwd: origin, encoding: 'utf8',
+			env: { ...process.env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date },
+		});
 		assert.equal(commit.status, 0, commit.stderr);
 	}
+	return { dir, origin, git };
+}
+
+test('full-history dates equal git log, not the newest clock or filesystem time', () => {
+	const { origin, git } = fixture();
+	assert.equal(getGitModifiedDate(path.join(origin, 'old.md'))?.toISOString(),
+		new Date(git(origin, 'log', '-1', '--format=%cI', '--', 'old.md')).toISOString());
+	assert.equal(getGitModifiedDate(path.join(origin, 'old.md'))?.toISOString(), '2026-01-01T00:00:00.000Z');
+	assert.equal(getGitModifiedDate(path.join(origin, 'missing.md')), undefined);
+	assert.equal(getGitModifiedDate(path.join(tmpdir(), 'not-a-repo.md')), undefined);
+});
+
+test('unavailable history degrades without emitting shallow fallback dates', () => {
+	const { dir, origin, git } = fixture();
 	const clone = path.join(dir, 'clone');
-	run(dir, 'clone', '-q', '--depth', '1', `file://${origin}`, clone);
-	assert.equal(run(clone, 'rev-parse', '--is-shallow-repository'), 'true');
-	const result = spawnSync('node', [path.join(root, 'scripts/ensure-git-history.mjs')], { cwd: clone, encoding: 'utf8' });
+	git(dir, 'clone', '-q', '--depth', '1', `file://${origin}`, clone);
+	git(clone, 'remote', 'set-url', 'origin', path.join(dir, 'unavailable'));
+	const result = spawnSync('node', [historyScript], { cwd: clone, encoding: 'utf8' });
+	assert.equal(result.status, 0, result.stderr);
+	assert.match(result.stderr, /dates will be omitted/);
+	assert.equal(git(clone, 'rev-parse', '--is-shallow-repository'), 'true');
+	assert.equal(getGitModifiedDate(path.join(clone, 'old.md')), undefined);
+	assert.equal(getGitModifiedDate(path.join(clone, 'new.md')), undefined);
+});
+
+test('a shallow clone with a reachable origin gets its full history back', () => {
+	const { dir, origin, git } = fixture();
+	const clone = path.join(dir, 'clone');
+	git(dir, 'clone', '-q', '--depth', '1', `file://${origin}`, clone);
+	const result = spawnSync('node', [historyScript], { cwd: clone, encoding: 'utf8' });
 	assert.equal(result.status, 0, result.stderr);
 	assert.match(result.stdout, /Fetched (blob-less|full) git history/);
-	assert.equal(run(clone, 'rev-parse', '--is-shallow-repository'), 'false');
-	// The first page's real last-change date is visible again, not the boundary commit's.
-	assert.equal(run(clone, 'log', '-1', '--format=%cI', '--', 'page-0.md'), '2026-01-01T00:00:00Z');
+	assert.equal(git(clone, 'rev-parse', '--is-shallow-repository'), 'false');
+	assert.equal(getGitModifiedDate(path.join(clone, 'old.md'))?.toISOString(), '2026-01-01T00:00:00.000Z');
 });
