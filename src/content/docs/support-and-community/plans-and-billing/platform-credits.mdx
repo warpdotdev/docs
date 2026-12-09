@@ -1,92 +1,37 @@
 ---
-title: Platform usage
-description: >-
-  Understand platform charges for cloud and eligible local runs, how billable
-  time is measured, and how charges differ from inference and compute.
+title: Platform billing documentation
+topic: support
+pagefind: false
+description: Find the shared Support billing pages for charges, plan funding, purchases, spending controls, and account management.
+head:
+  - tag: meta
+    attrs:
+      name: robots
+      content: noindex, follow
 ---
+import BillingNavigation from '@components/BillingNavigation.astro';
 
-Platform usage covers running and managing agents through Warp, including orchestration, integrations, and run tracking. Cloud runs, including [Warp Factories](/factories/) runs, incur charges for billable agent time. Some local runs also incur these charges, depending on the [product and plan billed for the work](#when-platform-charges-apply).
+Billing information is now organized by task in Support. Continue to [Usage and billing](/support-and-community/plans-and-billing/credits/#platform-usage).
 
-For the complete charge breakdown, see [Usage and billing](/support-and-community/plans-and-billing/credits/). The [example cloud run](/support-and-community/plans-and-billing/credits/#example-cloud-run) compares sandbox lifetime with billable agent time.
-
-Customer-supplied inference is any setup where Warp isn't paying for the model call: [Bring Your Own API Key (BYOK)](/agents/inference/bring-your-own-api-key/), a [ChatGPT subscription](/agents/inference/chatgpt-subscription/) for local Warp Agent conversations, [custom inference endpoints](/agents/inference/custom-inference-endpoint/), [BYOLLM](/enterprise/enterprise-features/bring-your-own-llm/), or [team-managed API keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/).
-
-:::caution
-Personal BYOK and endpoints have [organization-size and plan requirements](/agents/inference/bring-your-own-api-key/). Factory runs use [team-managed inference](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#plan-eligibility) or harness credentials, not keys stored on a member's device.
-:::
-
+<span id="how-platform-usage-is-measured" />
+<span id="inference-compute-and-platform-usage" />
+<span id="when-platform-charges-apply" />
+<span id="warp-terminal-and-local-agents" />
+<span id="warp-factories" />
+<span id="doesnt-incur-platform-charges" />
+<span id="tracking-platform-usage" />
 <span id="how-platform-credits-are-measured" />
-
-## How platform usage is measured
-
-An *agent hour* (AH) is one hour of billable agent activity. The rate depends on the product and plan billed for the run. Compare current agent-hour rates on [Warp pricing](https://www.warp.dev/pricing). The Start and Scale cards show the rates for Warp Factories. Do not assume the same rate applies to every self-serve plan.
-
-Partial hours are billed proportionally. For example, at an illustrative rate of $3 per AH, 30 billable minutes cost $1.50. Enterprise rates and credit-billed accounts follow your contract.
-
-Agent hours are not the same as a run's elapsed time. Queued time, provisioning before the agent starts, idle time between turns, and time blocked waiting for human input are excluded. Waiting for a model response during active execution is different from waiting for a person.
-
-Billable activity depends on the [harness](/factories/harnesses/):
-
-* **Warp Agent** - After initial setup, time spent generating responses. Command and tool execution time, such as a five-minute test suite, isn't billable as platform usage.
-* **Third-party harnesses** - Active runtime, including command execution and time spent waiting on the model provider.
-
-Billable time stops when the agent finishes, fails, or is cancelled.
-
 <span id="the-three-credit-buckets" />
-
-## Inference, compute, and platform usage
-
-These are cost components, not independent allowances. A run can incur more than one:
-
-* **Inference** - Model calls billed through Warp. Your own provider bills customer-supplied inference separately.
-* **Compute** - The sandbox on Warp-hosted compute. Local or self-hosted compute does not incur this charge.
-* **Platform** - Billable agent time for the runs listed below.
-
-For example, a cloud run with Warp-provided inference on Warp-hosted compute incurs all three components. See [usage and billing](/support-and-community/plans-and-billing/credits/) for how they draw from your balance.
-
 <span id="when-platform-credits-apply" />
 <span id="uses-platform-credits" />
-
-## When platform charges apply
-
-Whether a run incurs platform charges depends on where it runs and who pays for inference.
-
-### Warp Terminal and local agents
-
-| Plan for Warp Terminal and local agents | Local platform charges |
-| --- | --- |
-| Free, Build, or Max | None, whether inference is supplied by Warp or by you |
-| Business or Enterprise | Billable agent time when using customer-supplied inference, including connected ChatGPT subscriptions; no separate platform charge for Warp-provided inference |
-
-### Warp Factories
-
-Factory runs incur platform charges for billable agent time on Start, Scale, and Enterprise plans for Warp Factories, regardless of harness, inference provider, or compute host. A local run billed under a team's Scale plan for Warp Factories also incurs platform charges when it uses customer-supplied inference. Enterprise rates and exceptions follow your contract.
-
-Self-hosted workers avoid Warp-hosted compute charges, not platform charges.
-
 <span id="doesnt-use-platform-credits" />
-
-### Doesn't incur platform charges
-
-* **Local runs with Warp-provided inference** - Inference is charged without a separate platform charge.
-* **Regular terminal usage** - Shell commands and non-AI terminal features don't consume agent usage.
-* **Third-party agent CLIs run directly** - Running `claude`, `codex`, or another CLI yourself, outside a Warp-managed run, doesn't incur Warp platform charges.
-
 <span id="where-platform-credits-appear" />
 
-## Tracking platform usage
-
-In the Warp app, open **Settings** > **Billing and usage** to check account usage. Team admins can review the usage breakdown in the [Warp Admin Panel](https://app.warp.dev/admin/) under **Billing**.
-
-Detailed turn, conversation, and factory summaries show platform cost when available. These cost summaries are not agent-hour counters, and a run's displayed duration is not a substitute for billable agent hours.
-
-Factory platform charges draw from [shared team or workspace funding](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs), not a member's personal included allowance. For other runs, see [included and purchased usage](/support-and-community/plans-and-billing/credits/#included-and-purchased-usage) for allocation and spending order.
+<BillingNavigation page="support-and-community/plans-and-billing/platform-credits" />
 
 ## Related pages
 
-* [Usage and billing](/support-and-community/plans-and-billing/credits/) - How inference, compute, and platform costs are calculated
-* [Purchasing additional usage](/support-and-community/plans-and-billing/add-on-credits/) - Buy usage or enable auto-reload
-* [Bring Your Own API Key](/agents/inference/bring-your-own-api-key/) - Connect your own model provider keys
-* [Connecting a ChatGPT subscription](/agents/inference/chatgpt-subscription/) - Use eligible OpenAI models through your ChatGPT plan
-* [Custom inference endpoint](/agents/inference/custom-inference-endpoint/) - Route Warp through any OpenAI-compatible endpoint
-* [Plans, pricing, and refunds](/support-and-community/plans-and-billing/plans-pricing-refunds/) - Compare plans and refund policies
+* [Usage and billing](/support-and-community/plans-and-billing/credits/)
+* [Plans and funding](/support-and-community/plans-and-billing/plans-pricing-refunds/)
+* [Purchasing usage and controlling spending](/support-and-community/plans-and-billing/add-on-credits/)
+* [Managing billing](/support-and-community/plans-and-billing/pricing-faqs/)

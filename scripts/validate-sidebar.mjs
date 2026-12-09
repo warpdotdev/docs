@@ -28,7 +28,7 @@ for (const route of entries) {
 		// The Scalar API reference has its own shell, not a Starlight sidebar.
 		if (path === 'api') continue;
 		if (!listedRoutes.has(path)) {
-			listedRoutes.set(path, path === billingRoute ? '/support-and-community/' : topic);
+			listedRoutes.set(path, path.startsWith('support-and-community/plans-and-billing/') ? '/support-and-community/' : topic);
 		}
 	}
 	for (const group of sidebar.querySelectorAll('details')) {
@@ -58,12 +58,7 @@ const factories = documentAt('factories');
 for (const route of ['', 'agents', 'factories', 'platform/overview']) {
 	const links = documentAt(route).querySelectorAll(
 		`.sidebar-pane a[href^="/${billingRoute}/"]`);
-	assert.equal(links.length, route === '' ? 1 : 0, `unexpected billing shortcut count: /${route}`);
-	if (route === '') {
-		assert.equal(links[0].textContent.trim(), 'Usage and billing', 'unclear Terminal billing shortcut');
-		assert.equal(links[0].getAttribute('href'), `/${billingRoute}/#_top`,
-			'Terminal billing shortcut must open the page title, not a content section');
-	}
+	assert.equal(links.length, 0, `unexpected shared overview shortcut: /${route}`);
 }
 for (const route of ['agents/inference/model-choice', 'agents/cli/models-and-usage',
 	'factories/managing-plans-and-billing', 'factories/infrastructure',
@@ -75,10 +70,10 @@ for (const route of ['agents/inference/model-choice', 'agents/cli/models-and-usa
 }
 assert.ok(documentAt('platform/overview').querySelector(
 	'.sidebar-pane a[href="/platform/team-access-billing-and-identity/"]'),
-	'standalone access and billing must retain its existing entry point');
+	'standalone access and identity must retain its existing entry point');
 const billing = documentAt(billingRoute);
 assert.equal(billing.querySelector('h1')?.id, '_top',
-	'Terminal billing shortcut must target the page title');
+	'billing must retain its page-title anchor');
 assert.equal(billing.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'),
 	'/support-and-community/', 'shared billing must keep Support ownership');
 assert.equal(billing.querySelector(`.sidebar-pane a[href="/${billingRoute}/"]`)?.getAttribute('aria-current'),
@@ -108,9 +103,17 @@ for (const fragment of ['#how-usage-is-calculated', '#hosted-compute-rates', '#c
 	assert.ok(chargeTable.querySelector(`a[href="${fragment}"]`), `missing charge detail: ${fragment}`);
 }
 assert.ok(chargeTable.querySelector(
-	'a[href="/support-and-community/plans-and-billing/platform-credits/"]'), 'missing platform detail');
-assert.equal(factories.querySelector('.sidebar-pane a[href="/factories/managing-plans-and-billing/"]')
+	'a[href="#platform-usage"]'), 'missing consolidated platform detail');
+assert.equal(factories.querySelector('.sidebar-pane a[href="/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-factories-plans"]')
 	?.textContent.trim(), 'Plans and billing', 'factory account management must remain discoverable');
+const supportBilling = [...documentAt('support-and-community').querySelectorAll('.sidebar-pane details')]
+	.find(group => group.querySelector(':scope > summary')?.textContent.trim() === 'Plans & billing');
+assert.deepEqual([...supportBilling.querySelectorAll('a[href]')].map(link => link.getAttribute('href')), [
+	'/support-and-community/plans-and-billing/credits/',
+	'/support-and-community/plans-and-billing/plans-pricing-refunds/',
+	'/support-and-community/plans-and-billing/add-on-credits/',
+	'/support-and-community/plans-and-billing/pricing-faqs/',
+], 'Support must expose exactly four canonical task-based billing pages');
 function groupNamed(document, label) {
 	return [...document.querySelectorAll('.sidebar-pane details')]
 		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === label);

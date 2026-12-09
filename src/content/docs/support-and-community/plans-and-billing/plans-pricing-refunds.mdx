@@ -1,134 +1,129 @@
 ---
-title: Plans, pricing, and refunds
+title: Plans and funding
+topic: support
 description: >-
-  Compare Warp Agent and Warp Factories plans, understand usage funding,
-  and review refund policies.
-sidebar:
-  label: "Plans, pricing, and refunds"
+  Choose Warp Agent or Warp Factories plans, check allowances and resets, and identify which personal, team, or Enterprise balance funds a run.
 ---
 import { VARS } from '@data/vars';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import BillingNavigation from '@components/BillingNavigation.astro';
 
-Warp Agent plans cover agent usage and features in {VARS.WARP_TERMINAL} and the {VARS.WARP_CLI}, with plan-specific access to standalone cloud runs. Warp Factories plans cover your team's factory workflows. For the latest plans and offerings, see [Warp pricing](https://www.warp.dev/pricing).
+Warp Agent plans and Warp Factories plans are separate. Choose the family for your work, then check which balance can fund it. For charge calculations rather than funding rules, see [Usage and billing](/support-and-community/plans-and-billing/credits/).
 
-<span id="warp-plans-and-pricing" />
+## Plans and allowances
 
-<span id="warp-terminal-and-agent-plans" />
-
-<span id="warp-terminal-plans" />
-
-## Warp Agent plans
-
-Choose a plan for agent work in the app or CLI. Check [cloud run access and billing](/platform/team-access-billing-and-identity/) separately for standalone workflows:
-
-| Plan | Choose it when |
-| --- | --- |
-| Free | You want terminal features without a subscription. Add usage or bring your own inference for agent work. |
-| Build | You want a monthly included usage allowance, with additional purchases when needed. |
-| Max | You need a larger included allowance for heavier agent usage. |
-| Business | Your team needs per-seat billing, admin-configurable data controls, and SAML SSO. |
-| Enterprise | Your organization needs custom allowances, managed cloud-provider inference, or contract-specific administration and support. |
-
-See [Warp pricing](https://www.warp.dev/pricing) for current prices, allowances, and seat limits.
-
-### Existing Warp plans
-
-Existing subscriptions on the Build, Max, and Business plans retain their plan-specific per-seat allowances. Check **Settings** > **Billing and usage** in the Warp app for your account's allowance. Existing Enterprise contracts retain their agreed pools and terms.
-
-## Warp Factories plans
-
-Choose a factory plan for your team's automated workflows:
-
-* **Start** - For small teams getting started with Warp-hosted factory setup. Start is usage-based, without a monthly shared allowance.
-* **Scale** - For teams that need a monthly team subscription with shared included usage, agents such as [Claude Code or Codex](/factories/harnesses/), or a factory-definition repository they own.
-* **Enterprise** - For organizations that need custom usage terms, advanced administration, or [customer-hosted infrastructure](/factories/self-hosting/). Your contract sets funding and billing terms.
-
-Hosting your factory definition in your own repository does not move execution or run data to your infrastructure. Enterprise teams configure self-hosted workers and [agent data storage](/factories/self-hosting/data-storage/) separately.
-
-Start with the [Warp Factories quickstart](/factories/quickstart/). For Scale setup, see [SAML SSO](/enterprise/security-and-compliance/sso/) and [team-managed keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/). Third-party harnesses use separate [harness authentication](/factories/harnesses/authentication/).
-
-### Funding factory runs
-
-Factory runs use shared team or workspace usage, including runs started by automations. A member's included personal allowance does not fund factory runs.
-
-On the Scale plan for Warp Factories, the shared included allowance covers eligible Warp-provided inference, Warp-hosted compute, and platform usage. After it runs out, runs draw from eligible purchased team or workspace usage. If no usable balance or contracted pay-as-you-go funding remains, runs can be blocked with an [insufficient credits error](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/).
-
-In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open **Settings** > **Billing and usage** to check your shared balance. [Add usage](/support-and-community/plans-and-billing/add-on-credits/#warp-factories) only if that balance does not cover the work. Enterprise funding follows your contract.
-
-Your provider bills customer-supplied inference separately. That does not
-remove Warp's
-[platform charges](/support-and-community/plans-and-billing/platform-credits/)
-or charges for
-[Warp-hosted compute](/support-and-community/plans-and-billing/credits/#compute-usage).
-Consumer AI subscriptions are not factory funding; see
-[inference for factory workers](/factories/managing-plans-and-billing/#inference-for-factory-workers).
-
-### Upgrading to Scale
-
-Follow [upgrading your factory plan](/factories/managing-plans-and-billing/#upgrading-your-factory-plan) in the {VARS.FACTORY_WEB_APP}. An admin completes checkout or confirms the subscription update. For an existing Enterprise contract, contact your account team instead.
-
-## Your included allowance
-
-<span id="warp-terminal-and-local-agents" />
-
-<span id="warp-terminal" />
+<Tabs syncKey="billing-product">
+<TabItem label="Warp Agent">
 
 ### Warp Agent plans
 
-In the Warp app, open **Settings** > **Billing and usage** for your personal allowance and reset date. Existing seats can have a different allowance from new subscriptions, so use the amount shown for your account.
+Warp Agent plans cover agent work in the Warp app and the {VARS.WARP_CLI}, with plan-specific access to standalone cloud runs.
 
-### Warp Factories
+| Plan | Choose it when |
+| --- | --- |
+| Free | You want pay-as-you-go agent work or your own inference without a subscription. |
+| Build | You want a monthly included usage allowance. |
+| Max | You need a larger allowance for heavier usage. |
+| Business | Your team needs per-seat billing, admin-configurable data controls, and SAML SSO. |
+| Enterprise | Your organization needs custom allowances, managed cloud-provider inference, or contract-specific administration and support. |
 
-In the {VARS.FACTORY_WEB_APP}, open **Settings** > **Billing and usage** for shared balances and the reset date. A personal allowance shown there cannot fund factory runs.
+See [Warp Agent pricing](https://www.warp.dev/pricing?product=warp) for current prices, allowances, and seat limits. The Free plan uses pay-as-you-go Warp-provided inference; check your account for any included allowance. Without a usable allowance, purchased usage, or your own inference, conversations cannot use Warp-provided models, including conversations started from prompt suggestions.
 
-### Resets and billing units
+### Warp Agent allowances
 
-Included usage resets monthly, even when you pay for your subscription annually. Unused included usage does not roll over. Purchased usage is separate: it rolls over until its original 12-month expiration.
+Build, Max, and Business include usage for each seat. After a member's allowance runs out, eligible runs draw from purchased usage. On Free, you can [purchase usage](/support-and-community/plans-and-billing/add-on-credits/#buying-usage) or [bring your own inference](https://docs.warp.dev/agents/inference/bring-your-own-api-key/) without subscribing. Personal BYOK has [organization-size requirements](https://docs.warp.dev/agents/inference/bring-your-own-api-key/).
 
-If **Billing and usage** shows your allowance and balance in dollars, those amounts are your usage balance. Enterprise contracts that use credits retain their contracted pools, rates, and terms; a dollar cost display does not change those terms. See [Enterprise billing](/enterprise/support-and-resources/billing/).
+### Member billing
 
-## Existing purchased balances
+Paid per-seat subscriptions include all active members, including you. Adding a member adds a prorated seat charge. Monthly subscriptions bill the remaining days in the month; annual subscriptions bill the remaining time in the year. A member leaving mid-cycle produces a credit for unused time on the next invoice.
 
-If Warp converts an existing self-serve purchased credit pack to dollar usage, it keeps its face value or equivalent inference value, whichever is higher.
+All members on one Warp Agent team subscription have the same plan. Sharing an email domain does not create a paid team subscription. [Create a team](/knowledge-and-collaboration/teams/) when you want shared resources, and check membership costs before inviting colleagues.
 
-A converted, partially used pack retains the remaining proportion of that value and its original expiration. Check the balance shown in Billing and usage rather than applying a single exchange rate to every credit pack.
+### Existing Warp plans
 
-## Warp’s refund policies
+Existing Build, Max, and Business subscriptions can have different per-seat allowances from new subscriptions. Use the amount shown in [Billing and usage](/support-and-community/plans-and-billing/credits/#checking-your-balance), not the current price card, for your account's allowance.
 
-Review the details of our refund policies below. To request a refund, email [**billing@warp.dev**](mailto:billing@warp.dev) with information about your situation — the more context you provide, the faster we can resolve your request.
+</TabItem>
+<TabItem label="Warp Factories">
 
-:::caution
-To request a refund or credit for a product defect, we require your [Conversation ID](/support-and-community/troubleshooting-and-support/sending-us-feedback/#gathering-ai-conversation-id) and [logs](/support-and-community/troubleshooting-and-support/sending-us-feedback/#gathering-warp-logs). You must have **Help improve Warp** enabled, so we can identify the issue before issuing any refund or credit. Learn how to enable it in [Crash reports and telemetry](/support-and-community/privacy-and-security/privacy/#how-to-disable-telemetry-and-crash-reporting).
-:::
+### Warp Factories plans
 
-### Subscription refund policy
+* **Start** - Usage-based factory work with Warp-hosted definitions and the Warp Agent harness, without a subscription or shared monthly allowance.
+* **Scale** - A team subscription with shared monthly usage, a definition repository you own, third-party harnesses, multi-admin controls, SAML SSO, and team-managed inference.
+* **Enterprise** - Custom usage terms, advanced administration, or customer-hosted execution.
 
-**Monthly plans**
+See [Warp Factories pricing](https://www.warp.dev/pricing) for current prices, allowances, seats, and features. A factory-definition repository in your account does not move execution or run data to your infrastructure. Enterprise teams configure [self-hosted workers](/factories/self-hosting/) and [agent data storage](/factories/self-hosting/data-storage/) separately.
 
-If you signed up for a monthly Warp subscription by mistake, we can issue a full refund if you cancel or downgrade within 24 hours of being charged and no usage has been consumed during that billing cycle.
+### Funding factory runs
 
-After 24 hours, or if usage has been consumed, we will cancel your subscription so that no future charges occur, and you can continue to use your plan through the end of the current billing cycle.
+Factory runs, including automations, use shared team or workspace funding. A member's included personal allowance cannot fund them.
 
-**Annual plans**
+Scale's shared monthly allowance covers eligible Warp-provided inference, Warp-hosted compute, and platform usage. After it runs out, runs draw from eligible shared purchased usage. Start uses purchased usage without a subscription. If no usable balance or contracted pay-as-you-go funding remains, runs can be blocked with an [insufficient usage error](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/).
 
-If you signed up for an annual Warp subscription by mistake, we can issue a full refund if you cancel or downgrade within 15 days of being charged and no usage has been consumed during that billing period.
+Your provider bills customer-supplied inference separately. Applicable [compute and platform charges](/support-and-community/plans-and-billing/credits/#what-youre-charged-for) remain. Consumer AI subscriptions do not fund factory workers; see [factory inference](/support-and-community/plans-and-billing/credits/#factory-inference).
 
-After 15 days, we will refund you for the remaining full months on your subscription, excluding the first month.
+To review the balance, follow [Checking your balance](/support-and-community/plans-and-billing/credits/#checking-your-balance). [Add usage](/support-and-community/plans-and-billing/add-on-credits/#buying-usage) only if the available balance cannot cover the work. For upgrades, follow [Upgrading your factory plan](/support-and-community/plans-and-billing/pricing-faqs/#upgrading-your-factory-plan).
 
+</TabItem>
+</Tabs>
+
+## Included and purchased usage
+
+Included usage is your plan's allowance. Purchased usage is additional usage bought separately. Included allowances reset monthly, including on annual subscriptions, and do not roll over. Purchased usage rolls over across billing cycles and expires 12 months after purchase.
+
+New purchases enter a shared team balance. When shared team purchases and a member's individual purchased balance can both fund a run, Warp uses the shared balance first. An allowance reserved for cloud runs can be used before the general balance. See [purchases and spending controls](/support-and-community/plans-and-billing/add-on-credits/) before starting unattended work.
+
+## Funding standalone cloud runs
+
+Standalone cloud billing follows the trigger and the user or cloud agent the run acts as:
+
+* **Runs acting as a user** - Use that user's eligible included and purchased usage on the team.
+* **Agent API key runs** - Use eligible shared team usage, not the team owner's personal included allowance. Cloud agents do not receive a separate per-seat allowance.
+* **User-created schedules** - Use the creator's eligible usage by default. A schedule configured to run as a cloud agent uses shared team usage instead.
+
+Check the [configured execution identity](https://docs.warp.dev/platform/team-access-billing-and-identity/) for integration-triggered runs rather than assuming the requester is always billed. Standalone GitHub integration mentions are attributed to the teammate who wrote the mention, and that teammate's team is billed.
+
+If no usable balance remains, follow the [insufficient usage recovery steps](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/) for the billed account. Repeated unattended runs can trigger purchases subject to the team's [purchase limit](/support-and-community/plans-and-billing/add-on-credits/#configuring-a-monthly-spend-limit).
+
+## Enterprise funding
+
+Your contract sets allowance sizes, rates, allocation rules, and any pay-as-you-go funding. Local and cloud usage draw from the shared Enterprise pool according to those terms. Agent API key runs use shared team usage; user-created schedules act as their creator by default or use shared funding when configured to run as a cloud agent.
+
+Credit-billed contracts retain their agreed pools, rates, and terms. A dollar amount in a usage report does not change them. Contact your account manager for contract questions or see [Enterprise spending controls](/support-and-community/plans-and-billing/add-on-credits/#enterprise-spending-controls) for consumption limits.
+
+## Existing teams and balances
+
+The May 2026 seat caps govern adding members, not removing existing access. Teams already above a cap retain existing seats but cannot add or backfill members until below the cap or on a plan with more capacity.
+
+Purchases made from May 21 through August 2026 were member-specific. Remaining balances from that period stay assigned to the purchasing member; new purchases are team-shared. The shared-before-individual spending order above applies when both can fund the work.
+
+If Warp converts an existing self-serve credit pack to dollar usage, it retains the higher of its face value or equivalent inference value. A partially used pack keeps the remaining proportion and its original expiration. Check the displayed balance rather than applying one exchange rate to every pack.
+
+## Discounts
+
+Warp does not currently offer student or non-profit discounts or program credits. The Free plan is available to developers at any company size. Warp's open-source client can also be built and used directly; see [Contributing to Warp](/support-and-community/community/contributing/).
+
+
+<span id="upgrading-to-scale" />
+<span id="your-included-allowance" />
+<span id="warp-agent-plans-1" />
+<span id="warp-factories" />
+<span id="resets-and-billing-units" />
+<span id="existing-purchased-balances" />
+<span id="warps-refund-policies" />
+<span id="subscription-refund-policy" />
+<span id="purchased-usage-refund-policy" />
+<span id="warp-plans-and-pricing" />
+<span id="warp-terminal-and-agent-plans" />
+<span id="warp-terminal-plans" />
+<span id="warp-terminal-and-local-agents" />
+<span id="warp-terminal" />
 <span id="add-on-credits-refund-policy" />
 
-### Purchased usage refund policy
-
-* **Unused purchases** - If you bought [additional usage](/support-and-community/plans-and-billing/add-on-credits/) by mistake, you can receive a refund as long as none of that purchase has been used. Warp cannot refund a purchase after any of its usage has been consumed. Purchased usage remains available for up to 12 months, including after cancelling a subscription.
-* **Unexpected payment method** - Purchases charge the team's saved payment method, and any active team member can make one. See [which card is charged](/support-and-community/plans-and-billing/pricing-faqs/#which-card-is-charged-when-a-team-member-buys-add-on-credits) before requesting a refund.
-
-:::caution
-Warp does not offer a formal guaranteed uptime Service Level Agreement (SLA). Live incidents can be monitored on our [**Status Page**](https://status.warp.dev/), and open issues are tracked on our [**GitHub Issues**](https://github.com/warpdotdev/Warp/issues).
-:::
+<BillingNavigation page="support-and-community/plans-and-billing/plans-pricing-refunds" />
 
 ## Related pages
 
-* [Usage and billing](/support-and-community/plans-and-billing/credits/) - Inference, compute, and platform charges
-* [Purchasing additional usage](/support-and-community/plans-and-billing/add-on-credits/) - Purchases and auto-reload
-* [Enterprise billing](/enterprise/support-and-resources/billing/) - Contract pools and spending controls
-* [Pricing FAQs](/support-and-community/plans-and-billing/pricing-faqs/) - Subscription changes and billing management
-* [Contact support](/support-and-community/#contact-support) - Billing and technical support contacts
+* [Usage and billing](/support-and-community/plans-and-billing/credits/) - Understand charges and inspect usage
+* [Purchasing usage and controlling spending](/support-and-community/plans-and-billing/add-on-credits/) - Add usage and configure purchase or consumption limits
+* [Managing billing](/support-and-community/plans-and-billing/pricing-faqs/) - Manage invoices, payment details, subscriptions, and refunds

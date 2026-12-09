@@ -9,7 +9,7 @@ import { VARS } from '@data/vars';
 
 The `insufficient_credits` error means the balance that would pay for the run cannot cover it. Adding usage to a different account or to a personal allowance won't fix a factory's shared balance. The error code is the same whether the account uses dollars or credits.
 
-Factory runs use [shared team or workspace funding](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs), not a member's included personal allowance. For standalone cloud runs, check the balance for the user or agent the run acts as. See [cloud run billing](/platform/team-access-billing-and-identity/#billing-for-cloud-agent-runs) for schedules, agent API key runs, and Enterprise terms.
+Factory runs use [shared team or workspace funding](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs), not a member's included personal allowance. For standalone cloud runs, check the balance for the user or agent the run acts as. See [cloud run billing](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs) for schedules, agent API key runs, and Enterprise terms.
 
 ---
 
@@ -28,7 +28,7 @@ This error is returned when:
 * The billed user's or team's eligible balance is too low to start the run.
 * Auto-reload is off or cannot replenish the balance, such as when a purchase is blocked by the team's limit.
 
-See [Purchasing additional usage](/support-and-community/plans-and-billing/add-on-credits/) for purchases, auto-reload, and spend limits.
+See [Purchasing usage and controlling spending](/support-and-community/plans-and-billing/add-on-credits/) for purchases, auto-reload, and spend limits.
 
 ---
 
@@ -51,13 +51,13 @@ See [Purchasing additional usage](/support-and-community/plans-and-billing/add-o
 ### Factory runs
 
 1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, confirm the team that owns the factory. Open **Settings** > **Billing and usage** and check its shared team or workspace balance.
-2. [Add shared usage](/support-and-community/plans-and-billing/add-on-credits/#warp-factories), ask an admin to review auto-reload and the spend limit, or wait for the shared included allowance to reset. A personal allowance reset does not fund factory runs.
+2. [Add shared usage](/support-and-community/plans-and-billing/add-on-credits/#purchases-for-warp-factories), ask an admin to review auto-reload and the spend limit, or wait for the shared included allowance to reset. A personal allowance reset does not fund factory runs.
 3. Start the operation again after shared funding is available. The failed run is not retried automatically.
 
 ### Standalone cloud runs
 
-1. In the Warp app, open **Settings** > **Billing and usage** for the user or team billed for the run. Check [cloud run billing](/platform/team-access-billing-and-identity/#billing-for-cloud-agent-runs) if you aren't sure which balance applies.
-2. [Purchase usage](/support-and-community/plans-and-billing/add-on-credits/#warp-terminal-and-local-agents), ask an admin to review auto-reload and the spend limit, or wait for the billed account's applicable included allowance to reset.
+1. In the Warp app, open **Settings** > **Billing and usage** for the user or team billed for the run. Check [cloud run billing](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs) if you aren't sure which balance applies.
+2. [Purchase usage](/support-and-community/plans-and-billing/add-on-credits/#purchases-for-warp-agent-plans), ask an admin to review auto-reload and the spend limit, or wait for the billed account's applicable included allowance to reset.
 3. Start the operation again after funding is available.
 
 ---
@@ -66,7 +66,7 @@ See [Purchasing additional usage](/support-and-community/plans-and-billing/add-o
 
 ## Related pages
 
-* [Access, billing, and identity permissions](/platform/team-access-billing-and-identity/) - Billing attribution for user-triggered and automated runs
-* [Purchasing additional usage](/support-and-community/plans-and-billing/add-on-credits/) - Purchase usage and configure auto-reload
-* [Platform usage](/support-and-community/plans-and-billing/platform-credits/) - Agent-hour charges for cloud runs
+* [Access and identity permissions](/platform/team-access-billing-and-identity/) - Billing attribution for user-triggered and automated runs
+* [Purchasing usage and controlling spending](/support-and-community/plans-and-billing/add-on-credits/) - Purchase usage and configure auto-reload
+* [Platform usage](/support-and-community/plans-and-billing/credits/#platform-usage) - Agent-hour charges for cloud runs
 * [Cloud agents overview](/platform/) - Billing and plan requirements for cloud agents

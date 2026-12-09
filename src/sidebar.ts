@@ -50,7 +50,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 						},
 						{ slug: 'getting-started/supported-shells', label: 'Supported shells' },
 						{ slug: 'getting-started/keyboard-shortcuts', label: 'Keyboard shortcuts' },
-						{ label: 'Usage and billing', link: '/support-and-community/plans-and-billing/credits/#_top' },
 					],
 				},
 				{
@@ -605,7 +604,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					label: 'Plans & support',
 					items: [
 						{ slug: 'factories/teams-and-admin-controls', label: 'Teams' },
-						{ slug: 'factories/managing-plans-and-billing', label: 'Plans and billing' },
+						{ label: 'Plans and billing', link: '/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-factories-plans' },
 						{ slug: 'platform/transitioning-from-oz', label: 'Transitioning from Oz' },
 						{ slug: 'factories/troubleshooting', label: 'Troubleshooting' },
 					],
@@ -733,7 +732,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							],
 						},
 						{ label: 'API & SDKs', link: '/factories/developer-tools/' },
-						{ slug: 'platform/team-access-billing-and-identity', label: 'Cloud run access and billing' },
+						{ slug: 'platform/team-access-billing-and-identity', label: 'Cloud run access and identity' },
 						{ slug: 'platform/faqs', label: 'Cloud agent FAQs' },
 						{ slug: 'platform/unmanaged-execution', label: 'Unmanaged execution' },
 					],
@@ -829,12 +828,10 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 				{
 					label: 'Plans & billing',
 					items: [
-						{ slug: 'support-and-community/plans-and-billing', label: 'Overview' },
 						'support-and-community/plans-and-billing/credits',
-						{ slug: 'support-and-community/plans-and-billing/plans-pricing-refunds', label: 'Plans, pricing, and refunds' },
-						'support-and-community/plans-and-billing/add-on-credits',
-						{ slug: 'support-and-community/plans-and-billing/platform-credits', label: 'Platform usage' },
-						'support-and-community/plans-and-billing/pricing-faqs',
+						{ slug: 'support-and-community/plans-and-billing/plans-pricing-refunds', label: 'Plans and funding' },
+						{ slug: 'support-and-community/plans-and-billing/add-on-credits', label: 'Purchases and spending' },
+						{ slug: 'support-and-community/plans-and-billing/pricing-faqs', label: 'Managing billing' },
 					],
 				},
 				{
@@ -907,7 +904,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 				{
 					label: 'Support & resources',
 					items: [
-						'enterprise/support-and-resources/billing',
+						{ label: 'Billing', link: '/support-and-community/plans-and-billing/pricing-faqs/#enterprise-billing' },
 						{ slug: 'enterprise/support-and-resources/troubleshooting-login', label: 'Troubleshooting login' },
 						{ slug: 'enterprise/support-and-resources/feedback-and-feature-requests', label: 'Feedback and feature requests' },
 						{ slug: 'enterprise/getting-started/faq', label: 'FAQ' },

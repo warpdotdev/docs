@@ -1,12 +1,13 @@
 ---
-title: Access, billing, and identity permissions
+title: Access and identity permissions
 description: >-
-  Manage cloud agent access, usage billing, and identity permissions for
-  individuals and teams across integrations.
+  Manage standalone cloud agent access, integration account linking, execution
+  identity, and repository permissions for individuals and teams.
 sidebar:
-  label: "Cloud run access and billing"
+  label: "Cloud run access and identity"
 ---
 import { VARS } from '@data/vars';
+import BillingNavigation from '@components/BillingNavigation.astro';
 
 Cloud agent access depends on your plan and team membership. Billing follows the user or team responsible for the run.
 
@@ -35,12 +36,7 @@ Cloud agents can be used in two ways:
 
 ## Usage requirements
 
-Cloud runs on Warp-hosted compute need eligible usage for compute and, when using Warp-provided models, inference.
-
-* **Self-serve plans** - Use remaining included usage or an eligible purchased balance.
-* **Enterprise** - Usage requirements follow your service agreement.
-
-Check the balance for the [user or agent billed for the run](#billing-for-cloud-agent-runs). Spending limits and billing restrictions can block a run even when a balance remains.
+Cloud runs need available usage for the user or team billed for the work. See [Plans and funding](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs) to identify that balance. Spending limits and billing restrictions can block a run even when a balance remains.
 
 ## Individual access
 
@@ -83,16 +79,16 @@ When someone triggers a cloud agent for the first time, Warp may prompt them to 
 
 #### Requirements for integrations
 
-Integrations start [cloud runs](/platform/). [Platform usage](/support-and-community/plans-and-billing/platform-credits/) applies to billable agent time; Warp-hosted compute and Warp-provided inference add their respective charges. Enterprise terms follow your contract.
+Integrations start [cloud runs](/platform/). For the charge breakdown, see [Usage and billing](/support-and-community/plans-and-billing/credits/).
 
 Your team must meet the following requirements to run integrations:
 
 * You must be on a **Build, Max, or Business** plan with [usage purchases](/support-and-community/plans-and-billing/add-on-credits/) enabled, or an eligible **Enterprise** plan.
 * The billed user or team must meet the [usage requirements](#usage-requirements).
 
-See [billing for cloud agent runs](#billing-for-cloud-agent-runs) for run attribution and what happens when usage runs out.
+See [billing for cloud agent runs](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs) for run attribution and what happens when usage runs out.
 
-If you're on an Enterprise plan, please reach out to [contact sales](https://www.warp.dev/contact-sales) with any billing questions related to integrations.
+For Enterprise payment or contract questions, follow [Enterprise billing management](/support-and-community/plans-and-billing/pricing-faqs/#enterprise-billing).
 
 ### Identity mapping
 
@@ -210,22 +206,9 @@ Runs triggered by an `@warp-agent` mention through the [GitHub integration](/pla
 
 ---
 
-<span id="additional-notes-how-cloud-agents-use-credits" />
-<span id="how-credit-usage-works" />
+## Billing
 
-## Billing for cloud agent runs
-
-Cloud agent runs consume usage dollars or credits, depending on your plan. They also incur [platform usage](/support-and-community/plans-and-billing/platform-credits/) for billable agent time, plus charges for Warp-hosted compute and Warp-provided inference.
-
-For factory runs, use the [shared funding requirements](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs). On self-serve team plans, standalone cloud-run billing follows the trigger:
-
-* **Runs acting as you** - Use your eligible included and purchased usage on the team. See [team purchase balances](/support-and-community/plans-and-billing/add-on-credits/#tracking-purchases-and-team-usage) for shared and member-specific balances.
-* **Agent API key runs** - Use eligible shared team usage, not the team owner's personal included allowance. Cloud agents don't receive a separate per-seat allowance.
-* **User-created schedules** - Use the creator's eligible usage by default. If configured to run as a cloud agent, the schedule uses shared team usage instead.
-
-Enterprise availability and billing follow your contract. Dedicated cloud allowances can be used before general-purpose balances. If no usable balance remains, a run can fail with an [insufficient credits](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/) error. Repeated unattended runs can trigger purchases subject to the team's [spend controls](/support-and-community/plans-and-billing/add-on-credits/#configuring-a-monthly-spend-limit). Contact your account manager with questions about your team's cloud run billing.
-
-For automated workflows that write to repositories, configure [team GitHub authorization](#team-github-authorization), or use a [personal API key](/agents/cli/oz-cli/api-keys/) to act as an individual user.
+For charges, balances, and the user or team billed for each trigger, see [Plans and funding](https://docs.warp.dev/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs).
 
 #### Who configures triggers and workflows
 
@@ -236,7 +219,7 @@ All triggers and instructions used by cloud agents are defined and controlled by
 
 #### Staying aware of usage
 
-Review your triggers and available balance before relying on unattended runs. In the Warp app, open **Settings** > **Billing and usage** for usage and purchase controls.
+Before relying on unattended runs, review their triggers and [funding](https://docs.warp.dev/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs).
 
 ---
 
@@ -252,8 +235,14 @@ If a cloud agent or integration run fails with an error code, use the error refe
 
 <span id="related-resources" />
 
+<span id="additional-notes-how-cloud-agents-use-credits" />
+<span id="how-credit-usage-works" />
+<span id="billing-for-cloud-agent-runs" />
+
+<BillingNavigation page="platform/team-access-billing-and-identity" />
+
 ## Related pages
 
-* [Purchasing additional usage](/support-and-community/plans-and-billing/add-on-credits/) - Shared balances, auto-reload, and purchase limits
-* [Platform usage](/support-and-community/plans-and-billing/platform-credits/) - Agent-hour billing for cloud runs
+* [Purchasing usage and controlling spending](/support-and-community/plans-and-billing/add-on-credits/) - Shared balances, auto-reload, and purchase limits
+* [Platform usage](/support-and-community/plans-and-billing/credits/#platform-usage) - Agent-hour billing for cloud runs
 * [Usage and billing](/support-and-community/plans-and-billing/credits/) - Charge components and billing units

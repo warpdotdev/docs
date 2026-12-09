@@ -1,110 +1,38 @@
 ---
-title: Enterprise billing
-sidebar:
-  label: "Billing"
-description: >-
-  Billing for Warp Enterprise: contract-specific usage pools, cloud agent
-  costs, spending controls, and BYOLLM billing.
+title: Enterprise billing documentation
+topic: support
+pagefind: false
+description: Find the shared Support billing pages for charges, plan funding, purchases, spending controls, and account management.
+head:
+  - tag: meta
+    attrs:
+      name: robots
+      content: noindex, follow
 ---
+import BillingNavigation from '@components/BillingNavigation.astro';
 
-Your Enterprise contract sets usage pools, rates, and billing terms. Contracts that bill in credits continue to do so; dollar amounts in usage reports do not change those terms. Contact your Warp account manager for your team's terms.
+Billing information is now organized by task in Support. Continue to [Enterprise billing management](/support-and-community/plans-and-billing/pricing-faqs/#enterprise-billing).
 
+<span id="usage-under-your-contract" />
+<span id="how-credits-work" />
+<span id="credit-allocation" />
+<span id="cloud-agent-billing" />
+<span id="how-credits-are-consumed" />
+<span id="byollm-billing" />
+<span id="managing-billing" />
+<span id="spending-controls" />
+<span id="monthly-spending-limits" />
+<span id="workspace-spending-limits" />
+<span id="monthly-spend-alerts" />
+<span id="credit-pool-depletion-alerts" />
 <span id="credits" />
-
-## Usage under your contract
-
-### How credits work
-
-Inference usage depends on the model and tokens processed, including prompt caching. Similar prompts can consume different amounts because their context and responses differ.
-
-See [usage and billing](/support-and-community/plans-and-billing/credits/) for charge components and cost reporting.
-
-### Credit allocation
-
-Enterprise contracts set shared usage pools and allocation rules for your organization.
-
-For self-serve Warp Terminal and local agents, Build, Max, and Business subscriptions allocate usage per seat. For Warp Factories, the separate Scale plan includes a shared team allowance. See [Plans, pricing, and refunds](/support-and-community/plans-and-billing/plans-pricing-refunds/) for each product's funding rules.
-
-:::note
-Credit allocations vary by contract. Contact your account manager for details on your team's specific allocation.
-:::
-
-## Cloud agent billing
-
-Cloud runs incur inference, Warp-hosted compute, and [platform charges](/support-and-community/plans-and-billing/platform-credits/) according to your contract. Platform usage measures billable active time, not the run's total duration. Self-hosted runs do not incur Warp-hosted compute charges, but platform charges still apply.
-
-### How credits are consumed
-
-Local and cloud usage draw from the shared Enterprise pool. Applicable charges depend on the inference source, hosting, and platform usage.
-
-Agent API key runs use shared team usage. User-created schedules run as their creator by default, or as a cloud agent when configured to do so. Enterprise funding follows your contract.
-
-For more details, see [Access, billing, and identity permissions](/platform/team-access-billing-and-identity/).
-
-## BYOLLM billing
-
-With [BYOLLM](/enterprise/enterprise-features/bring-your-own-llm/), your cloud provider bills inference directly rather than consuming Warp-provided inference usage. Applicable platform and Warp-hosted compute charges remain. External inference costs are not fully represented in Warp's usage totals.
-
-If a BYOLLM request falls back to Warp-provided inference, that request consumes usage at your contract's applicable rate.
-
-## Managing billing
-
-Your Warp account manager handles all billing for your Enterprise contract. Contact your account manager or dedicated Slack/Teams channel for:
-
-* Invoices and payment changes
-* Contract modifications
-* Credit allocation adjustments
-
-For urgent billing issues, email [billing@warp.dev](mailto:billing@warp.dev).
-
-### Spending controls
-
-Team admins can set spending limits for their team and its individual members. Workspace owners and admins can set those limits for any team in their workspace.
-
-Configure spending limits and alerts in the [Warp Admin Panel](https://app.warp.dev/admin/) under **Billing**. Permission to change limits does not establish permission to change payment details or modify a contract.
-
-#### Monthly spending limits
-
-Enterprise administrators can set monthly spending limits across the following four categories:
-
-* **Cloud spending limit** - Cap monthly spend on cloud agent usage.
-* **Local spending limit** - Cap monthly spend on local agent usage in the Warp app.
-* **Total spending limit** - Cap combined monthly spend across both cloud and local agents.
-* **Per-user spending limit** - Cap monthly spend for any individual user. Set a default that applies to all users, or configure limits on a per-user basis for predictable individual spend.
-
-Spending limits apply to usage charges, including pay-as-you-go usage.
-
-:::note
-These Enterprise limits cap usage, not purchases. Self-serve plans instead offer a [monthly spend limit](/support-and-community/plans-and-billing/add-on-credits/#configuring-a-monthly-spend-limit) for additional purchases and auto-reloads.
-:::
-
-To review usage by member, see the [Enterprise Analytics API](/enterprise/enterprise-features/analytics-api/).
-
-#### Workspace spending limits
-
-Workspace owners and admins can set monthly workspace-wide limits for total, local agent, and cloud agent spending, plus separate per-user limits for unassigned users. These controls also apply to workspaces with one team.
-
-Workspace, team, and individual limits are independent. The first applicable limit that is reached blocks further usage within its scope.
-
-{/* VERIFY: confirm what team admins see when a workspace limit blocks usage before documenting that notice */}
-
-#### Monthly spend alerts
-
-Warp sends alerts to administrators as team usage approaches each configured spending limit. Review the applicable cap with the team or workspace admin before usage is blocked. Purchasing more usage does not raise a consumption cap.
-
-#### Credit pool depletion alerts
-
-For enterprises with credit pools, administrators receive alerts as the team credit pool approaches full consumption. This gives you time to top up your credits or change your reload configuration before agent usage is interrupted for the entire team.
-
 <span id="related-resources" />
+
+<BillingNavigation page="enterprise/support-and-resources/billing" />
 
 ## Related pages
 
-* [Usage and billing](/support-and-community/plans-and-billing/credits/) - Charge components and cost reporting
-* [Purchasing additional usage](/support-and-community/plans-and-billing/add-on-credits/) - Self-serve purchases and auto-reload
-* [Platform usage](/support-and-community/plans-and-billing/platform-credits/) - Agent-hour billing and eligible runs
-* [Pricing FAQs](/support-and-community/plans-and-billing/pricing-faqs/) - Common billing questions
-* [Bring Your Own LLM](/enterprise/enterprise-features/bring-your-own-llm/) - BYOLLM billing and configuration
-* [Team-managed LLM API keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/) - Share provider keys and custom endpoints across the team; inference routes through your accounts
-* [Enterprise Analytics API](/enterprise/enterprise-features/analytics-api/) - Programmatic access to team usage and spend data
-* [Admin Panel](/enterprise/team-management/admin-panel/) - Configure spending limits and billing settings
+* [Usage and billing](/support-and-community/plans-and-billing/credits/)
+* [Plans and funding](/support-and-community/plans-and-billing/plans-pricing-refunds/)
+* [Purchasing usage and controlling spending](/support-and-community/plans-and-billing/add-on-credits/)
+* [Managing billing](/support-and-community/plans-and-billing/pricing-faqs/)
