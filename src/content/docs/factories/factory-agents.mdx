@@ -1,164 +1,99 @@
 ---
-title: Factory agents
+title: Factory Workers
 description: >-
-  Every factory has a team of default agents: a foreman that coordinates the
-  work, plus triage, spec, implement, and review agents.
+  Configure the workers that run stages in Factory Blueprints, including
+  their shared instructions, tools, models, and harnesses.
 sidebar:
-  label: "Factory agents"
+  label: "Factory Workers"
 ---
 
-:::note
-Warp Factories is in **Early Access** and available to a limited set of teams. [Request access](https://www.warp.dev/factories/request-access) to use it with your team.
-:::
+Factory Workers are agents configured to run work in your factory. [Factory Blueprints](/factories/blueprints/) assign stages to these agents; their worker definitions select models, harnesses, tools, and shared instructions. The foreman is the worker that coordinates the top-level workflow and communicates with you.
 
-Every factory has a **foreman**, the agent you talk to from the tool that sends the request, such as Slack or Linear. Four other default agents each cover one part of the software development lifecycle: triage scopes the request, spec writes the plan, implement writes the code, and review checks it. Together they take a work item from the moment it reaches your factory to a pull request ready for review.
+Keep each stage's procedure, required inputs, outputs, transitions, and gates in the blueprint. Put instructions that apply across stages in the worker definition.
 
-## The default agents
+<span id="the-default-agents" />
 
-Every factory gets a foreman, and you choose one to four other agents to go with it. These defaults are a starting point — you can [add custom agents and automations](#add-custom-agents-and-automations) for work they don't cover. The default agents' prompts, descriptions, and models are reproduced as files in [`00-warp-default-agents`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/00-warp-default-agents) in the [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples) repository.
+## The default workers
 
-| Agent | What it does | What it produces |
+A new factory starts with these workers. Reassign stages or [add custom workers](/factories/factory-agents/creating-custom-agents/) when work needs different resources or instructions.
+
+| Worker | What it does | What it produces |
 | --- | --- | --- |
-| Foreman | Coordinates the work and talks to the requester | Decisions, questions, status updates, and the final handoff |
-| Triage | Investigates the request and establishes scope | Evidence, issue context, complexity, and open questions |
-| Spec | Turns requirements into a concrete plan with validation criteria | Product and technical specs in a draft pull request |
-| Implement | Makes and validates the code change | Code, tests, validation results, and visual evidence |
-| Review | Independently checks the finished change | Findings and a recommendation |
+| Foreman | Coordinates the top-level workflow and talks to the requester | Questions, status updates, and the final handoff |
+| Lifecycle worker | Carries a change through triage, planning, implementation, and review in one conversation | The change, checks, review findings, and supporting evidence |
+| Researcher | Answers a bounded question without changing code | Findings and sources |
 
-These are responsibilities, not a fixed pipeline. A small, well-understood change can skip the Planning stage entirely, and review can send work back for another pass. By default, work that goes through Planning needs a human to approve the spec before the Building stage starts.
-
-For the complete lifecycle, see [how Warp Factories work](/factories/how-factories-work/).
+Triage, planning, implementation, and review are stage responsibilities, not a requirement to create a separate worker for each one. A blueprint can assign several stages to one worker or separate work that needs different tools or independent review.
 
 ### Foreman
 
-The **foreman agent** runs the factory floor. It decides which agent a work item goes to next, hands the work over, and keeps the requester informed. It's the only default agent that talks to the requester directly. When another agent needs a human answer, the foreman asks the question and routes the answer back. For revisions and follow-ups, the foreman goes back to the same agent and continues its existing conversation instead of starting a new one, so no context is lost.
+The foreman passes your request and prior decisions to the worker assigned by the top-level blueprint. It gathers the stage's inputs, runs stages assigned to itself, and delegates other stages to their workers. It reads the returned outputs and follows the matching transition, rather than repeating the worker's investigation or implementation.
 
-When the work is done, the foreman presents the final pull request and its supporting evidence, then marks the work item complete. Complete means the work was handed to a human, not that the change was merged or deployed. Merging stays with your team.
+The foreman relays a worker's questions to you and sends your answers back to that worker. Follow-ups and revisions continue the worker's existing conversation, retaining the findings, branch, and PR.
+
+A worker can coordinate a [group of stages](/factories/blueprints/stages/#group-related-stages). It handles that group's internal handoffs and returns the group's result to the foreman.
+
+After implementation and review, the foreman returns the pull request and supporting evidence, then waits for your team to merge. By default, the foreman marks the work item complete on a later merge notification or your confirmation that the pull request landed.
 
 #### Foreman name
 
-The foreman answers to a handle your team @-mentions in Slack and Linear, labeled **Foreman name** under **Settings** > **Identity** in the [factory dashboard](/factories/factory-dashboard/) and written as [`alias`](/factories/factory-as-code/#alias) in the definition. Factory setup copies it from the factory's name, so unless you change one of them, `payments` is the factory's name and `@payments` reaches its foreman.
+Use the foreman's handle to @-mention it in Slack and Linear. Factory setup defaults the handle to the factory's name. For example, a factory named `payments` gets the handle `@payments`.
 
-They are still two things: the handle addresses the foreman, and the foreman speaks for the factory. Give them different names if the overlap causes confusion on your team.
+The factory's display name and foreman handle can differ. You can rename the factory's display name in the factory's **Settings** under **Identity**, but the foreman [`alias`](/factories/factory-as-code/#alias) is fixed after creation. Create a new factory if you need a different handle.
+
+## Stage responsibilities
+
+Choose a worker for each stage in the blueprint. These responsibilities describe an issue-to-PR workflow; your stage names and assignments can differ.
 
 ### Triage
 
-Triage researches the codebase and related issues first, and reproduces a problem only when research can't establish the cause. It reports context, scope, complexity, and open questions that the foreman uses to decide whether to ask the requester for clarification, request a spec, or go straight to implementation.
+The assigned worker researches the codebase and related issues, reproducing problems when research doesn't establish the cause. It reports scope, complexity, and open questions so the foreman can choose clarification, planning, or implementation.
 
-### Spec
+Use the [distinction between research and decisions](/factories/blueprints/stages/#separate-research-from-decisions) in its stage instructions so it investigates missing facts but asks you about unresolved behavior.
 
-Spec works through the foreman to define requirements, then writes product and technical specifications in a draft pull request with criteria for validating the change. The implement agent later continues that pull request. By default, the foreman waits for a person to approve the spec before implementation starts. Change that in the foreman's instructions.
+<span id="spec" />
 
-### Implement
+### Planning
 
-Implement continues the spec's branch and draft pull request rather than starting over. It adds tests, runs the repository's validation, and, when [computer use](/agents/capabilities/computer-use/) is available, captures visual evidence of user-facing changes. If review finds problems, implement revises. It never merges.
+The assigned worker clarifies requirements through the foreman and writes a specification with validation criteria in a draft pull request. Put approval requirements in the planning stage's [gates](/factories/blueprints/gates/) and route implementation only from approval of the current plan.
+
+<span id="implement" />
+
+### Implementation
+
+The assigned worker builds on the spec's branch and draft pull request when one exists. It adds tests, runs repository checks, and captures visual evidence of user-facing changes when [Computer Use](/agents/capabilities/computer-use/) is available. It revises changes after review but never merges.
 
 ### Review
 
-Review independently examines the change for unmet requirements, broken conventions, missing or failing tests, security issues, and evidence that doesn't hold up. It reruns or extends validation where the evidence is thin, then recommends accepting, revising, or asking a human to decide. The recommendation is advice — review doesn't approve or merge the pull request.
+The assigned worker checks requirements, code conventions, tests, security, and supporting evidence. The default lifecycle worker reviews its own change; assign a separate worker when your workflow requires independent review. The worker can rerun validation and recommend revisions, but it doesn't approve or merge the pull request.
 
 ## Built-in skills
 
-Every default agent comes with GitHub skills, and the foreman also comes with a Slack skill. The issue tracker you choose during setup adds to that baseline: choosing Linear or Jira gives the agents that tracker's skill and instructions. If you don't choose a tracker, the agents get only the baseline skills. Define custom procedures with [factory skills](/factories/factory-skills/) to extend what an agent can do beyond the built-in set.
+The default workers include GitHub skills; the foreman also includes a Slack skill. Choosing Linear or Jira during setup adds that tracker's skill and instructions. You can add custom procedures with [factory skills](/factories/factory-skills/).
 
-## Configure agent behavior
+<span id="configuring-and-extending-agents" />
 
-1. From the [factory dashboard](/factories/factory-dashboard/) sidebar, select your factory and click **Agents**.
+## Configuring and extending workers
 
-   <figure style={{ maxWidth: "563px" }}>
-   ![The Agents page in the factory dashboard, listing a foreman agent and its four default agents: triage, spec, implement, and review.](../../../assets/factories/factory-agents-list.png)
-   <figcaption>The Agents page lists a factory's foreman and default agents.</figcaption>
-   </figure>
+<div id="configure-agent-behavior" />
+<div id="choose-models-and-harnesses-per-agent" />
+<div id="configuring-a-third-party-harness" />
 
-2. Click an agent to open its settings page. From here, you can edit the agent description, harness, model, runner, host, [MCP servers](/platform/mcp/), [secrets](/platform/secrets/), and instructions.
+For settings, prompts, models, and third-party authentication, see [Configuring factory workers](/factories/factory-agents/configuration/).
 
-   <figure style={{ maxWidth: "563px" }}>
-   ![An agent's settings page, showing its description, MCPs, secrets, harness, model, runner, and host fields.](../../../assets/factories/factory-agent-settings.png)
-   <figcaption>An agent's settings page, where you configure its model, harness, runner, and host.</figcaption>
-   </figure>
+<div id="add-custom-agents-and-automations" />
+<div id="choose-a-configured-factory-agent" />
 
-You can also manage the factory as version-controlled code with [factory definition files](/factories/factory-as-code/) in a Git repository. A factory's settings live in one of two places:
-* A **Warp-managed factory** lets you edit everything, including harness, auth, and credential strategy, from the dashboard.
-* A **GitHub-backed factory** keeps those settings in its definition files. The dashboard shows them read-only, and you edit the files to make changes.
+For new workers, skills, and stage assignments, see [Creating custom workers](/factories/factory-agents/creating-custom-agents/). To start work from schedules and events, use [factory automations](/factories/automations/).
 
-For more information about the two locations, see [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
+<span id="human-decision-points-and-permissions" />
 
-Factory setup doesn't choose models for you. To change the model an agent uses, edit that agent.
+Configure [human decisions in the blueprint](/factories/blueprints/#gates-ask-for-answers-not-automatic-approval). For access to repositories, secrets, and tools, see [factory permissions and external access](/factories/permissions/#factory-permissions-and-external-access).
 
-## Choose models and harnesses per agent
+## Related pages
 
-Each agent can run on its own model and harness. Supported harnesses include the Warp Agent harness, Claude Code, and Codex, and any agent can use any of them. A foreman running on Claude Code or Codex can still dispatch the factory's other agents, and the runs it starts are still tracked as its children.
-
-Third-party harnesses require a Build plan or higher; on the Free plan every agent runs on the Warp Agent harness. See [Warp pricing](https://www.warp.dev/pricing) for what each plan includes.
-
-Default model IDs change over time, so choose based on what each agent has to do well:
-
-| Agent | What to optimize for |
-| --- | --- |
-| Foreman | Orchestration, instruction following, and long-running conversations |
-| Triage | Research, evidence gathering, and working with connected tools |
-| Spec | Synthesizing requirements, technical reasoning, and precise writing |
-| Implement | Coding strength, with a harness that fits your repositories and toolchain |
-| Review | A different model or harness from the implement agent, so the two don't share blind spots |
-
-See [model choice for agents](/agents/inference/model-choice/) and [harnesses for cloud agents](/platform/harnesses/) for available options.
-
-### Configuring a third-party harness
-
-Change an agent's harness to Claude Code or Codex to run it with that provider's own coding tool instead of the Warp Agent.
-
-1. From the [factory dashboard](/factories/factory-dashboard/) sidebar, select your factory and click **Agents**.
-2. Click an agent to open its settings page. In the "Harness" dropdown, select **Claude Code** or **Codex**.
-3. In the **Auth** field, choose a compatible, team-owned secret from the list or click **New auth secret** to create one.
-
-   <figure style={{ maxWidth: "563px" }}>
-   ![An agent's settings page with the Harness dropdown set to Claude Code and the Auth field's dropdown open, showing a team-owned secret and the option to create a new one.](../../../assets/factories/factory-agent-auth-secret.png)
-   <figcaption>The Auth field's dropdown, showing a team-owned secret and the option to add a new one.</figcaption>
-   </figure>
-
-   :::note
-   * Claude Code accepts an Anthropic API key, Anthropic Bedrock API key, or Anthropic Bedrock access key.
-   * Codex accepts an OpenAI API key.
-
-   See [connecting Claude Code credentials](/platform/harnesses/authentication/#connecting-claude-code-credentials) and [connecting Codex credentials](/platform/harnesses/authentication/#connecting-codex-credentials) for how to obtain each key.
-   :::
-
-4. Choose a **Model** from that harness's own catalog.
-5. In the top-right corner, click **Save**.
-
-With a Warp-managed factory, you can edit harness, auth, and model from the dashboard. A GitHub-backed factory sets them through [`agentDefaults.harness` or a per-agent `harness` override](/factories/factory-as-code/#agentdefaultsharness) in the definition files. For an example, see [`03-multi-harness`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/03-multi-harness).
-
-## Add custom agents and automations
-
-Add a custom agent for a role that needs separate instructions, configuration, and runs.
-
-For a Warp-managed factory, open **Agents** in the [factory dashboard](/factories/factory-dashboard/), click **New**, then click **Custom agent**. For a GitHub-backed factory, add `agents/<name>/agent.md`. See the [`agent.md` configuration keys](/factories/factory-as-code/#agentsnameagentmd).
-
-Custom agents have no built-in skills. Add [factory skills](/factories/factory-skills/) based on who needs them:
-
-* **One agent** - Put the skill under `agents/<name>/skills/`.
-* **Every agent** - Put the skill under `skills/`.
-
-### Choose a configured factory agent
-
-Use `run_agents` when the foreman should give work to one of the agents configured in your factory. The foreman receives a list of those agents, with a unique ID (UID) for each one.
-
-Run the child remotely by setting the call's `remote` field, then copy the chosen agent's UID into `agent_run_configs[].agent_identity_uid`. Only use UIDs from the list, and select an agent for every child in the call. The `name` field only labels the child run; it doesn't choose the factory agent.
-
-Warp uses the UID to load that agent's configured environment, runner, host, harness, and model unless the call overrides them. To start a child without factory configuration, use [multi-agent orchestration](/platform/orchestration/) from any Warp conversation.
-
-Automations start a chosen agent on a [schedule](/factories/factory-as-code/#triggersschedule) or when an event fires. They're one more way for work to enter your factory; the foreman still coordinates whatever they start. For all the ways to route work into a factory, see [connect your factory](/factories/connect-your-factory/).
-
-## Human decision points and permissions
-
-| Decision | Default behavior | What enforces it |
-| --- | --- | --- |
-| Spec approval | The foreman asks a human to clarify ambiguity and approve every spec | Workflow policy in the foreman's instructions, which your team can change |
-| Merging | Agents never merge; the foreman hands the finished pull request to a human | Your repository's permissions decide who can approve and merge |
-| Runtime access | Each agent reaches only the repositories, secrets, and MCP servers in its configuration | Platform configuration and the permissions of the connected providers |
-
-The first two rows are conventions: they live in the foreman's instructions and your repository settings, and your team can change them. Access is different. What an agent can reach comes from its configuration and the permissions of the connected providers, never from its instructions — changing what an agent is told to do doesn't change what it's able to do.
-
-So enforce with the real controls: branch protection and repository permissions decide who merges, and each agent's configuration decides what it can reach.
-
-Next, capture these choices in [factory definitions as code](/factories/factory-as-code/).
+* [Configuring factory workers](/factories/factory-agents/configuration/)
+* [Creating custom workers](/factories/factory-agents/creating-custom-agents/)
+* [How Warp Factories work](/factories/how-factories-work/)
+* [Factory Skills](/factories/factory-skills/)
+* [Factory definition as code](/factories/factory-as-code/)

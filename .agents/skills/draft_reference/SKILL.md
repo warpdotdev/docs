@@ -9,6 +9,8 @@ Draft a reference documentation page with structured, exhaustive information for
 
 ## Workflow
 
+Read and apply `.agents/references/compliance-claims-policy.md` before drafting, including its omission and internal-reporting rules.
+
 Follow the workflow in `.agents/skills/draft_docs/SKILL.md`, using the **reference template** at `.agents/templates/reference.md`.
 
 ## Frontmatter description
@@ -45,5 +47,5 @@ All headings (H1–H4) must use **sentence case**: capitalize only the first wor
 ## Existing examples
 
 Read 2-3 of these strong examples to match the existing pattern:
-- `reference/cli/index.mdx`
-- `reference/api-and-sdk/index.mdx`
+- `agents/cli/oz-cli/index.mdx`
+- `factories/api-and-sdk/index.mdx`

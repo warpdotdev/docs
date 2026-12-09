@@ -32,7 +32,7 @@ warp --api-key YOUR_API_KEY
 Command-line arguments can be captured in shell history and process listings. Prefer the `WARP_API_KEY` environment variable, ideally populated from a secret manager.
 :::
 
-Create a key in the Warp app under **Settings** > **Cloud platform** > **API keys**. See the [API keys reference](/reference/cli/api-keys/) for details.
+Create a key in the Warp app under **Settings** > **Cloud platform** > **API keys**. See the [API keys reference](/agents/cli/oz-cli/api-keys/) for details.
 
 ### `--auto-approve`
 
@@ -249,11 +249,9 @@ For mouse support, completions, and other input behavior, see [input and shell c
 
 ## Troubleshooting
 
-This section covers common issues, including gathering logs for a bug report, fixing sign-in problems, resuming conversations, and keeping the CLI up to date.
+Gather logs for a bug report, fix sign-in problems, resume conversations, and keep the CLI up to date.
 
-:::note
 For known issues and feature requests across Warp, visit the [GitHub issues page](https://github.com/warpdotdev/Warp/issues).
-:::
 
 ### Viewing and sharing logs
 
@@ -298,7 +296,7 @@ The sign-in attempt was rejected or timed out. The error message in the CLI name
 
 ### Updating
 
-The CLI updates automatically. Installed builds check for updates in the background, download new versions, and apply them the next time you launch `warp`. A running session is never interrupted.
+Update behavior depends on the install method. Native managed installs check, download, and stage updates for the next launch. Homebrew installs check for updates but require `brew upgrade --cask warp-agent-cli`. Unmanaged installs do not use either update path. See the [installation and update guidance](/agents/cli/quickstart/#1-install-the-warp-agent-cli) for details.
 
 To check which version you're running, use `/status` in a session, or run:
 

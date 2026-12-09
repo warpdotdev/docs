@@ -10,11 +10,11 @@ import { VARS } from '@data/vars';
 
 Cloud agents work with any Git repository, including those hosted on Bitbucket. Unlike GitHub and GitLab, Bitbucket does not have a native Warp integration, but you can grant agents access to your Bitbucket repositories using an access token and Warp-managed secrets. Once configured, your environment works with any {VARS.WARP_AUTOMATION_PLATFORM} trigger—Slack, Linear, schedules, or the CLI.
 
-This page explains how to generate a Bitbucket access token, store it securely, and configure a cloud agent environment that clones your repository at runtime.
+Generate a Bitbucket access token, store it securely, and configure a cloud agent environment that clones your repository at runtime.
 
 Bitbucket Cloud and Bitbucket Data Center/Server use different token types:
 
-* **Bitbucket Cloud** uses **API tokens**, created through your Atlassian Account settings.
+* **Bitbucket Cloud** - Uses API tokens, created through your Atlassian Account settings.
 * **Bitbucket Data Center/Server** uses **HTTP access tokens**, created through your Bitbucket profile settings.
 
 Follow the section that matches your setup.
@@ -25,7 +25,7 @@ Follow the section that matches your setup.
 
 * A Warp account (<a href={VARS.WEB_APP_URL}>create an account at {VARS.WEB_APP_URL}</a>)
 * A repository hosted on Bitbucket (Cloud or Data Center/Server)
-* The [{VARS.WARP_AGENT_CLI}](/reference/cli/) installed and authenticated
+* The [{VARS.WARP_AGENT_CLI}](/agents/cli/oz-cli/) installed and authenticated
 
 ---
 
@@ -33,9 +33,7 @@ Follow the section that matches your setup.
 
 ### Step 1: Generate an API token
 
-:::note
 Bitbucket Cloud API tokens are managed through your Atlassian Account, which is a separate site from bitbucket.org. The following steps will take you there.
-:::
 
 1. Click your avatar in the upper-right corner of Bitbucket, then click **Account settings**.
 2. On the Atlassian Account page that opens, click the **Security** tab.
@@ -43,14 +41,12 @@ Bitbucket Cloud API tokens are managed through your Atlassian Account, which is 
 4. Enter a name for the token (e.g. `warp-oz-agent`) and choose an expiration date.
 5. Click **Next**.
 6. Select **Bitbucket** as the app and click **Next**.
-7. Search for `repository` in the **Select Bitbucket scopes** search box, then select **read:repository:bitbucket** (View your repositories).
+7. Search for `repository` in the "Select Bitbucket scopes" search box, then select **read:repository:bitbucket** (View your repositories).
 8. Click **Next**.
 9. Click **Create token**.
 10. Copy the token value immediately. It is only shown once and cannot be retrieved later.
 
-:::note
 **read:repository:bitbucket** is the minimum required scope to clone a repository. If a future workflow requires the agent to push commits or open pull requests, you will also need **write:repository:bitbucket**.
-:::
 
 ---
 
@@ -68,9 +64,7 @@ oz secret create --team BITBUCKET_API_TOKEN
 
 The value is stored and encrypted, and cannot be retrieved after creation.
 
-:::note
 Use `--team` to create a shared token available to all teammates and automated triggers (schedules, Slack, Linear). Use `--personal` if each team member should authenticate with their own Atlassian account token. Personal secrets work with all triggers and take precedence over a team secret of the same name when both exist.
-:::
 
 If you need to update a secret value, run:
 
@@ -103,9 +97,7 @@ Use single quotes around setup commands that reference secrets. Double quotes ca
    * `bitbucket.org/your-workspace/your-repo.git` with your actual repository URL
    * The second `--setup-command` with any dependency install or build steps your project requires (for example, `npm ci` or `pip install -r requirements.txt`)
 
-:::caution
-Setup commands run on a fresh container for every agent run. Write them to be idempotent — commands that assume existing state (such as a partially cloned repo or a pre-built cache) can fail unpredictably. See [environment design and best practices](/platform/environments/configuring-environments/#environment-design-and-best-practices) for guidance.
-:::
+Setup commands run on a fresh container for every agent run. Write them to be idempotent — commands that assume existing state (such as a partially cloned repo or a pre-built cache) can fail unpredictably. See [environment design and best practices](/factories/environments/configuring-environments/#environment-design-and-best-practices) for guidance.
 
 3. Note the environment ID returned. You will need it in the next step.
 
@@ -119,13 +111,11 @@ Setup commands run on a fresh container for every agent run. Write them to be id
 2. In the left sidebar, click **HTTP access tokens**.
 3. Click **Create token**.
 4. Enter a name for the token (e.g. `warp-oz-agent`) and choose an expiration date if required by your administrator.
-5. Under **Permissions**, choose **Read** for the **Repository** permission.
+5. Under **Permissions**, select **Read** for the "Repository" permission.
 6. Click **Create token**.
 7. Copy the token value immediately. It is only shown once and cannot be retrieved later.
 
-:::note
 **Repository read** is the minimum required permission to clone a repository. If a future workflow requires the agent to push commits, you will also need **Repository write**.
-:::
 
 ---
 
@@ -143,9 +133,7 @@ oz secret create --team BITBUCKET_TOKEN
 
 The value is stored and encrypted, and cannot be retrieved after creation.
 
-:::note
 Use `--team` to create a shared token available to all teammates and automated triggers (schedules, Slack, Linear). Use `--personal` if each team member should authenticate with their own Bitbucket account token. Personal secrets work with all triggers and take precedence over a team secret of the same name when both exist.
-:::
 
 If you need to update a secret value, run:
 
@@ -178,9 +166,7 @@ Use single quotes around setup commands that reference secrets, so `$BITBUCKET_T
    * `your-server.com/scm/your-project/your-repo.git` with your Bitbucket Data Center/Server repository URL. The `/scm/` path segment is standard for Bitbucket Data Center/Server.
    * The second `--setup-command` with any dependency install or build steps your project requires (for example, `npm ci` or `pip install -r requirements.txt`)
 
-:::caution
-Setup commands run on a fresh container for every agent run. Write them to be idempotent — commands that assume existing state (such as a partially cloned repo or a pre-built cache) can fail unpredictably. See [environment design and best practices](/platform/environments/configuring-environments/#environment-design-and-best-practices) for guidance.
-:::
+Setup commands run on a fresh container for every agent run. Write them to be idempotent — commands that assume existing state (such as a partially cloned repo or a pre-built cache) can fail unpredictably. See [environment design and best practices](/factories/environments/configuring-environments/#environment-design-and-best-practices) for guidance.
 
 3. Note the environment ID returned. You will need it in the next step.
 
@@ -206,6 +192,4 @@ With your environment configured, you can connect it to any Warp trigger exactly
 * **Linear** — Tag **@warp** on an issue to kick off a workflow. See [Linear](/platform/integrations/linear/).
 * **Scheduled agents** — Run agents on a recurring schedule. See [Scheduled Agents](/platform/triggers/scheduled-agents/).
 
-:::note
 Native support for opening Bitbucket pull requests from agent-generated changes is planned as a future enhancement.
-:::

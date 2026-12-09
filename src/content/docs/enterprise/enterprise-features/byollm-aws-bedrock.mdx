@@ -8,7 +8,7 @@ description: >-
 ---
 import { VARS } from '@data/vars';
 
-Warp's **AWS Bedrock** BYOLLM integration routes agent inference through your own AWS account using **Amazon Bedrock**. Your team keeps using Warp's agents as usual, while eligible requests execute against Claude models hosted in your AWS account, billed to your AWS account and governed by your IAM controls.
+Warp's AWS Bedrock BYOLLM integration routes agent inference through your own AWS account using Amazon Bedrock. Your team keeps using agents in Warp as usual, while eligible requests execute against supported Anthropic (Claude) and OpenAI models hosted in your AWS account, billed to your AWS account and governed by your IAM controls.
 
 AWS Bedrock is one of the providers supported by [Bring Your Own LLM (BYOLLM)](/enterprise/enterprise-features/bring-your-own-llm/). For Google Cloud-based routing, see [BYOLLM: Gemini Enterprise](/enterprise/enterprise-features/byollm-gemini-enterprise/).
 
@@ -20,7 +20,7 @@ BYOLLM is only available on Warp's Enterprise plan. [Contact sales](https://www.
 
 * **Cloud-native credentials** - No long-lived API keys. Interactive terminal sessions use each user's AWS CLI session credentials; cloud agent runs assume an IAM role in your AWS account via OIDC.
 * **Admin-controlled IAM and model routing** - Admins define which IAM role(s) Warp can assume and which models are available via AWS Bedrock, with the ability to disable non-Bedrock model access entirely.
-* **Consolidated billing** - Inference costs are billed directly to your AWS account, leveraging existing cloud commitments.
+* **Consolidated billing** - Inference costs are billed directly to your AWS account, using your existing cloud commitments.
 
 ## How it works
 
@@ -56,7 +56,7 @@ This approach ensures access management stays with your cloud provider, giving a
 
 ### Model availability
 
-BYOLLM supports the intersection of models that Warp supports and models available on your provider. On AWS Bedrock, only **Claude models** (Anthropic) are available; OpenAI and Google models are not available on Bedrock. To route Gemini models (or Claude partner models on Vertex AI) through your Google Cloud project, use [Gemini Enterprise BYOLLM](/enterprise/enterprise-features/byollm-gemini-enterprise/) instead.
+BYOLLM supports the intersection of models that Warp supports and models available on your provider. On AWS Bedrock, Warp supports Anthropic (Claude) and OpenAI models. To route Gemini models (or Claude partner models on Vertex AI) through your Google Cloud project, use [Gemini Enterprise BYOLLM](/enterprise/enterprise-features/byollm-gemini-enterprise/) instead.
 
 To determine which models you can use with BYOLLM:
 
@@ -79,7 +79,7 @@ Before configuring BYOLLM, confirm the following:
 
 In the [Admin Panel](/enterprise/team-management/admin-panel/), configure which models should route through AWS Bedrock:
 
-1. From the [Admin Panel](/enterprise/team-management/admin-panel/), navigate to the **Models** page.
+1. Open the [Admin Panel](https://app.warp.dev/admin/). Under "Team admin", click the team name, then **Models**. Confirm the team name before changing routing.
 2. Select which models should use your cloud provider (e.g., "Claude Opus 4.7 via AWS Bedrock").
 3. Optionally, disable direct API access to enforce provider-only routing.
 
@@ -103,16 +103,15 @@ Grant your team members the necessary permissions in AWS. Use least-privilege IA
       "Resource": [
         "arn:aws:bedrock:*::foundation-model/*",
         "arn:aws:bedrock:*:*:inference-profile/*",
-        "arn:aws:bedrock:*:*:application-inference-profile/*"
+        "arn:aws:bedrock:*:*:application-inference-profile/*",
+        "arn:aws:bedrock:*:*:project/default"
       ]
     }
   ]
 }
 ```
 
-:::note
 This policy covers Warp's current usage. By default, Warp uses [global inference profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) for models when available. Admins can override the inference profile per model on the **Models** page of the [Admin Panel](/enterprise/team-management/admin-panel/).
-:::
 
 ### 3. Authenticate locally (team member)
 
@@ -148,8 +147,8 @@ Before AWS can trust tokens issued by Warp, register Warp as an OpenID Connect (
 1. Open the [Identity providers](https://console.aws.amazon.com/iam/home#/identity_providers) page in the AWS IAM console.
 2. Click **Add provider**.
 3. For **Provider type**, choose **OpenID Connect**.
-4. For **Provider URL**, enter `https://app.warp.dev`.
-5. For **Audience**, enter `sts.amazonaws.com`.
+4. For "Provider URL", enter `https://app.warp.dev`.
+5. For "Audience", enter `sts.amazonaws.com`.
 6. Click **Add provider**.
 
 After the provider is created, copy its ARN — it will look like `arn:aws:iam::<aws-account-id>:oidc-provider/app.warp.dev`. You'll reference this ARN in the trust policy in the next step.
@@ -196,7 +195,7 @@ This trust policy authorizes any cloud-hosted run from your team. The `sub` clai
 
 Replace the account ID, issuer host, and team UID with values for your environment.
 
-The `<team-uid>` is the Warp team UID for the team that will be allowed to assume this role. You can find it in your team's [Admin Panel](/enterprise/team-management/admin-panel/) URL as the path segment after `/admin/`. For example, in `https://app.warp.dev/admin/HzjUdNkg8Uiq8gp6FMgfxe/models`, the team UID is `HzjUdNkg8Uiq8gp6FMgfxe`.
+Replace `<team-uid>` with the ID of the team allowed to assume this role. Follow [Finding your team ID](/platform/teams-and-admin-controls/#finding-your-team-id), and confirm the intended team before copying it. A workspace-wide URL does not identify a team. In a URL such as `/admin/workspace/teams/TEAM_UID/models`, use the value between `/teams/` and `/models`, not `workspace`.
 
 #### Permissions policy
 
@@ -216,16 +215,15 @@ Attach the minimum Bedrock invoke permissions policy to the role:
       "Resource": [
         "arn:aws:bedrock:*::foundation-model/*",
         "arn:aws:bedrock:*:*:inference-profile/*",
-        "arn:aws:bedrock:*:*:application-inference-profile/*"
+        "arn:aws:bedrock:*:*:application-inference-profile/*",
+        "arn:aws:bedrock:*:*:project/default"
       ]
     }
   ]
 }
 ```
 
-:::note
 This policy covers Warp's current usage. By default, Warp uses [global inference profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) for models when available. Admins can override the inference profile per model on the **Models** page of the [Admin Panel](/enterprise/team-management/admin-panel/).
-:::
 
 After you create the role, copy its ARN. You'll paste it into the **Models** page in the next step.
 
@@ -237,8 +235,8 @@ Attach the IAM role from Step 2 to your team or to a specific named agent.
 
 This applies the OIDC role to all cloud agent runs on the team.
 
-1. In the [Admin Panel](/enterprise/team-management/admin-panel/), navigate to the **Models** page.
-2. Under the **AWS Bedrock** host configuration, paste the IAM role ARN from Step 2 into the **Role ARN** field.
+1. Open the [Admin Panel](https://app.warp.dev/admin/). Under "Team admin", click the team name, then **Models**. Confirm this is the team whose ID you used in the trust policy.
+2. Under the AWS Bedrock host configuration, paste the IAM role ARN from Step 2 into the "Role ARN" field.
 3. Select which models should route through AWS Bedrock.
 
 #### Option B: Per named agent
@@ -289,10 +287,10 @@ When Direct API models remain enabled and BYOLLM is configured, Auto picks the b
 
 When a request routes through BYOLLM:
 
-* **Warp doesn't consume credits** for that request.
-* Cloud agent runs still consume platform and compute credits for orchestration and the cloud agent's compute.
+* **Inference** - AWS bills your account.
+* **Platform and compute** - [Platform charges](/support-and-community/plans-and-billing/platform-credits/) apply to local BYOLLM and cloud runs. Only Warp-hosted compute incurs compute charges.
 
-See [The three credit buckets](/support-and-community/plans-and-billing/platform-credits/#the-three-credit-buckets) for more on credit types.
+Rates follow your [Enterprise contract](/enterprise/support-and-resources/billing/).
 
 ## Security and data handling
 
@@ -304,11 +302,11 @@ See [The three credit buckets](/support-and-community/plans-and-billing/platform
 
 ### Zero Data Retention (ZDR)
 
-Warp maintains **SOC 2 compliance** and has **Zero Data Retention (ZDR)** agreements with its contracted LLM providers.
+For Warp-managed inference, review the [provider retention policy and model exceptions](/support-and-community/privacy-and-security/privacy/#zero-data-retention-zdr).
 
 However, when using BYOLLM:
 
-* **Your** cloud account settings determine data retention policies.
+* Your cloud account settings determine data retention policies.
 * Warp cannot enforce ZDR for requests routed through your infrastructure.
 * If your cloud account does not have ZDR enabled, your provider may retain data according to their terms.
 
@@ -344,7 +342,7 @@ However, when using BYOLLM:
 
 **BYOLLM (Bring Your Own LLM)** routes inference through your organization's cloud infrastructure (AWS Bedrock or Google Cloud via Gemini Enterprise) using cloud-native IAM. Admins configure it at the admin level and it applies to the entire team.
 
-Enterprise admins can also centrally manage BYOK itself: [team-managed API keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/) let an admin configure shared provider keys and OpenAI-compatible endpoints that are stored server-side and work for both interactive requests and cloud agents. The table below compares BYOLLM with the self-serve, user-level form of BYOK. For a side-by-side comparison that also includes team-managed keys and endpoints, see [How team-managed providers differ from self-serve BYOK and BYOLLM](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#how-team-managed-providers-differ-from-self-serve-byok-and-byollm).
+Admins on [eligible plans by product](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#plan-eligibility) can also configure shared provider keys and OpenAI-compatible endpoints for interactive requests and cloud agents. The table below compares BYOLLM with personal BYOK; see the [full configuration comparison](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#how-team-managed-providers-differ-from-self-serve-byok-and-byollm) for team-managed options.
 
 | Feature | BYOK | BYOLLM |
 | --- | --- | --- |
@@ -364,12 +362,14 @@ Warp **does not store or log** your cloud credentials.
 
 Yes. Admins can configure routing policies to require specific models to use BYOLLM and disable direct API access to Warp-managed model endpoints.
 
-## Related resources
+<span id="related-resources" />
 
-* [Bring Your Own LLM](/enterprise/enterprise-features/bring-your-own-llm/) — BYOLLM overview and provider comparison
-* [BYOLLM: Gemini Enterprise (Vertex AI)](/enterprise/enterprise-features/byollm-gemini-enterprise/) — Route inference through your Google Cloud project
+## Related pages
+
+* [Bring Your Own LLM](/enterprise/enterprise-features/bring-your-own-llm/) - BYOLLM overview and provider comparison
+* [BYOLLM: Gemini Enterprise (Vertex AI)](/enterprise/enterprise-features/byollm-gemini-enterprise/) - Route inference through your Google Cloud project
 * [Bring Your Own API Key](/agents/inference/bring-your-own-api-key/)
-* [Team-managed API keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/) — Enterprise admins configure shared provider keys and custom endpoints for the team
-* [Model Choice](/agents/inference/model-choice/) — Full list of supported models
-* [Admin Panel](/enterprise/team-management/admin-panel/) — Configure team settings
-* [Contact Sales](https://www.warp.dev/contact-sales) — Get help with enterprise setup
+* [Team-managed LLM API keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/) - Configure shared provider keys and custom endpoints
+* [Agent model choice](/agents/inference/model-choice/) - Full list of supported models
+* [Admin Panel](/enterprise/team-management/admin-panel/) - Configure team settings
+* [Contact sales](https://www.warp.dev/contact-sales) - Get help with Enterprise setup

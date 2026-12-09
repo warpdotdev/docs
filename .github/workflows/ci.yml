@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   docs-editorial-quality:
@@ -28,6 +29,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Test editorial guidance and factory positioning
+        run: |
+          python3 .agents/skills/doc_quality_policy/test_editorial_guidance.py
+          python3 .agents/skills/style_lint/test_factory_positioning.py
 
       # Changed-file-only style lint. Error-severity findings block; warning-
       # severity tone/judgment findings remain visible to review-docs-pr.
@@ -64,8 +70,8 @@ jobs:
           python3 .agents/skills/doc_quality_policy/test_verify_review_signal.py
           python3 .agents/skills/doc_quality_policy/test_publish_review_signal.py
           python3 .agents/skills/doc_quality_policy/test_stale_review_requests.py
-          python3 .agents/skills/doc_quality_policy/test_agent_docs_review_workflow.py
           python3 .agents/skills/doc_quality_policy/test_manifest.py
+          python3 .agents/skills/doc_quality_policy/test_server_rollout.py
 
       # Extracts the documented manual review-publishing snippet from
       # review-docs-pr/SKILL.md and runs it against a stub, so CI catches
@@ -107,6 +113,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -125,11 +133,91 @@ jobs:
       - name: Type-check
         run: npm run typecheck
 
+      - name: Test heading variables
+        run: npm run test:heading-vars
+
+      - name: Test social preview generation
+        run: npm run test:og-images
+
+      - name: Test Markdown serialization
+        run: npm run test:docs-markdown
+
+      - name: Test AFDocs audit
+        run: node --test .agents/skills/afdocs-audit/scripts/afdocs_audit.test.mjs
+
+      - name: Test tracking redirect middleware
+        run: npm run test:tracking-redirect
+
+      - name: Test agent discovery catalog
+        run: npm run test:agent-discovery
+
+      - name: Test Markdown twin canonical headers
+        run: npm run test:markdown-canonical
+
+      - name: Test Kapa agent retrieval proxy
+        run: npm run test:kapa-agent-retrieval
+
+      - name: Test markdown negotiation helpers
+        run: npm run test:markdown-negotiation
+
       - name: Build site
         run: npm run build
 
+      - name: Validate heading tables of contents
+        run: npm run test:heading-tocs
+
+      - name: Validate tracking redirect routes
+        run: npm run test:tracking-routes
+
+      - name: Validate markdown negotiation routes
+        run: npm run test:markdown-negotiation-routes
+
+      - name: Validate homepage JSON-LD
+        run: npm run test:homepage-json-ld
+
+      - name: Validate llms files list only sitemap pages
+        run: npm run test:llms-txt
+
+      - name: Validate Markdown twin frontmatter
+        run: npm run test:markdown-twins
+
+      - name: Validate social previews
+        run: npm run test:og-output
+
+      - name: Validate agent documentation outputs
+        run: npm run test:agent-doc-outputs
+
+      - name: Test agent-facing hygiene
+        run: npm run test:agent-hygiene
+
+      - name: Validate tab panels stay in static HTML
+        run: npm run test:tab-panels-ssr
+
+      - name: Validate page title order
+        run: npm run test:page-title-order
+
+      - name: Validate AEO answer openings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm run test:aeo-policy
+          npm run check:aeo-openings
+
+      - name: Validate migrated references and retired articles
+        run: |
+          npm run test:platform-reference-migration
+          npm run test:article-retirements
+
       - name: Check internal links
         run: python3 .agents/skills/check_for_broken_links/check_links.py --internal-only
+      - name: Test redirect invariants
+        run: python3 scripts/test_check_redirects.py
+
+      # Replays vercel.json through @vercel/routing-utils: one URL per page
+      # (trailing slash), slash-agnostic legacy redirects, at most 2 hops,
+      # and slash-form internal links in docs content.
+      - name: Test trailing-slash redirects
+        run: npm run test:redirect-slashes
 
       # Stdlib-only tests for the missing_docs skill scripts. The reviewer-resolver
       # unit tests run fully here; the audit integration tests skip gracefully
@@ -139,6 +227,9 @@ jobs:
           python3 .agents/skills/missing_docs/scripts/test_suggest_reviewers.py
           python3 .agents/skills/missing_docs/scripts/test_audit_docs.py
           python3 .agents/skills/missing_docs/scripts/test_check_new_release.py
+
+      - name: Test docs consistency audit
+        run: python3 .agents/skills/docs_consistency_audit/scripts/test_audit_consistency.py
 
       # Stdlib-only tests for the PR body integrity checker, including the
       # feature-summary lead section that drafting PRs must open with.
@@ -155,6 +246,9 @@ jobs:
       # stubbed GitHub CLI to keep its add-once policy executable in CI.
       - name: Test engineering-review request workflow
         run: python3 .github/workflows/test_request_engineering_review.py
+
+      - name: Test docs usability dispatch and evidence boundaries
+        run: python3 .github/scripts/test_docs_usability.py
 
       # Validate the validate_ui_refs snapshot and script invariants. Uses
       # a synthetic warp client fixture internally — no checkout required.

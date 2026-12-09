@@ -5,7 +5,9 @@ description: >-
   across your organization.
 ---
 
-Warp uses SSO to authenticate users and control access to your organization's Warp team. This guide covers configuring SSO, testing your setup, and managing user access through your identity provider.
+Warp uses SSO to authenticate users and control access to your Warp workspace. Configure SSO at the workspace level, then manage access through your identity provider.
+
+For Warp Terminal and local agents, SAML SSO is included with Business and Enterprise plans. For Warp Factories, it is included with Scale and Enterprise plans. See [plans and pricing](/support-and-community/plans-and-billing/plans-pricing-refunds/) for the separate offerings.
 
 ## Supported identity providers
 
@@ -19,7 +21,7 @@ Warp supports the following identity providers:
 
 ## SSO enforcement and session management
 
-* **SSO enforcement** - Admins can require SSO for all team members, preventing login via other methods.
+* **SSO enforcement** - Workspace admins can require SSO for all workspace members, preventing login via other methods.
 * **Multi-factor authentication** - MFA is enforced through your identity provider's policies. Warp respects MFA requirements configured in Okta, Microsoft Entra ID, Google Workspace, etc.
 * **Session management** - Configurable session timeouts and re-authentication policies through your identity provider.
 
@@ -28,18 +30,16 @@ Warp supports the following identity providers:
 SSO is configured through [WorkOS](https://workos.com) in coordination with Warp's team:
 
 1. Contact your Warp account team or [enterprise support](https://www.warp.dev/contact-sales) to initiate SSO setup.
-2. Warp creates an organization for your team in WorkOS and sets your team domain.
+2. Warp creates an organization for your workspace in WorkOS and sets its domain.
 3. Your IT admin receives an email invite from WorkOS.
 4. Follow the WorkOS setup wizard to connect your identity provider (configure SAML attributes or OAuth scopes, provide your SSO URL and certificate).
-5. Once complete, team members can log in via **Continue with SSO** on the [Warp login page](https://app.warp.dev/login).
+5. Once complete, workspace members can log in via **Continue with SSO** on the [Warp login page](https://app.warp.dev/login).
 
-:::note
 After enabling SSO, existing users who signed up with email or OAuth need to link their accounts. See [Linking existing accounts](#linking-existing-accounts) below.
-:::
 
 ## Testing SSO
 
-Before rolling out to your team:
+Before rolling out SSO to your workspace:
 
 1. Open an incognito/private browser window.
 2. Navigate to the [Warp login page](https://app.warp.dev/login).
@@ -51,17 +51,13 @@ Before rolling out to your team:
 Warp cannot be launched directly from your SSO provider's app portal (e.g., Okta dashboard). Users must log in through the [Warp login page](https://app.warp.dev/login) and select **Continue with SSO**.
 :::
 
-## SCIM provisioning
+## User provisioning
 
-Warp supports SCIM for user lifecycle management. Provisioning works through Just-In-Time (JIT) provisioning combined with SSO and domain capture:
+Provisioning works through Just-In-Time (JIT) provisioning combined with SSO and domain auto-join:
 
-* **User provisioning** - Add users to the Warp application in your identity provider. Once they sign in via SSO, they are automatically added to your Warp team.
-* **Domain auto-join** - Users who sign in with SSO from your configured domain are automatically joined to your team. See [Domain auto-join](#domain-auto-join) for setup details.
+* **User provisioning** - Add users to the Warp application in your identity provider. Users appear in your Warp workspace automatically after their first SSO login.
+* **Domain auto-join** - Users who sign in with SSO from your configured domain are automatically joined to your workspace. See [Domain auto-join](#domain-auto-join) for setup details.
 * **User deprovisioning** - Removing a user from the Warp application in your identity provider prevents future SSO logins. Existing sessions are not immediately revoked.
-
-:::note
-Warp does not currently support SCIM group sync. User provisioning is handled via JIT — users appear in your Warp team after their first SSO login, not at the time they are assigned in your identity provider.
-:::
 
 ## Linking existing accounts
 
@@ -74,13 +70,11 @@ Users who created a Warp account before your organization enabled SSO need to li
 
 ## Domain auto-join
 
-Domain auto-join allows users from your organization to automatically join your Warp team after SSO authentication.
+Domain auto-join allows users from your organization to automatically join your Warp workspace after SSO authentication.
 
-:::note
-Domain configuration is set up by the Warp team during onboarding. Contact your Warp account team to configure or update your team domain.
-:::
+Domain configuration is set up by the Warp team during onboarding. Contact your Warp account team to configure or update your workspace domain.
 
-Once your team domain is configured, users who sign in via SSO from your domain are automatically added to your Warp team.
+Once your workspace domain is configured, users who sign in via SSO from that domain are automatically added to your workspace.
 
 ## Troubleshooting
 
@@ -103,7 +97,9 @@ Once your team domain is configured, users who sign in via SSO from your domain 
 **Solution:**
 Log in directly through the [Warp login page](https://app.warp.dev/login) and select **Continue with SSO** instead.
 
-## Related resources
+<span id="related-resources" />
+
+## Related pages
 
 * [Security overview](/enterprise/security-and-compliance/security-overview/) - Enterprise security posture and compliance
 * [Getting started for admins](/enterprise/getting-started/getting-started-enterprise/) - Full admin onboarding guide

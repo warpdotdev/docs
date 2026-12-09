@@ -7,9 +7,7 @@ description: >-
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import VideoEmbed from '@components/VideoEmbed.astro';
 
-:::note
 New Tabs will default to the active Tabs’ current [Working Directory](/terminal/more-features/working-directory/) and the actual color values will be automatically derived from your Warp [Theme](/terminal/appearance/themes/).
-:::
 
 ## How to use Tabs
 
@@ -101,9 +99,7 @@ To remove a color, right-click the tab and click the same color again, or pick t
 
 You can also set the color without leaving the input. Run the [`/set-tab-color`](/agents/capabilities/slash-commands/) Slash Command with the color you want — `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, or `none` to clear it. For example, `/set-tab-color blue`.
 
-:::note
 Coloring a tab that belongs to a [group](#tab-groups) sets the group's color, so every tab in the group changes together.
-:::
 
 ### Cycle the active tab's color
 
@@ -129,14 +125,12 @@ Organize related tabs into named, collapsible groups. A tab group keeps its memb
 * `Shift`-click a tab to select every tab between it and the active tab.
 
 With multiple tabs selected, right-click to group them, move them into an existing group, or remove them from their group in one step.
-:::note
 The active tab is always included in a selection.
-:::
 ### Manage a group
 
 Right-click a group's header to:
 
-* **Rename** the group.
+* Rename the group.
 * Set a **color** for the group.
 * Add a **New tab in group**.
 * **Ungroup tabs** to dissolve the group while keeping its tabs.
@@ -148,9 +142,7 @@ Right-click an individual tab for **New group with tab**, **Move to group** (to 
 
 Click a group's header to collapse or expand it. Collapsed groups hide their member tabs to save space in the tab bar; click the header again to expand.
 
-:::note
 You can assign keyboard shortcuts for creating a group from the active or selected tabs and for removing tabs from a group in **Settings** > **Keyboard shortcuts**.
-:::
 
 ## Pin tabs and groups
 
@@ -163,9 +155,7 @@ Pin frequently used tabs or tab groups to keep them at the front of the tab list
 
 Warp moves the tab to the end of the pinned section.
 
-:::note
 If the tab belongs to a group, **Pin tab** removes the tab from its group and pins it independently. To keep the group together, pin the group instead.
-:::
 
 ### Pin a group
 
@@ -183,9 +173,7 @@ To return an item to the unpinned section:
 
 Warp moves the item to the beginning of the unpinned section.
 
-:::note
 You can assign keyboard shortcuts for pinning or unpinning the active tab or group in **Settings** > **Keyboard shortcuts**.
-:::
 
 ## Move a tab to another window
 
@@ -196,6 +184,4 @@ You can pull a tab out of the tab bar to reorganize your windows, similar to a w
 
 The tab keeps its running session, panes, and state as it moves. This works from both the horizontal tab bar and the [vertical tabs](/terminal/windows/vertical-tabs/) panel.
 
-:::note
 Dragging tabs between windows is available on macOS and Windows.
-:::

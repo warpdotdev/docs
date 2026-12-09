@@ -9,6 +9,8 @@ Draft a troubleshooting page that helps users diagnose and fix common issues.
 
 ## Workflow
 
+Read and apply `.agents/references/compliance-claims-policy.md` before drafting, including its omission and internal-reporting rules.
+
 Follow the workflow in `.agents/skills/draft_docs/SKILL.md`, using the **troubleshooting template** at `.agents/templates/troubleshooting.md`.
 
 ## Frontmatter description
@@ -44,5 +46,5 @@ All headings (H1–H4) must use **sentence case**: capitalize only the first wor
 ## Existing examples
 
 Read 2-3 of these strong examples to match the existing pattern:
-- `src/content/docs/support-and-community/troubleshooting-and-support/known-issues.md`
-- `src/content/docs/reference/cli/troubleshooting.md`
+- `src/content/docs/support-and-community/troubleshooting-and-support/known-issues.mdx`
+- `src/content/docs/agents/cli/oz-cli/troubleshooting.mdx`

@@ -11,6 +11,8 @@ import { VARS } from '@data/vars';
 
 Factory MCP is a hosted Model Context Protocol (MCP) server that connects coding agents to your team's factories. An agent can send work to a factory, pull down a task to continue locally, and return the result.
 
+Use Factory MCP when a coding agent needs to work with a factory. To give the factory's own agents access to external tools, such as Sentry or a database, use [MCP servers for agents](/factories/mcp/) instead.
+
 ## What you can use it for
 
 * **Send work in** - Turn anything from your local session into a factory task: a bug you found, review feedback, or a half-finished change.
@@ -33,7 +35,7 @@ Paste this prompt into a coding agent that can run commands and configure MCP se
 Set up a factory for me. Read https://docs.warp.dev/factories/factory-mcp.md, follow the setup instructions for your coding environment to connect to and authenticate with Factory MCP, then use Factory MCP to onboard me.
 ```
 
-The agent connects to Factory MCP, opens a browser sign-in where you log in or create a Warp account, then walks you through the same choices as the [setup wizard](/factories/quickstart/#set-up-your-factory): team, code host, repositories, agents, and integrations. It finishes by linking your new factory's dashboard. If the {VARS.FACTORY_WEB_APP} is still open to its setup screen in your browser, refresh the page to pick up the new factory.
+The agent connects to Factory MCP, opens a browser sign-in where you log in or create a Warp account, then walks you through the same choices as the [setup wizard](/factories/quickstart/#set-up-your-factory): team, code host, repositories, agents, and integrations. Factory MCP onboarding currently connects GitHub and GitLab repositories; use the web setup wizard to connect Azure DevOps. It finishes by linking your new factory's dashboard. If the {VARS.FACTORY_WEB_APP} is still open to its setup screen in your browser, refresh the page to pick up the new factory.
 
 <AgentOnly>
 
@@ -74,7 +76,7 @@ In clients that use the `mcpServers` JSON format, such as Cursor:
 
 For Codex and other clients, follow the [client's own remote-server instructions](https://developers.openai.com/codex/mcp/#connect-codex-to-an-mcp-server) with the same URL.
 
-Automation that runs without a person present, such as a CI pipeline or a headless server, can't complete the browser sign-in. For those cases, authenticate with an [agent API key](/reference/cli/api-keys/) instead, passed as a bearer token:
+Automation that runs without a person present, such as a CI pipeline or a headless server, can't complete the browser sign-in. For those cases, authenticate with an [agent API key](/agents/cli/oz-cli/api-keys/) instead, passed as a bearer token:
 
 ```json
 {
@@ -98,6 +100,14 @@ Factory MCP has no read-only or per-factory scopes: a connected client acts with
 {/* VISUAL: An MCP client connected to Factory MCP (Warp or Cursor), or a factory task created via send_task -- this page has no product chrome today. */}
 
 To create a task, your agent calls `send_task` with the target factory, a title, and a note. The note is what the foreman starts from, so a good one states the goal, the relevant context and constraints, and any work already done. The foreman takes it from there and reports progress on the task's conversation.
+
+Factory MCP is request and response over MCP tools. Your client calls a
+tool, then reads the result. It is not a live duplex channel that pushes
+every foreman message into your coding agent as it happens. To stay
+current, call `get_conversation` or `get_task` when you need an update,
+use `message_foreman` for questions and progress, and set a
+[notification route](#get-notified-when-a-task-needs-you) when you want
+Slack or tracker alerts instead of polling.
 
 If the new task builds on local changes, push the branch or open a pull request first and reference it in the note, so the factory can see that work.
 
@@ -149,7 +159,7 @@ The onboarding tools from `list_teams` through `create_factory` require browser 
 
 ## Related pages
 
-* [**Definitions as code**](/factories/factory-as-code/) - Every file and key in a factory definition, the JSON Schema behind them, and how to validate a change.
-* [**Factory agents**](/factories/factory-agents/) - The foreman and the other agents that carry out a factory's tasks.
-* [**How Warp Factories work**](/factories/how-factories-work/) - The task lifecycle and the agents that move work through it.
-* [**Warp Factories quickstart**](/factories/quickstart/) - Create a factory and send it its first work item.
+* [Factory definition as code](/factories/factory-as-code/) - Every file and key in a factory definition, the JSON Schema behind them, and how to validate a change
+* [Factory Workers](/factories/factory-agents/) - Understand the foreman and other factory workers
+* [How Warp Factories work](/factories/how-factories-work/) - The task lifecycle and the agents that move work through it
+* [Warp Factories quickstart](/factories/quickstart/) - Create a factory and send it its first work item

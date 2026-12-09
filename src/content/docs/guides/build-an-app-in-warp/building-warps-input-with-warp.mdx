@@ -1,7 +1,7 @@
 ---
 title: Build Warp's input with Warp
 description: >-
-  Watch how a Warp designer uses Warp's own agent to locate, modify, and test
+  Watch how a Warp designer uses the Warp Agent to locate, modify, and test
   a UI component change in a large Rust codebase.
 sidebar:
   label: "Build Warp's input component"
@@ -30,7 +30,7 @@ So I thought: _“What if I just Warp it?”_
 
 #### 1. Locating the Git diff chip code
 
-Inside the universal input, there’s a small Git Diff chip — it shows your current branch and open changes. It was one pixel too tall. That tiny visual bug drove me nuts, so I used Warp to find where it lived.
+Inside Warp's input, there’s a small Git Diff chip — it shows your current branch and open changes. It was one pixel too tall. That tiny visual bug drove me nuts, so I used Warp to find where it lived.
 
 Warp searched across the entire codebase and found references inside:
 

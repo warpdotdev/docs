@@ -1,21 +1,20 @@
 ---
 title: Supported Shells
 description: >-
-  Warp supports bash, zsh, fish, PowerShell, and WSL2 across macOS, Windows,
-  and Linux.
+  Check which bash, zsh, fish, PowerShell, and WSL2 shells Warp supports on
+  macOS, Windows, and Linux.
 sidebar:
   label: "Supported shells"
 ---
 
-Warp supports bash, zsh, fish, and PowerShell (pwsh) across macOS, Windows, and Linux, loading your login shell by default. You can change the default shell per-session, customize each shell's configuration files and environment variables, and install additional shells like fish or PowerShell on macOS.
+Supported shells differ by platform. Warp loads your login shell when it is supported. You can change the default shell per session and customize each shell's configuration files and environment variables.
 
 ## Warp default shell
 
-Warp tries to load your login shell by default. Currently, Warp supports bash, fish, zsh, and PowerShell (pwsh). If your login shell is set to something else (e.g. Nushell) Warp will show a banner indicating it's not supported and load the default shells listed below:
+Warp tries to load your login shell by default. On macOS and Linux, Warp supports bash, fish, zsh, and PowerShell (pwsh). On Windows, use the [platform-specific list](#using-warp-with-shells-on-windows). If your login shell is not supported, Warp shows a banner and loads the default shell listed below:
 
-* On macOS, zsh is the default shell.
-* On Windows, PowerShell (pwsh) is the default shell.
-* On Linux, bash is the default shell.
+* On macOS and Linux, Warp falls back in order: `zsh` → `bash` → `fish`.
+* On Windows, Warp falls back in order: PowerShell 7 (`pwsh`) → PowerShell 5 → WSL.
 
 :::note
 If you run into issues configuring your RC files (`~/.bashrc`, `~/.zshrc`, `config.fish`, `Microsoft.PowerShell_profile.ps1`) with Warp, see [Configuring and debugging your RC files](/support-and-community/troubleshooting-and-support/known-issues/#configuring-and-debugging-your-rc-files).
@@ -25,9 +24,7 @@ If you run into issues configuring your RC files (`~/.bashrc`, `~/.zshrc`, `conf
 
 To change the default shell, we recommend you choose a shell in Warp by going to **Settings** > **Features** and scrolling to the **Session** section, then select **Startup shell for new sessions**.
 
-:::note
 The changes to your shell will only take effect when you start a new session.
-:::
 
 ## Customizing your shell environment
 
@@ -39,9 +36,7 @@ Zsh can be customized via the `~/.zshrc` file, which runs whenever a new session
 
 Edit `~/.zshrc` using `nano ~/.zshrc` or `vi ~/.zshrc`.
 
-:::note
 Files starting with a dot (`.`) are hidden by default. Check your file explorer’s settings to show hidden files.
-:::
 
 #### Reloading the zshrc file
 
@@ -59,9 +54,7 @@ Edit `~/.bashrc` using `nano ~/.bashrc` or `vi ~/.bashrc`.
 
 Apply changes by running `source ~/.bashrc` or restarting Warp/opening a new session.
 
-:::note
 Files starting with a dot (`.`) are hidden by default. Check your file explorer’s settings to show hidden files.
-:::
 
 ### Customize your Fish shell environment
 
@@ -69,15 +62,13 @@ Fish is a user-friendly shell with autosuggestions and syntax highlighting. Its 
 
 #### Editing the config.fish file
 
-Edit `~/.config/fish/config.fish` using `nano ~/.config/fish`. Use it to set environment variables, aliases, and functions.
+Edit `~/.config/fish/config.fish` using `nano ~/.config/fish/config.fish`. Use it to set environment variables, aliases, and functions.
 
 #### Reloading the config.fish file
 
-Apply changes by running `source ~/.config/fish` or restarting Warp/opening a new session.
+Apply changes by running `source ~/.config/fish/config.fish` or restarting Warp/opening a new session.
 
-:::note
 Unlike Bash and Zsh, Fish does not use `export VAR=value`. Use `set -Ux VAR value` for persistent environment variables.
-:::
 
 ### Customize your PowerShell shell environment
 
@@ -127,14 +118,10 @@ echo $(which fish) | sudo tee -a /etc/shells
 chsh -s $(which fish)
 ```
 
-:::note
 If you prefer, you can also manually edit the `/etc/shells` file using the editor of your choice (you may need sudo privileges).
-:::
 
-:::note
 **Why the different locations?** The location of fish depends on how it was installed. Homebrew installs programs under `/usr/local` on macOS with Intel processors, but under `/opt/homebrew` on macOS with Apple Silicon. So, if you used Homebrew to install fish on macOS with Apple Silicon, the location of the executable is - `/opt/homebrew/bin/fish`.\
 You can identify where fish is installed by running `which fish`.
-:::
 
 ### Using PowerShell (pwsh) with Warp on macOS
 
@@ -154,14 +141,10 @@ echo $(which pwsh) | sudo tee -a /etc/shells
 chsh -s $(which pwsh)
 ```
 
-:::note
 If you prefer, you can also manually edit the `/etc/shells` file using the editor of your choice (you may need sudo privileges).
-:::
 
-:::note
 **Why the different locations?** The location of pwsh depends on how it was installed. Homebrew installs programs under `/usr/local` on macOS with Intel processors, but under `/opt/homebrew` on macOS with Apple Silicon. So, if you used Homebrew to install pwsh on macOS with Apple Silicon, the location of the executable is - `/opt/homebrew/bin/pwsh`.
 You can identify where pwsh is installed by running `which pwsh`.
-:::
 
 ## Using Warp with shells on Windows
 
@@ -172,6 +155,4 @@ On Windows, Warp's default shell is PowerShell 7 (pwsh). Warp for Windows suppor
 * Windows Subsystem for Linux (WSL2)
 * Git Bash
 
-:::note
 Windows Command Prompt (cmd.exe) is not currently supported. For more information and updates about cmd.exe support, see [this GitHub issue](https://github.com/warpdotdev/Warp/issues/5882).
-:::

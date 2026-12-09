@@ -16,14 +16,14 @@ Warp lets you choose from a curated set of large language models (LLMs) to power
 
 **Warp supports the following models.**
 
-The `model_id` values shown below can be used when configuring models via the [{VARS.WARP_AUTOMATION_PLATFORM}](/platform/overview/) or [CLI](/reference/cli/).
+The `model_id` values shown below can be used when configuring models via the [{VARS.WARP_AUTOMATION_PLATFORM}](/platform/overview/) or [CLI](/agents/cli/oz-cli/).
 
 ### Auto models
 
 | Model | `model_id` | Description |
 | --- | --- | --- |
-| Auto (Responsive) | `auto` | Selects the highest-quality, fastest available model. May consume credits more quickly. |
-| Auto (Cost-efficient) | `auto-efficient` | Optimizes for lower credit consumption while maintaining strong output quality. |
+| Auto (Responsive) | `auto` | Selects the highest-quality, fastest available model. Can cost more than cost-efficient options. |
+| Auto (Cost-efficient) | `auto-efficient` | Optimizes for lower inference cost while maintaining output quality. |
 | Auto (Genius) | `auto-genius` | Adapts to task complexity and selects Warp's most capable model when it's worth it. Best for deep debugging, architecture decisions, and `/plan` sessions. |
 | Auto (Open-weights) | `auto-open` | Routes between the best open-source models available in Warp. Optimizes for low cost and fast speed using open-weights models. |
 
@@ -31,91 +31,62 @@ All Auto models perform well across all agent workflows and are ideal if you pre
 
 #### OpenAI
 
-| Model | `model_id` | Reasoning Level |
-| --- | --- | --- |
-| GPT-6 Astra | `gpt-6-astra-low` | Low |
-| GPT-6 Astra | `gpt-6-astra-medium` | Medium |
-| GPT-6 Astra | `gpt-6-astra-high` | High |
-| GPT-6 Astra | `gpt-6-astra-xhigh` | Extra High |
-| GPT-6 Astra | `gpt-6-astra-max` | Max |
-| GPT-5.6 Sol | `gpt-5-6-sol-low` | Low |
-| GPT-5.6 Sol | `gpt-5-6-sol-medium` | Medium |
-| GPT-5.6 Sol | `gpt-5-6-sol-high` | High |
-| GPT-5.6 Sol | `gpt-5-6-sol-xhigh` | Extra High |
-| GPT-5.6 Terra | `gpt-5-6-terra-low` | Low |
-| GPT-5.6 Terra | `gpt-5-6-terra-medium` | Medium |
-| GPT-5.6 Terra | `gpt-5-6-terra-high` | High |
-| GPT-5.6 Terra | `gpt-5-6-terra-xhigh` | Extra High |
-| GPT-5.6 Luna | `gpt-5-6-luna-low` | Low |
-| GPT-5.6 Luna | `gpt-5-6-luna-medium` | Medium |
-| GPT-5.6 Luna | `gpt-5-6-luna-high` | High |
-| GPT-5.6 Luna | `gpt-5-6-luna-xhigh` | Extra High |
-| GPT-5.5 | `gpt-5-5-low` | Low |
-| GPT-5.5 | `gpt-5-5-medium` | Medium |
-| GPT-5.5 | `gpt-5-5-high` | High |
-| GPT-5.5 | `gpt-5-5-xhigh` | Extra High |
-| GPT-5.4 | `gpt-5-4-low` | Low |
-| GPT-5.4 | `gpt-5-4-medium` | Medium |
-| GPT-5.4 | `gpt-5-4-high` | High |
-| GPT-5.4 | `gpt-5-4-xhigh` | Extra High |
-| GPT-5.3 Codex | `gpt-5-3-codex-low` | Low |
-| GPT-5.3 Codex | `gpt-5-3-codex-medium` | Medium |
-| GPT-5.3 Codex | `gpt-5-3-codex-high` | High |
-| GPT-5.3 Codex | `gpt-5-3-codex-xhigh` | Extra High |
+The `low`, `medium`, `high`, `xhigh`, and `max` suffixes select increasing reasoning levels.
+
+| Model | Supported `model_id` values |
+| --- | --- |
+| GPT-6.2 Astra | `gpt-6-2-astra-low`, `gpt-6-2-astra-medium`, `gpt-6-2-astra-high`, `gpt-6-2-astra-xhigh`, `gpt-6-2-astra-max` |
+| GPT-6.2 Sol | `gpt-6-2-sol-low`, `gpt-6-2-sol-medium`, `gpt-6-2-sol-high`, `gpt-6-2-sol-xhigh`, `gpt-6-2-sol-max` |
+| GPT-6 Astra | `gpt-6-astra-low`, `gpt-6-astra-medium`, `gpt-6-astra-high`, `gpt-6-astra-xhigh`, `gpt-6-astra-max` |
+| GPT-6.1 Sol | `gpt-6-1-sol-low`, `gpt-6-1-sol-medium`, `gpt-6-1-sol-high`, `gpt-6-1-sol-xhigh`, `gpt-6-1-sol-max` |
+| GPT-6.1 Terra | `gpt-6-1-terra-low`, `gpt-6-1-terra-medium`, `gpt-6-1-terra-high`, `gpt-6-1-terra-xhigh` |
+| GPT-6 Sol | `gpt-6-sol-low`, `gpt-6-sol-medium`, `gpt-6-sol-high`, `gpt-6-sol-xhigh`, `gpt-6-sol-max` |
+| GPT-6 Luna | `gpt-6-luna-low`, `gpt-6-luna-medium`, `gpt-6-luna-high`, `gpt-6-luna-xhigh`, `gpt-6-luna-max` |
+| GPT-5.6 Sol | `gpt-5-6-sol-low`, `gpt-5-6-sol-medium`, `gpt-5-6-sol-high`, `gpt-5-6-sol-xhigh` |
+| GPT-5.6 Terra | `gpt-5-6-terra-low`, `gpt-5-6-terra-medium`, `gpt-5-6-terra-high`, `gpt-5-6-terra-xhigh` |
+| GPT-5.6 Luna | `gpt-5-6-luna-low`, `gpt-5-6-luna-medium`, `gpt-5-6-luna-high`, `gpt-5-6-luna-xhigh` |
+| GPT-5.5 | `gpt-5-5-low`, `gpt-5-5-medium`, `gpt-5-5-high`, `gpt-5-5-xhigh` |
+| GPT-5.4 | `gpt-5-4-low`, `gpt-5-4-medium`, `gpt-5-4-high`, `gpt-5-4-xhigh` |
+
+To use eligible OpenAI models through your ChatGPT plan, [connect a ChatGPT subscription](/agents/inference/chatgpt-subscription/) and select a specific OpenAI model.
 
 #### Anthropic
 
-| Model | `model_id` | Variant |
+Suffixes select effort level. `xhigh-fast` enables fast mode, and `thinking` enables thinking. The default ID for each family is listed separately where one exists.
+
+| Model | Supported `model_id` values | Default `model_id` |
 | --- | --- | --- |
-| Claude Opus 5 | `claude-5-opus-high` | Default effort |
-| Claude Opus 5 | `claude-5-opus-low` | Low effort |
-| Claude Opus 5 | `claude-5-opus-medium` | Medium effort |
-| Claude Opus 5 | `claude-5-opus-xhigh` | Extra high effort |
-| Claude Opus 5 | `claude-5-opus-xhigh-fast` | Fast mode |
-| Claude Opus 5 | `claude-5-opus-max` | Max effort |
-| Claude Fable 5.1 | `claude-5-1-fable-high` | Default effort |
-| Claude Fable 5.1 | `claude-5-1-fable-low` | Low effort |
-| Claude Fable 5.1 | `claude-5-1-fable-medium` | Medium effort |
-| Claude Fable 5.1 | `claude-5-1-fable-xhigh` | Extra high effort |
-| Claude Fable 5.1 | `claude-5-1-fable-max` | Max effort |
-| Claude Fable 5 | `claude-5-fable-high` | Default effort |
-| Claude Fable 5 | `claude-5-fable-low` | Low effort |
-| Claude Fable 5 | `claude-5-fable-medium` | Medium effort |
-| Claude Fable 5 | `claude-5-fable-xhigh` | Extra high effort |
-| Claude Fable 5 | `claude-5-fable-max` | Max effort |
-| Claude Sonnet 5 | `claude-5-sonnet-xhigh` | Default effort |
-| Claude Sonnet 5 | `claude-5-sonnet-low` | Low effort |
-| Claude Sonnet 5 | `claude-5-sonnet-medium` | Medium effort |
-| Claude Sonnet 5 | `claude-5-sonnet-high` | High effort |
-| Claude Sonnet 5 | `claude-5-sonnet-max` | Max effort |
-| Claude Opus 4.8 | `claude-4-8-opus-xhigh` | Default effort |
-| Claude Opus 4.8 | `claude-4-8-opus-low` | Low effort |
-| Claude Opus 4.8 | `claude-4-8-opus-medium` | Medium effort |
-| Claude Opus 4.8 | `claude-4-8-opus-high` | High effort |
-| Claude Opus 4.8 | `claude-4-8-opus-max` | Max effort |
-| Claude Opus 4.8 | `claude-4-8-opus-xhigh-fast` | Fast mode |
-| Claude Opus 4.7 | `claude-4-7-opus-xhigh` | Default effort |
-| Claude Opus 4.7 | `claude-4-7-opus-high` | High effort |
-| Claude Opus 4.7 | `claude-4-7-opus-max` | Max effort |
-| Claude Opus 4.6 | `claude-4-6-opus-high` | Default effort |
-| Claude Opus 4.6 | `claude-4-6-opus-max` | Max effort |
-| Claude Sonnet 4.6 | `claude-4-6-sonnet-high` | Default effort |
-| Claude Sonnet 4.6 | `claude-4-6-sonnet-max` | Max effort |
-| Claude Opus 4.5 | `claude-4-5-opus` | Thinking off |
-| Claude Opus 4.5 | `claude-4-5-opus-thinking` | Thinking on |
-| Claude Sonnet 4.5 | `claude-4-5-sonnet` | Thinking off |
-| Claude Sonnet 4.5 | `claude-4-5-sonnet-thinking` | Thinking on |
-| Claude Haiku 4.5 | `claude-4-5-haiku` | — |
+| Claude Opus 5.5 | `claude-5-5-opus-low`, `claude-5-5-opus-medium`, `claude-5-5-opus-high`, `claude-5-5-opus-xhigh`, `claude-5-5-opus-xhigh-fast`, `claude-5-5-opus-max` | `claude-5-5-opus-high` |
+| Claude Opus 5 | `claude-5-opus-low`, `claude-5-opus-medium`, `claude-5-opus-high`, `claude-5-opus-xhigh`, `claude-5-opus-xhigh-fast`, `claude-5-opus-max` | `claude-5-opus-high` |
+| Claude Fable 5.2 | `claude-5-2-fable-low`, `claude-5-2-fable-medium`, `claude-5-2-fable-high`, `claude-5-2-fable-xhigh`, `claude-5-2-fable-max` | Choose an effort-specific ID |
+| Claude Fable 5.1 | `claude-5-1-fable-low`, `claude-5-1-fable-medium`, `claude-5-1-fable-high`, `claude-5-1-fable-xhigh`, `claude-5-1-fable-max` | `claude-5-1-fable-high` |
+| Claude Fable 5 | `claude-5-fable-low`, `claude-5-fable-medium`, `claude-5-fable-high`, `claude-5-fable-xhigh`, `claude-5-fable-max` | `claude-5-fable-high` |
+| Claude Sonnet 5.5 | `claude-5-5-sonnet-low`, `claude-5-5-sonnet-medium`, `claude-5-5-sonnet-high`, `claude-5-5-sonnet-xhigh`, `claude-5-5-sonnet-max` | `claude-5-5-sonnet-xhigh` |
+| Claude Sonnet 5 | `claude-5-sonnet-low`, `claude-5-sonnet-medium`, `claude-5-sonnet-high`, `claude-5-sonnet-xhigh`, `claude-5-sonnet-max` | `claude-5-sonnet-xhigh` |
+| Claude Opus 4.8 | `claude-4-8-opus-low`, `claude-4-8-opus-medium`, `claude-4-8-opus-high`, `claude-4-8-opus-xhigh`, `claude-4-8-opus-xhigh-fast`, `claude-4-8-opus-max` | `claude-4-8-opus-xhigh` |
+| Claude Opus 4.7 | `claude-4-7-opus-high`, `claude-4-7-opus-xhigh`, `claude-4-7-opus-max` | `claude-4-7-opus-xhigh` |
+| Claude Opus 4.6 | `claude-4-6-opus-high`, `claude-4-6-opus-max` | `claude-4-6-opus-high` |
+| Claude Sonnet 4.6 | `claude-4-6-sonnet-high`, `claude-4-6-sonnet-max` | `claude-4-6-sonnet-high` |
+| Claude Opus 4.5 | `claude-4-5-opus`, `claude-4-5-opus-thinking` | `claude-4-5-opus` |
+| Claude Haiku 5.5 | `claude-5-5-haiku-low`, `claude-5-5-haiku-medium`, `claude-5-5-haiku-high`, `claude-5-5-haiku-xhigh`, `claude-5-5-haiku-max` | — |
+| Claude Haiku 4.5 | `claude-4-5-haiku` | `claude-4-5-haiku` |
+
+Claude Haiku 5.5 has no fixed default `model_id`; choose one of its effort-specific IDs.
 
 :::caution
-Anthropic requires data retention for Claude Fable 5 and Claude Fable 5.1 for safety, abuse monitoring, and compliance reasons, so these models are **not available under Zero Data Retention (ZDR)**. This requirement is specific to the Claude Fable models and doesn't change the ZDR behavior of any other supported model. For Enterprise teams, these models are off by default and a workspace admin must enable them — see the [Admin Panel](/enterprise/team-management/admin-panel/#models-settings) and the [Security overview](/enterprise/security-and-compliance/security-overview/#zero-data-retention-zdr).
+Some Anthropic models require data retention regardless of your **Help improve Warp** setting. Check [models requiring provider retention](#models-requiring-provider-retention) before selecting a model.
 :::
 
 #### Google
 
-| Model | `model_id` |
+| Model | Supported `model_id` values |
 | --- | --- |
+| Gemini 4 Neon | `gemini-4-neon-low`, `gemini-4-neon-medium`, `gemini-4-neon-high`, `gemini-4-neon-xhigh` |
+| Gemini 4 Hydrogen | `gemini-4-hydrogen-low`, `gemini-4-hydrogen-medium`, `gemini-4-hydrogen` (high), `gemini-4-hydrogen-xhigh` |
+| Gemini 4 Carbon | `gemini-4-carbon-low`, `gemini-4-carbon` (medium), `gemini-4-carbon-high` |
+| Gemini 4 Argon | `gemini-4-argon` |
 | Gemini 3.1 Pro | `gemini-3.1-pro` |
+| Gemini 3.8 Flash | `gemini-3.8-flash` |
 | Gemini 3.7 Flash | `gemini-3.7-flash` |
 | Gemini 3.6 Flash | `gemini-3.6-flash` |
 | Gemini 3.5 Flash | `gemini-3.5-flash` |
@@ -124,6 +95,10 @@ Anthropic requires data retention for Claude Fable 5 and Claude Fable 5.1 for sa
 
 | Model | `model_id` | Reasoning Level |
 | --- | --- | --- |
+| Grok 4.7 | `grok-4-7-low` | Low |
+| Grok 4.7 | `grok-4-7-medium` | Medium |
+| Grok 4.7 | `grok-4-7-high` | High |
+| Grok 4.7 | `grok-4-7-xhigh` | Extra High |
 | Grok 4.6 | `grok-4-6-low` | Low |
 | Grok 4.6 | `grok-4-6-medium` | Medium |
 | Grok 4.6 | `grok-4-6-high` | High |
@@ -136,7 +111,7 @@ Anthropic requires data retention for Claude Fable 5 and Claude Fable 5.1 for sa
 | Grok 4.3 | `grok-4-3-high` | High |
 | Grok Build 0.1 | `grok-build-0.1` | — |
 
-You can run Grok models through your own SuperGrok subscription instead of Warp credits by connecting your xAI account. See [SuperGrok subscription](/agents/inference/grok-subscription/).
+To use eligible Grok models without Warp-provided inference charges, connect your xAI account. See [SuperGrok subscription](/agents/inference/grok-subscription/) for setup and other applicable charges.
 
 #### Hosted models (via [Fireworks AI](https://fireworks.ai))
 
@@ -144,25 +119,24 @@ Warp also supports leading open source models hosted via Fireworks AI, so you ca
 
 | Model | `model_id` |
 | --- | --- |
+| GLM 5.3 | `glm-5.3-fireworks` |
 | GLM 5.3 Flash | `glm-5.3-flash-fireworks` |
-| GLM 5.2 | `glm-5.2-fireworks` |
+| Kimi K3.1 Pro | `kimi-k3.1-pro-fireworks` |
 | Kimi K3 | `kimi-k3-fireworks` |
-| Kimi K2.7 Code | `kimi-k27-code-fireworks` |
-| Kimi K2.6 | `kimi-k26-fireworks` |
 | Minimax 3 | `minimax-3-fireworks` |
 | Qwen 3.8 Max | `qwen-3.8-max-fireworks` |
-| DeepSeek V4 Pro | `deepseek-v4-pro-fireworks` |
+| DeepSeek V4.1 Flash | `deepseek-v4.1-flash-fireworks` |
 
 ### How to change models
 
 You can use the model picker in your prompt input to quickly switch between models. The currently active model appears directly in the input editor.
 
-<figure>
+<figure style={{ maxWidth: "375px" }}>
 ![Model selector dropdown showing available models with Intelligence, Speed, and Cost benchmarks](../../../../assets/agent-platform/model-selector-dropdown.png)
 <figcaption>Model selector in Warp's input.</figcaption>
 </figure>
 
-To change models, click the displayed model name (for example, _Claude Sonnet 5_) to open a dropdown with all supported options. Your selection will automatically persist for future prompts.
+To change models, click the dropdown showing the current model name (for example, _Claude Sonnet 5_) and select a model. The dropdown lists all supported options. Your selection will automatically persist for future prompts.
 
 ### Custom routers
 
@@ -182,27 +156,51 @@ Warp uses a model fallback system to ensure uninterrupted service if your select
 
 ### Configuring models per Agent Profile
 
-You can configure the base model for each [Agent Profile](/agents/capabilities/agent-profiles-permissions/), alongside the Agent's autonomy, tool access, and other permissions. The base model is also used for [Planning](/agents/capabilities/planning/).
+You can configure the base model for each [Agent Profile](/agents/capabilities/agent-profiles-permissions/), alongside the agent's autonomy, tool access, and other permissions. The base model is also used for [Planning](/agents/capabilities/planning/).
 
 Edit your default profile or any other profile directly in **Settings** > **Agents** > **Profiles**.
 
-### Zero data retention policies
+### Reviewing inference and privacy in Terminal
 
-Warp integrates with multiple large language model (LLM) providers to power its AI-driven features.
+Before sending sensitive content through Warp Terminal:
 
-**These providers include, but are not limited to:**
+1. In the Warp app's prompt input, click the model dropdown and select a model that isn't among the [models that require data retention](#models-requiring-provider-retention).
+2. In **Settings** > **Agents** > **Profiles**, review the active profile's base model. For a [custom router](/agents/inference/custom-routers/), review every target and its default.
+3. In **Settings** > **Agents** > **Warp Agent**, review personal keys, endpoints, and subscriptions, plus any [team configuration](/enterprise/enterprise-features/team-managed-keys-and-endpoints/). Search Settings for `API keys` to find personal keys. For customer-managed inference, verify provider ZDR; review [BYOK fallback](/agents/inference/bring-your-own-api-key/#failover-and-fallback-behavior) if enabled.
+4. In **Settings** > **Privacy**, review **Help improve Warp**, **Send crash reports**, and **Store AI conversations in the cloud** separately. See [analytics and storage controls](/support-and-community/privacy-and-security/privacy/#provider-retention-analytics-and-storage).
 
-* OpenAI
-* Anthropic
-* Google
-* xAI
-* Fireworks AI
+Confirm the model displayed before your next prompt.
 
-Warp has executed **Zero Data Retention (ZDR)** agreements with these providers. This means that, by default across all plans:
+### Reviewing inference and privacy for factories
 
-* LLM providers commit not to train their models on any customer-generated data processed through Warp’s services.
-* LLM providers commit to delete inputs and outputs after generating the relevant output, within a fixed time period.
+For factory runs, ask the appropriate team or workspace admin to review [shared provider credentials](/enterprise/enterprise-features/team-managed-keys-and-endpoints/) and any [Enterprise model restrictions](/enterprise/team-management/admin-panel/#models-settings). Review [factory team content collection](/factories/teams-and-admin-controls/#shared-settings-and-usage) separately.
 
-Warp enforces these commitments through both technical measures and contractual safeguards with the LLM providers.
+Then review the factory's [agent models and overrides](/factories/factory-agents/configuration/#reviewing-inference-for-provider-zdr). See [factory ZDR guidance](/factories/zero-data-retention/) for provider coverage and run-storage boundaries.
 
-Zero data retention is available for supported models. Model availability may vary where providers require data retention for safety, abuse monitoring, or compliance reasons.
+<span id="zero-data-retention-policies" />
+
+### Zero data retention (ZDR)
+
+Warp's provider Zero Data Retention (ZDR) agreements apply to supported models on every plan when Warp supplies the provider account. See [Privacy and data control](/support-and-community/privacy-and-security/privacy/#zero-data-retention-zdr) for the policy.
+
+Some models require provider data retention and aren't covered by these agreements.
+
+<span id="models-requiring-provider-retention" />
+
+#### Models that require data retention
+
+This list applies to Warp-managed inference in both Warp Terminal and factory runs.
+
+Anthropic requires data retention for safety, abuse monitoring, and compliance. This requirement applies to the following models at every effort level:
+
+* Claude Fable 5
+* Claude Fable 5.1
+* Claude Fable 5.2
+
+Turning off the **Help improve Warp** toggle doesn't remove these retention requirements.
+
+For Enterprise teams, these models are disabled by default and a workspace admin must enable them in the [Admin Panel](/enterprise/team-management/admin-panel/#models-settings).
+
+If you use your own provider account, [verify retention with your provider](/support-and-community/privacy-and-security/privacy/#zero-data-retention-zdr). Choosing a model outside this list doesn't establish ZDR coverage for requests through your own provider account.
+
+For factory-specific model settings and coverage limits, use [factory ZDR guidance](/factories/zero-data-retention/).

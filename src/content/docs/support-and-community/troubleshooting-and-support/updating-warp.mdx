@@ -8,7 +8,9 @@ import DemoVideo from '@components/DemoVideo.astro';
 
 Warp automatically checks for updates on startup, and periodically while running, by connecting to `releases.warp.dev`. A notification will appear in the top right corner of the Warp window when a new update is available.
 
+<figure style={{ maxWidth: "563px" }}>
 ![Update Available](../../../../assets/support-and-community/update-available.png)
+</figure>
 
 To check for updates, search for "update" in the [Command Palette](/terminal/command-palette/) or go to **Settings** > **Account** and click "Check for Update".
 
@@ -20,16 +22,15 @@ If nothing happens, it means you already have the latest stable build.
 
 Warp cannot auto-update if it does not have the correct permissions to replace the running version of Warp. If this is the case, a banner will prompt you to manually update Warp.
 
+<figure style={{ maxWidth: "563px" }}>
 ![Update Available](../../../../assets/support-and-community/update-available-bar.png)
+</figure>
 
 There are 2 main causes of this:
 
 1. You opened Warp directly from the mounted volume instead of dragging it into your Applications directory. If this is the case, the easiest fix is to quit Warp, drag the application into /Applications, and restart Warp.
 2. You are a non-Admin user. This can happen if you use a computer with multiple profiles. If you have admin access on the computer, opening the app with the admin user should fix the auto-update issues.
 
-:::note
-(Oct 2022): There is a known issue with [auto-update on macOS Ventura](/support-and-community/troubleshooting-and-support/known-issues/#operating-systems).
-:::
 
 ## Linux: Refreshing the package signing key
 

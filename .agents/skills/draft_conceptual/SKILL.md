@@ -9,6 +9,8 @@ Draft a conceptual documentation page that explains what a feature or concept is
 
 ## Workflow
 
+Read and apply `.agents/references/compliance-claims-policy.md` before drafting, including its omission and internal-reporting rules.
+
 Follow the workflow in `.agents/skills/draft_docs/SKILL.md`, using the **conceptual template** at `.agents/templates/conceptual.md`.
 
 ## Frontmatter description
@@ -43,5 +45,5 @@ All headings (H1–H4) must use **sentence case**: capitalize only the first wor
 ## Existing examples
 
 Read 2-3 of these strong examples to match the existing pattern:
-- `src/content/docs/platform/deployment-patterns.md`
+- `src/content/docs/factories/infrastructure.mdx`
 - `src/content/docs/platform/index.mdx`

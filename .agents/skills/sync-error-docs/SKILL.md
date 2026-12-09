@@ -19,6 +19,13 @@ contract in `.agents/references/doc-quality-policy.md`: apply the
 pages are `engineering-review-required` (new page, technical claims) unless
 generated verbatim from `platformerrors.go` with no invented prose.
 
+## Usability validation
+
+After generating pages and running mechanical checks, run
+`.agents/skills/validate_docs_usability/SKILL.md` before readiness for review.
+Test the reader's path from an error to recovery and include the record defined
+in `.agents/references/docs-usability-validation.md`. File existence is not recovery.
+
 ## Repos
 
 This skill requires two repos in the agent's environment:
@@ -26,7 +33,7 @@ This skill requires two repos in the agent's environment:
 - `warpdotdev/warp-server` — source of truth for error codes
 - `warpdotdev/docs` — documentation pages
 
-All paths below are relative to the **docs repo root**, with `warp-server` checked out as a sibling directory (`../warp-server`), matching the convention used by `sync-openapi-spec`.
+All paths below are relative to the **docs repo root**, with `warp-server` checked out as a sibling directory (`../warp-server`).
 
 ## Workflow
 
@@ -45,7 +52,7 @@ Each match yields a line like `InsufficientCredits ErrorCode = "insufficient_cre
 List the markdown files in the errors directory:
 
 ```bash
-ls src/content/docs/reference/api-and-sdk/troubleshooting/errors/*.mdx
+ls src/content/docs/factories/api-and-sdk/troubleshooting/errors/*.mdx
 ```
 
 Each file is named `{hyphen-code}.mdx` (e.g., `insufficient-credits.mdx`). Ignore `index.mdx`.
@@ -53,6 +60,17 @@ Each file is named `{hyphen-code}.mdx` (e.g., `insufficient-credits.mdx`). Ignor
 ### Step 3: Compare and find missing pages
 
 For each error code from Step 1, convert underscores to hyphens (e.g., `insufficient_credits` → `insufficient-credits`) and check whether a corresponding `.mdx` file exists.
+
+### Step 3.5: Skip codes that only unreleased features return
+
+A new error code often ships with a feature that is still off in production. A public page for that code announces the feature early. For each missing code, run the Gate 0 server-flag check with the code and the feature words from its doc comment:
+
+```bash
+python3 .agents/skills/doc_quality_policy/server_rollout.py \
+  --warp-server ../warp-server check ERROR_CODE FEATURE_WORD
+```
+
+Replace `ERROR_CODE` with the underscore code and `FEATURE_WORD` with the feature it belongs to. If a related flag is off in production, skip the code: create no page, sidebar entry, or redirect. List skipped codes only in the Step 9 run report, not in the PR body, since the docs repo is public. The next run picks the code up again once the flag is on in production.
 
 ### Step 4: Create missing doc pages
 
@@ -70,7 +88,7 @@ To fill in the template accurately:
 
 Place the new file at:
 ```
-src/content/docs/reference/api-and-sdk/troubleshooting/errors/{hyphen-code}.mdx
+src/content/docs/factories/api-and-sdk/troubleshooting/errors/{hyphen-code}.mdx
 ```
 
 ### Step 5: Add to the sidebar
@@ -80,15 +98,15 @@ The sidebar lives in `src/sidebar.ts`. (`astro.config.mjs` only imports it via `
 Find the `Errors` group inside the `API Troubleshooting` group, under the `Reference` topic. Its `items` array begins with the index entry:
 
 ```ts
-{ slug: 'reference/api-and-sdk/troubleshooting/errors', label: 'Errors' },
-'reference/api-and-sdk/troubleshooting/errors/insufficient-credits',
-'reference/api-and-sdk/troubleshooting/errors/feature-not-available',
+{ slug: 'factories/api-and-sdk/troubleshooting/errors', label: 'Errors' },
+'factories/api-and-sdk/troubleshooting/errors/insufficient-credits',
+'factories/api-and-sdk/troubleshooting/errors/feature-not-available',
 ```
 
 Add the new page as a bare slug string using the **hyphenated** code:
 
 ```ts
-'reference/api-and-sdk/troubleshooting/errors/{hyphen-code}',
+'factories/api-and-sdk/troubleshooting/errors/{hyphen-code}',
 ```
 
 Rules:
@@ -108,21 +126,21 @@ Error codes are underscored (`insufficient_credits`) but page slugs are hyphenat
 Check for existing entries first, to stay idempotent across re-runs:
 
 ```bash
-grep -F '"/reference/api-and-sdk/troubleshooting/errors/{underscore_code}"' vercel.json
-grep -F '"/reference/api-and-sdk/troubleshooting/errors/{underscore_code}/"' vercel.json
+grep -F '"/factories/api-and-sdk/troubleshooting/errors/{underscore_code}"' vercel.json
+grep -F '"/factories/api-and-sdk/troubleshooting/errors/{underscore_code}/"' vercel.json
 ```
 
 Add whichever variant is missing to the `redirects` array, alongside the other error-code redirects:
 
 ```json
 {
-  "source": "/reference/api-and-sdk/troubleshooting/errors/{underscore_code}",
-  "destination": "/reference/api-and-sdk/troubleshooting/errors/{hyphen-code}/",
+  "source": "/factories/api-and-sdk/troubleshooting/errors/{underscore_code}",
+  "destination": "/factories/api-and-sdk/troubleshooting/errors/{hyphen-code}/",
   "statusCode": 308
 },
 {
-  "source": "/reference/api-and-sdk/troubleshooting/errors/{underscore_code}/",
-  "destination": "/reference/api-and-sdk/troubleshooting/errors/{hyphen-code}/",
+  "source": "/factories/api-and-sdk/troubleshooting/errors/{underscore_code}/",
+  "destination": "/factories/api-and-sdk/troubleshooting/errors/{hyphen-code}/",
   "statusCode": 308
 }
 ```
@@ -136,12 +154,12 @@ The API's `type` URI uses `https://docs.warp.dev/errors/{underscore_code}`. **Ca
 ```json
 {
   "source": "/errors/:code",
-  "destination": "/reference/api-and-sdk/troubleshooting/errors/:code/",
+  "destination": "/factories/api-and-sdk/troubleshooting/errors/:code/",
   "statusCode": 308
 },
 {
   "source": "/errors/:code/",
-  "destination": "/reference/api-and-sdk/troubleshooting/errors/:code/",
+  "destination": "/factories/api-and-sdk/troubleshooting/errors/:code/",
   "statusCode": 308
 }
 ```
@@ -196,6 +214,7 @@ Summarize what was found:
 - Total error codes in `platformerrors.go`
 - Number of existing doc pages
 - New codes that were missing pages (list them)
+- Codes skipped by Step 3.5 because a related server flag is off in production (run report only, never the PR body)
 - Pages created, `src/sidebar.ts` entries added, redirects configured
 - Any codes skipped for redirects because they contain no underscore
 - Or confirm everything is already in sync

@@ -1,15 +1,16 @@
 ---
 title: Access, billing, and identity permissions
 description: >-
-  Understand how access to cloud agents works for individuals and teams, how
-  billing and credits apply, and how Warp maps user identities across
-  integrations.
+  Manage cloud agent access, usage billing, and identity permissions for
+  individuals and teams across integrations.
 sidebar:
-  label: "Access, billing, and identity"
+  label: "Cloud run access and billing"
 ---
 import { VARS } from '@data/vars';
 
-This page explains how access to cloud agents works for both individual users and teams, how billing and credits apply, and how Warp maps user identities across integrations.
+Cloud agent access depends on your plan and team membership. Billing follows the user or team responsible for the run.
+
+For membership, human roles, and shared settings, use [Teams and admin controls](/platform/teams-and-admin-controls/). The requirements below apply to standalone cloud-agent workflows. Factory access and funding have separate guidance.
 
 ---
 
@@ -19,18 +20,27 @@ Cloud agents can be used in two ways:
 
 **Individual users** (without a team):
 * Can run cloud agents via CLI or API
-* Can use Warp credits, including [cloud agent credits](/support-and-community/plans-and-billing/credits/#compute-credits)
+* Use available [usage balances](/support-and-community/plans-and-billing/credits/) for inference, hosted compute, and platform charges
 * Agents run on Warp-hosted infrastructure
 * Cannot use integrations (Slack, Linear, Jira, GitHub) or self-hosted agents
 
-**Teams** (users who are part of a [Warp team](/knowledge-and-collaboration/teams/)):
+**Teams** (users who are part of a [Warp team](/platform/teams-and-admin-controls/)):
 * All individual capabilities, plus:
 * Can use integrations (Slack, Linear, Jira, and the [GitHub integration](/platform/integrations/github/)) to trigger agents
 * Can self-host agents on their own infrastructure (Enterprise only)
 * Share team-level configuration (environments, secrets, integrations)
-* Team must be on Build, Max, or Business plan with at least 20 credits for cloud agents and integrations
+* Teams on Build, Max, or Business need available usage for cloud agents and integrations
 
 ---
+
+## Usage requirements
+
+Cloud runs on Warp-hosted compute need eligible usage for compute and, when using Warp-provided models, inference.
+
+* **Self-serve plans** - Use remaining included usage or an eligible purchased balance.
+* **Enterprise** - Usage requirements follow your service agreement.
+
+Check the balance for the [user or agent billed for the run](#billing-for-cloud-agent-runs). Spending limits and billing restrictions can block a run even when a balance remains.
 
 ## Individual access
 
@@ -38,8 +48,8 @@ Individual users can run cloud agents via the CLI or API without being part of a
 
 **How it works:**
 
-* Run agents using `oz agent run-cloud` or the {VARS.API_SDK_NAME}
-* Credits are drawn from your Warp credits (including cloud agent credits, when applicable)
+* Run agents using `oz agent run-cloud` or the {VARS.WARP_PLATFORM_API}
+* Applicable charges draw from your available usage
 * Agents execute on Warp-hosted infrastructure
 
 **What you can do:**
@@ -58,7 +68,7 @@ Individual users can run cloud agents via the CLI or API without being part of a
 
 ## Team access
 
-A [Warp team](/knowledge-and-collaboration/teams/) is a group of users who share configuration and collaborate on cloud agents. Teams can be created on any plan, including Free.
+A [Warp team](/platform/teams-and-admin-controls/) groups people and resources so you can manage membership, access, and settings. Teams are available on self-serve plans, including Free, and Enterprise plans.
 
 **What teams enable:**
 
@@ -67,42 +77,45 @@ A [Warp team](/knowledge-and-collaboration/teams/) is a group of users who share
 * **Self-hosting** - Run agents on your own infrastructure (Enterprise only)
 * **Team visibility** - Shared observability into agent runs and history
 
-Integrations are created at the team level, not per-user. Once a Slack or Linear integration is installed, everyone on your Warp team can use **@warp** in the connected workspace. The integration behaves the same way for all teammates, and everyone shares the same underlying environment configuration. The GitHub integration is team-level in the same way: once an admin enables the GitHub organization, any teammate with a connected GitHub account can start a run by mentioning **@warp-agent**.
+Integrations are created at the team level, not per-user. Installing Slack or Linear makes the integration available to the connected Warp team, but does not link every teammate's personal account. Each teammate completes any requested account linking before starting work. For the GitHub integration, a teammate connects their GitHub account before starting a run with **@warp-agent**.
 
 When someone triggers a cloud agent for the first time, Warp may prompt them to grant GitHub authorization so the agent can open pull requests or push branches under their identity. This allows each run to use the correct permissions without requiring additional setup from an admin.
 
 #### Requirements for integrations
 
-Integrations and [cloud agents](/platform/) run inside Warp's cloud, which means usage is billed based on [credits](/support-and-community/plans-and-billing/credits/).
+Integrations start [cloud runs](/platform/). [Platform usage](/support-and-community/plans-and-billing/platform-credits/) applies to billable agent time; Warp-hosted compute and Warp-provided inference add their respective charges. Enterprise terms follow your contract.
 
 Your team must meet the following requirements to run integrations:
 
-* You must be on a **Build, Max, or Business** plan with [add-on credits](/support-and-community/plans-and-billing/add-on-credits/) enabled, or on an **Enterprise** plan with a team credit pool per your contract.
-* Your team needs at least **20 credits** available to run cloud agents and integrations
+* You must be on a **Build, Max, or Business** plan with [usage purchases](/support-and-community/plans-and-billing/add-on-credits/) enabled, or an eligible **Enterprise** plan.
+* The billed user or team must meet the [usage requirements](#usage-requirements).
 
-When a user triggers an agent through an integration (like Slack or Linear), the run draws from credits based on who the run is billed to:
+See [billing for cloud agent runs](#billing-for-cloud-agent-runs) for run attribution and what happens when usage runs out.
 
-* **User-triggered runs on Build, Max, or Business** - Warp draws from any [cloud agent credits](/support-and-community/plans-and-billing/credits/#compute-credits) the user has, then the user's plan-included credits, then the team's shared add-on credit pool.
-* **Agent API key or scheduled cloud agent runs on Build, Max, or Business** - Warp bills the team owner. The waterfall is: the owner's plan-included credits, then the team's shared add-on credit pool. With auto-reload off, the request is blocked when both are depleted. With auto-reload on, usage can trigger a reload into the team's shared pool subject to the team-wide monthly spend cap; once the cap is reached, runs are blocked until the cap resets or increases.
-* **Enterprise plans** - Runs draw from the team-scoped credit pool, per your Enterprise contract terms.
-
-If all applicable credit sources are exhausted and no auto-reload is configured, integrations and cloud agents will not run until credits are added. See [add-on credits](/support-and-community/plans-and-billing/add-on-credits/) for the full self-serve waterfall and [platform credits](/support-and-community/plans-and-billing/platform-credits/) for the third bucket that applies to every cloud agent run.
-
-:::note
 If you're on an Enterprise plan, please reach out to [contact sales](https://www.warp.dev/contact-sales) with any billing questions related to integrations.
-:::
 
 ### Identity mapping
 
 Warp needs a reliable way to know which person a cloud agent run is acting for, across Warp, Slack, Linear, and GitHub.
 
-* Slack uses a dedicated account-linking flow to map a Slack user to their Warp account. This is the recommended path for Slack-triggered agents, since it doesn’t rely on email matching.
-* Linear currently maps identities using email address matching. Your Linear email must match your Warp account email for Warp to correctly attribute and scope agent runs.
+* **Slack** - Follow the first-use link to connect your Slack account to your Warp account, then mention the bot again with your request. See [Slack identity and team access](/platform/integrations/slack/#identity-mapping-and-team-access).
+* **Linear** - Link your Linear account to the intended Warp account through the first-use prompt. Matching email addresses is not a substitute for this link. Follow [Linking your Linear account](#linking-your-linear-account) below.
 * The [GitHub integration](/platform/integrations/github/) maps the GitHub account that mentioned `@warp-agent` to the Warp account that connected it, rather than by email. Until a teammate connects their GitHub account, Warp replies in the thread with a link to connect instead of starting a run. That binding sets run attribution, team ownership, and billing; the run's GitHub access comes from the app installation instead.
-* Each teammate must authorize GitHub before an agent can write PRs or push branches on their behalf
-* For Slack-triggered, Linear-triggered, and locally triggered runs, agents operate using the GitHub permissions of the triggering user
+* **GitHub authorization for runs acting as you** - Complete any authorization Warp requests before the agent writes pull requests or pushes branches on your behalf. Another teammate's installation does not connect your GitHub account.
 
-This ensures runs are scoped to what the user is allowed to see and modify, and that ownership of PRs remains clear across teams and repositories. The two exceptions are agent API key runs with [team GitHub authorization](#team-github-authorization) and runs started from an `@warp-agent` mention, which both authenticate as the Warp Factories GitHub App installation.
+Account linking identifies the requester. Repository access also depends on the run's execution identity. Runs acting as a user use that user's GitHub authorization. Agent API key runs with [team GitHub authorization](#team-github-authorization) and GitHub integration runs use GitHub App installation access instead.
+
+#### Linking your Linear account
+
+For the standalone Linear integration:
+
+1. If Warp responds to your first request with an account-linking prompt, open that link and sign in to the intended Warp account.
+2. Confirm that account belongs to the Warp team connected to the Linear integration.
+3. Return to the original Linear session and reply to Warp to start the run. Linking alone does not resume the initial request.
+
+Complete any additional authorization requested for the run's execution identity.
+
+{/* VERIFY: Test standalone Linear account linking, team validation, and the reply required after linking in production. The standalone handler and account-binding flow were source-checked; factory-specific email resolution was not used as evidence. No live-account test was performed. */}
 
 ---
 
@@ -110,7 +123,7 @@ This ensures runs are scoped to what the user is allowed to see and modify, and 
 
 By default, cloud agents authenticate with GitHub using the personal token of the user who triggered the run. Team GitHub authorization gives you an alternative: authenticate with the **Warp Factories** GitHub App instead, so agents can clone repositories and open pull requests without relying on any individual's token.
 
-This is useful for fully automated workflows that use an [agent API key](/reference/cli/api-keys/), like CI/CD pipelines, scheduled agents, and SDK-triggered runs, where you want code changes attributed to the GitHub App rather than a specific person.
+This is useful for fully automated workflows that use an [agent API key](/agents/cli/oz-cli/api-keys/), like CI/CD pipelines, [scheduled agents](/platform/triggers/scheduled-agents/), and SDK-triggered runs, where you want code changes attributed to the GitHub App rather than a specific person.
 
 ### How it works
 
@@ -123,21 +136,21 @@ The GitHub App token gives the agent access to the repositories included in the 
 1. **Install the Warp Factories GitHub App.** A user with admin permissions on the GitHub organization installs the [Warp Factories](https://github.com/apps/warp-factories) GitHub App. During installation, grant the app access to **all repositories** or **selected repositories** in your org.
 
    :::note
-There are two places you may encounter this installation flow:
+   There are two places you may encounter this installation flow:
    * During the first-time experience for the {VARS.WARP_AUTOMATION_PLATFORM}, when you connect your GitHub account.
    * When you click **Configure access on GitHub** in the repository selector while creating an environment.
 
    Each installation is scoped to a single GitHub organization or personal account — you can install the app to multiple orgs separately.
-:::
+   :::
 
-   <figure>
+   <figure style={{ maxWidth: "563px" }}>
    ![Warp Factories GitHub App installation page showing repository access options](../../../assets/agent-platform/oz-github-app-installation.png)
    <figcaption>Installing the Warp Factories GitHub App.</figcaption>
    </figure>
 
-2. **Enable the GitHub org for your Warp team.** A Warp team admin opens the Admin Panel in the Warp app (**Settings** > **Admin Panel** > **Platform**) and adds the GitHub organization under **Enabled GitHub Orgs**. This associates the GitHub App installation with your Warp team.
+2. **Enable the GitHub org for your Warp team.** A team admin opens the [Admin Panel](https://app.warp.dev/admin/), confirms the team, and clicks **Platform**. Under **Enabled GitHub Orgs**, add the GitHub organization. This associates the GitHub App installation with your Warp team.
 
-   <figure>
+   <figure style={{ maxWidth: "736px" }}>
    ![Enabled GitHub Orgs setting in the Admin Panel Platform section](../../../assets/agent-platform/admin-panel-enabled-github-orgs.png)
    <figcaption>Enabled GitHub Orgs setting in the Admin Panel.</figcaption>
    </figure>
@@ -146,7 +159,7 @@ There are two places you may encounter this installation flow:
 
 ### How this relates to environments
 
-An [environment](/platform/environments/) is a template for a cloud agent's sandbox — it defines the Docker image, repos, and setup commands, but it does not carry its own GitHub permissions. The same environment can be used by different users or by agent API key runs, and each will authenticate to GitHub independently.
+An [environment](/factories/environments/) is a template for a cloud agent's sandbox — it defines the Docker image, repos, and setup commands, but it does not carry its own GitHub permissions. The same environment can be used by different users or by agent API key runs, and each will authenticate to GitHub independently.
 
 The environment configuration and the **Enabled GitHub Orgs** setting in the Admin Panel serve different purposes:
 
@@ -157,19 +170,17 @@ The environment configuration and the **Enabled GitHub Orgs** setting in the Adm
 
 Team GitHub authorization is complementary to the existing personal token flow:
 
-* **User-triggered runs** (personal API key, Slack, Linear, Warp app) - The agent authenticates using the triggering user's personal token. PRs and commits are attributed to that user.
+* **Runs acting as a user** - The agent authenticates using that user's personal token. PRs and commits are attributed to that user. Check the configured execution identity for Slack or Linear rather than assuming every trigger acts as its requester.
 * **Agent API key runs with GitHub App authorization** - The agent authenticates as the GitHub App installation. On GitHub, PRs and commits are attributed to the Warp Factories GitHub App rather than any individual user. In the {VARS.DASHBOARD}, the run is attributed to the bound [cloud agent](/platform/agents/), which controls run filtering and audit attribution on the Warp side.
 * **[GitHub integration](/platform/integrations/github/) runs** (an `@warp-agent` mention on an issue or pull request) - The agent authenticates as the installation that delivered the event, so its repository access and its GitHub attribution match the agent API key flow. In the {VARS.DASHBOARD} the run is still attributed to the teammate who wrote the mention, and their team is billed.
 
-These flows can coexist on the same team. Personal tokens are still used for user-triggered runs from a personal API key, Slack, Linear, and the Warp app, and the GitHub App installation token is used for agent API key runs and for GitHub integration runs.
+These flows can coexist on the same team. A trigger's requester, execution identity, and repository authorization are related but distinct choices.
 
 :::caution
 GitHub App installation tokens are scoped to a single GitHub organization at a time. If your team works across repos in multiple GitHub organizations, the agent can only use the installation token for the organization enabled in the Admin Panel. Repos in other organizations require user-triggered runs with a personal API key.
 :::
 
-:::note
 To change which repositories the GitHub App can access, edit the app installation in your [GitHub settings](https://github.com/settings/installations).
-:::
 
 ---
 
@@ -188,58 +199,33 @@ Warp stores only the content required for the agent to complete its task. You ca
 
 #### GitHub
 
-Warp’s behavior in GitHub is defined by two layers of control:
+GitHub access follows the run's configured execution identity:
 
-1. **The Warp GitHub App installation scope**
-   * Determines which organizations and repositories Warp can read and write to
-   * Can be edited at any time in GitHub settings
-2. **Permissions of the triggering user**
-   * Agents inherit the user’s read/write privileges
-   * Agents cannot elevate permissions, see additional repos, or write to repos the user cannot access
+* **Runs acting as a user** - Use that user's GitHub authorization and repository permissions.
+* **GitHub App runs** - Use the repositories selected for the app installation, rather than the requester's personal token.
 
-**In practice, agents can only operate on repositories that:**
+An environment's repository list specifies what to check out. It does not grant GitHub permissions. See [Personal tokens vs. GitHub App tokens](#personal-tokens-vs-github-app-tokens) before choosing credentials for a workflow.
 
-* Are included in the environment configuration
-* Are accessible to both the GitHub app and the triggering user.
-
-Runs triggered by an `@warp-agent` mention through the [GitHub integration](/platform/integrations/github/) follow the first layer only. Warp receives the content of the issue, pull request, or review thread that carried the mention, including the recent comments and the diff of a commented file, and the run authenticates with the GitHub App installation that delivered the event. Cloning, commits, branches, pull requests, and status comments all use that installation's access rather than the mentioning user's, so the installation's repository selection is the only boundary on what those runs can reach. The repository that triggered the mention is cloned alongside any repositories in the configured environment, and only the repositories that installation covers are available to the agent.
+Runs triggered by an `@warp-agent` mention through the [GitHub integration](/platform/integrations/github/) use installation access. Warp receives the content of the issue, pull request, or review thread that carried the mention, including the recent comments and the diff of a commented file, and the run authenticates with the GitHub App installation that delivered the event. Cloning, commits, branches, pull requests, and status comments all use that installation's access rather than the mentioning user's. The repository that triggered the mention is cloned alongside any repositories in the configured environment, and only the repositories that installation covers are available to the agent.
 
 ---
 
-## Additional notes: how cloud agents use credits
+<span id="additional-notes-how-cloud-agents-use-credits" />
+<span id="how-credit-usage-works" />
 
-Cloud agents can run automatically in the background when activated by a trigger such as a Slack mention, a Linear update, or a scheduled task. These runs require compute and model usage, which translates to credit consumption.
+## Billing for cloud agent runs
 
-**Typical credit usage:**
+Cloud agent runs consume usage dollars or credits, depending on your plan. They also incur [platform usage](/support-and-community/plans-and-billing/platform-credits/) for billable agent time, plus charges for Warp-hosted compute and Warp-provided inference.
 
-Cloud agent runs consume credits based on the complexity of the task and whether an environment is used. The exact amount varies by run.
+For factory runs, use the [shared funding requirements](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs). On self-serve team plans, standalone cloud-run billing follows the trigger:
 
-#### How credit usage works
+* **Runs acting as you** - Use your eligible included and purchased usage on the team. See [team purchase balances](/support-and-community/plans-and-billing/add-on-credits/#tracking-purchases-and-team-usage) for shared and member-specific balances.
+* **Agent API key runs** - Use eligible shared team usage, not the team owner's personal included allowance. Cloud agents don't receive a separate per-seat allowance.
+* **User-created schedules** - Use the creator's eligible usage by default. If configured to run as a cloud agent, the schedule uses shared team usage instead.
 
-How credits are consumed depends on how the agent run is triggered and authenticated:
+Enterprise availability and billing follow your contract. Dedicated cloud allowances can be used before general-purpose balances. If no usable balance remains, a run can fail with an [insufficient credits](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/) error. Repeated unattended runs can trigger purchases subject to the team's [spend controls](/support-and-community/plans-and-billing/add-on-credits/#configuring-a-monthly-spend-limit). Contact your account manager with questions about your team's cloud run billing.
 
-**User-triggered runs** (CLI with personal API key, Slack, Linear, or the Warp app):
-
-* Runs are tied to the triggering user's identity.
-* On Build, Max, and Business plans, Warp consumes credits in a fixed order. You cannot prioritize user-scoped grants ahead of shared team grants:
-  1. The triggering user's monthly credits included with their plan.
-  2. Shared bonus or add-on grants available to the active team (team-wide pool first).
-  3. The triggering user's remaining user-scoped bonus or add-on grants that apply to the active team. This includes any remaining add-on credit balance purchased between May and August 2026. Warp uses these grants only after shared team grants are exhausted.
-* On Enterprise plans, runs draw from the team-scoped credit pool, per your Enterprise contract terms.
-
-**Agent API key and scheduled cloud agent runs** (fully automated workflows):
-
-* Runs are not tied to any individual user.
-* On Build, Max, and Business plans, Warp bills the team owner: the owner's plan-included credits, then the team's shared add-on credit pool. With auto-reload off, the request is blocked when both are depleted. With auto-reload on, usage can trigger a reload into the team's shared pool subject to the team-wide monthly spend cap.
-* On Enterprise plans, these runs draw from the team-scoped credit pool, per your Enterprise contract terms.
-* Ideal for CI/CD pipelines, scheduled tasks, and other automated workflows.
-* For workflows that require code changes (opening pull requests, pushing branches, or writing to a repository), configure [team GitHub authorization](#team-github-authorization) so the agent can authenticate with the Warp Factories GitHub App. Alternatively, use a [personal API key](/reference/cli/api-keys/) to authenticate as an individual user.
-
-For more details on creating and using API keys, see [API Keys](/reference/cli/api-keys/).
-
-:::note
-When a user triggers an agent via Slack or Linear, the run still follows that same order — plan-included credits first, then shared team grants, then any applicable user-scoped grants — as long as the triggering user's identity can be mapped to their Warp account.
-:::
+For automated workflows that write to repositories, configure [team GitHub authorization](#team-github-authorization), or use a [personal API key](/agents/cli/oz-cli/api-keys/) to act as an individual user.
 
 #### Who configures triggers and workflows
 
@@ -250,12 +236,7 @@ All triggers and instructions used by cloud agents are defined and controlled by
 
 #### Staying aware of usage
 
-Because triggers and instructions are configured by your team, the credits consumed when an agent runs are billed according to the model above:
-
-* **Build, Max, Business** - User-triggered runs draw from the triggering user's plan-included credits, then shared team grants, then any remaining user-scoped grants. Agent API key runs and scheduled cloud agent runs are billed to the team owner (the owner's plan-included credits, then the team's shared add-on credit pool, subject to the team-wide spend cap when auto-reload is on).
-* **Enterprise** - All runs draw from the team-scoped credit pool, per your Enterprise contract terms.
-
-It's the team's responsibility to manage triggers, confirm they behave as intended, and monitor usage. Reviewing triggers, prompts, and agent behavior periodically helps ensure that credit usage aligns with expectations.
+Review your triggers and available balance before relying on unattended runs. In the Warp app, open **Settings** > **Billing and usage** for usage and purchase controls.
 
 ---
 
@@ -263,14 +244,16 @@ It's the team's responsibility to manage triggers, confirm they behave as intend
 
 If a cloud agent or integration run fails with an error code, use the error reference to narrow the fix:
 
-* **Missing GitHub or external authorization** - See [`external_authentication_required`](/reference/api-and-sdk/troubleshooting/errors/external-authentication-required/) when a user needs to authorize GitHub, Slack, or Linear before a run can continue.
-* **Insufficient repo permissions** - See [`not_authorized`](/reference/api-and-sdk/troubleshooting/errors/not-authorized/) when the triggering user or GitHub App lacks access to the repo the agent needs.
-* **Credits or spend caps block a run** - See [`insufficient_credits`](/reference/api-and-sdk/troubleshooting/errors/insufficient-credits/) or [`budget_exceeded`](/reference/api-and-sdk/troubleshooting/errors/budget-exceeded/) when the billed account has depleted credits or reached a configured spend cap.
+* **Missing GitHub or external authorization** - See [`external_authentication_required`](/factories/api-and-sdk/troubleshooting/errors/external-authentication-required/) when a user needs to authorize GitHub, Slack, or Linear before a run can continue.
+* **Insufficient repo permissions** - See [`not_authorized`](/factories/api-and-sdk/troubleshooting/errors/not-authorized/) when the triggering user or GitHub App lacks access to the repo the agent needs.
+* **Usage or spend caps block a run** - See [`insufficient_credits`](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/) or [`budget_exceeded`](/factories/api-and-sdk/troubleshooting/errors/budget-exceeded/) when the billed account has no usable balance or reached a configured limit.
 
 ---
 
-## Related resources
+<span id="related-resources" />
 
-* [Add-on credits](/support-and-community/plans-and-billing/add-on-credits/) - How team-shared add-on credits, auto-reload, and the team-wide spend cap work on self-serve plans.
-* [Platform credits](/support-and-community/plans-and-billing/platform-credits/) - The third credit bucket that applies to every cloud agent run, alongside AI credits and compute credits.
-* [Credits overview](/support-and-community/plans-and-billing/credits/) - The full credit model across plans.
+## Related pages
+
+* [Purchasing additional usage](/support-and-community/plans-and-billing/add-on-credits/) - Shared balances, auto-reload, and purchase limits
+* [Platform usage](/support-and-community/plans-and-billing/platform-credits/) - Agent-hour billing for cloud runs
+* [Usage and billing](/support-and-community/plans-and-billing/credits/) - Charge components and billing units

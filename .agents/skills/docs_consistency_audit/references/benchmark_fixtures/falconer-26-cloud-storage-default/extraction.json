@@ -1,0 +1,117 @@
+{
+  "adjudicated_findings": [
+    {
+      "authority_reason": "Reviewed Nov 24 Falconer benchmark authority precedence.",
+      "candidate_id": "sha256:7a1447af282002ecac81230a023fb43139afa9497ebb5bb9d92808eb2d311884",
+      "canonical_source": "public-source-derived",
+      "claim_ids": [
+        "sha256:372307f994f6f67d13e34d7da0598637944b5adcfca01cc8584e3fd7ed19a642",
+        "sha256:4aad5f83bdb27a0f8a4ad6255883bace18b538489588fca93398c4e39e0e0911"
+      ],
+      "confidence": "high",
+      "context_complete": true,
+      "qualifier_status": "complete",
+      "rationale": "Reviewed Nov 24 Falconer benchmark context adjudication.",
+      "rationale_class": "benchmark-context",
+      "scope_quotes": [
+        {
+          "quote": "agents.cloud_conversation_storage_enabled defaults to true",
+          "source": {
+            "content_sha256": "86fcc676448c56c0856daaf9efc1d5e2203b53bffd3719ff6f79342d1d80f898",
+            "heading": "Claim",
+            "heading_anchor": "claim",
+            "line_end": 5,
+            "line_start": 5,
+            "path": "left.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/benchmark/falconer-26-cloud-storage-default-left",
+            "visibility": "public"
+          }
+        },
+        {
+          "quote": "By default, your agent conversations are stored locally on your machine",
+          "source": {
+            "content_sha256": "7bfa804f43ed274a6179150e9b43806e2daa2e21b7765de7af67d9b7c6c832ce",
+            "heading": "Claim",
+            "heading_anchor": "claim",
+            "line_end": 5,
+            "line_start": 5,
+            "path": "right.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/benchmark/falconer-26-cloud-storage-default-right",
+            "visibility": "public"
+          }
+        }
+      ],
+      "severity": "high",
+      "suggested_resolution": "Review the conflicting public claims.",
+      "suggested_resolution_class": "human-review",
+      "title": "falconer-26-cloud-storage-default",
+      "verdict": "contradiction"
+    }
+  ],
+  "claims": [
+    {
+      "category": "settings-default",
+      "entity": "agents.cloud_conversation_storage_enabled",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "default-value",
+      "qualifiers": {},
+      "quote": "agents.cloud_conversation_storage_enabled defaults to true",
+      "source": {
+        "content_sha256": "86fcc676448c56c0856daaf9efc1d5e2203b53bffd3719ff6f79342d1d80f898",
+        "heading": "Claim",
+        "heading_anchor": "claim",
+        "line_end": 5,
+        "line_start": 5,
+        "path": "left.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/benchmark/falconer-26-cloud-storage-default-left",
+        "visibility": "public"
+      },
+      "source_class": "public-source-derived",
+      "topic": "settings-default",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "category": "settings-default",
+      "entity": "agents.cloud_conversation_storage_enabled",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "default-value",
+      "qualifiers": {},
+      "quote": "By default, your agent conversations are stored locally on your machine",
+      "source": {
+        "content_sha256": "7bfa804f43ed274a6179150e9b43806e2daa2e21b7765de7af67d9b7c6c832ce",
+        "heading": "Claim",
+        "heading_anchor": "claim",
+        "line_end": 5,
+        "line_start": 5,
+        "path": "right.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/benchmark/falconer-26-cloud-storage-default-right",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "settings-default",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "evidence_manifest": {
+    "left.mdx": "86fcc676448c56c0856daaf9efc1d5e2203b53bffd3719ff6f79342d1d80f898",
+    "right.mdx": "7bfa804f43ed274a6179150e9b43806e2daa2e21b7765de7af67d9b7c6c832ce"
+  },
+  "extraction_failures": [],
+  "processed_pages": [
+    "left.mdx",
+    "right.mdx"
+  ],
+  "schema_version": 1
+}

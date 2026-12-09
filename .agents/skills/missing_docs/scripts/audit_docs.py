@@ -15,6 +15,7 @@ Audited surfaces:
   - Settings (define_setting! toml_path registry vs all-settings.mdx)
   - Oz web app routes (AgentsApp.tsx) [snapshot/diff only]
   - Server-side agent tools (multi_agent ToolName constants) [snapshot/diff only]
+  - Built-in managed MCP server tools (managed_mcp/warp_*_mcp catalogs) [snapshot/diff only]
   - Bundled + channel-gated skills [snapshot/diff only]
   - Docs structure (pages missing from the sidebar)
   - Stale doc references (documented settings/keybinding actions removed from code)
@@ -44,6 +45,7 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -68,8 +70,26 @@ SKILL_DIR = SCRIPT_DIR.parent
 SURFACE_MAP_PATH = SKILL_DIR / "references" / "feature_surface_map.md"
 STALE_TERMS_PATH = SKILL_DIR / "references" / "stale_terms.md"
 DEFAULT_SNAPSHOT_PATH = SKILL_DIR / "references" / "surface_snapshot.json"
+CONSISTENCY_SEEDS_PATH = SKILL_DIR / "references" / "consistency_seeds.json"
+SNAPSHOT_DISPOSITIONS_FILENAME = "surface_snapshot_dispositions.json"
+SNAPSHOT_DISPOSITION_SCHEMA_VERSION = 2
 
 SNAPSHOT_SCHEMA_VERSION = 2
+SNAPSHOT_DISPOSITIONS = (
+    "documented",
+    "mapped",
+    "internal",
+    "no_docs_needed",
+    "removed",
+)
+CONSISTENCY_STATUSES = (
+    "fix",
+    "policy_blocker",
+    "owner_confirmation",
+    "resolved_on_main",
+    "out_of_scope",
+)
+CONSISTENCY_DISPOSITIONS = ("fixed", "blocked", "resolved", "out_of_scope")
 
 # Heading that starts the machine-generated telemetry table in privacy.mdx.
 # Matches TELEMETRY_TABLE_HEADING in the release_updates skill's
@@ -86,7 +106,39 @@ EXTRACTION_FLOORS = {
     "slash commands": 10,
     "API routes": 10,
     "settings": 100,
+    "managed MCP tools": 20,
 }
+
+# Docs directories the CLI and API audits scope their prose search to, relative
+# to src/content/docs. Ordered; the first existing directory wins, so a legacy
+# path can stay listed after the current one.
+#
+# These are the docs-side mirror of EXTRACTION_FLOORS: when the docs IA moves
+# and the path here does not, every command or route reads as uncovered and the
+# run reports a wall of false positives. `reference/cli` and
+# `reference/api-and-sdk` did exactly that after the content moved under
+# `agents/cli` and `factories/api-and-sdk`. Resolution now fails loud instead
+# (see _resolve_docs_dir), matching how parse_settings_doc() reports a moved
+# all-settings.mdx.
+CLI_DOCS_DIRS = ("agents/cli", "reference/cli")
+API_DOCS_DIRS = ("factories/api-and-sdk", "reference/api-and-sdk")
+GUI_SLASH_DOCS = (
+    "agents/capabilities/slash-commands.mdx",
+    "agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+)
+CLI_SLASH_DOCS = (
+    "agents/cli/reference.mdx",
+    "agents/cli/input-and-shell-commands.mdx",
+)
+
+
+def _resolve_docs_dir(docs_root: Path, candidates: tuple[str, ...]) -> Path | None:
+    """Return the first candidate subdirectory of docs_root that exists."""
+    for rel in candidates:
+        path = docs_root.joinpath(*rel.split("/"))
+        if path.is_dir():
+            return path
+    return None
 
 # ---------------------------------------------------------------------------
 # Surface map parser
@@ -982,10 +1034,106 @@ def parse_openapi_paths(openapi_text: str) -> set[str]:
     every parameterized endpoint look absent from the spec.
     """
     paths = set()
-    for match in re.finditer(r"""(?m)^\s{2}(?:'(/[^']+)'|"(/[^"]+)"|(/[^\s:'"]+)):""", openapi_text):
+    for match in re.finditer(r"""(?m)^\s{2}(?:'(/[^']+)'|"(/[^\"]+)"|(/[^\s:'"]+)):""", openapi_text):
         path = match.group(1) or match.group(2) or match.group(3)
         paths.add(_normalize_path_params(path))
     return paths
+
+
+def parse_openapi_query_params(openapi_text: str) -> dict[str, set[str]]:
+    """Extract {normalized_path: {query_param_names}} from OpenAPI YAML text."""
+    params_by_path: dict[str, set[str]] = {}
+    in_paths = False
+    current_path: str | None = None
+    in_parameters = False
+    param_indent = 0
+    current_name: str | None = None
+    current_in: str | None = None
+
+    def flush() -> None:
+        nonlocal current_name, current_in
+        if current_path and current_name and current_in == "query":
+            params_by_path.setdefault(_normalize_path_params(current_path), set()).add(current_name)
+        current_name = None
+        current_in = None
+
+    for raw_line in openapi_text.splitlines():
+        if not raw_line.strip() or raw_line.lstrip().startswith("#"):
+            continue
+        indent = len(raw_line) - len(raw_line.lstrip(" "))
+        stripped = raw_line.strip()
+        if indent == 0:
+            flush()
+            in_paths = stripped == "paths:"
+            current_path = None
+            in_parameters = False
+            continue
+        if not in_paths:
+            continue
+        if indent == 2 and stripped.endswith(":"):
+            candidate = stripped[:-1].strip("'\"")
+            if candidate.startswith("/"):
+                flush()
+                current_path = candidate
+                in_parameters = False
+            continue
+        if indent == 4 and stripped[:-1].lower() in {"get", "post", "put", "patch", "delete"} and stripped.endswith(":"):
+            flush()
+            in_parameters = False
+            continue
+        if indent == 6 and stripped == "parameters:":
+            flush()
+            in_parameters = True
+            param_indent = indent
+            continue
+        if in_parameters and indent <= param_indent:
+            flush()
+            in_parameters = False
+            continue
+        if in_parameters:
+            if stripped.startswith("- "):
+                flush()
+                stripped = stripped[2:].strip()
+            if stripped.startswith("name:"):
+                current_name = stripped.split(":", 1)[1].strip().strip("'\"")
+            elif stripped.startswith("in:"):
+                current_in = stripped.split(":", 1)[1].strip().strip("'\"")
+    flush()
+    return params_by_path
+
+
+def parse_slash_command_surfaces(warp_repo: Path) -> dict[str, set[str]]:
+    """Map static slash command names to their supported surfaces ({'gui'}, {'cli'}, or both)."""
+    registry_dir = (
+        warp_repo / "app" / "src" / "search" / "slash_command_menu" / "static_commands"
+    )
+    if not registry_dir.exists():
+        return {}
+    surfaces: dict[str, set[str]] = {}
+    for rs_file in sorted(registry_dir.glob("*.rs")):
+        if rs_file.name.endswith("_tests.rs"):
+            continue
+        content = rs_file.read_text(encoding="utf-8", errors="replace")
+        constants = dict(re.findall(
+            r'\bconst\s+([A-Z][A-Z0-9_]*)\s*:\s*&(?:\'static\s+)?str\s*'
+            r'=\s*"(/[a-z0-9][a-z0-9-]*)"\s*;',
+            content,
+        ))
+        for match in re.finditer(r"StaticCommand\s*\{([^}]*)\}", content, re.DOTALL):
+            body = match.group(1)
+            name_m = re.search(r'name:\s*(?:"(/[a-z0-9][a-z0-9-]*)"|([A-Z][A-Z0-9_]*))', body)
+            if not name_m:
+                continue
+            cmd = name_m.group(1) or constants.get(name_m.group(2), "")
+            if not cmd:
+                continue
+            if "GuiAndTui" in body:
+                surfaces[cmd] = {"gui", "cli"}
+            elif "TuiOnly" in body:
+                surfaces[cmd] = {"cli"}
+            else:
+                surfaces[cmd] = {"gui"}
+    return surfaces
 
 # ---------------------------------------------------------------------------
 # Extraction: slash commands (warp client repo)
@@ -1004,8 +1152,17 @@ def parse_slash_commands(warp_repo: Path) -> list[str]:
     for rs_file in sorted(registry_dir.glob("*.rs")):
         if rs_file.name.endswith("_tests.rs"):
             continue
-        for match in re.finditer(r'name:\s*"(/[a-z0-9][a-z0-9-]*)"', rs_file.read_text()):
+        content = rs_file.read_text()
+        constants = dict(re.findall(
+            r'\bconst\s+([A-Z][A-Z0-9_]*)\s*:\s*&(?:\'static\s+)?str\s*'
+            r'=\s*"(/[a-z0-9][a-z0-9-]*)"\s*;',
+            content,
+        ))
+        for match in re.finditer(r'name:\s*"(/[a-z0-9][a-z0-9-]*)"', content):
             names.add(match.group(1))
+        for match in re.finditer(r'\bname:\s*([A-Z][A-Z0-9_]*)\b', content):
+            if match.group(1) in constants:
+                names.add(constants[match.group(1)])
     return sorted(names)
 
 # ---------------------------------------------------------------------------
@@ -1138,6 +1295,71 @@ def parse_server_tools(warp_server: Path) -> list[str]:
         for match in native_tool_re.finditer(content):
             names.add(match.group(1))
     return sorted(names)
+
+
+def parse_managed_mcp_tools(warp_server: Path) -> dict[str, list[str]]:
+    """Parse built-in managed MCP server tool catalogs from warp-server.
+
+    Scans each `logic/ai/ambient_agents/managed_mcp/warp_*_mcp` package and
+    resolves registered tool names from:
+    - `mcp.Tool{Name: ...}` struct literals (literal or package const)
+    - `typedToolDef(name, ...)` registrations (used by warp_github_mcp)
+    - `tool("name", ...)` catalog helpers (used by warp_linear_sandbox_mcp)
+
+    Upstream vendored tools imported from third-party modules (such as
+    github-mcp-server) are not expanded here.
+    """
+    base = warp_server / "logic" / "ai" / "ambient_agents" / "managed_mcp"
+    if not base.exists():
+        print(f"Warning: {base} not found", file=sys.stderr)
+        return {}
+
+    const_re = re.compile(r'\b([A-Za-z_]\w*)\s*(?:string\s*)?=\s*"([a-z0-9_]+)"')
+    mcp_tool_re = re.compile(
+        r'mcp\.Tool\s*\{[^}]*?\bName\s*:\s*(?:"([a-z0-9_]+)"|([A-Za-z_]\w*))',
+        re.DOTALL,
+    )
+    typed_tool_re = re.compile(
+        r'\btypedToolDef\s*\(\s*(?:"([a-z0-9_]+)"|([A-Za-z_]\w*))\s*,'
+    )
+    helper_tool_re = re.compile(
+        r'(?<![.\w])tool\s*\(\s*(?:"([a-z0-9_]+)"|([A-Za-z_]\w*))\s*,'
+    )
+
+    servers: dict[str, list[str]] = {}
+    for entry in sorted(base.iterdir()):
+        if not entry.is_dir():
+            continue
+        if not (entry.name.startswith("warp_") and entry.name.endswith("_mcp")):
+            continue
+
+        file_contents: list[str] = []
+        consts: dict[str, str] = {}
+        for go_file in iter_source_files([entry], ".go"):
+            if go_file.name.endswith("_test.go"):
+                continue
+            try:
+                content = go_file.read_text(encoding="utf-8")
+            except Exception:
+                continue
+            file_contents.append(content)
+            for match in const_re.finditer(content):
+                consts[match.group(1)] = match.group(2)
+
+        names: set[str] = set()
+        for content in file_contents:
+            for pattern in (mcp_tool_re, typed_tool_re, helper_tool_re):
+                for match in pattern.finditer(content):
+                    literal, ident = match.group(1), match.group(2)
+                    if literal:
+                        names.add(literal)
+                    elif ident and ident in consts:
+                        names.add(consts[ident])
+
+        if names:
+            servers[entry.name] = sorted(names)
+
+    return servers
 
 
 def parse_bundled_skills(warp_repo: Path) -> dict[str, str]:
@@ -1425,14 +1647,23 @@ def audit_cli(warp_repo: Path, docs_root: Path, surface_map: dict,
     repo_root = DOCS_REPO_ROOT[0] or docs_root.parent.parent.parent
 
     # Read all CLI docs content
-    cli_docs_dir = docs_root / "reference" / "cli"
+    cli_docs_dir = _resolve_docs_dir(docs_root, CLI_DOCS_DIRS)
+    if cli_docs_dir is None:
+        return [{
+            "command": "(all)",
+            "severity": "high",
+            "reason": (
+                "CLI reference docs directory not found — the docs IA moved; "
+                "update CLI_DOCS_DIRS in audit_docs.py. Tried: "
+                f"{', '.join(CLI_DOCS_DIRS)}"
+            ),
+        }]
     cli_docs_text = {}
-    if cli_docs_dir.exists():
-        for f in find_markdown_files(cli_docs_dir):
-            try:
-                cli_docs_text[str(f)] = f.read_text(encoding="utf-8").lower()
-            except Exception:
-                pass
+    for f in find_markdown_files(cli_docs_dir):
+        try:
+            cli_docs_text[str(f)] = f.read_text(encoding="utf-8").lower()
+        except Exception:
+            pass
 
     def is_covered(cmd_str: str, search_phrase: str) -> bool:
         if cmd_str in cli_to_doc:
@@ -1497,21 +1728,28 @@ def audit_api(warp_server: Path, docs_root: Path, surface_map: dict,
     The public docs API reference (docs.warp.dev/api) renders
     developers/agent-api-openapi.yaml, so a route missing from the spec is a
     docs gap. Spec matching is param-name-insensitive ({runId} == {run_id}).
-    Use the warp-server `update-open-api-spec` skill / docs `sync-openapi-spec`
-    skill to fix spec drift rather than hand-editing.
     """
     routes = api_routes if api_routes is not None else parse_public_api_routes(warp_server)
     api_to_doc = surface_map.get("api_to_doc", {})
 
     # Read API docs
-    api_docs_dir = docs_root / "reference" / "api-and-sdk"
+    api_docs_dir = _resolve_docs_dir(docs_root, API_DOCS_DIRS)
+    if api_docs_dir is None:
+        return [{
+            "route": "(all)",
+            "severity": "high",
+            "reason": (
+                "API reference docs directory not found — the docs IA moved; "
+                "update API_DOCS_DIRS in audit_docs.py. Tried: "
+                f"{', '.join(API_DOCS_DIRS)}"
+            ),
+        }]
     api_docs_text = {}
-    if api_docs_dir.exists():
-        for f in find_markdown_files(api_docs_dir):
-            try:
-                api_docs_text[str(f)] = f.read_text(encoding="utf-8").lower()
-            except Exception:
-                pass
+    for f in find_markdown_files(api_docs_dir):
+        try:
+            api_docs_text[str(f)] = f.read_text(encoding="utf-8").lower()
+        except Exception:
+            pass
 
     # Also check OpenAPI spec (lives at repo root, not under content/docs)
     repo_root = DOCS_REPO_ROOT[0] or docs_root.parent
@@ -1572,13 +1810,65 @@ def audit_api(warp_server: Path, docs_root: Path, surface_map: dict,
                 "severity": "medium",
                 "reason": (
                     f"Public API endpoint '{rel_route_str}' is missing from the "
-                    "OpenAPI spec (developers/agent-api-openapi.yaml) — run the "
-                    "sync-openapi-spec skill, or map it as internal in the "
+                    "OpenAPI spec (developers/agent-api-openapi.yaml) — report "
+                    "publication drift to warp-server's sync_public_openapi_to_docs "
+                    "workflow owner, or map it as internal in the "
                     "surface map"
                 ),
             })
 
+    findings.extend(audit_api_query_parameters(openapi_text, api_docs_dir))
     return findings
+
+
+_ENDPOINT_LINE_RE = re.compile(r"`(?:GET|POST|PUT|PATCH|DELETE)\s+(/[^`\s]+)`")
+_FILTERS_FOR_RE = re.compile(r"\bfilters\s+for\s+([^.\n]+)", re.IGNORECASE)
+_QUERY_PARAM_TOKEN_RE = re.compile(r"\b([a-z][a-z0-9]*(?:_[a-z0-9]+)+)\b")
+
+
+def audit_api_query_parameters(openapi_text: str, api_docs_dir: Path) -> list[dict]:
+    """Flag documented snake_case query filter parameters that are absent from the OpenAPI spec."""
+    if not openapi_text or not api_docs_dir.is_dir():
+        return []
+    params_by_path = parse_openapi_query_params(openapi_text)
+    if not params_by_path:
+        return []
+    findings: list[dict] = []
+    for doc_file in find_markdown_files(api_docs_dir):
+        try:
+            lines = doc_file.read_text(encoding="utf-8").splitlines()
+        except Exception:
+            continue
+        current_path: str | None = None
+        for line_no, raw_line in enumerate(lines, 1):
+            ep_match = _ENDPOINT_LINE_RE.search(raw_line)
+            if ep_match:
+                current_path = _normalize_path_params(ep_match.group(1))
+                continue
+            if not current_path or current_path not in params_by_path:
+                continue
+            unescaped = raw_line.replace("\\_", "_")
+            filter_match = _FILTERS_FOR_RE.search(unescaped)
+            if not filter_match:
+                continue
+            valid_params = params_by_path[current_path]
+            for token_match in _QUERY_PARAM_TOKEN_RE.finditer(filter_match.group(1)):
+                param_name = token_match.group(1)
+                if param_name not in valid_params:
+                    findings.append({
+                        "route": f"GET {current_path}",
+                        "parameter": param_name,
+                        "file": str(doc_file),
+                        "line": line_no,
+                        "severity": "medium",
+                        "reason": (
+                            f"Documented query parameter '{param_name}' for '{current_path}' "
+                            f"is not in developers/agent-api-openapi.yaml "
+                            f"(valid query params: {', '.join(sorted(valid_params))})"
+                        ),
+                    })
+    return findings
+
 
 # ---------------------------------------------------------------------------
 # Audit 4: Slash command coverage
@@ -1590,11 +1880,45 @@ def _slash_mention_re(name: str) -> re.Pattern:
     return re.compile(r"(?<!\w)" + re.escape(name) + r"(?![\w-])")
 
 
+def _load_surface_slash_docs(docs_root: Path) -> tuple[dict[str, str], dict[str, str]]:
+    """Load owning GUI and CLI slash-command reference docs when present."""
+    gui_docs: dict[str, str] = {}
+    cli_docs: dict[str, str] = {}
+    for rel in GUI_SLASH_DOCS:
+        p = docs_root.joinpath(*rel.split("/"))
+        if p.is_file():
+            gui_docs[str(p)] = p.read_text(encoding="utf-8", errors="replace").lower()
+    for rel in CLI_SLASH_DOCS:
+        p = docs_root.joinpath(*rel.split("/"))
+        if p.is_file():
+            cli_docs[str(p)] = p.read_text(encoding="utf-8", errors="replace").lower()
+    return gui_docs, cli_docs
+
+
+def _slash_command_missing_surfaces(
+    name: str,
+    required_surfaces: set[str],
+    gui_docs: dict[str, str],
+    cli_docs: dict[str, str],
+) -> list[str]:
+    pattern = _slash_mention_re(name)
+    missing: list[str] = []
+    if "gui" in required_surfaces:
+        if not any(pattern.search(content) for content in gui_docs.values()):
+            missing.append("GUI")
+    if "cli" in required_surfaces:
+        if not any(pattern.search(content) for content in cli_docs.values()):
+            missing.append("CLI")
+    return missing
+
+
 def audit_slash_commands(warp_repo: Path, docs_root: Path, surface_map: dict,
                          docs_text: dict[str, str],
                          slash_commands: list[str] | None = None) -> list[dict]:
-    """Audit static slash command coverage in docs."""
+    """Audit static slash command coverage in owning GUI and CLI reference docs."""
     names = slash_commands if slash_commands is not None else parse_slash_commands(warp_repo)
+    surfaces_by_cmd = parse_slash_command_surfaces(warp_repo)
+    gui_docs, cli_docs = _load_surface_slash_docs(docs_root)
     slash_to_doc = surface_map.get("slash_to_doc", {})
     repo_root = DOCS_REPO_ROOT[0] or docs_root.parent.parent.parent
 
@@ -1606,15 +1930,19 @@ def audit_slash_commands(warp_repo: Path, docs_root: Path, surface_map: dict,
                 continue
             if resolve_doc_path(doc_path, repo_root) is not None:
                 continue
-        pattern = _slash_mention_re(name)
-        if any(pattern.search(content) for content in docs_text.values()):
+        required_surfaces = surfaces_by_cmd.get(name, {"gui"})
+        missing = _slash_command_missing_surfaces(
+            name, required_surfaces, gui_docs, cli_docs
+        )
+        if not missing:
             continue
         findings.append({
             "command": name,
+            "missing_surfaces": missing,
             "severity": "medium",
             "reason": (
-                f"Slash command '{name}' is not mentioned in any docs page — "
-                "document it (slash-commands page) or map it as internal"
+                f"Slash command '{name}' is not documented in owning "
+                f"{'/'.join(missing)} reference docs — document it or map it as internal"
             ),
         })
     return findings
@@ -2032,7 +2360,8 @@ def build_snapshot(flag_statuses: dict[str, str], cli_commands: list[dict],
                    slash_commands: list[str], settings: dict[str, dict],
                    web_routes: list[str], server_tools: list[str],
                    bundled_skills: dict[str, str],
-                   changelog_entries: list[dict]) -> dict:
+                   changelog_entries: list[dict],
+                   managed_mcp_tools: dict[str, list[str]] | None = None) -> dict:
     """Assemble the surface snapshot (deterministic ordering for clean diffs)."""
     cli_flat = []
     for cmd in cli_commands:
@@ -2056,6 +2385,9 @@ def build_snapshot(flag_statuses: dict[str, str], cli_commands: list[dict],
         "settings": dict(sorted(settings_status.items())),
         "web_routes": sorted(web_routes),
         "server_tools": sorted(server_tools),
+        "managed_mcp_tools": {
+            k: sorted(v) for k, v in sorted((managed_mcp_tools or {}).items())
+        },
         "bundled_skills": dict(sorted(bundled_skills.items())),
         "changelog_last_version": (
             changelog_entries[0]["version"] if changelog_entries else None
@@ -2215,8 +2547,8 @@ def diff_snapshots(old: dict, new: dict) -> list[dict]:
 
     _diff_sets(
         findings, old, new, "api_routes", "public API routes",
-        "New public API route '{item}' — add it to the OpenAPI spec "
-        "(sync-openapi-spec skill) or map it as internal",
+        "New public API route '{item}' — report publication drift to warp-server's "
+        "sync_public_openapi_to_docs workflow owner or map it as internal",
         "Public API route '{item}' was removed — verify the OpenAPI spec and "
         "API docs no longer document it",
     )
@@ -2240,6 +2572,45 @@ def diff_snapshots(old: dict, new: dict) -> list[dict]:
         "Agent tool '{item}' was removed — verify docs no longer describe it",
         severity="low",
     )
+
+    # Built-in managed MCP server tools (dict field: server -> [tool_name]).
+    if "managed_mcp_tools" not in old:
+        findings.append({
+            "change": "surface_type_added",
+            "surface": "managed_mcp_tools",
+            "severity": "low",
+            "reason": (
+                "The snapshot now tracks built-in managed MCP server tools — "
+                "baseline established this run; future runs will diff it"
+            ),
+        })
+    else:
+        old_mcp = old.get("managed_mcp_tools") or {}
+        new_mcp = new.get("managed_mcp_tools") or {}
+        for server in sorted(set(old_mcp) | set(new_mcp)):
+            old_set = set(old_mcp.get(server, []))
+            new_set = set(new_mcp.get(server, []))
+            for tool in sorted(new_set - old_set):
+                findings.append({
+                    "change": "managed_mcp_tool_added",
+                    "surface": f"{server}: {tool}",
+                    "severity": "medium",
+                    "reason": (
+                        f"New built-in managed MCP tool '{tool}' in {server} — "
+                        "verify public rollout (Gate 0 / server_rollout.py) before "
+                        "documenting on the integration page"
+                    ),
+                })
+            for tool in sorted(old_set - new_set):
+                findings.append({
+                    "change": "managed_mcp_tool_removed",
+                    "surface": f"{server}: {tool}",
+                    "severity": "medium",
+                    "reason": (
+                        f"Built-in managed MCP tool '{tool}' removed from {server} — "
+                        "verify the integration docs no longer describe it"
+                    ),
+                })
 
     # Settings (dict field: path -> status).
     if "settings" not in old:
@@ -2346,6 +2717,91 @@ def diff_snapshots(old: dict, new: dict) -> list[dict]:
                 })
 
     return findings
+
+
+def snapshot_fingerprint(snapshot: dict) -> str:
+    """Return a stable content fingerprint for a loaded input snapshot."""
+    canonical = json.dumps(
+        snapshot,
+        ensure_ascii=False,
+        separators=(",", ":"),
+        sort_keys=True,
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def snapshot_disposition_errors(
+    changes: list[dict],
+    path: Path,
+    expected_snapshot_fingerprint: str,
+) -> list[str]:
+    """Validate that the sidecar ledger accounts for exactly the pending changes."""
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return [] if not changes else [f"missing disposition ledger {path}"]
+    except json.JSONDecodeError as exc:
+        return [f"invalid disposition ledger at line {exc.lineno}: {exc.msg}"]
+
+    if not isinstance(payload, dict):
+        return ["disposition ledger top level must be an object"]
+    errors = []
+    if payload.get("schema_version") != SNAPSHOT_DISPOSITION_SCHEMA_VERSION:
+        errors.append(
+            "disposition ledger schema_version must be "
+            f"{SNAPSHOT_DISPOSITION_SCHEMA_VERSION}"
+        )
+    recorded_fingerprint = payload.get("snapshot_fingerprint")
+    if not isinstance(recorded_fingerprint, str) or not recorded_fingerprint.strip():
+        errors.append("disposition ledger needs a non-empty snapshot_fingerprint")
+    elif recorded_fingerprint != expected_snapshot_fingerprint:
+        errors.append(
+            "disposition ledger snapshot_fingerprint does not match the input snapshot"
+        )
+    entries = payload.get("dispositions")
+    if not isinstance(entries, list):
+        return errors + ["disposition ledger dispositions must be an array"]
+
+    recorded = {}
+    for index, entry in enumerate(entries):
+        label = f"dispositions[{index}]"
+        if not isinstance(entry, dict):
+            errors.append(f"{label} must be an object")
+            continue
+        change = entry.get("change")
+        surface = entry.get("surface")
+        if not isinstance(change, str) or not change.strip():
+            errors.append(f"{label} needs a non-empty change")
+        if not isinstance(surface, str) or not surface.strip():
+            errors.append(f"{label} needs a non-empty surface")
+        if not isinstance(change, str) or not isinstance(surface, str):
+            continue
+        key = (change, surface)
+        if key in recorded:
+            errors.append(f"{label} duplicates {change}: {surface}")
+        recorded[key] = entry
+        if entry.get("disposition") not in SNAPSHOT_DISPOSITIONS:
+            errors.append(
+                f"{label} disposition must be one of "
+                f"{', '.join(SNAPSHOT_DISPOSITIONS)}"
+            )
+        if not isinstance(entry.get("evidence"), str) or not entry["evidence"].strip():
+            errors.append(f"{label} needs non-empty evidence")
+
+    required = {(item["change"], item["surface"]) for item in changes}
+    missing = sorted(required - set(recorded))
+    extra = sorted(set(recorded) - required)
+    if missing:
+        errors.append(
+            "snapshot changes without dispositions: "
+            + ", ".join(f"{change}: {surface}" for change, surface in missing)
+        )
+    if extra:
+        errors.append(
+            "stale dispositions without matching snapshot changes: "
+            + ", ".join(f"{change}: {surface}" for change, surface in extra)
+        )
+    return errors
 
 
 _RELEASE_VERSION_RE = re.compile(r"(\d{4}\.\d{2}\.\d{2})")
@@ -2508,8 +2964,8 @@ def compute_accounting(docs_root: Path, surface_map: dict, findings: dict,
     cli_map = surface_map.get("cli_to_doc", {})
     cli_findings = {f.get("command") for f in findings.get("undocumented_cli_commands", [])}
     cli_text = {}
-    cli_docs_dir = docs_root / "reference" / "cli"
-    if cli_docs_dir.exists():
+    cli_docs_dir = _resolve_docs_dir(docs_root, CLI_DOCS_DIRS)
+    if cli_docs_dir is not None:
         for f in find_markdown_files(cli_docs_dir):
             try:
                 cli_text[str(f)] = f.read_text(encoding="utf-8").lower()
@@ -2534,7 +2990,7 @@ def compute_accounting(docs_root: Path, surface_map: dict, findings: dict,
                 cb["mapped"] += 1
             elif any(name.split(" ", 1)[1] in t for t in cli_text.values()):
                 cb["doc_covered"] += 1
-            elif name in cli_findings:
+            elif name in cli_findings or "(all)" in cli_findings:
                 cb["finding"] += 1
             elif parent in cli_findings:
                 cb["parent_flagged"] += 1
@@ -2560,8 +3016,8 @@ def compute_accounting(docs_root: Path, surface_map: dict, findings: dict,
             pass
     spec_paths = parse_openapi_paths(openapi_text)
     api_docs_text = {}
-    api_docs_dir = docs_root / "reference" / "api-and-sdk"
-    if api_docs_dir.exists():
+    api_docs_dir = _resolve_docs_dir(docs_root, API_DOCS_DIRS)
+    if api_docs_dir is not None:
         for f in find_markdown_files(api_docs_dir):
             try:
                 api_docs_text[str(f)] = f.read_text(encoding="utf-8").lower()
@@ -2590,7 +3046,7 @@ def compute_accounting(docs_root: Path, surface_map: dict, findings: dict,
         elif any(c in openapi_text or any(c in t for t in api_docs_text.values())
                  for c in {route["path"].lower(), rel.lower()}):
             ab["docs_covered"] += 1
-        elif rel_str in api_findings:
+        elif rel_str in api_findings or "(all)" in api_findings:
             ab["finding"] += 1
         else:
             missing.append(rel_str)
@@ -2601,15 +3057,18 @@ def compute_accounting(docs_root: Path, surface_map: dict, findings: dict,
     # Slash commands ----------------------------------------------------------
     slash_map = surface_map.get("slash_to_doc", {})
     slash_findings = {f.get("command") for f in findings.get("undocumented_slash_commands", [])}
+    gui_slash_docs, cli_slash_docs = _load_surface_slash_docs(docs_root)
     sb = {"total": len(slash_commands), "mapped": 0, "doc_covered": 0, "finding": 0}
     missing = []
     for name in slash_commands:
         if name in slash_map:
             sb["mapped"] += 1
-        elif any(_slash_mention_re(name).search(t) for t in docs_text.values()):
-            sb["doc_covered"] += 1
         elif name in slash_findings:
             sb["finding"] += 1
+        elif not _slash_command_missing_surfaces(
+            name, {"gui"}, gui_slash_docs, cli_slash_docs
+        ) or any(_slash_mention_re(name).search(t) for t in docs_text.values()):
+            sb["doc_covered"] += 1
         else:
             missing.append(name)
     if missing:
@@ -2649,10 +3108,311 @@ def compute_accounting(docs_root: Path, surface_map: dict, findings: dict,
     return acc
 
 # ---------------------------------------------------------------------------
+# Cross-repository consistency audit
+# ---------------------------------------------------------------------------
+
+def _consistency_seed_path(repo_root: Path) -> Path:
+    """Prefer a seed store in the audited checkout."""
+    local_path = (
+        repo_root
+        / ".agents"
+        / "skills"
+        / "missing_docs"
+        / "references"
+        / "consistency_seeds.json"
+    )
+    return local_path if local_path.exists() else CONSISTENCY_SEEDS_PATH
+
+
+def load_consistency_seeds(repo_root: Path) -> tuple[list[dict], list[str]]:
+    """Load the seed store and return every accounting error."""
+    path = _consistency_seed_path(repo_root)
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return [], [f"seed-store: missing {path}"]
+    except json.JSONDecodeError as exc:
+        return [], [f"seed-store: invalid JSON at line {exc.lineno}: {exc.msg}"]
+
+    if not isinstance(payload, dict):
+        return [], ["seed-store: top level must be an object"]
+
+    errors = []
+    if payload.get("schema_version") != 1:
+        errors.append("seed-store: schema_version must be 1")
+    seeds = payload.get("seeds")
+    if not isinstance(seeds, list):
+        return [], errors + ["seed-store: seeds must be an array"]
+
+    seen_seed_ids = set()
+    seen_rule_ids = set()
+    for index, seed in enumerate(seeds):
+        label = f"seed[{index}]"
+        if not isinstance(seed, dict):
+            errors.append(f"{label}: entry must be an object")
+            continue
+
+        seed_id = seed.get("id")
+        if not isinstance(seed_id, str) or not seed_id.strip():
+            errors.append(f"{label}: missing non-empty id")
+            seed_id = label
+        elif seed_id in seen_seed_ids:
+            errors.append(f"{seed_id}: duplicate seed id")
+        else:
+            seen_seed_ids.add(seed_id)
+
+        for field in ("claim", "recheck_condition"):
+            if not isinstance(seed.get(field), str) or not seed[field].strip():
+                errors.append(f"{seed_id}: missing non-empty {field}")
+        if seed.get("status") not in CONSISTENCY_STATUSES:
+            errors.append(
+                f"{seed_id}: status must be one of {', '.join(CONSISTENCY_STATUSES)}"
+            )
+        for field in ("occurrence_queries", "affected_surfaces"):
+            value = seed.get(field)
+            if not isinstance(value, list) or not value or not all(
+                isinstance(item, str) and item.strip() for item in value
+            ):
+                errors.append(f"{seed_id}: {field} must be a non-empty string array")
+
+        surfaces = seed.get("affected_surfaces")
+        dispositions = seed.get("surface_dispositions")
+        if not isinstance(dispositions, dict):
+            errors.append(f"{seed_id}: surface_dispositions must be an object")
+        elif isinstance(surfaces, list):
+            missing = sorted(
+                surface for surface in surfaces if not dispositions.get(surface)
+            )
+            extra = sorted(set(dispositions) - set(surfaces))
+            if missing:
+                errors.append(
+                    f"{seed_id}: surfaces without dispositions: {', '.join(missing)}"
+                )
+            if extra:
+                errors.append(
+                    f"{seed_id}: dispositions for unknown surfaces: {', '.join(extra)}"
+                )
+            invalid = sorted(
+                f"{surface}={disposition}"
+                for surface, disposition in dispositions.items()
+                if disposition not in CONSISTENCY_DISPOSITIONS
+            )
+            if invalid:
+                errors.append(
+                    f"{seed_id}: unsupported surface dispositions: {', '.join(invalid)}"
+                )
+            missing_paths = sorted(
+                surface for surface in surfaces if not (repo_root / surface).exists()
+            )
+            if missing_paths:
+                errors.append(
+                    f"{seed_id}: affected surfaces do not exist: {', '.join(missing_paths)}"
+                )
+
+        has_authority = (
+            isinstance(seed.get("authoritative_sources"), list)
+            and bool(seed["authoritative_sources"])
+        )
+        has_owner_blocker = all(
+            isinstance(seed.get(field), str) and seed[field].strip()
+            for field in ("owner", "unresolved_question")
+        )
+        if not (has_authority or has_owner_blocker):
+            errors.append(
+                f"{seed_id}: needs authoritative_sources or owner and unresolved_question"
+            )
+        if seed.get("status") in ("policy_blocker", "owner_confirmation"):
+            if not has_owner_blocker:
+                errors.append(
+                    f"{seed_id}: blocked status needs owner and unresolved_question"
+                )
+            inconsistent = seed.get("inconsistent_surfaces")
+            if not isinstance(inconsistent, list) or not inconsistent:
+                errors.append(
+                    f"{seed_id}: blocked status needs inconsistent_surfaces"
+                )
+
+        rules = seed.get("deterministic_rules", [])
+        if not isinstance(rules, list):
+            errors.append(f"{seed_id}: deterministic_rules must be an array")
+            continue
+        for rule_index, rule in enumerate(rules):
+            rule_label = f"{seed_id}.rule[{rule_index}]"
+            if not isinstance(rule, dict):
+                errors.append(f"{rule_label}: rule must be an object")
+                continue
+            rule_id = rule.get("id")
+            if not isinstance(rule_id, str) or not rule_id.strip():
+                errors.append(f"{rule_label}: missing non-empty id")
+            elif rule_id in seen_rule_ids:
+                errors.append(f"{seed_id}: duplicate rule id {rule_id}")
+            else:
+                seen_rule_ids.add(rule_id)
+            if rule.get("type") not in ("forbidden_text", "forbidden_regex"):
+                errors.append(
+                    f"{seed_id}.{rule_id}: unsupported rule type {rule.get('type')!r}"
+                )
+            for field in ("patterns", "paths"):
+                value = rule.get(field)
+                if not isinstance(value, list) or not value or not all(
+                    isinstance(item, str) and item for item in value
+                ):
+                    errors.append(
+                        f"{seed_id}.{rule_id}: {field} must be a non-empty string array"
+                    )
+            missing_paths = sorted(
+                rule_path
+                for rule_path in rule.get("paths", [])
+                if not (repo_root / rule_path).exists()
+            )
+            if missing_paths:
+                errors.append(
+                    f"{seed_id}.{rule_id}: rule paths do not exist: "
+                    f"{', '.join(missing_paths)}"
+                )
+            if rule.get("type") == "forbidden_regex":
+                for pattern in rule.get("patterns", []):
+                    try:
+                        re.compile(pattern, re.IGNORECASE | re.MULTILINE)
+                    except re.error as exc:
+                        errors.append(
+                            f"{seed_id}.{rule_id}: invalid regex {pattern!r}: {exc}"
+                        )
+    return seeds, errors
+
+
+def _consistency_rule_files(repo_root: Path, relative_paths: list[str]) -> list[Path]:
+    """Expand file and directory scopes in a stable order."""
+    files = set()
+    for relative_path in relative_paths:
+        target = repo_root / relative_path
+        if target.is_file():
+            files.add(target)
+        elif target.is_dir():
+            for candidate in target.rglob("*"):
+                if (
+                    candidate.is_file()
+                    and not any(part in SKIP_DIRECTORIES for part in candidate.parts)
+                    and candidate.suffix.lower()
+                    in {".md", ".mdx", ".json", ".yaml", ".yml"}
+                ):
+                    files.add(candidate)
+    return sorted(files)
+
+
+def _line_number_at(text: str, offset: int) -> int:
+    return text.count("\n", 0, offset) + 1
+
+
+def audit_consistency(repo_root: Path) -> dict:
+    """Evaluate consistency rules while retaining owner-gated blockers."""
+    seeds, errors = load_consistency_seeds(repo_root)
+    by_status = {status: 0 for status in CONSISTENCY_STATUSES}
+    findings = []
+    blockers = []
+    passed_rules = []
+    failed_rules = []
+
+    for seed in seeds:
+        status = seed.get("status")
+        if status in by_status:
+            by_status[status] += 1
+        if status in ("policy_blocker", "owner_confirmation"):
+            blockers.append({
+                "seed_id": seed.get("id"),
+                "status": status,
+                "claim": seed.get("claim"),
+                "owner": seed.get("owner"),
+                "unresolved_question": seed.get("unresolved_question"),
+                "affected_surfaces": seed.get("affected_surfaces", []),
+                "inconsistent_surfaces": seed.get("inconsistent_surfaces", []),
+                "recheck_condition": seed.get("recheck_condition"),
+            })
+
+        for rule in seed.get("deterministic_rules", []):
+            rule_matches = []
+            for file_path in _consistency_rule_files(
+                repo_root, rule.get("paths", [])
+            ):
+                try:
+                    text = file_path.read_text(encoding="utf-8")
+                except (OSError, UnicodeDecodeError):
+                    continue
+                for pattern in rule.get("patterns", []):
+                    expression = (
+                        re.escape(pattern)
+                        if rule.get("type") == "forbidden_text"
+                        else pattern
+                    )
+                    for match in re.finditer(
+                        expression, text, re.IGNORECASE | re.MULTILINE
+                    ):
+                        occurrence = {
+                            "seed_id": seed.get("id"),
+                            "rule_id": rule.get("id"),
+                            "category": "consistency",
+                            "severity": "high",
+                            "status": status,
+                            "claim": seed.get("claim"),
+                            "path": str(file_path.relative_to(repo_root)),
+                            "line": _line_number_at(text, match.start()),
+                            "match": match.group(0),
+                            "authoritative_sources": seed.get(
+                                "authoritative_sources", []
+                            ),
+                            "affected_surfaces": seed.get(
+                                "affected_surfaces", []
+                            ),
+                            "owner": seed.get("owner"),
+                            "recheck_condition": seed.get("recheck_condition"),
+                        }
+                        rule_matches.append(occurrence)
+                        findings.append(occurrence)
+            rule_result = {
+                "seed_id": seed.get("id"),
+                "rule_id": rule.get("id"),
+                "status": "failed" if rule_matches else "passed",
+                "match_count": len(rule_matches),
+            }
+            if rule_matches:
+                failed_rules.append(rule_result)
+            else:
+                passed_rules.append(rule_result)
+
+    blockers.sort(key=lambda item: item["seed_id"] or "")
+    findings.sort(key=lambda item: (
+        item.get("seed_id") or "",
+        item.get("rule_id") or "",
+        item.get("path") or "",
+        item.get("line") or 0,
+    ))
+    passed_rules.sort(key=lambda item: (item["seed_id"], item["rule_id"]))
+    failed_rules.sort(key=lambda item: (item["seed_id"], item["rule_id"]))
+    return {
+        "total_seeds": len(seeds),
+        "by_status": by_status,
+        "findings": findings,
+        "remaining_occurrences": findings,
+        "blockers": blockers,
+        "rules": {
+            "passed": passed_rules,
+            "failed": failed_rules,
+        },
+        "accounting": {
+            "unaccounted": errors,
+        },
+        "passed": not findings and not blockers and not errors,
+    }
+
+
+# ---------------------------------------------------------------------------
 # Report generation
 # ---------------------------------------------------------------------------
 
 REPORT_CATEGORIES = [
+    ("consistency_findings", "DOCUMENTATION CONSISTENCY FINDINGS",
+     lambda i: f"{i.get('seed_id', '')}/{i.get('rule_id', '')} "
+               f"{i.get('path', '')}:{i.get('line', '')}"),
     ("undocumented_features", "UNDOCUMENTED FEATURES",
      lambda i: i.get("flag", "")),
     ("undocumented_cli_commands", "UNDOCUMENTED CLI COMMANDS",
@@ -2680,7 +3440,8 @@ REPORT_CATEGORIES = [
 
 def generate_report(findings_by_category: dict[str, list], audits_run: list[str],
                     audits_skipped: list[dict], mode: str,
-                    accounting: dict | None = None) -> dict:
+                    accounting: dict | None = None,
+                    consistency: dict | None = None) -> dict:
     """Assemble the full audit report."""
     total = sum(len(v) for v in findings_by_category.values())
     report = {
@@ -2697,6 +3458,8 @@ def generate_report(findings_by_category: dict[str, list], audits_run: list[str]
     }
     if accounting is not None:
         report["summary"]["accounting"] = accounting
+    if consistency is not None:
+        report["consistency"] = consistency
     for key, _, _ in REPORT_CATEGORIES:
         report[key] = findings_by_category.get(key, [])
     return report
@@ -2738,6 +3501,30 @@ def print_report(report: dict) -> None:
             print("  unaccounted: none — every extracted surface item is accounted for")
         print()
 
+    consistency = report.get("consistency")
+    if consistency:
+        print("-" * 60)
+        print("DOCUMENTATION CONSISTENCY")
+        print("-" * 60)
+        counts = ", ".join(
+            f"{status}={count}"
+            for status, count in consistency["by_status"].items()
+        )
+        print(f"  Seeds: {consistency['total_seeds']} ({counts})")
+        print(
+            "  Rules: "
+            f"{len(consistency['rules']['passed'])} passed, "
+            f"{len(consistency['rules']['failed'])} failed"
+        )
+        for blocker in consistency["blockers"]:
+            print(
+                f"  BLOCKED {blocker['seed_id']} ({blocker['owner']}): "
+                f"{blocker['unresolved_question']}"
+            )
+        for error in consistency["accounting"]["unaccounted"]:
+            print(f"  UNACCOUNTED {error}")
+        print()
+
     severity_order = {"high": 0, "medium": 1, "low": 2}
 
     for key, title, describe in REPORT_CATEGORIES:
@@ -2768,6 +3555,8 @@ def print_report(report: dict) -> None:
                 print(f"    File: {item['file']}")
             if item.get("detail"):
                 print(f"    Detail: {item['detail']}")
+            if item.get("match"):
+                print(f"    Match: {item['match']!r}")
             for t in item.get("stale_terms", []):
                 print(f"    - \"{t['term']}\": {t['reason']}")
         print()
@@ -2803,7 +3592,7 @@ def main():
     )
     parser.add_argument(
         "--category",
-        choices=["features", "cli", "api", "slash", "settings", "structure",
+        choices=["consistency", "features", "cli", "api", "slash", "settings", "structure",
                  "staleness", "map"],
         help="Run only a specific audit category",
     )
@@ -2873,6 +3662,7 @@ def main():
     audits_run: list[str] = []
     audits_skipped: list[dict] = []
     extraction_ok = True
+    consistency_result = None
 
     def guard(label: str, count: int) -> bool:
         nonlocal extraction_ok
@@ -2890,6 +3680,21 @@ def main():
             return False
         return True
 
+    if args.category in (None, "consistency"):
+        print("Running documentation consistency audit...", file=sys.stderr)
+        consistency_result = audit_consistency(repo_root)
+        findings["consistency_findings"] = consistency_result["findings"]
+        audits_run.append("consistency")
+        if consistency_result["accounting"]["unaccounted"]:
+            audits_skipped.append({
+                "audit": "integrity:consistency_accounting",
+                "reason": (
+                    "consistency seeds without complete status, evidence, or "
+                    "surface dispositions: "
+                    f"{consistency_result['accounting']['unaccounted']}"
+                ),
+            })
+
     internal_categories = ("features", "cli", "slash", "settings", "staleness", "map")
     needs_internal = args.category in (None, *internal_categories) \
         or args.diff or args.update_snapshot
@@ -2904,6 +3709,7 @@ def main():
     api_routes: list[dict] = []
     web_routes: list[str] = []
     server_tools: list[str] = []
+    managed_mcp_tools: dict[str, list[str]] = {}
     bundled_skills: dict[str, str] = {}
 
     if warp_repo and needs_internal:
@@ -2973,7 +3779,9 @@ def main():
         api_routes = parse_public_api_routes(warp_server)
         web_routes = parse_webapp_routes(warp_server)
         server_tools = parse_server_tools(warp_server)
+        managed_mcp_tools = parse_managed_mcp_tools(warp_server)
         api_ok = guard("API routes", len(api_routes))
+        guard("managed MCP tools", sum(len(v) for v in managed_mcp_tools.values()))
         if args.category in (None, "api") and api_ok:
             # gated:<Flag> deferral needs flag rollout statuses; compute them if a
             # full run hasn't already (e.g. an isolated `--category api` run).
@@ -3024,7 +3832,8 @@ def main():
             current_snapshot = build_snapshot(
                 flag_statuses, cli_commands, cli_flags, api_routes,
                 slash_commands, settings, web_routes, server_tools,
-                bundled_skills, changelog_entries)
+                bundled_skills, changelog_entries,
+                managed_mcp_tools=managed_mcp_tools)
             if args.diff:
                 previous = load_snapshot(snapshot_path)
                 if previous is None:
@@ -3076,12 +3885,39 @@ def main():
                         })
                     audits_run.append("diff")
             if args.update_snapshot:
-                snapshot_path.parent.mkdir(parents=True, exist_ok=True)
-                snapshot_path.write_text(
-                    json.dumps(current_snapshot, indent=2, sort_keys=False) + "\n",
-                    encoding="utf-8",
-                )
-                print(f"Snapshot updated: {snapshot_path}", file=sys.stderr)
+                previous = load_snapshot(snapshot_path)
+                if previous is None:
+                    audits_skipped.append({
+                        "audit": "integrity:snapshot_dispositions",
+                        "reason": (
+                            f"snapshot {snapshot_path} not found or unreadable — "
+                            "cannot prove that every delta was dispositioned"
+                        ),
+                    })
+                else:
+                    snapshot_changes = diff_snapshots(previous, current_snapshot)
+                    disposition_path = (
+                        snapshot_path.parent / SNAPSHOT_DISPOSITIONS_FILENAME
+                    )
+                    disposition_errors = snapshot_disposition_errors(
+                        snapshot_changes,
+                        disposition_path,
+                        snapshot_fingerprint(previous),
+                    )
+                    if disposition_errors:
+                        audits_skipped.append({
+                            "audit": "integrity:snapshot_dispositions",
+                            "reason": "; ".join(disposition_errors),
+                        })
+                    else:
+                        snapshot_path.parent.mkdir(parents=True, exist_ok=True)
+                        snapshot_path.write_text(
+                            json.dumps(
+                                current_snapshot, indent=2, sort_keys=False
+                            ) + "\n",
+                            encoding="utf-8",
+                        )
+                        print(f"Snapshot updated: {snapshot_path}", file=sys.stderr)
         else:
             audits_skipped.append({
                 "audit": "diff" if args.diff else "update-snapshot",
@@ -3122,8 +3958,18 @@ def main():
             ]
 
     mode = "diff" if args.diff else "audit"
-    report = generate_report(findings, audits_run, audits_skipped, mode,
-                             accounting=accounting)
+    if consistency_result is not None:
+        consistency_result["findings"] = findings.get(
+            "consistency_findings", []
+        )
+    report = generate_report(
+        findings,
+        audits_run,
+        audits_skipped,
+        mode,
+        accounting=accounting,
+        consistency=consistency_result,
+    )
 
     print_report(report)
 

@@ -11,18 +11,20 @@ description: >-
 
 [Opening paragraph: what this concept is and its primary benefit. 1-3 sentences. Lead with what the reader gains from understanding it. Assume they arrived here directly, not from a parent page.]
 
+[DEFINE → SHOW → LINK: Any new product term gets one to three plain sentences, then one concrete example, before configuration detail or internals. See AGENTS.md → Define, show, link.]
+
 [BREVITY: Delete any section below you don't need for this page — a short page is a finished page. See AGENTS.md → Voice & tone → Cut again.]
 
 ## [Key concepts — sentence case, renamed to match the subject]
 
-[The main ideas or components the reader needs. Bold term + hyphen + description.]
+[The main ideas or components the reader needs. Bold term + hyphen + plain-language description, except agent names and non-clickable UI field labels, which stay unbolded. Add one short example when the term is jargon-heavy.]
 
 * **Concept A** - What it is and why it matters.
 * **Concept B** - What it is and why it matters.
 
 ## How it works
 
-[System behavior, architecture, or data flow. Answer "what" and "why" before "how". Define new terms on first use. Diagrams help where relationships are hard to describe in prose.]
+[Explain behavior and relationships the reader can act on. Answer "what" and "why" before "how". Do not narrate internal architecture. Omit this section if it repeats the opening or an owning sibling page.]
 
 [Do NOT put step-by-step procedures here. Link to a procedural or quickstart page instead.]
 
@@ -33,8 +35,9 @@ description: >-
 ## Related pages
 
 [Cross-links to related features, the procedural page for doing this, and deeper references. Use descriptive link text that names the destination.]
+[LINK FORMAT: Follow AGENTS.md → Closing section. Start with an unbolded link. Add a description only when it clarifies why to open the page: spaced hyphen, capitalized first word, proper-name casing, no terminal punctuation. Keep this section last.]
 
 * [Related feature](path/to/page.md)
-* [How to configure X](path/to/procedural-page.md)
+* [How to configure X](path/to/procedural-page.md) - Configure X for your workflow
 
-[STRUCTURE: Every block of content should sit under a header. Content before the first header is not linkable in the table of contents.]
+[STRUCTURE: Keep the opening paragraph before the first H2. Add sections only when the reader's task needs them; preserve page purpose and necessary facts when cutting.]

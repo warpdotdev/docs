@@ -25,6 +25,8 @@ Global Rules apply across all projects and contexts. They're ideal for:
 
 Warp may also suggest Global Rules based on your usage patterns to make future interactions smarter and more consistent.
 
+You can also store global rules in a Markdown file at `~/.agents/AGENTS.md`. Warp indexes this file automatically and includes it alongside your project rules.
+
 ## Project Rules
 
 Project Rules live in your codebase and apply automatically when working within that project. They're stored in an `AGENTS.md` file (or `WARP.md` for backwards compatibility) and can be:
@@ -32,14 +34,12 @@ Project Rules live in your codebase and apply automatically when working within 
 * Placed in the root of your repository
 * Added in subdirectories for more targeted guidance
 
-:::note
 Warp uses `AGENTS.md` as the default project rules file. Existing `WARP.md` files are still fully supported—if you have `WARP.md`, it will continue to work as expected. You can also rename `WARP.md` to `AGENTS.md` at any time without additional changes.
 
 If both `WARP.md` and `AGENTS.md` exist in the same directory, `WARP.md` takes priority.
-:::
 
-:::caution
-The filename must be in **all caps** for Warp to recognize it (e.g., `AGENTS.md`, not `agents.md` or `Agents.md`). We recommend creating `AGENTS.md` for new projects.
+:::note
+Warp discovers `AGENTS.md` and `WARP.md` case-insensitively, but `/init` checks for uppercase `AGENTS.md` and `WARP.md` on case-sensitive filesystems. Use `AGENTS.md` for new projects.
 :::
 
 **When you're in a directory:**
@@ -83,12 +83,12 @@ This ensures the most specific, project-relevant rules take priority over broade
 
 * From [Warp Drive](/knowledge-and-collaboration/warp-drive/): **Personal** > **Rules**
 * From the [Command Palette](/terminal/command-palette/): search for "Open AI Rules"
-* From the Settings panel: **Settings** > **Agents** > **Knowledge** > **Manage Rules**
+* From the Settings panel: **Settings** > **Agents** > **Knowledge** > **Manage rules**
   * Here, you can manage both Global as well as Project Rules.
-* From the Warp menu bar: **AI** > **Open Rules**
-* From the Slash Commands menu: `/open-project-rules` to open Project Rules directly in Warp's code editor
+* From the Warp menu bar: **AI** > **Open AI Rules**
+* From the Slash Commands menu: `/open-rules` to view all global and project rules, or `/open-project-rules` to open Project Rules directly in Warp's code editor
 
-<figure>
+<figure style={{ maxWidth: "736px" }}>
 ![Project Rules UI open in a Rules pane](../../../../assets/agent-platform/project-scoped-rules-pane.png)
 <figcaption>Project Rules UI open in a Rules pane.</figcaption>
 </figure>
@@ -101,13 +101,13 @@ This ensures the most specific, project-relevant rules take priority over broade
   Add, edit, or delete any number of rules. Each rule can include:
   * Name (optional)
   * Description (what the rule does and when to apply it)
-* **From the Slash Commands menu:** `/add-rule` in Auto or Agent input modes to create a new Global Rule (automatically opens the Warp Drive Rules pane).
+* **From the Slash Commands menu:** Use `/add-rule` to create a new Global Rule (automatically opens the Warp Drive Rules pane).
 
 <VideoEmbed url="https://www.loom.com/share/3a49462c01e149cf9c040130cebe1184?hideEmbedTopBar=true&hide_owner=true&hide_share=true&hide_title=true" title="Rules Demo (legacy) with just Global Rules. Project rules can also be found there." />
 
 #### Project Rules
 
-* **When in a directory, set up Project Rules with a slash command:** Use `/init` in Auto-Detection or Agent Mode to:
+* **When in a directory, set up Project Rules with a slash command:** Use `/init` to:
   * Begin indexing your codebase or display indexing status
   * Generate an `AGENTS.md` file with initial context, or
   * Link an existing Rules file to `AGENTS.md`
@@ -117,15 +117,15 @@ To view all Project Rules and open them in Warp, access it via the Warp Drive Ru
 
 ### Rules as Agent context
 
-When relevant, Agents automatically pull in applicable rules to guide their responses. Rules used in an interaction will appear in the conversation under **References** or marked as derived from a specific rule.
+When relevant, agents automatically pull in applicable rules to guide their responses. Rules used in an interaction will appear in the conversation under **References** or marked as derived from a specific rule.
 
-<figure>
-![Context derived from memory](../../../../assets/agent-platform/context-derived-from-memory.png)
+<figure style={{ maxWidth: "563px" }}>
+![Agent response showing a "Derived from" badge for the "User prefers graphite." rule](../../../../assets/agent-platform/context-derived-from-memory.png)
 <figcaption>An agent response showing which rules were applied.</figcaption>
 </figure>
 
-<figure>
-![Context derived from memory](../../../../assets/agent-platform/context-references-memory.png)
+<figure style={{ maxWidth: "563px" }}>
+![Expanded References section showing applied rules in an agent conversation](../../../../assets/agent-platform/context-references-memory.png)
 <figcaption>Rules listed as references in an agent conversation.</figcaption>
 </figure>
 

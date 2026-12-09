@@ -20,7 +20,7 @@ Before diving in, here are two key concepts:
 * **Terminal session** - Your shell environment where you run commands. This is the default mode when you open Warp—a clean, traditional terminal input.
 * **Agent conversation** - A multi-turn interaction with the {VARS.WARP_AUTOMATION_PLATFORM}. Conversations maintain context across exchanges and have their own dedicated view with richer controls.
 
-Terminal and Agent modes make switching between these two contexts seamless while keeping them visually distinct.
+Terminal and Agent modes let you switch directly between shell commands and agent prompts while keeping them visually distinct.
 
 ---
 
@@ -44,7 +44,9 @@ Terminal mode is the default when you open a new tab or pane.
 * Agent controls are not always visible, keeping the interface clean.
 * A message bar shows contextual hints for interacting with agents.
 
+<figure style={{ maxWidth: "736px" }}>
 ![Default terminal mode in Warp, showing a clean terminal input.](../../../../../assets/agent-platform/terminal-modality.png)
+</figure>
 
 **Terminal mode hints**
 
@@ -64,9 +66,7 @@ If auto-detection is enabled, Warp labels your input as "agent" or "shell" befor
 If you disable the message bar while auto-detection is enabled, you won't see the visual indicator that tells you whether Warp detected your input as a shell command or an agent prompt. Consider also disabling auto-detection (**Settings** > **Agents** > **Warp Agent** > **Input**) if you turn off the message bar.
 :::
 
-:::note
 The shortcuts shown on this page use macOS keybindings. For Windows and Linux shortcuts, see [Keyboard Shortcuts](/getting-started/keyboard-shortcuts/).
-:::
 
 ### Agent conversation view (expanded UI)
 
@@ -74,7 +74,7 @@ The shortcuts shown on this page use macOS keybindings. For Windows and Linux sh
 * Familiar "charms" (current directory, git branch, diff view entry point, etc.) are still available.
 * Designed for multi-turn workflows and managing multiple conversations.
 
-<figure>
+<figure style={{ maxWidth: "736px" }}>
 ![The dedicated Agent Conversation View.](../../../../../assets/agent-platform/agent-modality-conversation-view.png)
 <figcaption>The dedicated Agent Conversation View.</figcaption>
 </figure>
@@ -83,11 +83,7 @@ The shortcuts shown on this page use macOS keybindings. For Windows and Linux sh
 
 Agent controls appear only when you're in a conversation, keeping your terminal clean otherwise.
 
-In the previous UI, agent controls were always present. With Terminal and Agent modes, these controls are hidden by default and appear **once you enter an agent conversation.**
-
-:::note
 Agent conversation views are identified with an alternative background color and the input toolbelt showing model selector, voice input, and image attachment buttons.
-:::
 
 #### Customizing the input toolbelt
 
@@ -123,7 +119,7 @@ To start a cloud agent conversation, press `⌥⌘↩` (Option+Command+Enter on 
 
 Cloud agent conversations have a few differences from local conversations:
 
-* **Environment selector** - Choose which [Warp Environment](/platform/environments/) to run in
+* **Environment selector** - Choose which [Warp Environment](/factories/environments/) to run in
 * **Credits indicator** - Shows your remaining cloud agent credits
 * **Different zero state** - The conversation header indicates "New cloud agent conversation"
 
@@ -143,7 +139,9 @@ For more on cloud agents, see [Cloud Agents overview](/platform/).
 
 Auto-detection (which detects whether you're typing natural language or a shell command) helps Warp interpret each input as either a shell command or an agent request. When auto-detection is enabled, Warp shows an **inline indicator** in the prompt (for example, "(autodetected)" in magenta).
 
+<figure style={{ maxWidth: "736px" }}>
 ![Inline "(autodetected)" indicator showing Warp routed terminal input to the agent.](../../../../../assets/agent-platform/send-to-agent.png)
+</figure>
 
 ### How it works
 
@@ -176,9 +174,7 @@ Common examples:
 * You typed something that looks like a command, but you intended an agent request.
 * You typed a sentence, but you intended it to run as a command (rare, but it happens).
 
-:::note
 **Note:** After you override, the selection is "sticky" for that entry, so you can submit confidently.
-:::
 
 ### Defaults for new vs existing users
 
@@ -237,14 +233,16 @@ Warp includes a **Conversation Panel** for browsing and managing your agent conv
 
 **In an agent conversation**
 
+<figure style={{ maxWidth: "563px" }}>
 ![Slash command menu open inside an agent conversation, showing the full set of commands.](../../../../../assets/agent-platform/slash-commands-agent-modality.png)
+</figure>
 
 While you're in an agent conversation, you can access Warp's [slash commands](/agents/capabilities/slash-commands/) any time by typing `/` in the input.
 
 * Type `/` to open the command menu
 * Keep typing to filter commands (for example: `/conversations`, `/compact`)
 * Use `↑` / `↓` to navigate and `Enter` to run
-* Press `esc` to dismiss the menu
+* Press `Esc` to dismiss the menu
 
 **Key slash commands in Agent Mode:**
 
@@ -252,22 +250,22 @@ While you're in an agent conversation, you can access Warp's [slash commands](/a
 * `/plan` or `/plan <prompt>` - Enter agent view and start a planning conversation. The agent will create an implementation plan before making changes.
 * `/conversations` - Open the conversation list panel.
 * `/compact` - Summarize and compact the current conversation to free up context window space.
-* `/fork` - Fork the current conversation into a new thread. Press `Enter` to fork in the existing pane, or `⌘↩` (`Ctrl+Shift+Enter` on Windows/Linux) to fork in a new pane.
+* `/fork` - Fork the current conversation into a new thread. Press `Enter` to open the fork in a new split pane, or `⌘+Enter` (`Ctrl+Enter` on Windows/Linux) to open it in a new tab.
 * `/fork-and-compact` - Fork the conversation and automatically summarize it.
-* `/fork from` - Choose a specific point in the conversation to fork from. A menu appears showing your previous queries—select one to fork from that point.
+* `/fork-from` - Choose a specific point in the conversation to fork from. A menu appears showing your previous queries—select one to fork from that point.
 * `/model` - Select or change the AI model for the conversation.
 
 Slash commands are a quick way to take common actions without leaving the keyboard.
 
 **In terminal mode**
 
+<figure style={{ maxWidth: "563px" }}>
 ![Slash command menu open from terminal mode, showing a reduced set of quick actions.](../../../../../assets/agent-platform/slash-commands-terminal-modality.png)
+</figure>
 
 Slash commands aren't just for agent conversations. You can also type `/` in terminal mode to open a limited set of commands.
 
-:::note
 Agent conversations expose the full set of slash commands (including `/fork`, `/compact`, and `/model`). Terminal mode exposes a reduced set focused on quick actions.
-:::
 
 For the complete list of available slash commands, see [Slash Commands](/agents/capabilities/slash-commands/).
 
@@ -277,10 +275,10 @@ Forking lets you branch off from an existing conversation to explore a different
 
 **How to fork:**
 
-1. In an agent conversation, type `/fork` and press `Enter`.
+1. In an agent conversation, type `/fork`.
 2. Choose where to open the forked conversation:
-   * `Enter` - Fork in the current pane (replaces the current view).
-   * `⌘↩` (`Ctrl+Shift+Enter` on Windows/Linux) - Fork in a new pane (keeps the original visible).
+   * `Enter` - Open the fork in a new split pane (keeps the original visible).
+   * `⌘+Enter` (`Ctrl+Enter` on Windows/Linux) - Open the fork in a new tab.
 
 **Fork and compact:**
 
@@ -288,12 +286,12 @@ Use `/fork-and-compact` to fork and automatically summarize the conversation. Th
 
 **Fork from a specific point:**
 
-Use `/fork from` to choose exactly where in the conversation you want to branch from:
+Use `/fork-from` to choose exactly where in the conversation you want to branch from:
 
-1. Type `/fork from` and press `Enter`.
+1. Type `/fork-from` and press `Enter`.
 2. A menu shows your previous queries in the conversation.
 3. Select the query you want to fork from.
-4. Choose `Enter` (existing pane) or `⌘↩` / `Ctrl+Shift+Enter` (new pane).
+4. Press `Enter` to open the fork in a new split pane, or `⌘+Enter` (`Ctrl+Enter` on Windows/Linux) to open it in a new tab.
 
 This is helpful when you want to go back to an earlier point and try a different approach.
 
@@ -304,11 +302,6 @@ For more forking methods and use cases, see [Conversation Forking](/agents/local
 ## Using Agent Mode as the default experience
 
 If you prefer to type natural language at any point in a terminal session and have it automatically routed to an agent, you can configure this using the "default mode for new sessions" setting.
-
-<figure>
-![Using Agent as your default for new tab sessions](/assets/agent-platform/recreate-universal-input.gif)
-<figcaption>Using Agent as your default for new tab sessions.</figcaption>
-</figure>
 
 ### 1. Set new tabs to open in agent view
 
@@ -326,11 +319,9 @@ You can also use the "toggle input mode" keyboard shortcut to override auto-dete
 1. Go to **Settings** > **Agents** > **Warp Agent** > **Input**.
 2. Toggle on **Autodetect terminal commands in agent input**.
 
-Press `⌘I` (macOS) or `Ctrl+I` (Windows/Linux) to manually toggle between shell and Agent Mode at any time, overriding auto-detection.
+Press `⌘+I` (macOS) or `Ctrl+I` (Windows/Linux) to manually toggle between shell and Agent Mode at any time, overriding auto-detection.
 
-:::note
 Auto-detection is enabled by default for new Warp users.
-:::
 
 ---
 
@@ -340,15 +331,15 @@ In conversation view, press `?` to show/hide the full shortcuts panel. Here are 
 
 ### Navigation and mode switching
 
-* **Start new agent conversation** (from terminal mode) - `⌘↩` (macOS) / `Ctrl+Shift+Enter` (Windows/Linux)
-* **Start new cloud agent conversation** (from terminal mode) - `⌥⌘↩` (macOS) / `Ctrl+Alt+Enter` (Windows/Linux)
-* **Send to agent with attached context** (from terminal mode) - `⌘↩` (macOS) / `Ctrl+Shift+Enter` (Windows/Linux) when blocks are selected
-* **Tag agent into long-running command** - `⌘↩` (macOS) / `Ctrl+Shift+Enter` (Windows/Linux) while an interactive command is running
-* **Exit conversation** (back to terminal mode) - `esc`
-* **Stop agent / exit on empty input** - `^C` / `Ctrl+C`
-* **Open conversation selector** - `⌘Y` (macOS) / `Ctrl+Y` (Windows/Linux)
-* **Toggle conversation list panel** - `⌘⇧H` (macOS) / `Ctrl+Shift+H` (Windows/Linux)
-* **Override auto-detection** (switch shell ↔ agent) - `⌘I` (macOS) / `Ctrl+I` (Windows/Linux)
+* **Start new agent conversation** (from terminal mode) - `⌘+Enter` (macOS) / `Ctrl+Shift+Enter` (Windows/Linux)
+* **Start new cloud agent conversation** (from terminal mode) - `⌥+⌘+Enter` (macOS) / `Ctrl+Alt+Enter` (Windows/Linux)
+* **Send to agent with attached context** (from terminal mode) - `⌘+Enter` (macOS) / `Ctrl+Shift+Enter` (Windows/Linux) when blocks are selected
+* **Tag agent into long-running command** - `⌘+Enter` (macOS) / `Ctrl+Shift+Enter` (Windows/Linux) while an interactive command is running
+* **Exit conversation** (back to terminal mode) - `Esc`
+* **Stop agent / exit on empty input** - `⌃+C` (macOS) / `Ctrl+C` (Windows/Linux)
+* **Open conversation selector** - `⌘+Y` (macOS) / `Ctrl+Shift+Y` (Windows/Linux)
+* **Toggle conversation list panel** - `⌘+Shift+H` (macOS) / `Ctrl+Shift+H` (Windows/Linux)
+* **Override auto-detection** (switch shell ↔ agent) - `⌘+I` (macOS) / `Ctrl+I` (Windows/Linux)
 
 ### Input modifiers
 
@@ -359,17 +350,17 @@ In conversation view, press `?` to show/hide the full shortcuts panel. Here are 
 
 ### Conversation actions
 
-* **Resume a paused/cancelled conversation** - `⌘⇧R` (macOS) / `Ctrl+Alt+R` (Windows/Linux)
-* **Toggle auto-accept** (for agent tool executions) - `⌘⇧I` (macOS) / `Ctrl+Shift+I` (Windows/Linux)
-* **Open code review pane** - `⌘⇧+` (macOS) / `Ctrl+Shift++` (Windows/Linux)
-* **Toggle plan panel** (if a plan exists) - `⌘⌥P` (macOS) / `Ctrl+Alt+P` (Windows/Linux)
+* **Resume a paused/cancelled conversation** - `⌘+Shift+R` (macOS) / `Ctrl+Alt+R` (Windows/Linux)
+* **Toggle auto-accept** (for agent tool executions) - `⌘+Shift+I` (macOS) / `Ctrl+Shift+I` (Windows/Linux)
+* **Open code review pane** - `⌘+Shift++` (macOS) / `Ctrl+Shift++` (Windows/Linux)
+* **Toggle plan panel** (if a plan exists) - `⌘+⌥+P` (macOS) / `Ctrl+Alt+P` (Windows/Linux)
 
 ### In slash command / fork menus
 
 * **Navigate menu items** - `↑` / `↓`
-* **Select** (fork in existing pane) - `Enter`
-* **Select and open in new pane** - `⌘↩` (macOS) / `Ctrl+Shift+Enter` (Windows/Linux)
-* **Dismiss menu** - `esc`
+* **Select** (open fork in a new split pane) - `Enter`
+* **Select and open in a new tab** - `⌘+Enter` (macOS) / `Ctrl+Enter` (Windows/Linux)
+* **Dismiss menu** - `Esc`
 
 ### Customizing keybindings
 

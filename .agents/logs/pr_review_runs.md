@@ -44,6 +44,51 @@ This is a human-readable audit trail of `review-docs-pr` runs on agent-authored 
 ```
 
 ---
+
+## 2026-12-01 — monthly drafting improvement (partial coverage; 2 patterns addressed)
+
+- Frozen window: `[2026-11-01T15:00:00Z, 2026-12-01T15:00:00Z)`; 1 collection invocation, exit 2 (partial coverage).
+- GitHub: 132 merged PRs scanned, 130 agent-related candidates. 401 verified human review comments/verdicts across 33 PRs (360 new appended after `source_id` deduplication; 41 duplicates skipped; 400 `general`, 1 `terminology`, 0 explicit tags). Human-edit scan: 1,365 merge noise, 16 agent-assisted, 85 unresolved attribution (0 verified human edits).
+- Selected environment (`AWrdAM0xtGJxGatKSZ9Y5E`, Docs Factory V2): 582 runs, 579 conversations retrieved, 3 unavailable. 6 other staging docs environments checked: 0 runs. Historical production run history remains inaccessible from this staging sandbox (not zero findings).
+- Automated signals: 29 verified `[SIGNAL:style-lint]` records (0 `[SIGNAL:pr-review]` markers). Top recurring checks: `unrecognized-term` (26 runs/24 PRs), `factory-proper-noun` (17 runs/16 PRs), `screenshot-width` (9 runs/7 PRs), `header-case` (5 runs/3 PRs), `tone-buzzword` (4 runs/3 PRs).
+- Actionable improvements (draft PR #1125 on `docs/improve-drafting-skills`, 2 files touched): added `factory-proper-noun` and `screenshot-width` guidance to `.agents/skills/draft_docs/SKILL.md` and `.agents/templates/feature-doc.md`. Identical-input `style_lint.py` fixture dropped from 3 issues to 0.
+- Evidence: `drafting/2026-12-01-coverage.json`, `drafting/2026-12-01-automated-observations.jsonl`, `drafting/2026-12-01-outcome.json`.
+- Legacy standalone schedule (`LziMazxr8KQWQGL4lz14NC`) untouched; retirement remains a separate human gate.
+- Run: https://platform.staging.warp.dev/rBn42naTYeqJPuRZ7i7KOR/runs/01a2321e-ae09-7ef8-ab4b-fe1b0a4dbbfb
+
+## 2026-11-01 — authorized November human-edit correction (source recovery complete; attribution partial)
+
+- Same frozen window and task: `[2026-10-02T15:00:00Z, 2026-11-01T15:00:00Z)`. Initial collection 1 + authorized corrective collection 1 = 2 total; this is not another monthly catch-up.
+- Reconciled all 1,519 original unique edit identities: 1,459 multi-parent merge projections excluded, 2 explicitly agent-assisted, and 58 unresolved human origin. No original identity is missing. These exclusions no longer mean the patches were unavailable.
+- The expanded first-agent-baseline scan recovered 96 actual parent-to-commit file diffs across 50 ordinary commits and 15 PRs: 86 complete, 10 truncated. All retain immutable links and blob/patch hashes; 9 are agent-assisted and 87 have unresolved authorship. The remaining 2,472 projections belong to 59 merge commits.
+- Inspected 13 real before/after samples, including task-title changes, a narrower encryption claim, removed reference prose, and explicit agent-coauthored changes. A signed suggestion proves matching content, not human origin. All are retained as candidate observations, not confirmed human corrections or quality improvements.
+- Appended zero human-edit rows; all 2,531 prior feedback rows and the initial dated snapshots remain byte-identical. The provisional suggestion-based classification was removed during offline review, with collection and analysis versions recorded separately.
+- No safely actionable targeted patterns meet the existing requirements. No editorial improvement PR or baseline/identical-input editorial evaluation was manufactured. Thresholds and the three-file improvement cap remain unchanged.
+- Coverage remains partial: 13 candidate PRs lack an identifiable agent baseline, 10 patches are truncated, independent human origin is unresolved, and production-history/other-environment access was not restored. The production 401 and staging lookup 404 remain separate from GitHub source recovery.
+- Evidence: `drafting/2026-11-01-correction-v2-{coverage,outcome}.json`, `drafting/2026-11-01-correction-v2-human-edit-evidence.jsonl`, `drafting/2026-11-01-correction-v2-merge-commits.jsonl`, and `drafting/2026-11-01-correction-v2-source-reconciliation.jsonl`. The initial entry below is preserved as history, not the current analysis.
+- No Slack message, merge, deployment, factory apply, schedule activation, or legacy-schedule retirement occurred.
+
+## 2026-11-01 — November catch-up (blocked partial; no editorial change)
+
+- Frozen window: `[2026-10-02T15:00:00Z, 2026-11-01T15:00:00Z)`; exactly one collection invocation, exit 2. No retry or recollection.
+- GitHub: 134 merged PRs scanned, 125 agent-related candidates. Appended 157 retained human reviews/comments on 23 PRs; all untagged/general. Excluded 1,519 human-edit projections because merge-parent provenance was not retained.
+- Selected environment: 453 runs; 447 conversation retrievals and 6 unavailable. Other environments and historical production runs remain uncovered; production access returned 401, not zero findings.
+- Automated observations: 85 projected records (55 GitHub review, 30 run), all excluded from analysis because collection predates provenance hardening. Preserved as excluded data, not actionable findings. Missing timestamps may have been silently excluded by that collector version.
+- Offline attribution correction: quarantined 12 agent-authored human-account rows (10 explicit implementation updates and 2 generated review signals); none count as human or trusted automated evidence.
+- Decision: zero safely actionable targeted patterns; no improvement PR and no editorial skill/template changes. Thresholds were not lowered. This is a blocked-partial outcome, not evidence that drafting needs no improvements.
+- Evidence: `drafting/2026-11-01-coverage.json`, `drafting/2026-11-01-automated-observations.jsonl`, and `drafting/2026-11-01-outcome.json`. Prior log bytes preserved; duplicates excluded by source ID.
+- No Slack notification, live schedule change, factory apply, or scorer-based self-improvement. The standalone schedule remains unchanged; next attempt 2026-12-01 at 15:00 UTC. Human activation and later retirement are separate gates.
+- Run: https://platform.staging.warp.dev/rBn42naTYeqJPuRZ7i7KOR/runs/01a1986a-2045-732c-96e6-21a8d7a09104
+
+## 2026-10-01 — collector scan (improve-drafting-skills monthly)
+
+- Source: GitHub API human reviews/comments/edits on agent-authored merged PRs (warpy-factory / warp-agent / warp-factories), past ~30 days through 2026-10-01; Oz `[SIGNAL:pr-review]` markers from 24 succeeded review-docs-pr runs
+- New human feedback records appended: 806 (bots filtered including warp-for-oss; injection discarded=0)
+- PRs sampled (agent-authored merged): 100 recent merged listed; agentish subset used for collection
+- Category counts (new batch): general=258, skill_guidance=173, terminology=117, template_structure=57, callout=41, header_case=35, tone=34, doc_quality_contract=23, ui_formatting=20, image=15, settings_path=12, frontmatter=9
+- Oz run SIGNAL markers: 24 `[SIGNAL:pr-review]` parsed (style-lint markers: 0); verdicts {'Approve': 9, 'Approve with nits': 8, 'Request changes': 7}; top_categories {'compression-contract': 6, 'clarity': 2, 'technical-accuracy': 2, 'technical-claim-verification': 1, 'link_quality': 1, 'content-duplication': 1, 'content-organization': 1, 'duplicate-content-risk': 1}
+- Actionable gaps selected for skill edits: plain_language_define_show_example, compression_contract_enforcement, orientation_media_placement
+
 ## 2026-08-05 — collector scan (no [SIGNAL:pr-review] markers)
 
 - **Branch**: n/a

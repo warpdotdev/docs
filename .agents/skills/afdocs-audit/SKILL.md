@@ -43,7 +43,8 @@ The JSON report contains:
 - `summary` — Counts by status (`pass`, `fail`, `warn`, `skip`)
 - `categories` — Per-category scores and grades
 - `issues` — Array of failing and warning checks with details and fix guidance
-- `scan_reliability` — `complete` or `partial`; partial scans must not establish a regression baseline
+- `scan_reliability` — Object with `status` (`complete` or `partial`), `reason`, and `message`; partial scans must not establish a regression baseline
+- `non_html_spec_probes` — Canonical-URL fetch diagnostics used to verify missing-Markdown exceptions, including status, content type, and `verified`
 - `interaction_effects` — Non-scored combinations of findings that can degrade agent access more than an individual check suggests
 
 Each issue includes:
@@ -52,6 +53,7 @@ Each issue includes:
 - `status` — `fail` or `warn`
 - `message` — Human-readable description
 - `fix` — Suggested fix from the AFDocs spec
+- `details` — Original check diagnostics, including affected URLs and fetch errors when the CLI supplies them; also retained for every check in `all_results`
 
 ### v0.6 compatibility checks and reliability
 
@@ -75,6 +77,18 @@ partial-sample observation. The `bot-protection-degrading-scan-reliability` inte
 effect records this condition. The `dynamic-content-rendered-statically` interaction
 effect is recorded when multiple size, serialization, parity, or pagination signals
 co-occur; it is diagnostic and does not add another score penalty.
+
+Reported fetch errors, rate limiting, or discovery warnings also make the scan partial,
+even when bot protection passes. For `llms-txt-directive-md`, the wrapper excludes a
+missing-Markdown error on a `.yaml`, `.yml`, `.json`, `.xml`, or `.txt` URL only after
+a separate canonical-URL fetch returns a successful status, nonempty body, and expected
+non-HTML content type without a challenge or error page. Upstream uses the same error
+string for failed requests, so the extension and error text alone are not evidence.
+
+The wrapper deduplicates and bounds these sequential probes, using the same per-request
+timeout as compatibility probes. Failed or unprobed URLs retain their fetch errors.
+Inspect `non_html_spec_probes` alongside the original check details. Exclude partial
+scans from regression comparisons and baselines before attempting remediation.
 
 ### Known exceptions
 
@@ -116,6 +130,7 @@ remediation steps.
 After running the audit, ALWAYS report the results to the user before taking any action. Include:
 
 1. **Score provenance**: Report `spec_version`, score, grade, and `score_method`. If present, show `legacy_cli_score` separately and never compare it to the v0.6 compatibility score.
+   Include `scan_reliability.status` and any reported interruptions; a complete sample is not an exhaustive site scan.
 2. **Failures first**: List every fail-severity check with its message and fix guidance. These are the most impactful.
 3. **Warnings**: List warning-severity checks with context.
 4. **Allowlisted**: Briefly note any known exceptions that were flagged.
@@ -144,7 +159,34 @@ Score method: unweighted compatibility estimate; legacy 23-check CLI score: 84/1
 - dynamic-content-rendered-statically: transfer-size, serialized-data, and parity findings co-occur; review both rendering paths together.
 ```
 
-After reporting, ask the user which issues they want to address.
+## From audit to fixes
+
+For an interactive audit without repair authorization, ask which remaining issues
+the user wants to address. Scheduled runs with standing repair authorization,
+and explicit audit-and-fix requests, proceed without an interactive selection.
+
+After reporting a successful audit with `scan_reliability.status: complete`:
+
+1. Inspect every non-excepted failure **and warning**, including pre-existing
+   findings. Regression detection controls score comparisons, not permission
+   to repair; eligible fixes do not require a new score drop or product release.
+2. Diagnose the affected URLs against their source and generated HTML/Markdown.
+   For size, serialization, or parity findings, distinguish intentional content
+   from generator defects, duplicated navigation/payloads, and lost content.
+   Do not assume every large page needs an editorial split.
+3. Apply `afdocs-fix` when genuine, understood, repo-fixable findings remain.
+   Also correct understood audit-tooling defects with regression tests.
+   Use its single `afdocs-fixes` branch/draft PR and repository quality contract.
+   Do not duplicate fixes already pending there.
+4. Run the ordered repository checks and targeted tests. Record fixes, pending
+   PRs, and remaining/deferred findings with evidence and the needed owner action.
+   A valid no-fix outcome explains why each remaining finding cannot safely be
+   fixed; a score report alone is not completion of an authorized repair run.
+
+Do not automatically remediate invalid, partial, or failed scans. Preserve
+observations and report the access/reliability blocker first. Do not change
+CDN/WAF policies, split/redesign pages, expand exceptions merely to improve the
+score, or guess at product/architecture decisions. Never merge or deploy.
 
 ## Run log
 
