@@ -18,14 +18,17 @@ import { socialImageMeta } from './lib/social-image.js';
 export const onRequest = defineRouteMiddleware((context) => {
 	const route = context.locals.starlightRoute;
 	const head = route.head;
-	// Metadata and sitemap share the source file's full-history git date.
-	// Leave route.lastUpdated and the existing sidebar footer unchanged.
+	// Freshness describes the authored entry file, not transitive imports such
+	// as shared components or vars. Metadata and sitemap share its git date.
+	// Preserve Starlight's sidebar value only when that history is trustworthy.
 	const modified = getGitModifiedDate(route.entry.filePath);
 	if (modified) {
 		head.push({
 			tag: 'meta',
 			attrs: { property: 'article:modified_time', content: modified.toISOString() },
 		});
+	} else {
+		route.lastUpdated = undefined;
 	}
 
 	head.push({

@@ -25,6 +25,6 @@ if (shallow.status === 0 && shallow.stdout.trim() === 'true') {
 	if (fetch?.status === 0) {
 		console.log(`Fetched ${mode} git history in ${((performance.now() - start) / 1000).toFixed(1)}s.`);
 	} else {
-		console.warn('Could not restore full git history; per-page modified metadata and sitemap dates will be omitted.');
+		console.warn('Could not restore full git history; sidebar, modified metadata, and sitemap dates will be omitted.');
 	}
 }
