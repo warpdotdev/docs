@@ -18,13 +18,21 @@ In [Factory Blueprints](/factories/blueprints/), the stage prompt names the work
 
 A factory run can use skills from three sources:
 
-* **Role and integration skills** - Default workers have GitHub skills for repository work. The foreman also has a Slack skill. Choosing Linear or Jira during setup gives relevant workers the tracker's skill and instructions. These skills come from roles and integrations, not files in your definition.
+* **Built-in skills** - Default factory definitions include shared procedures and skills for their declared code hosts, chat tools, and issue trackers. These are files under the definition's factory-wide `skills/` directory, available to every worker, including custom workers.
 * **Warp-provided skills** - Bundled capabilities include `oz-platform` for cloud agents, `factory-files` for factory definitions, and `factory-mcp` for sending work to factories.
 * **Custom skills** - Team-owned `SKILL.md` files live in the factory definition or are referenced from another location in the same repository or an external repository. They are shared across the factory or scoped to one worker and extend the built-in skills rather than replacing them.
 
 <span id="attribute-team-owned-skill-usage" />
 
 For bundled skill IDs and how to attribute team-owned skill usage, see [Skill actions in conversation data](/factories/api-and-sdk/#skill-actions-in-conversation-data).
+
+### Built-in skills in default definitions
+
+{/* VERIFY: Confirm the current skill seed set and Blueprint variant in a newly created production factory; source and rollout configuration are checked, but authenticated creation was not tested. */}
+
+The default skill set includes code quality (`code-quality`), code review (`code-review`), and UI verification (`ui-verification`). Blueprint definitions also include `pre-work-checks`. Integration skills match the declared providers: `github`, `gitlab`, or `azuredevops` for code hosts; `slack` or `microsoft-teams` for chat; and `linear` or `jira` for issue trackers.
+
+These are editable `SKILL.md` files, not hidden additions to individual roles. Inspect the existing `skills/` directory in **Factory definition** for a Warp-managed factory, or in the definition repository for a GitHub-backed factory. Existing and imported definitions can differ from the current defaults. Adding a custom worker makes the factory-wide skills available to that worker without copying them.
 
 ## When to add a custom skill
 
@@ -33,7 +41,7 @@ Add a custom skill for procedures the built-in skills don't cover. For example:
 * Run required tests or lint checks.
 * Follow incident-response or triage runbooks.
 * Apply a security or compliance review checklist.
-* Teach a custom worker its job. Custom workers have no built-in skills.
+* Give a custom worker a specialized procedure beyond the factory-wide skills.
 
 Skills provide instructions, not access to tools or repositories. If a procedure requires credentials or an MCP connection, configure the worker's [secrets](/factories/secrets/) and [MCP servers](/factories/mcp/) through its [settings](/factories/factory-agents/configuration/#edit-agent-settings-and-instructions). For how that access is limited, see [credential boundaries](/factories/security/#credential-boundaries).
 

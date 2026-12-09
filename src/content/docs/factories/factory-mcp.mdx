@@ -9,7 +9,7 @@ sidebar:
 import AgentOnly from '@components/AgentOnly.astro';
 import { VARS } from '@data/vars';
 
-Factory MCP is a hosted Model Context Protocol (MCP) server that connects coding agents to your team's factories. An agent can send work to a factory, pull down a task to continue locally, and return the result.
+Factory MCP is a hosted Model Context Protocol (MCP) server that connects coding agents to your team's factories. An agent can send work to a factory, pull down a task to continue locally, and return the result. The MCP tools call a factory [work item](/factories/how-factories-work/) a task.
 
 Use Factory MCP when a coding agent needs to work with a factory. To give the factory's own agents access to external tools, such as Sentry or a database, use [MCP servers for agents](/factories/mcp/) instead.
 
@@ -137,6 +137,7 @@ The onboarding tools from `list_teams` through `create_factory` require browser 
 | Tool | What it does |
 | --- | --- |
 | `list_factories` | Lists the factories you can access. |
+| `list_inbox` | Lists unresolved inbox assignments. Defaults to `scope=mine` for a signed-in user; service accounts use `scope=team` within their authorized team scope. Supports factory and recipient filters and pagination. It does not send notifications. |
 | `get_factory_file_schema` | Returns the JSON Schema documents for factory definition files, as a catalog or one document at a time. |
 | `validate_factory_files` | Validates a complete factory definition tree without saving or applying it. |
 | `list_teams` | Lists current memberships and first-time joinable team choices. |
@@ -148,6 +149,8 @@ The onboarding tools from `list_teams` through `create_factory` require browser 
 | `start_connection` | Starts or checks setup for GitHub, GitLab, Slack, Linear, or Jira. |
 | `get_connection_status` | Checks whether a browser authorization flow completed. |
 | `create_factory` | Creates a factory with the selected repositories, integrations, and optional factory agents. |
+| `start_factory_learning` | Starts an optional foreman run to customize a new or existing factory from its definition, integrations, and repository conventions. The agent must explain the work and usage and ask for your approval before starting. |
+| `attach_integration` | Attaches Slack, Linear, or Jira to an existing factory while preserving its other integrations. First use `start_connection` until it reports `already_connected`. For Slack, read the returned note for any remaining administrator setup; attachment alone does not prove intake is ready. |
 | `list_tasks` | Lists the tasks in one factory, with filters such as creator, stage, and date. |
 | `search_task` | Searches task titles across all factories you can access. |
 | `get_task` | Reads a task's status, run history, and outputs. Accepts a task ID or a reference such as a URL, issue, pull request, or branch. With `start_working=true`, also returns local setup guidance. |
