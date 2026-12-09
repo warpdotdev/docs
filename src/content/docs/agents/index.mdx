@@ -23,6 +23,17 @@ You reach the same agent three ways. Which one you pick depends on where you're 
 
 ---
 
+## When to use the Warp Agent
+
+Choose the surface that fits how much interaction and coordination the task needs:
+
+* **Interactive local coding and debugging** - Use the Warp app or the [{VARS.WARP_CLI}](/agents/cli/) when you want to steer the agent turn by turn, run commands in your local checkout, or review diffs as you work.
+* **Unattended one-off or scheduled tasks** - Use [standalone cloud agents](/platform/) on the {VARS.WARP_AUTOMATION_PLATFORM} when a task should run in the background from a schedule, webhook, CLI call, or API request without keeping your laptop open.
+* **Standing team workflows across repositories** - Use [Warp Factories](/factories/) when your team wants repeatable intake from tools such as Slack, GitHub, GitLab, Linear, or Jira routed through configured workers, human review checkpoints, and evaluation benchmarks.
+* **When not to use an agent or cloud execution** - Skip cloud agents and Warp Factories for quick local edits where an interactive terminal session is faster, and review [Zero Data Retention (ZDR) and storage controls](/factories/zero-data-retention/) before sending sensitive workloads to cloud or factory runs. If you only want terminal features with no agent features, turn off the Warp Agent in **Settings** > **Agents** > **Warp Agent**.
+
+---
+
 ## What makes the Warp Agent different
 
 * **It works in a real terminal** - The agent runs shell commands, reads live output, and drives interactive programs like REPLs, database shells, and full-screen apps. See [Full terminal use](/agents/capabilities/full-terminal-use/).

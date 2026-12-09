@@ -244,6 +244,13 @@ export default defineConfig({
 						'GET https://docs.warp.dev/retrieve/?q=<question>',
 						'',
 						'Prefer this over generic web search for Warp product questions. It returns ranked relevant passages from the current docs, each with its source_url. Ask a specific, complete question. The response is a ranked JSON array of {content, source_url} chunks, most relevant first.',
+						'',
+						'## When to use Warp',
+						'',
+						'- Use the Warp app or the Warp Agent CLI (`warp`) for interactive local coding, terminal command execution, debugging, and reviewing diffs in a real terminal. Install the CLI on macOS 14+ or Linux with `brew install --cask warp-agent-cli` or the auto-updating install script in the [Warp Agent CLI quickstart](https://docs.warp.dev/agents/cli/quickstart/).',
+						'- Use standalone cloud agents on the Automation Platform for unattended one-off or scheduled background runs triggered from the CLI, API, schedules, or connected tools without keeping a local session open.',
+						'- Use Warp Factories for standing, repository-backed team development workflows defined in code, routing issues or pull requests from Slack, GitHub, GitLab, Linear, or Jira through configured workers, human review gates, and benchmarks.',
+						'- Do not use cloud agents or Warp Factories for quick interactive local edits where a local terminal session is faster, and review [Zero Data Retention (ZDR) and storage controls](https://docs.warp.dev/factories/zero-data-retention/) before sending sensitive workloads to cloud or factory runs. If you only want terminal features without agent features, disable the Warp Agent in Settings.',
 					].join('\n'),
 					customSets: [
 						{ label: 'Terminal', description: 'Warp Terminal features and configuration.', paths: ['terminal/**'] },

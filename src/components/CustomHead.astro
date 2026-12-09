@@ -39,6 +39,20 @@ const organizationJsonLd = JSON.stringify({
     width: 512,
     height: 512,
   },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '704 Broadway, #802',
+    addressLocality: 'New York',
+    addressRegion: 'NY',
+    postalCode: '10003',
+    addressCountry: 'US',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer support',
+    email: 'support@warp.dev',
+    url: `${WARP_ORIGIN}/contact`,
+  },
   sameAs: [
     'https://x.com/warpdotdev',
     'https://github.com/warpdotdev',
