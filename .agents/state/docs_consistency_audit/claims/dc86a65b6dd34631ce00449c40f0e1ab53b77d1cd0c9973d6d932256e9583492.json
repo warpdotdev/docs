@@ -1,57 +1,12 @@
 {
   "claims": [
     {
-      "category": "skills",
-      "claim_content_fingerprint": "sha256:cf59cb0b5120fd6fba21246bbec6230784784940408431dc0a92ea45467463ff",
-      "claim_id": "sha256:84abf45b07dfafda74f842f484eefee5a63b78dd18f9cf33deb72dced9ec17d8",
-      "entity": "skill-discovery",
-      "extraction_confidence": 0.95,
+      "claim_content_fingerprint": "sha256:db993b382f2902ca9dace64d22e467c63f3fbdb4bbf64e6a071223a7c31672e7",
+      "claim_id": "sha256:d5bb6a5bae60d76992bb1556174754e243c12d21e5b653238a56e3f96e1cfffb",
+      "entity": "project-skills",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "receives-names-and-descriptions",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "the agent receives the names and descriptions of available skills.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/skills",
-        "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "How Skills work",
-        "heading_anchor": "how-skills-work",
-        "line_end": 27,
-        "line_start": 27,
-        "path": "src/content/docs/agents/capabilities/skills.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/skills/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "skills",
-      "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "category": "skills",
-      "claim_content_fingerprint": "sha256:44c38882998a7e2725a6ea38f0fbf2da8ce50bc6d59005bc74b4c9ef9c7bd188",
-      "claim_id": "sha256:3d5bc2eee972724260e6d0164089177c466d3ca7e3965735c03f0340f637daa7",
-      "entity": "skill-discovery",
-      "extraction_confidence": 0.95,
-      "polarity": "affirmative",
-      "predicate": "scope",
+      "predicate": "discovery-scope",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -70,7 +25,7 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/skills",
         "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
+        "content_sha256": "255335ddf089eebcd6b5c949546ee7453b775cd5c3e0cea51b433a7bc7746ce5",
         "heading": "How Skills work",
         "heading_anchor": "how-skills-work",
         "line_end": 29,
@@ -80,26 +35,23 @@
         "route": "/agents/capabilities/skills/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "skills",
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
       "value": {
-        "normalized": "current directory through Git repository root",
-        "raw": "current directory through Git repository root",
+        "normalized": "working-directory-through-repository-root",
+        "raw": "working-directory-through-repository-root",
         "type": "free-text"
       }
     },
     {
-      "category": "skills",
-      "claim_content_fingerprint": "sha256:acbb95c41961c2ceb64dcce57560b6170efb8e0af3775ea50b41d8fa7edf00fb",
-      "claim_id": "sha256:ac193b2bbb5182f00e40199642922095f7c532504acdc128896e3030b1ee781e",
+      "claim_content_fingerprint": "sha256:346fd7a47b98c20ed6ebe041cf6be6246d0f356dafd9714043f191c455ca83b0",
+      "claim_id": "sha256:991fb8a1a7b5711e6646f3fb906956bfb8bb30a6a5b93f55510ab216c280a61c",
       "entity": "skill-name-conflicts",
-      "extraction_confidence": 0.95,
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "resolution-order",
+      "predicate": "background-precedence",
       "qualifiers": {
-        "actors": [
-          "background-resolution"
-        ],
+        "actors": [],
         "architectures": [],
         "environments": [],
         "exceptions": [],
@@ -116,7 +68,7 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/skills",
         "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
+        "content_sha256": "255335ddf089eebcd6b5c949546ee7453b775cd5c3e0cea51b433a7bc7746ce5",
         "heading": "Skill name conflicts",
         "heading_anchor": "skill-name-conflicts",
         "line_end": 37,
@@ -126,120 +78,29 @@
         "route": "/agents/capabilities/skills/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "skills",
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
       "value": {
         "normalized": [
-          "home-directory",
-          "higher-directories"
+          "home",
+          "repository-root",
+          "nested-project"
         ],
         "raw": [
-          "home-directory",
-          "higher-directories"
+          "home",
+          "repository-root",
+          "nested-project"
         ],
         "type": "ordered-list"
       }
     },
     {
-      "category": "skills",
-      "claim_content_fingerprint": "sha256:be4fdd92264db8e09aa1d6916738f3490628cb236fecc88c494c58dc17894666",
-      "claim_id": "sha256:ad628e38389b432dc02408f76e5f4b5415bac202518571a7ce2b9ec727c91326",
-      "entity": "skill-name-conflicts",
-      "extraction_confidence": 0.95,
+      "claim_content_fingerprint": "sha256:c56f079eaf761c319b9a0d31998dbe39d632919042946da8b91afca19a73d01f",
+      "claim_id": "sha256:1bf8c80eec24b70db8df20a6d1abeaa493f2694a442218b7b18fba1cb5b4eb99",
+      "entity": "skill-frontmatter",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "all-matches-visible",
-      "qualifiers": {
-        "actors": [
-          "slash-command"
-        ],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "**Slash commands** - The menu lists matches; choose by description.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/skills",
-        "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "Skill name conflicts",
-        "heading_anchor": "skill-name-conflicts",
-        "line_end": 36,
-        "line_start": 36,
-        "path": "src/content/docs/agents/capabilities/skills.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/skills/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "skills",
-      "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "category": "skills",
-      "claim_content_fingerprint": "sha256:25cbcfa2cd147c115e20160fff5e77604e738ed7d303c7d8f9663b91ad1197c6",
-      "claim_id": "sha256:04d44a830401663e383903256909c6c8cd10251fcdada9562ba598101ca4553b",
-      "entity": "skill-name-conflicts",
-      "extraction_confidence": 0.95,
-      "polarity": "affirmative",
-      "predicate": "all-matches-visible",
-      "qualifiers": {
-        "actors": [
-          "natural-language"
-        ],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "**Natural language** - The agent sees all in-scope names, descriptions, and paths and chooses a skill.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/skills",
-        "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "Skill name conflicts",
-        "heading_anchor": "skill-name-conflicts",
-        "line_end": 35,
-        "line_start": 35,
-        "path": "src/content/docs/agents/capabilities/skills.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/skills/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "skills",
-      "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "category": "api",
-      "claim_content_fingerprint": "sha256:4ff906a7428e4b28c582c60260e700e0eb1692ced509c2a6da3421bce48c8946",
-      "claim_id": "sha256:d389e24222ec7c02da05ea792d67976d685eedcf371e26e9f72de74fbd5f58a5",
-      "entity": "skill-load-action",
-      "extraction_confidence": 0.95,
-      "polarity": "affirmative",
-      "predicate": "name",
+      "predicate": "default-name",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -254,143 +115,11 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "returns `read_skill` actions with these `input` fields:",
+      "quote": "If you omit `name`, Warp uses the skill's parent directory name.",
       "source": {
         "canonical_identity": "route:/agents/capabilities/skills",
         "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "Identify skill sources in conversation data",
-        "heading_anchor": "identify-skill-sources-in-conversation-data",
-        "line_end": 51,
-        "line_start": 51,
-        "path": "src/content/docs/agents/capabilities/skills.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/skills/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "api",
-      "value": {
-        "normalized": "read_skill",
-        "raw": "read_skill",
-        "type": "parameter"
-      }
-    },
-    {
-      "category": "skills",
-      "claim_content_fingerprint": "sha256:a0a1739ef4ea9b0a9cf8d62cb81fed60c854944128d887a82cedf7c37451016f",
-      "claim_id": "sha256:42d70bfc7b3c8f689277424a398a24d823a5bebfad603b9ada0f6edbc4ba9723",
-      "entity": "bundled-skill-source",
-      "extraction_confidence": 0.95,
-      "polarity": "affirmative",
-      "predicate": "identified-by-bundled-id-field",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| `bundled_skill_id` | Warp-provided bundled reference. |",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/skills",
-        "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "Identify skill sources in conversation data",
-        "heading_anchor": "identify-skill-sources-in-conversation-data",
-        "line_end": 55,
-        "line_start": 55,
-        "path": "src/content/docs/agents/capabilities/skills.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/skills/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "skills",
-      "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "category": "skills",
-      "claim_content_fingerprint": "sha256:bd39623aab5b35b7af3b63bd3c00fe09762f16d22c504486735e70a3cada9629",
-      "claim_id": "sha256:8ca35e0c00ca3be82ab4a0fddf1f50fc5abcf19d1627cf64d9bff7f94de5de08",
-      "entity": "path-referenced-skill",
-      "extraction_confidence": 0.95,
-      "polarity": "affirmative",
-      "predicate": "always-customer-owned",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "A path alone does not prove ownership.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/skills",
-        "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "Identify skill sources in conversation data",
-        "heading_anchor": "identify-skill-sources-in-conversation-data",
-        "line_end": 58,
-        "line_start": 58,
-        "path": "src/content/docs/agents/capabilities/skills.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/skills/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "skills",
-      "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "category": "skills",
-      "claim_content_fingerprint": "sha256:a974b314f015d2feceb0616cf5019bd0eb1420162dd9857f87bc540dbbd063ea",
-      "claim_id": "sha256:83efcb62f61c5212f8b72c9ae2f2a9e39e2aa8bc9de81b737323374898160e69",
-      "entity": "skill-file",
-      "extraction_confidence": 0.95,
-      "polarity": "affirmative",
-      "predicate": "required-frontmatter",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Each skill is a Markdown file with YAML frontmatter: `name` identifies the skill, and `description` tells the agent when to use it.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/skills",
-        "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
+        "content_sha256": "255335ddf089eebcd6b5c949546ee7453b775cd5c3e0cea51b433a7bc7746ce5",
         "heading": "Skill file format",
         "heading_anchor": "skill-file-format",
         "line_end": 62,
@@ -400,28 +129,21 @@
         "route": "/agents/capabilities/skills/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "skills",
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
       "value": {
-        "normalized": [
-          "name",
-          "description"
-        ],
-        "raw": [
-          "name",
-          "description"
-        ],
-        "type": "enum"
+        "normalized": "parent-directory-name",
+        "raw": "parent-directory-name",
+        "type": "free-text"
       }
     },
     {
-      "category": "skills",
-      "claim_content_fingerprint": "sha256:8decf75c3922266e81789ad30687c00b4803f845c2e939cd46d60d9ba97550b7",
-      "claim_id": "sha256:79ba7eb292cc4f2a4b1d288ea73c524aaab71ea315a85004c733c967a734508c",
-      "entity": "skill-arguments",
-      "extraction_confidence": 0.95,
+      "claim_content_fingerprint": "sha256:de77570a076f608e988d1ab6acf41ec0b8d50c76d992d5330277ae517e080eed",
+      "claim_id": "sha256:4ab217a4f14c6936da9e8a0c40c5e8c36bbe2e500146f0b6d0dbb5c90e7ce5bd",
+      "entity": "skill-frontmatter",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "placeholder-forms",
+      "predicate": "default-description-limit",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -436,136 +158,76 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "* **`$ARGUMENTS`** - Full raw text after the skill name\n* **`$ARGUMENTS[N]`** - The Nth whitespace-separated argument, indexed from zero\n* **`$N`** - Shorthand for `$ARGUMENTS[N]`; `$0` is the first argument",
+      "quote": "If you omit `description`, Warp uses the first non-heading paragraph of the Markdown body (up to 512 characters).",
       "source": {
         "canonical_identity": "route:/agents/capabilities/skills",
         "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
+        "content_sha256": "255335ddf089eebcd6b5c949546ee7453b775cd5c3e0cea51b433a7bc7746ce5",
+        "heading": "Skill file format",
+        "heading_anchor": "skill-file-format",
+        "line_end": 62,
+        "line_start": 62,
+        "path": "src/content/docs/agents/capabilities/skills.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/skills/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 512,
+        "raw": 512,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9e5e6d40c9d22da7f43477e729b1c1bedbc1f68bae8427116ad0eb192b391ab9",
+      "claim_id": "sha256:124f448dc9b8a7ca60bc5d757b9a1ac5b2adc3c674c59b28fb342d2f077cc186",
+      "entity": "skill-arguments",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "index-base",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "**`$ARGUMENTS[N]`** - The Nth whitespace-separated argument, indexed from zero",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/skills",
+        "canonical_route": "/agents/capabilities/skills",
+        "content_sha256": "255335ddf089eebcd6b5c949546ee7453b775cd5c3e0cea51b433a7bc7746ce5",
         "heading": "Argument syntax",
         "heading_anchor": "argument-syntax",
-        "line_end": 127,
-        "line_start": 125,
+        "line_end": 126,
+        "line_start": 126,
         "path": "src/content/docs/agents/capabilities/skills.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/skills/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "skills",
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
       "value": {
-        "normalized": [
-          "$ARGUMENTS",
-          "$ARGUMENTS[N]",
-          "$N"
-        ],
-        "raw": [
-          "$ARGUMENTS",
-          "$ARGUMENTS[N]",
-          "$N"
-        ],
-        "type": "enum"
+        "normalized": 0,
+        "raw": 0,
+        "type": "integer"
       }
     },
     {
-      "category": "skills",
-      "claim_content_fingerprint": "sha256:05c366ab6bff49c1c65695f91f14e2425f49127cd4463e96c907d3343c07073d",
-      "claim_id": "sha256:215fd6d03a91ab875828eea9678494b3785c81c10003821f7d07bf65adb7b0f9",
+      "claim_content_fingerprint": "sha256:2b7b27d2156e90181d3a0431c750471fc83d1912a750cc02632f1bd603aafc3b",
+      "claim_id": "sha256:4d63fa72b5278a2f54321cbc0838a92108e08d264c38712810dfc35b36da7492",
       "entity": "skill-arguments",
-      "extraction_confidence": 0.95,
-      "polarity": "affirmative",
-      "predicate": "indexed-split",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Warp splits it on whitespace for indexed arguments and substitutes placeholders before sending the instructions to the agent.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/skills",
-        "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "How argument substitution works",
-        "heading_anchor": "how-argument-substitution-works",
-        "line_end": 131,
-        "line_start": 131,
-        "path": "src/content/docs/agents/capabilities/skills.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/skills/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "skills",
-      "value": {
-        "normalized": [
-          "whitespace"
-        ],
-        "raw": [
-          "whitespace"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "category": "skills",
-      "claim_content_fingerprint": "sha256:868ab6528a9a0c43f4302927491360796f0962595725144b3adfea8b9cd0a448",
-      "claim_id": "sha256:2cfd8e90ceaf1baf002dd09c5c018055dcb706174f07dc6e7677326aaacc3b6e",
-      "entity": "skill-arguments",
-      "extraction_confidence": 0.95,
-      "polarity": "affirmative",
-      "predicate": "extra-arguments-as-separate-message",
-      "qualifiers": {
-        "actors": [
-          "no-placeholders"
-        ],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Without placeholders, it sends the extra text as a separate user message alongside the skill.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/skills",
-        "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "How argument substitution works",
-        "heading_anchor": "how-argument-substitution-works",
-        "line_end": 131,
-        "line_start": 131,
-        "path": "src/content/docs/agents/capabilities/skills.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/skills/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "skills",
-      "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "category": "skills",
-      "claim_content_fingerprint": "sha256:321f513506f3170d16bffa50a625262184df39c8a194f0102422ad58b07e4d11",
-      "claim_id": "sha256:27804e24dacb6c640db59df7327bee2574833a52876b31693c7d5aa3f2ba79ad",
-      "entity": "skill-arguments",
-      "extraction_confidence": 0.95,
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "missing-index-preserved",
       "qualifiers": {
@@ -582,11 +244,11 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "If a placeholder references an argument index that wasn't provided (e.g. `$2` when only two arguments were given), the placeholder is left as-is in the skill content.",
+      "quote": "the placeholder is left as-is in the skill content.",
       "source": {
         "canonical_identity": "route:/agents/capabilities/skills",
         "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
+        "content_sha256": "255335ddf089eebcd6b5c949546ee7453b775cd5c3e0cea51b433a7bc7746ce5",
         "heading": "How argument substitution works",
         "heading_anchor": "how-argument-substitution-works",
         "line_end": 134,
@@ -596,8 +258,8 @@
         "route": "/agents/capabilities/skills/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "skills",
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
       "value": {
         "normalized": true,
         "raw": true,
@@ -605,13 +267,12 @@
       }
     },
     {
-      "category": "skills",
-      "claim_content_fingerprint": "sha256:729d2b6338e8a7d3c77929acb1c273bfa2f40c737403839486eefbde61ac6d13",
-      "claim_id": "sha256:d360ddcd96d520d8268883cfee1f782cda77b99dc26d4ea8e2b4dda843c293f1",
-      "entity": "skill-discovery",
-      "extraction_confidence": 0.95,
+      "claim_content_fingerprint": "sha256:c20ace161c8b9d67825fa63f7a9e1b26fab7a1b266ba61ec4c8ff491a4be3408",
+      "claim_id": "sha256:20f5ba8200fe6c83793d75f63ea72fab7f370a033b4d2483090321cf9f907d5a",
+      "entity": "skill-arguments",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "supported-project-directories",
+      "predicate": "without-placeholders",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -626,58 +287,35 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "* **`.agents/skills/`** (recommended)\n* **`.warp/skills/`**\n* **`.claude/skills/`**\n* **`.codex/skills/`**\n* **`.cursor/skills/`**\n* **`.gemini/skills/`**\n* **`.copilot/skills/`**\n* **`.factory/skills/`**\n* **`.github/skills/`**\n* **`.opencode/skills/`**",
+      "quote": "Without placeholders, it sends the extra text as a separate user message alongside the skill.",
       "source": {
         "canonical_identity": "route:/agents/capabilities/skills",
         "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "Project skills",
-        "heading_anchor": "project-skills",
-        "line_end": 208,
-        "line_start": 199,
+        "content_sha256": "255335ddf089eebcd6b5c949546ee7453b775cd5c3e0cea51b433a7bc7746ce5",
+        "heading": "How argument substitution works",
+        "heading_anchor": "how-argument-substitution-works",
+        "line_end": 131,
+        "line_start": 131,
         "path": "src/content/docs/agents/capabilities/skills.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/skills/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "skills",
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
       "value": {
-        "normalized": [
-          ".agents/skills/",
-          ".warp/skills/",
-          ".claude/skills/",
-          ".codex/skills/",
-          ".cursor/skills/",
-          ".gemini/skills/",
-          ".copilot/skills/",
-          ".factory/skills/",
-          ".github/skills/",
-          ".opencode/skills/"
-        ],
-        "raw": [
-          ".agents/skills/",
-          ".warp/skills/",
-          ".claude/skills/",
-          ".codex/skills/",
-          ".cursor/skills/",
-          ".gemini/skills/",
-          ".copilot/skills/",
-          ".factory/skills/",
-          ".github/skills/",
-          ".opencode/skills/"
-        ],
-        "type": "enum"
+        "normalized": "separate-user-message",
+        "raw": "separate-user-message",
+        "type": "free-text"
       }
     },
     {
-      "category": "skills",
       "claim_content_fingerprint": "sha256:a848c79f849600ab9754b22b9ab6222576af215376514c8e66b8da91ba481d7b",
-      "claim_id": "sha256:6718a4fad3b8cc3bc756ba342a8cfa09a2488c0a6c928f036a7fc519abdb6e79",
-      "entity": "skill-file",
-      "extraction_confidence": 0.95,
+      "claim_id": "sha256:227e74ecfb0a655d7dd5939b3548071d18eb6046baee49068c0db00dbc6924d1",
+      "entity": "skills",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "filename",
+      "predicate": "entrypoint-filename",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -696,18 +334,18 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/skills",
         "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
+        "content_sha256": "255335ddf089eebcd6b5c949546ee7453b775cd5c3e0cea51b433a7bc7746ce5",
         "heading": "Project skills",
         "heading_anchor": "project-skills",
-        "line_end": 210,
-        "line_start": 210,
+        "line_end": 211,
+        "line_start": 211,
         "path": "src/content/docs/agents/capabilities/skills.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/skills/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "skills",
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
       "value": {
         "normalized": "SKILL.md",
         "raw": "SKILL.md",
@@ -715,13 +353,12 @@
       }
     },
     {
-      "category": "skills",
       "claim_content_fingerprint": "sha256:ab8f208da0dddd4a4cd4ed3995bae2b0b9e88612159878c31c09323fdac7e308",
-      "claim_id": "sha256:625296261e7e853705859b3a46361f7b97234aa7a70b32f10aea395261c80b85",
-      "entity": "global-skills",
-      "extraction_confidence": 0.95,
+      "claim_id": "sha256:c2eea41dd7450d8513dcda5828cd810e5d89ed40b09568bfe275a5c4bb4d8467",
+      "entity": "home-skills",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "available-across-projects",
+      "predicate": "cross-project-scope",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -740,18 +377,18 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/skills",
         "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
+        "content_sha256": "255335ddf089eebcd6b5c949546ee7453b775cd5c3e0cea51b433a7bc7746ce5",
         "heading": "Root directory skills (global)",
         "heading_anchor": "root-directory-skills-global",
-        "line_end": 234,
-        "line_start": 234,
+        "line_end": 235,
+        "line_start": 235,
         "path": "src/content/docs/agents/capabilities/skills.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/skills/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "skills",
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
       "value": {
         "normalized": true,
         "raw": true,
@@ -759,103 +396,12 @@
       }
     },
     {
-      "category": "skills",
-      "claim_content_fingerprint": "sha256:139dd39e435e9f6cbee05e05453c3a9f75de3ee8c5ac556337a5eb035a56e4bb",
-      "claim_id": "sha256:fd90d107b0f1d67c4fe8371cb96da1975a34a1452b93044a1ef5c5acb02684a9",
-      "entity": "cloud-skill-discovery",
-      "extraction_confidence": 0.95,
+      "claim_content_fingerprint": "sha256:64a985b36825b69a5cef43b31564d343df016ddd6629b82edadf1baf2546d837",
+      "claim_id": "sha256:f74969692f077377528f87f751009596326ec018fc0f8ed04c3638f4613487bb",
+      "entity": "extra-skill-directories",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "extra-directories-variable",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "cloud"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "set `WARP_SKILL_DIRS` in the environment's Docker image before startup:",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/skills",
-        "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "Extra directories for cloud runs",
-        "heading_anchor": "extra-directories-for-cloud-runs",
-        "line_end": 257,
-        "line_start": 257,
-        "path": "src/content/docs/agents/capabilities/skills.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/skills/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "skills",
-      "value": {
-        "normalized": "WARP_SKILL_DIRS",
-        "raw": "WARP_SKILL_DIRS",
-        "type": "parameter"
-      }
-    },
-    {
-      "category": "skills",
-      "claim_content_fingerprint": "sha256:f8c1cf4728831257bba80fac4a522a4895a9768b3aa081d3a0b3daea845f5fff",
-      "claim_id": "sha256:65e30f0154f58e1822da33e3a5a5145bc0a3da6dc856d51e1a6339dd7f7e8431",
-      "entity": "public-skill-collection",
-      "extraction_confidence": 0.95,
-      "polarity": "affirmative",
-      "predicate": "repository",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Copy or adapt examples from the public [warpdotdev/oz-skills collection](https://github.com/warpdotdev/oz-skills).",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/skills",
-        "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "Pre-built skills",
-        "heading_anchor": "pre-built-skills",
-        "line_end": 338,
-        "line_start": 338,
-        "path": "src/content/docs/agents/capabilities/skills.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/skills/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "skills",
-      "value": {
-        "normalized": "warpdotdev/oz-skills",
-        "raw": "warpdotdev/oz-skills",
-        "type": "free-text"
-      }
-    },
-    {
-      "category": "skills",
-      "claim_content_fingerprint": "sha256:14f1e8f0e40093e04d5ab6adfd73819bca283cfa5bcf346a7f6896a52a0bc54a",
-      "claim_id": "sha256:cbab8158076242b8e65784d7e5da21210f5e5e480ce7e46b56e5b0d3463f4cb5",
-      "entity": "agent-memory-skill-suggestions",
-      "extraction_confidence": 0.95,
-      "polarity": "affirmative",
-      "predicate": "release-status",
+      "predicate": "missing-entries-skipped",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -866,109 +412,17 @@
         "operating_systems": [],
         "plans": [],
         "release_statuses": [
-          "research-preview"
+          "release-unverified"
         ],
         "shells": [],
         "time_scope": null,
         "versions": []
       },
-      "quote": "Promoting recurring patterns from [Agent Memory](/agents/agent-memory/) into reviewable skill drafts is in design as part of the research preview.",
+      "quote": "Missing or non-directory entries are skipped.",
       "source": {
         "canonical_identity": "route:/agents/capabilities/skills",
         "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "Suggested skills from Agent Memory",
-        "heading_anchor": "suggested-skills-from-agent-memory",
-        "line_end": 344,
-        "line_start": 344,
-        "path": "src/content/docs/agents/capabilities/skills.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/skills/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "skills",
-      "value": {
-        "normalized": [
-          "in-design"
-        ],
-        "raw": [
-          "in-design"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:d22ba05d0b47795157d3d667c0f16ebc64cba58da28eb722ffd68b991933c368",
-      "claim_id": "sha256:87a6dcfcdc44e9227d9af74b6dce6189335e328e1b07bc15ad9378083280ae4a",
-      "entity": "skill-discovery",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "lazy-load-instructions",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "It loads a skill's full instructions when the task calls for them.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/skills",
-        "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "How Skills work",
-        "heading_anchor": "how-skills-work",
-        "line_end": 27,
-        "line_start": 27,
-        "path": "src/content/docs/agents/capabilities/skills.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/skills/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "skills",
-      "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:43f2b2a083ce28ca145edb87ef770c77f0389c5c8e0956a2482d0076eef37242",
-      "claim_id": "sha256:b65031e9d0460b3b160fdf2a2be3b4da0aee086c84a88c2ba443aafc419338f0",
-      "entity": "cloud-skill-discovery",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "extra-directory-separator",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "cloud"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Separate entries with commas; surrounding whitespace and empty entries are ignored.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/skills",
-        "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
+        "content_sha256": "255335ddf089eebcd6b5c949546ee7453b775cd5c3e0cea51b433a7bc7746ce5",
         "heading": "Extra directories for cloud runs",
         "heading_anchor": "extra-directories-for-cloud-runs",
         "line_end": 264,
@@ -978,37 +432,33 @@
         "route": "/agents/capabilities/skills/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "skills",
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
       "value": {
-        "normalized": [
-          "comma"
-        ],
-        "raw": [
-          "comma"
-        ],
-        "type": "enum"
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:a77dd9555fbfb383bb7ef10c3748907c44a77e316235390eeee6b5430e31b745",
-      "claim_id": "sha256:ce1589ea04b481611820e36ac4c7ec841946887375c93ddbbacd2afbfc79d1bd",
-      "entity": "cloud-skill-discovery",
-      "extraction_confidence": "high",
+      "claim_content_fingerprint": "sha256:40837206d935a00181925063fef391e683fd41fc73219c8e3191bbaabb2a0eb9",
+      "claim_id": "sha256:51b581c473f14ce02eb5a49d42b14060ad4cfe7229ee0bd232311cca0ae34af7",
+      "entity": "extra-skill-directories",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "relative-path-base",
       "qualifiers": {
         "actors": [],
         "architectures": [],
-        "environments": [
-          "cloud"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
         "plans": [],
-        "release_statuses": [],
+        "release_statuses": [
+          "release-unverified"
+        ],
         "shells": [],
         "time_scope": null,
         "versions": []
@@ -1017,238 +467,31 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/skills",
         "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
+        "content_sha256": "255335ddf089eebcd6b5c949546ee7453b775cd5c3e0cea51b433a7bc7746ce5",
         "heading": "Extra directories for cloud runs",
         "heading_anchor": "extra-directories-for-cloud-runs",
-        "line_end": 264,
-        "line_start": 264,
+        "line_end": 265,
+        "line_start": 265,
         "path": "src/content/docs/agents/capabilities/skills.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/skills/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "skills",
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
       "value": {
-        "normalized": [
-          "run-base-working-directory"
-        ],
-        "raw": [
-          "run-base-working-directory"
-        ],
-        "type": "enum"
+        "normalized": "run-base-working-directory",
+        "raw": "run-base-working-directory",
+        "type": "free-text"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:f4dd1ee9c9121fef4814d55a33b0b46d5229ad90de4e972da4df1693d4d4c494",
-      "claim_id": "sha256:b8dbcf392d0f15347fb0e8b7613fe0baa5c60ca2a21025a1ef97118552dd9275",
-      "entity": "cloud-skill-discovery",
-      "extraction_confidence": "high",
+      "claim_content_fingerprint": "sha256:be34edc820b8c98eccabbd9a9000eca6048c7d51e49d2281fe7175732a76ef9c",
+      "claim_id": "sha256:0c67900391cfba61e8317ee0b73714ee397440c1c574580ea18d7a0859bcb62d",
+      "entity": "extra-skill-directories",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "extra-directories-global-scope",
-      "qualifiers": {
-        "actors": [
-          "warp-agent"
-        ],
-        "architectures": [],
-        "environments": [
-          "cloud"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "The Warp Agent treats these as home-directory skills, in scope throughout the run.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/skills",
-        "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "Extra directories for cloud runs",
-        "heading_anchor": "extra-directories-for-cloud-runs",
-        "line_end": 266,
-        "line_start": 266,
-        "path": "src/content/docs/agents/capabilities/skills.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/skills/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "skills",
-      "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:ed40c34ddb031f24a6dc717be014d204710009c42615cf6913f1bd78aeee86f8",
-      "claim_id": "sha256:803c9e662459da613058ede58b086ba54ae4c1d8531b92af8d01c471fede1c21",
-      "entity": "cloud-skill-publication",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "supplied-name-precedence",
-      "qualifiers": {
-        "actors": [
-          "claude-code",
-          "codex"
-        ],
-        "architectures": [],
-        "environments": [
-          "cloud"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "The first configured directory wins when two supplied folders have the same name.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/skills",
-        "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "Extra directories for cloud runs",
-        "heading_anchor": "extra-directories-for-cloud-runs",
-        "line_end": 268,
-        "line_start": 268,
-        "path": "src/content/docs/agents/capabilities/skills.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/skills/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "skills",
-      "value": {
-        "normalized": [
-          "first-configured-directory"
-        ],
-        "raw": [
-          "first-configured-directory"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:034611017ab3508ed293fa987eb636b1ffc9ab6426f827e3dfb5a2464fa36d12",
-      "claim_id": "sha256:35542aae6578b8fd1da4651a98e1939f86715961f06ec9c47000ad1354362b41",
-      "entity": "cloud-skill-publication",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "conflicting-entry-handling",
-      "qualifiers": {
-        "actors": [
-          "claude-code",
-          "codex"
-        ],
-        "architectures": [],
-        "environments": [
-          "sandbox"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "In a sandbox, conflicting existing entries are backed up.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/skills",
-        "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "Extra directories for cloud runs",
-        "heading_anchor": "extra-directories-for-cloud-runs",
-        "line_end": 268,
-        "line_start": 268,
-        "path": "src/content/docs/agents/capabilities/skills.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/skills/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "skills",
-      "value": {
-        "normalized": [
-          "backup-existing"
-        ],
-        "raw": [
-          "backup-existing"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:821e1a681d63c6bf69b8f6dd7a42c07802bc4ec17c972b01082b3cfb2f003b3f",
-      "claim_id": "sha256:9b6990b3331be651b9a1200b87819da0f8a57f35e8c8842fa7b3852bcff8119e",
-      "entity": "cloud-skill-publication",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "conflicting-entry-handling",
-      "qualifiers": {
-        "actors": [
-          "claude-code",
-          "codex"
-        ],
-        "architectures": [],
-        "environments": [
-          "outside-sandbox"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Outside a sandbox, existing entries remain untouched: a conflicting skill uses a `warp-` name prefix, or is skipped if that name is also occupied.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/skills",
-        "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "Extra directories for cloud runs",
-        "heading_anchor": "extra-directories-for-cloud-runs",
-        "line_end": 268,
-        "line_start": 268,
-        "path": "src/content/docs/agents/capabilities/skills.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/skills/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "skills",
-      "value": {
-        "normalized": [
-          "prefix-warp-or-skip"
-        ],
-        "raw": [
-          "prefix-warp-or-skip"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:c1210245a84af60af7d432582840a42a63f67731c1956a61072ff79324109f53",
-      "claim_id": "sha256:547cd82b4ea37176a163141074974b76b6b318ba06a6016b42b876b66106676f",
-      "entity": "skill-based-runs",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "cli-local-flag",
+      "predicate": "duplicate-name-winner",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -1258,38 +501,44 @@
         "legacy": false,
         "operating_systems": [],
         "plans": [],
-        "release_statuses": [],
+        "release_statuses": [
+          "release-unverified"
+        ],
         "shells": [],
         "time_scope": null,
         "versions": []
       },
-      "quote": "Use `--skill` with `oz agent run` for a local task or `oz agent run-cloud` for a cloud run.",
+      "quote": "The first configured directory wins when two supplied folders have the same name.",
       "source": {
         "canonical_identity": "route:/agents/capabilities/skills",
         "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
-        "heading": "CLI",
-        "heading_anchor": "cli",
-        "line_end": 358,
-        "line_start": 358,
+        "content_sha256": "255335ddf089eebcd6b5c949546ee7453b775cd5c3e0cea51b433a7bc7746ce5",
+        "heading": "Extra directories for cloud runs",
+        "heading_anchor": "extra-directories-for-cloud-runs",
+        "line_end": 269,
+        "line_start": 269,
         "path": "src/content/docs/agents/capabilities/skills.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/skills/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "skills",
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
       "value": {
-        "normalized": "--skill",
-        "raw": "--skill",
-        "type": "flag"
+        "normalized": [
+          "first-directory"
+        ],
+        "raw": [
+          "first-directory"
+        ],
+        "type": "enum"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:560279622b91d84ff062b53b46c200d1db07fe64ddef031309e38b6c96ef0578",
-      "claim_id": "sha256:71a0715fca452519c5de8912e0f03eb8e48d93a2f83522112cfb29c197b06277",
-      "entity": "skill-based-runs",
-      "extraction_confidence": "high",
+      "claim_content_fingerprint": "sha256:ef77ea45dd87c50be76b97f508f5ff9c860f32984c52deb0af075e7e79351425",
+      "claim_id": "sha256:9ddc8e7ca0c94c8cb9ff0c244f11ba508148daa497d1aad85b0f722a6a99fb14",
+      "entity": "skill-runs",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "api-field",
       "qualifiers": {
@@ -1306,22 +555,22 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Set `config.skill_spec` when [creating a run from a skill](/factories/api-and-sdk/#running-a-skill).",
+      "quote": "Set `config.skill_spec` when [creating a run from a skill]",
       "source": {
         "canonical_identity": "route:/agents/capabilities/skills",
         "canonical_route": "/agents/capabilities/skills",
-        "content_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
+        "content_sha256": "255335ddf089eebcd6b5c949546ee7453b775cd5c3e0cea51b433a7bc7746ce5",
         "heading": "API and SDK",
         "heading_anchor": "api-and-sdk",
-        "line_end": 368,
-        "line_start": 368,
+        "line_end": 369,
+        "line_start": 369,
         "path": "src/content/docs/agents/capabilities/skills.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/skills/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "skills",
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
       "value": {
         "normalized": "config.skill_spec",
         "raw": "config.skill_spec",
@@ -1329,7 +578,7 @@
       }
     }
   ],
-  "page_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
+  "page_sha256": "255335ddf089eebcd6b5c949546ee7453b775cd5c3e0cea51b433a7bc7746ce5",
   "path": "src/content/docs/agents/capabilities/skills.mdx",
   "schema_version": 1
 }

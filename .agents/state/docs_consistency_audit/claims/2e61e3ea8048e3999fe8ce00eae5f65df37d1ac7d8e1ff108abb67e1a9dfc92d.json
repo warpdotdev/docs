@@ -1,6 +1,283 @@
 {
-  "claims": [],
-  "page_sha256": "df1376f9b4029f01d94dc536e1a97584e91eb3d599a6a813d69deb2f1ac63390",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:978df0a0b01578b7bf6dd78e4148702182c594bd5aab6ff28b3917bb2c4e5f4b",
+      "claim_id": "sha256:922e8ea0e9f3f5dd5f934d0b3d1dbb781d47e96ee8232170cd886271f0efe16d",
+      "entity": "global-rules",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "file-path",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp indexes this file automatically and includes it alongside your project rules.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/rules",
+        "canonical_route": "/agents/capabilities/rules",
+        "content_sha256": "21852a1dcc52b32a0f86bdfe0a4b67f782ce3c435831b784c4e959d75f1ea602",
+        "heading": "Global Rules",
+        "heading_anchor": "global-rules",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/agents/capabilities/rules.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/rules/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "~/.agents/AGENTS.md",
+        "raw": "~/.agents/AGENTS.md",
+        "type": "path"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cb9446d45a7b32912cd4e0e6440e9d0e0bbfd9b4c8ce202b8590b8f78e53ab1a",
+      "claim_id": "sha256:f012f073465c4f35ccebb1ca0fb4133166ed3944df7d3a76ffa716526c0a888c",
+      "entity": "project-rules",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "preferred-file",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If both `WARP.md` and `AGENTS.md` exist in the same directory, `WARP.md` takes priority.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/rules",
+        "canonical_route": "/agents/capabilities/rules",
+        "content_sha256": "21852a1dcc52b32a0f86bdfe0a4b67f782ce3c435831b784c4e959d75f1ea602",
+        "heading": "Project Rules",
+        "heading_anchor": "project-rules",
+        "line_end": 39,
+        "line_start": 39,
+        "path": "src/content/docs/agents/capabilities/rules.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/rules/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "WARP.md",
+        "raw": "WARP.md",
+        "type": "path"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fb1d18425ee642998ba68d8d310f5458093e5d7c5be283e944b2a9d95c93ded6",
+      "claim_id": "sha256:8524d39e1a2fef241e46d871cf289fc8dec8313b82162f22b62e1f2c0425883c",
+      "entity": "project-rules",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "case-sensitive-discovery",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp discovers `AGENTS.md` and `WARP.md` case-insensitively",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/rules",
+        "canonical_route": "/agents/capabilities/rules",
+        "content_sha256": "21852a1dcc52b32a0f86bdfe0a4b67f782ce3c435831b784c4e959d75f1ea602",
+        "heading": "Project Rules",
+        "heading_anchor": "project-rules",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/agents/capabilities/rules.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/rules/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:52ec0f7380fc6a4d7f617bcc9197d3a9b0a32493dea5919042014a48531dbe62",
+      "claim_id": "sha256:165af7855bcd73aca4dd0a7f1d925de397fd3eb09b18cab19b47a71dd81f61af",
+      "entity": "project-rules-init",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "case-sensitive-discovery",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "case-sensitive-filesystem"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`/init` checks for uppercase `AGENTS.md` and `WARP.md` on case-sensitive filesystems.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/rules",
+        "canonical_route": "/agents/capabilities/rules",
+        "content_sha256": "21852a1dcc52b32a0f86bdfe0a4b67f782ce3c435831b784c4e959d75f1ea602",
+        "heading": "Project Rules",
+        "heading_anchor": "project-rules",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/agents/capabilities/rules.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/rules/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:571c536df0156e6aa10fda7c38fd6ba72e652143574a940a32e24c60a88440b5",
+      "claim_id": "sha256:57619cfcb92bf220d1871d6006b11f577bd4b9815c92d4f590a5fbd604896a19",
+      "entity": "project-rules",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "cross-directory-discovery-guaranteed",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If you edit files in another subdirectory, Warp makes a best-effort attempt to include that subdirectory's rules file as well.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/rules",
+        "canonical_route": "/agents/capabilities/rules",
+        "content_sha256": "21852a1dcc52b32a0f86bdfe0a4b67f782ce3c435831b784c4e959d75f1ea602",
+        "heading": "Project Rules",
+        "heading_anchor": "project-rules",
+        "line_end": 48,
+        "line_start": 48,
+        "path": "src/content/docs/agents/capabilities/rules.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/rules/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4ee97361746d8f9e53e9d47d3fb810e7c724f3d795c0237b7c312c2fdf427ebb",
+      "claim_id": "sha256:937daf4cd1351c7fa69e1043438481dedd85c41d174a8695dcc1c6dfa58f288d",
+      "entity": "project-rules-init",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "linkable-rule-files",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp currently supports linking the following external Rules files: `CLAUDE.md`, `.cursorrules`, `AGENT.md`, `GEMINI.md`, `.clinerules`, `.windsurfrules`, `.github/copilot-instructions.md`",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/rules",
+        "canonical_route": "/agents/capabilities/rules",
+        "content_sha256": "21852a1dcc52b32a0f86bdfe0a4b67f782ce3c435831b784c4e959d75f1ea602",
+        "heading": "Project Rules",
+        "heading_anchor": "project-rules",
+        "line_end": 114,
+        "line_start": 114,
+        "path": "src/content/docs/agents/capabilities/rules.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/rules/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "CLAUDE.md",
+          ".cursorrules",
+          "AGENT.md",
+          "GEMINI.md",
+          ".clinerules",
+          ".windsurfrules",
+          ".github/copilot-instructions.md"
+        ],
+        "raw": [
+          "CLAUDE.md",
+          ".cursorrules",
+          "AGENT.md",
+          "GEMINI.md",
+          ".clinerules",
+          ".windsurfrules",
+          ".github/copilot-instructions.md"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "21852a1dcc52b32a0f86bdfe0a4b67f782ce3c435831b784c4e959d75f1ea602",
   "path": "src/content/docs/agents/capabilities/rules.mdx",
   "schema_version": 1
 }

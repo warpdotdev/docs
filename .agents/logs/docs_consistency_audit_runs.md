@@ -1,6 +1,15 @@
 # Docs consistency audit run log
 
 Scheduled and manual runs prepend one compact entry through the standing state branch.
+## 2026-12-09 — partial
+- Run: https://staging.warp.dev/conversation/948381ea-2228-4bcb-8ce7-a545e74f5f4a
+- Source commits: docs a5083bf6ff7744846c7fcf7507179ce009fbf7de; public client 34b0d19044d2c2040c69a7eb9938a74805fd9c8f; private authority revision retained transiently
+- Coverage: partial; 24/423 pages extracted, not fully audited; 52 unchanged pages reused; 347 deferred, including 56 selected pages; four completed bounded batches before execution-context limits
+- Findings: 2 new; 0 changed; 0 resolved; 7 unchanged active, carried forward and not reverified (3 retention-scope findings, training wording, cloud-profile guidance, self-hosted data transit, Codex setup); 9 active total
+- Suppressed: 0 rules; expired: 0; 6 complete public-context decisions; 65 unverified pairs (64 without full-context decisions, 1 rollout-incomplete existing pair)
+- Cost: 184601 extraction characters; 208 freshly extracted claims; 71 candidates; 5 bounded inline extraction/adjudication passes; no additional model API calls, inline usage unmetered
+- Sources unavailable / blocker: no blocker; generated CLI help not collected (public source fallback); 363 unprocessed shards, deferred manifest entries and absences, and all 26 receipts preserved byte-for-byte; style lint 34 issues delegated; UI refs 0 issues; no unit suites or benchmark; review slash-command spelling and confirm the released AI autodetection default
+- State PR: https://github.com/warpdotdev/docs/pull/876
 ## 2026-12-07 — partial
 - Run: https://platform.staging.warp.dev/rBn42naTYeqJPuRZ7i7KOR/runs/01a251a9-a158-70e2-a949-8877f6b845ba
 - Source commits: docs b5abe8ec2c303d07af84feaca1a16e4a35c728c8; public client 46ce2b203bfefa4fb11b05abffcca2dc1d22f07f; private authority revision retained transiently

@@ -648,6 +648,154 @@
       "topic": "cli",
       "verdict": "contradiction"
     },
+    "sha256:83299ac4cb3fd5fd5d611fd9839cb32d16f4baeb5ac83f3868f39b521c5c0297": {
+      "audit_run_id": "01a25bf6-591c-72cc-8087-bd634fba3e58",
+      "authority_reason": "The guide's own executable example and the public static command definition independently agree on the hyphenated spelling.",
+      "canonical_source": "app/src/search/slash_command_menu/static_commands/commands.rs",
+      "category": "slash-command",
+      "claims": [
+        {
+          "category": "slash-command",
+          "claim_content_fingerprint": "sha256:cc9d8d39a42425d1b76a69702ed94e8454b9d1364ec96cf3181345d1cec42b49",
+          "claim_id": "sha256:d8270ee9ab487af876839ea58ca0bcde12b6a76fc675f04a50e53da39599fbce",
+          "entity": "/open-project-rules",
+          "polarity": "affirmative",
+          "predicate": "defined",
+          "qualifiers": {
+            "actors": [],
+            "architectures": [],
+            "environments": [],
+            "exceptions": [],
+            "install_methods": [],
+            "legacy": false,
+            "operating_systems": [],
+            "plans": [],
+            "release_statuses": [
+              "ga"
+            ],
+            "shells": [],
+            "time_scope": null,
+            "versions": []
+          },
+          "quote": "name: \"/open-project-rules\"",
+          "source": {
+            "content_sha256": "b5e8307a63e96ef41e4f75ddf09a49a494c7a358efb79cea830adc9e00f871cf",
+            "heading": "slash-command",
+            "heading_anchor": "slash-command",
+            "line_end": 435,
+            "line_start": 435,
+            "path": "app/src/search/slash_command_menu/static_commands/commands.rs",
+            "repository": "warpdotdev/warp",
+            "route": "source://warpdotdev/warp/app/src/search/slash_command_menu/static_commands/commands.rs",
+            "visibility": "public"
+          },
+          "source_class": "public-source-derived",
+          "topic": "slash-command",
+          "value": {
+            "normalized": true,
+            "type": "boolean"
+          }
+        },
+        {
+          "category": "slash-command",
+          "claim_content_fingerprint": "sha256:addce570c561db1ed480529967075d72eae21b6388c7aefaf20aee01fe1164e3",
+          "claim_id": "sha256:0ffefde95c8aad3600132a18c1b47791a7565689fce73010fc2f83d08b4a5e07",
+          "entity": "/open-project-rules",
+          "polarity": "affirmative",
+          "predicate": "defined",
+          "qualifiers": {
+            "actors": [],
+            "architectures": [],
+            "environments": [],
+            "exceptions": [],
+            "install_methods": [],
+            "legacy": false,
+            "operating_systems": [],
+            "plans": [],
+            "release_statuses": [
+              "ga"
+            ],
+            "shells": [],
+            "time_scope": null,
+            "versions": []
+          },
+          "quote": "* `/open project rules` opens it in a side editor where you can scroll and edit the content.",
+          "source": {
+            "content_sha256": "5202fd9ca3ceca51c6f50d8b8d87881b5740a154a80bfb07e3574ce499420f10",
+            "heading": "Generate `Warp.md`",
+            "heading_anchor": "generate-warpmd",
+            "line_end": 42,
+            "line_start": 42,
+            "path": "src/content/docs/guides/configuration/how-to-create-project-rules-for-an-existing-project-astro-typescript-tailwind.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/guides/configuration/how-to-create-project-rules-for-an-existing-project-astro-typescript-tailwind/",
+            "visibility": "public"
+          },
+          "source_class": "docs-prose",
+          "topic": "slash-command",
+          "value": {
+            "normalized": "/open project rules",
+            "type": "free-text"
+          }
+        }
+      ],
+      "confidence": "high",
+      "context_complete": true,
+      "entity": "/open-project-rules",
+      "finding_content_fingerprint": "sha256:27906faa9658cd496fff54e35c7937cb954d30ba8aa20362ed75745ac915e8d4",
+      "finding_id": "sha256:83299ac4cb3fd5fd5d611fd9839cb32d16f4baeb5ac83f3868f39b521c5c0297",
+      "first_seen_run": "01a25bf6-591c-72cc-8087-bd634fba3e58",
+      "last_seen_run": "01a25bf6-591c-72cc-8087-bd634fba3e58",
+      "lifecycle": "new",
+      "predicate": "defined",
+      "qualifier_status": "complete",
+      "rationale": "The guide tells readers to run verbatim commands and correctly shows /open-project-rules in its code block, then describes /open project rules as the command that opens the editor. The transcript-only note does not make the contradictory executable instruction historical-only. Public command registration uses the hyphenated name on the GUI repository surface, which matches this guide's workflow.",
+      "rationale_class": "slash-command-spelling-drift",
+      "reopened": false,
+      "scope_quotes": [
+        {
+          "quote": ":::note\nThis educational module is built **only** from the transcript. It shows how to create and maintain a `Warp.md` file so Warp agents always understand your project\u2019s setup, commands, architecture, and structure.\n:::",
+          "source": {
+            "content_sha256": "5202fd9ca3ceca51c6f50d8b8d87881b5740a154a80bfb07e3574ce499420f10",
+            "line_end": 17,
+            "line_start": 15,
+            "path": "src/content/docs/guides/configuration/how-to-create-project-rules-for-an-existing-project-astro-typescript-tailwind.mdx",
+            "repository": "warpdotdev/docs",
+            "visibility": "public"
+          }
+        },
+        {
+          "quote": "## Generate `Warp.md`\n\nRun the following **verbatim** prompts in Warp to create and verify your rules file, then open it in the editor:\n\n```\n/init\n```\n\n```\n/open-project-rules\n```\n\n* `/init` generates a starter `Warp.md` in your project root.\n* `/open project rules` opens it in a side editor where you can scroll and edit the content.",
+          "source": {
+            "content_sha256": "5202fd9ca3ceca51c6f50d8b8d87881b5740a154a80bfb07e3574ce499420f10",
+            "line_end": 42,
+            "line_start": 29,
+            "path": "src/content/docs/guides/configuration/how-to-create-project-rules-for-an-existing-project-astro-typescript-tailwind.mdx",
+            "repository": "warpdotdev/docs",
+            "visibility": "public"
+          }
+        },
+        {
+          "quote": "pub const OPEN_PROJECT_RULES: StaticCommand = StaticCommand {\n    name: \"/open-project-rules\",\n    description: \"Open the project rules file (AGENTS.md)\",\n    kind: SlashCommandKind::OpenProjectRules,\n    supported_surfaces: SlashCommandSurfaces::GuiOnly {\n        icon_path: \"bundled/svg/file-code-02.svg\",\n    },\n    availability: Availability::REPOSITORY.union(Availability::AI_ENABLED),\n    auto_enter_ai_mode: false,\n    argument: None,\n};\n",
+          "source": {
+            "content_sha256": "b5e8307a63e96ef41e4f75ddf09a49a494c7a358efb79cea830adc9e00f871cf",
+            "line_end": 445,
+            "line_start": 434,
+            "path": "app/src/search/slash_command_menu/static_commands/commands.rs",
+            "repository": "warpdotdev/warp",
+            "visibility": "public"
+          }
+        }
+      ],
+      "severity": "low",
+      "source_commit": "a5083bf6ff7744846c7fcf7507179ce009fbf7de",
+      "status": "active",
+      "suggested_resolution": "Have the guide owner align the explanatory bullet with its existing /open-project-rules example; retain the transcript's stated scope.",
+      "suggested_resolution_class": "align-slash-command-spelling",
+      "title": "Project-rules guide gives a space-separated slash command",
+      "topic": "slash-command",
+      "verdict": "stale"
+    },
     "sha256:8fff47f3da6b8ecf3313f2af0d7506827edc42998120dff2d1d11121a0882865": {
       "audit_run_id": "01a1c177-9270-7ed9-9e0e-52738f50e53f",
       "authority_reason": "The canonical overview and FAQ make opposing public statements about training use, and the privacy page confirms collection depends on telemetry and plan context rather than establishing a universal no-training rule.",
@@ -1124,6 +1272,165 @@
       "title": "Codex notification setup conflicts between overview and setup guide",
       "topic": "product-behavior",
       "verdict": "contradiction"
+    },
+    "sha256:db01cc4d2475faeae60b33604e5795a969863b34226f41c7e1e8c0255d12c206": {
+      "audit_run_id": "01a25bf6-591c-72cc-8087-bd634fba3e58",
+      "authority_reason": "The public setting declaration owns the literal built-in default for this exact exported TOML path; live-release behavior was not checked.",
+      "canonical_source": "app/src/settings/ai.rs",
+      "category": "settings-default",
+      "claims": [
+        {
+          "category": "settings-default",
+          "claim_content_fingerprint": "sha256:7a300f4ed5d90a4ce0b553fd48436c256bbe12ed309335ed768ab39b52a7ecf8",
+          "claim_id": "sha256:522aa5c61fc469fe2c2fc96939a3d98b98796f3e556ee70cef8cf02db50b98fc",
+          "entity": "agents.warp_agent.input.ai_auto_detection_enabled",
+          "polarity": "affirmative",
+          "predicate": "default-value",
+          "qualifiers": {
+            "actors": [],
+            "architectures": [],
+            "environments": [],
+            "exceptions": [],
+            "install_methods": [],
+            "legacy": false,
+            "operating_systems": [],
+            "plans": [],
+            "release_statuses": [
+              "ga"
+            ],
+            "shells": [],
+            "time_scope": null,
+            "versions": []
+          },
+          "quote": "default: false,\n        supported_platforms: SupportedPlatforms::ALL,\n        sync_to_cloud: SyncToCloud::Globally(RespectUserSyncSetting::Yes),\n        surface: settings::SettingSurfaces::ALL,\n        private: false,\n        toml_path: \"agents.warp_agent.input.ai_auto_detection_enabled\"",
+          "source": {
+            "content_sha256": "2582c6424d7bb28db10970970e1f8ead537fa21fb0971370f6ff1c4fbec0e11a",
+            "heading": "settings-default",
+            "heading_anchor": "settings-default",
+            "line_end": 1256,
+            "line_start": 1251,
+            "path": "app/src/settings/ai.rs",
+            "repository": "warpdotdev/warp",
+            "route": "source://warpdotdev/warp/app/src/settings/ai.rs",
+            "visibility": "public"
+          },
+          "source_class": "public-source-derived",
+          "topic": "settings-default",
+          "value": {
+            "normalized": false,
+            "type": "boolean"
+          }
+        },
+        {
+          "category": "settings-default",
+          "claim_content_fingerprint": "sha256:8e621e5c6891f3e170159da68de4a5408802c08166b23706009e959bcc36e6b2",
+          "claim_id": "sha256:93e5ab3f3ce062c9867bc49a75879fadbbcfb58d338b57140b844f0d46f0b249",
+          "entity": "agents.warp_agent.input.ai_auto_detection_enabled",
+          "polarity": "affirmative",
+          "predicate": "default-value",
+          "qualifiers": {
+            "actors": [],
+            "architectures": [],
+            "environments": [],
+            "exceptions": [],
+            "install_methods": [],
+            "legacy": false,
+            "operating_systems": [],
+            "plans": [],
+            "release_statuses": [
+              "ga"
+            ],
+            "shells": [],
+            "time_scope": null,
+            "versions": []
+          },
+          "quote": "* `ai_auto_detection_enabled` \u2014 Controls whether AI automatically detects natural language input. Type: boolean. Default: `true`.",
+          "source": {
+            "content_sha256": "abad87be46eedfd158e03b9a70a5f00dfbcaea04757a96f6b2f224d5ed57cbcb",
+            "heading": "Input",
+            "heading_anchor": "input",
+            "line_end": 318,
+            "line_start": 318,
+            "path": "src/content/docs/terminal/settings/all-settings.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/terminal/settings/all-settings/",
+            "visibility": "public"
+          },
+          "source_class": "docs-prose",
+          "topic": "settings-default",
+          "value": {
+            "normalized": true,
+            "type": "boolean"
+          }
+        }
+      ],
+      "confidence": "high",
+      "context_complete": true,
+      "entity": "agents.warp_agent.input.ai_auto_detection_enabled",
+      "finding_content_fingerprint": "sha256:32aaf51bbd147382ad2703eb53a366673501a921cbb0d1f7788841040ff07861",
+      "finding_id": "sha256:db01cc4d2475faeae60b33604e5795a969863b34226f41c7e1e8c0255d12c206",
+      "first_seen_run": "01a25bf6-591c-72cc-8087-bd634fba3e58",
+      "last_seen_run": "01a25bf6-591c-72cc-8087-bd634fba3e58",
+      "lifecycle": "new",
+      "predicate": "default-value",
+      "qualifier_status": "complete",
+      "rationale": "The settings reference says omitted settings use built-in defaults and lists ai_auto_detection_enabled as true. The public declaration for the exact TOML path sets false for all platforms and surfaces with no field-level feature gate; its getter only adds the global AI-enabled condition. No adjacent reference text scopes the true value to another version or migrated account. This establishes source/reference drift, not the default in a verified deployed release.",
+      "rationale_class": "public-setting-default-drift",
+      "reopened": false,
+      "scope_quotes": [
+        {
+          "quote": "---\ntitle: All settings reference\ndescription: >-\n  Complete reference for every setting available in Warp's settings.toml file,\n  organized by section with descriptions, types, defaults, and examples.\n---\n\nThis page lists every setting you can configure in [`settings.toml`](/terminal/settings/) organized by TOML section. For an introduction to the settings file, how to open it, and common configuration examples, see [Settings file](/terminal/settings/).\n\nSettings are grouped into sections that correspond to TOML table headers (for example, `[appearance.text]`). Only include the settings you want to change \u2014 Warp uses built-in defaults for everything else.",
+          "source": {
+            "content_sha256": "abad87be46eedfd158e03b9a70a5f00dfbcaea04757a96f6b2f224d5ed57cbcb",
+            "line_end": 10,
+            "line_start": 1,
+            "path": "src/content/docs/terminal/settings/all-settings.mdx",
+            "repository": "warpdotdev/docs",
+            "visibility": "public"
+          }
+        },
+        {
+          "quote": "* `shared_block_title_generation_enabled` \u2014 Controls whether titles are auto-generated when sharing blocks. Type: boolean. Default: `true`.\n\n#### Input\n\n**Section**: `[agents.warp_agent.input]`\n\n* `ai_auto_detection_enabled` \u2014 Controls whether AI automatically detects natural language input. Type: boolean. Default: `true`.\n* `ai_command_denylist` \u2014 Commands to exclude from AI natural language autodetection. Type: string. Default: `\"\"`.\n* `nld_in_terminal_enabled` \u2014 Controls whether natural language detection is enabled in the terminal input. Type: boolean. Default: `false`.\n* `show_model_selectors_in_prompt` \u2014 Whether to show AI model selectors in the input prompt. Type: boolean. Default: `true`.\n* `show_agent_tips` \u2014 Whether agent tips are displayed in the input. Type: boolean. Default: `true`.\n* `include_agent_commands_in_history` \u2014 Whether agent-executed commands are included in command history. Type: boolean. Default: `false`.\n* `agent_toolbar_chip_selection_setting` \u2014 Controls the layout of context chips in the Agent Mode toolbar. Type: string or object. Default: `\"default\"`.\n",
+          "source": {
+            "content_sha256": "abad87be46eedfd158e03b9a70a5f00dfbcaea04757a96f6b2f224d5ed57cbcb",
+            "line_end": 325,
+            "line_start": 312,
+            "path": "src/content/docs/terminal/settings/all-settings.mdx",
+            "repository": "warpdotdev/docs",
+            "visibility": "public"
+          }
+        },
+        {
+          "quote": "    // This field should not be referenced directly to lookup autodetection enablement -- use the\n    // `is_ai_autodetection_enabled()` getter.\n    ai_autodetection_enabled_internal: AIAutoDetectionEnabled {\n        type: bool,\n        default: false,\n        supported_platforms: SupportedPlatforms::ALL,\n        sync_to_cloud: SyncToCloud::Globally(RespectUserSyncSetting::Yes),\n        surface: settings::SettingSurfaces::ALL,\n        private: false,\n        toml_path: \"agents.warp_agent.input.ai_auto_detection_enabled\",\n        description: \"Controls whether AI automatically detects natural language input.\",\n    },",
+          "source": {
+            "content_sha256": "2582c6424d7bb28db10970970e1f8ead537fa21fb0971370f6ff1c4fbec0e11a",
+            "line_end": 1258,
+            "line_start": 1247,
+            "path": "app/src/settings/ai.rs",
+            "repository": "warpdotdev/warp",
+            "visibility": "public"
+          }
+        },
+        {
+          "quote": "    /// Returns `true` if input autodetection is enabled.\n    ///\n    /// If `FeatureFlag::AgentView` is enabled, this specifically gates NLD enablement in the agent\n    /// view only.\n    pub fn is_ai_autodetection_enabled(&self, app: &warpui::AppContext) -> bool {\n        self.is_any_ai_enabled(app) && *self.ai_autodetection_enabled_internal\n    }",
+          "source": {
+            "content_sha256": "2582c6424d7bb28db10970970e1f8ead537fa21fb0971370f6ff1c4fbec0e11a",
+            "line_end": 2405,
+            "line_start": 2399,
+            "path": "app/src/settings/ai.rs",
+            "repository": "warpdotdev/warp",
+            "visibility": "public"
+          }
+        }
+      ],
+      "severity": "medium",
+      "source_commit": "a5083bf6ff7744846c7fcf7507179ce009fbf7de",
+      "status": "active",
+      "suggested_resolution": "Have the settings owner confirm the released settings schema and reconcile the reference's true default with the public source's false default; do not assume current default-branch code proves deployment.",
+      "suggested_resolution_class": "verify-released-default-and-align-reference",
+      "title": "AI autodetection default disagrees with public settings source",
+      "topic": "settings-default",
+      "verdict": "stale"
     }
   },
   "schema_version": 1

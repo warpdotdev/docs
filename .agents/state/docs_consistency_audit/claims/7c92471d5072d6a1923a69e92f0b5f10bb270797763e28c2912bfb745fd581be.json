@@ -1,20 +1,103 @@
 {
   "claims": [
     {
-      "category": "product-behavior",
-      "claim_content_fingerprint": "sha256:04109778d5a17b96ebeca8415d6415e4cbe2d8084f3c7643c9d43fe91b86b527",
-      "claim_id": "sha256:85605fc38e670814d655faf23518c63058651c283051160ae6097dfbedaf236b",
-      "entity": "oz-default-agent-profile",
-      "extraction_confidence": 0.95,
+      "claim_content_fingerprint": "sha256:4689c2f69930e8e7cb74c307d6b0fc3be67237e1d6806c866ae57e107b825e2c",
+      "claim_id": "sha256:e7a85934ea687f443a4d8c0f6f20767b0844a8f28b749040bafd9f3c4018276c",
+      "entity": "oz-cli-profiles",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "mcp-allowlist-default",
+      "predicate": "sync-across-hosts",
       "qualifiers": {
         "actors": [],
         "architectures": [],
         "environments": [],
         "exceptions": [],
         "install_methods": [],
-        "legacy": true,
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Agent profiles are automatically synced to each host where you have Warp installed",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/agent-profiles.mdx",
+        "content_sha256": "2805608bad82190089398cc026fa42b520c31c6112e68fc77654fbba2d77d6dd",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 25,
+        "line_start": 25,
+        "path": "src/content/docs/agents/cli/oz-cli/agent-profiles.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/agent-profiles/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:60de8376c4031f75372c4e015e75a28f7915a3f0106941f7286922ad7883e7d3",
+      "claim_id": "sha256:6d253d69f5b35763dc1db1efd8ca322115e476e06052941bf20a30838b3478c7",
+      "entity": "oz-cli-profiles",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "prohibited-action-fails",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The CLI will fail if the agent tries to execute a prohibited action",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/agent-profiles.mdx",
+        "content_sha256": "2805608bad82190089398cc026fa42b520c31c6112e68fc77654fbba2d77d6dd",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/agents/cli/oz-cli/agent-profiles.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/agent-profiles/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:05edb218952161e7dfff4682917e6a83f61679ed229fdb50fea7f46ff97ad8a8",
+      "claim_id": "sha256:b5979f65ef7565a1490c0bd16cd449717e1102a79ebdb2072eac02c1f2b6624d",
+      "entity": "oz-cli-profiles",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "default-mcp-allowlist",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
         "operating_systems": [],
         "plans": [],
         "release_statuses": [],
@@ -25,25 +108,68 @@
       "quote": "Its profile MCP allowlist starts empty.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/agent-profiles.mdx",
-        "content_sha256": "2b5038b0fed952ca2a435cda638d6fca4d1054f6560bfdbdee6cda4667f71c07",
+        "content_sha256": "2805608bad82190089398cc026fa42b520c31c6112e68fc77654fbba2d77d6dd",
         "heading": "",
         "heading_anchor": "",
-        "line_end": 32,
-        "line_start": 32,
+        "line_end": 30,
+        "line_start": 30,
         "path": "src/content/docs/agents/cli/oz-cli/agent-profiles.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/cli/oz-cli/agent-profiles/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
+      "source_class": "docs-prose",
+      "topic": "permissions",
       "value": {
         "normalized": [],
+        "raw": [],
         "type": "ordered-list"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c8e7b7ca1969f6a4bc48c51034b5a16b67a5c3217b14126687cac846e8eb84f1",
+      "claim_id": "sha256:eea5611905de789a8e916c85277e94ad05ff53ca442912526faf45579366f3fb",
+      "entity": "oz-cloud-runs",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "supports-profiles",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Cloud runs (`oz agent run-cloud`) do not use agent profiles.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/agent-profiles.mdx",
+        "content_sha256": "2805608bad82190089398cc026fa42b520c31c6112e68fc77654fbba2d77d6dd",
+        "heading": "Using a profile with the CLI",
+        "heading_anchor": "using-a-profile-with-the-cli",
+        "line_end": 56,
+        "line_start": 56,
+        "path": "src/content/docs/agents/cli/oz-cli/agent-profiles.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/agent-profiles/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
       }
     }
   ],
-  "page_sha256": "2b5038b0fed952ca2a435cda638d6fca4d1054f6560bfdbdee6cda4667f71c07",
+  "page_sha256": "2805608bad82190089398cc026fa42b520c31c6112e68fc77654fbba2d77d6dd",
   "path": "src/content/docs/agents/cli/oz-cli/agent-profiles.mdx",
   "schema_version": 1
 }

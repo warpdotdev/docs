@@ -1,30 +1,7 @@
 {
   "authority_rules_version": 1,
   "backlog_pages": [
-    "src/content/docs/agents/capabilities/agent-notifications.mdx",
-    "src/content/docs/agents/capabilities/agent-profiles-permissions.mdx",
-    "src/content/docs/agents/capabilities/codebase-context.mdx",
-    "src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
-    "src/content/docs/agents/capabilities/computer-use/index.mdx",
-    "src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
-    "src/content/docs/agents/capabilities/full-terminal-use.mdx",
-    "src/content/docs/agents/capabilities/mcp.mdx",
-    "src/content/docs/agents/capabilities/planning.mdx",
-    "src/content/docs/agents/capabilities/rules.mdx",
-    "src/content/docs/agents/capabilities/skills.mdx",
-    "src/content/docs/agents/capabilities/slash-commands.mdx",
-    "src/content/docs/agents/capabilities/task-lists.mdx",
-    "src/content/docs/agents/capabilities/web-search.mdx",
-    "src/content/docs/agents/cli-agents/claude-code.mdx",
-    "src/content/docs/agents/cli-agents/codex.mdx",
-    "src/content/docs/agents/cli-agents/opencode.mdx",
-    "src/content/docs/agents/cli-agents/overview.mdx",
-    "src/content/docs/agents/cli-agents/remote-control.mdx",
-    "src/content/docs/agents/cli-agents/rich-input.mdx",
-    "src/content/docs/agents/cli/cloud-and-orchestration.mdx",
-    "src/content/docs/agents/cli/input-and-shell-commands.mdx",
-    "src/content/docs/agents/cli/oz-cli/agent-profiles.mdx",
-    "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
+    "src/content/docs/agents/agent-memory/index.mdx",
     "src/content/docs/agents/cli/oz-cli/index.mdx",
     "src/content/docs/agents/cli/oz-cli/integration-setup.mdx",
     "src/content/docs/agents/cli/oz-cli/quickstart.mdx",
@@ -924,14 +901,14 @@
         },
         {
           "anchor": "toast-notifications",
-          "character_count": 669,
+          "character_count": 699,
           "heading": "Toast notifications",
           "line_end": 36,
           "line_start": 26
         },
         {
           "anchor": "notification-mailbox",
-          "character_count": 1015,
+          "character_count": 1045,
           "heading": "Notification mailbox",
           "line_end": 58,
           "line_start": 37
@@ -959,7 +936,7 @@
         },
         {
           "anchor": "setting-up-notifications",
-          "character_count": 1229,
+          "character_count": 1259,
           "heading": "Setting up notifications",
           "line_end": 102,
           "line_start": 86
@@ -979,8 +956,8 @@
           "line_start": 113
         }
       ],
-      "character_count": 7310,
-      "extraction_status": "unchanged",
+      "character_count": 7400,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -1041,7 +1018,7 @@
       "path": "src/content/docs/agents/capabilities/agent-notifications.mdx",
       "role": "docs-prose",
       "route": "/agents/capabilities/agent-notifications/",
-      "source_sha256": "ff4bb63b039dd84e040752910cc8eab7b5a198f91f364d5bb472e928952ed672",
+      "source_sha256": "720a851c59914ca72bea42ba043e206e098538c7d18e1192d7867e85f4bd7fbb",
       "title": "Agent Notifications"
     },
     "src/content/docs/agents/capabilities/agent-profiles-permissions.mdx": {
@@ -1055,62 +1032,62 @@
         },
         {
           "anchor": "agent-profiles",
-          "character_count": 1347,
+          "character_count": 1407,
           "heading": "Agent Profiles",
           "line_end": 33,
           "line_start": 11
         },
         {
           "anchor": "agent-permissions",
-          "character_count": 2750,
+          "character_count": 2799,
           "heading": "Agent Permissions",
-          "line_end": 62,
+          "line_end": 64,
           "line_start": 34
         },
         {
           "anchor": "ask-questions",
           "character_count": 618,
           "heading": "Ask questions",
-          "line_end": 74,
-          "line_start": 63
+          "line_end": 76,
+          "line_start": 65
         },
         {
           "anchor": "command-allowlist",
-          "character_count": 841,
+          "character_count": 1064,
           "heading": "Command allowlist",
-          "line_end": 91,
-          "line_start": 75
+          "line_end": 93,
+          "line_start": 77
         },
         {
           "anchor": "command-denylist",
           "character_count": 738,
           "heading": "Command denylist",
-          "line_end": 102,
-          "line_start": 92
+          "line_end": 104,
+          "line_start": 94
         },
         {
           "anchor": "mcp-permissions",
-          "character_count": 970,
+          "character_count": 1000,
           "heading": "MCP permissions",
-          "line_end": 121,
-          "line_start": 103
+          "line_end": 123,
+          "line_start": 105
         },
         {
           "anchor": "run-until-completion",
-          "character_count": 1334,
+          "character_count": 1364,
           "heading": "Run until completion",
-          "line_end": 150,
-          "line_start": 122
+          "line_end": 152,
+          "line_start": 124
         },
         {
           "anchor": "next-steps",
-          "character_count": 541,
+          "character_count": 526,
           "heading": "Next steps",
-          "line_end": 157,
-          "line_start": 151
+          "line_end": 159,
+          "line_start": 153
         }
       ],
-      "character_count": 9688,
+      "character_count": 10065,
       "extraction_status": "changed",
       "headings": [
         {
@@ -1130,39 +1107,39 @@
         },
         {
           "anchor": "ask-questions",
-          "line_start": 63,
+          "line_start": 65,
           "text": "Ask questions"
         },
         {
           "anchor": "command-allowlist",
-          "line_start": 75,
+          "line_start": 77,
           "text": "Command allowlist"
         },
         {
           "anchor": "command-denylist",
-          "line_start": 92,
+          "line_start": 94,
           "text": "Command denylist"
         },
         {
           "anchor": "mcp-permissions",
-          "line_start": 103,
+          "line_start": 105,
           "text": "MCP permissions"
         },
         {
           "anchor": "run-until-completion",
-          "line_start": 122,
+          "line_start": 124,
           "text": "Run until completion"
         },
         {
           "anchor": "next-steps",
-          "line_start": 151,
+          "line_start": 153,
           "text": "Next steps"
         }
       ],
       "path": "src/content/docs/agents/capabilities/agent-profiles-permissions.mdx",
       "role": "docs-prose",
       "route": "/agents/capabilities/agent-profiles-permissions/",
-      "source_sha256": "2557bb00ae56964166290af49c1638f5d1101ce63e54c58c47fae96e82704b0f",
+      "source_sha256": "85a1ae0151791ca18cb400d8a9fbb41e5981aac1eace9618709491e0d242e90e",
       "title": "Profiles & Permissions"
     },
     "src/content/docs/agents/capabilities/codebase-context.mdx": {
@@ -1176,70 +1153,70 @@
         },
         {
           "anchor": "get-started",
-          "character_count": 1144,
+          "character_count": 1206,
           "heading": "Get started",
-          "line_end": 32,
+          "line_end": 30,
           "line_start": 12
         },
         {
           "anchor": "indexing-your-codebase",
-          "character_count": 2307,
+          "character_count": 2491,
           "heading": "Indexing your codebase",
-          "line_end": 70,
-          "line_start": 33
+          "line_end": 64,
+          "line_start": 31
         },
         {
           "anchor": "codebase-indexing-states",
-          "character_count": 1056,
+          "character_count": 1086,
           "heading": "Codebase indexing states",
-          "line_end": 84,
-          "line_start": 71
+          "line_end": 78,
+          "line_start": 65
         },
         {
           "anchor": "file-and-codebase-limits",
-          "character_count": 341,
+          "character_count": 472,
           "heading": "File and codebase limits",
-          "line_end": 98,
-          "line_start": 93
+          "line_end": 95,
+          "line_start": 85
         },
         {
           "anchor": "ignore-files",
           "character_count": 625,
           "heading": "Ignore files",
-          "line_end": 116,
-          "line_start": 99
+          "line_end": 113,
+          "line_start": 96
         },
         {
           "anchor": "codebase-context-in-cloud-agent-runs",
           "character_count": 414,
           "heading": "Codebase Context in cloud agent runs",
-          "line_end": 122,
-          "line_start": 117
+          "line_end": 119,
+          "line_start": 114
         },
         {
           "anchor": "multi-repo-context",
           "character_count": 711,
           "heading": "Multi-repo context",
-          "line_end": 133,
-          "line_start": 123
+          "line_end": 130,
+          "line_start": 120
         },
         {
           "anchor": "demo-explain-my-codebase-with-warp",
           "character_count": 318,
           "heading": "Demo: Explain my codebase with Warp",
-          "line_end": 141,
-          "line_start": 134
+          "line_end": 138,
+          "line_start": 131
         },
         {
           "anchor": "next-steps",
           "character_count": 559,
           "heading": "Next steps",
-          "line_end": 148,
-          "line_start": 142
+          "line_end": 145,
+          "line_start": 139
         }
       ],
-      "character_count": 8500,
-      "extraction_status": "unchanged",
+      "character_count": 8895,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -1253,109 +1230,109 @@
         },
         {
           "anchor": "indexing-your-codebase",
-          "line_start": 33,
+          "line_start": 31,
           "text": "Indexing your codebase"
         },
         {
           "anchor": "codebase-indexing-states",
-          "line_start": 71,
+          "line_start": 65,
           "text": "Codebase indexing states"
         },
         {
           "anchor": "when-does-codebase-syncing-happen",
-          "line_start": 85,
+          "line_start": 79,
           "text": "When does codebase syncing happen?"
         },
         {
           "anchor": "file-and-codebase-limits",
-          "line_start": 93,
+          "line_start": 85,
           "text": "File and codebase limits"
         },
         {
           "anchor": "ignore-files",
-          "line_start": 99,
+          "line_start": 96,
           "text": "Ignore files"
         },
         {
           "anchor": "codebase-context-in-cloud-agent-runs",
-          "line_start": 117,
+          "line_start": 114,
           "text": "Codebase Context in cloud agent runs"
         },
         {
           "anchor": "multi-repo-context",
-          "line_start": 123,
+          "line_start": 120,
           "text": "Multi-repo context"
         },
         {
           "anchor": "demo-explain-my-codebase-with-warp",
-          "line_start": 134,
+          "line_start": 131,
           "text": "Demo: Explain my codebase with Warp"
         },
         {
           "anchor": "next-steps",
-          "line_start": 142,
+          "line_start": 139,
           "text": "Next steps"
         }
       ],
       "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
       "role": "docs-prose",
       "route": "/agents/capabilities/codebase-context/",
-      "source_sha256": "78c09da22234dc23de100cc2c354312caf3a6f0cf47102be7da48887ce262055",
+      "source_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
       "title": "Codebase Context"
     },
     "src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx": {
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 348,
+          "character_count": 571,
           "heading": "",
-          "line_end": 11,
+          "line_end": 13,
           "line_start": 9
         },
         {
           "anchor": "what-gets-attached",
           "character_count": 677,
           "heading": "What gets attached",
-          "line_end": 18,
-          "line_start": 12
+          "line_end": 20,
+          "line_start": 14
         },
         {
           "anchor": "attachment-modes",
           "character_count": 864,
           "heading": "Attachment modes",
-          "line_end": 30,
-          "line_start": 19
+          "line_end": 32,
+          "line_start": 21
         },
         {
           "anchor": "changing-the-attachment-mode",
           "character_count": 334,
           "heading": "Changing the attachment mode",
-          "line_end": 38,
-          "line_start": 31
+          "line_end": 40,
+          "line_start": 33
         },
         {
           "anchor": "sharing-captures-outside-pull-requests",
           "character_count": 1159,
           "heading": "Sharing captures outside pull requests",
-          "line_end": 52,
-          "line_start": 39
+          "line_end": 54,
+          "line_start": 41
         },
         {
           "anchor": "where-else-artifacts-appear",
           "character_count": 264,
           "heading": "Where else artifacts appear",
-          "line_end": 56,
-          "line_start": 53
+          "line_end": 58,
+          "line_start": 55
         },
         {
           "anchor": "related-pages",
           "character_count": 697,
           "heading": "Related pages",
-          "line_end": 63,
-          "line_start": 57
+          "line_end": 65,
+          "line_start": 59
         }
       ],
-      "character_count": 4605,
+      "character_count": 4828,
       "extraction_status": "changed",
       "headings": [
         {
@@ -1365,39 +1342,39 @@
         },
         {
           "anchor": "what-gets-attached",
-          "line_start": 12,
+          "line_start": 14,
           "text": "What gets attached"
         },
         {
           "anchor": "attachment-modes",
-          "line_start": 19,
+          "line_start": 21,
           "text": "Attachment modes"
         },
         {
           "anchor": "changing-the-attachment-mode",
-          "line_start": 31,
+          "line_start": 33,
           "text": "Changing the attachment mode"
         },
         {
           "anchor": "sharing-captures-outside-pull-requests",
-          "line_start": 39,
+          "line_start": 41,
           "text": "Sharing captures outside pull requests"
         },
         {
           "anchor": "where-else-artifacts-appear",
-          "line_start": 53,
+          "line_start": 55,
           "text": "Where else artifacts appear"
         },
         {
           "anchor": "related-pages",
-          "line_start": 57,
+          "line_start": 59,
           "text": "Related pages"
         }
       ],
       "path": "src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
       "role": "docs-prose",
       "route": "/agents/capabilities/computer-use/artifacts-in-prs/",
-      "source_sha256": "ca04b5089557f0f15389f1519281b25802efad765609b39174dc3689bc45da28",
+      "source_sha256": "d8c9b70e26f117f7eb7c2cb3b9de316d47dc9f79c278f6ce2ce54a6fcea4bb36",
       "title": "Screenshots and videos in pull requests"
     },
     "src/content/docs/agents/capabilities/computer-use/browser-use.mdx": {
@@ -1503,91 +1480,98 @@
         },
         {
           "anchor": "enabling-computer-use",
-          "character_count": 505,
+          "character_count": 367,
           "heading": "Enabling Computer Use",
           "line_end": 40,
           "line_start": 37
         },
         {
           "anchor": "warp-app-settings",
-          "character_count": 445,
+          "character_count": 555,
           "heading": "Warp app settings",
-          "line_end": 44,
+          "line_end": 46,
           "line_start": 41
         },
         {
           "anchor": "cli",
           "character_count": 253,
           "heading": "CLI",
-          "line_end": 53,
-          "line_start": 45
+          "line_end": 55,
+          "line_start": 47
         },
         {
           "anchor": "api",
-          "character_count": 661,
+          "character_count": 579,
           "heading": "API",
-          "line_end": 69,
-          "line_start": 54
+          "line_end": 71,
+          "line_start": 56
         },
         {
           "anchor": "web-app",
           "character_count": 474,
           "heading": "Web app",
-          "line_end": 79,
-          "line_start": 70
+          "line_end": 81,
+          "line_start": 72
+        },
+        {
+          "anchor": "computer-use-with-third-party-harnesses",
+          "character_count": 1173,
+          "heading": "Computer Use with third-party harnesses",
+          "line_end": 96,
+          "line_start": 82
         },
         {
           "anchor": "setup-and-requirements",
           "character_count": 645,
           "heading": "Setup and requirements",
-          "line_end": 87,
-          "line_start": 82
+          "line_end": 104,
+          "line_start": 99
         },
         {
           "anchor": "model-selection",
-          "character_count": 176,
+          "character_count": 280,
           "heading": "Model selection",
-          "line_end": 93,
-          "line_start": 88
+          "line_end": 112,
+          "line_start": 105
         },
         {
           "anchor": "recording-sessions",
           "character_count": 656,
           "heading": "Recording sessions",
-          "line_end": 101,
-          "line_start": 94
+          "line_end": 120,
+          "line_start": 113
         },
         {
           "anchor": "security-considerations",
           "character_count": 754,
           "heading": "Security considerations",
-          "line_end": 114,
-          "line_start": 102
+          "line_end": 133,
+          "line_start": 121
         },
         {
           "anchor": "testing-ui-changes",
           "character_count": 659,
           "heading": "Testing UI changes",
-          "line_end": 127,
-          "line_start": 117
+          "line_end": 146,
+          "line_start": 136
         },
         {
           "anchor": "browsing-and-web-interaction",
           "character_count": 300,
           "heading": "Browsing and web interaction",
-          "line_end": 133,
-          "line_start": 128
+          "line_end": 152,
+          "line_start": 147
         },
         {
           "anchor": "related-pages",
           "character_count": 653,
           "heading": "Related pages",
-          "line_end": 140,
-          "line_start": 134
+          "line_end": 159,
+          "line_start": 153
         }
       ],
-      "character_count": 8171,
-      "extraction_status": "unchanged",
+      "character_count": 9339,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -1616,76 +1600,81 @@
         },
         {
           "anchor": "cli",
-          "line_start": 45,
+          "line_start": 47,
           "text": "CLI"
         },
         {
           "anchor": "api",
-          "line_start": 54,
+          "line_start": 56,
           "text": "API"
         },
         {
           "anchor": "web-app",
-          "line_start": 70,
+          "line_start": 72,
           "text": "Web app"
         },
         {
+          "anchor": "computer-use-with-third-party-harnesses",
+          "line_start": 82,
+          "text": "Computer Use with third-party harnesses"
+        },
+        {
           "anchor": "how-computer-use-works",
-          "line_start": 80,
+          "line_start": 97,
           "text": "How Computer Use works"
         },
         {
           "anchor": "setup-and-requirements",
-          "line_start": 82,
+          "line_start": 99,
           "text": "Setup and requirements"
         },
         {
           "anchor": "model-selection",
-          "line_start": 88,
+          "line_start": 105,
           "text": "Model selection"
         },
         {
           "anchor": "recording-sessions",
-          "line_start": 94,
+          "line_start": 113,
           "text": "Recording sessions"
         },
         {
           "anchor": "security-considerations",
-          "line_start": 102,
+          "line_start": 121,
           "text": "Security considerations"
         },
         {
           "anchor": "example-workflows",
-          "line_start": 115,
+          "line_start": 134,
           "text": "Example workflows"
         },
         {
           "anchor": "testing-ui-changes",
-          "line_start": 117,
+          "line_start": 136,
           "text": "Testing UI changes"
         },
         {
           "anchor": "browsing-and-web-interaction",
-          "line_start": 128,
+          "line_start": 147,
           "text": "Browsing and web interaction"
         },
         {
           "anchor": "related-pages",
-          "line_start": 134,
+          "line_start": 153,
           "text": "Related pages"
         }
       ],
       "path": "src/content/docs/agents/capabilities/computer-use/index.mdx",
       "role": "canonical-overview",
       "route": "/agents/capabilities/computer-use/",
-      "source_sha256": "9b5230849ca796b4211f58c1377c042b558c957f35f4d0c899b8139fbc413ae7",
+      "source_sha256": "e0aef072a28775223982d60960d98c87e969cb8f1728d68529bc4c94375edbe5",
       "title": "Computer Use for agents"
     },
     "src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx": {
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 814,
+          "character_count": 775,
           "heading": "",
           "line_end": 21,
           "line_start": 9
@@ -1699,84 +1688,84 @@
         },
         {
           "anchor": "how-it-works",
-          "character_count": 1412,
+          "character_count": 1698,
           "heading": "How it works",
-          "line_end": 39,
+          "line_end": 41,
           "line_start": 32
         },
         {
           "anchor": "in-warp",
           "character_count": 389,
           "heading": "In Warp",
-          "line_end": 45,
-          "line_start": 42
+          "line_end": 47,
+          "line_start": 44
         },
         {
           "anchor": "in-the-web-app",
           "character_count": 284,
           "heading": "In the web app",
-          "line_end": 49,
-          "line_start": 46
+          "line_end": 51,
+          "line_start": 48
         },
         {
           "anchor": "on-pull-requests",
           "character_count": 222,
           "heading": "On pull requests",
-          "line_end": 53,
-          "line_start": 50
+          "line_end": 55,
+          "line_start": 52
         },
         {
           "anchor": "whats-in-a-recording",
           "character_count": 1515,
           "heading": "What's in a recording",
-          "line_end": 66,
-          "line_start": 54
+          "line_end": 68,
+          "line_start": 56
         },
         {
           "anchor": "ui-change-evidence",
           "character_count": 961,
           "heading": "UI change evidence",
-          "line_end": 81,
-          "line_start": 69
+          "line_end": 83,
+          "line_start": 71
         },
         {
           "anchor": "end-to-end-qa-of-an-existing-flow",
           "character_count": 808,
           "heading": "End-to-end QA of an existing flow",
-          "line_end": 94,
-          "line_start": 82
+          "line_end": 96,
+          "line_start": 84
         },
         {
           "anchor": "reproducing-a-bug",
           "character_count": 1349,
           "heading": "Reproducing a bug",
-          "line_end": 107,
-          "line_start": 95
+          "line_end": 109,
+          "line_start": 97
         },
         {
           "anchor": "recording-was-cut-short",
           "character_count": 313,
           "heading": "Recording was cut short",
-          "line_end": 115,
-          "line_start": 110
+          "line_end": 117,
+          "line_start": 112
         },
         {
           "anchor": "retry-guidance",
           "character_count": 442,
           "heading": "Retry guidance",
-          "line_end": 122,
-          "line_start": 116
+          "line_end": 124,
+          "line_start": 118
         },
         {
           "anchor": "related",
           "character_count": 793,
           "heading": "Related",
-          "line_end": 129,
-          "line_start": 123
+          "line_end": 131,
+          "line_start": 125
         }
       ],
-      "character_count": 10669,
-      "extraction_status": "unchanged",
+      "character_count": 10916,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -1795,74 +1784,74 @@
         },
         {
           "anchor": "where-to-find-recordings",
-          "line_start": 40,
+          "line_start": 42,
           "text": "Where to find recordings"
         },
         {
           "anchor": "in-warp",
-          "line_start": 42,
+          "line_start": 44,
           "text": "In Warp"
         },
         {
           "anchor": "in-the-web-app",
-          "line_start": 46,
+          "line_start": 48,
           "text": "In the web app"
         },
         {
           "anchor": "on-pull-requests",
-          "line_start": 50,
+          "line_start": 52,
           "text": "On pull requests"
         },
         {
           "anchor": "whats-in-a-recording",
-          "line_start": 54,
+          "line_start": 56,
           "text": "What's in a recording"
         },
         {
           "anchor": "example-recordings",
-          "line_start": 67,
+          "line_start": 69,
           "text": "Example recordings"
         },
         {
           "anchor": "ui-change-evidence",
-          "line_start": 69,
+          "line_start": 71,
           "text": "UI change evidence"
         },
         {
           "anchor": "end-to-end-qa-of-an-existing-flow",
-          "line_start": 82,
+          "line_start": 84,
           "text": "End-to-end QA of an existing flow"
         },
         {
           "anchor": "reproducing-a-bug",
-          "line_start": 95,
+          "line_start": 97,
           "text": "Reproducing a bug"
         },
         {
           "anchor": "troubleshooting",
-          "line_start": 108,
+          "line_start": 110,
           "text": "Troubleshooting"
         },
         {
           "anchor": "recording-was-cut-short",
-          "line_start": 110,
+          "line_start": 112,
           "text": "Recording was cut short"
         },
         {
           "anchor": "retry-guidance",
-          "line_start": 116,
+          "line_start": 118,
           "text": "Retry guidance"
         },
         {
           "anchor": "related",
-          "line_start": 123,
+          "line_start": 125,
           "text": "Related"
         }
       ],
       "path": "src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
       "role": "docs-prose",
       "route": "/agents/capabilities/computer-use/testing-and-recordings/",
-      "source_sha256": "e6f087ddcc2c6af2d120e6f86be1ee76949594f96055402466c7e6bd6fb10e65",
+      "source_sha256": "fea65946ab8074e4a10735ae45a3ccc828778990e02a30d62738acdaa4f9b187",
       "title": "Testing with Computer Use and video recordings"
     },
     "src/content/docs/agents/capabilities/full-terminal-use.mdx": {
@@ -1876,14 +1865,14 @@
         },
         {
           "anchor": "start-an-interactive-command",
-          "character_count": 1731,
+          "character_count": 1821,
           "heading": "Start an interactive command",
           "line_end": 59,
           "line_start": 25
         },
         {
           "anchor": "switching-control-between-user-and-the-agent",
-          "character_count": 1101,
+          "character_count": 1161,
           "heading": "Switching control between user and the agent",
           "line_end": 101,
           "line_start": 72
@@ -1911,35 +1900,35 @@
         },
         {
           "anchor": "session-level-approvals",
-          "character_count": 1159,
+          "character_count": 1238,
           "heading": "Session-level approvals",
-          "line_end": 176,
+          "line_end": 178,
           "line_start": 156
         },
         {
           "anchor": "global-permission-settings",
           "character_count": 1133,
           "heading": "Global permission settings",
-          "line_end": 192,
-          "line_start": 177
+          "line_end": 194,
+          "line_start": 179
         },
         {
           "anchor": "usage",
           "character_count": 670,
           "heading": "Usage",
-          "line_end": 202,
-          "line_start": 193
+          "line_end": 204,
+          "line_start": 195
         },
         {
           "anchor": "example-workflows",
           "character_count": 4433,
           "heading": "Example workflows",
-          "line_end": 211,
-          "line_start": 203
+          "line_end": 213,
+          "line_start": 205
         }
       ],
-      "character_count": 15400,
-      "extraction_status": "unchanged",
+      "character_count": 15629,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -1998,24 +1987,24 @@
         },
         {
           "anchor": "global-permission-settings",
-          "line_start": 177,
+          "line_start": 179,
           "text": "Global permission settings"
         },
         {
           "anchor": "usage",
-          "line_start": 193,
+          "line_start": 195,
           "text": "Usage"
         },
         {
           "anchor": "example-workflows",
-          "line_start": 203,
+          "line_start": 205,
           "text": "Example workflows"
         }
       ],
       "path": "src/content/docs/agents/capabilities/full-terminal-use.mdx",
       "role": "docs-prose",
       "route": "/agents/capabilities/full-terminal-use/",
-      "source_sha256": "d30f22d53e894a91c87c3aa95dcfad909f9ae2fea30a3541f433051853eb3c14",
+      "source_sha256": "8208e48e181acae1752dea22bbaf3fd474a4d46cfad7dcd49dc407816d35f712",
       "title": "Full Terminal Use"
     },
     "src/content/docs/agents/capabilities/index.mdx": {
@@ -2064,126 +2053,126 @@
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 1015,
+          "character_count": 996,
           "heading": "",
-          "line_end": 17,
+          "line_end": 15,
           "line_start": 7
         },
         {
           "anchor": "how-to-access-mcp-server-settings",
           "character_count": 898,
           "heading": "How to access MCP Server settings",
-          "line_end": 33,
-          "line_start": 18
+          "line_end": 31,
+          "line_start": 16
         },
         {
           "anchor": "adding-an-mcp-server",
-          "character_count": 2562,
+          "character_count": 2542,
           "heading": "Adding an MCP Server",
-          "line_end": 78,
-          "line_start": 34
+          "line_end": 74,
+          "line_start": 32
         },
         {
           "anchor": "adding-multiple-mcp-servers",
           "character_count": 885,
           "heading": "Adding multiple MCP servers",
-          "line_end": 105,
-          "line_start": 79
+          "line_end": 101,
+          "line_start": 75
         },
         {
           "anchor": "file-based-mcp-servers",
           "character_count": 646,
           "heading": "File-based MCP servers",
-          "line_end": 112,
-          "line_start": 106
+          "line_end": 108,
+          "line_start": 102
         },
         {
           "anchor": "supported-providers",
           "character_count": 1014,
           "heading": "Supported providers",
-          "line_end": 127,
-          "line_start": 113
+          "line_end": 123,
+          "line_start": 109
         },
         {
           "anchor": "auto-spawn-behavior",
           "character_count": 736,
           "heading": "Auto-spawn behavior",
-          "line_end": 143,
-          "line_start": 128
+          "line_end": 139,
+          "line_start": 124
         },
         {
           "anchor": "using-agent-add-mcp",
           "character_count": 692,
           "heading": "Using `/agent-add-mcp`",
-          "line_end": 154,
-          "line_start": 144
+          "line_end": 150,
+          "line_start": 140
         },
         {
           "anchor": "security-mitigations",
-          "character_count": 880,
+          "character_count": 868,
           "heading": "Security mitigations",
-          "line_end": 165,
-          "line_start": 155
+          "line_end": 159,
+          "line_start": 151
         },
         {
           "anchor": "managing-mcp-servers",
           "character_count": 356,
           "heading": "Managing MCP servers",
-          "line_end": 171,
-          "line_start": 166
+          "line_end": 165,
+          "line_start": 160
         },
         {
           "anchor": "sharing-mcp-servers",
           "character_count": 752,
           "heading": "Sharing MCP servers",
-          "line_end": 184,
-          "line_start": 172
+          "line_end": 178,
+          "line_start": 166
         },
         {
           "anchor": "authentication-in-mcp-servers",
           "character_count": 786,
           "heading": "Authentication in MCP servers",
-          "line_end": 194,
-          "line_start": 185
+          "line_end": 188,
+          "line_start": 179
         },
         {
           "anchor": "debugging-mcp-authentication-issues",
           "character_count": 641,
           "heading": "Debugging MCP authentication issues",
-          "line_end": 218,
-          "line_start": 209
+          "line_end": 210,
+          "line_start": 201
         },
         {
           "anchor": "where-mcp-logs-are-stored",
           "character_count": 608,
           "heading": "Where MCP logs are stored",
-          "line_end": 240,
-          "line_start": 219
+          "line_end": 232,
+          "line_start": 211
         },
         {
           "anchor": "engineering-ops",
           "character_count": 3010,
           "heading": "**Engineering & Ops**",
-          "line_end": 377,
-          "line_start": 248
+          "line_end": 369,
+          "line_start": 240
         },
         {
           "anchor": "design-collaboration",
-          "character_count": 3474,
+          "character_count": 3454,
           "heading": "**Design & Collaboration**",
-          "line_end": 499,
-          "line_start": 378
+          "line_end": 489,
+          "line_start": 370
         },
         {
           "anchor": "mcp-server-demos",
           "character_count": 900,
           "heading": "MCP server demos",
-          "line_end": 508,
-          "line_start": 500
+          "line_end": 498,
+          "line_start": 490
         }
       ],
-      "character_count": 21055,
-      "extraction_status": "unchanged",
+      "character_count": 20972,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -2192,99 +2181,99 @@
         },
         {
           "anchor": "how-to-access-mcp-server-settings",
-          "line_start": 18,
+          "line_start": 16,
           "text": "How to access MCP Server settings"
         },
         {
           "anchor": "adding-an-mcp-server",
-          "line_start": 34,
+          "line_start": 32,
           "text": "Adding an MCP Server"
         },
         {
           "anchor": "adding-multiple-mcp-servers",
-          "line_start": 79,
+          "line_start": 75,
           "text": "Adding multiple MCP servers"
         },
         {
           "anchor": "file-based-mcp-servers",
-          "line_start": 106,
+          "line_start": 102,
           "text": "File-based MCP servers"
         },
         {
           "anchor": "supported-providers",
-          "line_start": 113,
+          "line_start": 109,
           "text": "Supported providers"
         },
         {
           "anchor": "auto-spawn-behavior",
-          "line_start": 128,
+          "line_start": 124,
           "text": "Auto-spawn behavior"
         },
         {
           "anchor": "using-agent-add-mcp",
-          "line_start": 144,
+          "line_start": 140,
           "text": "Using `/agent-add-mcp`"
         },
         {
           "anchor": "security-mitigations",
-          "line_start": 155,
+          "line_start": 151,
           "text": "Security mitigations"
         },
         {
           "anchor": "managing-mcp-servers",
-          "line_start": 166,
+          "line_start": 160,
           "text": "Managing MCP servers"
         },
         {
           "anchor": "sharing-mcp-servers",
-          "line_start": 172,
+          "line_start": 166,
           "text": "Sharing MCP servers"
         },
         {
           "anchor": "authentication-in-mcp-servers",
-          "line_start": 185,
+          "line_start": 179,
           "text": "Authentication in MCP servers"
         },
         {
           "anchor": "debugging-mcp",
-          "line_start": 195,
+          "line_start": 189,
           "text": "Debugging MCP"
         },
         {
           "anchor": "debugging-mcp-authentication-issues",
-          "line_start": 209,
+          "line_start": 201,
           "text": "Debugging MCP authentication issues"
         },
         {
           "anchor": "where-mcp-logs-are-stored",
-          "line_start": 219,
+          "line_start": 211,
           "text": "Where MCP logs are stored"
         },
         {
           "anchor": "mcp-server-configuration-examples",
-          "line_start": 241,
+          "line_start": 233,
           "text": "MCP server configuration examples"
         },
         {
           "anchor": "engineering-ops",
-          "line_start": 248,
+          "line_start": 240,
           "text": "**Engineering & Ops**"
         },
         {
           "anchor": "design-collaboration",
-          "line_start": 378,
+          "line_start": 370,
           "text": "**Design & Collaboration**"
         },
         {
           "anchor": "mcp-server-demos",
-          "line_start": 500,
+          "line_start": 490,
           "text": "MCP server demos"
         }
       ],
       "path": "src/content/docs/agents/capabilities/mcp.mdx",
       "role": "docs-prose",
       "route": "/agents/capabilities/mcp/",
-      "source_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
+      "source_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
       "title": "Model Context Protocol (MCP)"
     },
     "src/content/docs/agents/capabilities/planning.mdx": {
@@ -2298,56 +2287,56 @@
         },
         {
           "anchor": "creating-a-plan",
-          "character_count": 676,
+          "character_count": 706,
           "heading": "Creating a plan",
           "line_end": 27,
           "line_start": 17
         },
         {
           "anchor": "reviewing-and-editing",
-          "character_count": 752,
+          "character_count": 812,
           "heading": "Reviewing and editing",
           "line_end": 43,
           "line_start": 28
         },
         {
           "anchor": "executing-a-plan",
-          "character_count": 1007,
+          "character_count": 1067,
           "heading": "Executing a plan",
           "line_end": 61,
           "line_start": 44
         },
         {
           "anchor": "monitoring-progress",
-          "character_count": 677,
+          "character_count": 707,
           "heading": "Monitoring progress",
           "line_end": 72,
           "line_start": 62
         },
         {
           "anchor": "saving-and-sharing",
-          "character_count": 1682,
+          "character_count": 1821,
           "heading": "Saving and sharing",
-          "line_end": 101,
+          "line_end": 103,
           "line_start": 73
         },
         {
           "anchor": "using-plans-across-conversations",
-          "character_count": 742,
+          "character_count": 791,
           "heading": "Using plans across conversations",
-          "line_end": 113,
-          "line_start": 102
+          "line_end": 117,
+          "line_start": 104
         },
         {
           "anchor": "related-pages",
           "character_count": 429,
           "heading": "Related pages",
-          "line_end": 119,
-          "line_start": 114
+          "line_end": 123,
+          "line_start": 118
         }
       ],
-      "character_count": 6619,
-      "extraction_status": "unchanged",
+      "character_count": 6987,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -2381,19 +2370,19 @@
         },
         {
           "anchor": "using-plans-across-conversations",
-          "line_start": 102,
+          "line_start": 104,
           "text": "Using plans across conversations"
         },
         {
           "anchor": "related-pages",
-          "line_start": 114,
+          "line_start": 118,
           "text": "Related pages"
         }
       ],
       "path": "src/content/docs/agents/capabilities/planning.mdx",
       "role": "docs-prose",
       "route": "/agents/capabilities/planning/",
-      "source_sha256": "2f11262994a849cd06ea42595c0520a3841e84953fc53e4980321fc6a2f344d8",
+      "source_sha256": "de18d70020d1acce0f705099162b309d0763777fb47fd08a7d8b60175ba44e41",
       "title": "Agent planning and execution"
     },
     "src/content/docs/agents/capabilities/rules.mdx": {
@@ -2406,11 +2395,18 @@
           "line_start": 9
         },
         {
+          "anchor": "global-rules",
+          "character_count": 504,
+          "heading": "Global Rules",
+          "line_end": 29,
+          "line_start": 18
+        },
+        {
           "anchor": "project-rules",
-          "character_count": 1683,
+          "character_count": 1686,
           "heading": "Project Rules",
           "line_end": 69,
-          "line_start": 28
+          "line_start": 30
         },
         {
           "anchor": "rules-precedence",
@@ -2421,7 +2417,7 @@
         },
         {
           "anchor": "how-to-access-rules",
-          "character_count": 695,
+          "character_count": 783,
           "heading": "How to access Rules",
           "line_end": 95,
           "line_start": 82
@@ -2449,7 +2445,7 @@
         },
         {
           "anchor": "rules-as-agent-context",
-          "character_count": 629,
+          "character_count": 792,
           "heading": "Rules as Agent context",
           "line_end": 131,
           "line_start": 118
@@ -2462,8 +2458,8 @@
           "line_start": 132
         }
       ],
-      "character_count": 5836,
-      "extraction_status": "unchanged",
+      "character_count": 6251,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -2477,7 +2473,7 @@
         },
         {
           "anchor": "project-rules",
-          "line_start": 28,
+          "line_start": 30,
           "text": "Project Rules"
         },
         {
@@ -2519,7 +2515,7 @@
       "path": "src/content/docs/agents/capabilities/rules.mdx",
       "role": "docs-prose",
       "route": "/agents/capabilities/rules/",
-      "source_sha256": "df1376f9b4029f01d94dc536e1a97584e91eb3d599a6a813d69deb2f1ac63390",
+      "source_sha256": "21852a1dcc52b32a0f86bdfe0a4b67f782ce3c435831b784c4e959d75f1ea602",
       "title": "Rules for agents"
     },
     "src/content/docs/agents/capabilities/skills.mdx": {
@@ -2554,10 +2550,17 @@
         },
         {
           "anchor": "identify-skill-sources-in-conversation-data",
-          "character_count": 608,
+          "character_count": 609,
           "heading": "Identify skill sources in conversation data",
           "line_end": 59,
           "line_start": 49
+        },
+        {
+          "anchor": "skill-file-format",
+          "character_count": 342,
+          "heading": "Skill file format",
+          "line_end": 63,
+          "line_start": 60
         },
         {
           "anchor": "instructions",
@@ -2631,154 +2634,154 @@
         },
         {
           "anchor": "project-skills",
-          "character_count": 936,
+          "character_count": 958,
           "heading": "Project skills",
-          "line_end": 231,
+          "line_end": 232,
           "line_start": 193
         },
         {
           "anchor": "root-directory-skills-global",
           "character_count": 330,
           "heading": "Root directory skills (global)",
-          "line_end": 244,
-          "line_start": 232
+          "line_end": 245,
+          "line_start": 233
         },
         {
           "anchor": "cloud-agents",
           "character_count": 360,
           "heading": "Cloud agents",
-          "line_end": 254,
-          "line_start": 249
+          "line_end": 255,
+          "line_start": 250
         },
         {
           "anchor": "extra-directories-for-cloud-runs",
           "character_count": 1514,
           "heading": "Extra directories for cloud runs",
-          "line_end": 271,
-          "line_start": 255
+          "line_end": 272,
+          "line_start": 256
         },
         {
           "anchor": "step-1-choose-a-location",
           "character_count": 96,
           "heading": "Step 1: Choose a location",
-          "line_end": 277,
-          "line_start": 274
+          "line_end": 278,
+          "line_start": 275
         },
         {
           "anchor": "step-2-create-the-directory-structure",
           "character_count": 156,
           "heading": "Step 2: Create the directory structure",
-          "line_end": 285,
-          "line_start": 278
+          "line_end": 286,
+          "line_start": 279
         },
         {
           "anchor": "step-3-write-the-skill-file",
           "character_count": 133,
           "heading": "Step 3: Write the skill file",
-          "line_end": 293,
-          "line_start": 286
+          "line_end": 294,
+          "line_start": 287
         },
         {
           "anchor": "step-4-add-content",
           "character_count": 181,
           "heading": "Step 4: Add content",
-          "line_end": 297,
-          "line_start": 294
+          "line_end": 298,
+          "line_start": 295
         },
         {
           "anchor": "skills-with-supporting-files",
           "character_count": 325,
           "heading": "Skills with supporting files",
-          "line_end": 312,
-          "line_start": 298
+          "line_end": 313,
+          "line_start": 299
         },
         {
           "anchor": "running-the-check",
           "character_count": 123,
           "heading": "Running the check",
-          "line_end": 319,
-          "line_start": 313
+          "line_end": 320,
+          "line_start": 314
         },
         {
           "anchor": "viewing-available-skills",
-          "character_count": 115,
+          "character_count": 227,
           "heading": "Viewing available skills",
-          "line_end": 325,
-          "line_start": 322
+          "line_end": 326,
+          "line_start": 323
         },
         {
           "anchor": "editing-skills",
           "character_count": 155,
           "heading": "Editing skills",
-          "line_end": 329,
-          "line_start": 326
+          "line_end": 330,
+          "line_start": 327
         },
         {
           "anchor": "pre-built-skills",
           "character_count": 239,
           "heading": "Pre-built skills",
-          "line_end": 341,
-          "line_start": 336
+          "line_end": 342,
+          "line_start": 337
         },
         {
           "anchor": "suggested-skills-from-agent-memory",
           "character_count": 234,
           "heading": "Suggested skills from Agent Memory",
-          "line_end": 345,
-          "line_start": 342
+          "line_end": 346,
+          "line_start": 343
         },
         {
           "anchor": "invoking-skills-with-a-prompt",
           "character_count": 276,
           "heading": "Invoking skills with a prompt",
-          "line_end": 351,
-          "line_start": 346
+          "line_end": 352,
+          "line_start": 347
         },
         {
           "anchor": "running-agents-from-skills",
           "character_count": 262,
           "heading": "Running agents from skills",
-          "line_end": 355,
-          "line_start": 352
+          "line_end": 356,
+          "line_start": 353
         },
         {
           "anchor": "cli",
           "character_count": 287,
           "heading": "CLI",
-          "line_end": 359,
-          "line_start": 356
+          "line_end": 360,
+          "line_start": 357
         },
         {
           "anchor": "web-app",
           "character_count": 162,
           "heading": "Web app",
-          "line_end": 365,
-          "line_start": 360
+          "line_end": 366,
+          "line_start": 361
         },
         {
           "anchor": "api-and-sdk",
           "character_count": 199,
           "heading": "API and SDK",
-          "line_end": 369,
-          "line_start": 366
+          "line_end": 370,
+          "line_start": 367
         },
         {
           "anchor": "running-skills-on-a-schedule",
           "character_count": 530,
           "heading": "Running skills on a schedule",
-          "line_end": 379,
-          "line_start": 370
+          "line_end": 380,
+          "line_start": 371
         },
         {
           "anchor": "related-pages",
           "character_count": 419,
           "heading": "Related pages",
-          "line_end": 385,
-          "line_start": 380
+          "line_end": 386,
+          "line_start": 381
         }
       ],
-      "character_count": 14514,
-      "extraction_status": "unchanged",
+      "character_count": 14837,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -2907,164 +2910,164 @@
         },
         {
           "anchor": "root-directory-skills-global",
-          "line_start": 232,
+          "line_start": 233,
           "text": "Root directory skills (global)"
         },
         {
           "anchor": "project-vs-root-directory-skills",
-          "line_start": 245,
+          "line_start": 246,
           "text": "Project vs Root directory skills"
         },
         {
           "anchor": "cloud-agents",
-          "line_start": 249,
+          "line_start": 250,
           "text": "Cloud agents"
         },
         {
           "anchor": "extra-directories-for-cloud-runs",
-          "line_start": 255,
+          "line_start": 256,
           "text": "Extra directories for cloud runs"
         },
         {
           "anchor": "creating-skills",
-          "line_start": 272,
+          "line_start": 273,
           "text": "Creating skills"
         },
         {
           "anchor": "step-1-choose-a-location",
-          "line_start": 274,
+          "line_start": 275,
           "text": "Step 1: Choose a location"
         },
         {
           "anchor": "step-2-create-the-directory-structure",
-          "line_start": 278,
+          "line_start": 279,
           "text": "Step 2: Create the directory structure"
         },
         {
           "anchor": "step-3-write-the-skill-file",
-          "line_start": 286,
+          "line_start": 287,
           "text": "Step 3: Write the skill file"
         },
         {
           "anchor": "step-4-add-content",
-          "line_start": 294,
+          "line_start": 295,
           "text": "Step 4: Add content"
         },
         {
           "anchor": "skills-with-supporting-files",
-          "line_start": 298,
+          "line_start": 299,
           "text": "Skills with supporting files"
         },
         {
           "anchor": "running-the-check",
-          "line_start": 313,
+          "line_start": 314,
           "text": "Running the check"
         },
         {
           "anchor": "managing-skills",
-          "line_start": 320,
+          "line_start": 321,
           "text": "Managing skills"
         },
         {
           "anchor": "viewing-available-skills",
-          "line_start": 322,
+          "line_start": 323,
           "text": "Viewing available skills"
         },
         {
           "anchor": "editing-skills",
-          "line_start": 326,
+          "line_start": 327,
           "text": "Editing skills"
         },
         {
           "anchor": "best-practices",
-          "line_start": 330,
+          "line_start": 331,
           "text": "Best practices"
         },
         {
           "anchor": "pre-built-skills",
-          "line_start": 336,
+          "line_start": 337,
           "text": "Pre-built skills"
         },
         {
           "anchor": "suggested-skills-from-agent-memory",
-          "line_start": 342,
+          "line_start": 343,
           "text": "Suggested skills from Agent Memory"
         },
         {
           "anchor": "invoking-skills-with-a-prompt",
-          "line_start": 346,
+          "line_start": 347,
           "text": "Invoking skills with a prompt"
         },
         {
           "anchor": "running-agents-from-skills",
-          "line_start": 352,
+          "line_start": 353,
           "text": "Running agents from skills"
         },
         {
           "anchor": "cli",
-          "line_start": 356,
+          "line_start": 357,
           "text": "CLI"
         },
         {
           "anchor": "web-app",
-          "line_start": 360,
+          "line_start": 361,
           "text": "Web app"
         },
         {
           "anchor": "api-and-sdk",
-          "line_start": 366,
+          "line_start": 367,
           "text": "API and SDK"
         },
         {
           "anchor": "running-skills-on-a-schedule",
-          "line_start": 370,
+          "line_start": 371,
           "text": "Running skills on a schedule"
         },
         {
           "anchor": "related-pages",
-          "line_start": 380,
+          "line_start": 381,
           "text": "Related pages"
         }
       ],
       "path": "src/content/docs/agents/capabilities/skills.mdx",
       "role": "docs-prose",
       "route": "/agents/capabilities/skills/",
-      "source_sha256": "d80a0b9c0906ebff53f886b2e63e438f962f835136134306eae545b159eed634",
+      "source_sha256": "255335ddf089eebcd6b5c949546ee7453b775cd5c3e0cea51b433a7bc7746ce5",
       "title": "Skills for agents"
     },
     "src/content/docs/agents/capabilities/slash-commands.mdx": {
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 560,
+          "character_count": 590,
           "heading": "",
           "line_end": 16,
           "line_start": 7
         },
         {
           "anchor": "static-slash-commands",
-          "character_count": 8532,
+          "character_count": 8537,
           "heading": "Static slash commands",
           "line_end": 26,
           "line_start": 17
         },
         {
           "anchor": "using-agent-prompts-via-slash-commands",
-          "character_count": 636,
+          "character_count": 666,
           "heading": "Using Agent Prompts via Slash Commands",
           "line_end": 38,
           "line_start": 27
         },
         {
           "anchor": "example-of-using-a-slash-command",
-          "character_count": 420,
+          "character_count": 480,
           "heading": "Example of using a Slash Command",
           "line_end": 56,
           "line_start": 44
         }
       ],
-      "character_count": 10547,
-      "extraction_status": "unchanged",
+      "character_count": 10672,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -3095,42 +3098,42 @@
       "path": "src/content/docs/agents/capabilities/slash-commands.mdx",
       "role": "docs-prose",
       "route": "/agents/capabilities/slash-commands/",
-      "source_sha256": "4a189ce2c81adbdcd59421d97db11bea12d7ad3da1117f490ab0aa0cf233bea3",
+      "source_sha256": "471e9571ad4fe725586a331c2cc06d9d8d9555693e6dee131b137eef0d741d97",
       "title": "Slash Commands"
     },
     "src/content/docs/agents/capabilities/task-lists.mdx": {
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 513,
+          "character_count": 543,
           "heading": "",
           "line_end": 15,
           "line_start": 8
         },
         {
           "anchor": "how-task-lists-work",
-          "character_count": 791,
+          "character_count": 821,
           "heading": "How task lists work",
           "line_end": 28,
           "line_start": 16
         },
         {
           "anchor": "task-statuses",
-          "character_count": 789,
+          "character_count": 838,
           "heading": "Task statuses",
-          "line_end": 36,
+          "line_end": 38,
           "line_start": 29
         },
         {
           "anchor": "task-list-access",
-          "character_count": 563,
+          "character_count": 593,
           "heading": "Task list access",
-          "line_end": 47,
-          "line_start": 37
+          "line_end": 49,
+          "line_start": 39
         }
       ],
-      "character_count": 2864,
-      "extraction_status": "unchanged",
+      "character_count": 3003,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -3149,70 +3152,70 @@
         },
         {
           "anchor": "task-list-access",
-          "line_start": 37,
+          "line_start": 39,
           "text": "Task list access"
         }
       ],
       "path": "src/content/docs/agents/capabilities/task-lists.mdx",
       "role": "docs-prose",
       "route": "/agents/capabilities/task-lists/",
-      "source_sha256": "a876d695a295515eb97dd7612721117631096cb5b566593d7a7a8fae7abcdeca",
+      "source_sha256": "7753b938246930c631b7651dea3d64e5dc15f455875c5a4ae8071144b950b492",
       "title": "Agent Task Lists"
     },
     "src/content/docs/agents/capabilities/web-search.mdx": {
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 594,
+          "character_count": 386,
           "heading": "",
-          "line_end": 18,
+          "line_end": 14,
           "line_start": 9
         },
         {
-          "anchor": "when-the-agent-uses-web-search",
-          "character_count": 567,
-          "heading": "When the Agent uses web search",
-          "line_end": 30,
-          "line_start": 19
-        },
-        {
           "anchor": "how-web-search-works-in-warp",
-          "character_count": 428,
+          "character_count": 312,
           "heading": "How web search works in Warp",
-          "line_end": 42,
-          "line_start": 31
+          "line_end": 34,
+          "line_start": 27
         },
         {
-          "anchor": "supported-and-unsupported-models",
-          "character_count": 978,
-          "heading": "Supported and unsupported models",
-          "line_end": 62,
-          "line_start": 43
+          "anchor": "supported-models",
+          "character_count": 625,
+          "heading": "Supported models",
+          "line_end": 43,
+          "line_start": 35
         },
         {
           "anchor": "viewing-search-results",
-          "character_count": 549,
+          "character_count": 590,
           "heading": "Viewing search results",
-          "line_end": 76,
-          "line_start": 63
+          "line_end": 59,
+          "line_start": 44
         },
         {
           "anchor": "enabling-or-disabling-web-search",
-          "character_count": 613,
+          "character_count": 661,
           "heading": "Enabling or disabling web search",
-          "line_end": 90,
-          "line_start": 77
+          "line_end": 75,
+          "line_start": 60
         },
         {
-          "anchor": "credit-usage",
-          "character_count": 350,
-          "heading": "Credit usage",
-          "line_end": 98,
-          "line_start": 91
+          "anchor": "usage-and-billing",
+          "character_count": 464,
+          "heading": "Usage and billing",
+          "line_end": 84,
+          "line_start": 76
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 361,
+          "heading": "Related pages",
+          "line_end": 89,
+          "line_start": 85
         }
       ],
-      "character_count": 4295,
-      "extraction_status": "unchanged",
+      "character_count": 4173,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -3220,40 +3223,45 @@
           "text": ""
         },
         {
-          "anchor": "when-the-agent-uses-web-search",
-          "line_start": 19,
-          "text": "When the Agent uses web search"
+          "anchor": "when-agents-use-web-search",
+          "line_start": 15,
+          "text": "When agents use web search"
         },
         {
           "anchor": "how-web-search-works-in-warp",
-          "line_start": 31,
+          "line_start": 27,
           "text": "How web search works in Warp"
         },
         {
-          "anchor": "supported-and-unsupported-models",
-          "line_start": 43,
-          "text": "Supported and unsupported models"
+          "anchor": "supported-models",
+          "line_start": 35,
+          "text": "Supported models"
         },
         {
           "anchor": "viewing-search-results",
-          "line_start": 63,
+          "line_start": 44,
           "text": "Viewing search results"
         },
         {
           "anchor": "enabling-or-disabling-web-search",
-          "line_start": 77,
+          "line_start": 60,
           "text": "Enabling or disabling web search"
         },
         {
-          "anchor": "credit-usage",
-          "line_start": 91,
-          "text": "Credit usage"
+          "anchor": "usage-and-billing",
+          "line_start": 76,
+          "text": "Usage and billing"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 85,
+          "text": "Related pages"
         }
       ],
       "path": "src/content/docs/agents/capabilities/web-search.mdx",
       "role": "docs-prose",
       "route": "/agents/capabilities/web-search/",
-      "source_sha256": "85ce9b45cbb44125e423e729aef5ee24fc9e31ada3fb6b431f88297f5ef50d58",
+      "source_sha256": "f908c865e48deb19a8f218f582def8b64f77cf81c5bdbb6b9cf2a45669199572",
       "title": "Agent web search"
     },
     "src/content/docs/agents/cli-agents/claude-code.mdx": {
@@ -3302,7 +3310,7 @@
         }
       ],
       "character_count": 4980,
-      "extraction_status": "unchanged",
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -3343,7 +3351,7 @@
       "path": "src/content/docs/agents/cli-agents/claude-code.mdx",
       "role": "docs-prose",
       "route": "/agents/cli-agents/claude-code/",
-      "source_sha256": "2cdc38130ba2089be31db41807b94bf7e0399b920f7d3c027b88183a6b9e0426",
+      "source_sha256": "7dfbd515c75e3d95f05ab44a74bc9f25261a9f7e764d3d91366498f0d701e995",
       "title": "Claude Code in Warp"
     },
     "src/content/docs/agents/cli-agents/codex.mdx": {
@@ -3378,7 +3386,7 @@
         }
       ],
       "character_count": 3600,
-      "extraction_status": "unchanged",
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -3404,7 +3412,7 @@
       "path": "src/content/docs/agents/cli-agents/codex.mdx",
       "role": "docs-prose",
       "route": "/agents/cli-agents/codex/",
-      "source_sha256": "e2273e8b963d6193798816e19b11df015bfb08049c359b20480b8b6f97b34abc",
+      "source_sha256": "c67f3e2d4f543c43a8a764d33eb336eecc7a283b25a12f89188e89b85b13a66c",
       "title": "Codex CLI in Warp"
     },
     "src/content/docs/agents/cli-agents/opencode.mdx": {
@@ -3439,7 +3447,7 @@
         }
       ],
       "character_count": 2923,
-      "extraction_status": "unchanged",
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -3465,21 +3473,21 @@
       "path": "src/content/docs/agents/cli-agents/opencode.mdx",
       "role": "docs-prose",
       "route": "/agents/cli-agents/opencode/",
-      "source_sha256": "cb8c446d84b07817ada7c8828b408320ae625a887fa34dd0c73cb819c1e072e4",
+      "source_sha256": "1b28712359efde6a7b37c2bff79f2663788ffb0841f59bf709359981d7879f05",
       "title": "OpenCode in Warp"
     },
     "src/content/docs/agents/cli-agents/overview.mdx": {
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 796,
+          "character_count": 805,
           "heading": "",
           "line_end": 20,
           "line_start": 9
         },
         {
           "anchor": "supported-agents",
-          "character_count": 1382,
+          "character_count": 1412,
           "heading": "Supported agents",
           "line_end": 48,
           "line_start": 21
@@ -3493,7 +3501,7 @@
         },
         {
           "anchor": "feature-support",
-          "character_count": 1652,
+          "character_count": 1628,
           "heading": "Feature support",
           "line_end": 79,
           "line_start": 60
@@ -3520,8 +3528,8 @@
           "line_start": 101
         }
       ],
-      "character_count": 6629,
-      "extraction_status": "unchanged",
+      "character_count": 6644,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -3562,7 +3570,7 @@
       "path": "src/content/docs/agents/cli-agents/overview.mdx",
       "role": "docs-prose",
       "route": "/agents/cli-agents/overview/",
-      "source_sha256": "97711aa2f470e42d91ac2236b10e6ee9d778a3414d3a0d2d207f5f32e3665a71",
+      "source_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
       "title": "Third-party CLI agents overview"
     },
     "src/content/docs/agents/cli-agents/remote-control.mdx": {
@@ -3590,7 +3598,7 @@
         },
         {
           "anchor": "publishing-a-session",
-          "character_count": 947,
+          "character_count": 977,
           "heading": "Publishing a session",
           "line_end": 47,
           "line_start": 33
@@ -3617,8 +3625,8 @@
           "line_start": 67
         }
       ],
-      "character_count": 4873,
-      "extraction_status": "unchanged",
+      "character_count": 4903,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -3659,7 +3667,7 @@
       "path": "src/content/docs/agents/cli-agents/remote-control.mdx",
       "role": "docs-prose",
       "route": "/agents/cli-agents/remote-control/",
-      "source_sha256": "a5c914f9eb71a200b67604b0c549101b7836e9f14af1ea1fbb0703748a61f810",
+      "source_sha256": "121efb0cef66153ba8182ddcde3f49b109d4c672ce1a78dac2faa7d03645348e",
       "title": "Remote Control"
     },
     "src/content/docs/agents/cli-agents/rich-input.mdx": {
@@ -3680,14 +3688,14 @@
         },
         {
           "anchor": "how-to-open",
-          "character_count": 1202,
+          "character_count": 1262,
           "heading": "How to open",
           "line_end": 41,
           "line_start": 21
         },
         {
           "anchor": "rich-input-settings",
-          "character_count": 1046,
+          "character_count": 1076,
           "heading": "Rich input settings",
           "line_end": 56,
           "line_start": 42
@@ -3700,8 +3708,8 @@
           "line_start": 57
         }
       ],
-      "character_count": 4366,
-      "extraction_status": "unchanged",
+      "character_count": 4456,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -3732,7 +3740,7 @@
       "path": "src/content/docs/agents/cli-agents/rich-input.mdx",
       "role": "docs-prose",
       "route": "/agents/cli-agents/rich-input/",
-      "source_sha256": "46a19b658f65e38e89b8b7f69c97b34e99df6129d972cb28c4bbe1536ffa94fc",
+      "source_sha256": "6d93b7c4a20fbafd22b38fe947e8ad5ba96e8aa1bb10799b7f5efa2a69c6663b",
       "title": "Rich input editor"
     },
     "src/content/docs/agents/cli/agent-conversations.mdx": {
@@ -3930,7 +3938,7 @@
         },
         {
           "anchor": "hand-off-to-a-cloud-agent",
-          "character_count": 1040,
+          "character_count": 987,
           "heading": "Hand off to a cloud agent",
           "line_end": 22,
           "line_start": 11
@@ -3971,8 +3979,8 @@
           "line_start": 113
         }
       ],
-      "character_count": 10411,
-      "extraction_status": "unchanged",
+      "character_count": 10358,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -4018,7 +4026,7 @@
       "path": "src/content/docs/agents/cli/cloud-and-orchestration.mdx",
       "role": "docs-prose",
       "route": "/agents/cli/cloud-and-orchestration/",
-      "source_sha256": "a50e3088fd97fa648f59a79a2da86a59ed0bcd3131329cad8086adb0d72c7b2b",
+      "source_sha256": "e891104624d448a1955bf0a89904d60f839cfc5167db255230a1c2b74205d2d2",
       "title": "Cloud handoff and orchestration in the Warp Agent CLI"
     },
     "src/content/docs/agents/cli/configuration.mdx": {
@@ -4362,7 +4370,7 @@
         },
         {
           "anchor": "attach-images",
-          "character_count": 695,
+          "character_count": 728,
           "heading": "Attach images",
           "line_end": 77,
           "line_start": 67
@@ -4403,8 +4411,8 @@
           "line_start": 158
         }
       ],
-      "character_count": 11086,
-      "extraction_status": "unchanged",
+      "character_count": 11119,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -4490,7 +4498,7 @@
       "path": "src/content/docs/agents/cli/input-and-shell-commands.mdx",
       "role": "docs-prose",
       "route": "/agents/cli/input-and-shell-commands/",
-      "source_sha256": "dbc501a54943cbe63587ba09d520a90edc9364017d54bb1dc8595c67235eaf35",
+      "source_sha256": "d95ef8286a145c576a030d4c938b50a5bd7bbc0f531f302dd3f22b13878d278d",
       "title": "Input and shell commands in the Warp Agent CLI"
     },
     "src/content/docs/agents/cli/models-and-usage.mdx": {
@@ -4582,21 +4590,21 @@
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 1876,
+          "character_count": 1864,
           "heading": "",
-          "line_end": 34,
+          "line_end": 32,
           "line_start": 9
         },
         {
           "anchor": "using-a-profile-with-the-cli",
-          "character_count": 783,
+          "character_count": 771,
           "heading": "Using a profile with the CLI",
-          "line_end": 60,
-          "line_start": 35
+          "line_end": 56,
+          "line_start": 33
         }
       ],
-      "character_count": 2869,
-      "extraction_status": "unchanged",
+      "character_count": 2845,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -4605,14 +4613,14 @@
         },
         {
           "anchor": "using-a-profile-with-the-cli",
-          "line_start": 35,
+          "line_start": 33,
           "text": "Using a profile with the CLI"
         }
       ],
       "path": "src/content/docs/agents/cli/oz-cli/agent-profiles.mdx",
       "role": "docs-prose",
       "route": "/agents/cli/oz-cli/agent-profiles/",
-      "source_sha256": "2b5038b0fed952ca2a435cda638d6fca4d1054f6560bfdbdee6cda4667f71c07",
+      "source_sha256": "2805608bad82190089398cc026fa42b520c31c6112e68fc77654fbba2d77d6dd",
       "title": "Agent profiles"
     },
     "src/content/docs/agents/cli/oz-cli/api-keys.mdx": {
@@ -4745,7 +4753,7 @@
         },
         {
           "anchor": "an-integration-key-for-the-target-factorys-foreman",
-          "character_count": 804,
+          "character_count": 805,
           "heading": "An integration key for the target factory's foreman",
           "line_end": 170,
           "line_start": 163
@@ -4772,8 +4780,8 @@
           "line_start": 190
         }
       ],
-      "character_count": 12327,
-      "extraction_status": "unchanged",
+      "character_count": 12328,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -4889,7 +4897,7 @@
       "path": "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
       "role": "docs-prose",
       "route": "/agents/cli/oz-cli/api-keys/",
-      "source_sha256": "428617dee138c2a948b82381c19259a9ca7c00cdc8c8f6063da0638886e21e54",
+      "source_sha256": "ec59a54075fcf74a1df0bd3f4b4d90e68c10b2b75c8661e84ebe159ca66832ca",
       "title": "Creating and managing API keys"
     },
     "src/content/docs/agents/cli/oz-cli/artifacts.mdx": {
@@ -17032,6 +17040,6 @@
   },
   "schema_version": 1,
   "source_repositories": {
-    "docs": "b5abe8ec2c303d07af84feaca1a16e4a35c728c8"
+    "docs": "a5083bf6ff7744846c7fcf7507179ce009fbf7de"
   }
 }

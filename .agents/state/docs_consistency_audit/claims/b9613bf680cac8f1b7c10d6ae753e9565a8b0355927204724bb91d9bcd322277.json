@@ -1,20 +1,16 @@
 {
   "claims": [
     {
-      "claim_content_fingerprint": "sha256:4f5622c894ac28b125c39a2e26f0b5332c5699dd4807ce305dc6dea9603640b6",
-      "claim_id": "sha256:76bf6808f248bed00b7768a1cb49bb9cb78cbe1e33a00667c8ec2e2afc014834",
-      "entity": "mcp-servers",
-      "extraction_confidence": "high",
+      "claim_content_fingerprint": "sha256:cfd421e0fa2e2f3c25211d2c3cf2cf0b4aebcdb09c28e53b131cdd1cfd526ae4",
+      "claim_id": "sha256:428adebbdd81267fbd17d053ce5031382555600ad5bc8995f6903fb0f5902e68",
+      "entity": "local-mcp",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "transport-support",
+      "predicate": "transports-supported",
       "qualifiers": {
-        "actors": [
-          "warp-app"
-        ],
+        "actors": [],
         "architectures": [],
-        "environments": [
-          "local"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -29,7 +25,7 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/mcp",
         "canonical_route": "/agents/capabilities/mcp",
-        "content_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
         "heading": "",
         "heading_anchor": "",
         "line_end": 10,
@@ -39,37 +35,31 @@
         "route": "/agents/capabilities/mcp/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
         "normalized": [
           "streamable-http",
-          "sse",
-          "command"
+          "sse"
         ],
         "raw": [
           "streamable-http",
-          "sse",
-          "command"
+          "sse"
         ],
         "type": "enum"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:5b53a22b76047c7cfb9052bbe046d26dc60e16c5b2a075994f4d51bc4334bf9b",
-      "claim_id": "sha256:5da85458f0d31c90e632509dea6e430dc480eae8d97f2c99b48f20f7808a75bf",
-      "entity": "mcp-servers",
-      "extraction_confidence": "high",
+      "claim_content_fingerprint": "sha256:af2c6b0ed7d21fe75d4b142520f6508ca550c806266dd7a184965e49eac12f38",
+      "claim_id": "sha256:5e475696cb06f516859f4e8f6a7a3fc13cfca55f543b75ee06e591d3fd4418c4",
+      "entity": "manually-configured-mcp",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "restart-running-servers",
+      "predicate": "restores-running-state",
       "qualifiers": {
-        "actors": [
-          "warp-app"
-        ],
+        "actors": [],
         "architectures": [],
-        "environments": [
-          "local"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -80,21 +70,21 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "If you close Warp with an MCP server running, it will run again on next start of Warp.",
+      "quote": "If you close Warp with an MCP server running, it will run again on next start of Warp. MCP servers that are stopped will remain so on next launch of Warp.",
       "source": {
         "canonical_identity": "route:/agents/capabilities/mcp",
         "canonical_route": "/agents/capabilities/mcp",
-        "content_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
         "heading": "How to access MCP Server settings",
         "heading_anchor": "how-to-access-mcp-server-settings",
-        "line_end": 27,
-        "line_start": 27,
+        "line_end": 25,
+        "line_start": 25,
         "path": "src/content/docs/agents/capabilities/mcp.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/mcp/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
         "normalized": true,
@@ -103,20 +93,16 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:70ad91535d926c5116993c8ccaaecf5f3d83c36e0bcc3d299a3fa8d1a1e0480c",
-      "claim_id": "sha256:fc52207fc5c1334235e4c62a72da665a2904a36e3cc27e21c7ff4b0ba399ea56",
-      "entity": "mcp-servers",
-      "extraction_confidence": "high",
+      "claim_content_fingerprint": "sha256:3a354a739f2f2cc48ae2b9e69b6afa1e62f52a8f0a2c08a1a008a6976af42c3f",
+      "claim_id": "sha256:89e05863113ce7c1c5aa57f9030aa0c5e7714362b0400f7ad746a49085c4f282",
+      "entity": "command-mcp",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "restart-stopped-servers",
+      "predicate": "shutdown-on-warp-exit",
       "qualifiers": {
-        "actors": [
-          "warp-app"
-        ],
+        "actors": [],
         "architectures": [],
-        "environments": [
-          "local"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -127,90 +113,82 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "MCP servers that are stopped will remain so on next launch of Warp.",
+      "quote": "Warp will launch this command when starting up and shut it down on exit.",
       "source": {
         "canonical_identity": "route:/agents/capabilities/mcp",
         "canonical_route": "/agents/capabilities/mcp",
-        "content_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
-        "heading": "How to access MCP Server settings",
-        "heading_anchor": "how-to-access-mcp-server-settings",
-        "line_end": 27,
-        "line_start": 27,
-        "path": "src/content/docs/agents/capabilities/mcp.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/mcp/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:fc907af795e2dd1982141db2c6a42c86831fb0758b11b3cbf01ef2d061c79037",
-      "claim_id": "sha256:34f78c9c8a73a6e0a732b0022cbeb58d8765732651613f4b39533993096626a7",
-      "entity": "mcp-command-server",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "working-directory-required",
-      "qualifiers": {
-        "actors": [
-          "warp-app"
-        ],
-        "architectures": [],
-        "environments": [
-          "local"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| `working_directory` | string    | No",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/mcp",
-        "canonical_route": "/agents/capabilities/mcp",
-        "content_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
         "heading": "Adding an MCP Server",
         "heading_anchor": "adding-an-mcp-server",
-        "line_end": 60,
-        "line_start": 60,
+        "line_end": 40,
+        "line_start": 40,
         "path": "src/content/docs/agents/capabilities/mcp.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/mcp/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
-        "normalized": false,
-        "raw": false,
+        "normalized": true,
+        "raw": true,
         "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:8b3619d77df406dc4181522a2068495a1929db0a63d882aab3caffa2058ede3c",
-      "claim_id": "sha256:d76def612e2f1f8658e3215602d49fe4a3336e7b8d32ce3355c8f337b0cb62f4",
-      "entity": "mcp-file-servers",
-      "extraction_confidence": "high",
+      "claim_content_fingerprint": "sha256:6e08ba836c389ecf4d3104533a734030c23c5c4a569764bcefe96f692e89a22f",
+      "claim_id": "sha256:40e69a4a3b5df3ee6922f58eb3d4bcc1bf9b3a6bf3c72661987568af93791b45",
+      "entity": "command-mcp",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "warp-global-location",
+      "predicate": "relative-paths-require-working-directory",
       "qualifiers": {
-        "actors": [
-          "warp-app"
-        ],
+        "actors": [],
         "architectures": [],
-        "environments": [
-          "local"
-        ],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Always set `working_directory` explicitly when your MCP server command or args include relative paths.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/mcp",
+        "canonical_route": "/agents/capabilities/mcp",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
+        "heading": "Adding an MCP Server",
+        "heading_anchor": "adding-an-mcp-server",
+        "line_end": 47,
+        "line_start": 47,
+        "path": "src/content/docs/agents/capabilities/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2920a08696af5cf505ce3125df0543b681821920afbdc29df33af18b56e65289",
+      "claim_id": "sha256:3d4e7908af6f031cf93dfa63adb2605878a2bf94521df05a0320acafd1d1f0d6",
+      "entity": "file-based-warp-mcp",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "global-config-path",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -225,17 +203,17 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/mcp",
         "canonical_route": "/agents/capabilities/mcp",
-        "content_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
         "heading": "Supported providers",
         "heading_anchor": "supported-providers",
-        "line_end": 119,
-        "line_start": 119,
+        "line_end": 115,
+        "line_start": 115,
         "path": "src/content/docs/agents/capabilities/mcp.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/mcp/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
         "normalized": "~/.warp/.mcp.json",
@@ -244,20 +222,59 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:e7d724f8555868d02e9108f5388096e3e9ac5cc4a78a448c99f2d35790e5a0b9",
-      "claim_id": "sha256:19460ebd132f6cfabc8e6c26d1ef85d396a414ec6391218e3845e97554161761",
-      "entity": "mcp-file-servers",
-      "extraction_confidence": "high",
+      "claim_content_fingerprint": "sha256:9fe90b56a57ce87e333006c54873f89e80a6a7dd77cd7e59844028abc81e51fb",
+      "claim_id": "sha256:a8eaea891989acb6488c8236c843d8b5b969f3e83ee0ec2b9af2bb38ded505d5",
+      "entity": "file-based-warp-mcp",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "claude-global-location",
+      "predicate": "project-config-path",
       "qualifiers": {
-        "actors": [
-          "warp-app"
-        ],
+        "actors": [],
         "architectures": [],
-        "environments": [
-          "local"
-        ],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| Warp | `~/.warp/.mcp.json` | `.warp/.mcp.json` at project root | On by default |",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/mcp",
+        "canonical_route": "/agents/capabilities/mcp",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
+        "heading": "Supported providers",
+        "heading_anchor": "supported-providers",
+        "line_end": 115,
+        "line_start": 115,
+        "path": "src/content/docs/agents/capabilities/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": ".warp/.mcp.json",
+        "raw": ".warp/.mcp.json",
+        "type": "path"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:db468c712092dc053b579f6b29c224297e32ccf9829fc6e1b1e1f59f78fab853",
+      "claim_id": "sha256:fe530fb43a3df485802a7637f7c2d9ba2c1b442228912da2e16c2828e1dbd655",
+      "entity": "claude-code-mcp",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "global-config-path",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -272,17 +289,17 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/mcp",
         "canonical_route": "/agents/capabilities/mcp",
-        "content_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
         "heading": "Supported providers",
         "heading_anchor": "supported-providers",
-        "line_end": 120,
-        "line_start": 120,
+        "line_end": 116,
+        "line_start": 116,
         "path": "src/content/docs/agents/capabilities/mcp.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/mcp/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
         "normalized": "~/.claude.json",
@@ -291,20 +308,16 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:c900a64266e0d2cd41793af618edcfb942902736109ac8b3a505527832f07644",
-      "claim_id": "sha256:a14e69fba5df58b95bf1de5724698f361a20410791db76175a1379b10ac6be97",
-      "entity": "mcp-file-servers",
-      "extraction_confidence": "high",
+      "claim_content_fingerprint": "sha256:dcfffe593eb4c4f4bcf5fe093100e9332cbfd24314404948877c95e2a396228f",
+      "claim_id": "sha256:5dd6b959fccfceccffbad7fd76bbdbf8938434a484e5bee022a284a69aa112ff",
+      "entity": "codex-mcp",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "codex-global-location",
+      "predicate": "global-config-path",
       "qualifiers": {
-        "actors": [
-          "warp-app"
-        ],
+        "actors": [],
         "architectures": [],
-        "environments": [
-          "local"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -319,17 +332,17 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/mcp",
         "canonical_route": "/agents/capabilities/mcp",
-        "content_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
         "heading": "Supported providers",
         "heading_anchor": "supported-providers",
-        "line_end": 121,
-        "line_start": 121,
+        "line_end": 117,
+        "line_start": 117,
         "path": "src/content/docs/agents/capabilities/mcp.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/mcp/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
         "normalized": "~/.codex/config.toml",
@@ -338,20 +351,16 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:a04031ed92e7343cb8cb22151447bea6e4db13b9f26df9375bdb078a82293045",
-      "claim_id": "sha256:6da05d1937953a7e0afe12063f78e4233e374c7c93a5c35f99ed577800ca96e3",
-      "entity": "mcp-global-warp",
-      "extraction_confidence": "high",
+      "claim_content_fingerprint": "sha256:cc203ce9ab4f10a3a9848d54fe8223ffb5451b79e71afdad2d0d696c548882ed",
+      "claim_id": "sha256:b1cd0b15d1cdf14412ac07ff5f2e23ac35a293ee8a0dec7e71e4e343b28d7f11",
+      "entity": "other-agents-mcp",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "auto-spawn-default",
+      "predicate": "global-config-path",
       "qualifiers": {
-        "actors": [
-          "warp-app"
-        ],
+        "actors": [],
         "architectures": [],
-        "environments": [
-          "local"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -362,43 +371,39 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Global Warp servers auto-spawn by default.",
+      "quote": "| Other agents | `~/.agents/.mcp.json` | `.agents/.mcp.json` at project root | Requires toggle |",
       "source": {
         "canonical_identity": "route:/agents/capabilities/mcp",
         "canonical_route": "/agents/capabilities/mcp",
-        "content_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
         "heading": "Supported providers",
         "heading_anchor": "supported-providers",
-        "line_end": 124,
-        "line_start": 124,
+        "line_end": 118,
+        "line_start": 118,
         "path": "src/content/docs/agents/capabilities/mcp.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/mcp/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
+        "normalized": "~/.agents/.mcp.json",
+        "raw": "~/.agents/.mcp.json",
+        "type": "path"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:6b4789b44ed630eb2f44f46172806feba866a36d2c2c17758ac158916be5e368",
-      "claim_id": "sha256:f1bb0f23f8a710865cb92d15b15aab86a99eba20d920a38270112b78afc45454",
-      "entity": "mcp-global-third-party",
-      "extraction_confidence": "high",
+      "claim_content_fingerprint": "sha256:89d44d7b5b24c50dd3d63d3a1244b7ff339ef4c5b7b303ec98beb9173defd412",
+      "claim_id": "sha256:5f59bdfd86db55fe30b3fce80f155517265a2157c4f677087fe4e95f24b5fda4",
+      "entity": "third-party-global-mcp",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "auto-spawn-requires-toggle",
       "qualifiers": {
-        "actors": [
-          "warp-app"
-        ],
+        "actors": [],
         "architectures": [],
-        "environments": [
-          "local"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -413,18 +418,18 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/mcp",
         "canonical_route": "/agents/capabilities/mcp",
-        "content_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
         "heading": "Supported providers",
         "heading_anchor": "supported-providers",
-        "line_end": 124,
-        "line_start": 124,
+        "line_end": 120,
+        "line_start": 120,
         "path": "src/content/docs/agents/capabilities/mcp.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/mcp/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
+      "source_class": "docs-prose",
+      "topic": "permissions",
       "value": {
         "normalized": true,
         "raw": true,
@@ -432,20 +437,16 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:5c00a50463698e1538be94238076488cf984b236eeb3cc636c4ff0d51fd4b854",
-      "claim_id": "sha256:b922f1b4e0c1c570df6b23a2d813ac68c3749970ef089effce85419b7b2edf12",
-      "entity": "mcp-project-servers",
-      "extraction_confidence": "high",
+      "claim_content_fingerprint": "sha256:3f7f2a56c0c495914abd8e56567aa429e910255d39b7d0f3f59468fe7bf00a9f",
+      "claim_id": "sha256:c56832c252a0ba21f646af1fd21eddad2605a230ac65a1ee143b118b9cc155e7",
+      "entity": "file-based-warp-mcp",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "requires-explicit-approval",
+      "predicate": "global-auto-spawn-default",
       "qualifiers": {
-        "actors": [
-          "warp-app"
-        ],
+        "actors": [],
         "architectures": [],
-        "environments": [
-          "local"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -456,90 +457,82 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Project-scoped servers from any provider require explicit approval.",
+      "quote": "Global Warp servers auto-spawn by default. Third-party agent servers require you to enable auto-spawn first.",
       "source": {
         "canonical_identity": "route:/agents/capabilities/mcp",
         "canonical_route": "/agents/capabilities/mcp",
-        "content_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
-        "heading": "Supported providers",
-        "heading_anchor": "supported-providers",
-        "line_end": 124,
-        "line_start": 124,
-        "path": "src/content/docs/agents/capabilities/mcp.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/mcp/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:e4dadfd6f099f604cc5c13ddc90ddf4877add829a05fdbc56b8ea1359b80ad34",
-      "claim_id": "sha256:9493ec9436a179fee332119f6b12aff25507432f48f90a66f55da312b620f6c4",
-      "entity": "mcp-project-servers",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "approval-persists-after-restart",
-      "qualifiers": {
-        "actors": [
-          "warp-app"
-        ],
-        "architectures": [],
-        "environments": [
-          "local"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "These are session-scoped \u2014 after restarting Warp, toggle them on again if you still trust the repo.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/mcp",
-        "canonical_route": "/agents/capabilities/mcp",
-        "content_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
         "heading": "Auto-spawn behavior",
         "heading_anchor": "auto-spawn-behavior",
-        "line_end": 142,
-        "line_start": 142,
+        "line_end": 126,
+        "line_start": 126,
         "path": "src/content/docs/agents/capabilities/mcp.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/mcp/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
-        "normalized": false,
-        "raw": false,
+        "normalized": true,
+        "raw": true,
         "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:0d4f04a51da6a8aac856473bb671f6e0afa0fc85e2e944e070dcfa546e16f9c9",
-      "claim_id": "sha256:c5ea9f7d401f0efc26bbf3926114e9ab659476566238474f8e7ec6301a783cdc",
+      "claim_content_fingerprint": "sha256:3adc7155f0fa3e1623c3f3d3bd6f6a25179b3b81a0d2547d51905e60d371955d",
+      "claim_id": "sha256:2e803f6a90464e7ad22e102e1fc3228bf600b84523ca0c008b59507cb5e7ad97",
+      "entity": "project-mcp",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-approval-each-session",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Project-scoped servers from any provider must be toggled on individually from the MCP servers page. These are session-scoped",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/mcp",
+        "canonical_route": "/agents/capabilities/mcp",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
+        "heading": "Auto-spawn behavior",
+        "heading_anchor": "auto-spawn-behavior",
+        "line_end": 138,
+        "line_start": 138,
+        "path": "src/content/docs/agents/capabilities/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1cc875c1c4181f91a64346f530375c4004c0adeb1769283efcb125b2486afbf9",
+      "claim_id": "sha256:3209bfb73f5fd6a87bfdd8b8b94d8af7bd818ba5377e6b332d66fb9706fa8e7c",
       "entity": "mcp-config-edits",
-      "extraction_confidence": "high",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "requires-approval",
       "qualifiers": {
-        "actors": [
-          "warp-app"
-        ],
+        "actors": [],
         "architectures": [],
-        "environments": [
-          "local"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -554,18 +547,18 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/mcp",
         "canonical_route": "/agents/capabilities/mcp",
-        "content_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
         "heading": "Security mitigations",
         "heading_anchor": "security-mitigations",
-        "line_end": 159,
-        "line_start": 159,
+        "line_end": 155,
+        "line_start": 155,
         "path": "src/content/docs/agents/capabilities/mcp.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/mcp/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
+      "source_class": "docs-prose",
+      "topic": "permissions",
       "value": {
         "normalized": true,
         "raw": true,
@@ -573,20 +566,59 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:4daf302f07a0ba922f13c1ae9b88168f505d703fddea46c3d8827a37e0fa0b67",
-      "claim_id": "sha256:bbcb694a82fbb03939c0cb0a88dfb56effb8df218b9aca7f43fb38998c9354f4",
-      "entity": "mcp-sharing",
-      "extraction_confidence": "high",
+      "claim_content_fingerprint": "sha256:b9d49300d943f593768c6394d2db5c4cdfce838549bcafd1be14773aafc28fb9",
+      "claim_id": "sha256:95825c262f60816649037b25dd1ba7402c1e917ef32e6008f9697fde5348740d",
+      "entity": "local-mcp-oauth",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "scrubs-env-values",
+      "predicate": "credentials-persisted",
       "qualifiers": {
-        "actors": [
-          "warp-app"
-        ],
+        "actors": [],
         "architectures": [],
-        "environments": [
-          "local"
-        ],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "File-based servers that require OAuth show an authentication modal on their first spawn. Credentials are saved for future spawns",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/mcp",
+        "canonical_route": "/agents/capabilities/mcp",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
+        "heading": "Security mitigations",
+        "heading_anchor": "security-mitigations",
+        "line_end": 158,
+        "line_start": 158,
+        "path": "src/content/docs/agents/capabilities/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0c0e11286a27eeca4c853bd13cbb6372dc93ce29b79cdfd11bc46cd52fb1fb07",
+      "claim_id": "sha256:4b65f112b39a48093e1cbcdc8828cc0be1859172233b4b0762bcc6c466e31818",
+      "entity": "shared-mcp-config",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "scrubs-sensitive-env-values",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -601,18 +633,18 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/mcp",
         "canonical_route": "/agents/capabilities/mcp",
-        "content_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
         "heading": "Sharing MCP servers",
         "heading_anchor": "sharing-mcp-servers",
-        "line_end": 174,
-        "line_start": 174,
+        "line_end": 168,
+        "line_start": 168,
         "path": "src/content/docs/agents/capabilities/mcp.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/mcp/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
+      "source_class": "docs-prose",
+      "topic": "security",
       "value": {
         "normalized": true,
         "raw": true,
@@ -620,20 +652,16 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:a87a02b1b2e10be32190c7e0f841963b9ecbc7cff71743cdff74b733e8fe6c48",
-      "claim_id": "sha256:82baa5cfdd271830453be8b3fe760ca5870bb05f87f03eec841735a39520e532",
-      "entity": "mcp-oauth",
-      "extraction_confidence": "high",
+      "claim_content_fingerprint": "sha256:f36363a8619b3cb0dcef4655e903b9072c4f125997e64508a2cac58ed44873e7",
+      "claim_id": "sha256:33642dc316bdea908e071b97801cf160cb01dcb517ef9eb9c1215e4d44aa943e",
+      "entity": "shared-mcp-config",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "new-machine-reauthentication",
+      "predicate": "recipient-supplies-env-values",
       "qualifiers": {
-        "actors": [
-          "warp-app"
-        ],
+        "actors": [],
         "architectures": [],
-        "environments": [
-          "local"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -644,22 +672,22 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Re-authentication is required when opening Warp on a new machine.",
+      "quote": "they will be prompted to enter any scrubbed `env` values.",
       "source": {
         "canonical_identity": "route:/agents/capabilities/mcp",
         "canonical_route": "/agents/capabilities/mcp",
-        "content_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
-        "heading": "Authentication in MCP servers",
-        "heading_anchor": "authentication-in-mcp-servers",
-        "line_end": 190,
-        "line_start": 190,
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
+        "heading": "Sharing MCP servers",
+        "heading_anchor": "sharing-mcp-servers",
+        "line_end": 175,
+        "line_start": 175,
         "path": "src/content/docs/agents/capabilities/mcp.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/mcp/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
+      "source_class": "docs-prose",
+      "topic": "permissions",
       "value": {
         "normalized": true,
         "raw": true,
@@ -667,20 +695,63 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:4ae239b8fc105cd628d64d4290e89b09dc266c0877a49e6842e45a95e04a34ef",
-      "claim_id": "sha256:2e8d4e3af569ebf4d9bb36e0df326f4e8d8e33c1022e01a788924d370d33215d",
-      "entity": "mcp-logs",
-      "extraction_confidence": "high",
+      "claim_content_fingerprint": "sha256:31d03ff26fc30103f2f6de583797f78ccf0802a862009eeb16e780583c98aacc",
+      "claim_id": "sha256:7d36f5b7a2ae90e86d67b09069e65a217049095a0a3b9cc8ddf9c54bb5e71d59",
+      "entity": "local-mcp-oauth",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "credential-storage",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp stores credentials securely on your device and reuses them for future sessions. Re-authentication is required when opening Warp on a new machine.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/mcp",
+        "canonical_route": "/agents/capabilities/mcp",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
+        "heading": "Authentication in MCP servers",
+        "heading_anchor": "authentication-in-mcp-servers",
+        "line_end": 184,
+        "line_start": 184,
+        "path": "src/content/docs/agents/capabilities/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": [
+          "local-device"
+        ],
+        "raw": [
+          "local-device"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d3fc91744d61fadc2a707259ebbcaced80912ccc8ca16b5591039de11fa3a112",
+      "claim_id": "sha256:0fc61139277e4b8f02517aa14658e353c14766d5088a586f680db9c592a9480e",
+      "entity": "local-mcp-logs",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "stored-locally",
       "qualifiers": {
-        "actors": [
-          "warp-app"
-        ],
+        "actors": [],
         "architectures": [],
-        "environments": [
-          "local"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -695,18 +766,61 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/mcp",
         "canonical_route": "/agents/capabilities/mcp",
-        "content_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
         "heading": "Where MCP logs are stored",
         "heading_anchor": "where-mcp-logs-are-stored",
-        "line_end": 221,
-        "line_start": 221,
+        "line_end": 213,
+        "line_start": 213,
         "path": "src/content/docs/agents/capabilities/mcp.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/mcp/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3a37853efa9ae004ccde12da62feef123d154d5df92d4794632564c1af7879e4",
+      "claim_id": "sha256:1d738dc036a0dc1893d78fb190e4e708bd78844287b39ec303dff965be6d9a49",
+      "entity": "local-mcp-logs",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "can-contain-api-keys",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "as they may contain API keys.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/mcp",
+        "canonical_route": "/agents/capabilities/mcp",
+        "content_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
+        "heading": "Debugging MCP",
+        "heading_anchor": "debugging-mcp",
+        "line_end": 194,
+        "line_start": 194,
+        "path": "src/content/docs/agents/capabilities/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
       "value": {
         "normalized": true,
         "raw": true,
@@ -714,7 +828,7 @@
       }
     }
   ],
-  "page_sha256": "a696c4159f0c3a9f4c10022776a90f20f9785841272eed614128ae3529922dda",
+  "page_sha256": "da4cadd18fa4b10c9cdf9311786ed1427a3bbc1802c888a75e94115f55169c5c",
   "path": "src/content/docs/agents/capabilities/mcp.mdx",
   "schema_version": 1
 }
