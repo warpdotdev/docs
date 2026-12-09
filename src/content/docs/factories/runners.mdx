@@ -115,7 +115,7 @@ Check [preinstalled software](#preinstalled-software) before writing setup comma
 
 ## Preinstalled software
 
-Use the inventories below to decide which dependencies to add to your runner's `setupCommands`. They describe tools available before project setup, including tools supplied by Warp.
+Use the inventories below to decide which dependencies to add to your runner's `setupCommands`. The tables describe the observed Warp-hosted VM toolchains, not self-hosted workers. [Tools supplied separately by Warp](#warp-supplied-cli-tools) are listed after the inventories.
 
 These snapshots were collected on December 9, 2026, from fresh Windows and macOS 26 runners without repositories or setup commands. Versions can change as images are updated. Install the versions your project requires in setup commands rather than relying on an observed version remaining the default.
 
@@ -128,7 +128,7 @@ The inspected runner used Windows Server 2022 Standard, x86-64, build `20348.576
 | Category | Installed software observed |
 | --- | --- |
 | Shells | PowerShell 7.6.8, Windows PowerShell 5.1, Git Bash 5.3.15 |
-| Source control and utilities | Git 2.56.0, GitHub CLI 2.103.0, GitLab CLI 1.126.0, jq 1.8.2 |
+| Source control and utilities | Git 2.56.0, GitHub CLI 2.103.0, jq 1.8.2 |
 | Package managers | Chocolatey 2.7.4, npm 10.9.9, Yarn 1.22.22 |
 | Visual Studio | Visual Studio Enterprise 2022, version 17.14.42 |
 | Native build tools | MSVC toolsets 14.29 and 14.44, MSBuild 17.14, CMake 3.31.6, Ninja 1.13.2, LLVM 20.1.8 |
@@ -139,7 +139,7 @@ The inspected runner used Windows Server 2022 Standard, x86-64, build `20348.576
 | Node.js | 22.23.4 on PATH; 24.22.1 also installed |
 | Python | 3.12.10 on PATH; 3.11, 3.13, 3.14, and 3.15 versions also installed |
 | Java | Temurin JDK 8 on PATH; JDKs 11, 17, 21, and 25 also installed |
-| Other language tools | Go, Ruby, Maven, Gradle |
+| Other language tools | Go 1.24.13 and Ruby 3.3.12 on PATH; Maven 3.9.16 and Gradle 9.8.2 installations |
 | Cloud tools | AWS CLI, Azure CLI |
 | Browsers | Chrome, Edge, Firefox binaries |
 
@@ -165,8 +165,8 @@ The inspected runner used macOS 26.6.2, build `25G83`, on Apple Silicon. This sn
 | Category | Installed software observed |
 | --- | --- |
 | Shells | zsh 5.9, system Bash 3.2.57, Homebrew Bash 5.3.20 |
-| Source control and utilities | Git 2.56.0, GitHub CLI 2.103.3, GitLab CLI 1.126.0, jq 1.8.2 |
-| Package managers | Homebrew 7.0.12, npm, Yarn, pnpm, Bundler, CocoaPods |
+| Source control and utilities | Git 2.56.0, GitHub CLI 2.103.3, jq 1.8.2 |
+| Package managers | Homebrew 7.0.12, npm 11.20.0, Yarn 1.22.22, pnpm 12.16.1, Bundler 4.0.23, CocoaPods 1.17.0 |
 | Xcode | 26.2, 26.3, 26.4.1, 26.5, 26.6, 27.0, 27.1, and 27.2 applications |
 | Selected Apple toolchain | Xcode 26.4.1, Swift 6.3.1, Apple Clang 21.0.0 |
 | Apple SDKs | macOS, iOS, tvOS, watchOS, visionOS, and DriverKit SDKs in the selected Xcode |
@@ -176,7 +176,7 @@ The inspected runner used macOS 26.6.2, build `25G83`, on Apple Silicon. This sn
 | Node.js | 26.13.0 on PATH |
 | Python | Homebrew Python 3.15.2 and 3.14.10; Command Line Tools Python 3.9.6 |
 | Java | Homebrew JDKs 17 and 27 |
-| Other language tools | Go, Ruby, Maven, Gradle |
+| Other language tools | Go 1.27.3; Ruby 3.4.12 on PATH; Maven 3.10.0 and Gradle 9.8.2 installations |
 | Cloud tools | AWS CLI, Azure CLI, Google Cloud CLI |
 | Browsers | Chrome, Safari applications |
 
@@ -194,6 +194,12 @@ xcrun simctl list runtimes
 ```
 
 The Xcode commands report the selected toolchain, not every installed Xcode. A listed simulator runtime hasn't necessarily been tested with your project's Xcode version.
+
+### Warp-supplied CLI tools
+
+Warp supplies GitHub CLI, GitLab CLI, and jq separately from the VM toolchain. Both inspected runners used Warp's GitLab CLI 1.126.0. Their system installations of GitHub CLI and jq took precedence over Warp-supplied copies on PATH.
+
+Run `gh --version`, `glab --version`, and `jq --version` in your runner to check the versions your setup commands will use.
 
 ## Managing runners with the legacy CLI
 
