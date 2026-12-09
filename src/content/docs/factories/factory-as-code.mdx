@@ -921,7 +921,7 @@ The operating system and architecture:
 | `macos` | `aarch64` | `platform.mac.version` accepts `"14"`, `"15"`, `"26"`, or `"27"`. Quote the version; omitting `platform.mac` uses `"26"`. |
 | `windows` | `x86_64` | No OS-specific image setting. |
 
-For a private Linux image, set `linux.registryCredentialSecretName` to the name of a managed Docker registry (`docker_registry`) or AWS ECR (`aws_ecr_credential`) credential. The credential's registry host must match the host in `linux.dockerImage`. See [creating and attaching a private image credential](/factories/secrets/#creating-a-private-image-credential) or [Configuring AWS ECR credentials](/factories/secrets/aws-ecr/).
+For a private Linux image, set `linux.registryCredentialSecretName` to the name of a managed Docker registry (`docker_registry`) or AWS ECR (`aws_ecr_credential`) credential. The credential's registry host must match the host in `linux.dockerImage`.
 
 ## `routers/<name>.yaml`
 
