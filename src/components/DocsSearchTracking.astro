@@ -25,15 +25,18 @@
 				? String(messageEl.textContent).replace(/\s+/g, ' ').trim()
 				: '';
 			if (message) {
-				if (/no results/i.test(message)) return 0;
-				var match = message.match(/\b(\d+)\s+results?\b/i);
+				// Prefer leading counts so query text like "no results" cannot
+				// zero out a real total (e.g. "12 results for no results").
+				var match = message.match(/^(?:found\s+)?([\d,]+)\s+results?\b/i);
 				if (match) {
-					var n = parseInt(match[1], 10);
+					var n = parseInt(String(match[1]).replace(/,/g, ''), 10);
 					return isFinite(n) && n >= 0 ? n : 0;
 				}
+				if (/^no results\b/i.test(message)) return 0;
 			}
+			// Top-level result rows only (not title/excerpt child classes).
 			var rows = scope.querySelectorAll(
-				'.pagefind-ui__result, [data-pagefind-result], [class*="pagefind-ui__result"]',
+				'.pagefind-ui__result, [data-pagefind-result]',
 			);
 			return rows.length;
 		}

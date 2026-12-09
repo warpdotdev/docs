@@ -27,6 +27,24 @@ test('parsePagefindResultCount reads N results from message', () => {
 	assert.equal(parsePagefindResultCount(document), 12);
 });
 
+test('parsePagefindResultCount prefers leading count over no-results substring in query', () => {
+	const { document } = parseHTML(`
+		<div class="pagefind-ui">
+			<p class="pagefind-ui__message">12 results for no results</p>
+		</div>
+	`);
+	assert.equal(parsePagefindResultCount(document), 12);
+});
+
+test('parsePagefindResultCount parses comma-grouped totals', () => {
+	const { document } = parseHTML(`
+		<div class="pagefind-ui">
+			<p class="pagefind-ui__message">1,234 results</p>
+		</div>
+	`);
+	assert.equal(parsePagefindResultCount(document), 1234);
+});
+
 test('parsePagefindResultCount falls back to row count without message', () => {
 	const { document } = parseHTML(`
 		<div class="pagefind-ui">
@@ -36,6 +54,18 @@ test('parsePagefindResultCount falls back to row count without message', () => {
 		</div>
 	`);
 	assert.equal(parsePagefindResultCount(document), 3);
+});
+
+test('parsePagefindResultCount ignores nested result title/excerpt classes', () => {
+	const { document } = parseHTML(`
+		<div class="pagefind-ui">
+			<li class="pagefind-ui__result">
+				<span class="pagefind-ui__result-title">Title</span>
+				<p class="pagefind-ui__result-excerpt">Excerpt</p>
+			</li>
+		</div>
+	`);
+	assert.equal(parsePagefindResultCount(document), 1);
 });
 
 test('buildDocsSearchProperties always emits numeric result_count including 0', () => {
