@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { access, readdir, readFile } from 'node:fs/promises';
+import { parseHTML } from 'linkedom';
 import { DOCS_ORIGIN } from '../src/lib/site.js';
 
 // Validate the actual plugin and route outputs, not just their configuration.
@@ -62,4 +63,37 @@ for (const page of ['index.html', 'quickstart/index.html']) {
 	assert.ok(toast && /\shidden(?=[\s>=])/.test(toast[0]), `${page}: Copy toast must have the hidden attribute`);
 }
 
-console.log(`Validated ${aggregates.length} agent documentation sets; HTML 404 preserved and error-page Markdown excluded.`);
+// Keep the open-source licenses page within the ~25K-token (~100K-char) budget
+// while serving complete verbatim notices from public/THIRD_PARTY_LICENSES.txt.
+const OPEN_SOURCE_LICENSES_MAX_CHARS = 100_000;
+const THIRD_PARTY_LICENSES_MIN_BYTES = 1_000_000;
+const licensesMarkdown = await readFile(
+	new URL('support-and-community/community/open-source-licenses.md', output),
+	'utf8',
+);
+assert.ok(
+	licensesMarkdown.length < OPEN_SOURCE_LICENSES_MAX_CHARS,
+	`open-source-licenses.md must stay under ${OPEN_SOURCE_LICENSES_MAX_CHARS} chars (~25K tokens), got ${licensesMarkdown.length}`,
+);
+assert.ok(
+	licensesMarkdown.includes(`${DOCS_ORIGIN}/THIRD_PARTY_LICENSES.txt`),
+	'open-source-licenses.md must link to THIRD_PARTY_LICENSES.txt',
+);
+
+const licensesHtml = await readFile(
+	new URL('support-and-community/community/open-source-licenses/index.html', output),
+	'utf8',
+);
+const licensesMainText = parseHTML(licensesHtml).document.querySelector('main')?.textContent ?? '';
+assert.ok(
+	licensesMainText.length > 0 && licensesMainText.length < OPEN_SOURCE_LICENSES_MAX_CHARS,
+	`open-source-licenses HTML extracted text must stay under ${OPEN_SOURCE_LICENSES_MAX_CHARS} chars (~25K tokens), got ${licensesMainText.length}`,
+);
+
+const fullLicensesText = await readFile(new URL('THIRD_PARTY_LICENSES.txt', output));
+assert.ok(
+	fullLicensesText.byteLength > THIRD_PARTY_LICENSES_MIN_BYTES,
+	`THIRD_PARTY_LICENSES.txt must exist and exceed ${THIRD_PARTY_LICENSES_MIN_BYTES} bytes, got ${fullLicensesText.byteLength}`,
+);
+
+console.log(`Validated ${aggregates.length} agent documentation sets; HTML 404 preserved, error-page Markdown excluded, and open-source-licenses split verified.`);
