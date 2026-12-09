@@ -1,3 +1,52 @@
+diff --git a/node_modules/@astrojs/starlight/integrations/remark-asides.ts b/node_modules/@astrojs/starlight/integrations/remark-asides.ts
+index 6ba6888..81f159d 100644
+--- a/node_modules/@astrojs/starlight/integrations/remark-asides.ts
++++ b/node_modules/@astrojs/starlight/integrations/remark-asides.ts
+@@ -113,12 +113,12 @@ function makeSvgChildNodes(children: ElementContent[]): P[] {
+  * will produce this output
+  *
+  * ```astro
+- * <aside class="starlight-aside starlight-aside--tip" aria-label="Did you know?">
++ * <div role="note" class="starlight-aside starlight-aside--tip" aria-label="Did you know?">
+  *   <p class="starlight-aside__title" aria-hidden="true">Did you know?</p>
+  *   <div class="starlight-aside__content">
+  *     <p>Astro helps you build faster websites with “Islands Architecture”.</p>
+  *   </div>
+- * </aside>
++ * </div>
+  * ```
+  */
+ export function remarkAsides(options: MarkdownProcessorPluginOptions): Plugin<[], Root> {
+@@ -169,8 +169,9 @@ export function remarkAsides(options: MarkdownProcessorPluginOptions): Plugin<[]
+ 			);
+ 
+ 			const aside = h(
+-				'aside',
++				'div',
+ 				{
++					role: 'note',
+ 					'aria-label': title,
+ 					class: `starlight-aside starlight-aside--${variant}`,
+ 				},
+diff --git a/node_modules/@astrojs/starlight/user-components/Aside.astro b/node_modules/@astrojs/starlight/user-components/Aside.astro
+index a9b2187..c86fd11 100644
+--- a/node_modules/@astrojs/starlight/user-components/Aside.astro
++++ b/node_modules/@astrojs/starlight/user-components/Aside.astro
+@@ -27,7 +27,7 @@ if (!title) {
+ }
+ ---
+ 
+-<aside aria-label={title} class={`starlight-aside starlight-aside--${type}`}>
++<div role="note" aria-label={title} class={`starlight-aside starlight-aside--${type}`}>
+ 	<p class="starlight-aside__title" aria-hidden="true">
+ 		<Icon name={iconName} class="starlight-aside__icon" />{title}
+ 	</p>
+@@ -38,4 +38,4 @@ if (!title) {
+ 	*/
+ 	}
+ 	<div class="starlight-aside__content"><slot /></div>
+-</aside>
++</div>
 diff --git a/node_modules/@astrojs/starlight/user-components/Tabs.astro b/node_modules/@astrojs/starlight/user-components/Tabs.astro
 index 66f1b2e..08b8650 100644
 --- a/node_modules/@astrojs/starlight/user-components/Tabs.astro

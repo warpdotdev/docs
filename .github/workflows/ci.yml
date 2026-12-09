@@ -193,6 +193,9 @@ jobs:
       - name: Validate tab panels stay in static HTML
         run: npm run test:tab-panels-ssr
 
+      - name: Validate callouts stay named notes in static HTML
+        run: npm run test:callout-notes
+
       - name: Validate page title order
         run: npm run test:page-title-order
 
