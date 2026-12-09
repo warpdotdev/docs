@@ -4,9 +4,9 @@ description: >-
   Audit Warp's current public docs for semantic contradictions, stale factual claims,
   conflicting plan or billing rules, security or privacy inconsistencies, CLI and API
   drift, and competing canonical explanations. Use for a manual consistency audit, the
-  Monday/Wednesday/Friday scheduled audit, Falconer benchmark validation, or lifecycle
-  checks for new, changed, existing, reopened, and resolved findings. This skill detects
-  and reports issues only; it never edits docs or opens fix pull requests.
+  Monday/Wednesday/Friday scheduled audit, Falconer benchmark validation, lifecycle
+  checks for new, changed, existing, reopened, and resolved findings, or opening a
+  bounded batched draft fix PR for eligible high-confidence authority-backed findings.
 ---
 
 # Docs consistency audit
@@ -16,10 +16,11 @@ Deterministic code owns inventory, normalization, blocking, authority selection,
 fingerprints, lifecycle, and state. Model reasoning is limited to bounded claim
 extraction and unresolved semantic adjudication.
 
-## Detection-only boundary
+## Auto-fix boundary and ownership
 
-V1 does not edit public docs or open fix pull requests. Do not apply a finding even when
-it looks mechanical. Existing skills retain their ownership:
+After persisting audit state on `chore/docs-consistency-audit-state`, an active run
+may open at most **one batched draft fix PR** per run for eligible, high-confidence,
+authority-backed findings. Existing skills retain their ownership:
 
 - Exact terminology and style findings go to `style_lint`.
 - Settings paths and Command Palette names go to `validate_ui_refs`.
@@ -31,6 +32,34 @@ it looks mechanical. Existing skills retain their ownership:
 
 Record delegated findings in the run artifact. Do not duplicate them as consistency
 findings.
+
+A finding is eligible for automated fixing only when all of the following hold:
+
+- `status == "active"`, `confidence == "high"`, and `verdict` is `contradiction` or `stale`.
+- The finding is not in a human-review-only category or topic (`security`, `privacy`,
+  `billing`, `billing-policy`, `permissions`, `permission`, `compliance`, `retention`,
+  `training`, `telemetry`, `redaction`, or `data`), does not set `requires_human_review: true`,
+  and its category rule in `references/authority_rules.json` does not set
+  `"automated_resolution": false` or hit an unresolved `"authority_tie": "human-review"`.
+- The edit complies with `.agents/references/compliance-claims-policy.md`.
+- A participating claim has a public authoritative `source_class` (`public-source-derived`,
+  `generated-visible-help`, `public-cli-source`, `released-openapi`, `generated-reference`,
+  `terminology-glossary`, `content-variables`, or `canonical-doc`) that outranks the
+  conflicting docs claim and `canonical_source` identifies that public authority
+  (doc-vs-doc prose contradictions without a clear authority stay human-review-only).
+- At least one non-authoritative claim targets a `warpdotdev/docs` file under `src/content/docs/`.
+- Neither the `finding_id` (in any open PR body) nor its target docs files (in any open
+  `factory/docs-consistency-fixes-*` PR) are already covered by an open PR (ignoring
+  `chore/docs-consistency-audit-state`).
+
+Per-run guardrails:
+
+- Cap each draft fix PR at **10 findings** and **10 unique docs files**; defer overflow
+  to the next run.
+- Always open fix PRs as **draft** PRs labeled `factory:docs-factory` and `warpy-factory`
+  following `.agents/references/doc-quality-policy.md`. Never auto-ready or auto-merge.
+- Never edit `/workspace/warp` or `/workspace/warp-server`. Never mix docs fixes onto
+  `chore/docs-consistency-audit-state`.
 
 ## Environment and state
 
@@ -415,23 +444,100 @@ the earlier comparison artifact as a successful result. Preserve prior findings 
 receipts; no blocked run resolves a finding. Keep the blocker code, stage, known page
 counts, and recommended action consistent in Slack, the run log, and final run output.
 
+### 8.5. Plan and open batched draft fix PR (when eligible)
+
+After step 8 persists audit state on `chore/docs-consistency-audit-state`, evaluate active
+findings for bounded auto-fixes. Fix-PR failures must never corrupt or roll back the
+already-persisted audit state.
+
+1. List open PRs and existing remote fix branches:
+
+```bash
+GH_PAGER=cat gh pr list --repo warpdotdev/docs --state open --limit 100 \
+  --json number,title,headRefName,body,files,url > /tmp/docs-open-prs.json
+git ls-remote --heads origin 'refs/heads/factory/docs-consistency-fixes-*' \
+  | awk '{print $2}' | python3 -c 'import json, sys; print(json.dumps([line.strip() for line in sys.stdin if line.strip()]))' \
+  > /tmp/docs-remote-fix-branches.json
+```
+
+2. Run the deterministic fix planner:
+
+```bash
+python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py plan-fixes \
+  --state-dir STATE_WORKTREE/.agents/state/docs_consistency_audit \
+  --authority-rules .agents/skills/docs_consistency_audit/references/authority_rules.json \
+  --open-prs /tmp/docs-open-prs.json \
+  --business-date YYYY-MM-DD \
+  --existing-branches /tmp/docs-remote-fix-branches.json \
+  --max-findings 10 \
+  --max-files 10 \
+  --output /tmp/docs-consistency-fix-plan.json
+```
+
+3. If `selected_findings` is empty, write `/tmp/docs-consistency-fix-summary.json` with
+   `status: "none"` (preserving `skipped_open_pr_count` and `deferred_by_cap_count`) and
+   proceed to step 9.
+4. If `selected_findings` is non-empty:
+   - Create a clean temporary worktree off `origin/main` on `branch_name` from the plan.
+   - Apply minimal, surgical edits for each selected finding grounded strictly in the
+     verified public canonical or code authority, adhering to
+     `.agents/references/compliance-claims-policy.md`. Never edit `/workspace/warp` or
+     `/workspace/warp-server`. Never include private repository paths, symbols, hashes, or
+     paraphrases in commits, PR bodies, or Slack messages.
+   - Run all applicable docs validation checks on the edited files:
+     - `python3 .agents/skills/style_lint/style_lint.py --changed`
+     - `python3 .agents/skills/validate_ui_refs/validate_ui_refs.py --changed` when UI
+       paths or Command Palette names were touched
+     - `python3 .agents/skills/check_for_broken_links/check_links.py --internal-only`
+       when links or headings changed
+     - `npm run build` whenever any `.mdx` file was edited
+     - `git diff --check`
+     If validation fails for a specific finding's edit, revert that finding's edit,
+     increment `failed_validation_count`, and rerun all applicable validation checks on
+     the remaining edits before committing or pushing. If no valid edits remain after
+     dropping failed edits, remove the temporary worktree, write
+     `/tmp/docs-consistency-fix-summary.json` with `status: "failed"`,
+     `failed_validation_count`, and a public-safe `error` (never `"none"`), and skip PR
+     creation so step 9 reports the validation failure.
+   - Commit only the edited `src/content/docs/` files (never state, logs, or `/tmp`
+     artifacts) and push `branch_name`.
+   - Build a PR body that lists every fixed `finding_id` (for deterministic deduplication
+     on subsequent runs), the affected files, the public authority citations, the validation
+     results, and the required `## Unverified claims` and `## Documentation risk` sections
+     per `.agents/references/doc-quality-policy.md` (`finalize_pr_contract.py` /
+     `check_pr_contract.py` and `check_pr_body.py`).
+   - Open one **draft** PR with `--draft` titled
+     `docs: fix consistency audit findings (YYYY-MM-DD)`, apply labels `factory:docs-factory`
+     and `warpy-factory`, and verify with `gh pr view`. Never promote to ready-for-review
+     and never merge.
+   - Write `/tmp/docs-consistency-fix-summary.json` with `status: "opened"`, `pr_url`,
+     `fixed_finding_ids`, `fixed_titles`, `skipped_open_pr_count`, `deferred_by_cap_count`,
+     `failed_validation_count`, and `error: null`.
+   - Remove the temporary fix worktree after pushing, leaving `/workspace/docs` clean.
+5. If fix execution or PR creation fails, remove any temporary worktree, write
+   `/tmp/docs-consistency-fix-summary.json` with `status: "failed"` and a public-safe
+   `error` string, and continue to step 9 so the failure is reported without invalidating
+   the persisted audit state.
+
 ### 9. Report only actionable changes
 
 Post at most one top-level Slack message for:
 
 - a new, changed, reopened, or resolved high-confidence finding;
-- a high-severity medium-confidence finding needing policy review; or
+- a high-severity medium-confidence finding needing policy review;
+- a draft fix PR opened or a fix-PR failure in this run; or
 - a blocked run.
 
-Unchanged findings, low-confidence candidates, successful no-change runs, and the
-inactive schedule guard do not post. The durable state and run log are their record.
+Unchanged findings, low-confidence candidates, successful no-change runs with no fix PR,
+and the inactive schedule guard do not post. The durable state and run log are their record.
 
 The message starts with the outcome: audit completed, partial audit, or could not check
-docs. It explains that this audit detects conflicting or stale claims without editing
-docs. For completed and partial audits, include counts for new, changed, resolved, and
-unchanged active findings, plus up to three highest-severity changes with a brief
-conflict explanation, public page links, and the action or human review needed.
-Distinguish resolved findings from work still needed.
+docs. It explains that this audit checks public documentation for conflicting or stale
+claims and opens draft fix PRs for eligible authority-backed findings. For completed and
+partial audits, include counts for new, changed, resolved, and unchanged active findings,
+plus up to three highest-severity changes with a brief conflict explanation, public page
+links, and the action or human review needed. Distinguish resolved findings and findings
+already covered by the draft fix PR from work still needed.
 
 For blocked runs, explain the failed stage, blocker, known page coverage, and next
 action. State that no new results are available; label prior findings as saved history,
@@ -439,7 +545,8 @@ not reverified results. Missing failure or coverage details are unknown, not evi
 of zero findings or a successful check. Partial runs also name carried-forward findings
 that were not rechecked. Do not describe extracted pages as fully audited pages.
 
-Link to run details and saved findings and audit history. Explain that the standing
+Link to the draft fix PR (when opened), run details, and saved findings and audit history.
+Keep the draft fix PR distinct from the standing state PR, explaining that the standing
 draft PR contains audit state, not documentation fixes; do not ask readers to merge it.
 Resolve the environment-correct run URL at runtime. Never hard-code a Warp host or put
 the run UUID in the headline. Do not include full quotes or private source details.
@@ -451,13 +558,16 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py notif
   --artifact /tmp/docs-consistency-run.json \
   --run-url RUN_URL \
   --state-pr-url STATE_PR_URL \
+  --fix-pr-url FIX_PR_URL \
+  --fix-summary /tmp/docs-consistency-fix-summary.json \
   --output /tmp/docs-consistency-notification.json
 ```
 
-Call the connected Slack MCP once only when `should_post` is true, using `message`
-verbatim with Slack mrkdwn formatting. Use the same outcome and next action in the final
-run output. If posting fails, write the message to run output and report the delivery
-failure. Do not retry in a way that can duplicate the top-level message.
+Omit `--fix-pr-url` when no draft fix PR was opened. Call the connected Slack MCP once
+only when `should_post` is true, using `message` verbatim with Slack mrkdwn formatting.
+Use the same outcome and next action in the final run output. If posting fails, write the
+message to run output and report the delivery failure. Do not retry in a way that can
+duplicate the top-level message.
 
 ## Benchmark and rollout gate
 
@@ -490,7 +600,8 @@ The schedule must remain disabled until:
   and correct lifecycle transitions; and
 - a fresh environment fetches the bootstrap state branch.
 
-Keep detection-only shadow mode for four weeks after activation.
+Auto-fix guardrails and rollout supersede V1's four-week detection-only shadow mode; see
+`specs/docs-consistency-audit-auto-fix/SPEC.md`.
 
 ## Verification
 
@@ -535,8 +646,9 @@ Prepend one entry after the file header:
 - Cost: CHARACTERS characters; CANDIDATES candidates; MODEL_CALLS model calls
 - Sources unavailable / blocker: none | public-safe source class, failed stage, code, and next action
 - State PR: URL | unchanged | unavailable
+- Fix PR: URL | none | failed
 ```
 
-Keep the entry under 10 lines. For blocked runs, replace lifecycle counts with
+Keep the entry under 11 lines. For blocked runs, replace lifecycle counts with
 `no new results; ACTIVE previously active, not rechecked` (or `prior count unknown`).
 Never include secrets or private source details.
