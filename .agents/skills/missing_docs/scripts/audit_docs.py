@@ -15,6 +15,7 @@ Audited surfaces:
   - Settings (define_setting! toml_path registry vs all-settings.mdx)
   - Oz web app routes (AgentsApp.tsx) [snapshot/diff only]
   - Server-side agent tools (multi_agent ToolName constants) [snapshot/diff only]
+  - Built-in managed MCP server tools (managed_mcp/warp_*_mcp catalogs) [snapshot/diff only]
   - Bundled + channel-gated skills [snapshot/diff only]
   - Docs structure (pages missing from the sidebar)
   - Stale doc references (documented settings/keybinding actions removed from code)
@@ -105,6 +106,7 @@ EXTRACTION_FLOORS = {
     "slash commands": 10,
     "API routes": 10,
     "settings": 100,
+    "managed MCP tools": 20,
 }
 
 # Docs directories the CLI and API audits scope their prose search to, relative
@@ -1295,6 +1297,71 @@ def parse_server_tools(warp_server: Path) -> list[str]:
     return sorted(names)
 
 
+def parse_managed_mcp_tools(warp_server: Path) -> dict[str, list[str]]:
+    """Parse built-in managed MCP server tool catalogs from warp-server.
+
+    Scans each `logic/ai/ambient_agents/managed_mcp/warp_*_mcp` package and
+    resolves registered tool names from:
+    - `mcp.Tool{Name: ...}` struct literals (literal or package const)
+    - `typedToolDef(name, ...)` registrations (used by warp_github_mcp)
+    - `tool("name", ...)` catalog helpers (used by warp_linear_sandbox_mcp)
+
+    Upstream vendored tools imported from third-party modules (such as
+    github-mcp-server) are not expanded here.
+    """
+    base = warp_server / "logic" / "ai" / "ambient_agents" / "managed_mcp"
+    if not base.exists():
+        print(f"Warning: {base} not found", file=sys.stderr)
+        return {}
+
+    const_re = re.compile(r'\b([A-Za-z_]\w*)\s*(?:string\s*)?=\s*"([a-z0-9_]+)"')
+    mcp_tool_re = re.compile(
+        r'mcp\.Tool\s*\{[^}]*?\bName\s*:\s*(?:"([a-z0-9_]+)"|([A-Za-z_]\w*))',
+        re.DOTALL,
+    )
+    typed_tool_re = re.compile(
+        r'\btypedToolDef\s*\(\s*(?:"([a-z0-9_]+)"|([A-Za-z_]\w*))\s*,'
+    )
+    helper_tool_re = re.compile(
+        r'(?<![.\w])tool\s*\(\s*(?:"([a-z0-9_]+)"|([A-Za-z_]\w*))\s*,'
+    )
+
+    servers: dict[str, list[str]] = {}
+    for entry in sorted(base.iterdir()):
+        if not entry.is_dir():
+            continue
+        if not (entry.name.startswith("warp_") and entry.name.endswith("_mcp")):
+            continue
+
+        file_contents: list[str] = []
+        consts: dict[str, str] = {}
+        for go_file in iter_source_files([entry], ".go"):
+            if go_file.name.endswith("_test.go"):
+                continue
+            try:
+                content = go_file.read_text(encoding="utf-8")
+            except Exception:
+                continue
+            file_contents.append(content)
+            for match in const_re.finditer(content):
+                consts[match.group(1)] = match.group(2)
+
+        names: set[str] = set()
+        for content in file_contents:
+            for pattern in (mcp_tool_re, typed_tool_re, helper_tool_re):
+                for match in pattern.finditer(content):
+                    literal, ident = match.group(1), match.group(2)
+                    if literal:
+                        names.add(literal)
+                    elif ident and ident in consts:
+                        names.add(consts[ident])
+
+        if names:
+            servers[entry.name] = sorted(names)
+
+    return servers
+
+
 def parse_bundled_skills(warp_repo: Path) -> dict[str, str]:
     """List bundled skills shipped with the client, keyed by channel gating.
 
@@ -2293,7 +2360,8 @@ def build_snapshot(flag_statuses: dict[str, str], cli_commands: list[dict],
                    slash_commands: list[str], settings: dict[str, dict],
                    web_routes: list[str], server_tools: list[str],
                    bundled_skills: dict[str, str],
-                   changelog_entries: list[dict]) -> dict:
+                   changelog_entries: list[dict],
+                   managed_mcp_tools: dict[str, list[str]] | None = None) -> dict:
     """Assemble the surface snapshot (deterministic ordering for clean diffs)."""
     cli_flat = []
     for cmd in cli_commands:
@@ -2317,6 +2385,9 @@ def build_snapshot(flag_statuses: dict[str, str], cli_commands: list[dict],
         "settings": dict(sorted(settings_status.items())),
         "web_routes": sorted(web_routes),
         "server_tools": sorted(server_tools),
+        "managed_mcp_tools": {
+            k: sorted(v) for k, v in sorted((managed_mcp_tools or {}).items())
+        },
         "bundled_skills": dict(sorted(bundled_skills.items())),
         "changelog_last_version": (
             changelog_entries[0]["version"] if changelog_entries else None
@@ -2501,6 +2572,45 @@ def diff_snapshots(old: dict, new: dict) -> list[dict]:
         "Agent tool '{item}' was removed — verify docs no longer describe it",
         severity="low",
     )
+
+    # Built-in managed MCP server tools (dict field: server -> [tool_name]).
+    if "managed_mcp_tools" not in old:
+        findings.append({
+            "change": "surface_type_added",
+            "surface": "managed_mcp_tools",
+            "severity": "low",
+            "reason": (
+                "The snapshot now tracks built-in managed MCP server tools — "
+                "baseline established this run; future runs will diff it"
+            ),
+        })
+    else:
+        old_mcp = old.get("managed_mcp_tools") or {}
+        new_mcp = new.get("managed_mcp_tools") or {}
+        for server in sorted(set(old_mcp) | set(new_mcp)):
+            old_set = set(old_mcp.get(server, []))
+            new_set = set(new_mcp.get(server, []))
+            for tool in sorted(new_set - old_set):
+                findings.append({
+                    "change": "managed_mcp_tool_added",
+                    "surface": f"{server}: {tool}",
+                    "severity": "medium",
+                    "reason": (
+                        f"New built-in managed MCP tool '{tool}' in {server} — "
+                        "verify public rollout (Gate 0 / server_rollout.py) before "
+                        "documenting on the integration page"
+                    ),
+                })
+            for tool in sorted(old_set - new_set):
+                findings.append({
+                    "change": "managed_mcp_tool_removed",
+                    "surface": f"{server}: {tool}",
+                    "severity": "medium",
+                    "reason": (
+                        f"Built-in managed MCP tool '{tool}' removed from {server} — "
+                        "verify the integration docs no longer describe it"
+                    ),
+                })
 
     # Settings (dict field: path -> status).
     if "settings" not in old:
@@ -3599,6 +3709,7 @@ def main():
     api_routes: list[dict] = []
     web_routes: list[str] = []
     server_tools: list[str] = []
+    managed_mcp_tools: dict[str, list[str]] = {}
     bundled_skills: dict[str, str] = {}
 
     if warp_repo and needs_internal:
@@ -3668,7 +3779,9 @@ def main():
         api_routes = parse_public_api_routes(warp_server)
         web_routes = parse_webapp_routes(warp_server)
         server_tools = parse_server_tools(warp_server)
+        managed_mcp_tools = parse_managed_mcp_tools(warp_server)
         api_ok = guard("API routes", len(api_routes))
+        guard("managed MCP tools", sum(len(v) for v in managed_mcp_tools.values()))
         if args.category in (None, "api") and api_ok:
             # gated:<Flag> deferral needs flag rollout statuses; compute them if a
             # full run hasn't already (e.g. an isolated `--category api` run).
@@ -3719,7 +3832,8 @@ def main():
             current_snapshot = build_snapshot(
                 flag_statuses, cli_commands, cli_flags, api_routes,
                 slash_commands, settings, web_routes, server_tools,
-                bundled_skills, changelog_entries)
+                bundled_skills, changelog_entries,
+                managed_mcp_tools=managed_mcp_tools)
             if args.diff:
                 previous = load_snapshot(snapshot_path)
                 if previous is None:
