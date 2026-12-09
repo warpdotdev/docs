@@ -16,7 +16,7 @@ The factory dashboard is the web app for operating a single factory. Open the <a
 
 ## Getting oriented
 
-Select a factory in the sidebar to open its pages. **Runs**, **MCPs and apps**, **Secrets**, and **Integrations** sit above the factory list and cover your whole team, not a single factory. **Home** sits there too, but it's a personal page that brings together your factory runs and items waiting on you across the factories you have access to.
+Select a factory in the sidebar to open its pages. **Metrics**, **Runs**, **MCPs and apps**, **Secrets**, and **Integrations** sit above the factory list and cover your whole team, not a single factory. **Home** sits there too, but it's a personal page that brings together your factory runs and items waiting on you across the factories you have access to.
 
 To send work to a factory's foreman, click **New Chat** in the sidebar. In the dropdown below the prompt input, choose your factory, enter a request, then click the send arrow.
 
@@ -28,18 +28,18 @@ To create credentials or grant workers access, see [managing secrets for factory
 
 ## Read metrics on the Metrics page
 
-**Metrics** is the factory's landing page. It summarizes the factory over a date range you choose:
+**Metrics** is a factory's landing page. It shows the same view as the team-wide **Metrics** page in the sidebar, locked to the selected factory and adding the **Scorers** tab.
 
-* **Autonomy** - The share of the factory's merged PRs that needed no human code push before merging. Opening the PR counts as a push, so a human-authored PR that a factory run later revised doesn't count as autonomous; comments, reviews, requested changes, and the merge itself don't count as a push.
-* **PR cycle time** - The median time the factory's merged PRs took from run kickoff through PR, first review, and merge, with an independent median for each stage - the stage medians don't sum to the headline.
-* **Cost per PR** - The median cost of PRs opened in the range. A run's cost includes its child runs and splits evenly across the PRs it produces. This is an estimate, not an invoice total. See [factory cost metrics](/factories/measure-and-improve/#read-metrics-on-the-dashboard-page) for limitations.
+Choose a date range (**Last 7 days**, **Last 30 days**, **Last 90 days**, or **Custom…**) and switch between category tabs:
 
-The page also charts opened versus merged PRs and a breakdown of runs, and the **Cost per PR** card expands to list the most expensive PRs in the range. When Scorers are set up, Scorer cards summarize recent classification results.
+* **Spend** - Total, inference, compute, and platform spend, agent hours, and breakdowns by model, harness, and background activity.
+* **Efficiency** - Cost per merged PR, PRs merged per $1K, agent hours per merged PR, breakdowns by automation and user, and the Most expensive PRs table.
+* **Productivity** - PRs opened, shipped, and abandoned, median first review wait, PR throughput, Cycle time (DORA), and revert rate.
+* **Scorers** - Overall pass rate, runs evaluated, lowest and improving Scorers, pass-rate trends, and per-Scorer cards (available in a factory's **Metrics** page only).
+* **Autonomy** - Human touchpoints per merged PR across PR activity and human follow-ups on linked factory tasks.
+* **Adoption** - Share of merged PRs attributed to factories, factory versus non-factory merged PRs, active factories, and top contributors of merged non-factory PRs by repository and by user.
 
-<figure style={{ maxWidth: "563px" }}>
-![The Dashboard page showing a Cost per PR chart broken down by compute, platform, and inference cost, plus two example Scorer cards.](../../../assets/factories/factory-dashboard-metrics.png)
-<figcaption>Cost per PR and example Scorer cards on the Dashboard page.</figcaption>
-</figure>
+On **Spend**, **Efficiency**, **Productivity**, and **Scorers**, filter by **User** and **Automation**. See [Read metrics on the Metrics page](/factories/measure-and-improve/#read-metrics-on-the-dashboard-page) for metric definitions, attribution rules, and code-host requirements.
 
 <span id="find-what-needs-you-in-inbox" />
 <span id="find-what-needs-you-on-home" />
