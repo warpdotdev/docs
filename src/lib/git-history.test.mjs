@@ -18,16 +18,23 @@ function fixture() {
 	};
 	git(dir, 'init', '-q', origin);
 	git(origin, 'config', 'uploadpack.allowFilter', 'true');
+	let parent;
 	// A later commit can have an older clock. Use git's latest change, not the
 	// maximum timestamp seen anywhere in the file's history.
 	for (const [i, date] of ['2026-02-01T00:00:00Z', '2026-01-01T00:00:00Z', '2026-03-01T00:00:00Z'].entries()) {
 		writeFileSync(path.join(origin, i < 2 ? 'old.md' : 'new.md'), `# Revision ${i}\n`);
 		git(origin, 'add', '.');
-		const commit = spawnSync('git', ['commit', '-q', '-m', `page ${i}`], {
-			cwd: origin, encoding: 'utf8',
-			env: { ...process.env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date },
+		// Synthetic objects keep this fixture independent of the developer's
+		// or CI runner's identity, without setting any Git identity config.
+		const tree = git(origin, 'write-tree');
+		const ident = `Fixture <fixture@example.invalid> ${Date.parse(date) / 1000} +0000`;
+		const object = `tree ${tree}\n${parent ? `parent ${parent}\n` : ''}author ${ident}\ncommitter ${ident}\n\npage ${i}\n`;
+		const commit = spawnSync('git', ['hash-object', '-t', 'commit', '-w', '--stdin'], {
+			cwd: origin, encoding: 'utf8', input: object,
 		});
 		assert.equal(commit.status, 0, commit.stderr);
+		parent = commit.stdout.trim();
+		git(origin, 'update-ref', 'HEAD', parent);
 	}
 	return { dir, origin, git };
 }
