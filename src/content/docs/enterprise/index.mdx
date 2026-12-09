@@ -1,12 +1,12 @@
 ---
-title: Enterprise overview
+title: Enterprise software factories and Warp Enterprise
 description: >-
-  Warp Enterprise provides the security, control, and collaboration features
-  organizations need to deploy Warp across their engineering teams at scale.
+  License and deploy enterprise software factories and Warp Terminal with
+  self-hosted execution, SAML SSO, BYOLLM, and centralized governance.
 ---
 import { VARS } from '@data/vars';
 
-Warp Enterprise is built for organizations that want to accelerate software development with agents while maintaining security, compliance, and administrative control. It brings Warp's **Agentic Development Environment** to your entire engineering organization with the governance features IT and security teams require.
+Warp Enterprise is the enterprise tier for [Warp Factories](/factories/) and Warp's Agentic Development Environment, providing custom contract licensing, self-hosted execution, and centralized governance across engineering teams. Teams can start self-serve on Warp Factories (Start at $0 per month plus usage, or Scale at $250 per month per team plus usage) in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, or [contact sales](https://www.warp.dev/contact-sales) for custom Enterprise contracts, shared usage pools, and self-hosted deployments.
 
 Warp supports interactive development, cloud automation, and customer-defined software factories:
 
@@ -14,7 +14,20 @@ Warp supports interactive development, cloud automation, and customer-defined so
 * **{VARS.WARP_AUTOMATION_PLATFORM}** - Shared execution and APIs for running and coordinating factory workflows and standalone cloud agents. The platform is separate from the agent harness.
 * [**Warp Factories**](/factories/) - Open, flexible infrastructure for building and operating your own software factories. Define workflows as code and use evaluation and benchmarks to measure and improve their results.
 
-Warp Agent plans are separate from Warp Factories plans. For plan guidance, see [plans, pricing, and refunds](/support-and-community/plans-and-billing/plans-pricing-refunds/); for current commercial details, see [Warp pricing](https://www.warp.dev/pricing). Enterprise usage pools, spending controls, and charges follow your [billing agreement](/enterprise/support-and-resources/billing/).
+Warp Agent plans (Free, Build, Max, Business, and Enterprise for Warp Terminal and the {VARS.WARP_CLI}) are separate from Warp Factories plans. For plan guidance, see [plans, pricing, and refunds](/support-and-community/plans-and-billing/plans-pricing-refunds/); for current commercial details, see [Warp pricing](https://www.warp.dev/pricing). Enterprise usage pools, spending controls, and charges follow your [billing agreement](/enterprise/support-and-resources/billing/).
+
+## Enterprise software factory licensing, deployment, and governance
+
+Compare self-serve Warp Factories tiers with custom Enterprise licensing across hosting, inference, identity, and procurement:
+
+| Area | Start (self-serve) | Scale (self-serve) | Enterprise (custom contract) |
+| --- | --- | --- | --- |
+| **Pricing and billing** | $0 per month + usage (no monthly shared allowance) | $250 per month per team + usage (includes shared monthly team usage) | Custom annual contract with shared usage pools, contract rates, and workspace, team, and per-user [spending limits](/enterprise/support-and-resources/billing/#monthly-spending-limits) |
+| **Factory setup and harnesses** | Warp-hosted setup, the Warp Agent harness, custom model routing, scoring, benchmarking, and self-improvement | Everything in Start, plus factory definitions in a GitHub repository your team owns and third-party harnesses such as Claude Code and Codex | Everything in Scale, plus [workspaces](/enterprise/team-management/workspaces/) to organize factories across teams and business units |
+| **Deployment and data storage** | Warp-hosted isolated containers (GCP) and Warp-managed run storage | Warp-hosted isolated containers (GCP) and Warp-managed run storage | Warp-hosted, [self-hosted workers](/factories/self-hosting/) (Docker, Kubernetes, Direct, or Command backend), or hybrid [deployments](/enterprise/enterprise-features/architecture-and-deployment/); configurable [self-hosted agent data storage](/factories/self-hosting/data-storage/); [private networking](/enterprise/enterprise-features/private-networking/) (AWS PrivateLink, Google Cloud Private Service Connect, Azure Private Link, interconnect, or IPsec VPN) |
+| **Inference and provider ZDR** | Warp-managed inference with [provider ZDR](/factories/zero-data-retention/) on supported models (model exceptions apply) | Warp-managed inference (with provider ZDR on supported models), plus [team-managed API keys and custom endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/) | Everything in Scale, plus [BYOLLM](/enterprise/enterprise-features/bring-your-own-llm/) (AWS Bedrock for interactive and factory runs; Google Cloud via Gemini Enterprise for interactive runs) and Admin Panel model restrictions |
+| **Security, identity, and auditability** | Individual privacy controls and saved factory run history | [SAML-based SSO](/enterprise/security-and-compliance/sso/), multi-admin support, team usage metrics, and admin-configurable data controls | SAML-based SSO with workspace enforcement and domain capture, workspace and team RBAC, [SOC 2 Type 2 attestation](/enterprise/security-and-compliance/trust-center/) report access via Trust Center, custom secret redaction patterns, and the [Enterprise Analytics API](/enterprise/enterprise-features/analytics-api/) (`summary`, `users`, and message-level `events` for audit pipelines) |
+| **How to start** | Sign in to the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> and follow the [Warp Factories quickstart](/factories/quickstart/) | Upgrade self-serve under **Settings** > **Billing and usage** in the {VARS.FACTORY_WEB_APP} ([managing factory plans](/factories/managing-plans-and-billing/#upgrading-your-factory-plan)) | [Contact sales](https://www.warp.dev/contact-sales) for a demo, pilot scope, or Enterprise contract; compare plans on [Warp pricing](https://www.warp.dev/pricing) |
 
 ## Who Warp Enterprise is for
 
@@ -38,7 +51,7 @@ Warp Enterprise serves three primary audiences:
 * **Open source client** - Warp's client code is published under [AGPL v3](https://github.com/warpdotdev/warp/blob/master/LICENSE-AGPL) at [`warpdotdev/warp`](https://github.com/warpdotdev/warp) for security review and audit
 * **Bring Your Own LLM (BYOLLM)** - Route inference through your own cloud infrastructure (AWS Bedrock or Google Cloud via Gemini Enterprise)
 * **Team-managed API keys and endpoints** - Share provider credentials for interactive sessions and cloud agents; see [eligibility by product](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#plan-eligibility)
-* **Flexible deployment** - Choose Warp-hosted or hybrid deployment models
+* **Flexible deployment** - Choose Warp-hosted, [self-hosted](/factories/self-hosting/), or hybrid [deployment models](/enterprise/enterprise-features/architecture-and-deployment/), with optional [private networking](/enterprise/enterprise-features/private-networking/)
 * **Telemetry controls** - Configure what data is collected at the team level
 
 ### Team collaboration
@@ -69,6 +82,8 @@ This section organizes Enterprise documentation to help you deploy, secure, and 
 :::note
 Warp Enterprise is available through annual contracts. [Contact our sales team](https://www.warp.dev/contact-sales) to learn more or start a trial.
 :::
+
+**For procurement and factory rollouts**: Start self-serve on Start or Scale in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, review [Warp pricing](https://www.warp.dev/pricing), or [contact sales](https://www.warp.dev/contact-sales) to scope an Enterprise contract or pilot.
 
 **For IT admins**: Start with the [Admin Panel](/enterprise/team-management/admin-panel/) to manage team settings, configure agent policies, and enforce security controls. See [Roles and permissions](/enterprise/team-management/roles-and-permissions/) for user access details.
 
