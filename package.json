@@ -18,7 +18,7 @@
     "test:og-output": "node scripts/validate-og-images.mjs",
     "favicon:generate": "node scripts/generate-favicons.mjs",
     "seo:audit": "node scripts/seo-audit.mjs",
-    "test:heading-tocs": "node scripts/validate-heading-tocs.mjs && node scripts/validate-heading-wrappers.mjs",
+    "test:heading-tocs": "node scripts/validate-heading-tocs.mjs && node --test scripts/validate-heading-wrappers.test.mjs && node scripts/validate-heading-wrappers.mjs",
     "test:heading-vars": "node --test src/plugins/heading-vars-core.test.mjs",
     "test:sidebar": "node scripts/validate-sidebar.mjs",
     "test:sidebar-current-page": "node --test src/lib/sidebar-current-page.test.mjs",
