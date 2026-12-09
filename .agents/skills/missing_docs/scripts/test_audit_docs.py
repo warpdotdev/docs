@@ -968,7 +968,10 @@ class TestManagedMCPTools(unittest.TestCase):
                 },
             )
 
-    @unittest.skipUnless(SERVER.exists(), "requires sibling warp-server checkout")
+    @unittest.skipUnless(
+        SERVER is not None and SERVER.exists(),
+        "requires sibling warp-server checkout",
+    )
     def test_parse_managed_mcp_tools_real_server(self):
         parsed = audit_docs.parse_managed_mcp_tools(SERVER)
         self.assertIn("warp_jira_mcp", parsed)
