@@ -3563,7 +3563,7 @@ def render_notification(
             hr_word = "finding" if hr_count == 1 else "findings"
             carried_count = sum(
                 1 for item in active_human_review
-                if coverage == "partial" or item.get("carried_forward_due_to_incomplete_run")
+                if item.get("carried_forward_due_to_incomplete_run")
             )
             if carried_count == hr_count:
                 lines.append(
@@ -3585,7 +3585,7 @@ def render_notification(
                 title = slack_text(str(item.get("title", "Untitled finding")), 140)
                 carried_tag = (
                     " · saved history, not rechecked"
-                    if (coverage == "partial" or item.get("carried_forward_due_to_incomplete_run"))
+                    if item.get("carried_forward_due_to_incomplete_run")
                     else ""
                 )
                 lines.append(f"• {sev} severity · {cat}{carried_tag}: {title}")

@@ -2899,6 +2899,56 @@ class NotificationAutoFixTests(unittest.TestCase):
         self.assertIn("high severity · privacy · saved history, not rechecked: Zero data retention wording conflict", msg)
         self.assertIn("medium severity · permissions · saved history, not rechecked: Default command allowlist scope", msg)
 
+    def test_partial_run_mixed_verified_and_carried_forward_human_review_findings(self):
+        artifact = {
+            "coverage": "partial",
+            "summary": {"new": 1, "changed": 0, "resolved": 0, "existing": 1, "active": 2},
+            "report_context": {"pages_extracted": 5, "total_pages": 400, "carried_forward": 1},
+            "lifecycle_changes": [],
+            "active_findings": [
+                {
+                    "finding_id": "sha256:" + "4" * 64,
+                    "title": "Newly verified security boundary wording",
+                    "category": "security",
+                    "severity": "high",
+                    "status": "active",
+                    "lifecycle": "new",
+                },
+                {
+                    "finding_id": "sha256:" + "5" * 64,
+                    "title": "Carried-forward privacy retention conflict",
+                    "category": "privacy",
+                    "severity": "medium",
+                    "status": "active",
+                    "lifecycle": "existing",
+                    "carried_forward_due_to_incomplete_run": True,
+                },
+            ],
+        }
+        fix_summary = {
+            "status": "opened",
+            "pr_url": "https://github.com/warpdotdev/docs/pull/1256",
+            "fixed_finding_ids": ["sha256:" + "9" * 64],
+            "fixed_titles": ["Settings default fix"],
+        }
+        result = audit.render_notification(
+            artifact,
+            state_pr_url="https://github.com/warpdotdev/docs/pull/876",
+            fix_pr_url=fix_summary["pr_url"],
+            fix_summary=fix_summary,
+        )
+        msg = result["message"]
+        self.assertIn(
+            "*Remaining human-review findings:* 2 active findings (1 carried forward in saved history; not rechecked in this run).",
+            msg,
+        )
+        self.assertIn("• high severity · security: Newly verified security boundary wording", msg)
+        self.assertNotIn("security · saved history, not rechecked", msg)
+        self.assertIn(
+            "• medium severity · privacy · saved history, not rechecked: Carried-forward privacy retention conflict",
+            msg,
+        )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
