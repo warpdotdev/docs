@@ -99,6 +99,22 @@ EXACT_VALUE_TYPES = {
 }
 PUBLIC_REPOSITORIES = {"warpdotdev/docs", "warpdotdev/warp"}
 REPORTABLE_VERDICTS = {"contradiction", "stale", "duplicate-canonical", "gap"}
+AUTO_FIX_VERDICTS = {"contradiction", "stale"}
+HUMAN_REVIEW_TERMS = {
+    "security", "privacy", "billing", "retention", "training",
+    "telemetry", "permission", "permissions", "redaction", "data", "compliance",
+}
+AUTO_FIX_AUTHORITY_CLASSES = {
+    "public-source-derived",
+    "generated-visible-help",
+    "public-cli-source",
+    "released-openapi",
+    "generated-reference",
+    "terminology-glossary",
+    "content-variables",
+    "canonical-doc",
+}
+FIX_BRANCH_PREFIX = "factory/docs-consistency-fixes-"
 FINDING_STATES = {"new", "existing", "changed", "resolved"}
 VERDICTS = {
     "contradiction",
@@ -3024,7 +3040,246 @@ def slack_link(url: str, label: str) -> str:
     return f"<{url}|{slack_text(label)}>"
 
 
-def finding_message(finding: dict[str, Any]) -> str:
+def is_human_review_finding(finding: dict[str, Any]) -> bool:
+    return bool(finding.get("requires_human_review")) or any(
+        term in re.split(r"[\s_-]+", str(finding.get(key, "")).lower())
+        for key in ("category", "topic")
+        for term in HUMAN_REVIEW_TERMS
+    )
+
+
+def plan_auto_fixes(
+    findings: dict[str, dict[str, Any]] | Iterable[dict[str, Any]],
+    authority_rules: dict[str, Any],
+    open_prs: Iterable[dict[str, Any]],
+    business_date: str,
+    existing_branches: Iterable[str],
+    max_findings: int = 10,
+    max_files: int = 10,
+) -> dict[str, Any]:
+    if max_findings < 1 or max_files < 1:
+        raise AuditError("max_findings and max_files must be at least 1")
+    dt.date.fromisoformat(business_date)
+
+    finding_list = list(findings.values()) if isinstance(findings, dict) else list(findings)
+    normalized_branches = {
+        branch[len("refs/heads/"):] if branch.startswith("refs/heads/") else branch
+        for branch in existing_branches
+        if isinstance(branch, str) and branch
+    }
+    filtered_open_prs = [
+        pr for pr in open_prs
+        if isinstance(pr, dict) and pr.get("headRefName") != STATE_BRANCH
+    ]
+    open_fix_prs: list[tuple[str, set[str]]] = []
+    for pr in filtered_open_prs:
+        head_ref = str(pr.get("headRefName", ""))
+        if not head_ref.startswith(FIX_BRANCH_PREFIX):
+            continue
+        pr_files: set[str] = set()
+        for entry in pr.get("files") or []:
+            if isinstance(entry, dict) and entry.get("path"):
+                pr_files.add(str(entry["path"]))
+            elif isinstance(entry, str) and entry:
+                pr_files.add(entry)
+        open_fix_prs.append((str(pr.get("url", "")), pr_files))
+
+    eligible: list[tuple[tuple[int, int, str], dict[str, Any]]] = []
+    skipped_ineligible: list[dict[str, Any]] = []
+    skipped_open_pr: list[dict[str, Any]] = []
+
+    categories = authority_rules.get("categories", {})
+    ambiguous_canonical_values = {"", "human-review", "ambiguous", "unresolved", "none", "unknown"}
+
+    for finding in sorted(finding_list, key=lambda item: str(item.get("finding_id", ""))):
+        if finding.get("status") != "active":
+            continue
+        finding_id = str(finding.get("finding_id", ""))
+        try:
+            ensure_no_private_reference(finding)
+        except AuditError:
+            skipped_ineligible.append({"finding_id": finding_id, "reason": "private_reference"})
+            continue
+
+        if finding.get("confidence") != "high":
+            skipped_ineligible.append({"finding_id": finding_id, "reason": "confidence_not_high"})
+            continue
+        if finding.get("verdict") not in AUTO_FIX_VERDICTS:
+            skipped_ineligible.append({"finding_id": finding_id, "reason": "verdict_not_fixable"})
+            continue
+        if is_human_review_finding(finding):
+            skipped_ineligible.append({"finding_id": finding_id, "reason": "human_review_category"})
+            continue
+
+        category = str(finding.get("category") or finding.get("topic") or "")
+        category_rule = categories.get(category, {})
+        if category_rule.get("automated_resolution") is False:
+            skipped_ineligible.append({"finding_id": finding_id, "reason": "automated_resolution_disabled"})
+            continue
+
+        claims = finding.get("claims") or []
+        if len(claims) < 2:
+            skipped_ineligible.append({"finding_id": finding_id, "reason": "no_clear_public_authority"})
+            continue
+
+        ranked_claims = [
+            (authority_rank({**claim, "category": category}, authority_rules)[0], claim)
+            for claim in claims
+        ]
+        best_rank = min(rank for rank, _ in ranked_claims)
+        authoritative_claims = [claim for rank, claim in ranked_claims if rank == best_rank]
+        non_authoritative_claims = [claim for rank, claim in ranked_claims if rank > best_rank]
+        canonical_source = str(finding.get("canonical_source") or "").strip()
+
+        has_public_authority = (
+            bool(non_authoritative_claims)
+            and canonical_source.lower() not in ambiguous_canonical_values
+            and not (len(authoritative_claims) > 1 and category_rule.get("authority_tie") == "human-review")
+            and any(
+                claim.get("source_class") in AUTO_FIX_AUTHORITY_CLASSES
+                and source_visibility(claim.get("source", {})) == "public"
+                for claim in authoritative_claims
+            )
+        )
+        if not has_public_authority:
+            skipped_ineligible.append({"finding_id": finding_id, "reason": "no_clear_public_authority"})
+            continue
+
+        target_files = sorted({
+            str(claim.get("source", {}).get("path", ""))
+            for claim in non_authoritative_claims
+            if claim.get("source", {}).get("repository") == "warpdotdev/docs"
+            and str(claim.get("source", {}).get("path", "")).startswith("src/content/docs/")
+        })
+        if not target_files:
+            skipped_ineligible.append({"finding_id": finding_id, "reason": "no_editable_docs_target"})
+            continue
+
+        matching_body_pr = next(
+            (
+                str(pr.get("url", ""))
+                for pr in filtered_open_prs
+                if finding_id and finding_id in str(pr.get("body") or "")
+            ),
+            None,
+        )
+        if matching_body_pr is not None:
+            skipped_open_pr.append({
+                "finding_id": finding_id,
+                "title": finding.get("title", ""),
+                "reason": "finding_id_in_open_pr",
+                "pr_url": matching_body_pr,
+            })
+            continue
+
+        target_file_set = set(target_files)
+        overlapping_fix_pr = next(
+            (
+                (pr_url, sorted(target_file_set & pr_files))
+                for pr_url, pr_files in open_fix_prs
+                if target_file_set & pr_files
+            ),
+            None,
+        )
+        if overlapping_fix_pr is not None:
+            pr_url, overlapping_files = overlapping_fix_pr
+            skipped_open_pr.append({
+                "finding_id": finding_id,
+                "title": finding.get("title", ""),
+                "reason": "target_file_in_open_fix_pr",
+                "pr_url": pr_url,
+                "overlapping_files": overlapping_files,
+            })
+            continue
+
+        lifecycle = str(finding.get("lifecycle", "existing"))
+        effective_lifecycle = "reopened" if (finding.get("reopened") and lifecycle == "changed") else lifecycle
+        sort_key = (
+            {"high": 0, "medium": 1, "low": 2}.get(str(finding.get("severity", "")), 3),
+            {"new": 0, "reopened": 1, "changed": 2, "existing": 3}.get(effective_lifecycle, 4),
+            finding_id,
+        )
+        plan_entry = {
+            "finding_id": finding_id,
+            "title": finding.get("title", ""),
+            "category": category,
+            "severity": finding.get("severity", ""),
+            "confidence": finding.get("confidence", ""),
+            "lifecycle": effective_lifecycle,
+            "verdict": finding.get("verdict", ""),
+            "canonical_source": canonical_source,
+            "authority_reason": finding.get("authority_reason", ""),
+            "suggested_resolution": finding.get("suggested_resolution", ""),
+            "target_files": target_files,
+            "authoritative_source_classes": sorted({
+                str(claim.get("source_class", ""))
+                for claim in authoritative_claims
+                if claim.get("source_class") in AUTO_FIX_AUTHORITY_CLASSES
+            }),
+        }
+        eligible.append((sort_key, plan_entry))
+
+    selected_findings: list[dict[str, Any]] = []
+    selected_files: set[str] = set()
+    deferred_by_cap: list[dict[str, Any]] = []
+    for _, entry in sorted(eligible, key=lambda item: item[0]):
+        entry_files = set(entry["target_files"])
+        if len(selected_findings) < max_findings and len(selected_files | entry_files) <= max_files:
+            selected_findings.append(entry)
+            selected_files |= entry_files
+        else:
+            deferred_by_cap.append(entry)
+
+    base_branch = f"{FIX_BRANCH_PREFIX}{business_date}"
+    branch_name = base_branch
+    suffix = 2
+    while branch_name in normalized_branches:
+        branch_name = f"{base_branch}-{suffix}"
+        suffix += 1
+
+    plan = {
+        "schema_version": SCHEMA_VERSION,
+        "business_date": business_date,
+        "branch_name": branch_name,
+        "max_findings": max_findings,
+        "max_files": max_files,
+        "selected_findings": selected_findings,
+        "target_files": sorted(selected_files),
+        "skipped_open_pr": skipped_open_pr,
+        "skipped_ineligible": skipped_ineligible,
+        "deferred_by_cap": deferred_by_cap,
+    }
+    ensure_no_private_reference(plan)
+    return plan
+
+
+def plan_fixes_command(args: argparse.Namespace) -> int:
+    findings_doc = load_json(Path(args.state_dir) / "findings.json")
+    authority_rules = load_json(Path(args.authority_rules))
+    open_prs = load_json(Path(args.open_prs)) if args.open_prs else []
+    existing_branches = load_json(Path(args.existing_branches)) if args.existing_branches else []
+    business_date = (
+        args.business_date
+        or dt.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+    )
+    plan = plan_auto_fixes(
+        findings=findings_doc.get("findings", {}),
+        authority_rules=authority_rules,
+        open_prs=open_prs,
+        business_date=business_date,
+        existing_branches=existing_branches,
+        max_findings=args.max_findings,
+        max_files=args.max_files,
+    )
+    write_json(Path(args.output), plan)
+    print(canonical_json(plan))
+    return 0
+
+
+def finding_message(
+    finding: dict[str, Any],
+    fixed_finding_ids: set[str] | None = None,
+) -> str:
     lifecycle = finding.get("lifecycle", "changed")
     if finding.get("reopened") and lifecycle == "changed":
         lifecycle = "reopened"
@@ -3055,14 +3310,9 @@ def finding_message(finding: dict[str, Any]) -> str:
         line += "\n  Pages: " + " · ".join(public_pages[:3])
     if lifecycle == "resolved":
         action = "Resolved in this comparison; no documentation edit requested."
-    elif finding.get("requires_human_review") or any(
-        term in re.split(r"[\s_-]+", finding.get(key, "").lower())
-        for key in ("category", "topic")
-        for term in (
-            "security", "privacy", "billing", "retention", "training",
-            "telemetry", "permission", "permissions", "redaction", "data",
-        )
-    ):
+    elif fixed_finding_ids and finding.get("finding_id") in fixed_finding_ids:
+        action = "Draft fix opened in the linked PR."
+    elif is_human_review_finding(finding):
         action = "Human policy review required before editing these claims."
     else:
         action = finding.get("suggested_resolution") or "Review the conflicting claims before editing."
@@ -3073,11 +3323,40 @@ def render_notification(
     artifact: dict[str, Any],
     run_url: str | None = None,
     state_pr_url: str | None = None,
+    fix_pr_url: str | None = None,
+    fix_summary: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     ensure_no_private_reference(artifact)
+    if fix_summary is not None:
+        ensure_no_private_reference(fix_summary)
     coverage = artifact.get("coverage")
     if coverage not in {"complete", "partial", "blocked"}:
         raise AuditError("Notification requires complete, partial, or blocked coverage")
+    fix_status = "none"
+    fixed_finding_ids: set[str] = set()
+    fixed_titles: list[str] = []
+    skipped_open_pr_count = 0
+    deferred_by_cap_count = 0
+    failed_validation_count = 0
+    fix_error: str | None = None
+    if fix_summary is not None:
+        fix_status = str(fix_summary.get("status", "none"))
+        if fix_status not in {"opened", "none", "failed"}:
+            raise AuditError("fix_summary status must be opened, none, or failed")
+        if not fix_pr_url and fix_summary.get("pr_url"):
+            fix_pr_url = str(fix_summary["pr_url"])
+        fixed_finding_ids = {str(item) for item in (fix_summary.get("fixed_finding_ids") or [])}
+        fixed_titles = [str(item) for item in (fix_summary.get("fixed_titles") or [])]
+        skipped_open_pr_count = int(fix_summary.get("skipped_open_pr_count") or 0)
+        deferred_by_cap_count = int(fix_summary.get("deferred_by_cap_count") or 0)
+        failed_validation_count = int(fix_summary.get("failed_validation_count") or 0)
+        if fix_summary.get("error"):
+            fix_error = str(fix_summary["error"])
+    elif fix_pr_url:
+        fix_status = "opened"
+    if fix_pr_url:
+        slack_link(fix_pr_url, "Draft fix PR")
+
     changes = artifact.get("lifecycle_changes", [])
     actionable = [
         finding for finding in changes
@@ -3096,7 +3375,7 @@ def render_notification(
         actionable = []
     elif coverage == "partial":
         actionable = [item for item in actionable if item.get("lifecycle") != "resolved"]
-    should_post = blocked or bool(actionable)
+    should_post = blocked or bool(actionable) or fix_status in {"opened", "failed"}
     summary = artifact.get("summary", {})
     context = artifact.get("report_context", {})
     titles = sorted(
@@ -3113,7 +3392,7 @@ def render_notification(
     }[coverage]
     lines = [
         f"*Docs consistency audit — {outcome}*",
-        "Checks public documentation for conflicting or stale claims. It does not edit docs.",
+        "Checks public documentation for conflicting or stale claims and opens draft fix PRs for eligible authority-backed findings.",
         "",
     ]
     pages, total = context.get("pages_extracted"), context.get("total_pages")
@@ -3165,16 +3444,40 @@ def render_notification(
                 f"{context.get('carried_forward', 'an unknown number of')} active findings "
                 "were carried forward without rechecking."
             )
-        lines.extend(finding_message(item) for item in titles)
+        lines.extend(finding_message(item, fixed_finding_ids) for item in titles)
         if len(actionable) > len(titles):
             count = len(actionable) - len(titles)
             remainder = "change is" if count == 1 else "changes are"
             lines.append(f"{count} more {remainder} in the audit history.")
-        lines.append(
-            "*Next action:* Review the changes above."
-            if any(item.get("lifecycle") != "resolved" for item in actionable)
-            else "*Next action:* No edits requested for these resolved findings."
-        )
+        if fix_status == "opened" and fix_pr_url:
+            fixed_count = len(fixed_finding_ids) or len(fixed_titles)
+            count_label = f"{fixed_count} {'finding' if fixed_count == 1 else 'findings'}" if fixed_count else "eligible findings"
+            fix_line = f"*Draft fix PR:* {slack_link(fix_pr_url, 'Draft fix PR')} ({count_label})."
+            notes = []
+            if skipped_open_pr_count:
+                notes.append(f"{skipped_open_pr_count} skipped (covered by open PR)")
+            if deferred_by_cap_count:
+                notes.append(f"{deferred_by_cap_count} deferred by per-run cap")
+            if failed_validation_count:
+                notes.append(f"{failed_validation_count} dropped after validation failure")
+            if notes:
+                fix_line += " " + "; ".join(notes) + "."
+            lines.append(fix_line)
+            for title in fixed_titles[:3]:
+                lines.append(f"• {slack_text(title, 160)}")
+        elif fix_status == "failed":
+            error_suffix = f" ({slack_text(fix_error, 160)})" if fix_error else ""
+            lines.append(
+                f"*Auto-fix:* Draft fix PR creation failed{error_suffix}; saved audit state was preserved."
+            )
+        if any(item.get("lifecycle") != "resolved" for item in actionable):
+            lines.append("*Next action:* Review the changes above.")
+        elif fix_status == "opened" and fix_pr_url:
+            lines.append("*Next action:* Review the draft fix PR above.")
+        elif fix_status == "failed":
+            lines.append("*Next action:* Inspect the run details for the auto-fix failure; saved audit state was preserved.")
+        else:
+            lines.append("*Next action:* No edits requested for these resolved findings.")
     if (
         coverage != "complete"
         and context.get("prior_state_available")
@@ -3183,6 +3486,8 @@ def render_notification(
     ):
         lines.append("Saved history records no completed full audit.")
     links = []
+    if fix_status == "opened" and fix_pr_url:
+        links.append(slack_link(fix_pr_url, "Draft fix PR"))
     if run_url:
         links.append(slack_link(run_url, "Run details"))
     if state_pr_url:
@@ -3190,7 +3495,7 @@ def render_notification(
     if links:
         lines.extend(["", " · ".join(links)])
     if state_pr_url:
-        lines.append("The linked PR stores audit state; it contains no documentation fixes.")
+        lines.append("Saved findings and audit history stores audit state; it contains no documentation fixes.")
     return {
         "should_post": should_post,
         "reason": (
@@ -3198,6 +3503,10 @@ def render_notification(
             if blocked
             else "actionable lifecycle changes"
             if actionable
+            else "draft fix PR opened"
+            if fix_status == "opened"
+            else "auto-fix failed"
+            if fix_status == "failed"
             else "no actionable lifecycle changes"
         ),
         "message": "\n".join(lines) if should_post else None,
@@ -3206,8 +3515,13 @@ def render_notification(
 
 
 def notification_command(args: argparse.Namespace) -> int:
+    fix_summary = load_json(Path(args.fix_summary)) if getattr(args, "fix_summary", None) else None
     result = render_notification(
-        load_json(Path(args.artifact)), args.run_url, args.state_pr_url,
+        load_json(Path(args.artifact)),
+        args.run_url,
+        args.state_pr_url,
+        fix_pr_url=getattr(args, "fix_pr_url", None),
+        fix_summary=fix_summary,
     )
     write_json(Path(args.output), result)
     print(canonical_json(result))
@@ -3552,8 +3866,24 @@ def build_parser() -> argparse.ArgumentParser:
     notification.add_argument("--artifact", required=True)
     notification.add_argument("--run-url")
     notification.add_argument("--state-pr-url")
+    notification.add_argument("--fix-pr-url")
+    notification.add_argument("--fix-summary")
     notification.add_argument("--output", required=True)
     notification.set_defaults(func=notification_command)
+
+    plan_fixes = subparsers.add_parser(
+        "plan-fixes",
+        help="Select eligible high-confidence authority-backed findings for a batched draft fix PR",
+    )
+    plan_fixes.add_argument("--state-dir", default=str(STATE_PATH))
+    plan_fixes.add_argument("--authority-rules", default=str(DEFAULT_AUTHORITY_RULES))
+    plan_fixes.add_argument("--open-prs")
+    plan_fixes.add_argument("--business-date")
+    plan_fixes.add_argument("--existing-branches")
+    plan_fixes.add_argument("--max-findings", type=int, default=10)
+    plan_fixes.add_argument("--max-files", type=int, default=10)
+    plan_fixes.add_argument("--output", required=True)
+    plan_fixes.set_defaults(func=plan_fixes_command)
     blocked_report = subparsers.add_parser(
         "blocked-report",
         help="Create a public-safe failure artifact without modifying prior audit state",
