@@ -1,3 +1,39 @@
+diff --git a/node_modules/@astrojs/starlight/integrations/rehype-heading-links.ts b/node_modules/@astrojs/starlight/integrations/rehype-heading-links.ts
+index 15d99ce..5df99a9 100644
+--- a/node_modules/@astrojs/starlight/integrations/rehype-heading-links.ts
++++ b/node_modules/@astrojs/starlight/integrations/rehype-heading-links.ts
+@@ -37,9 +37,11 @@ export default function rehypeAutolinkHeadings({
+ 				interpolation: { escapeValue: false },
+ 			});
+ 
+-			// Wrap the heading in a div and append the anchor link.
++			// Wrap the heading in a generic (non-`div`) element and append the anchor link.
++			// Warp patch: `div` wrappers are removed by Readability's `_cleanConditionally("div")`, and the
++			// sr-only label text leaks into extractor output, so use a custom element and an `aria-label`.
+ 			parent.children[index] = h(
+-				'div',
++				'sl-heading',
+ 				{ class: `sl-heading-wrapper level-${node.tagName}` },
+ 				// Heading
+ 				node,
+@@ -47,11 +49,12 @@ export default function rehypeAutolinkHeadings({
+ 				{
+ 					type: 'element',
+ 					tagName: 'a',
+-					properties: { class: 'sl-anchor-link', href: '#' + String(node.properties.id) },
+-					children: [
+-						AnchorLinkIcon,
+-						h('span', { class: 'sr-only', 'data-pagefind-ignore': true }, accessibleLabel),
+-					],
++					properties: {
++						class: 'sl-anchor-link',
++						href: '#' + String(node.properties.id),
++						ariaLabel: accessibleLabel,
++					},
++					children: [AnchorLinkIcon],
+ 				}
+ 			);
+ 
 diff --git a/node_modules/@astrojs/starlight/integrations/remark-asides.ts b/node_modules/@astrojs/starlight/integrations/remark-asides.ts
 index 6ba6888..81f159d 100644
 --- a/node_modules/@astrojs/starlight/integrations/remark-asides.ts
@@ -28,6 +64,19 @@ index 6ba6888..81f159d 100644
  					'aria-label': title,
  					class: `starlight-aside starlight-aside--${variant}`,
  				},
+diff --git a/node_modules/@astrojs/starlight/style/anchor-links.css b/node_modules/@astrojs/starlight/style/anchor-links.css
+index 193d3f7..f8e9824 100644
+--- a/node_modules/@astrojs/starlight/style/anchor-links.css
++++ b/node_modules/@astrojs/starlight/style/anchor-links.css
+@@ -35,6 +35,8 @@ how we do it.
+    WRAPPER
+    ====================================================== */
+ 	.sl-markdown-content .sl-heading-wrapper {
++		/* Warp patch: the wrapper is a custom element (inline by default), so make it a block like the old div. */
++		display: block;
+ 		/* The size of the SVG icon. */
+ 		--sl-anchor-icon-size: 0.8275em;
+ 		/* The horizontal space between the SVG icon and the end of the heading text. */
 diff --git a/node_modules/@astrojs/starlight/user-components/Aside.astro b/node_modules/@astrojs/starlight/user-components/Aside.astro
 index a9b2187..c86fd11 100644
 --- a/node_modules/@astrojs/starlight/user-components/Aside.astro
