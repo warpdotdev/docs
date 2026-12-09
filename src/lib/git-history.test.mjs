@@ -59,6 +59,11 @@ test('unavailable history degrades without emitting shallow fallback dates', () 
 	assert.equal(git(clone, 'rev-parse', '--is-shallow-repository'), 'true');
 	assert.equal(getGitModifiedDate(path.join(clone, 'old.md')), undefined);
 	assert.equal(getGitModifiedDate(path.join(clone, 'new.md')), undefined);
+	const verification = spawnSync('node', [new URL('../../scripts/validate-sitemap-lastmod.mjs', import.meta.url).pathname], {
+		cwd: clone, encoding: 'utf8',
+	});
+	assert.notEqual(verification.status, 0);
+	assert.match(verification.stderr, /Verification requires full git history/);
 });
 
 test('a shallow clone with a reachable origin gets its full history back', () => {
