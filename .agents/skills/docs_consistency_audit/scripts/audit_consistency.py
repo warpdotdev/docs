@@ -2081,6 +2081,11 @@ def verified_finding_from_candidate(
         raise AuditError("scope_quotes must be a non-empty list")
     if not isinstance(verification["context_complete"], bool):
         raise AuditError("context_complete must be boolean")
+    if (
+        "requires_human_review" in verification
+        and not isinstance(verification["requires_human_review"], bool)
+    ):
+        raise AuditError("requires_human_review must be boolean")
     for evidence in verification["scope_quotes"]:
         validate_scope_quote(evidence, repository_roots)
     supported_paths = {
@@ -2133,6 +2138,8 @@ def verified_finding_from_candidate(
         "audit_run_id": run_id,
         "source_commit": source_commit,
     }
+    if "requires_human_review" in decision:
+        finding["requires_human_review"] = decision["requires_human_review"]
     ensure_no_private_reference(
         finding,
         candidate.get("authority_records", []),
@@ -3048,6 +3055,57 @@ def is_human_review_finding(finding: dict[str, Any]) -> bool:
     )
 
 
+AMBIGUOUS_CANONICAL_SOURCES = {"", "human-review", "ambiguous", "unresolved", "none", "unknown"}
+
+
+def canonical_source_matches_claim(canonical_source: Any, claim: dict[str, Any]) -> bool:
+    source = claim.get("source") or {}
+    claim_repo = str(source.get("repository") or "").strip()
+    claim_path = str(source.get("path") or "").strip()
+    claim_route = str(source.get("route") or "").strip()
+    claim_class = str(claim.get("source_class") or "").strip()
+    claim_id = str(claim.get("claim_id") or "").strip()
+
+    if isinstance(canonical_source, dict):
+        field_map = {
+            "claim_id": claim_id,
+            "path": claim_path,
+            "route": claim_route,
+            "source_class": claim_class,
+            "repository": claim_repo,
+        }
+        present = {
+            key: str(canonical_source[key]).strip()
+            for key in field_map
+            if canonical_source.get(key) is not None and str(canonical_source[key]).strip()
+        }
+        identifying_keys = set(present) - {"repository"}
+        if not identifying_keys:
+            return False
+        return all(
+            present[key] == field_map[key] and field_map[key] != ""
+            for key in present
+        )
+
+    if isinstance(canonical_source, str):
+        value = canonical_source.strip()
+        if value.lower() in AMBIGUOUS_CANONICAL_SOURCES:
+            return False
+        candidates = {claim_class}
+        if claim_id:
+            candidates.add(claim_id)
+        if claim_path:
+            candidates.add(claim_path)
+            if claim_repo:
+                candidates.add(f"{claim_repo}:{claim_path}")
+                candidates.add(f"{claim_repo}/{claim_path}")
+        if claim_route:
+            candidates.add(claim_route)
+        return value in candidates
+
+    return False
+
+
 def plan_auto_fixes(
     findings: dict[str, dict[str, Any]] | Iterable[dict[str, Any]],
     authority_rules: dict[str, Any],
@@ -3089,7 +3147,6 @@ def plan_auto_fixes(
     skipped_open_pr: list[dict[str, Any]] = []
 
     categories = authority_rules.get("categories", {})
-    ambiguous_canonical_values = {"", "human-review", "ambiguous", "unresolved", "none", "unknown"}
 
     for finding in sorted(finding_list, key=lambda item: str(item.get("finding_id", ""))):
         if finding.get("status") != "active":
@@ -3129,17 +3186,18 @@ def plan_auto_fixes(
         best_rank = min(rank for rank, _ in ranked_claims)
         authoritative_claims = [claim for rank, claim in ranked_claims if rank == best_rank]
         non_authoritative_claims = [claim for rank, claim in ranked_claims if rank > best_rank]
-        canonical_source = str(finding.get("canonical_source") or "").strip()
+        raw_canonical_source = finding.get("canonical_source")
+        matching_authoritative_claims = [
+            claim for claim in authoritative_claims
+            if claim.get("source_class") in AUTO_FIX_AUTHORITY_CLASSES
+            and source_visibility(claim.get("source", {})) == "public"
+            and canonical_source_matches_claim(raw_canonical_source, claim)
+        ]
 
         has_public_authority = (
             bool(non_authoritative_claims)
-            and canonical_source.lower() not in ambiguous_canonical_values
+            and bool(matching_authoritative_claims)
             and not (len(authoritative_claims) > 1 and category_rule.get("authority_tie") == "human-review")
-            and any(
-                claim.get("source_class") in AUTO_FIX_AUTHORITY_CLASSES
-                and source_visibility(claim.get("source", {})) == "public"
-                for claim in authoritative_claims
-            )
         )
         if not has_public_authority:
             skipped_ineligible.append({"finding_id": finding_id, "reason": "no_clear_public_authority"})
@@ -3207,14 +3265,17 @@ def plan_auto_fixes(
             "confidence": finding.get("confidence", ""),
             "lifecycle": effective_lifecycle,
             "verdict": finding.get("verdict", ""),
-            "canonical_source": canonical_source,
+            "canonical_source": (
+                raw_canonical_source.strip()
+                if isinstance(raw_canonical_source, str)
+                else copy.deepcopy(raw_canonical_source)
+            ),
             "authority_reason": finding.get("authority_reason", ""),
             "suggested_resolution": finding.get("suggested_resolution", ""),
             "target_files": target_files,
             "authoritative_source_classes": sorted({
                 str(claim.get("source_class", ""))
-                for claim in authoritative_claims
-                if claim.get("source_class") in AUTO_FIX_AUTHORITY_CLASSES
+                for claim in matching_authoritative_claims
             }),
         }
         eligible.append((sort_key, plan_entry))
@@ -3356,6 +3417,7 @@ def render_notification(
         fix_status = "opened"
     if fix_pr_url:
         slack_link(fix_pr_url, "Draft fix PR")
+    fix_failed = fix_status == "failed" or (fix_status != "opened" and failed_validation_count > 0)
 
     changes = artifact.get("lifecycle_changes", [])
     actionable = [
@@ -3375,7 +3437,7 @@ def render_notification(
         actionable = []
     elif coverage == "partial":
         actionable = [item for item in actionable if item.get("lifecycle") != "resolved"]
-    should_post = blocked or bool(actionable) or fix_status in {"opened", "failed"}
+    should_post = blocked or bool(actionable) or fix_status == "opened" or fix_failed
     summary = artifact.get("summary", {})
     context = artifact.get("report_context", {})
     titles = sorted(
@@ -3465,16 +3527,77 @@ def render_notification(
             lines.append(fix_line)
             for title in fixed_titles[:3]:
                 lines.append(f"• {slack_text(title, 160)}")
-        elif fix_status == "failed":
-            error_suffix = f" ({slack_text(fix_error, 160)})" if fix_error else ""
-            lines.append(
-                f"*Auto-fix:* Draft fix PR creation failed{error_suffix}; saved audit state was preserved."
+        elif fix_failed:
+            if failed_validation_count > 0 and fix_error:
+                fix_word = "fix" if failed_validation_count == 1 else "fixes"
+                lines.append(
+                    f"*Auto-fix:* Draft fix PR creation failed ({slack_text(fix_error, 160)}; "
+                    f"{failed_validation_count} {fix_word} failed validation); saved audit state was preserved."
+                )
+            elif failed_validation_count > 0:
+                fix_word = "fix" if failed_validation_count == 1 else "fixes"
+                lines.append(
+                    f"*Auto-fix:* {failed_validation_count} selected {fix_word} failed validation; "
+                    "no draft fix PR was opened and saved audit state was preserved."
+                )
+            else:
+                error_suffix = f" ({slack_text(fix_error, 160)})" if fix_error else ""
+                lines.append(
+                    f"*Auto-fix:* Draft fix PR creation failed{error_suffix}; saved audit state was preserved."
+                )
+        active_human_review = sorted(
+            [
+                item for item in (artifact.get("active_findings") or [])
+                if item.get("status", "active") == "active"
+                and is_human_review_finding(item)
+                and item.get("finding_id") not in fixed_finding_ids
+            ],
+            key=lambda item: (
+                {"high": 0, "medium": 1, "low": 2}.get(str(item.get("severity", "")), 3),
+                str(item.get("title", "")),
+                str(item.get("finding_id", "")),
+            ),
+        )
+        if active_human_review and (fix_status == "opened" or fix_failed):
+            hr_count = len(active_human_review)
+            hr_word = "finding" if hr_count == 1 else "findings"
+            carried_count = sum(
+                1 for item in active_human_review
+                if coverage == "partial" or item.get("carried_forward_due_to_incomplete_run")
             )
+            if carried_count == hr_count:
+                lines.append(
+                    f"*Remaining human-review findings:* {hr_count} active {hr_word} "
+                    "in saved history (carried forward; not rechecked in this run)."
+                )
+            elif carried_count > 0:
+                lines.append(
+                    f"*Remaining human-review findings:* {hr_count} active {hr_word} "
+                    f"({carried_count} carried forward in saved history; not rechecked in this run)."
+                )
+            else:
+                lines.append(
+                    f"*Remaining human-review findings:* {hr_count} active {hr_word} requiring manual policy review."
+                )
+            for item in active_human_review[:3]:
+                cat = slack_text(str(item.get("category") or item.get("topic") or "policy"))
+                sev = slack_text(str(item.get("severity", "unknown")))
+                title = slack_text(str(item.get("title", "Untitled finding")), 140)
+                carried_tag = (
+                    " · saved history, not rechecked"
+                    if (coverage == "partial" or item.get("carried_forward_due_to_incomplete_run"))
+                    else ""
+                )
+                lines.append(f"• {sev} severity · {cat}{carried_tag}: {title}")
+            if hr_count > 3:
+                extra = hr_count - 3
+                extra_word = "finding is" if extra == 1 else "findings are"
+                lines.append(f"{extra} more human-review {extra_word} in saved history.")
         if any(item.get("lifecycle") != "resolved" for item in actionable):
             lines.append("*Next action:* Review the changes above.")
         elif fix_status == "opened" and fix_pr_url:
             lines.append("*Next action:* Review the draft fix PR above.")
-        elif fix_status == "failed":
+        elif fix_failed:
             lines.append("*Next action:* Inspect the run details for the auto-fix failure; saved audit state was preserved.")
         else:
             lines.append("*Next action:* No edits requested for these resolved findings.")
@@ -3506,7 +3629,7 @@ def render_notification(
             else "draft fix PR opened"
             if fix_status == "opened"
             else "auto-fix failed"
-            if fix_status == "failed"
+            if fix_failed
             else "no actionable lifecycle changes"
         ),
         "message": "\n".join(lines) if should_post else None,

@@ -484,12 +484,21 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py plan-
      `.agents/references/compliance-claims-policy.md`. Never edit `/workspace/warp` or
      `/workspace/warp-server`. Never include private repository paths, symbols, hashes, or
      paraphrases in commits, PR bodies, or Slack messages.
-   - Run docs validation checks on the edited files (`python3 .agents/skills/style_lint/style_lint.py --changed`,
-     `python3 .agents/skills/validate_ui_refs/validate_ui_refs.py --changed` if UI refs were
-     touched, and `git diff --check`). If validation fails for a specific finding's edit,
-     revert that finding's edit and increment `failed_validation_count` rather than pushing
-     broken docs. If no valid edits remain, remove the temporary worktree, record
-     `status: "none"`, and skip PR creation.
+   - Run all applicable docs validation checks on the edited files:
+     - `python3 .agents/skills/style_lint/style_lint.py --changed`
+     - `python3 .agents/skills/validate_ui_refs/validate_ui_refs.py --changed` when UI
+       paths or Command Palette names were touched
+     - `python3 .agents/skills/check_for_broken_links/check_links.py --internal-only`
+       when links or headings changed
+     - `npm run build` whenever any `.mdx` file was edited
+     - `git diff --check`
+     If validation fails for a specific finding's edit, revert that finding's edit,
+     increment `failed_validation_count`, and rerun all applicable validation checks on
+     the remaining edits before committing or pushing. If no valid edits remain after
+     dropping failed edits, remove the temporary worktree, write
+     `/tmp/docs-consistency-fix-summary.json` with `status: "failed"`,
+     `failed_validation_count`, and a public-safe `error` (never `"none"`), and skip PR
+     creation so step 9 reports the validation failure.
    - Commit only the edited `src/content/docs/` files (never state, logs, or `/tmp`
      artifacts) and push `branch_name`.
    - Build a PR body that lists every fixed `finding_id` (for deterministic deduplication
