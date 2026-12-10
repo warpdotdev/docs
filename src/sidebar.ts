@@ -468,6 +468,11 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							items: [
 								{ slug: 'factories/factory-as-code', label: 'Overview' },
 								{ slug: 'factories/link-existing-definition', label: 'Create from an existing definition' },
+								{
+									label: 'Open Factory Spec',
+									link: 'https://github.com/warpdotdev/open-factory-spec',
+									attrs: { target: '_blank', rel: 'noopener noreferrer' },
+								},
 							],
 						},
 						{ slug: 'factories/permissions', label: 'Permissions' },
