@@ -74,6 +74,8 @@ CASES = [
      "Factory.ai, an unrelated company"),
     ("Warp's format implements the Open Factory Spec.", False,
      "Open Factory Spec is the open specification name"),
+    ("The Open Factory Spec defines the Factory format.", True,
+     "Open Factory Spec does not exempt another bare Factory on the same line"),
     # --- non-prose ---
     ("Fetch `/api/v1/Factory/source` for the definition.", False, "inline code"),
     ('<img alt="Factory settings page" src="x.png" />', False, "HTML attribute"),

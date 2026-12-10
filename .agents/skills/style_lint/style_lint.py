@@ -1601,7 +1601,6 @@ FACTORY_ALLOWED_PHRASES = (
     "Factory branch",                 # verbatim benchmark dialog field label (setup-branch-picker.tsx)
     "Factory folder",                 # verbatim link-definition field label (link-existing-definition-form.tsx)
     "Factory's CLI coding agent",     # Factory.ai, the company behind Droid
-    "Open Factory Spec",              # MIT-licensed open specification (warpdotdev/open-factory-spec)
 )
 FACTORY_BARE = re.compile(r"\bFactory\b")
 # Markup that can sit between the start of a sentence (or table cell) and the
@@ -1678,6 +1677,8 @@ def check_factory_proper_noun(lines: List[str], filepath: str) -> List[Issue]:
                 continue
             nxt = re.match(r"\s+(\w+)", after)
             if nxt and nxt.group(1) in FACTORY_ALLOWED_NEXT_WORDS:
+                continue
+            if re.search(r"\bOpen\s+$", before) and re.match(r"\s+Spec\b", after):
                 continue
             if preceded_by_warp:
                 message = (
