@@ -3297,7 +3297,7 @@ paths:
         This returns zero or one trial, with `matched_attempt_number` identifying
         the matching attempt. Judge runs and spawned descendant runs do not match.
         This lookup accepts `include` and an omitted `limit` or `limit=1`, but
-        no cursor or other filters. Filtering by scorer is not supported.
+        no cursor or other filters.
       tags:
         - factory-benchmarks
       security:
@@ -3325,6 +3325,24 @@ paths:
             type: array
             items:
               $ref: '#/components/schemas/BenchmarkTrialState'
+        - name: scorer_result
+          in: query
+          description: |
+            Select trials by scorer result, written as `<scorer_uid>:pass`,
+            `<scorer_uid>:fail`, `<scorer_uid>:unscored`, `any:pass`,
+            `any:fail`, or `any:unscored`. Scorer UIDs are listed in the run's
+            `details.scorers`. `any` selects a trial where at least one scorer
+            has the verdict. `unscored` matches trials whose scoring finished
+            without a counted score. Only succeeded trials match. Repeated
+            values for one named scorer or `any` match any of those results;
+            named scorer selectors and `any` must all match. A scorer UID that
+            is not one of the run's scorers is invalid.
+          style: form
+          explode: true
+          schema:
+            type: array
+            items:
+              type: string
         - name: agent_run_id
           in: query
           schema:
@@ -6489,12 +6507,14 @@ paths:
         in the selected team and its workspace. Each outcome is a separate
         event. Results are ordered by occurred_at, newest first.
 
-        All query parameters are optional. Only factory_uid can be repeated.
-        Filters are combined with AND. A request without filters includes events
+        All query parameters are optional. Repeat factory_uid, automation_id,
+        event_type, or app_filter to match any selected value in that category.
+        Categories are combined with AND. A request without filters includes events
         with no recorded item. The maximum time window is 31 days.
 
         For example, to find runs started by GitHub activity on pull request 12:
-        `?event_type=new_run&provider=github&item_type=pull_request&container_id=123&item_ref=12`.
+        use `event_type=new_run` and an `app_filter` JSON object
+        `{"provider":"github","container_ids":["123"],"items":[{"type":"pull_request","refs":["12"]}]}`.
       security:
         - bearerAuth: []
       parameters:
@@ -6512,10 +6532,15 @@ paths:
               minLength: 1
         - name: automation_id
           in: query
-          description: Match the automation ID exactly.
+          description: Match any listed automation ID (at most 100 nonblank values).
+          style: form
+          explode: true
           schema:
-            type: string
-            format: uuid
+            type: array
+            maxItems: 100
+            items:
+              type: string
+              format: uuid
         - name: start_date
           in: query
           description: 'Inclusive lower bound on occurred_at, in RFC3339 with a time zone. Defaults to seven days before end_date.'
@@ -6530,38 +6555,34 @@ paths:
             format: date-time
         - name: event_type
           in: query
-          description: Select a delivery event type. Omit to list all supported types.
+          description: Match any selected delivery event type. Omit to list all supported types.
+          style: form
+          explode: true
           schema:
-            $ref: '#/components/schemas/WebhookDeliveryEventType'
-        - name: provider
-          in: query
-          description: Select one webhook provider.
-          schema:
-            $ref: '#/components/schemas/WebhookDeliveryProvider'
-        - name: item_type
-          in: query
-          description: |
-            Kind of primary item. Omit provider to match this type across providers.
-            GitHub supports pull_request, issue, and commit; GitLab supports merge_request
-            and commit; Azure DevOps supports pull_request and work_item. Linear and Jira
-            support issue. Slack and Teams support thread. Custom webhooks have no item type.
-          schema:
-            $ref: '#/components/schemas/WebhookDeliveryItemType'
-        - name: item_ref
+            type: array
+            maxItems: 100
+            items:
+              $ref: '#/components/schemas/WebhookDeliveryEventType'
+        - name: app_filter
           in: query
           description: |
-            Requires both provider and item_type. For a GitHub issue or pull request,
-            use its number (for example, `12`) and set container_id to the repository ID.
-            For a Linear or Jira issue, use its key (for example, `ENG-123`).
-            No other provider or item type supports item_ref. For GitLab, filter by
-            project ID using container_id; for Azure DevOps, use the repository ID.
+            Repeat with URL-encoded JSON App objects to match any App group.
+            Each object has provider, optional container_ids, and optional items
+            containing type and refs. Containers match with OR, items match with
+            OR, and references match with OR within their item type. Containers
+            and items combine with AND within the App. Empty lists are unrestricted.
+            One object per provider and one item per type. Each value list allows
+            at most 100 nonblank values; total decoded JSON must not exceed 16 KiB.
+            Unknown fields and unsupported provider/type/reference combinations
+            are rejected.
+          style: form
+          explode: true
           schema:
-            type: string
-        - name: container_id
-          in: query
-          description: 'Match the recorded container.id exactly. Requires provider. This is a repository ID for GitHub or Azure DevOps, a project ID for GitLab or Jira, a team ID for Linear, a channel ID for Slack or Teams, or a webhook ID for a custom webhook.'
-          schema:
-            type: string
+            type: array
+            maxItems: 8
+            items:
+              type: string
+              description: JSON-encoded WebhookDeliveryAppFilter.
         - name: limit
           in: query
           description: Maximum events per page.
@@ -10708,7 +10729,13 @@ components:
       properties:
         computer_use_model:
           type: string
-          description: Optional computer-use model override for the entire trial tree. Omitted or empty preserves agent defaults without enabling computer use or changing harnesses.
+          deprecated: true
+          description: |
+            Deprecated. Configure the computer-use model in the Factory definition
+            instead, using factory_branch to test a different definition.
+            This override remains supported for compatibility and applies to the
+            entire trial tree. Omitted or empty preserves agent defaults without
+            enabling computer use or changing harnesses.
         display_name:
           $ref: '#/components/schemas/BenchmarkOptionalName'
         harness:
@@ -12605,6 +12632,13 @@ components:
     FactorySelfImprovementConfig:
       type: object
       properties:
+        harness:
+          allOf:
+            - $ref: '#/components/schemas/Harness'
+          description: 'Independent self-improvement harness. Absent uses Warp''s built-in harness, never the worker default.'
+        harness_auth_secrets:
+          allOf:
+            - $ref: '#/components/schemas/HarnessAuthSecrets'
         default_runner_uid:
           type: string
         secrets:
@@ -15963,15 +15997,6 @@ components:
         - slack
         - teams
         - webhook
-    WebhookDeliveryItemType:
-      type: string
-      enum:
-        - pull_request
-        - issue
-        - merge_request
-        - work_item
-        - commit
-        - thread
     WebhookDeliveryEventType:
       type: string
       enum:
