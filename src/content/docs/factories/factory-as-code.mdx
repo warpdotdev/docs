@@ -76,24 +76,6 @@ webhooks/
 
 See the [example factory definition](#example-factory-definition) or examples such as [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) and [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart) for copyable `workers/` setups.
 
-### Resource portability
-
-Warp `v1alpha1` files can include extra fields (such as `alias` and `credentialStrategy`) that Open Factory Spec (OFS) `v0.1` rejects, so validate definitions against the destination schema before moving them.
-
-| Resource | Scope | Open Factory Spec guide |
-| --- | --- | --- |
-| `factory.yaml` (including `blueprint`) | Resource kind defined by OFS | [`factory.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/factory.md), [`blueprints.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/blueprints.md) |
-| `workers/` | Resource kind defined by OFS | [`workers.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/workers.md) |
-| `automations/` | Resource kind defined by OFS | [`automations.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/automations.md) |
-| `runners/` | Resource kind defined by OFS | [`runners.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/runners.md) |
-| `webhooks/` | Resource kind defined by OFS | [`webhooks.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/webhooks.md) |
-| `scorers/` | Resource kind defined by OFS | [`scorers.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/scorers.md) |
-| `benchmarks/` | Resource kind defined by OFS | [`benchmarks.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/benchmarks.md) |
-| `skills/` | Resource kind defined by OFS | [`skills.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/skills.md) |
-| `routers/` | Warp-specific | — |
-| `self-improvement/` | Warp-specific | — |
-| `agents/` | Legacy Warp layout | — |
-
 ### Worker and agent field names
 
 The schema accepts worker-named fields and their legacy agent-named aliases. Existing factories can keep their `agents/` layout and agent-named fields. Each definition uses one directory root (`workers/` or `agents/`). For each field alias pair, use either the worker or agent form in a configuration object, not both.
@@ -178,12 +160,12 @@ name: payments-factory
 
 This YAML-extension configuration doesn't validate Markdown frontmatter. Use one of the [definition validators](#validate-a-definition) for Markdown files.
 
-These `v1alpha1` schemas validate definitions for Warp Factories, including Warp-specific resources such as `routers/` and `self-improvement/`. For the open specification's `v0.1` schemas, see the [Open Factory Spec schemas](https://github.com/warpdotdev/open-factory-spec/tree/main/schemas).
+For the open specification's JSON Schemas, see [Open Factory Spec schemas](https://github.com/warpdotdev/open-factory-spec/tree/main/schemas).
 
 ## `factory.yaml`
 
 **Required resource.**
-The root document names the factory, scopes it to repositories, and sets execution defaults. For the vendor-neutral specification of `factory.yaml`, see the [Open Factory Spec `factory.yaml` guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/factory.md) and [full specification](https://github.com/warpdotdev/open-factory-spec/blob/main/SPEC.md) (keep `schemaVersion: v1alpha1` for Warp Factories; OFS `v0.1` uses `"0.1"`).
+The root document names the factory, scopes it to repositories, and sets execution defaults. See the [Open Factory Spec `factory.yaml` guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/factory.md) and [full specification](https://github.com/warpdotdev/open-factory-spec/blob/main/SPEC.md).
 
 ```yaml title="factory.yaml"
 schemaVersion: v1alpha1
