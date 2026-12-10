@@ -78,16 +78,18 @@ See the [example factory definition](#example-factory-definition) or examples su
 
 ### Resource portability
 
+Warp Factories implements the resource kinds defined by the Open Factory Spec (OFS), plus Warp-specific and legacy resources. Warp `v1alpha1` files can include additional fields and semantics (such as `alias` and `credentialStrategy`) that OFS `v0.1` rejects, so they aren't directly interchangeable with OFS `v0.1`. Validate definitions against the destination schema before moving them.
+
 | Resource | Scope | Open Factory Spec guide |
 | --- | --- | --- |
-| `factory.yaml` (including `blueprint`) | Portable (Open Factory Spec) | [`factory.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/factory.md), [`blueprints.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/blueprints.md) |
-| `workers/` | Portable (Open Factory Spec) | [`workers.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/workers.md) |
-| `automations/` | Portable (Open Factory Spec) | [`automations.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/automations.md) |
-| `runners/` | Portable (Open Factory Spec) | [`runners.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/runners.md) |
-| `webhooks/` | Portable (Open Factory Spec) | [`webhooks.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/webhooks.md) |
-| `scorers/` | Portable (Open Factory Spec) | [`scorers.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/scorers.md) |
-| `benchmarks/` | Portable (Open Factory Spec) | [`benchmarks.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/benchmarks.md) |
-| `skills/` | Portable (Open Factory Spec) | [`skills.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/skills.md) |
+| `factory.yaml` (including `blueprint`) | Resource kind defined by OFS | [`factory.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/factory.md), [`blueprints.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/blueprints.md) |
+| `workers/` | Resource kind defined by OFS | [`workers.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/workers.md) |
+| `automations/` | Resource kind defined by OFS | [`automations.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/automations.md) |
+| `runners/` | Resource kind defined by OFS | [`runners.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/runners.md) |
+| `webhooks/` | Resource kind defined by OFS | [`webhooks.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/webhooks.md) |
+| `scorers/` | Resource kind defined by OFS | [`scorers.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/scorers.md) |
+| `benchmarks/` | Resource kind defined by OFS | [`benchmarks.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/benchmarks.md) |
+| `skills/` | Resource kind defined by OFS | [`skills.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/skills.md) |
 | `routers/` | Warp-specific | — |
 | `self-improvement/` | Warp-specific | — |
 | `agents/` | Legacy Warp layout | — |
@@ -176,7 +178,7 @@ name: payments-factory
 
 This YAML-extension configuration doesn't validate Markdown frontmatter. Use one of the [definition validators](#validate-a-definition) for Markdown files.
 
-These `v1alpha1` schemas validate definitions for Warp Factories, including Warp-specific resources such as `routers/` and `self-improvement/`. For the portable `v0.1` schemas defined by the open specification (which use `schemaVersion: "0.1"`), see the [Open Factory Spec schemas](https://github.com/warpdotdev/open-factory-spec/tree/main/schemas). Keep `schemaVersion: v1alpha1` in definitions validated and run by Warp Factories.
+These `v1alpha1` schemas validate definitions for Warp Factories, including Warp-specific resources such as `routers/` and `self-improvement/`. For the open specification's `v0.1` schemas, see the [Open Factory Spec schemas](https://github.com/warpdotdev/open-factory-spec/tree/main/schemas); see the [`factory.yaml` note](#factoryyaml) below for `schemaVersion` requirements.
 
 ## `factory.yaml`
 
