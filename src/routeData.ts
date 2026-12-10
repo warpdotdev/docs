@@ -18,6 +18,28 @@ export const onRequest = defineRouteMiddleware((context) => {
 	const route = context.locals.starlightRoute;
 	const head = route.head;
 
+	// A cross-topic shortcut can receive Starlight's first match before the
+	// topic plugin filters it out. Select the page in its visible sidebar.
+	type Entry = (typeof route.sidebar)[number];
+	type Link = Extract<Entry, { type: 'link' }>;
+	const flatten = (entries: Entry[]): Link[] =>
+		entries.flatMap((entry) => entry.type === 'group' ? flatten(entry.entries) : [entry]);
+	const links = flatten(route.sidebar);
+	if (!links.some((entry) => entry.isCurrent)) {
+		const index = links.findIndex((entry) => entry.href === context.url.pathname);
+		if (index >= 0) {
+			links[index].isCurrent = true;
+			if (config.pagination) {
+				if (route.entry.data.prev === undefined || route.entry.data.prev === true) {
+					route.pagination.prev = links[index - 1];
+				}
+				if (route.entry.data.next === undefined || route.entry.data.next === true) {
+					route.pagination.next = links[index + 1];
+				}
+			}
+		}
+	}
+
 	head.push({
 		tag: 'link',
 		attrs: {

@@ -13,7 +13,7 @@
 				"Enterprise",
 				"shared"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-factories-plans"
+			"detailOwner": "/support-and-community/plans-and-billing/factory-billing/#plans-and-funding"
 		},
 		{
 			"question": "Does my Warp Agent subscription fund factory runs?",
@@ -25,19 +25,19 @@
 				"personal allowance",
 				"shared"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs"
+			"detailOwner": "/support-and-community/plans-and-billing/factory-billing/#funding-factory-runs"
 		},
 		{
 			"question": "Where do I manage billing for Warp Factories?",
 			"originalId": "where-do-i-manage-billing-for-warp-factories",
 			"disposition": "task-guide",
-			"destination": "/support-and-community/plans-and-billing/managing-billing/#warp-factories-billing-portal",
+			"destination": "/support-and-community/plans-and-billing/factory-billing/#opening-the-admin-panel",
 			"requiredTerms": [
 				"team",
 				"admin",
 				"Open billing"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/managing-billing/#warp-factories-billing-portal"
+			"detailOwner": "/support-and-community/plans-and-billing/factory-billing/#opening-the-admin-panel"
 		},
 		{
 			"question": "How can I upgrade and subscribe to a Warp plan?",
@@ -67,14 +67,14 @@
 			"question": "How can I subscribe to a Warp Enterprise plan?",
 			"originalId": "how-can-i-subscribe-to-a-warp-enterprise-plan",
 			"disposition": "task-guide",
-			"destination": "/support-and-community/plans-and-billing/managing-billing/#enterprise-billing",
+			"destination": "/support-and-community/plans-and-billing/enterprise-billing/#managing-billing",
 			"requiredTerms": [
 				"sales",
 				"subscription",
 				"existing",
 				"account manager"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/managing-billing/#enterprise-billing"
+			"detailOwner": "/support-and-community/plans-and-billing/enterprise-billing/#managing-billing"
 		},
 		{
 			"question": "What counts as a team member and how does billing work for members?",
@@ -123,7 +123,7 @@
 				"not separately",
 				"device"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/credits/#tracking-usage"
+			"detailOwner": "/support-and-community/plans-and-billing/usage-and-billing/#tracking-usage"
 		},
 		{
 			"question": "How do I manage my billing?",
@@ -134,7 +134,7 @@
 				"owner or admin",
 				"Non-admin",
 				"Manage billing",
-				"Open billing"
+				"browser-only"
 			],
 			"detailOwner": "/support-and-community/plans-and-billing/managing-billing/#opening-the-billing-portal"
 		},
@@ -214,7 +214,7 @@
 				"does not change",
 				"contracts"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/credits/#dollar-usage-and-credits"
+			"detailOwner": "/support-and-community/plans-and-billing/usage-and-billing/#dollar-usage-and-credits"
 		},
 		{
 			"question": "What counts as an AI token?",
@@ -226,7 +226,7 @@
 				"different prices",
 				"separate"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/credits/#how-inference-cost-is-calculated"
+			"detailOwner": "/support-and-community/plans-and-billing/usage-and-billing/#how-inference-cost-is-calculated"
 		},
 		{
 			"question": "How often do my credits reset?",
@@ -263,7 +263,7 @@
 				"not another",
 				"local-run"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/credits/#platform-usage"
+			"detailOwner": "/support-and-community/plans-and-billing/usage-and-billing/#platform-usage"
 		},
 		{
 			"question": "What if I need more AI usage than my plan includes?",

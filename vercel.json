@@ -64,6 +64,36 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/support-and-community/plans-and-billing/credits(/?)",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/plans-and-billing/credits.md",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/factories/managing-plans-and-billing(/?)",
+      "destination": "/support-and-community/plans-and-billing/factory-billing/",
+      "statusCode": 308
+    },
+    {
+      "source": "/factories/managing-plans-and-billing.md",
+      "destination": "/support-and-community/plans-and-billing/factory-billing.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/enterprise/support-and-resources/billing(/?)",
+      "destination": "/support-and-community/plans-and-billing/enterprise-billing/",
+      "statusCode": 308
+    },
+    {
+      "source": "/enterprise/support-and-resources/billing.md",
+      "destination": "/support-and-community/plans-and-billing/enterprise-billing.md",
+      "statusCode": 308
+    },
+    {
       "source": "/factories/infrastructure-and-security(/?)",
       "destination": "/factories/security/",
       "statusCode": 308
@@ -3725,7 +3755,7 @@
     },
     {
       "source": "/support-and-community/plans-pricing-and-billing/ai-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/credits/",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/",
       "statusCode": 308
     },
     {
@@ -3860,17 +3890,17 @@
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/ai-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/credits/",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/ai-requests(/?)",
-      "destination": "/support-and-community/plans-and-billing/credits/",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/ai-requests#how-are-warp-ai-requests-calculated",
-      "destination": "/support-and-community/plans-and-billing/credits/",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/",
       "statusCode": 308
     },
     {
@@ -3995,7 +4025,7 @@
     },
     {
       "source": "/support-and-community/support-and-community/plans-and-billing/ai-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/credits/",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/",
       "statusCode": 308
     },
     {
@@ -4010,7 +4040,7 @@
     },
     {
       "source": "/support-and-community/support-and-community/plans-pricing-and-billing/ai-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/credits/",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/",
       "statusCode": 308
     },
     {

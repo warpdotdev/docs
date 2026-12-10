@@ -604,7 +604,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					label: 'Plans & support',
 					items: [
 						{ slug: 'factories/teams-and-admin-controls', label: 'Teams' },
-						{ label: 'Plans and billing', link: '/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-factories-plans' },
+						{ label: 'Plans and billing', link: '/support-and-community/plans-and-billing/factory-billing/' },
 						{ slug: 'platform/transitioning-from-oz', label: 'Transitioning from Oz' },
 						{ slug: 'factories/troubleshooting', label: 'Troubleshooting' },
 					],
@@ -828,7 +828,15 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 				{
 					label: 'Plans & billing',
 					items: [
-						'support-and-community/plans-and-billing/credits',
+						{
+							label: 'Usage and billing',
+							collapsed: true,
+							items: [
+								{ slug: 'support-and-community/plans-and-billing/usage-and-billing', label: 'Overview' },
+								{ slug: 'support-and-community/plans-and-billing/factory-billing', label: 'Factory billing' },
+								{ slug: 'support-and-community/plans-and-billing/enterprise-billing', label: 'Enterprise billing' },
+							],
+						},
 						{ slug: 'support-and-community/plans-and-billing/plans-pricing-refunds', label: 'Plans and funding' },
 						{ slug: 'support-and-community/plans-and-billing/add-on-credits', label: 'Purchases and spending' },
 						{ slug: 'support-and-community/plans-and-billing/managing-billing', label: 'Managing billing' },
@@ -905,7 +913,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 				{
 					label: 'Support & resources',
 					items: [
-						{ label: 'Billing', link: '/support-and-community/plans-and-billing/managing-billing/#enterprise-billing' },
+						{ label: 'Billing', link: '/support-and-community/plans-and-billing/enterprise-billing/' },
 						{ slug: 'enterprise/support-and-resources/troubleshooting-login', label: 'Troubleshooting login' },
 						{ slug: 'enterprise/support-and-resources/feedback-and-feature-requests', label: 'Feedback and feature requests' },
 						{ slug: 'enterprise/getting-started/faq', label: 'FAQ' },

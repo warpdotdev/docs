@@ -2,18 +2,14 @@
 title: Plans and funding
 topic: support
 description: >-
-  Choose Warp Agent or Warp Factories plans, check allowances and resets, and identify which personal, team, or Enterprise balance funds a run.
+  Compare Warp Agent plans, check shared allowance rules and existing balances, and identify which account funds standalone runs.
 ---
 import { VARS } from '@data/vars';
-import { Tabs, TabItem } from '@astrojs/starlight/components';
 import BillingNavigation from '@components/BillingNavigation.astro';
 
-Warp Agent plans and Warp Factories plans are separate. Choose the family for your work, then check which balance can fund it. For charge calculations rather than funding rules, see [Usage and billing](/support-and-community/plans-and-billing/credits/).
+Warp Agent plans and Warp Factories plans are separate. Choose the family for your work, then check which balance can fund it. For charge calculations rather than funding rules, see [Usage and billing](/support-and-community/plans-and-billing/usage-and-billing/).
 
 ## Plans and allowances
-
-<Tabs syncKey="billing-product">
-<TabItem label="Warp Agent">
 
 ### Warp Agent plans
 
@@ -41,31 +37,11 @@ All members on one Warp Agent team subscription have the same plan. Sharing an e
 
 ### Existing Warp plans
 
-Existing Build, Max, and Business subscriptions can have different per-seat allowances from new subscriptions. Use the amount shown in [Billing and usage](/support-and-community/plans-and-billing/credits/#checking-your-balance), not the current price card, for your account's allowance.
-
-</TabItem>
-<TabItem label="Warp Factories">
+Existing Build, Max, and Business subscriptions can have different per-seat allowances from new subscriptions. Use the amount shown in [Billing and usage](/support-and-community/plans-and-billing/usage-and-billing/#checking-your-balance), not the current price card, for your account's allowance.
 
 ### Warp Factories plans
 
-* **Start** - Usage-based factory work with Warp-hosted definitions and the Warp Agent harness, without a subscription or shared monthly allowance.
-* **Scale** - A team subscription with shared monthly usage, a definition repository you own, third-party harnesses, multi-admin controls, SAML SSO, and team-managed inference.
-* **Enterprise** - Custom usage terms, advanced administration, or customer-hosted execution.
-
-See [Warp Factories pricing](https://www.warp.dev/pricing) for current prices, allowances, seats, and features. A factory-definition repository in your account does not move execution or run data to your infrastructure. Enterprise teams configure [self-hosted workers](/factories/self-hosting/) and [agent data storage](/factories/self-hosting/data-storage/) separately.
-
-### Funding factory runs
-
-Factory runs, including automations, use shared team or workspace funding. A member's included personal allowance cannot fund them.
-
-Scale's shared monthly allowance covers eligible Warp-provided inference, Warp-hosted compute, and platform usage. After it runs out, runs draw from eligible shared purchased usage. Start uses purchased usage without a subscription. If no usable balance or contracted pay-as-you-go funding remains, runs can be blocked with an [insufficient usage error](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/).
-
-Your provider bills customer-supplied inference separately. Applicable [compute and platform charges](/support-and-community/plans-and-billing/credits/#what-youre-charged-for) remain. Consumer AI subscriptions do not fund factory workers; see [factory inference](/support-and-community/plans-and-billing/credits/#factory-inference).
-
-To review the balance, follow [Checking your balance](/support-and-community/plans-and-billing/credits/#checking-your-balance). [Add usage](/support-and-community/plans-and-billing/add-on-credits/#buying-usage) only if the available balance cannot cover the work. For upgrades, follow [Upgrading your factory plan](/support-and-community/plans-and-billing/managing-billing/#upgrading-your-factory-plan).
-
-</TabItem>
-</Tabs>
+For plan selection, shared funding, and upgrades, see [factory plans and funding](/support-and-community/plans-and-billing/factory-billing/). A Warp Agent subscription's included personal allowance does not fund factory runs.
 
 ## Included and purchased usage
 
@@ -87,9 +63,7 @@ If no usable balance remains, follow the [insufficient usage recovery steps](/fa
 
 ## Enterprise funding
 
-Your contract sets allowance sizes, rates, allocation rules, and any pay-as-you-go funding. Local and cloud usage draw from the shared Enterprise pool according to those terms. Agent API key runs use shared team usage; user-created schedules act as their creator by default or use shared funding when configured to run as a cloud agent.
-
-Credit-billed contracts retain their agreed pools, rates, and terms. A dollar amount in a usage report does not change them. Contact your account manager for contract questions or see [Enterprise spending controls](/support-and-community/plans-and-billing/add-on-credits/#enterprise-spending-controls) for consumption limits.
+Contracted allowances, shared pools, and credit-billed terms are covered in [Enterprise billing](/support-and-community/plans-and-billing/enterprise-billing/#usage-under-your-contract).
 
 ## Existing teams and balances
 
@@ -120,10 +94,12 @@ Warp does not currently offer student or non-profit discounts or program credits
 <span id="warp-terminal" />
 <span id="add-on-credits-refund-policy" />
 
+<span id="funding-factory-runs" />
+
 <BillingNavigation page="support-and-community/plans-and-billing/plans-pricing-refunds" />
 
 ## Related pages
 
-* [Usage and billing](/support-and-community/plans-and-billing/credits/) - Understand charges and inspect usage
+* [Usage and billing](/support-and-community/plans-and-billing/usage-and-billing/) - Understand charges and inspect usage
 * [Purchasing usage and controlling spending](/support-and-community/plans-and-billing/add-on-credits/) - Add usage and configure purchase or consumption limits
 * [Managing billing](/support-and-community/plans-and-billing/managing-billing/) - Manage invoices, payment details, subscriptions, and refunds

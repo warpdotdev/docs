@@ -1,92 +1,27 @@
 {
 	"support-and-community/plans-and-billing/index": {
-		"defaultHref": "/support-and-community/plans-and-billing/credits/",
+		"defaultHref": "/support-and-community/plans-and-billing/usage-and-billing/",
 		"anchors": {},
 		"sourceAnchors": [
 			"related-pages"
 		]
 	},
-	"support-and-community/plans-and-billing/credits": {
-		"defaultHref": null,
-		"anchors": {
-			"included-and-purchased-usage": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage",
-			"warp-agent-plans": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
-			"warp-factories": "/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs",
-			"funding-standalone-cloud-runs": "/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs",
-			"purchased-balances-and-enterprise-allowances": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage",
-			"platform-credits": "/support-and-community/plans-and-billing/credits/#platform-usage",
-			"eligible-for-platform-credits": "/support-and-community/plans-and-billing/credits/#platform-usage",
-			"not-eligible-for-platform-credits": "/support-and-community/plans-and-billing/credits/#platform-usage",
-			"credit-limits-and-billing": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage",
-			"warp-terminal-and-local-agents": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
-			"warp-terminal": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
-			"cloud-agent-runs-on-team-plans": "/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs",
-			"purchased-balances-and-contract-pools": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage"
-		},
-		"sourceAnchors": [
-			"what-youre-charged-for",
-			"example-cloud-run",
-			"how-inference-cost-is-calculated",
-			"compute-usage",
-			"hosted-compute-pricing-and-examples",
-			"linux-and-windows",
-			"macos",
-			"compute-metering",
-			"dollar-usage-and-credits",
-			"tracking-usage",
-			"checking-your-balance",
-			"reviewing-response-and-conversation-costs",
-			"who-can-see-team-usage",
-			"charges-and-estimates",
-			"included-and-purchased-usage",
-			"warp-agent-plans",
-			"warp-factories",
-			"funding-standalone-cloud-runs",
-			"purchased-balances-and-enterprise-allowances",
-			"related-pages",
-			"platform-credits",
-			"eligible-for-platform-credits",
-			"not-eligible-for-platform-credits",
-			"platform-usage",
-			"how-are-warp-credits-calculated",
-			"1-the-llm-model-used",
-			"2-tool-calls-triggered-by-the-agent",
-			"3-task-complexity-and-number-of-steps",
-			"4-amount-of-context-passed-to-the-model",
-			"5-prompt-caching-hits-and-misses",
-			"how-usage-is-calculated",
-			"other-features-that-use-credits",
-			"other-metered-features",
-			"other-features-that-use-inference",
-			"compute-credits",
-			"eligible-for-compute-credits",
-			"not-eligible-for-compute-credits",
-			"hosted-compute-rates",
-			"what-are-warp-credits",
-			"tracking-your-credit-usage",
-			"credit-limits-and-billing",
-			"warp-terminal-and-local-agents",
-			"warp-terminal",
-			"cloud-agent-runs-on-team-plans",
-			"purchased-balances-and-contract-pools"
-		]
-	},
 	"support-and-community/plans-and-billing/platform-credits": {
-		"defaultHref": "/support-and-community/plans-and-billing/credits/#platform-usage",
+		"defaultHref": "/support-and-community/plans-and-billing/usage-and-billing/#platform-usage",
 		"anchors": {
-			"how-platform-usage-is-measured": "/support-and-community/plans-and-billing/credits/#how-platform-time-is-measured",
-			"inference-compute-and-platform-usage": "/support-and-community/plans-and-billing/credits/#what-youre-charged-for",
-			"when-platform-charges-apply": "/support-and-community/plans-and-billing/credits/#when-platform-charges-apply",
-			"warp-terminal-and-local-agents": "/support-and-community/plans-and-billing/credits/#local-platform-charges",
-			"warp-factories": "/support-and-community/plans-and-billing/credits/#factory-platform-charges",
-			"doesnt-incur-platform-charges": "/support-and-community/plans-and-billing/credits/#activities-without-platform-charges",
-			"tracking-platform-usage": "/support-and-community/plans-and-billing/credits/#reviewing-response-and-conversation-costs",
-			"how-platform-credits-are-measured": "/support-and-community/plans-and-billing/credits/#how-platform-time-is-measured",
-			"the-three-credit-buckets": "/support-and-community/plans-and-billing/credits/#what-youre-charged-for",
-			"when-platform-credits-apply": "/support-and-community/plans-and-billing/credits/#when-platform-charges-apply",
-			"uses-platform-credits": "/support-and-community/plans-and-billing/credits/#when-platform-charges-apply",
-			"doesnt-use-platform-credits": "/support-and-community/plans-and-billing/credits/#activities-without-platform-charges",
-			"where-platform-credits-appear": "/support-and-community/plans-and-billing/credits/#reviewing-response-and-conversation-costs"
+			"how-platform-usage-is-measured": "/support-and-community/plans-and-billing/usage-and-billing/#how-platform-time-is-measured",
+			"inference-compute-and-platform-usage": "/support-and-community/plans-and-billing/usage-and-billing/#what-youre-charged-for",
+			"when-platform-charges-apply": "/support-and-community/plans-and-billing/usage-and-billing/#when-platform-charges-apply",
+			"warp-terminal-and-local-agents": "/support-and-community/plans-and-billing/usage-and-billing/#local-platform-charges",
+			"warp-factories": "/support-and-community/plans-and-billing/factory-billing/#platform-and-compute-charges",
+			"doesnt-incur-platform-charges": "/support-and-community/plans-and-billing/usage-and-billing/#activities-without-platform-charges",
+			"tracking-platform-usage": "/support-and-community/plans-and-billing/usage-and-billing/#reviewing-response-and-conversation-costs",
+			"how-platform-credits-are-measured": "/support-and-community/plans-and-billing/usage-and-billing/#how-platform-time-is-measured",
+			"the-three-credit-buckets": "/support-and-community/plans-and-billing/usage-and-billing/#what-youre-charged-for",
+			"when-platform-credits-apply": "/support-and-community/plans-and-billing/usage-and-billing/#when-platform-charges-apply",
+			"uses-platform-credits": "/support-and-community/plans-and-billing/usage-and-billing/#when-platform-charges-apply",
+			"doesnt-use-platform-credits": "/support-and-community/plans-and-billing/usage-and-billing/#activities-without-platform-charges",
+			"where-platform-credits-appear": "/support-and-community/plans-and-billing/usage-and-billing/#reviewing-response-and-conversation-costs"
 		},
 		"sourceAnchors": [
 			"how-platform-usage-is-measured",
@@ -108,10 +43,10 @@
 	"support-and-community/plans-and-billing/plans-pricing-refunds": {
 		"defaultHref": null,
 		"anchors": {
-			"upgrading-to-scale": "/support-and-community/plans-and-billing/managing-billing/#upgrading-your-factory-plan",
+			"upgrading-to-scale": "/support-and-community/plans-and-billing/factory-billing/#upgrading-your-factory-plan",
 			"your-included-allowance": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage",
 			"warp-agent-plans-1": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
-			"warp-factories": "/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs",
+			"warp-factories": "/support-and-community/plans-and-billing/factory-billing/#funding-factory-runs",
 			"resets-and-billing-units": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage",
 			"existing-purchased-balances": "/support-and-community/plans-and-billing/plans-pricing-refunds/#existing-teams-and-balances",
 			"warps-refund-policies": "/support-and-community/plans-and-billing/managing-billing/#requesting-a-refund",
@@ -122,7 +57,10 @@
 			"warp-terminal-plans": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
 			"warp-terminal-and-local-agents": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
 			"warp-terminal": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
-			"add-on-credits-refund-policy": "/support-and-community/plans-and-billing/managing-billing/#requesting-a-refund"
+			"add-on-credits-refund-policy": "/support-and-community/plans-and-billing/managing-billing/#requesting-a-refund",
+			"warp-factories-plans": "/support-and-community/plans-and-billing/factory-billing/#plans-and-funding",
+			"funding-factory-runs": "/support-and-community/plans-and-billing/factory-billing/#funding-factory-runs",
+			"enterprise-funding": "/support-and-community/plans-and-billing/enterprise-billing/#usage-under-your-contract"
 		},
 		"sourceAnchors": [
 			"warp-agent-plans",
@@ -144,14 +82,15 @@
 			"warp-terminal-plans",
 			"warp-terminal-and-local-agents",
 			"warp-terminal",
-			"add-on-credits-refund-policy"
+			"add-on-credits-refund-policy",
+			"enterprise-funding"
 		]
 	},
 	"support-and-community/plans-and-billing/add-on-credits": {
 		"defaultHref": null,
 		"anchors": {
 			"warp-terminal": "/support-and-community/plans-and-billing/add-on-credits/#purchases-for-warp-agent-plans",
-			"warp-factories": "/support-and-community/plans-and-billing/add-on-credits/#purchases-for-warp-factories",
+			"warp-factories": "/support-and-community/plans-and-billing/factory-billing/#purchasing-usage",
 			"how-purchased-usage-works": "/support-and-community/plans-and-billing/add-on-credits/#payment-attribution-and-expiration",
 			"who-can-purchase-usage": "/support-and-community/plans-and-billing/add-on-credits/#buying-usage",
 			"purchasing-usage": "/support-and-community/plans-and-billing/add-on-credits/#buying-usage",
@@ -165,7 +104,9 @@
 			"purchasing-add-on-credits": "/support-and-community/plans-and-billing/add-on-credits/#buying-usage",
 			"configuring-a-monthly-purchase-limit": "/support-and-community/plans-and-billing/add-on-credits/#configuring-a-monthly-spend-limit",
 			"billing-and-credit-usage": "/support-and-community/plans-and-billing/add-on-credits/#payment-attribution-and-expiration",
-			"teams-using-add-on-credits": "/support-and-community/plans-and-billing/add-on-credits/#payment-attribution-and-expiration"
+			"teams-using-add-on-credits": "/support-and-community/plans-and-billing/add-on-credits/#payment-attribution-and-expiration",
+			"purchases-for-warp-factories": "/support-and-community/plans-and-billing/factory-billing/#purchasing-usage",
+			"enterprise-spending-controls": "/support-and-community/plans-and-billing/enterprise-billing/#spending-controls"
 		},
 		"sourceAnchors": [
 			"warp-terminal",
@@ -186,15 +127,17 @@
 			"purchasing-add-on-credits",
 			"configuring-a-monthly-purchase-limit",
 			"billing-and-credit-usage",
-			"teams-using-add-on-credits"
+			"teams-using-add-on-credits",
+			"purchases-for-warp-factories",
+			"enterprise-spending-controls"
 		]
 	},
 	"support-and-community/plans-and-billing/pricing-faqs": {
 		"defaultHref": null,
 		"anchors": {
-			"where-do-i-manage-billing-for-warp-factories": "/support-and-community/plans-and-billing/managing-billing/#warp-factories-billing-portal",
+			"where-do-i-manage-billing-for-warp-factories": "/support-and-community/plans-and-billing/factory-billing/#opening-the-admin-panel",
 			"how-can-i-upgrade-and-subscribe-to-a-warp-plan": "/support-and-community/plans-and-billing/managing-billing/#upgrading-a-warp-agent-plan",
-			"how-can-i-subscribe-to-a-warp-enterprise-plan": "/support-and-community/plans-and-billing/managing-billing/#enterprise-billing",
+			"how-can-i-subscribe-to-a-warp-enterprise-plan": "/support-and-community/plans-and-billing/enterprise-billing/#managing-billing",
 			"how-do-i-manage-my-billing": "/support-and-community/plans-and-billing/managing-billing/#opening-the-billing-portal",
 			"what-happens-when-i-downgrade-during-a-billing-cycle": "/support-and-community/plans-and-billing/managing-billing/#downgrading",
 			"how-do-i-cancel-my-subscription": "/support-and-community/plans-and-billing/managing-billing/#cancelling",
@@ -210,10 +153,10 @@
 			"what-is-the-new-custom-inference-endpoint-feature": "/support-and-community/plans-and-billing/pricing-faqs/#does-warp-support-custom-inference-endpoints",
 			"opening-the-billing-portal": "/support-and-community/plans-and-billing/managing-billing/#opening-the-billing-portal",
 			"warp-agent-billing-portal": "/support-and-community/plans-and-billing/managing-billing/#warp-agent-billing-portal",
-			"warp-factories-billing-portal": "/support-and-community/plans-and-billing/managing-billing/#warp-factories-billing-portal",
+			"warp-factories-billing-portal": "/support-and-community/plans-and-billing/factory-billing/#opening-the-admin-panel",
 			"payment-methods": "/support-and-community/plans-and-billing/managing-billing/#payment-methods",
 			"upgrading-a-warp-agent-plan": "/support-and-community/plans-and-billing/managing-billing/#upgrading-a-warp-agent-plan",
-			"upgrading-your-factory-plan": "/support-and-community/plans-and-billing/managing-billing/#upgrading-your-factory-plan",
+			"upgrading-your-factory-plan": "/support-and-community/plans-and-billing/factory-billing/#upgrading-your-factory-plan",
 			"changing-or-cancelling-a-subscription": "/support-and-community/plans-and-billing/managing-billing/#changing-or-cancelling-a-subscription",
 			"downgrading": "/support-and-community/plans-and-billing/managing-billing/#downgrading",
 			"cancelling": "/support-and-community/plans-and-billing/managing-billing/#cancelling",
@@ -225,7 +168,7 @@
 			"payment-problems": "/support-and-community/plans-and-billing/managing-billing/#payment-problems",
 			"tax-exemptions": "/support-and-community/plans-and-billing/managing-billing/#tax-exemptions",
 			"promotion-codes": "/support-and-community/plans-and-billing/managing-billing/#promotion-codes",
-			"enterprise-billing": "/support-and-community/plans-and-billing/managing-billing/#enterprise-billing",
+			"enterprise-billing": "/support-and-community/plans-and-billing/enterprise-billing/#managing-billing",
 			"billing-help": "/support-and-community/plans-and-billing/managing-billing/#billing-help"
 		},
 		"sourceAnchors": [
@@ -313,60 +256,6 @@
 			"billing-help"
 		]
 	},
-	"factories/managing-plans-and-billing": {
-		"defaultHref": "/support-and-community/plans-and-billing/managing-billing/#warp-factories-billing-portal",
-		"anchors": {
-			"checking-your-teams-balance": "/support-and-community/plans-and-billing/credits/#checking-your-balance",
-			"inference-for-factory-workers": "/support-and-community/plans-and-billing/credits/#factory-inference",
-			"upgrading-your-factory-plan": "/support-and-community/plans-and-billing/managing-billing/#upgrading-your-factory-plan",
-			"opening-the-admin-panel": "/support-and-community/plans-and-billing/managing-billing/#opening-the-billing-portal",
-			"getting-billing-help": "/support-and-community/plans-and-billing/managing-billing/#billing-help"
-		},
-		"sourceAnchors": [
-			"checking-your-teams-balance",
-			"inference-for-factory-workers",
-			"upgrading-your-factory-plan",
-			"opening-the-admin-panel",
-			"getting-billing-help",
-			"related-pages"
-		]
-	},
-	"enterprise/support-and-resources/billing": {
-		"defaultHref": "/support-and-community/plans-and-billing/managing-billing/#enterprise-billing",
-		"anchors": {
-			"usage-under-your-contract": "/support-and-community/plans-and-billing/plans-pricing-refunds/#enterprise-funding",
-			"how-credits-work": "/support-and-community/plans-and-billing/credits/#how-inference-cost-is-calculated",
-			"credit-allocation": "/support-and-community/plans-and-billing/plans-pricing-refunds/#enterprise-funding",
-			"cloud-agent-billing": "/support-and-community/plans-and-billing/credits/#platform-usage",
-			"how-credits-are-consumed": "/support-and-community/plans-and-billing/plans-pricing-refunds/#enterprise-funding",
-			"byollm-billing": "/support-and-community/plans-and-billing/credits/#customer-supplied-inference",
-			"managing-billing": "/support-and-community/plans-and-billing/managing-billing/#enterprise-billing",
-			"spending-controls": "/support-and-community/plans-and-billing/add-on-credits/#enterprise-spending-controls",
-			"monthly-spending-limits": "/support-and-community/plans-and-billing/add-on-credits/#enterprise-spending-controls",
-			"workspace-spending-limits": "/support-and-community/plans-and-billing/add-on-credits/#enterprise-spending-controls",
-			"monthly-spend-alerts": "/support-and-community/plans-and-billing/add-on-credits/#enterprise-spending-controls",
-			"credit-pool-depletion-alerts": "/support-and-community/plans-and-billing/add-on-credits/#enterprise-spending-controls",
-			"credits": "/support-and-community/plans-and-billing/plans-pricing-refunds/#enterprise-funding",
-			"related-resources": "/support-and-community/plans-and-billing/pricing-faqs/#related-pages"
-		},
-		"sourceAnchors": [
-			"usage-under-your-contract",
-			"how-credits-work",
-			"credit-allocation",
-			"cloud-agent-billing",
-			"how-credits-are-consumed",
-			"byollm-billing",
-			"managing-billing",
-			"spending-controls",
-			"monthly-spending-limits",
-			"workspace-spending-limits",
-			"monthly-spend-alerts",
-			"credit-pool-depletion-alerts",
-			"related-pages",
-			"credits",
-			"related-resources"
-		]
-	},
 	"platform/team-access-billing-and-identity": {
 		"defaultHref": null,
 		"anchors": {
@@ -382,7 +271,11 @@
 	},
 	"support-and-community/plans-and-billing/managing-billing": {
 		"defaultHref": null,
-		"anchors": {},
+		"anchors": {
+			"warp-factories-billing-portal": "/support-and-community/plans-and-billing/factory-billing/#opening-the-admin-panel",
+			"upgrading-your-factory-plan": "/support-and-community/plans-and-billing/factory-billing/#upgrading-your-factory-plan",
+			"enterprise-billing": "/support-and-community/plans-and-billing/enterprise-billing/#managing-billing"
+		},
 		"sourceAnchors": [
 			"opening-the-billing-portal",
 			"warp-agent-billing-portal",
@@ -404,6 +297,108 @@
 			"enterprise-billing",
 			"billing-help",
 			"related-pages"
+		]
+	},
+	"support-and-community/plans-and-billing/usage-and-billing": {
+		"defaultHref": null,
+		"anchors": {
+			"included-and-purchased-usage": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage",
+			"warp-agent-plans": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
+			"warp-factories": "/support-and-community/plans-and-billing/factory-billing/#funding-factory-runs",
+			"funding-standalone-cloud-runs": "/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs",
+			"purchased-balances-and-enterprise-allowances": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage",
+			"platform-credits": "/support-and-community/plans-and-billing/usage-and-billing/#platform-usage",
+			"eligible-for-platform-credits": "/support-and-community/plans-and-billing/usage-and-billing/#platform-usage",
+			"not-eligible-for-platform-credits": "/support-and-community/plans-and-billing/usage-and-billing/#platform-usage",
+			"credit-limits-and-billing": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage",
+			"warp-terminal-and-local-agents": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
+			"warp-terminal": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
+			"cloud-agent-runs-on-team-plans": "/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs",
+			"purchased-balances-and-contract-pools": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage",
+			"factory-inference": "/support-and-community/plans-and-billing/factory-billing/#inference-for-factory-workers",
+			"factory-platform-charges": "/support-and-community/plans-and-billing/factory-billing/#platform-and-compute-charges"
+		},
+		"sourceAnchors": [
+			"what-youre-charged-for",
+			"example-cloud-run",
+			"how-inference-cost-is-calculated",
+			"compute-usage",
+			"hosted-compute-pricing-and-examples",
+			"linux-and-windows",
+			"macos",
+			"compute-metering",
+			"dollar-usage-and-credits",
+			"tracking-usage",
+			"checking-your-balance",
+			"reviewing-response-and-conversation-costs",
+			"who-can-see-team-usage",
+			"charges-and-estimates",
+			"included-and-purchased-usage",
+			"warp-agent-plans",
+			"warp-factories",
+			"funding-standalone-cloud-runs",
+			"purchased-balances-and-enterprise-allowances",
+			"related-pages",
+			"platform-credits",
+			"eligible-for-platform-credits",
+			"not-eligible-for-platform-credits",
+			"platform-usage",
+			"how-are-warp-credits-calculated",
+			"1-the-llm-model-used",
+			"2-tool-calls-triggered-by-the-agent",
+			"3-task-complexity-and-number-of-steps",
+			"4-amount-of-context-passed-to-the-model",
+			"5-prompt-caching-hits-and-misses",
+			"how-usage-is-calculated",
+			"other-features-that-use-credits",
+			"other-metered-features",
+			"other-features-that-use-inference",
+			"compute-credits",
+			"eligible-for-compute-credits",
+			"not-eligible-for-compute-credits",
+			"hosted-compute-rates",
+			"what-are-warp-credits",
+			"tracking-your-credit-usage",
+			"credit-limits-and-billing",
+			"warp-terminal-and-local-agents",
+			"warp-terminal",
+			"cloud-agent-runs-on-team-plans",
+			"purchased-balances-and-contract-pools",
+			"factory-inference",
+			"factory-platform-charges"
+		]
+	},
+	"support-and-community/plans-and-billing/factory-billing": {
+		"defaultHref": null,
+		"anchors": {},
+		"sourceAnchors": [
+			"checking-your-teams-balance",
+			"inference-for-factory-workers",
+			"upgrading-your-factory-plan",
+			"opening-the-admin-panel",
+			"getting-billing-help",
+			"related-pages"
+		]
+	},
+	"support-and-community/plans-and-billing/enterprise-billing": {
+		"defaultHref": null,
+		"anchors": {},
+		"sourceAnchors": [
+			"usage-under-your-contract",
+			"how-credits-work",
+			"credit-allocation",
+			"cloud-agent-billing",
+			"how-credits-are-consumed",
+			"byollm-billing",
+			"managing-billing",
+			"spending-controls",
+			"monthly-spending-limits",
+			"workspace-spending-limits",
+			"monthly-spend-alerts",
+			"credit-pool-depletion-alerts",
+			"related-pages",
+			"credits",
+			"related-resources"
 		]
 	}
 }

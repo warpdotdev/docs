@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { parseHTML } from 'linkedom';
 
@@ -7,8 +7,24 @@ const repo = resolve(import.meta.dirname, '..');
 const output = join(repo, '.vercel/output/static');
 const migration = JSON.parse(readFileSync(join(repo, 'src/data/billing-migration.json'), 'utf8'));
 const base = 'support-and-community/plans-and-billing/';
-const owners = ['credits', 'plans-pricing-refunds', 'add-on-credits', 'managing-billing', 'pricing-faqs'].map(name => base + name);
+const owners = ['usage-and-billing', 'plans-pricing-refunds', 'add-on-credits', 'managing-billing', 'pricing-faqs', 'factory-billing', 'enterprise-billing'].map(name => base + name);
 const load = path => parseHTML(readFileSync(join(output, path, 'index.html'), 'utf8')).document;
+for (const retired of ['enterprise/support-and-resources/billing', 'factories/managing-plans-and-billing', base + 'credits']) {
+	assert.equal(existsSync(join(repo, 'src/content/docs', retired + '.mdx')), false);
+	assert.equal(existsSync(join(output, retired, 'index.html')), false);
+	assert.equal(existsSync(join(output, retired + '.md')), false);
+	assert.equal(Object.hasOwn(migration, retired), false, 'retired pages must not need client-side routing');
+}
+for (const [path, title, sections] of [
+	[owners[5], 'Factory billing', ['funding-factory-runs', 'inference-for-factory-workers', 'checking-your-teams-balance', 'purchasing-usage', 'upgrading-your-factory-plan', 'opening-the-admin-panel']],
+	[owners[6], 'Enterprise billing', ['usage-under-your-contract', 'byollm-billing', 'reviewing-usage', 'spending-controls', 'managing-billing']],
+]) {
+	const page = load(path);
+	assert.equal(page.querySelector('h1')?.textContent.trim(), title);
+	assert.ok(page.querySelectorAll('main p').length > 10, `dedicated guide is only a link directory: ${path}`);
+	assert.equal(page.querySelectorAll('main starlight-tabs').length, 0);
+	for (const id of sections) assert.ok(page.getElementById(id), `missing dedicated task: ${path}#${id}`);
+}
 let anchors = 0;
 function checkDestination(href, visited = new Set()) {
 	assert.ok(!visited.has(href), `billing redirect loop: ${[...visited, href].join(' -> ')}`);

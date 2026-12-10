@@ -15,7 +15,7 @@ const entries = ['', 'agents', 'factories', 'platform/overview', 'changelog/2026
 	'support-and-community', 'enterprise', 'guides'];
 let groups = 0;
 const listedRoutes = new Map();
-const billingRoute = 'support-and-community/plans-and-billing/credits';
+const billingRoute = 'support-and-community/plans-and-billing/usage-and-billing';
 for (const route of entries) {
 	const document = documentAt(route);
 	const sidebar = document.querySelector('.sidebar-pane');
@@ -61,7 +61,7 @@ for (const route of ['', 'agents', 'factories', 'platform/overview']) {
 	assert.equal(links.length, 0, `unexpected shared overview shortcut: /${route}`);
 }
 for (const route of ['agents/inference/model-choice', 'agents/cli/models-and-usage',
-	'factories/managing-plans-and-billing', 'factories/infrastructure',
+	'support-and-community/plans-and-billing/factory-billing', 'factories/infrastructure',
 	'platform', 'platform/team-access-billing-and-identity']) {
 	assert.ok([...documentAt(route).querySelectorAll('main a[href]')].some((link) => {
 		const url = new URL(link.getAttribute('href'), `https://docs.warp.dev/${route}/`);
@@ -104,17 +104,32 @@ for (const fragment of ['#how-usage-is-calculated', '#hosted-compute-rates', '#c
 }
 assert.ok(chargeTable.querySelector(
 	'a[href="#platform-usage"]'), 'missing consolidated platform detail');
-assert.equal(factories.querySelector('.sidebar-pane a[href="/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-factories-plans"]')
+assert.equal(factories.querySelector('.sidebar-pane a[href="/support-and-community/plans-and-billing/factory-billing/"]')
 	?.textContent.trim(), 'Plans and billing', 'factory account management must remain discoverable');
+assert.ok(documentAt('enterprise').querySelector('.sidebar-pane a[href="/support-and-community/plans-and-billing/enterprise-billing/"]'),
+	'Enterprise billing must open the dedicated guide without a fragment');
 const supportBilling = [...documentAt('support-and-community').querySelectorAll('.sidebar-pane details')]
 	.find(group => group.querySelector(':scope > summary')?.textContent.trim() === 'Plans & billing');
 assert.deepEqual([...supportBilling.querySelectorAll('a[href]')].map(link => link.getAttribute('href')), [
-	'/support-and-community/plans-and-billing/credits/',
+	'/support-and-community/plans-and-billing/usage-and-billing/',
+	'/support-and-community/plans-and-billing/factory-billing/',
+	'/support-and-community/plans-and-billing/enterprise-billing/',
 	'/support-and-community/plans-and-billing/plans-pricing-refunds/',
 	'/support-and-community/plans-and-billing/add-on-credits/',
 	'/support-and-community/plans-and-billing/managing-billing/',
 	'/support-and-community/plans-and-billing/pricing-faqs/',
-], 'Support must expose four task-based billing pages and the question-based FAQ');
+], 'Support must expose the overview, dedicated guides, shared tasks, and FAQ');
+const usageGroup = [...supportBilling.querySelectorAll('details')]
+	.find(group => group.querySelector(':scope > summary')?.textContent.trim() === 'Usage and billing');
+assert.ok(usageGroup, 'missing nested Usage and billing group');
+assert.deepEqual([...usageGroup.querySelectorAll('a[href]')].map(link => link.textContent.trim()),
+	['Overview', 'Factory billing', 'Enterprise billing']);
+for (const slug of ['usage-and-billing', 'factory-billing', 'enterprise-billing']) {
+	const page = documentAt(`support-and-community/plans-and-billing/${slug}`);
+	const active = page.querySelector('.sidebar-pane a[aria-current="page"]');
+	assert.equal(active.closest('details').querySelector(':scope > summary').textContent.trim(), 'Usage and billing');
+	assert.ok(active.closest('details').hasAttribute('open'), `active billing group collapsed: ${slug}`);
+}
 function groupNamed(document, label) {
 	return [...document.querySelectorAll('.sidebar-pane details')]
 		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === label);

@@ -1,0 +1,123 @@
+---
+title: Factory billing
+topic: support
+description: >-
+  Choose a Warp Factories plan, check shared funding, purchase usage, upgrade your team, and manage invoices and payment details.
+---
+import { VARS } from '@data/vars';
+import BillingNavigation from '@components/BillingNavigation.astro';
+
+Warp Factories plans fund your team's factory runs separately from Warp Agent subscriptions. Use the factory's shared balance to fund work, and the Admin Panel to manage billing. If you have an Enterprise agreement, your [contract's funding and spending controls](/support-and-community/plans-and-billing/enterprise-billing/) apply.
+
+<span id="warp-factories-plans" />
+
+## Plans and funding
+
+* **Start** - Usage-based factory work with Warp-hosted definitions and the Warp Agent harness, without a subscription or shared monthly allowance.
+* **Scale** - A team subscription with shared monthly usage, a definition repository you own, third-party harnesses, multi-admin controls, SAML SSO, and team-managed inference.
+* **Enterprise** - Custom usage terms, advanced administration, or customer-hosted execution.
+
+See [Warp Factories pricing](https://www.warp.dev/pricing) for current prices, allowances, seats, and features. A factory-definition repository in your account does not move execution or run data to your infrastructure. Enterprise teams configure [self-hosted workers](/factories/self-hosting/) and [agent data storage](/factories/self-hosting/data-storage/) separately.
+
+### Funding factory runs
+
+Factory runs, including automations, use shared team or workspace funding. A member's included personal allowance cannot fund them.
+
+Scale's shared monthly allowance covers eligible Warp-provided inference, Warp-hosted compute, and platform usage. After it runs out, runs draw from eligible shared purchased usage. Start uses purchased usage without a subscription. Included usage resets monthly; purchased usage has a separate expiration and spending order. See [included and purchased usage](/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage).
+
+If no usable balance or contracted pay-as-you-go funding remains, runs can be blocked with an [insufficient usage error](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/#factory-runs).
+
+<span id="factory-inference" />
+
+## Inference for factory workers
+
+For factory workers using Warp-provided models, inference draws from the team's shared balance. To use your own inference, configure [team-managed keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/) for the Warp Agent, or [team-owned API credentials](/factories/harnesses/authentication/) for a third-party harness.
+
+Your provider bills customer-supplied inference separately. Applicable Warp compute and platform charges remain. Factory cloud workers do not use personal ChatGPT, Claude.ai, or Codex consumer-subscription sign-ins.
+
+Creating or configuring a factory can consume shared usage for setup and early runs. Check the shared balance after setup if it drops unexpectedly.
+
+<span id="factory-platform-charges" />
+
+## Platform and compute charges
+
+Factory runs incur platform charges on Start, Scale, and Enterprise, regardless of harness, inference provider, or compute host. A local run billed under a team's Scale plan also incurs platform charges when it uses customer-supplied inference. Enterprise rates and exceptions follow your contract.
+
+Warp-hosted compute adds a separate charge. Start and Scale pass through the cost of Warp-hosted compute without an additional markup. Self-hosted workers avoid Warp-hosted compute charges, not platform charges.
+
+For the calculation and the difference between sandbox lifetime and billable agent time, see [Usage and billing](/support-and-community/plans-and-billing/usage-and-billing/#example-cloud-run). Use your plan's current rates when estimating costs.
+
+<span id="checking-your-balance" />
+
+## Checking your team's balance
+
+1. Open the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>. In the account menu, confirm the team that owns your factory.
+2. Open **Settings** > **Billing and usage** to review the team's plan, available shared usage, and reset or expiration dates.
+3. If the balance cannot cover your runs, [purchase usage](#purchasing-usage) or ask a team admin to review funding.
+
+On Scale, "Included team usage" shows the remaining monthly allowance. An "Included personal usage" balance does not fund factory runs.
+
+## Reviewing team usage
+
+Usage visibility depends on your factory plan and role:
+
+* **Start** - Team usage metrics are not included. Members see their own usage.
+* **Scale** - Non-admin members see their own usage. Team admins see per-user team usage totals with unlimited history, scoped to the [team or workspace they administer](/factories/teams-and-admin-controls/#team-roles-and-factory-access).
+* **Enterprise** - Adds advanced per-user and cost-type breakdowns, including workspace platform usage, plus the Enterprise Analytics API. See [Enterprise reporting](/support-and-community/plans-and-billing/enterprise-billing/#reviewing-usage).
+
+For response-level costs and the limitations of older reports, see [tracking usage](/support-and-community/plans-and-billing/usage-and-billing/#tracking-usage).
+
+<span id="purchases-for-warp-factories" />
+
+## Purchasing usage
+
+On eligible plans, any active team member can make a one-time purchase within the team's monthly spend limit. Admins manage auto-reload, the purchase limit, and the saved payment method.
+
+1. In the {VARS.FACTORY_WEB_APP}, confirm the team that owns the factory.
+2. Open **Settings** > **Billing and usage** to review shared funding.
+3. Under "Add more usage", choose an amount and click **Purchase**. Complete checkout if prompted.
+
+Review the updated shared balance in **Billing and usage**. If the purchase control is unavailable, ask an admin.
+
+Purchases charge the team's saved payment method. For prices, expiration, auto-reload, and purchase limits, see [Purchasing usage and controlling spending](/support-and-community/plans-and-billing/add-on-credits/). Buying usage does not raise an [Enterprise consumption cap](/support-and-community/plans-and-billing/enterprise-billing/#spending-controls).
+
+## Upgrading your factory plan
+
+Upgrade to Scale when you need its shared monthly usage, third-party harnesses, team-managed inference, or a factory-definition repository you own. Compare [plans and funding](#plans-and-funding) before changing the subscription.
+
+1. In the {VARS.FACTORY_WEB_APP}, open **Settings** > **Billing and usage**.
+2. Click **Upgrade to Scale**.
+3. Follow the option for your billing permissions:
+   * If you manage billing, click **Select plan**. Complete checkout or confirm the subscription update.
+   * Otherwise, click **Ask your Warp admin to upgrade**. Confirm "Request sent" appears, then wait for an admin to complete the upgrade.
+4. Return to **Billing and usage** and confirm the team's plan and included usage have updated.
+
+For self-hosted execution, custom terms, or an existing Enterprise agreement, contact your account team or [sales](https://www.warp.dev/contact-sales).
+
+<span id="warp-factories-billing-portal" />
+<span id="opening-the-billing-portal" />
+
+## Opening the Admin Panel
+
+A team owner or admin can open billing administration. Non-admin members must ask an admin; permission to make a usage purchase is separate.
+
+1. In the {VARS.FACTORY_WEB_APP}, open **Settings** > **Billing and usage**.
+2. Click **Open billing** to reach the applicable team's or workspace's billing page in the Admin Panel.
+3. Confirm the team or workspace before managing billing details.
+
+For browser-only access, open the [Warp Admin Panel](https://app.warp.dev/admin/), confirm the team or workspace, and click **Billing**. Admins can also open it through **Admin panel** in the factory account menu.
+
+To view invoices or update payment details, click your profile in the Admin Panel, then click **Manage billing**. For self-serve subscription changes and refund conditions, see [Managing billing](/support-and-community/plans-and-billing/managing-billing/). Contracted changes follow [Enterprise billing](/support-and-community/plans-and-billing/enterprise-billing/#managing-billing).
+
+## Getting billing help
+
+For a failed run, follow the [insufficient usage recovery steps](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/#factory-runs). For payment or invoice questions, email [billing@warp.dev](mailto:billing@warp.dev). Enterprise teams can contact their Warp account manager.
+
+<BillingNavigation page="support-and-community/plans-and-billing/factory-billing" />
+
+## Related pages
+
+* [Usage and billing](/support-and-community/plans-and-billing/usage-and-billing/) - Understand charge calculations and usage reports
+* [Enterprise billing](/support-and-community/plans-and-billing/enterprise-billing/) - Manage contractual funding and consumption limits
+* [Purchasing usage and controlling spending](/support-and-community/plans-and-billing/add-on-credits/) - Configure auto-reload and purchase limits
+* [Managing billing](/support-and-community/plans-and-billing/managing-billing/) - Manage payments, invoices, and refunds

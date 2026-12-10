@@ -1,0 +1,90 @@
+---
+title: Enterprise billing
+topic: support
+description: >-
+  Manage Warp Enterprise allowances, inference billing, usage reports, spending limits, alerts, and payment or contract changes.
+---
+import BillingNavigation from '@components/BillingNavigation.astro';
+
+Your Warp Enterprise contract sets your usage allowances, rates, and funding terms. Review usage and spending controls with the admin responsible for your team or workspace. Use your account manager for payment and contract changes.
+
+Enterprise terms can apply to Warp Agent work and Warp Factories. For factory balance checks, purchases, and portal access, follow the [factory billing procedures](/support-and-community/plans-and-billing/factory-billing/).
+
+<span id="enterprise-funding" />
+<span id="credits" />
+<span id="credit-allocation" />
+<span id="how-credits-are-consumed" />
+
+## Usage under your contract
+
+Your contract sets allowance sizes, rates, allocation rules, and any pay-as-you-go funding. Local and cloud usage draw from the shared Enterprise pool according to those terms.
+
+Agent API key runs use eligible shared team usage, not a team owner's personal included allowance. User-created schedules use their creator's eligible usage by default, or shared funding when configured to run as a cloud agent. Review [standalone run funding](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs) before relying on unattended work.
+
+### Credit-billed contracts
+
+Credit-billed contracts retain their agreed pools, rates, and terms. A dollar amount in a usage report does not change them. Changing the display unit does not change billing terms or charges; see [dollar usage and credits](/support-and-community/plans-and-billing/usage-and-billing/#dollar-usage-and-credits).
+
+<span id="how-credits-work" />
+
+## Cloud agent billing
+
+Cloud runs can incur inference, Warp-hosted compute, and platform charges. Platform time differs by harness, and self-hosted workers avoid Warp-hosted compute charges, not platform charges. Enterprise rates, compute margins, discounts, and credit conversions follow your contract.
+
+See [Usage and billing](/support-and-community/plans-and-billing/usage-and-billing/) for the shared calculations and metering, including why a sandbox's lifetime can differ from billable agent time.
+
+## BYOLLM billing
+
+For Enterprise BYOLLM, your cloud provider bills inference through your agreement. If a request falls back to Warp-provided inference, that request consumes usage at your contract's applicable rate. Applicable Warp-hosted compute and platform charges remain separate.
+
+See [Bring Your Own LLM](/enterprise/enterprise-features/bring-your-own-llm/) for provider-specific setup and cloud support. Do not assume that every provider configuration supports the same local or cloud workflows.
+
+## Reviewing usage
+
+Enterprise admins get advanced per-user reporting with breakdowns by usage type and harness, including inference, compute, and platform costs. Warp Factories reporting includes workspace platform usage. The [Enterprise Analytics API](/enterprise/enterprise-features/analytics-api/) provides programmatic access to usage by member.
+
+For response and conversation breakdowns, see [tracking usage](/support-and-community/plans-and-billing/usage-and-billing/#tracking-usage). Recorded dollar totals show Warp usage charges, not subscription payments or the full bill from your own inference provider.
+
+<span id="enterprise-spending-controls" />
+<span id="monthly-spending-limits" />
+<span id="workspace-spending-limits" />
+<span id="monthly-spend-alerts" />
+<span id="credit-pool-depletion-alerts" />
+
+## Spending controls
+
+Team admins can set spending limits for their team and its individual members. Workspace owners and admins can set those limits for any team in the workspace. These permissions do not establish authority to change payment details or modify a contract.
+
+In the [Warp Admin Panel](https://app.warp.dev/admin/), open **Billing** to configure usage limits and alerts:
+
+* **Cloud spending limit** - Caps cloud-agent usage.
+* **Local spending limit** - Caps local agent usage in the Warp app.
+* **Total spending limit** - Caps combined local and cloud usage.
+* **Per-user spending limit** - Caps an individual user's usage, with defaults and user-specific values.
+
+These limits apply to usage charges, including pay-as-you-go. Workspace owners and admins can also set workspace-wide total, local, and cloud limits, plus separate per-user limits for unassigned users. This applies even to workspaces with one team. Workspace, team, and individual limits are independent; the first applicable limit reached blocks further usage within its scope.
+
+{/* VERIFY: confirm what team admins see when a workspace limit blocks usage before documenting that notice */}
+
+Spending alerts notify admins as usage approaches a cap. Review the applicable limit with the team or workspace admin before usage is blocked. Buying more usage does not raise that limit.
+
+For contracts with credit pools, depletion alerts notify administrators as the pool approaches full consumption. Review the remaining allowance and contract funding with your account manager before the pool is exhausted.
+
+For the separate limit on one-time purchases and auto-reloads, see [purchase limits versus usage limits](/support-and-community/plans-and-billing/add-on-credits/#purchase-limits-versus-usage-limits).
+
+<span id="enterprise-billing" />
+
+## Managing billing
+
+To explore an Enterprise subscription, [contact sales](https://www.warp.dev/contact-sales). For an existing contract, your Warp account manager handles invoices, payment changes, contract modifications, and allowance adjustments. Contact the account manager or dedicated Slack/Teams channel.
+
+<span id="related-resources" />
+
+<BillingNavigation page="support-and-community/plans-and-billing/enterprise-billing" />
+
+## Related pages
+
+* [Usage and billing](/support-and-community/plans-and-billing/usage-and-billing/) - Understand charge calculations and usage reports
+* [Factory billing](/support-and-community/plans-and-billing/factory-billing/) - Check shared balances and manage factory billing
+* [Plans and funding](/support-and-community/plans-and-billing/plans-pricing-refunds/) - Identify funding for standalone runs
+* [Bring Your Own LLM](/enterprise/enterprise-features/bring-your-own-llm/) - Check provider-specific setup and support
