@@ -8,7 +8,7 @@ sidebar:
 ---
 import { VARS } from '@data/vars';
 
-A factory definition is a versioned tree of YAML and Markdown files rooted at `factory.yaml`. It defines [Factory Workers](/factories/factory-agents/), an optional [Factory Blueprints](/factories/blueprints/) workflow, automations, runners, model routers, benchmarks, scorers, skills, and webhooks. Keys are case-sensitive.
+A factory definition is a versioned tree of YAML and Markdown files rooted at `factory.yaml`. Warp's format implements the MIT-licensed [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec). It defines [Factory Workers](/factories/factory-agents/), an optional [Factory Blueprints](/factories/blueprints/) workflow, automations, runners, model routers, benchmarks, scorers, skills, and webhooks. Keys are case-sensitive.
 
 Each worker file (`workers/<name>/worker.md`) defines a worker's role, execution settings, and shared instructions. A [blueprint](#blueprint) assigns a worker to a stage by its directory name (`stages.<name>.worker`), and supplies that stage's procedure, inputs, outputs, and gates.
 
@@ -160,10 +160,12 @@ name: payments-factory
 
 This YAML-extension configuration doesn't validate Markdown frontmatter. Use one of the [definition validators](#validate-a-definition) for Markdown files.
 
+These `v1alpha1` schemas validate definitions for Warp Factories, including Warp-specific resources such as `routers/` and `self-improvement/`. For the portable `v0.1` schemas defined by the open specification (which use `schemaVersion: "0.1"`), see the [Open Factory Spec schemas](https://github.com/warpdotdev/open-factory-spec/tree/main/schemas). Keep `schemaVersion: v1alpha1` in definitions validated and run by Warp Factories.
+
 ## `factory.yaml`
 
 **Required resource.**
-The root document names the factory, scopes it to repositories, and sets execution defaults.
+The root document names the factory, scopes it to repositories, and sets execution defaults. For the vendor-neutral specification of `factory.yaml`, see the [Open Factory Spec `factory.yaml` guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/factory.md) and the [full specification](https://github.com/warpdotdev/open-factory-spec/blob/main/SPEC.md).
 
 ```yaml title="factory.yaml"
 schemaVersion: v1alpha1
@@ -507,7 +509,7 @@ cloudProviders:
 ### `integrations`
 
 **Optional.**
-The integration providers attached to the factory: `slack`, `microsoft-teams`, `linear`, and `jira`. Each entry requires `type`. Declare at most one issue tracker because `linear` and `jira` are mutually exclusive. Code-forge access comes from `repositories`, not this list.
+The integration providers attached to the factory: `slack`, `microsoft-teams`, `linear`, and `jira`. Each entry requires `type`. You can attach both Linear and Jira. Code-forge access comes from `repositories`, not this list.
 
 Omit `integrations` to preserve the currently attached providers. Set it to an empty list to detach every provider.
 
@@ -538,7 +540,14 @@ For issue discovery and routing, use automation filters such as `team_ids` and `
 ### `scorerDefaults`
 
 **Optional.**
-Sets `runner`, `secrets`, and `mcpServers` for file-defined Scorers. A Scorer can override each value. The `mcpServers` map uses the [factory-level transport syntax](#mcpservers).
+Sets `model`, `runner`, `secrets`, and `mcpServers` for file-defined Scorers. A Scorer can override each value. The `mcpServers` map uses the [factory-level transport syntax](#mcpservers).
+
+`scorerDefaults.model` supplies the judge model for Scorers without their own `model`. Scorer models don't inherit from `workerDefaults.model`. Set either `scorerDefaults.model` or the Scorer's `model`.
+
+```yaml title="factory.yaml"
+scorerDefaults:
+  model: claude-5-5-haiku-low
+```
 
 ### `selfImprovement`
 
@@ -1080,7 +1089,7 @@ exactly one declared label.
 | <span id="output" />`output` | No | Not specified | Output form; `classification` is the supported value. |
 | <span id="passingscore" />`passingScore` | Yes | None | Passing threshold, from 0 through 1. |
 | <span id="samplingrate" />`samplingRate` | No | `10` | Percentage of eligible runs to score, from 0 through 100. Rounds to two decimal places; `0` disables automatic scoring. |
-| <span id="model" />`model` | Yes | None | Model that judges runs. |
+| <span id="model" />`model` | When `scorerDefaults.model` is absent | `scorerDefaults.model` | Model that judges runs. A local value overrides the shared default. |
 | <span id="selfimprovement-1" />`selfImprovement` | No | `false` | When `true`, failing scores can feed Self-improvement, which proposes definition changes in pull requests. |
 
 <span id="agents" />
@@ -1347,3 +1356,4 @@ Replace `SELF_HOSTED_WORKER_ID` with the worker's ID and pair it with a runner w
 * [Factory-definition pull request checks](/factories/integrations/github/#factory-definition-pull-request-checks) - Review validation results and protect merges
 * [Factory dashboard](/factories/factory-dashboard/#edit-definitions-in-the-factory-definition-tab) - Edit a Warp-managed definition
 * [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples) - Copy complete factory definitions and validation workflows
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Read the MIT-licensed specification, component guides, and portable JSON Schemas

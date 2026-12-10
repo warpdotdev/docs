@@ -76,24 +76,29 @@ Use `oz schedule create` (with required flags) to define a new Scheduled Agent.
 oz schedule create \
   --name=NAME \
   --cron=SCHEDULE \
-  --prompt=PROMPT \
-  [--environment=ENVIRONMENT_ID] \
+  [--prompt=PROMPT] \
   [--skill=SPEC] \
+  [--environment=ENVIRONMENT_ID | --no-environment] \
   [--host=WORKER_ID] \
   [--mcp=SPEC] \
   [--model=MODEL_ID] \
-  [--file=PATH]
+  [--file=PATH] \
+  [--team[=UID] | --personal]
 ```
+
+Provide `--prompt`, `--skill`, or both.
 
 **Optional flags:**
 
 * `--skill <SPEC>` — use a skill as the base prompt (format: `repo:skill_name` or `org/repo:skill_name`). See [Skills for agents](/agents/capabilities/skills/#running-agents-from-skills).
+* `--no-environment` — run without an environment instead of prompting or failing when `--environment` is omitted.
 * `--host <WORKER_ID>` — run on a specific self-hosted worker instead of Warp-hosted infrastructure.
 * `--mcp <SPEC>` — attach MCP servers (inline JSON, file path, or UUID). Can be repeated.
 * `--model <MODEL_ID>` — override the default model.
 * `--file <PATH>` — load schedule configuration from a YAML or JSON file.
+* `--team[=UID]` / `--personal` — scope the schedule to a team or your personal account.
 
-[Environments](/factories/environments/) are optional — if you don't specify one, the scheduled agent runs in a barebones sandbox. Without an environment, the agent won't have access to your code repositories, pre-installed tools, or setup commands, so this is only suited for tasks that don't need your codebase.
+[Environments](/factories/environments/) are optional. If you omit both `--environment` and `--no-environment` (and don't set `environment_id` in `--file`), the CLI prompts you to pick an environment when environments exist, or exits with an error if none are configured. Pass `--no-environment` to run in a barebones sandbox without prompting. Without an environment, the agent won't have access to your code repositories, pre-installed tools, or setup commands, so this is only suited for tasks that don't need your codebase.
 
 :::caution
 `oz schedule create` has no **Agent** flag, so a schedule created with the CLI runs as its creator and opens pull requests under that person's GitHub account. To run it as a [cloud agent](/platform/agents/) instead, set **Agent** on the schedule from the <a href={`${VARS.WEB_APP_URL}/schedules`}>Schedules page</a> in the {VARS.WEB_APP} after creating it. See [Run identity and pull request authorship](/platform/triggers/scheduled-agents-quickstart/#run-identity-and-pull-request-authorship).
@@ -244,13 +249,13 @@ oz schedule update SCHEDULE_ID \
   [--name=NAME] \
   [--cron=SCHEDULE] \
   [--prompt=PROMPT] \
-  [--environment=ENVIRONMENT_ID] \
-  [--skill=SPEC] \
-  [--remove-skill] \
+  [--environment=ENVIRONMENT_ID | --remove-environment] \
+  [--skill=SPEC | --remove-skill] \
   [--host=WORKER_ID] \
   [--mcp=SPEC] \
   [--remove-mcp=SERVER_NAME] \
-  [--model=MODEL_ID]
+  [--model=MODEL_ID] \
+  [--file=PATH]
 ```
 
 **Additional update flags:**
@@ -261,6 +266,7 @@ oz schedule update SCHEDULE_ID \
 * `--mcp <SPEC>` — add MCP servers to this schedule.
 * `--remove-mcp <SERVER_NAME>` — remove an MCP server by name.
 * `--remove-environment` — remove the environment from this schedule.
+* `--file <PATH>` — load schedule updates from a YAML or JSON file.
 
 #### Examples
 

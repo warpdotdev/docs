@@ -66,7 +66,7 @@ For Warp-hosted Windows and macOS VMs, check [preinstalled software](#preinstall
 
     The image must match the runner's architecture and include `bash` and core utilities such as `ls` and `mkdir`. See [image and container-user requirements](/factories/environments/configuring-environments/) for runtime compatibility.
 
-    To pull a private image, choose a team-owned credential for the image's registry in the "Private image credential" dropdown when you create or edit the runner. See [Configuring AWS ECR credentials](/factories/secrets/aws-ecr/) for Amazon ECR.
+    To pull a private image, choose a team-owned credential for the image's registry in the "Private image credential" dropdown when you create or edit the runner. See [creating and attaching a private image credential](/factories/secrets/#creating-a-private-image-credential), or [Configuring AWS ECR credentials](/factories/secrets/aws-ecr/) for Amazon ECR.
 
     Linux supports any combination of CPU and memory as long as both are a power of two and within your plan's maximum resource limit.
 
@@ -253,7 +253,7 @@ oz runner update RUNNER_UID --name "NEW_RUNNER_NAME"
 oz runner update --name RUNNER_NAME --docker-image node:22
 ```
 
-When updating by UID, `--vcpus` and `--memory-gb` can be set independently. The value you don't pass is preserved. Updates can change the name, description, compute size, or sandbox image without recreating the runner.
+You can set `--vcpus` and `--memory-gb` independently whether you identify the runner by UID or `--name`; the value you don't pass is preserved. Passing `--setup-command` (`-c`) replaces the runner's existing setup commands instead of appending to them, so repeat `--setup-command` for every command you want to keep. Updates can change the name, description, setup commands, compute size, or sandbox image without recreating the runner.
 
 ### Delete a runner
 
