@@ -7,9 +7,12 @@ from pathlib import Path
 
 from common import DEFAULT_WORK_DIR
 from common import docs_repo_root
+from common import ensure_parent_dir
 from common import eprint
 from common import read_json_file
 
+FULL_LICENSES_URL = "https://docs.warp.dev/THIRD_PARTY_LICENSES.txt"
+DEFAULT_FULL_LICENSES_REL_PATH = Path("public/THIRD_PARTY_LICENSES.txt")
 SEPARATOR_RE = re.compile(r"^-{10,}$")
 DEP_RE = re.compile(r"^  - (.+)$")
 ALT_RE = re.compile(r"^(.+?)\s+\(([^)]+)\)$")
@@ -17,7 +20,10 @@ ALT_RE = re.compile(r"^(.+?)\s+\(([^)]+)\)$")
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Regenerate open-source-licenses.mdx from THIRD_PARTY_LICENSES.txt.",
+        description=(
+            "Regenerate open-source-licenses.mdx and public/THIRD_PARTY_LICENSES.txt "
+            "from THIRD_PARTY_LICENSES.txt."
+        ),
     )
     parser.add_argument(
         "--docs-repo",
@@ -43,6 +49,14 @@ def parse_args() -> argparse.Namespace:
         "--output-file",
         default=None,
         help="Output MDX file (default: docs open-source-licenses path).",
+    )
+    parser.add_argument(
+        "--full-licenses-output-file",
+        default=None,
+        help=(
+            "Output plain-text file for verbatim license text "
+            "(default: <docs-repo>/public/THIRD_PARTY_LICENSES.txt)."
+        ),
     )
     parser.add_argument(
         "--dry-run",
@@ -171,9 +185,8 @@ def _render_licenses_markdown(content: str) -> tuple[str, int]:
             "",
             "## Full License Text",
             "",
-            "```text",
-            content.strip(),
-            "```",
+            "The complete verbatim third-party license notices and copyright attributions are "
+            f"served in [THIRD_PARTY_LICENSES.txt]({FULL_LICENSES_URL}).",
             "",
         ],
     )
@@ -214,6 +227,11 @@ def main() -> int:
         else docs_root
         / "src/content/docs/support-and-community/community/open-source-licenses.mdx"
     )
+    full_licenses_output_file = (
+        Path(args.full_licenses_output_file).expanduser().resolve()
+        if args.full_licenses_output_file
+        else docs_root / DEFAULT_FULL_LICENSES_REL_PATH
+    )
 
     licenses_path: Path | None = None
     if args.licenses_file:
@@ -231,7 +249,8 @@ def main() -> int:
                 "--licenses-file. Skipping source-dependent license preview.",
             )
             eprint(
-                f"[dry-run] Would write {output_file} once a licenses source is available.",
+                f"[dry-run] Would write {output_file} and {full_licenses_output_file} "
+                "once a licenses source is available.",
             )
             return 0
         raise FileNotFoundError(
@@ -239,7 +258,8 @@ def main() -> int:
             "Run update_warp_app.py first, or pass --licenses-file explicitly.",
         )
 
-    licenses_content = licenses_path.read_text(encoding="utf-8")
+    licenses_bytes = licenses_path.read_bytes()
+    licenses_content = licenses_bytes.decode("utf-8")
     rendered_body, dep_count = _render_licenses_markdown(content=licenses_content)
 
     existing = output_file.read_text(encoding="utf-8") if output_file.exists() else ""
@@ -251,9 +271,21 @@ def main() -> int:
             f"[dry-run] Would write {output_file} using {licenses_path} "
             f"({dep_count} dependency rows).",
         )
+        eprint(
+            f"[dry-run] Would write {full_licenses_output_file} "
+            f"({len(licenses_bytes)} bytes).",
+        )
     else:
+        ensure_parent_dir(path=output_file)
+        ensure_parent_dir(path=full_licenses_output_file)
         output_file.write_text(final_output, encoding="utf-8")
+        if licenses_path.resolve() != full_licenses_output_file.resolve():
+            full_licenses_output_file.write_bytes(licenses_bytes)
         eprint(f"Wrote licenses doc: {output_file}")
+        eprint(
+            f"Wrote full licenses text: {full_licenses_output_file} "
+            f"({len(licenses_bytes)} bytes)",
+        )
         eprint(f"Source licenses file: {licenses_path}")
         eprint(f"Dependency rows written: {dep_count}")
 
