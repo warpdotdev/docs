@@ -78,7 +78,7 @@ See the [example factory definition](#example-factory-definition) or examples su
 
 ### Resource portability
 
-Warp Factories implements the resource kinds defined by the Open Factory Spec (OFS), plus Warp-specific and legacy resources. Warp `v1alpha1` files can include additional fields and semantics (such as `alias` and `credentialStrategy`) that OFS `v0.1` rejects, so they aren't directly interchangeable with OFS `v0.1`. Validate definitions against the destination schema before moving them.
+Warp `v1alpha1` files can include extra fields (such as `alias` and `credentialStrategy`) that Open Factory Spec (OFS) `v0.1` rejects, so validate definitions against the destination schema before moving them.
 
 | Resource | Scope | Open Factory Spec guide |
 | --- | --- | --- |
@@ -178,16 +178,12 @@ name: payments-factory
 
 This YAML-extension configuration doesn't validate Markdown frontmatter. Use one of the [definition validators](#validate-a-definition) for Markdown files.
 
-These `v1alpha1` schemas validate definitions for Warp Factories, including Warp-specific resources such as `routers/` and `self-improvement/`. For the open specification's `v0.1` schemas, see the [Open Factory Spec schemas](https://github.com/warpdotdev/open-factory-spec/tree/main/schemas); see the [`factory.yaml` note](#factoryyaml) below for `schemaVersion` requirements.
+These `v1alpha1` schemas validate definitions for Warp Factories, including Warp-specific resources such as `routers/` and `self-improvement/`. For the open specification's `v0.1` schemas, see the [Open Factory Spec schemas](https://github.com/warpdotdev/open-factory-spec/tree/main/schemas).
 
 ## `factory.yaml`
 
-:::note
-`factory.yaml` implements the [Open Factory Spec `factory.yaml` guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/factory.md) and [full specification](https://github.com/warpdotdev/open-factory-spec/blob/main/SPEC.md). Keep `schemaVersion: v1alpha1` for definitions validated and run by Warp Factories; the portable Open Factory Spec `v0.1` schemas use `schemaVersion: "0.1"`.
-:::
-
 **Required resource.**
-The root document names the factory, scopes it to repositories, and sets execution defaults.
+The root document names the factory, scopes it to repositories, and sets execution defaults. For the vendor-neutral specification of `factory.yaml`, see the [Open Factory Spec `factory.yaml` guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/factory.md) and [full specification](https://github.com/warpdotdev/open-factory-spec/blob/main/SPEC.md) (keep `schemaVersion: v1alpha1` for Warp Factories; OFS `v0.1` uses `"0.1"`).
 
 ```yaml title="factory.yaml"
 schemaVersion: v1alpha1
