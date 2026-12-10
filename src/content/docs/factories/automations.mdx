@@ -1,13 +1,13 @@
 ---
-title: Factory automations
+title: Factory Automations
 description: >-
   Configure factory automations with triggers and filters to control which
   events start runs and which worker handles the work.
 sidebar:
-  label: Factory automations
+  label: Factory Automations
 ---
 
-An **automation** starts factory work from a trigger. Filters narrow which events start work, and the target selects a worker or a [Factory Blueprints stage](/factories/blueprints/stages/). For example, send newly opened pull requests to review, but only for one repository's `main` branch.
+Factory Automations start factory work from triggers. An automation's filters narrow which events start work, and its target selects a worker or a [Factory Blueprints stage](/factories/blueprints/stages/). For example, send newly opened pull requests to review, but only for one repository's `main` branch.
 
 Automation filters decide whether an event enters the workflow. [Blueprint transitions](/factories/blueprints/routes/) decide what happens between stages after entry. Changing one does not replace the other.
 
@@ -68,7 +68,7 @@ This example reviews pull requests in `acme/api-service` targeting `main`, exclu
 ```markdown title="automations/pr-opened/automation.md"
 ---
 enabled: true
-agent: foreman
+worker: foreman
 triggers:
   - provider: github
     event: pull_request_opened
@@ -83,7 +83,7 @@ stop silently. Otherwise review it and post your findings and verdict on
 the PR.
 ```
 
-Plain lists include matching values; `not_in` excludes them. The [same matching rules](#how-matching-works) apply as in the editor. For complete definitions, see [`code-review-only`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/code-review-only) and [`common-automations`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/common-automations).
+Plain lists include matching values; `not_in` excludes them. The [same matching rules](#how-matching-works) apply as in the editor. For complete definitions, see [`code-review-only`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/code-review-only) and [`common-automations`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/common-automations).
 
 ### Target a blueprint stage
 

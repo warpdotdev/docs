@@ -18,12 +18,15 @@
     "test:og-output": "node scripts/validate-og-images.mjs",
     "favicon:generate": "node scripts/generate-favicons.mjs",
     "seo:audit": "node scripts/seo-audit.mjs",
-    "test:heading-tocs": "node scripts/validate-heading-tocs.mjs",
+    "test:heading-tocs": "node scripts/validate-heading-tocs.mjs && node --test scripts/validate-heading-wrappers.test.mjs && node scripts/validate-heading-wrappers.mjs",
     "test:heading-vars": "node --test src/plugins/heading-vars-core.test.mjs",
+    "test:sidebar": "node scripts/validate-sidebar.mjs",
+    "test:sidebar-current-page": "node --test src/lib/sidebar-current-page.test.mjs",
     "test:docs-markdown": "node --test src/integrations/docs-markdown-integration.test.js",
     "test:tracking-redirect": "node --test scripts/tracking-redirect.test.mjs",
     "test:redirect-slashes": "node --test scripts/redirect-slashes.test.mjs",
     "test:agent-discovery": "node --test scripts/agent-discovery.test.mjs",
+    "test:agent-hygiene": "node --test scripts/agent-hygiene.test.mjs",
     "test:markdown-canonical": "node --test scripts/markdown-canonical-headers.test.mjs",
     "test:agent-doc-outputs": "node scripts/validate-agent-doc-outputs.mjs",
     "test:tracking-routes": "node scripts/validate-tracking-routes.mjs",
@@ -31,15 +34,21 @@
     "test:kapa-webmcp": "node --test src/lib/kapa-webmcp.test.mjs",
     "test:kapa-support-escalation": "node --test src/lib/kapa-support-escalation.test.mjs",
     "test:homepage-json-ld": "node scripts/validate-homepage-json-ld.mjs",
+    "test:tab-panels-ssr": "node scripts/validate-tab-panels-ssr.mjs",
     "test:llms-txt": "node scripts/validate-llms-txt.mjs",
     "test:markdown-twins": "node scripts/validate-markdown-twins.mjs",
     "test:platform-reference-migration": "node scripts/validate-platform-reference-migration.mjs",
     "test:article-retirements": "node scripts/validate-article-retirements.mjs",
     "test:page-title-order": "node scripts/validate-page-title-order.mjs",
+    "test:aeo-openings": "node scripts/validate-aeo-answer-openings.mjs",
+    "check:aeo-openings": "node scripts/check-aeo-answer-openings.mjs",
+    "test:aeo-policy": "node --test scripts/aeo-answer-openings.test.mjs scripts/aeo-policy.test.mjs scripts/aeo-experiment-followup.test.mjs",
     "postinstall": "patch-package",
     "test:kapa-agent-retrieval": "node --test src/lib/kapa-agent-retrieval.test.mjs src/lib/retrieve-routing.test.mjs",
     "test:markdown-negotiation": "node --test scripts/markdown-negotiation.test.mjs src/lib/docs-markdown-retrieve.test.mjs",
-    "test:markdown-negotiation-routes": "node scripts/validate-markdown-negotiation-routes.mjs"
+    "test:markdown-negotiation-routes": "node scripts/validate-markdown-negotiation-routes.mjs",
+    "test:page-helpfulness": "node --test src/components/PageHelpfulness.test.mjs",
+    "test:docs-analytics": "node --test src/lib/docs-search-analytics.test.mjs src/lib/docs-site-analytics.test.mjs"
   },
   "engines": {
     "node": "^20.19.0 || ^22.12.0 || ^24"
@@ -54,7 +63,7 @@
     "@radix-ui/react-popover": "^1.1.15",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
-    "astro": "^7.4.5",
+    "astro": "^7.4.14",
     "astro-mermaid": "^2.1.0",
     "keymatch": "^1.0.5",
     "linkedom": "^0.18.12",
@@ -91,6 +100,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.8",
+    "@mdx-js/mdx": "^3.1.1",
     "patch-package": "^8.0.1",
     "typescript": "^5.9.3"
   }

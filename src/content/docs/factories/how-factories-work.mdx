@@ -66,6 +66,15 @@ A factory pauses when a person needs to decide. By default, that's three places:
 
 [Add gates](/factories/blueprints/gates/) for the first two decisions. Answer them in the original conversation with the foreman. A gate waits for your answer; outgoing transitions distinguish approval from requested changes. Use branch protection and repository permissions to enforce human-only merges.
 
+You can hand the foreman a rough request, such as a Slack message or an
+incomplete issue. The blueprint's triage and planning stages research,
+clarify, and define scope before building when those stages are
+configured. Prefer one coherent work item per request (one issue, one PR,
+one support thread). Large multi-repo programs work better as several
+work items than as a single unbounded request. Parallel work across work
+items uses separate runs; within one work item, stage transitions and
+gates define what blocks the next stage.
+
 ## How the factory improves itself
 
 [Scorers](/factories/measure-and-improve/scorers/) classify completed runs against criteria you write, and [Self-improvement](/factories/measure-and-improve/self-improvement/) groups the failures they flag into follow-up runs that propose fixes to the application code or to the factory's own definition. Every proposal arrives as a pull request for your review; nothing is adopted on its own.
@@ -78,7 +87,8 @@ A factory's workers, automations, runners, scorers, skills, and webhooks are con
 
 * [Factory Blueprints](/factories/blueprints/) - Choose stages, transitions, and gates
 * [Sizing a factory](/factories/#sizing-a-factory) - Which repositories belong in one factory
-* [Factory workers](/factories/factory-agents/) - What each default worker does and how to configure it
+* [Factory Workers](/factories/factory-agents/) - What each default worker does and how to configure it
 * [Connect your factory](/factories/connect-your-factory/) - Every way work can enter a factory
 * [Measure and improve a factory](/factories/measure-and-improve/) - Scorers, benchmarks, and Self-improvement
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Read the open specification behind Warp's factory definition format
 * [Build a self-improving agent](/guides/agent-workflows/build-a-self-improving-agent/) - Apply the same loop to a standalone agent

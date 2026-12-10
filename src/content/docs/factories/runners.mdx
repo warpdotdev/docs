@@ -19,19 +19,21 @@ Reuse a runner across workflows, or choose different instance sizes for lightwei
 
 ## Defaults and overrides
 
-Factory agents inherit the factory's default runner unless an agent or automation selects another. The factory default (`agentDefaults.runner`) must be Linux because it supplies the factory-managed environment. Individual agents and automations can select other supported operating systems.
+Factory workers inherit the factory's default runner unless a worker or automation selects another. The factory default (`workerDefaults.runner`, or legacy `agentDefaults.runner`) must be Linux because it supplies the factory-managed environment. Individual workers and automations can select other supported operating systems.
 
-When the foreman starts a configured agent, it can select a different runner for that dispatch. The saved agent configuration does not change. See [Select a runner for a task](/factories/factory-agents/creating-custom-agents/#select-a-runner-for-a-task).
+When the foreman starts a configured worker, it can select a different runner for that dispatch. The saved worker configuration does not change. See [Select a runner for a task](/factories/factory-agents/creating-custom-agents/#select-a-runner-for-a-task).
 
-Factories manage their repositories and workspace by default, so you don't need to create a separate environment. To use an existing one, set [`agentDefaults.environmentId`](/factories/factory-as-code/#agentdefaultsenvironmentid).
+Factories manage their repositories and workspace by default, so you don't need to create a separate environment. To use an existing one, set [`workerDefaults.environmentId`](/factories/factory-as-code/#agentdefaultsenvironmentid) (or legacy `agentDefaults.environmentId`).
 
 For standalone cloud runs, a run-level runner overrides the environment's default runner for that run only. Omitting `instanceShape` uses the workspace's default size.
 
 ## Configure runners for a factory
 
-In the [factory definition](/factories/factory-as-code/), `runners/*.yaml` files define runners. Set `agentDefaults.runner` to the default runner's name, or set `runner` on an agent or automation to override it.
+In the [factory definition](/factories/factory-as-code/), `runners/*.yaml` files define runners. Set `workerDefaults.runner` (or legacy `agentDefaults.runner`) to the default runner's name, or set `runner` on a worker or automation to override it.
 
 For Warp-managed factories, edit runner files in the [factory dashboard](/factories/factory-dashboard/#edit-definitions-in-the-factory-definition-tab). For GitHub-backed factories, edit them through pull requests in the definition repository. See [runner file syntax](/factories/factory-as-code/#runnersnameyaml) for fields and a complete example.
+
+To make additional CLI harnesses or Computer Use tools available in a Linux sandbox, set the runner's [`capabilities`](/factories/factory-as-code/#capabilities).
 
 ## How runners fit into cloud agent runs
 
@@ -62,7 +64,7 @@ Self-hosted runner settings don't provision capacity. Worker configuration contr
 
     The image must match the runner's architecture and include `bash` and core utilities such as `ls` and `mkdir`. See [image and container-user requirements](/factories/environments/configuring-environments/) for runtime compatibility.
 
-    To pull a private image, choose a team-owned credential for the image's registry in the "Private image credential" dropdown when you create or edit the runner. See [Configuring AWS ECR credentials](/factories/secrets/aws-ecr/) for Amazon ECR.
+    To pull a private image, choose a team-owned credential for the image's registry in the "Private image credential" dropdown when you create or edit the runner. See [creating and attaching a private image credential](/factories/secrets/#creating-a-private-image-credential), or [Configuring AWS ECR credentials](/factories/secrets/aws-ecr/) for Amazon ECR.
 
     Linux supports any combination of CPU and memory as long as both are a power of two and within your plan's maximum resource limit.
 
@@ -169,7 +171,7 @@ oz runner update RUNNER_UID --name "NEW_RUNNER_NAME"
 oz runner update --name RUNNER_NAME --docker-image node:22
 ```
 
-When updating by UID, `--vcpus` and `--memory-gb` can be set independently. The value you don't pass is preserved. Updates can change the name, description, compute size, or sandbox image without recreating the runner.
+You can set `--vcpus` and `--memory-gb` independently whether you identify the runner by UID or `--name`; the value you don't pass is preserved. Passing `--setup-command` (`-c`) replaces the runner's existing setup commands instead of appending to them, so repeat `--setup-command` for every command you want to keep. Updates can change the name, description, setup commands, compute size, or sandbox image without recreating the runner.
 
 ### Delete a runner
 

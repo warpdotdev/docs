@@ -59,12 +59,17 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							label: 'Blocks',
 							collapsed: true,
 							items: [
-								{ slug: 'terminal/blocks', label: 'Overview' },
 								{ slug: 'terminal/blocks/block-basics', label: 'Block basics' },
 								{ slug: 'terminal/blocks/block-actions', label: 'Block actions' },
 								{ slug: 'terminal/blocks/block-sharing', label: 'Block sharing' },
-								{ slug: 'terminal/blocks/find', label: 'Block find' },
-								{ slug: 'terminal/blocks/block-filtering', label: 'Block filtering' },
+								{
+									label: 'Finding and filtering output',
+									collapsed: true,
+									items: [
+										{ slug: 'terminal/blocks/find', label: 'Block find' },
+										{ slug: 'terminal/blocks/block-filtering', label: 'Block filtering' },
+									],
+								},
 								{ slug: 'terminal/blocks/background-blocks', label: 'Background blocks' },
 								'terminal/blocks/sticky-command-header',
 							],
@@ -84,10 +89,15 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							label: 'Command entry',
 							collapsed: true,
 							items: [
-								{ slug: 'terminal/entry', label: 'Overview' },
 								{ slug: 'terminal/entry/command-corrections', label: 'Command corrections' },
-								{ slug: 'terminal/entry/command-search', label: 'Command search' },
-								{ slug: 'terminal/entry/command-history', label: 'Command history' },
+								{
+									label: 'Command search',
+									collapsed: true,
+									items: [
+										{ slug: 'terminal/entry/command-search', label: 'Command search' },
+										{ slug: 'terminal/entry/command-history', label: 'Command history' },
+									],
+								},
 								{ slug: 'terminal/entry/synchronized-inputs', label: 'Synchronized inputs' },
 								{ slug: 'terminal/entry/yaml-workflows', label: 'YAML workflows' },
 							],
@@ -96,7 +106,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							label: 'Command completions',
 							collapsed: true,
 							items: [
-								{ slug: 'terminal/command-completions', label: 'Overview' },
 								{ slug: 'terminal/command-completions/completions', label: 'Tab completions' },
 								'terminal/command-completions/autosuggestions',
 							],
@@ -105,21 +114,25 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							label: 'Windows & Tabs',
 							collapsed: true,
 							items: [
-								{ slug: 'terminal/windows', label: 'Overview' },
 								'terminal/windows/tabs',
 								{ slug: 'terminal/windows/vertical-tabs', label: 'Vertical Tabs' },
-								'terminal/windows/split-panes',
+								{
+									label: 'Split panes',
+									collapsed: true,
+									items: [
+										'terminal/windows/split-panes',
+										{ slug: 'terminal/appearance/pane-dimming', label: 'Pane dimming & focus' },
+									],
+								},
 								'terminal/windows/tab-configs',
 								'terminal/windows/configurable-toolbar',
 								{ slug: 'terminal/windows/global-hotkey', label: 'Global hotkey' },
-								{ slug: 'terminal/sessions/launch-configurations', label: 'Launch Configurations (Legacy)' },
 							],
 						},
 						{
 							label: 'Sessions',
 							collapsed: true,
 							items: [
-								{ slug: 'terminal/sessions', label: 'Overview' },
 								{ slug: 'terminal/sessions/session-navigation', label: 'Session navigation' },
 								{ slug: 'terminal/sessions/session-restoration', label: 'Session restoration' },
 							],
@@ -128,14 +141,12 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							label: 'Terminal appearance',
 							collapsed: true,
 							items: [
-								{ slug: 'terminal/appearance', label: 'Overview' },
 								{ slug: 'terminal/appearance/themes', label: 'Themes' },
 								{ slug: 'terminal/appearance/custom-themes', label: 'Custom themes' },
 								{ slug: 'terminal/appearance/prompt', label: 'Prompt' },
 								'terminal/appearance/input-position',
 								{ slug: 'terminal/appearance/text-fonts-cursor', label: 'Text, fonts, & cursor' },
 								{ slug: 'terminal/appearance/size-opacity-blurring', label: 'Size, opacity, & blurring' },
-								{ slug: 'terminal/appearance/pane-dimming', label: 'Pane dimming & focus' },
 								{ slug: 'terminal/appearance/blocks-behavior', label: 'Blocks behavior' },
 								{ slug: 'terminal/appearance/tabs-behavior', label: 'Tabs behavior' },
 								{ slug: 'terminal/appearance/app-icons', label: 'Custom app icons' },
@@ -154,7 +165,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							label: 'Warpify overview',
 							collapsed: true,
 							items: [
-								{ slug: 'terminal/warpify', label: 'Overview' },
 								{ slug: 'terminal/warpify/subshells', label: 'Warpify subshells' },
 								{ slug: 'terminal/warpify/ssh', label: 'SSH with Warp features' },
 								// ssh-legacy is intentionally omitted: it's a fallback page linked
@@ -165,15 +175,20 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							label: 'More Features',
 							collapsed: true,
 							items: [
-								{ slug: 'terminal/more-features', label: 'Overview' },
 								'terminal/more-features/accessibility',
 								{ slug: 'terminal/more-features/files-and-links', label: 'Files, links, & scripts' },
 								{ slug: 'terminal/more-features/markdown-viewer', label: 'Markdown viewer' },
 								{ slug: 'terminal/more-features/working-directory', label: 'Working directory' },
 								'terminal/more-features/text-selection',
 								'terminal/more-features/full-screen-apps',
-								{ slug: 'terminal/more-features/notifications', label: 'Desktop notifications' },
-								{ slug: 'terminal/more-features/audible-bell', label: 'Audible terminal bell' },
+								{
+									label: 'Notifications',
+									collapsed: true,
+									items: [
+										{ slug: 'terminal/more-features/notifications', label: 'Desktop notifications' },
+										{ slug: 'terminal/more-features/audible-bell', label: 'Audible terminal bell' },
+									],
+								},
 								{ slug: 'terminal/more-features/settings-sync', label: 'Settings Sync (Beta)' },
 								{ slug: 'terminal/more-features/quit-warning', label: 'Terminal quit warning' },
 								{ slug: 'terminal/more-features/uri-scheme', label: 'Warp URI scheme' },
@@ -348,7 +363,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 				},
 				{
 					label: VARS.WARP_AGENT_CLI,
-					collapsed: true,
 					items: [
 						{ slug: 'agents/cli/oz-cli', label: 'Overview' },
 						{ slug: 'agents/cli/oz-cli/quickstart', label: 'Quickstart' },
@@ -406,31 +420,30 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					],
 				},
 				{
-					// Parallel to 'Agent configuration' in the Automation Platform tab.
-					// Scoped to the factory itself: who runs the work, how it is defined,
-					// and where it runs.
-				label: 'Factory configuration',
-				items: [
+					label: 'Factory configuration',
+					items: [
 						{
-							label: 'Factory Blueprints',
+							label: 'Blueprints',
+							collapsed: true,
 							items: [
-								{ slug: 'factories/blueprints', label: 'Factory Blueprints' },
+								{ slug: 'factories/blueprints', label: 'Overview' },
 								{ slug: 'factories/blueprints/stages', label: 'Defining blueprint stages' },
 								{ slug: 'factories/blueprints/routes', label: 'Configuring blueprint transitions' },
 								{ slug: 'factories/blueprints/gates', label: 'Adding gates to a blueprint' },
 							],
 						},
 						{
-							label: 'Factory workers',
+							label: 'Workers',
+							collapsed: true,
 							items: [
-								{ slug: 'factories/factory-agents', label: 'Factory workers' },
-								{ slug: 'factories/factory-agents/configuration', label: 'Configuring factory workers' },
-								{ slug: 'factories/factory-agents/creating-custom-agents', label: 'Creating custom workers' },
+								{ slug: 'factories/factory-agents', label: 'Overview' },
+								{ slug: 'factories/factory-agents/configuration', label: 'Configuration' },
+								{ slug: 'factories/factory-agents/creating-custom-agents', label: 'Custom workers' },
 							],
 						},
 						{
 							label: 'Harnesses',
-							collapsed: false,
+							collapsed: true,
 							items: [
 								{ slug: 'factories/harnesses', label: 'Overview' },
 								{ slug: 'factories/harnesses/warp-agent', label: 'Warp Agent' },
@@ -440,22 +453,38 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 								{ slug: 'factories/harnesses/authentication', label: 'Authentication' },
 							],
 						},
-						{ slug: 'factories/factory-skills', label: 'Factory skills' },
-						// Moved from 'Integrations' (was 'Automation filters'): this page is
-						// now the Automations primitive's conceptual home, parallel to Factory
-						// agents and Factory skills, not just a filters reference.
-						{ slug: 'factories/automations', label: 'Factory automations' },
-						{ slug: 'factories/automation-triggers' },
-						{ slug: 'factories/factory-as-code', label: 'Factory definition as code' },
-						{ slug: 'factories/permissions', label: 'Factory permissions' },
+						{ slug: 'factories/factory-skills', label: 'Skills' },
 						{
-							label: 'Infrastructure',
+							label: 'Automations',
+							collapsed: true,
 							items: [
-								{ slug: 'factories/infrastructure-and-security', label: 'Infrastructure and security' },
-								{ slug: 'factories/self-hosting/security-and-networking', label: 'Security and networking' },
-								{ slug: 'factories/deployment-patterns', label: 'Deployment patterns' },
+								{ slug: 'factories/automations', label: 'Overview' },
+								{ slug: 'factories/automation-triggers', label: 'Events and filters' },
+							],
+						},
+						{
+							label: 'Definition as code',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/factory-as-code', label: 'Overview' },
+								{ slug: 'factories/link-existing-definition', label: 'Create from an existing definition' },
+							],
+						},
+						{ slug: 'factories/permissions', label: 'Permissions' },
+						{ slug: 'factories/mcp', label: 'MCP servers' },
+					],
+				},
+				{
+					label: 'Infrastructure',
+					items: [
+						{ slug: 'factories/infrastructure', label: 'Overview' },
+						{ slug: 'factories/security', label: 'Factory security' },
+						{ slug: 'factories/zero-data-retention', label: 'Zero Data Retention (ZDR)' },
+						{
+							label: 'Hosting',
+							collapsed: true,
+							items: [
 								{ slug: 'factories/warp-hosting', label: 'Warp-hosted execution' },
-								{ slug: 'factories/zero-data-retention', label: 'Zero data retention (ZDR)' },
 								{ slug: 'factories/runners', label: 'Runners' },
 								{
 									label: 'Environments',
@@ -466,7 +495,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 										{ slug: 'factories/environments/troubleshooting-environments', label: 'Troubleshooting' },
 									],
 								},
-								{ slug: 'factories/mcp', label: 'MCP servers for agents' },
 								{
 									label: 'Managed self-hosting',
 									collapsed: true,
@@ -485,27 +513,47 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 										'factories/self-hosting/troubleshooting',
 									],
 								},
-								{
-									label: 'Secrets',
-									collapsed: true,
-									items: [
-										{ slug: 'factories/secrets', label: 'Managing factory secrets' },
-										{ slug: 'factories/secrets/aws-ecr', label: 'AWS ECR credentials' },
-									],
-								},
-								],
-							},
-						],
-					},
+								{ slug: 'factories/self-hosting/security-and-networking', label: 'Security and networking' },
+							],
+						},
+						{
+							label: 'Secrets',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/secrets', label: 'Managing factory secrets' },
+								{ slug: 'factories/secrets/aws-ecr', label: 'AWS ECR credentials' },
+							],
+						},
+					],
+				},
 				{
-					label: 'Code forges',
+					// 'Integrations' per HYC (8/17), replacing 'Work intake'.
+					//
+					// Code forges are integrations too: native connections cover both
+					// repository access and work intake. Keep the repository-access-only
+					// fallback beside them without implying equivalent event support.
+					//
+					// 'Connect your factory' leads because it is the overview for this
+					// group. The direct developer interfaces live in Developer tools
+					// rather than alongside third-party service integrations.
+					label: 'Integrations',
 					items: [
-						// Keep these established URLs while grouping repository connections
-						// separately from the services that route work into a factory.
-						{ slug: 'factories/integrations/github', label: 'GitHub' },
-						{ slug: 'factories/integrations/gitlab', label: 'GitLab' },
-						{ slug: 'factories/integrations/azure-devops', label: 'Azure DevOps' },
-						{ slug: 'factories/code-forges/other-code-forges', label: 'Other code forges' },
+						{ slug: 'factories/connect-your-factory', label: 'Connect your factory' },
+						{ slug: 'factories/integrations/permissions', label: 'Integration permissions' },
+						{
+							label: 'Code forges',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/integrations/github', label: 'GitHub' },
+								{ slug: 'factories/integrations/gitlab', label: 'GitLab' },
+								{ slug: 'factories/integrations/azure-devops', label: 'Azure DevOps' },
+								{ slug: 'factories/code-forges/other-code-forges', label: 'Other code forges' },
+							],
+						},
+						{ slug: 'factories/integrations/slack', label: 'Slack' },
+						{ slug: 'factories/integrations/teams', label: 'Microsoft Teams' },
+						{ slug: 'factories/integrations/linear', label: 'Linear' },
+						{ slug: 'factories/integrations/jira', label: 'Jira' },
 					],
 				},
 				{
@@ -518,49 +566,24 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					],
 				},
 				{
-					// 'Integrations' per HYC (8/17), replacing 'Work intake'.
-					//
-					// Code forges have their own group above because repository access is
-					// distinct from a service that starts or routes factory work.
-					//
-					// The per-service pages are listed directly rather than in a nested
-					// Integrations subgroup, which would have rendered as
-					// Integrations > Integrations > Slack.
-					//
-					// 'Connect your factory' leads because it is the overview for this
-					// group. The direct developer interfaces live in Developer tools
-					// rather than alongside third-party service integrations.
-					label: 'Integrations',
-					items: [
-						{ slug: 'factories/connect-your-factory', label: 'Connect your factory' },
-						{ slug: 'factories/integrations/permissions' },
-						{ slug: 'factories/integrations/slack', label: 'Slack' },
-						{ slug: 'factories/integrations/teams', label: 'Microsoft Teams' },
-						{ slug: 'factories/integrations/linear', label: 'Linear' },
-						{ slug: 'factories/integrations/jira', label: 'Jira' },
-					],
-				},
-				{
 					label: 'Developer tools',
 					items: [
 						{
 							label: 'API & SDKs',
+							collapsed: true,
 							items: [
 								{ slug: 'factories/developer-tools', label: 'Overview' },
 								{ slug: 'factories/factory-api', label: 'Factory endpoints' },
 								{ slug: 'factories/api-and-sdk', label: 'Agent & run endpoints' },
 								{ slug: 'factories/api-and-sdk/quickstart', label: 'Quickstart' },
-								{ slug: 'factories/api-and-sdk/demo-sentry-monitoring-with-sdk', label: 'Sentry monitoring demo' },
 								{ label: 'API reference', link: '/api/' },
-								{ label: 'Python SDK', link: 'https://github.com/warpdotdev/oz-sdk-python' },
-								{ label: 'TypeScript SDK', link: 'https://github.com/warpdotdev/oz-sdk-typescript' },
 								{ slug: 'factories/api-and-sdk/troubleshooting/errors', label: 'Errors' },
 							],
 						},
 						{ slug: 'factories/factory-mcp', label: 'Factory MCP' },
 						{
 							label: 'Webhooks',
-							collapsed: false,
+							collapsed: true,
 							items: [
 								{ slug: 'factories/webhooks', label: 'Overview' },
 								{ slug: 'factories/webhooks/vercel', label: 'Vercel' },
@@ -572,7 +595,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					label: 'Management & observability',
 					items: [
 						{ slug: 'factories/factory-home' },
-						{ slug: 'factories/factory-dashboard', label: 'Factory dashboard' },
+						{ slug: 'factories/factory-dashboard', label: 'Metrics' },
 						{ slug: 'factories/artifacts', label: 'Artifacts' },
 						{ slug: 'factories/preview-urls', label: 'Preview URLs' },
 					],
@@ -590,9 +613,10 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					label: 'Guides',
 					items: [
 						{ slug: 'factories/guides', label: 'Overview' },
-						{ slug: 'factories/guides/structuring-your-factory', label: 'Factory boundaries' },
+						{ slug: 'factories/guides/structuring-your-factory', label: 'Boundaries' },
 						{
 							label: 'Configure your factory',
+							collapsed: true,
 							items: [
 								{ slug: 'factories/guides/web-application-factory', label: 'Web application factory' },
 								{ slug: 'factories/guides/monorepo-factory', label: 'Monorepo factory' },
@@ -603,6 +627,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 						{ slug: 'factories/guides/testing-and-tuning-your-factory', label: 'Testing and tuning' },
 						{
 							label: 'Connect work intake',
+							collapsed: true,
 							items: [
 								{ slug: 'factories/guides/slack-to-pull-request', label: 'Slack to pull request' },
 								{ slug: 'factories/guides/jira-to-pull-request', label: 'Jira to pull request' },
@@ -666,6 +691,19 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 								{ slug: 'platform/agents', label: 'Cloud agent accounts' },
 								{ label: 'Skills for agents', link: '/agents/capabilities/skills/#running-agents-from-skills' },
 								'platform/secrets',
+								{ label: 'Environments', link: '/factories/environments/' },
+								{ label: 'Agent harnesses', link: '/factories/harnesses/' },
+								{ label: 'MCP servers', link: '/factories/mcp/' },
+								{
+									label: 'Code forges',
+									collapsed: true,
+									items: [
+										'platform/integrations/azure-devops',
+										'platform/integrations/bitbucket',
+										'platform/integrations/gitlab',
+									],
+								},
+								{ slug: 'platform/integrations/cloud-providers', label: 'Cloud-provider access' },
 							],
 						},
 						{
@@ -693,34 +731,21 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 								{ slug: 'platform/handoff/snapshots', label: 'Snapshots' },
 							],
 						},
+						{ label: 'API & SDKs', link: '/factories/developer-tools/' },
 						{ slug: 'platform/team-access-billing-and-identity', label: 'Cloud run access and billing' },
 						{ slug: 'platform/faqs', label: 'Cloud agent FAQs' },
 						{ slug: 'platform/unmanaged-execution', label: 'Unmanaged execution' },
 					],
 				},
 				{
-					// One group, not two, and not nested either way. platform/triggers
-					// lists integrations as one of six trigger types, so nesting
-					// Triggers under Integrations inverts the concept, and splitting
-					// them into siblings implies they are peers. A label naming both
-					// sidesteps the question.
-					//
-					// platform/triggers is the group overview: it already introduces
-					// both concepts and lists integrations among the trigger types.
-					// platform/integrations keeps a separate overview inside the
-					// Integrations subgroup rather than being merged into it -- it
-					// carries 20 inbound links and 19 legacy redirects, against 4 and 0
-					// for platform/triggers, so it is the more established URL of the
-					// two and not a deletion candidate.
 					label: 'Triggers & integrations',
 					items: [
-						{ slug: 'platform/triggers', label: 'Overview' },
+						{ slug: 'platform/integrations', label: 'Overview' },
 						{
-							// Overview-then-Quickstart, matching the GitHub Actions subgroup.
 							label: 'Scheduled agents',
 							collapsed: true,
 							items: [
-								{ slug: 'platform/triggers/scheduled-agents', label: 'Overview' },
+								{ slug: 'platform/triggers/scheduled-agents', label: 'Managing schedules' },
 								{ slug: 'platform/triggers/scheduled-agents-quickstart', label: 'Quickstart' },
 							],
 						},
@@ -728,7 +753,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							label: 'Integrations',
 							collapsed: true,
 							items: [
-								{ slug: 'platform/integrations', label: 'Overview' },
 								{ slug: 'platform/integrations/quickstart', label: 'Quickstart' },
 								'platform/integrations/slack',
 								'platform/integrations/linear',
@@ -742,10 +766,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 										{ slug: 'platform/integrations/quickstart-github-actions', label: 'Quickstart' },
 									],
 								},
-								'platform/integrations/azure-devops',
-								'platform/integrations/bitbucket',
-								'platform/integrations/gitlab',
-								{ slug: 'platform/integrations/cloud-providers', label: 'AWS, GCP, and other cloud providers' },
 							],
 						},
 					],

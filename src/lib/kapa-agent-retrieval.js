@@ -201,6 +201,10 @@ export function buildKapaRetrievalBody(query) {
  *   rateLimiter?: { check: (key: string, now?: number) => { allowed: boolean, limit: number, remaining: number, resetAt: number } } | null,
  *   rateLimitKey?: string,
  *   now?: number,
+ *   analyticsFetchImpl?: typeof fetch,
+ *   analyticsWriteKey?: string,
+ *   analyticsDataPlaneUrl?: string,
+ *   waitUntil?: (promise: Promise<unknown>) => void,
  * }} [options]
  * @returns {Promise<Response>}
  */
@@ -255,6 +259,51 @@ export async function handleRetrieveGet(request, options = {}) {
 
 	const upstreamBody = await upstreamResponse.text();
 	const contentType = upstreamResponse.headers.get('content-type') || 'application/json';
+
+	// GitBook-style Agents traffic: land agent content fetches in BQ via
+	// RudderStack. Never include raw query text (redact_query on Kapa side).
+	// Register with waitUntil when provided (Vercel) so delivery can finish
+	// after the response; otherwise await so local/tests still complete.
+	try {
+		const { DOCS_ANALYTICS_EVENTS, buildAgentRetrieveProperties, trackDocsEventFromEnv } =
+			await import('./docs-site-analytics.js');
+		let chunkCount = null;
+		if (upstreamResponse.ok && contentType.includes('json')) {
+			try {
+				const parsed = JSON.parse(upstreamBody);
+				if (Array.isArray(parsed)) chunkCount = parsed.length;
+				else if (Array.isArray(parsed?.chunks)) chunkCount = parsed.chunks.length;
+			} catch {
+				/* ignore parse errors for analytics only */
+			}
+		}
+		const analyticsPromise = Promise.resolve(
+			trackDocsEventFromEnv(
+				DOCS_ANALYTICS_EVENTS.AGENT_RETRIEVE,
+				buildAgentRetrieveProperties({
+					query_length: queryResult.query.length,
+					status: upstreamResponse.status,
+					ok: upstreamResponse.ok,
+					chunk_count: chunkCount,
+					user_agent: request.headers.get('user-agent') || '',
+				}),
+				{
+					// Never reuse the Kapa upstream fetchImpl — tests mock that.
+					fetchImpl: options.analyticsFetchImpl ?? globalThis.fetch,
+					writeKey: options.analyticsWriteKey,
+					dataPlaneUrl: options.analyticsDataPlaneUrl,
+				},
+			),
+		).catch(() => false);
+
+		if (typeof options.waitUntil === 'function') {
+			options.waitUntil(analyticsPromise);
+		} else {
+			await analyticsPromise;
+		}
+	} catch {
+		/* analytics must never fail the retrieve path */
+	}
 
 	return new Response(upstreamBody, {
 		status: upstreamResponse.status,

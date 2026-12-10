@@ -76,7 +76,7 @@ The coordinating worker follows the blueprint's transitions to skip unnecessary 
 
 ### Factory definition
 
-A factory's repositories, workers, automations, runners, skills, and MCP servers are declared in definition files hosted by Warp or in a GitHub repository your team owns. Changes to a definition hosted by GitHub go through pull request review like any other code. See [Factory definition as code](/factories/factory-as-code/).
+A factory's repositories, workers, automations, runners, skills, and MCP servers are declared in definition files hosted by Warp or in a GitHub repository your team owns. Warp's format implements the [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec). Changes to a definition hosted by GitHub go through pull request review like any other code. See [Factory definition as code](/factories/factory-as-code/).
 
 ### Work sources
 
@@ -86,11 +86,22 @@ The [Factory MCP](/factories/factory-mcp/) lets a local coding agent send work t
 
 ### Execution
 
-Every worker run in a factory is an ordinary [cloud agent run](/platform/) on the {VARS.WARP_AUTOMATION_PLATFORM}. Runs execute on Warp-hosted compute by default; Enterprise teams can keep checkout and execution on their own infrastructure with [managed self-hosting](/factories/self-hosting/). See [infrastructure and security](/factories/infrastructure-and-security/) for runners, inference, and credential boundaries.
+Every worker run in a factory is an ordinary [cloud agent run](/platform/) on the {VARS.WARP_AUTOMATION_PLATFORM}. Runs execute on Warp-hosted compute by default; Enterprise teams can keep checkout and execution on their own infrastructure with [managed self-hosting](/factories/self-hosting/). See [infrastructure and security](/factories/security/) for runners, inference, and credential boundaries.
+
+Factory cloud workers do not use a personal ChatGPT, Claude.ai, or Codex
+*subscription* sign-in. Fund inference with Warp-hosted models,
+team-managed keys, or
+[third-party harness auth secrets](/factories/harnesses/authentication/).
+See
+[inference for factory workers](/factories/managing-plans-and-billing/#inference-for-factory-workers).
+
+While a sandbox is alive,
+[preview URLs](/factories/preview-urls/) expose services running in that
+sandbox so you can open UI or API changes in a browser before merge.
 
 ### Evaluate and improve factory work
 
-Use the [factory dashboard](/factories/factory-dashboard/) to inspect PR activity, autonomy, cycle time, and cost. To evaluate and improve the work:
+Use **Metrics** in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> or a [factory dashboard](/factories/factory-dashboard/) to track spend, efficiency, PR productivity, autonomy, and adoption across your team or for a single factory. To evaluate and improve the work:
 
 * **[Scorers](/factories/measure-and-improve/scorers/)** - Classify runs against your criteria.
 * **[Benchmarks](/factories/benchmarks/)** - Compare configurations on the same tasks.
@@ -108,14 +119,20 @@ Group the repositories that ship together into one factory, and keep separate pr
 
 Don't split the same repositories across factories by team or task, such as frontend and platform. Add [custom workers](/factories/factory-agents/creating-custom-agents/) and [skills](/factories/factory-skills/) to specialize instead.
 
+Warp Factories does not add a separate "projects" product layer. A factory
+owns its repositories, workers, automations, and integrations. Issue
+trackers still use their own projects or teams as intake filters (for
+example Jira project keys or Linear teams).
+
 ## Related pages
 
 * [Warp Factories quickstart](/factories/quickstart/) - Create a factory and send its first work item
 * <a href={VARS.LEARN_URL}>Warp Learn</a> - Free course with videos and lessons on setup, configuration, and optimization
 * [How Warp Factories work](/factories/how-factories-work/) - The work-item lifecycle, stage by stage
-* [Factory workers](/factories/factory-agents/) - Understand default worker roles
+* [Factory Workers](/factories/factory-agents/) - Understand default worker roles
 * [Configuring factory workers](/factories/factory-agents/configuration/) - Choose models, harnesses, and instructions
 * [Multi-agent orchestration](/platform/orchestration/) - Fan out ad-hoc parent and child agents outside a standing factory
 * [Factory definition as code](/factories/factory-as-code/) - The definition file format, with working examples in [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples)
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Read the MIT-licensed specification for defining software factories as code
 * [Transitioning from Oz](/platform/transitioning-from-oz/) - Assess an existing web app, CLI, SDK, or API workflow
 * <a href={VARS.GET_STARTED_URL}>Get started with the Warp team</a> - Get help choosing and setting up a workflow

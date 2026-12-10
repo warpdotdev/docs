@@ -10,7 +10,7 @@ Connect investigation, planning, implementation, and review with [Factory Bluepr
 
 If issues are not reaching your factory, [connect GitHub](/factories/integrations/github/#connect-github-to-a-factory) before configuring intake below.
 
-Adapt the procedures and skills in [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/sdlc-issue-to-pr) to the blueprint created during setup. Each configured agent, called a worker, can handle more than one stage.
+Adapt the procedures and skills in [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) to the blueprint created during setup. Each configured agent, called a worker, can handle more than one stage.
 
 ## Prerequisites
 
@@ -58,11 +58,11 @@ For this workflow, add a plan-review gate and route implementation only from app
    In the implementation stage's `prompt` and `outputs`, require a [merge-risk assessment](#assess-risk-before-handoff) for the delivered head. Have the foreman include the assessment with the PR link and verification results at handoff.
 
 5. For visual acceptance criteria, configure a verification worker on the Warp Agent harness with Warp-hosted execution. Add a verification stage that receives the PR head and criteria and returns observations and shareable media links from its own run. Require the foreman to post those links with the tested commit on the PR. If the head changes, mark the evidence stale. Report unavailable verification or sharing as a blocker, not a pass. Follow the [Computer Use verification recipe](/factories/use-cases/computer-use-verification/) for app setup, sample data, and test accounts.
-6. Configure the intake automation to send selected issues to your foreman. Set its `agent` field to the foreman's configured name; the example uses `agent: foreman`. Replace the repository and label below with your choices from step 1.
+6. Configure the intake automation to send selected issues to your foreman. Set its `worker` field to the foreman's configured name. The example below uses `worker: foreman`. Replace the repository and label with your choices from step 1.
 
    ```markdown title="automations/sdlc-intake/automation.md"
    ---
-   agent: foreman
+   worker: foreman
    triggers:
      - provider: github
        event: issue_labeled
@@ -94,7 +94,7 @@ For this workflow, add a plan-review gate and route implementation only from app
 Read https://docs.warp.dev/factories/use-cases/end-to-end-sdlc-automation.md
 and connect triage, planning, implementation, and review in my factory for
 OWNER/REPO, started when a maintainer applies the INTAKE_LABEL label. Use
-https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/sdlc-issue-to-pr
+https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr
 for procedures and the skill layout. Configure them in the existing blueprint;
 do not replace it with the example's role prompts. Retain this page's intake
 and issue-mention approval workflow.
@@ -173,7 +173,7 @@ For each gap, ask the worker to mitigate it within the approved scope before han
 
 For example, consider a hypothetical PR that changes how terminal tabs are saved per document. Its diff matches the spec, but the impact includes existing saved layouts. Fresh-install tests do not establish whether older layouts survive. Reverting the commit might not recover overwritten state, and a layout reset might produce no error log. The handoff needs compatibility-test evidence and a recovery decision, even if the diff is small.
 
-The assessment is advisory. It does not replace independent code review, configure a Scorer, or authorize approval or merging. See [Add verification and merge risk in Warp Learn](https://www.warp.dev/learn/build-a-self-improving-software-factory/add-verification-and-merge-risk) for a skill-based exercise.
+The assessment is advisory. It does not replace independent code review, configure a [Scorer](/factories/measure-and-improve/scorers/), or authorize approval or merging. See [Add verification and merge risk in Warp Learn](https://www.warp.dev/learn/build-a-self-improving-software-factory/add-verification-and-merge-risk) for a skill-based exercise.
 
 ## Scope across repositories
 
@@ -192,5 +192,5 @@ If work needs to pass between separate factories, define the receiving factory, 
 
 * [Factory use cases](/factories/use-cases/) - Test individual stages before connecting them
 * [How Warp Factories work](/factories/how-factories-work/) - Review the default lifecycle and human decision points
-* [Factory workers](/factories/factory-agents/)
+* [Factory Workers](/factories/factory-agents/)
 * [Measure and improve a factory](/factories/measure-and-improve/) - Evaluate outcomes after the workflow is working

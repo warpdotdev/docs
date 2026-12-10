@@ -40,6 +40,8 @@ PROPER_FEATURE_NAMES = {
     "Oz CLI", "Oz Platform", "Project Rules",
     "Slash Commands", "Warp Drive",
     "Warp Platform", "Automation Platform", "Warp Factories", "Factory Blueprints", "Factory MCP", "Factory Workers",
+    "Factory Skills", "Factory Automations",
+    "Skills", "Benchmarks", "Scorer", "Scorers", "Self-improvement", "Metrics", "Artifacts",
     "Computer Use", "Full Terminal Use", "Zero Data Retention", "Single Sign-On",
     "Blocks", "Block", "Tab Configs", "Tab Config",
     "Launch Configuration", "Launch Configurations",
@@ -235,6 +237,48 @@ OZ_TERMS_TO_AVOID = [
     (r"\bOz agents?\b", "Use 'agent(s)' or 'Warp Agent(s)' depending on context"),
     (r"\b[Aa]mbient [Aa]gents?\b", "Use 'cloud agent(s)' — 'ambient' is no longer a product term"),
 ]
+
+# Singular possessive references to the Warp Agent ("Warp's Agent",
+# "Warp's agent", "Warp's own agent") should use "the Warp Agent".
+# Allows a single line wrap (e.g. folded YAML or wrapped prose) without
+# bridging across blank lines or Markdown block markers.
+_SINGLE_WRAP_WS = r"(?:[ \t]+|[ \t]*\n[ \t]*)"
+WARP_AGENT_POSSESSIVE_RE = re.compile(
+    rf"\bWarp['\u2019]s(?:{_SINGLE_WRAP_WS}own)?{_SINGLE_WRAP_WS}agent\b",
+    re.IGNORECASE,
+)
+_WARP_AGENT_NEXT_WORD_RE = re.compile(rf"{_SINGLE_WRAP_WS}([A-Za-z]+)")
+# When followed by one of these words, "agent" modifies a feature or noun
+# (e.g. "Warp's Agent Mode", "Warp's Agent Management Panel", "Warp's agent
+# observability") rather than naming the Warp Agent itself.
+WARP_AGENT_MODIFIER_NEXT_WORDS = {
+    "capabilities",
+    "cli",
+    "context",
+    "conversation",
+    "conversations",
+    "dashboard",
+    "experience",
+    "feature",
+    "features",
+    "input",
+    "interface",
+    "management",
+    "memory",
+    "mode",
+    "notification",
+    "notifications",
+    "observability",
+    "panel",
+    "platform",
+    "profile",
+    "profiles",
+    "session",
+    "sessions",
+    "settings",
+    "workflow",
+    "workflows",
+}
 
 # Tone: AI-generated-sounding words from AGENTS.md → Voice & tone → "Words to
 # avoid". Report-only (never auto-fixed): every hit needs a human rewrite that
@@ -478,13 +522,19 @@ def check_frontmatter(content: str, filepath: str) -> List[Issue]:
     return issues
 
 
-def _strip_markdown_formatting(text: str) -> str:
-    """Remove lightweight Markdown/HTML formatting from link text."""
-    text = re.sub(r"`([^`]*)`", r"\1", text)
+def _strip_markdown_emphasis(text: str) -> str:
+    """Remove bold/italic delimiters without removing wrapped prose newlines."""
     text = re.sub(r"\*\*([^*]*)\*\*", r"\1", text)
     text = re.sub(r"__([^_]*)__", r"\1", text)
     text = re.sub(r"\*([^*]*)\*", r"\1", text)
     text = re.sub(r"_([^_]*)_", r"\1", text)
+    return text
+
+
+def _strip_markdown_formatting(text: str) -> str:
+    """Remove lightweight Markdown/HTML formatting from link text."""
+    text = re.sub(r"`([^`]*)`", r"\1", text)
+    text = _strip_markdown_emphasis(text)
     text = re.sub(r"<[^>]+>", "", text)
     return text
 
@@ -1070,6 +1120,56 @@ def check_oz_terms(lines: List[str], filepath: str) -> List[Issue]:
     return issues
 
 
+def check_warp_agent_phrasing(lines: List[str], filepath: str) -> List[Issue]:
+    """Flag singular possessive 'Warp's Agent' / 'Warp's agent' / 'Warp's own agent'.
+
+    Matches across contiguous wrapped prose and folded frontmatter lines while
+    preserving original line numbers and block boundaries. Tracks fenced code
+    blocks by fence character and opening length (backticks and tildes), and
+    skips inline code, Markdown link/image destinations, changelogs, and
+    possessive modifiers of other nouns or feature names. Normalizes bold and
+    italic emphasis and exempts hyphenated modifiers such as "agent-based".
+    """
+    if "changelog" in Path(filepath).parts:
+        return []
+    masked: List[str] = []
+    fence: Optional[str] = None
+    for line in lines:
+        stripped = line.strip()
+        marker = re.match(r"^(`{3,}|~{3,})", stripped)
+        if marker:
+            value = marker.group(1)
+            if fence is None:
+                fence = value
+            elif value[0] == fence[0] and len(value) >= len(fence) and stripped == value:
+                fence = None
+            masked.append("")
+            continue
+        if fence is not None or stripped == "---":
+            masked.append("")
+            continue
+        masked.append(_strip_inline_code(_strip_markdown_destinations(line)))
+
+    content = _strip_markdown_emphasis("\n".join(masked))
+    issues = []
+    for m in WARP_AGENT_POSSESSIVE_RE.finditer(content):
+        # A hyphen joined to a word forms a modifier, not the singular name.
+        # Include Unicode hyphen/non-breaking hyphen, but not sentence dashes.
+        if re.match(r"[-\u2010\u2011][A-Za-z]", content[m.end():]):
+            continue
+        next_word_match = _WARP_AGENT_NEXT_WORD_RE.match(content[m.end():])
+        if next_word_match and next_word_match.group(1).lower() in WARP_AGENT_MODIFIER_NEXT_WORDS:
+            continue
+        line_num = content.count("\n", 0, m.start()) + 1
+        matched = re.sub(r"\s+", " ", m.group(0))
+        issues.append(Issue(
+            filepath, line_num, "warp-agent-phrasing",
+            f'Avoid "{matched}" → Use "the Warp Agent" (or "The Warp Agent" at sentence start)',
+            "warning",
+        ))
+    return issues
+
+
 def check_deprecated_terms(lines: List[str], filepath: str) -> List[Issue]:
     """Check for deprecated terminology (whitelist/blacklist/blocklist).
 
@@ -1470,14 +1570,15 @@ def check_platform_determiner(lines: List[str], filepath: str) -> List[Issue]:
 
 # "Warp Factories" is the infrastructure platform; a "factory" is an instance. A bare
 # capitalized "Factory" is never a proper noun, with two classes of exception:
-# the feature's own name (Factory MCP) and verbatim product strings the docs
+# approved feature names and verbatim product strings the docs
 # quote from the app. Both are matched on the word that FOLLOWS "Factory".
 FACTORY_ALLOWED_NEXT_WORDS = {
     # Feature names, capitalized as public feature names.
     "Blueprints",
     "MCP",
     "Workers",
-    "workers",
+    "Skills",
+    "Automations",
     # Verbatim UI strings. Changing these would make the docs disagree with the
     # screen, so they are quoted as-is until the app copy changes.
     "name",          # **Factory name** field in the setup wizard
@@ -1498,6 +1599,7 @@ FACTORY_ALLOWED_PHRASES = (
     "Default Factory role",           # verbatim Settings section heading
     "Factory API keys",               # verbatim UserSettings nav label (use-user-settings-sections.ts)
     "Factory branch",                 # verbatim benchmark dialog field label (setup-branch-picker.tsx)
+    "Factory folder",                 # verbatim link-definition field label (link-existing-definition-form.tsx)
     "Factory's CLI coding agent",     # Factory.ai, the company behind Droid
 )
 FACTORY_BARE = re.compile(r"\bFactory\b")
@@ -1575,6 +1677,8 @@ def check_factory_proper_noun(lines: List[str], filepath: str) -> List[Issue]:
                 continue
             nxt = re.match(r"\s+(\w+)", after)
             if nxt and nxt.group(1) in FACTORY_ALLOWED_NEXT_WORDS:
+                continue
+            if re.search(r"\bOpen\s+$", before) and re.match(r"\s+Spec\b", after):
                 continue
             if preceded_by_warp:
                 message = (
@@ -1766,6 +1870,210 @@ def check_callout_density(lines: List[str], filepath: str) -> List[Issue]:
     return issues
 
 
+ADMONITION_OPEN_RE = re.compile(
+    r"^([ \t]*)(:{3,})(note|tip|caution|danger)(?:\[[^\]]*\])?(?:\s+.*)?$"
+)
+ADMONITION_CLOSE_RE = re.compile(r"^([ \t]*)(:{3,})\s*$")
+FENCE_RE = re.compile(r"^([ \t]*)(`{3,}|~{3,})")
+
+
+def check_admonition_malformed(lines: List[str], filepath: str) -> List[Issue]:
+    """Flag Starlight ::: admonitions with mismatched indentation or unclosed fences."""
+    issues: List[Issue] = []
+    in_code_block = False
+    fence_char = ""
+    fence_len = 0
+
+    in_admonition = False
+    open_line = 0
+    open_indent_len = 0
+    open_colons_len = 0
+    reported_body_mismatch = False
+
+    for i, line in enumerate(lines, 1):
+        fence_match = FENCE_RE.match(line)
+        if fence_match:
+            marker = fence_match.group(2)
+            if not in_code_block:
+                in_code_block = True
+                fence_char = marker[0]
+                fence_len = len(marker)
+            elif marker[0] == fence_char and len(marker) >= fence_len and not line[fence_match.end():].strip():
+                in_code_block = False
+                fence_char = ""
+                fence_len = 0
+            continue
+
+        if in_code_block:
+            continue
+
+        if not in_admonition:
+            m_open = ADMONITION_OPEN_RE.match(line)
+            if m_open:
+                in_admonition = True
+                open_line = i
+                open_indent_len = len(m_open.group(1).expandtabs(4))
+                open_colons_len = len(m_open.group(2))
+                reported_body_mismatch = False
+            continue
+
+        m_close = ADMONITION_CLOSE_RE.match(line)
+        if m_close and len(m_close.group(2)) >= open_colons_len:
+            close_indent_len = len(m_close.group(1).expandtabs(4))
+            if close_indent_len != open_indent_len:
+                issues.append(Issue(
+                    filepath, i, "admonition-malformed",
+                    f"Closing ':::' fence indentation ({close_indent_len} spaces) does not "
+                    f"match opening admonition on line {open_line} ({open_indent_len} spaces)",
+                    "error",
+                ))
+            in_admonition = False
+            continue
+
+        if line.strip() and open_indent_len > 0 and not reported_body_mismatch:
+            line_indent_len = len(line[:len(line) - len(line.lstrip(" \t"))].expandtabs(4))
+            if line_indent_len < open_indent_len:
+                issues.append(Issue(
+                    filepath, i, "admonition-malformed",
+                    f"Admonition body line indentation ({line_indent_len} spaces) is less than "
+                    f"opening fence on line {open_line} ({open_indent_len} spaces); Starlight "
+                    "will not render this callout",
+                    "error",
+                ))
+                reported_body_mismatch = True
+
+    if in_admonition:
+        issues.append(Issue(
+            filepath, open_line, "admonition-malformed",
+            f"Unclosed Starlight admonition fence opened on line {open_line}",
+            "error",
+        ))
+    return issues
+
+
+TAB_ITEM_OPEN_RE = re.compile(r'<TabItem\b[^>]*\blabel\s*=\s*["\']([^"\']+)["\'][^>]*>', re.IGNORECASE)
+TAB_ITEM_CLOSE_RE = re.compile(r"</TabItem\s*>", re.IGNORECASE)
+MAC_SYMBOL_RE = re.compile(r"[⌘⌥]")
+INLINE_CODE_SPAN_RE = re.compile(r"`([^`]+)`")
+MAC_MODIFIER_IN_CODE_RE = re.compile(r"(?:^|[\s+])(?:Cmd|Option)\+|\+(?:Cmd|Option)(?:$|[\s+])")
+PLATFORM_CONTRAST_RE = re.compile(r"\b(?:macos|mac\s+os|on\s+mac|instead\s+of|mac-only|macos-only)\b", re.IGNORECASE)
+
+
+def check_platform_tab_shortcut_mismatch(lines: List[str], filepath: str) -> List[Issue]:
+    """Flag macOS-only key symbols inside Windows or Linux <TabItem> blocks."""
+    issues: List[Issue] = []
+    in_code_block = False
+    fence_char = ""
+    fence_len = 0
+    current_tab_label: Optional[str] = None
+
+    for i, line in enumerate(lines, 1):
+        fence_match = FENCE_RE.match(line)
+        if fence_match:
+            marker = fence_match.group(2)
+            if not in_code_block:
+                in_code_block = True
+                fence_char = marker[0]
+                fence_len = len(marker)
+            elif marker[0] == fence_char and len(marker) >= fence_len and not line[fence_match.end():].strip():
+                in_code_block = False
+                fence_char = ""
+                fence_len = 0
+            continue
+
+        if in_code_block:
+            continue
+
+        m_tab = TAB_ITEM_OPEN_RE.search(line)
+        if m_tab:
+            label = m_tab.group(1).strip()
+            lower = label.lower()
+            if ("windows" in lower or "linux" in lower) and "mac" not in lower:
+                current_tab_label = label
+            else:
+                current_tab_label = None
+            continue
+
+        if TAB_ITEM_CLOSE_RE.search(line):
+            current_tab_label = None
+            continue
+
+        if not current_tab_label:
+            continue
+
+        if PLATFORM_CONTRAST_RE.search(line):
+            continue
+
+        sym_match = MAC_SYMBOL_RE.search(line)
+        if sym_match:
+            issues.append(Issue(
+                filepath, i, "platform-tab-shortcut-mismatch",
+                f"macOS-only key symbol '{sym_match.group(0)}' inside '{current_tab_label}' tab",
+                "error",
+            ))
+            continue
+
+        for code_match in INLINE_CODE_SPAN_RE.finditer(line):
+            mod_match = MAC_MODIFIER_IN_CODE_RE.search(code_match.group(1))
+            if mod_match:
+                issues.append(Issue(
+                    filepath, i, "platform-tab-shortcut-mismatch",
+                    f"macOS-only shortcut modifier '{mod_match.group(0).strip()}' inside '{current_tab_label}' tab",
+                    "error",
+                ))
+                break
+
+    return issues
+
+
+SHELL_CONFIG_DIR_CMD_RE = re.compile(
+    r"(?:^|[;&|]\s*|\$\s+)(?:nano|vim|vi|code|cat|source|\.)\s+"
+    r"['\"]?~/\.config/fish/?['\"]?(?=$|[\s;&|)`\"'])"
+)
+
+
+def check_shell_config_directory_target(lines: List[str], filepath: str) -> List[Issue]:
+    """Flag shell commands targeting ~/.config/fish directory instead of ~/.config/fish/config.fish."""
+    issues: List[Issue] = []
+    in_code_block = False
+    fence_char = ""
+    fence_len = 0
+
+    for i, line in enumerate(lines, 1):
+        fence_match = FENCE_RE.match(line)
+        if fence_match:
+            marker = fence_match.group(2)
+            if not in_code_block:
+                in_code_block = True
+                fence_char = marker[0]
+                fence_len = len(marker)
+            elif marker[0] == fence_char and len(marker) >= fence_len and not line[fence_match.end():].strip():
+                in_code_block = False
+                fence_char = ""
+                fence_len = 0
+            continue
+
+        if in_code_block:
+            if SHELL_CONFIG_DIR_CMD_RE.search(line.strip()):
+                issues.append(Issue(
+                    filepath, i, "shell-config-directory-target",
+                    "Command targets directory '~/.config/fish' instead of config file '~/.config/fish/config.fish'",
+                    "error",
+                ))
+            continue
+
+        for code_match in INLINE_CODE_SPAN_RE.finditer(line):
+            if SHELL_CONFIG_DIR_CMD_RE.search(code_match.group(1).strip()):
+                issues.append(Issue(
+                    filepath, i, "shell-config-directory-target",
+                    "Command targets directory '~/.config/fish' instead of config file '~/.config/fish/config.fish'",
+                    "error",
+                ))
+                break
+
+    return issues
+
+
 # Cache glossary terms once at module level
 _glossary_cache: Optional[set] = None
 
@@ -1791,11 +2099,15 @@ def run_all_checks(filepath: Path) -> List[Issue]:
     issues.extend(check_screenshot_widths(lines, str(filepath)))
     issues.extend(check_video_embed_titles(lines, str(filepath)))
     issues.extend(check_callout_syntax(lines, str(filepath)))
+    issues.extend(check_admonition_malformed(lines, str(filepath)))
+    issues.extend(check_platform_tab_shortcut_mismatch(lines, str(filepath)))
+    issues.extend(check_shell_config_directory_target(lines, str(filepath)))
     issues.extend(check_tone_buzzwords(lines, str(filepath)))
     issues.extend(check_meta_openers(lines, str(filepath)))
     issues.extend(check_callout_density(lines, str(filepath)))
     issues.extend(check_product_casing(lines, str(filepath)))
     issues.extend(check_oz_terms(lines, str(filepath)))
+    issues.extend(check_warp_agent_phrasing(lines, str(filepath)))
     issues.extend(check_deprecated_terms(lines, str(filepath)))
     issues.extend(check_hardcoded_vars(lines, str(filepath)))
     issues.extend(check_platform_determiner(lines, str(filepath)))

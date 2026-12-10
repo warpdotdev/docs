@@ -117,7 +117,7 @@ Naming and formatting reviewed November 10, 2026 against `AGENTS.md` and the app
   *Usage note:* Treat as a feature name.
 
 - **Skill** / **Skills** — Reusable instruction packages (`SKILL.md` directories) that agents load on demand to perform specialized tasks.
-  *Usage note:* Capitalize when referring to the Warp feature; lowercase for individual skill files or generic skills.
+  *Usage note:* Capitalize when referring to the Warp feature; lowercase for individual skill files or generic skills. **Factory Skills** is the full feature name in factory-specific contexts, not a rename of the general Skills feature.
 
 - **Slash Commands** — Built-in commands you run by typing `/` to trigger actions (or run saved prompts).
 
@@ -257,7 +257,7 @@ catches the literal, `platform-determiner` catches a missing article.
 ### Warp Agent vs the Automation Platform
 
 - **Warp Agent** — Warp's built-in agent harness. Capitalized, singular, treated as a proper noun. Use "Warp Agent" when specifically referring to the built-in harness, especially when contrasting with third-party agents (Claude Code, Codex, etc.), or when referencing the Settings label (**Settings** > **Agents** > **Warp Agent**). Use lowercase "agent" / "agents" everywhere else.
-  *Usage note:* Avoid ambiguous singular "Warp's agent" — use "the Warp Agent" for the built-in harness or "the Warp Agent harness" for the server-side runtime. Plural **"Warp's Agents"** is approved when referring to agents in Warp (confirmed November 30, 2026, `@hongyi-chen`), alongside generic "agents".
+  *Usage note:* Standardize singular references on **"the Warp Agent"** (or **"The Warp Agent"** at sentence start) rather than `"Warp's Agent"`, `"Warp's agent"`, or `"Warp's own agent"` (confirmed December 1, 2026, `@hongyi-chen`, PR #1123); use `"the Warp Agent harness"` for the server-side runtime. Exemptions: approved plural **"Warp's Agents"** / **"Warp's agents"** (confirmed November 30, 2026, `@hongyi-chen`) alongside generic `"agents"`, possessive modifiers of other nouns or features (`"Warp's Agent Mode"`, `"Warp's Agent Management Panel"`, `"Warp's agent observability"`, `"Warp's agent interface"`, `"Warp's agentic terminal"`), and historical changelog entries.
   *Usage note:* In prose the term takes the definite article — "the Warp Agent". Reserve the bare form for headings, sidebar labels, page titles, and the Settings path. "Runs the Warp Agent" reads correctly; "runs Warp Agent" reads as a different product.
 - **The Automation Platform is the platform, not the agent.** Never introduce it as "Warp's agent" or equate the two. The Automation Platform runs and coordinates agents; the Warp Agent is the agent.
 - **Warp Agent CLI** — The standalone terminal program (the `warp` binary) that runs the Warp Agent in any terminal, including over SSH and on machines without the Warp app. Documented at `/agents/cli/`.
@@ -321,6 +321,7 @@ ended — "Ask the Automation Platform to..." is plainly wrong. Address the agen
 - ❌ "Ozzies" → Use "agents", "instances", or "subagents"
 - ❌ "Deploying an Oz" → Use "Deploying an agent"
 - ❌ "The Oz Agent" → Use "the agent" or "the Warp Agent"
+- ❌ "Warp's Agent" / "Warp's agent" / "Warp's own agent" → Use "the Warp Agent" (singular built-in harness) or "agents" / "Warp's Agents" (plural). Possessive modifiers of other nouns ("Warp's Agent Mode", "Warp's Agent Management Panel", "Warp's agentic terminal") and historical changelog entries are exempt.
 - ❌ "Oz is running" → Use "An agent is running" or "A run is in progress"
 - ❌ "AI agents" → Use "agents" (the "AI" prefix is redundant)
 - ❌ "Ambient Agents" / "ambient agents" → Use "Cloud Agents" / "cloud agents" ("ambient" is no longer a product term; acceptable only in code identifiers like `AmbientAgentConfig`)
@@ -395,6 +396,8 @@ specific interface changes, not on an inferred retirement date:
 
 Naming and formatting reviewed November 10, 2026 against `AGENTS.md` and `.agents/rules/warp-positioning.md`. Literal UI spelling is preserved; the formatting corrections do not certify interface availability.
 
+Capitalization reviewed December 7, 2026 for the feature/resource distinctions below. Rachael reported approval of the matrix from HYC and Chris M on December 4 and Dushka and Ben on December 7. This records naming approval, not a re-verification of technical definitions or every glossary entry. Ben's Metrics correction was checked against the production-delivered web client and directly confirmed by Rachael in the signed-in production desktop web app on December 7.
+
 ### The platform/factory rule
 
 **Warp Factories** names the infrastructure platform and is always written in
@@ -444,7 +447,7 @@ Docs match the screen; the fix belongs in the app.
   *Usage note:* Use quotation marks, not bold, for the non-clickable field label "Foreman name", and use `alias` when referring to the definition key. Factory setup defaults it to the factory's name, so the two usually match — say so wherever a reader could mistake the handle for the factory itself. This collision is the main reported source of foreman/factory confusion.
 
 - **Factory Blueprints** — The feature for defining how work moves through a factory, with stages, assigned workers, transitions, and gates.
-  *Usage note:* Use **Factory Blueprints** for the feature name, page title, sidebar entry, and first mention on pages that introduce the feature. Once context is clear, use lowercase "blueprint" or "blueprints" for individual items (for example, "Factory Blueprints define how work moves through your factory... Choose a blueprint..."). Keep generic uses lowercase, and keep existing URLs (`/factories/blueprints/`) and code identifiers (`blueprint`) intact.
+  *Usage note:* Use **Factory Blueprints** for the feature name, page title, and first mention on pages that introduce the feature. The contextual docs sidebar label can be **Blueprints**. Once context is clear, use lowercase "blueprint" or "blueprints" for individual items (for example, "Factory Blueprints define how work moves through your factory... Choose a blueprint..."). Keep generic uses lowercase, and keep existing URLs (`/factories/blueprints/`) and code identifiers (`blueprint`) intact.
 
 - **Factory MCP** — The MCP server that lets any coding agent or MCP client interact with a factory: push work in, pull status, or guide sessions.
   *Usage note:* Capitalize both words as the feature's own shipped name — the server registers as `warp-factory` and its skill calls itself "the Warp Factory MCP." Do not generalize the exception to generic phrases.
@@ -452,11 +455,21 @@ Docs match the screen; the fix belongs in the app.
 - **Factory Workers** — Configured agents assigned to run stages in a factory.
   *Usage note:* Capitalize **Factory Workers** (capital `F`, capital `W`) as the feature name; lowercase "worker" or "workers" for individual generic instances once context is clear. Confirmed November 30, 2026 (`@hongyi-chen`).
 
+- **Factory Skills** — The feature for giving factory workers reusable instruction packages.
+  *Usage note:* Capitalize the full feature name when introducing or naming it. Lowercase individual "skill"/"skills" and generic phrases such as "your factory's skills." Use **Skills** as the contextual docs sidebar label. Keep `SKILL.md`, skill IDs, paths, and the general Skills feature name unchanged.
+
+- **Factory Automations** — The feature for starting factory work from connected-tool events and schedules.
+  *Usage note:* Capitalize the full feature name; lowercase individual "automation"/"automations." Write "Use Factory Automations" but "edit your factory's automations." Use **Automations** as the contextual docs sidebar label. The resource definition below and the Automation Platform name are unchanged.
+
 - **`warp-factory`** — The conventional key for the Factory MCP server in an MCP client's configuration, as in `claude mcp add ... warp-factory` or a `"warp-factory": { "url": ... }` entry.
   *Usage note:* A name the reader chooses in their own client, not a Warp-owned identifier, and unrelated to a factory's name or a foreman's handle. Always code-formatted. Do not write it as `@warp-factory`, and do not introduce it as if it names a factory. Note that the same string also appears in the `warp-factory-examples` repository name and in an example IAM role — those are unrelated.
 
-- **factory dashboard** / **Dashboard** — The web app surface for operating a single factory: its work items, runs, agents, automations, and settings.
-  *Usage note:* Lowercase common noun. Distinct from **Dashboard**, the metrics page inside it, which is also the factory's landing page — bold **Dashboard** when you mean that page, and leave "factory dashboard" unbolded when you mean the surface. Replaced "control room," a docs-only coinage that appeared nowhere in the product.
+- **factory dashboard** / **Metrics** — The web app surface for operating a single factory: its work items, runs, agents, automations, and settings.
+  *Usage note:* Lowercase "factory dashboard" for the overall surface. **Metrics** is the named metrics page inside it; bold **Metrics** when identifying the clickable page. Do not replace generic dashboard references with Metrics. Preserve existing `/dashboard` routes and code identifiers. Match literal labels in surface-specific instructions rather than assuming every interface uses the desktop name. Replaced "control room," a docs-only coinage that appeared nowhere in the product.
+  *Verification note:* The production web client's desktop navigation uses Metrics; its responsive mobile-browser navigation code retains Dashboard. This is a web-layout distinction, not evidence about the separate native mobile app's availability.
+
+- **Benchmarks** — The feature for comparing agent configurations on fixed tasks.
+  *Usage note:* Capitalize the named feature or exact page label. Lowercase individual "benchmark"/"benchmarks" and "benchmark suite": "Use Benchmarks" but "create a benchmark suite." Do not introduce "Factory Benchmarks" as a feature name; preserve literal API names and paths.
 
 - **webhook** / **Webhook** — A factory resource with a name, authentication mode, secret, and ingress URL that receives external HTTP events and triggers automations.
   *Usage note:* Lowercase in prose; capitalize when quoting UI labels.
@@ -467,7 +480,7 @@ Docs match the screen; the fix belongs in the app.
 - **runner** — A factory resource, defined by a `runners/<name>.yaml` file, that defines the compute a run executes on: operating system, architecture, sandbox image, and instance shape. Agents and automations select a runner by name, or inherit the factory's default.
   *Usage note:* Lowercase common noun. Scoped to a factory's definition; distinct from the general [cloud agent runner](/factories/runners/) reference, which covers the same concept for standalone cloud agents outside a factory.
 
-- **Scorer** / **Scorers** — A configured LLM judge, scoped per factory to chosen agents and sampled at a set rate, that classifies completed runs against criteria you write, such as "did the agent run the tests before opening a PR?" A Scorer assigns a label (a classification with a score), not a freeform numeric grade. Feeds the **Dashboard** page's Scorer cards, benchmarks, and Self-improvement.
+- **Scorer** / **Scorers** — A configured LLM judge, scoped per factory to chosen agents and sampled at a set rate, that classifies completed runs against criteria you write, such as "did the agent run the tests before opening a PR?" A Scorer assigns a label (a classification with a score), not a freeform numeric grade. Feeds the **Metrics** page's Scorer cards, benchmarks, and Self-improvement.
   *Usage note:* Capitalize "Scorer"/"Scorers" when referring to the feature or a configured instance ("create a Scorer," "Scorer cards"); lowercase only for a generic instance count or file listing ("two scorers," alongside "skills" in an example tree). Say "classify," never "grade" — the docs draw this distinction deliberately. The unit a Scorer evaluates is a **run** (a single agent execution), not a "conversation" or "completed work." `measure-and-improve/scorers.mdx` is the canonical page for what a Scorer is and how to configure one; other pages link there rather than repeating the definition.
 
 - **Self-improvement** — The factory dashboard view listing pull requests proposed to improve a factory's configuration based on Scorer results.

@@ -44,7 +44,7 @@ Declare the `jira` integration in `factory.yaml` (`integrations: [{type: jira}]`
 ```markdown title="automations/jira-assignment/automation.md"
 ---
 enabled: true
-agent: foreman
+worker: foreman
 triggers:
   - provider: jira
     event: agent_session_created
@@ -70,6 +70,8 @@ Use the trigger's `filter` to narrow what matches:
 
 For example, `app_mentioned` with `project_keys: [ENG]` and `keywords: [investigate, fix]` matches a comment mentioning Warp in `ENG` when its text contains either substring.
 
+For more complex work-item conditions in definition files, set `filter.jql` instead of project and current-label filters. Keep any existing exclusions in the query. See [Jira queries](/factories/automation-triggers/#jira-queries) for an example and the event-specific filters you can combine with it.
+
 Active filters combine with AND; within a plain list, any listed value is a match. Omit an optional filter to add no restriction. See the [Jira trigger reference](/factories/automation-triggers/#jira) for all Jira events and [automation filters](/factories/automations/) for matcher syntax.
 
 :::caution
@@ -84,7 +86,7 @@ Jira shows the task's status as it progresses: submitted, working, waiting for i
 
 Replies in the same agent session continue the same run, even after the agent finishes a turn, so you can answer questions or add direction mid-task.
 
-When the run finishes, the result appears in the agent session. The agent doesn't comment on the work item unless you ask it to. The agent can act in Jira when asked: update the work item, post or edit comments, change workflow status, add or remove labels, or reassign it. State the actions you want in the automation instructions or the assignment; Jira permissions and valid workflow transitions apply to everything the agent does.
+When the run finishes, the result appears in the agent session. The agent doesn't comment on the work item unless you ask it to. The agent can act in Jira when asked: update the work item, post or edit comments, change workflow status, add or remove labels, or reassign it. State the actions you want in the automation instructions or the assignment; Jira permissions and valid workflow transitions apply to everything the agent does. For the full list of built-in tools, including attachment downloads and uploads, see [Available Jira tools](/platform/integrations/jira/#available-jira-tools).
 
 ## Permissions
 
@@ -122,7 +124,7 @@ To withdraw the app's site access, a site admin manages or uninstalls it in [Atl
 ## Troubleshooting
 
 * **Warp is unavailable in Jira** - Confirm the Warp app is installed on the Jira Cloud site. On the app's **Configure** page, click **Connect to Warp** if the installation isn't connected to a workspace. If someone else is completing setup, confirm that their setup link is still active.
-* **No run starts** - Confirm an enabled automation exists for the event you're testing, its agent is available, and its project and label filters match the work item. For `app_mentioned`, also check any keyword filter against the comment text.
+* **No run starts** - Confirm an enabled automation exists for the event you're testing, its agent is available, and its project and label filters, or JQL query, match the work item. For `app_mentioned`, also check any keyword filter against the comment text.
 * **Jira asks you to connect an account** - [Link your own Jira account to Warp](/platform/integrations/jira/#connecting-your-jira-account-to-warp), then retry the assignment or mention. Installing the app and connecting the site doesn't link every teammate's account.
 * **Jira tools say the automation's creator needs to connect** - The automation creator must link their Jira account to Warp using the tool response's **Connect Warp** link.
 * **The session shows no result** - Open the matching automation's run to see whether the agent is still working, waiting for input, or failed.
