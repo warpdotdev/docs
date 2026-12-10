@@ -8,7 +8,7 @@ sidebar:
 ---
 import { VARS } from '@data/vars';
 
-A factory definition is a versioned tree of YAML and Markdown files rooted at `factory.yaml`. It defines [Factory Workers](/factories/factory-agents/), an optional [Factory Blueprints](/factories/blueprints/) workflow, automations, runners, model routers, benchmarks, scorers, skills, and webhooks. Keys are case-sensitive.
+A factory definition is a versioned tree of YAML and Markdown files rooted at `factory.yaml`. Warp's format implements the MIT-licensed [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec). It defines [Factory Workers](/factories/factory-agents/), an optional [Factory Blueprints](/factories/blueprints/) workflow, automations, runners, model routers, benchmarks, scorers, skills, and webhooks. Keys are case-sensitive.
 
 Each worker file (`workers/<name>/worker.md`) defines a worker's role, execution settings, and shared instructions. A [blueprint](#blueprint) assigns a worker to a stage by its directory name (`stages.<name>.worker`), and supplies that stage's procedure, inputs, outputs, and gates.
 
@@ -160,10 +160,12 @@ name: payments-factory
 
 This YAML-extension configuration doesn't validate Markdown frontmatter. Use one of the [definition validators](#validate-a-definition) for Markdown files.
 
+These `v1alpha1` schemas validate definitions for Warp Factories, including Warp-specific resources such as `routers/` and `self-improvement/`. For the portable `v0.1` schemas defined by the open specification (which use `schemaVersion: "0.1"`), see the [Open Factory Spec schemas](https://github.com/warpdotdev/open-factory-spec/tree/main/schemas). Keep `schemaVersion: v1alpha1` in definitions validated and run by Warp Factories.
+
 ## `factory.yaml`
 
 **Required resource.**
-The root document names the factory, scopes it to repositories, and sets execution defaults.
+The root document names the factory, scopes it to repositories, and sets execution defaults. For the vendor-neutral specification of `factory.yaml`, see the [Open Factory Spec `factory.yaml` guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/factory.md) and the [full specification](https://github.com/warpdotdev/open-factory-spec/blob/main/SPEC.md).
 
 ```yaml title="factory.yaml"
 schemaVersion: v1alpha1
@@ -1354,3 +1356,4 @@ Replace `SELF_HOSTED_WORKER_ID` with the worker's ID and pair it with a runner w
 * [Factory-definition pull request checks](/factories/integrations/github/#factory-definition-pull-request-checks) - Review validation results and protect merges
 * [Factory dashboard](/factories/factory-dashboard/#edit-definitions-in-the-factory-definition-tab) - Edit a Warp-managed definition
 * [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples) - Copy complete factory definitions and validation workflows
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Read the MIT-licensed specification, component guides, and portable JSON Schemas
