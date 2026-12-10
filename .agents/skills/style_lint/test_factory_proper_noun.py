@@ -72,6 +72,8 @@ CASES = [
      "verbatim UI string, allowlisted as a phrase"),
     ("* **Droid** — Factory's CLI coding agent", False,
      "Factory.ai, an unrelated company"),
+    ("Warp's format implements the Open Factory Spec.", False,
+     "Open Factory Spec is the open specification name"),
     # --- non-prose ---
     ("Fetch `/api/v1/Factory/source` for the definition.", False, "inline code"),
     ('<img alt="Factory settings page" src="x.png" />', False, "HTML attribute"),
