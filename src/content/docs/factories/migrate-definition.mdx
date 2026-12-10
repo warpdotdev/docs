@@ -24,7 +24,7 @@ Migration is one-way. After it finishes, the factory's settings in the web app a
 * Team or workspace admin access, or the team-wide [factory Editor role](/factories/permissions/).
 * The Scale or Enterprise [Warp Factories plan](/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-factories-plans). On the Start plan, the migration options show **Requires upgrade**.
 * The destination code forge connected to the factory. Connect it in **Settings** > **Integrations**: see [GitHub](/factories/integrations/github/), [GitLab](/factories/integrations/gitlab/), or [Azure DevOps](/factories/integrations/azure-devops/).
-* Git, to push the factory's files. Migrating to a new GitHub repository also uses the [GitHub CLI](https://cli.github.com/) (`gh`). If you don't have Git, you can download the files as a ZIP and upload them instead.
+* Git, to push the factory's files. The commands for a new GitHub repository also use the [GitHub CLI](https://cli.github.com/) (`gh`). For a new GitHub repository only, you can instead download the files as a ZIP and upload them on GitHub.
 
 ## Starting the migration
 
@@ -35,7 +35,7 @@ Then follow the section for your destination.
 
 ## Migrating to a new GitHub repository
 
-Use this option when the factory should have a repository of its own. Warp pushes the definition to the new repository's root with its full commit history.
+Use this option when the factory should have a repository of its own. You push the definition to the new repository's root with its full commit history.
 
 1. Select **New repository**.
 2. In the "GitHub Org" dropdown, select the organization or personal account that will own the repository. The list shows accounts where the Warp GitHub app is installed. In "Repo name", keep the suggested name or enter another, then click **Next**.
@@ -80,9 +80,9 @@ The repository must be in the Azure DevOps organization and project already conf
 
 This step copies the factory's definition into the destination repository. What happens depends on whether the repository already has commits.
 
-**Empty repository** - Warp pushes the definition to the repository root on the default branch, with its full commit history. Run the commands shown, then click **I've pushed the files**. Warp waits until your push appears, then links the repository.
+**Empty repository** - The commands push the definition to the repository root on the default branch, with its full commit history. Run them, then click **I've pushed the files**. Warp waits until your push appears, then links the repository.
 
-**Repository with commits** - Warp adds the definition to a new folder without rewriting the repository's history:
+**Repository with commits** - The commands add the definition to a new folder without rewriting the repository's history:
 
 1. In "Branch", enter the branch Warp should sync the factory from. It defaults to the repository's default branch. Merges to this branch update the factory.
 2. In "New folder", keep the suggested folder or click **Browse** to choose where it goes. The folder name is based on the factory's alias, such as `factories/engineering` or `acme-support`. The folder must not exist yet. Use letters, numbers, periods, underscores, and hyphens, and start each part of the path with a letter or number.
