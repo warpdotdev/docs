@@ -9,13 +9,63 @@ database**.
 ## Pipeline
 
 ```text
-Browser /server
+Browser / server
   → RudderStack (PUBLIC_RUDDERSTACK_WRITE_KEY + DATA_PLANE_URL)
   → warp-data-357114.prod.stg_website_events
   → Metabase BigQuery prod (database id 2)
 ```
 
 Same path as `docs_404` / `weekly-404-monitor`.
+
+Secondary (not warehouse): Vercel Web Analytics custom event
+`DocsPageFeedback` from `PageHelpfulness.astro` (`window.va`). Useful for
+instant prod checks; primary rollups stay in BQ / Metabase.
+
+## Live Metabase dashboard
+
+- **URL:** [Docs site analytics](https://warp.metabaseapp.com/dashboard/15808-docs-site-analytics)
+- **Dashboard id:** `15808`
+- **Database:** Warp BigQuery / BigQuery prod
+- **SQL source of truth:** [docs-page-feedback-metabase.sql](./docs-page-feedback-metabase.sql)
+
+One Metabase question = **one** `SELECT`. Do not paste the whole SQL file
+into a single question. When adding a metric, append a numbered query in
+the SQL file, then add a matching card here and on the live dashboard.
+
+### Card layout (top → bottom, left → right)
+
+| # | Saved question name (suggested) | Viz | Position | SQL section |
+| --- | --- | --- | --- | --- |
+| 1 | Docs — smoke event counts (7d) | Bar | Row 1 left | §9 |
+| 2 | Docs — daily events by type (90d) | Line | Row 1 right | §8 |
+| 3 | Docs — page views by section (28d) | Bar | Row 2 left | §1 |
+| 4 | Docs — top pages by views (28d) | Table | Row 2 right | §2 |
+| 5 | Docs — feedback votes by page (28d) | Table | Row 3 left | §3 |
+| 6 | Docs — helpful rate vs views (28d, min 5 votes) | Table | Row 3 right | §5 |
+| 7 | Docs — downvote comments (28d) | Table | Row 4 full width | §4 |
+| 8 | Docs — top searches (28d) | Table | Row 5 left | §6 |
+| 9 | Docs — agent retrieve by UA class (28d) | Line | Row 5 right | §7 |
+
+### Chart setup notes
+
+- **Card 2 (daily line):** X = `event_date`, Y = `events`, series /
+  breakout = `event_name`. If the only X option is `event_name`, you ran
+  the smoke query (§9) instead of the daily query (§8).
+- **Card 6** may be empty until enough pages have ≥5 feedback votes.
+- **Card 9 / agent retrieve:** do not treat `COUNT(DISTINCT anonymous_id)`
+  as human visitors — server tracks often share a fixed id.
+- Prefer column `event_name` (confirmed on prod). If a query fails, check
+  whether the staging table still exposes `event` instead.
+
+### Extending the dashboard
+
+1. Add emission in code (`docs-site-analytics.js` event constants +
+   component or server track).
+2. Document the event + properties in this file.
+3. Add a numbered `SELECT` to `docs-page-feedback-metabase.sql`.
+4. Create a Metabase SQL question from that single query; add it to
+   dashboard `15808`.
+5. Update the card table above (name, viz, position, SQL section).
 
 ## Events (`event_type = 'track'`)
 
@@ -39,8 +89,8 @@ AI Assistant Q&A quality stays in **Kapa** analytics (not this table).
 
 ### Search properties
 
-`query` (max 200), `query_length`, `result_count`, `source` (`pagefind`),
-`page_path`
+`query` (max 200), `query_length`, `result_count` (always numeric, including
+0), `source` (`pagefind`), `page_path`
 
 ### Agent retrieve properties (no raw query text)
 
@@ -58,35 +108,20 @@ Already used for 404s — set on **all** environments:
 Without these, **no** pageview, feedback, search, agent, or 404 events reach
 BQ.
 
-## Metabase dashboard
-
-1. [warp.metabaseapp.com](https://warp.metabaseapp.com) → New SQL →
-   **BigQuery prod**
-2. Paste queries from
-   [docs-page-feedback-metabase.sql](./docs-page-feedback-metabase.sql)
-3. Suggested cards (GitBook-style):
-   - Daily overview by event (query 8)
-   - Page views by section / top pages (1–2)
-   - Feedback + helpful rate vs views (3–5)
-   - Top searches (6)
-   - Agent retrieve volume (7)
-   - Keep existing 404 monitor for broken URLs
-
-Smoke: query 9 after merge + traffic.
-
 ## Implementation files
 
 - `src/lib/docs-site-analytics.js` — event names + server track helper
 - `src/components/RudderStackAnalytics.astro` — load SDK + page view
 - `src/components/DocsSearchTracking.astro` — Pagefind search
+- `src/lib/docs-search-analytics.js` — search result_count parsing
 - `src/components/PageHelpfulness.astro` — thumbs
 - `src/components/Docs404Tracking.astro` — 404s
-- `src/lib/kapa-agent-retrieval.js` — agent retrieve track
+- `src/lib/kapa-agent-retrieval.js` — agent retrieve track (+ `waitUntil`)
 - `.agents/references/docs-page-feedback-metabase.sql`
 
 ## Rolling into doc improvements
 
-1. Metabase downvotes + comments + low helpful_rate pages
+1. Metabase downvotes + comments + low helpful_rate pages (dashboard 15808)
 2. Kapa gaps / uncertain answers
 3. Top `docs_search` queries with weak docs hits
 4. Log decisions in `.kapa/docs-improvements.md`

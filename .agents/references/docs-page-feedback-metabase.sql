@@ -2,6 +2,8 @@
 -- Table: `warp-data-357114.prod.stg_website_events`
 -- Pipeline: RudderStack (same as docs_404 / weekly-404-monitor)
 -- Metabase: Native query → database "BigQuery prod" (id 2)
+-- Live dashboard: https://warp.metabaseapp.com/dashboard/15808-docs-site-analytics
+-- Card map + how to extend: docs-page-feedback.md
 --
 -- Events (track unless noted):
 --   docs_page_view       — HTML page views (also RS page() calls)
@@ -15,9 +17,13 @@
 --   Agents & MCP → agent_retrieve
 --   Broken links → docs_404
 --   AI Assistant → Kapa product analytics (not this table)
+--
+-- IMPORTANT: Create one Metabase question per SELECT below. BigQuery / Metabase
+-- will not treat this file as multi-card input if pasted whole.
 
 -- ---------------------------------------------------------------------------
 -- 1) Page views by section (last 28 days) — Traffic
+-- Card: Docs — page views by section (28d) | Bar | X=page_section Y=page_views
 -- ---------------------------------------------------------------------------
 SELECT
   JSON_VALUE(event_properties, '$.page_section') AS page_section,
@@ -32,6 +38,7 @@ ORDER BY page_views DESC;
 
 -- ---------------------------------------------------------------------------
 -- 2) Top pages by views (last 28 days)
+-- Card: Docs — top pages by views (28d) | Table
 -- ---------------------------------------------------------------------------
 SELECT
   JSON_VALUE(event_properties, '$.page_path') AS page_path,
@@ -47,6 +54,7 @@ LIMIT 200;
 
 -- ---------------------------------------------------------------------------
 -- 3) Feedback up/down by page (last 28 days)
+-- Card: Docs — feedback votes by page (28d) | Table
 -- ---------------------------------------------------------------------------
 SELECT
   JSON_VALUE(event_properties, '$.page_path') AS page_path,
@@ -63,6 +71,7 @@ LIMIT 500;
 
 -- ---------------------------------------------------------------------------
 -- 4) Downvotes with comments
+-- Card: Docs — downvote comments (28d) | Table | full width
 -- ---------------------------------------------------------------------------
 SELECT
   event_date,
@@ -81,6 +90,8 @@ LIMIT 500;
 
 -- ---------------------------------------------------------------------------
 -- 5) Helpfulness rate vs page views (min feedback volume)
+-- Card: Docs — helpful rate vs views (28d, min 5 votes) | Table
+-- May be empty until enough pages have ≥5 votes.
 -- ---------------------------------------------------------------------------
 WITH views AS (
   SELECT
@@ -120,6 +131,7 @@ LIMIT 200;
 
 -- ---------------------------------------------------------------------------
 -- 6) Top search queries (last 28 days)
+-- Card: Docs — top searches (28d) | Table
 -- ---------------------------------------------------------------------------
 SELECT
   JSON_VALUE(event_properties, '$.query') AS query,
@@ -136,13 +148,17 @@ LIMIT 200;
 
 -- ---------------------------------------------------------------------------
 -- 7) Agent retrieve volume (Agents & MCP analogue)
+-- Card: Docs — agent retrieve by UA class (28d)
+-- Line: X=event_date Y=retrieves series=user_agent_class
 -- ---------------------------------------------------------------------------
 SELECT
   event_date,
   JSON_VALUE(event_properties, '$.user_agent_class') AS user_agent_class,
   COUNT(*) AS retrieves,
-  COUNTIF(JSON_VALUE(event_properties, '$.ok') = 'true'
-    OR JSON_VALUE(event_properties, '$.ok') = '1') AS ok_count,
+  COUNTIF(
+    JSON_VALUE(event_properties, '$.ok') = 'true'
+    OR JSON_VALUE(event_properties, '$.ok') = '1'
+  ) AS ok_count,
   AVG(SAFE_CAST(JSON_VALUE(event_properties, '$.chunk_count') AS INT64)) AS avg_chunks
 FROM `warp-data-357114.prod.stg_website_events`
 WHERE event_type = 'track'
@@ -152,7 +168,9 @@ GROUP BY 1, 2
 ORDER BY 1, 2;
 
 -- ---------------------------------------------------------------------------
--- 8) Daily traffic overview
+-- 8) Daily traffic overview (history spine)
+-- Card: Docs — daily events by type (90d)
+-- Line: X=event_date Y=events series/breakout=event_name
 -- ---------------------------------------------------------------------------
 SELECT
   event_date,
@@ -174,8 +192,11 @@ ORDER BY 1, 2;
 
 -- ---------------------------------------------------------------------------
 -- 9) Smoke test — any docs analytics in last 7 days
+-- Card: Docs — smoke event counts (7d) | Bar | X=event_name Y=n
 -- ---------------------------------------------------------------------------
-SELECT event_name, COUNT(*) AS n
+SELECT
+  event_name,
+  COUNT(*) AS n
 FROM `warp-data-357114.prod.stg_website_events`
 WHERE event_type = 'track'
   AND event_name IN (
