@@ -18,7 +18,7 @@
     "test:og-output": "node scripts/validate-og-images.mjs",
     "favicon:generate": "node scripts/generate-favicons.mjs",
     "seo:audit": "node scripts/seo-audit.mjs",
-    "test:heading-tocs": "node scripts/validate-heading-tocs.mjs",
+    "test:heading-tocs": "node scripts/validate-heading-tocs.mjs && node --test scripts/validate-heading-wrappers.test.mjs && node scripts/validate-heading-wrappers.mjs",
     "test:heading-vars": "node --test src/plugins/heading-vars-core.test.mjs",
     "test:sidebar": "node scripts/validate-sidebar.mjs",
     "test:sidebar-current-page": "node --test src/lib/sidebar-current-page.test.mjs",
@@ -46,7 +46,9 @@
     "postinstall": "patch-package",
     "test:kapa-agent-retrieval": "node --test src/lib/kapa-agent-retrieval.test.mjs src/lib/retrieve-routing.test.mjs",
     "test:markdown-negotiation": "node --test scripts/markdown-negotiation.test.mjs src/lib/docs-markdown-retrieve.test.mjs",
-    "test:markdown-negotiation-routes": "node scripts/validate-markdown-negotiation-routes.mjs"
+    "test:markdown-negotiation-routes": "node scripts/validate-markdown-negotiation-routes.mjs",
+    "test:page-helpfulness": "node --test src/components/PageHelpfulness.test.mjs",
+    "test:docs-analytics": "node --test src/lib/docs-search-analytics.test.mjs src/lib/docs-site-analytics.test.mjs"
   },
   "engines": {
     "node": "^20.19.0 || ^22.12.0 || ^24"

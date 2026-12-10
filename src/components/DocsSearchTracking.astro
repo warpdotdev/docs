@@ -1,0 +1,12 @@
+---
+/**
+ * Tracks site search queries (Starlight / Pagefind) as RudderStack
+ * `docs_search` for BigQuery / Metabase.
+ */
+---
+
+<script>
+	import { installDocsSearchTracking } from '../lib/docs-search-analytics.js';
+
+	installDocsSearchTracking();
+</script>

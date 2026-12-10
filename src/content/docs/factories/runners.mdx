@@ -171,7 +171,7 @@ oz runner update RUNNER_UID --name "NEW_RUNNER_NAME"
 oz runner update --name RUNNER_NAME --docker-image node:22
 ```
 
-When updating by UID, `--vcpus` and `--memory-gb` can be set independently. The value you don't pass is preserved. Updates can change the name, description, compute size, or sandbox image without recreating the runner.
+You can set `--vcpus` and `--memory-gb` independently whether you identify the runner by UID or `--name`; the value you don't pass is preserved. Passing `--setup-command` (`-c`) replaces the runner's existing setup commands instead of appending to them, so repeat `--setup-command` for every command you want to keep. Updates can change the name, description, setup commands, compute size, or sandbox image without recreating the runner.
 
 ### Delete a runner
 
