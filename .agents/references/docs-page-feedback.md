@@ -41,7 +41,7 @@ the SQL file, then add a matching card here and on the live dashboard.
 | 3 | Docs — page views by section (28d) | Bar | Row 2 left | §1 |
 | 4 | Docs — top pages by views (28d) | Table | Row 2 right | §2 |
 | 5 | Docs — feedback votes by page (28d) | Table | Row 3 left | §3 |
-| 6 | Docs — helpful rate vs views (28d, min 5 votes) | Table | Row 3 right | §5 |
+| 6 | Docs — helpful rate vs views (28d) | Table | Row 3 right | §5 |
 | 7 | Docs — downvote comments (28d) | Table | Row 4 full width | §4 |
 | 8 | Docs — top searches (28d) | Table | Row 5 left | §6 |
 | 9 | Docs — agent retrieve by UA class (28d) | Line | Row 5 right | §7 |
