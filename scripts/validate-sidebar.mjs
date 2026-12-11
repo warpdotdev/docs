@@ -116,7 +116,7 @@ assert.deepEqual([...supportBilling.querySelectorAll('a[href]')].map(link => lin
 	'/support-and-community/plans-and-billing/factory-billing/',
 	'/support-and-community/plans-and-billing/enterprise-billing/',
 	'/support-and-community/plans-and-billing/plans-pricing-refunds/',
-	'/support-and-community/plans-and-billing/add-on-credits/',
+	'/support-and-community/plans-and-billing/purchasing-usage/',
 	'/support-and-community/plans-and-billing/managing-billing/',
 	'/support-and-community/plans-and-billing/pricing-faqs/',
 ], 'Support must expose the overview, dedicated guides, shared tasks, and FAQ');

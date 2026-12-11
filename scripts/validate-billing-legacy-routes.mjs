@@ -97,6 +97,10 @@ for (const revision of ['62c271f3', '25fe683d']) {
 	}
 	for (const name of ['pricing-faqs', 'add-on-credits', 'plans-pricing-refunds', 'index']) {
 		const pathname = name === 'index' ? base : base + name + '/';
+		if (name === 'add-on-credits') {
+			assert.equal(serverDestination(pathname).pathname, base + 'purchasing-usage/');
+			assert.equal(serverDestination(pathname.slice(0, -1)).pathname, base + 'purchasing-usage/');
+		}
 		const original = gitFile(revision, `src/content/docs${base}${name}.mdx`);
 		for (const id of originalIds(original)) {
 			htmlDestination(pathname + '#' + id);
@@ -123,7 +127,7 @@ for (const rule of config.redirects.filter(rule => /\/ai-(credits|requests)\(\/\
 	assert.equal(markdownDestination(source + '.md').pathname, base + 'usage-and-billing.md');
 }
 for (const [source, target] of [
-	['/support-and-billing/plans-and-pricing/usage-overages', base + 'add-on-credits/'],
+	['/support-and-billing/plans-and-pricing/usage-overages', base + 'purchasing-usage/'],
 	['/support-and-community/support-and-billing/subscription-management', base + 'managing-billing/'],
 	['/platform/team-access-billing-and-identity-permissions', '/platform/access-and-identity/'],
 ]) assert.equal(htmlDestination(source).url.pathname, target);
@@ -138,6 +142,19 @@ let handoff = access.getElementById('billing-for-cloud-agent-runs').nextElementS
 while (handoff && !handoff.matches('.sl-heading-wrapper, h2')) handoff = handoff.nextElementSibling;
 assert.equal(handoff?.querySelector('h2')?.id ?? handoff?.id, 'usage-requirements',
 	'without JavaScript, old billing fragments must land beside the funding handoff, not at the footer');
-assert.equal(htmlDestination('/support-and-community/support-and-billing/plans-and-pricing/add-on-credits/#id-2.-enable-auto-reload').url.pathname, base + 'add-on-credits/');
+assert.equal(htmlDestination('/support-and-community/support-and-billing/plans-and-pricing/add-on-credits/#id-2.-enable-auto-reload').url.pathname, base + 'purchasing-usage/');
+const purchaseOriginal = gitFile('655e63e4', `src/content/docs${base}add-on-credits.mdx`);
+const purchasePage = load(base + 'purchasing-usage/');
+for (const id of originalIds(purchaseOriginal)) {
+	assert.ok(purchasePage.getElementById(id), `purchasing URL migration lost current fragment: ${id}`);
+	htmlDestination(base + 'add-on-credits/#' + id);
+}
+for (const source of [base + 'add-on-credits', base + 'add-on-credits/']) {
+	const destination = serverDestination(source + '?from=billing#enabling-auto-reload');
+	assert.equal(destination.pathname, base + 'purchasing-usage/');
+	assert.equal(destination.search, '?from=billing');
+	assert.equal(destination.hash, '#enabling-auto-reload');
+}
+assert.equal(markdownDestination(base + 'add-on-credits.md').pathname, base + 'purchasing-usage.md');
 assert.equal(htmlDestination('/support-and-community/support-and-billing/plans-and-pricing/ai-requests/#how-are-warp-ai-requests-calculated').url.pathname, base + 'usage-and-billing/');
 console.log(`Historical billing routes validated: ${changed} changed/new literal rules; ${fragments} fragment requests reconstructed from two source revisions; Markdown and semantic landing checks.`);

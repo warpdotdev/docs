@@ -64,6 +64,16 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/support-and-community/plans-and-billing/add-on-credits(/?)",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/plans-and-billing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
+      "statusCode": 308
+    },
+    {
       "source": "/agent-platform/integrations/integrations-overview/team-access-billing-and-identity-permissions.md",
       "destination": "/platform/access-and-identity.md",
       "statusCode": 308
@@ -75,32 +85,32 @@
     },
     {
       "source": "/support-and-community/plans-and-billing/overages-legacy.md",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/plans-pricing-and-billing/add-on-credits.md",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/plans-pricing-and-billing/overages-legacy.md",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/add-on-credits.md",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/reload-credits-add-on-credits.md",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/usage-overages.md",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
       "statusCode": 308
     },
     {
@@ -110,27 +120,27 @@
     },
     {
       "source": "/support-and-community/support-and-community/plans-pricing-and-billing/add-on-credits.md",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-community/plans-pricing-and-billing/overages-legacy.md",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
       "statusCode": 308
     },
     {
       "source": "/support-and-billing/plans-and-pricing/add-on-credits.md",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
       "statusCode": 308
     },
     {
       "source": "/support-and-billing/plans-and-pricing/reload-credits-add-on-credits.md",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
       "statusCode": 308
     },
     {
       "source": "/support-and-billing/plans-and-pricing/usage-overages.md",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
       "statusCode": 308
     },
     {
@@ -3875,7 +3885,7 @@
     },
     {
       "source": "/support-and-community/plans-and-billing/overages-legacy(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
@@ -3885,7 +3895,7 @@
     },
     {
       "source": "/support-and-community/plans-pricing-and-billing/add-on-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
@@ -3900,7 +3910,7 @@
     },
     {
       "source": "/support-and-community/plans-pricing-and-billing/overages-legacy(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
@@ -4015,12 +4025,12 @@
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/add-on-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/add-on-credits#id-2.-enable-auto-reload",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
@@ -4080,12 +4090,12 @@
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/reload-credits-add-on-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/usage-overages(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
@@ -4170,7 +4180,7 @@
     },
     {
       "source": "/support-and-community/support-and-community/plans-pricing-and-billing/add-on-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
@@ -4185,7 +4195,7 @@
     },
     {
       "source": "/support-and-community/support-and-community/plans-pricing-and-billing/overages-legacy(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
@@ -5440,7 +5450,7 @@
     },
     {
       "source": "/support-and-billing/plans-and-pricing/add-on-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
@@ -5455,7 +5465,7 @@
     },
     {
       "source": "/support-and-billing/plans-and-pricing/reload-credits-add-on-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
@@ -5980,7 +5990,7 @@
     },
     {
       "source": "/support-and-billing/plans-and-pricing/usage-overages(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {

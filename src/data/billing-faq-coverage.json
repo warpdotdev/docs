@@ -289,7 +289,7 @@
 				"without subscribing",
 				"12-month"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/add-on-credits/#buying-usage"
+			"detailOwner": "/support-and-community/plans-and-billing/purchasing-usage/#buying-usage"
 		},
 		{
 			"question": "Who on my team can purchase usage?",
@@ -301,7 +301,7 @@
 				"monthly spend limit",
 				"Admins"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/add-on-credits/#buying-usage"
+			"detailOwner": "/support-and-community/plans-and-billing/purchasing-usage/#buying-usage"
 		},
 		{
 			"question": "Which card is charged when a team member buys usage?",
@@ -313,7 +313,7 @@
 				"not a separate",
 				"default"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/add-on-credits/#payment-attribution-and-expiration"
+			"detailOwner": "/support-and-community/plans-and-billing/purchasing-usage/#payment-attribution-and-expiration"
 		},
 		{
 			"question": "How do I change or remove the card saved for my team?",
@@ -339,7 +339,7 @@
 				"shared balance",
 				"blocked"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/add-on-credits/#enabling-auto-reload"
+			"detailOwner": "/support-and-community/plans-and-billing/purchasing-usage/#enabling-auto-reload"
 		},
 		{
 			"question": "How are cloud agent runs on team plans billed when no individual user triggered them?",
@@ -627,7 +627,7 @@
 				"rejoining",
 				"unexpired"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/add-on-credits/#when-team-membership-changes"
+			"detailOwner": "/support-and-community/plans-and-billing/purchasing-usage/#when-team-membership-changes"
 		},
 		{
 			"question": "Can I bring my own API key on the Free plan now?",

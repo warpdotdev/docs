@@ -67,7 +67,7 @@ test('resolves stable content homes across route forms without prefix or navigat
 		assert.equal(socialImageSection(`/${family}-extra/page`), '');
 	}
 	assert.equal(socialImageSection('/support-and-community/plans-and-billing/usage-and-billing/'), 'Support');
-	assert.equal(socialImageSection('/support-and-community/plans-and-billing/add-on-credits/'), 'Support');
+	assert.equal(socialImageSection('/support-and-community/plans-and-billing/purchasing-usage/'), 'Support');
 	assert.equal(socialImageSection('/platform/transitioning-from-oz/'), 'Automation Platform');
 	assert.equal(socialImageSection('/factories/guides/unlisted'), 'Factories');
 	assert.equal(socialImageSection('/guides/factory-tutorial'), 'Guides');

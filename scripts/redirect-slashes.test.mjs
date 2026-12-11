@@ -122,6 +122,7 @@ test('old billing URLs redirect to their new guides without fragment overrides o
 	const base = '/support-and-community/plans-and-billing/';
 	for (const [oldPath, target] of [
 		[base + 'credits', base + 'usage-and-billing/'],
+		[base + 'add-on-credits', base + 'purchasing-usage/'],
 		['/factories/managing-plans-and-billing', base + 'factory-billing/'],
 		['/enterprise/support-and-resources/billing', base + 'enterprise-billing/'],
 	]) {
