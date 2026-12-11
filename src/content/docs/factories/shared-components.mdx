@@ -14,14 +14,14 @@ Shared factory components are reusable blueprints and workers hosted by Warp and
 * **Published workflows** - Start from Warp's maintained blueprints and workers rather than writing every stage prompt and transition by hand.
 * **Structured customization** - Tune stage and worker instructions through named parameters, replace individual workers, or override gates without copying the full definition.
 * **Versioned updates** - Track compatible releases automatically with semantic version ranges, or pin an exact version when you want manual control.
-* **Eject at any time with no lock-in** - Keep running on the last applied version if an update conflicts with your customizations, or [eject](#ejecting-to-local-files) a Warp-managed component into independent local files whenever you need changes beyond its supported parameters and overlays.
+* **Eject at any time with no lock-in** - Keep running the last applied version if an update conflicts with your customizations. For full control, [eject](#ejecting-to-local-files) a Warp-managed component to edit it directly and stop receiving Warp updates.
 
 ## The core workflow
 
 Warp ships the `warp/core@^1` blueprint (`1.0.0`) with three shared workers:
 
 * foreman (`warp/core/foreman@^1`) - Coordinates incoming requests, manages human gates, and communicates with the requester.
-* researcher (`warp/core/researcher@^1`) - Answers bounded informational questions read-only without changing code.
+* researcher (`warp/core/researcher@^1`) - Answers specific informational questions without modifying files.
 * task worker (`warp/core/task-worker@^1`) - Owns a change in one persistent conversation through `triage`, `spec`, `implement`, `security-check`, and `review`.
 
 The blueprint routes bounded questions to `research` and change requests to `work`, which runs `triage`, `spec`, `implement`, `security-check`, and `review`. It includes three human gates: `scoping` for pre-work clarifications, `approval` for specification sign-off, and `handoff` for delivering pull requests for a human merge decision. Small, well-defined changes can skip `spec`; larger or ambiguous requests pause for decisions before implementation.
