@@ -68,13 +68,14 @@ See [Security and networking](/factories/self-hosting/security-and-networking/#n
 
 ## Tasks not being picked up
 
-**Cause:** The worker isn't running, the `--host` value doesn't match the worker's `--worker-id`, or the worker and task belong to different teams.
+**Cause:** The worker isn't running, the `--host` value doesn't match the worker's `--worker-id`, the worker ID starts with the reserved `warp` prefix, or the worker and task belong to different teams.
 
 **Fix:**
 
 1. Confirm the worker is running and connected. Check the worker logs for `Successfully connected to server`.
 2. Verify the `--host` (or `worker_host`) value you passed matches your `--worker-id` exactly. Case-sensitive.
-3. Ensure the worker's team matches the team creating the task.
+3. Confirm the worker ID does not start with lowercase `warp` (such as `warp-`). Hosts starting with `warp` route to Warp-hosted infrastructure instead of a self-hosted worker, and current `oz-agent-worker` releases refuse to start with them. Rename the worker ID without the `warp` prefix and update `--host` or `workerHost` to match.
+4. Ensure the worker's team matches the team creating the task.
 
 ---
 
