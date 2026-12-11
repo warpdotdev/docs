@@ -881,6 +881,7 @@ The image supplies Node.js; the setup command checks that it's available. Use an
 | <span id="description-1" />`description` | No | Not specified | A description of the runner. |
 | <span id="setupcommands" />`setupCommands` | No | No commands declared here | Shell commands that run in order while the sandbox is prepared. |
 | <span id="failuresessionretentionminutes" />`failureSessionRetentionMinutes` | No | Uses the environment setting | Keeps a failed session open for inspection for 1 through 60 minutes. |
+| `workerHost` | No | Uses `workerDefaults.workerHost` or the workspace default | Execution host for runs using this runner: `warp` for Warp-hosted compute, or a connected self-hosted worker ID. Overrides `workerDefaults.workerHost`, while an explicit worker, automation, or run `workerHost` takes precedence over the runner. Values starting with lowercase `warp` other than `warp` are reserved. |
 
 ### `capabilities`
 
@@ -932,14 +933,16 @@ The operating system and architecture:
 
 For a private Linux image, set `linux.registryCredentialSecretName` to the name of a managed Docker registry (`docker_registry`) or AWS ECR (`aws_ecr_credential`) credential. The credential's registry host must match the host in `linux.dockerImage`.
 
+Optional `platform.strict` defaults to `false`, which forwards only explicitly set OS and architecture axes as a scheduling preference on self-hosted Kubernetes workers. Set `platform.strict: true` to make the runner's effective OS and architecture (defaults included) a hard scheduling requirement on self-hosted Kubernetes workers.
+
 ## `routers/<name>.yaml`
 
 **Optional resource.**
-Router files define factory-owned custom model routers. Use the file name anywhere the definition accepts a model.
+Router files define factory-owned custom model routers. Use a lowercase slug with the `.yaml` extension, and reference it as `router:<slug>` anywhere the definition accepts a Warp Agent model (for example, `model: router:by-task` for `routers/by-task.yaml`).
 
 | Field | Requirement | Description |
 | --- | --- | --- |
-| `name` | Optional | Display label. |
+| `name` | Optional | Display label. Defaults to the file's slug when omitted. |
 | `type` | Required | `complexity` or `prompt`. |
 | `default` | Required | Concrete model used when no route matches. |
 | `routing` | Optional | Type-specific routing rules. |
