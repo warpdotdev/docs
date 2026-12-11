@@ -61,7 +61,7 @@
 				"team controls",
 				"actual"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#plans-and-allowances"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#plans-and-allowances"
 		},
 		{
 			"question": "How can I subscribe to a Warp Enterprise plan?",
@@ -87,7 +87,7 @@
 				"unused",
 				"same plan"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#member-billing"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#member-billing"
 		},
 		{
 			"question": "What is the value of joining or creating a team on Warp?",
@@ -99,7 +99,7 @@
 				"limits",
 				"factory"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#member-billing"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#member-billing"
 		},
 		{
 			"question": "My co-workers are using Warp but we\u2019re not on a Team together yet. How does billing work?",
@@ -111,7 +111,7 @@
 				"does not",
 				"before inviting"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#member-billing"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#member-billing"
 		},
 		{
 			"question": "How does usage work if logged into the same account on multiple devices?",
@@ -188,7 +188,7 @@
 				"12-month",
 				"team"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage"
 		},
 		{
 			"question": "What happens if my payment fails?",
@@ -239,7 +239,7 @@
 				"does not roll over",
 				"12 months"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage"
 		},
 		{
 			"question": "How do credits work for multi-seat teams?",
@@ -251,7 +251,7 @@
 				"shared",
 				"cannot use"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage"
 		},
 		{
 			"question": "How do platform credits factor in?",
@@ -276,7 +276,7 @@
 				"organization-size",
 				"charges remain"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage"
 		},
 		{
 			"question": "Can I buy usage on the Free plan without subscribing?",
@@ -352,7 +352,7 @@
 				"creator",
 				"cloud agent"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#funding-standalone-cloud-runs"
 		},
 		{
 			"question": "Does the Free plan include AI usage?",
@@ -364,7 +364,7 @@
 				"without subscribing",
 				"prompt suggestions"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-plans"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#warp-agent-plans"
 		},
 		{
 			"question": "Can I use a Free plan if I'm a developer at a large company or organization?",
@@ -376,7 +376,7 @@
 				"separate",
 				"eligibility"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-plans"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#warp-agent-plans"
 		},
 		{
 			"question": "Are there any Warp discounts for students, non-profits, or open-source teams?",
@@ -389,7 +389,7 @@
 				"non-profit",
 				"build"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#discounts"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#discounts"
 		},
 		{
 			"question": "Where is Warp Drive data for my team stored?",
@@ -585,7 +585,7 @@
 				"not the same",
 				"team subscription"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#team-limits-and-purchased-balances",
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#seat-limits",
 			"currentQuestion": "What are the seat limits for my plan?"
 		},
 		{
@@ -599,7 +599,7 @@
 				"backfill",
 				"more capacity"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#team-limits-and-purchased-balances",
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#seat-limits",
 			"currentQuestion": "What if my team is above its plan's seat limit?"
 		},
 		{
@@ -613,7 +613,7 @@
 				"stay assigned",
 				"shared-before-individual"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#team-limits-and-purchased-balances",
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage",
 			"currentQuestion": "Are purchased balances shared across my team?"
 		},
 		{
@@ -669,7 +669,7 @@
 				"payment method",
 				"platform"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#team-limits-and-purchased-balances"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#seat-limits"
 		}
 	]
 }

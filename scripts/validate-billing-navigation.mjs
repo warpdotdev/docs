@@ -7,10 +7,10 @@ const repo = resolve(import.meta.dirname, '..');
 const output = join(repo, '.vercel/output/static');
 const migration = JSON.parse(readFileSync(join(repo, 'src/data/billing-migration.json'), 'utf8'));
 const base = 'support-and-community/plans-and-billing/';
-const owners = ['usage-and-billing', 'plans-pricing-refunds', 'purchasing-usage', 'managing-billing', 'pricing-faqs', 'factory-billing', 'enterprise-billing'].map(name => base + name);
+const owners = ['usage-and-billing', 'plans-and-funding', 'purchasing-usage', 'managing-billing', 'pricing-faqs', 'factory-billing', 'enterprise-billing'].map(name => base + name);
 owners.push(base.slice(0, -1));
 const load = path => parseHTML(readFileSync(join(output, path, 'index.html'), 'utf8')).document;
-for (const retired of ['enterprise/support-and-resources/billing', 'factories/managing-plans-and-billing', base + 'credits', base + 'platform-credits', base + 'add-on-credits', 'platform/team-access-billing-and-identity']) {
+for (const retired of ['enterprise/support-and-resources/billing', 'factories/managing-plans-and-billing', base + 'credits', base + 'platform-credits', base + 'add-on-credits', base + 'plans-pricing-refunds', 'platform/team-access-billing-and-identity']) {
 	assert.equal(existsSync(join(repo, 'src/content/docs', retired + '.mdx')), false);
 	assert.equal(existsSync(join(output, retired, 'index.html')), false);
 	assert.equal(existsSync(join(output, retired + '.md')), false);

@@ -101,6 +101,10 @@ for (const revision of ['62c271f3', '25fe683d']) {
 			assert.equal(serverDestination(pathname).pathname, base + 'purchasing-usage/');
 			assert.equal(serverDestination(pathname.slice(0, -1)).pathname, base + 'purchasing-usage/');
 		}
+		if (name === 'plans-pricing-refunds') {
+			assert.equal(serverDestination(pathname).pathname, base + 'plans-and-funding/');
+			assert.equal(serverDestination(pathname.slice(0, -1)).pathname, base + 'plans-and-funding/');
+		}
 		const original = gitFile(revision, `src/content/docs${base}${name}.mdx`);
 		for (const id of originalIds(original)) {
 			htmlDestination(pathname + '#' + id);
@@ -156,5 +160,18 @@ for (const source of [base + 'add-on-credits', base + 'add-on-credits/']) {
 	assert.equal(destination.hash, '#enabling-auto-reload');
 }
 assert.equal(markdownDestination(base + 'add-on-credits.md').pathname, base + 'purchasing-usage.md');
+const plansOriginal = gitFile('309ea20b', `src/content/docs${base}plans-pricing-refunds.mdx`);
+const plansPage = load(base + 'plans-and-funding/');
+for (const id of originalIds(plansOriginal)) {
+	assert.ok(plansPage.getElementById(id), `plans URL migration lost current fragment: ${id}`);
+	htmlDestination(base + 'plans-pricing-refunds/#' + id);
+}
+for (const source of [base + 'plans-pricing-refunds', base + 'plans-pricing-refunds/']) {
+	const destination = serverDestination(source + '?from=billing#funding-standalone-cloud-runs');
+	assert.equal(destination.pathname, base + 'plans-and-funding/');
+	assert.equal(destination.search, '?from=billing');
+	assert.equal(destination.hash, '#funding-standalone-cloud-runs');
+}
+assert.equal(markdownDestination(base + 'plans-pricing-refunds.md').pathname, base + 'plans-and-funding.md');
 assert.equal(htmlDestination('/support-and-community/support-and-billing/plans-and-pricing/ai-requests/#how-are-warp-ai-requests-calculated').url.pathname, base + 'usage-and-billing/');
 console.log(`Historical billing routes validated: ${changed} changed/new literal rules; ${fragments} fragment requests reconstructed from two source revisions; Markdown and semantic landing checks.`);

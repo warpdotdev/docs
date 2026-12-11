@@ -115,7 +115,7 @@ assert.deepEqual([...supportBilling.querySelectorAll('a[href]')].map(link => lin
 	'/support-and-community/plans-and-billing/usage-and-billing/',
 	'/support-and-community/plans-and-billing/factory-billing/',
 	'/support-and-community/plans-and-billing/enterprise-billing/',
-	'/support-and-community/plans-and-billing/plans-pricing-refunds/',
+	'/support-and-community/plans-and-billing/plans-and-funding/',
 	'/support-and-community/plans-and-billing/purchasing-usage/',
 	'/support-and-community/plans-and-billing/managing-billing/',
 	'/support-and-community/plans-and-billing/pricing-faqs/',

@@ -837,7 +837,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 								{ slug: 'support-and-community/plans-and-billing/enterprise-billing', label: 'Enterprise billing' },
 							],
 						},
-						{ slug: 'support-and-community/plans-and-billing/plans-pricing-refunds', label: 'Plans and funding' },
+						{ slug: 'support-and-community/plans-and-billing/plans-and-funding', label: 'Plans and funding' },
 						{ slug: 'support-and-community/plans-and-billing/purchasing-usage', label: 'Purchases and spending' },
 						{ slug: 'support-and-community/plans-and-billing/managing-billing', label: 'Managing billing' },
 						{ slug: 'support-and-community/plans-and-billing/pricing-faqs', label: 'Pricing FAQs' },

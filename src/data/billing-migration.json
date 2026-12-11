@@ -6,28 +6,28 @@
 			"related-pages"
 		]
 	},
-	"support-and-community/plans-and-billing/plans-pricing-refunds": {
+	"support-and-community/plans-and-billing/plans-and-funding": {
 		"defaultHref": null,
 		"anchors": {
 			"upgrading-to-scale": "/support-and-community/plans-and-billing/factory-billing/#upgrading-your-factory-plan",
-			"your-included-allowance": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage",
-			"warp-agent-plans-1": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
+			"your-included-allowance": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage",
+			"warp-agent-plans-1": "/support-and-community/plans-and-billing/plans-and-funding/#warp-agent-allowances",
 			"warp-factories": "/support-and-community/plans-and-billing/factory-billing/#funding-factory-runs",
-			"resets-and-billing-units": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage",
-			"existing-purchased-balances": "/support-and-community/plans-and-billing/plans-pricing-refunds/#team-limits-and-purchased-balances",
+			"resets-and-billing-units": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage",
+			"existing-purchased-balances": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage",
 			"warps-refund-policies": "/support-and-community/plans-and-billing/managing-billing/#requesting-a-refund",
 			"subscription-refund-policy": "/support-and-community/plans-and-billing/managing-billing/#requesting-a-refund",
 			"purchased-usage-refund-policy": "/support-and-community/plans-and-billing/managing-billing/#requesting-a-refund",
-			"warp-plans-and-pricing": "/support-and-community/plans-and-billing/plans-pricing-refunds/#plans-and-allowances",
-			"warp-terminal-and-agent-plans": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
-			"warp-terminal-plans": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
-			"warp-terminal-and-local-agents": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
-			"warp-terminal": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
+			"warp-plans-and-pricing": "/support-and-community/plans-and-billing/plans-and-funding/#plans-and-allowances",
+			"warp-terminal-and-agent-plans": "/support-and-community/plans-and-billing/plans-and-funding/#warp-agent-allowances",
+			"warp-terminal-plans": "/support-and-community/plans-and-billing/plans-and-funding/#warp-agent-allowances",
+			"warp-terminal-and-local-agents": "/support-and-community/plans-and-billing/plans-and-funding/#warp-agent-allowances",
+			"warp-terminal": "/support-and-community/plans-and-billing/plans-and-funding/#warp-agent-allowances",
 			"add-on-credits-refund-policy": "/support-and-community/plans-and-billing/managing-billing/#requesting-a-refund",
 			"warp-factories-plans": "/support-and-community/plans-and-billing/factory-billing/#plans-and-funding",
 			"funding-factory-runs": "/support-and-community/plans-and-billing/factory-billing/#funding-factory-runs",
 			"enterprise-funding": "/support-and-community/plans-and-billing/enterprise-billing/#usage-under-your-contract",
-			"existing-teams-and-balances": "/support-and-community/plans-and-billing/plans-pricing-refunds/#team-limits-and-purchased-balances"
+			"existing-teams-and-balances": "/support-and-community/plans-and-billing/plans-and-funding/#seat-limits"
 		},
 		"sourceAnchors": [
 			"warp-agent-plans",
@@ -259,19 +259,19 @@
 	"support-and-community/plans-and-billing/usage-and-billing": {
 		"defaultHref": null,
 		"anchors": {
-			"included-and-purchased-usage": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage",
-			"warp-agent-plans": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
+			"included-and-purchased-usage": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage",
+			"warp-agent-plans": "/support-and-community/plans-and-billing/plans-and-funding/#warp-agent-allowances",
 			"warp-factories": "/support-and-community/plans-and-billing/factory-billing/#funding-factory-runs",
-			"funding-standalone-cloud-runs": "/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs",
-			"purchased-balances-and-enterprise-allowances": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage",
+			"funding-standalone-cloud-runs": "/support-and-community/plans-and-billing/plans-and-funding/#funding-standalone-cloud-runs",
+			"purchased-balances-and-enterprise-allowances": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage",
 			"platform-credits": "/support-and-community/plans-and-billing/usage-and-billing/#platform-usage",
 			"eligible-for-platform-credits": "/support-and-community/plans-and-billing/usage-and-billing/#platform-usage",
 			"not-eligible-for-platform-credits": "/support-and-community/plans-and-billing/usage-and-billing/#platform-usage",
-			"credit-limits-and-billing": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage",
-			"warp-terminal-and-local-agents": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
-			"warp-terminal": "/support-and-community/plans-and-billing/plans-pricing-refunds/#warp-agent-allowances",
-			"cloud-agent-runs-on-team-plans": "/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs",
-			"purchased-balances-and-contract-pools": "/support-and-community/plans-and-billing/plans-pricing-refunds/#included-and-purchased-usage",
+			"credit-limits-and-billing": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage",
+			"warp-terminal-and-local-agents": "/support-and-community/plans-and-billing/plans-and-funding/#warp-agent-allowances",
+			"warp-terminal": "/support-and-community/plans-and-billing/plans-and-funding/#warp-agent-allowances",
+			"cloud-agent-runs-on-team-plans": "/support-and-community/plans-and-billing/plans-and-funding/#funding-standalone-cloud-runs",
+			"purchased-balances-and-contract-pools": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage",
 			"factory-inference": "/support-and-community/plans-and-billing/factory-billing/#inference-for-factory-workers",
 			"factory-platform-charges": "/support-and-community/plans-and-billing/factory-billing/#platform-and-compute-charges"
 		},
@@ -361,10 +361,10 @@
 	"platform/access-and-identity": {
 		"defaultHref": null,
 		"anchors": {
-			"additional-notes-how-cloud-agents-use-credits": "/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs",
-			"how-credit-usage-works": "/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs",
-			"billing-for-cloud-agent-runs": "/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs",
-			"billing": "/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs"
+			"additional-notes-how-cloud-agents-use-credits": "/support-and-community/plans-and-billing/plans-and-funding/#funding-standalone-cloud-runs",
+			"how-credit-usage-works": "/support-and-community/plans-and-billing/plans-and-funding/#funding-standalone-cloud-runs",
+			"billing-for-cloud-agent-runs": "/support-and-community/plans-and-billing/plans-and-funding/#funding-standalone-cloud-runs",
+			"billing": "/support-and-community/plans-and-billing/plans-and-funding/#funding-standalone-cloud-runs"
 		},
 		"sourceAnchors": [
 			"additional-notes-how-cloud-agents-use-credits",
