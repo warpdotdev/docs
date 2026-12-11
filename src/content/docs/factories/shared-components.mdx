@@ -1,0 +1,156 @@
+---
+title: Using shared factory components
+description: >-
+  Extend Warp-hosted shared blueprints and workers in your factory, customize
+  their instructions with parameters, and manage automatic updates.
+sidebar:
+  label: "Shared components"
+---
+
+Shared factory components are reusable blueprints and workers hosted by Warp and published in the [`warpdotdev/shared-factory-objects`](https://github.com/warpdotdev/shared-factory-objects) repository. You can start from a published component, adapt it with named parameters and overlays, and receive compatible updates automatically. For full control, you can [eject](#ejecting-to-local-files) the component to edit it directly.
+
+## Key features
+
+* **Published workflows** - Start from Warp's maintained blueprints and workers rather than writing every stage prompt and transition by hand.
+* **Structured customization** - Tune stage and worker instructions through named parameters, replace individual workers, or override gates without copying the full definition.
+* **Versioned updates** - Track compatible releases automatically with semantic version ranges, or pin an exact version when you want manual control.
+* **Eject at any time with no lock-in** - Keep running the last applied version if an update conflicts with your customizations. For full control, [eject](#ejecting-to-local-files) a Warp-managed component to edit it directly and stop receiving Warp updates.
+
+## The core workflow
+
+Warp ships the `warp/core@^1` blueprint (`1.0.0`) with three shared workers:
+
+* foreman (`warp/core/foreman@^1`) - Coordinates incoming requests, manages human gates, and communicates with the requester.
+* researcher (`warp/core/researcher@^1`) - Answers specific informational questions without modifying files.
+* task worker (`warp/core/task-worker@^1`) - Owns a change in one persistent conversation through `triage`, `spec`, `implement`, `security-check`, and `review`.
+
+The blueprint sends informational questions to `research` and change requests to `work`. Change requests move through triage, planning, implementation, security checks, and review. Small, well-defined changes can skip planning.
+
+Human checkpoints clarify the request, approve the specification, and review the resulting pull request before deciding whether to merge. Larger or ambiguous requests pause for decisions before implementation.
+
+### Customizing `warp/core@^1`
+
+The core blueprint and workers expose named parameters for common team policies, including `autonomy`, `merge_policy`, `pr_approval_policy`, `issue_tracking`, `bug_reproduction`, and `visual_verification`. Browse the full parameter declarations, defaults, and release notes in [`warpdotdev/shared-factory-objects`](https://github.com/warpdotdev/shared-factory-objects) (`blueprints/core/`, `workers/core/`, and `changelog/`).
+
+Keep these boundaries in mind when configuring parameters:
+
+* Parameters customize agent instructions only. They don't grant credentials, tool access, or permission to bypass repository protections or human checkpoints.
+* Enabling bot pull request approval (`pr_approval_policy: bot_after_self_review`) records the factory's self-review of a human-authored pull request; it is not an independent second review and does not authorize merging.
+* Keep paired choices consistent across workers and stages. For example, set matching `merge_policy` and `pr_approval_policy` values on both the foreman and the task worker.
+
+## Version references and constraints
+
+Blueprints and workers are versioned independently with semantic versioning:
+
+| Component | Reference format | Example |
+| --- | --- | --- |
+| Shared blueprint | `warp/<name>@<constraint>` | `warp/core@^1` |
+| Shared worker | `warp/<roster>/<name>@<constraint>` | `warp/core/task-worker@^1` |
+
+Supported version constraints:
+
+* **Caret and tilde ranges** - Use ranges such as `^1` (compatible updates within major version 1) or `~1.0` (patch updates within `1.0.x`) to receive compatible updates automatically.
+* **Exact version** - Pin a canonical semantic version such as `1.0.0` (no leading `v`, no build metadata) to stay on one release until you change it.
+* **`latest`** - Resolves to the highest stable non-prerelease version across all major versions, including breaking major updates.
+
+Once published, a production version cannot be changed. Updates are published as new versions. Withdrawn versions cannot be selected, even when you specify the exact version number. Referencing the same hosted worker at two conflicting constraints in one factory definition fails validation.
+
+## Extending a shared blueprint
+
+Use `extends` at the root `blueprint` key in `factory.yaml` or within a stage (`blueprint.stages.<stage>.extends`) to reuse a shared blueprint. Up to two `extends` steps are supported below the factory. Omit `worker`, `start`, and `stages` from that same configuration block and customize the inherited workflow with the fields below.
+
+To edit the inherited stages and transitions directly, [eject](#ejecting-to-local-files) the blueprint or stage. Ejecting is available for Warp-managed factory definitions and stops Warp updates for that component.
+
+To embed `warp/core@^1` inside a stage and customize it with overlays, edit `factory.yaml`:
+
+```yaml title="factory.yaml"
+blueprint:
+  worker: foreman
+  start:
+    to: engineering
+  stages:
+    engineering:
+      extends: warp/core@^1
+      staffing:
+        foreman: foreman
+      workers:
+        warp/core/task-worker: task-worker
+      params:
+        implement:
+          visual_verification: always
+      gateOverrides:
+        spec:
+          approval: null
+      to: end
+```
+
+This example assumes your factory defines local `foreman` and `task-worker` files under `workers/`. Your factory supplies its own repositories, integrations, credentials, and execution environments.
+
+Supported blueprint overlay fields:
+
+* **`params.<stage>.<param>`** - Sets stage prompt parameters using flat stage names (no `/` path prefix). Choice parameters accept a bare string or `{ text: "..." }`. Text slots accept `{ text: "..." }` or `{ text: "" }`.
+* **`staffing.<stage>`** - Reassigns a stage (or `foreman` for the imported root scope) to a local worker or hosted worker reference.
+* **`workers.<warp/roster/name>`** - Replaces a hosted worker everywhere the extended blueprint staffs it with a local worker directory name. When that local worker extends the hosted worker, its version constraint must admit the version selected by the base blueprint.
+* **`gateOverrides.<stage>.<gate>`** - Sets an existing gate to `null` to remove it, or passes `{ when, prompt, outputs }` to override fields or add a gate.
+
+For the full field reference, see [`blueprint` in Factory definition as code](/factories/factory-as-code/#blueprint).
+
+## Extending a shared worker
+
+To customize a shared worker's instructions or runtime settings, create or edit a local worker file under `workers/<name>/worker.md` (or legacy `agents/<name>/agent.md`) with `extends` and `params` in its YAML frontmatter:
+
+```markdown title="workers/task-worker/worker.md"
+---
+extends: warp/core/task-worker@^1
+params:
+  merge_policy: human_only
+  additional_instructions:
+    text: Follow the repository contribution guide when opening a pull request.
+---
+```
+
+Other frontmatter fields override the base worker's defaults. A `harness` block merges field-by-field unless `type` changes, and `model` and `harness` remain mutually exclusive.
+
+:::caution
+Set worker parameters in frontmatter `params`, not the Markdown body. Text overrides replace default instructions. To add guidance without replacing instructions, use `additional_instructions`. To use your local worker in an extended blueprint, map it with `workers` or `staffing`.
+:::
+
+Hosted workers do not install skill files. You can add integration skills, such as GitHub, Slack, or Linear, to your factory definition. When a code-hosting skill is missing, hosted core workers use built-in guidance for that service.
+
+## Managing updates and ejecting
+
+### Automatic updates
+
+When your factory uses a version range (such as `^1`) or `latest`, Warp automatically re-syncs the factory when a new admitted version is published. In the [factory dashboard](/factories/factory-dashboard/), the "Hosted Blueprint and worker updates" card on the **Blueprint** page displays release notes for newly applied versions.
+
+### Handling blocked updates
+
+If a newly published version conflicts with your local customizations (for example, a removed parameter or renamed stage), Warp places an update hold and keeps your factory running on its last applied version.
+
+In the factory dashboard, the "Warp Factory update blocked" dialog shows the current pinned version, the available version, the release notes, and the conflict detail. From that dialog you can:
+
+1. Click **Keep current version** to stay on the current version while you investigate or adjust your files manually.
+2. Click **Update to vVERSION** (or **Update with agent** for multiple blocked components). An agent proposes a minimal fix that preserves your version ranges and customizations. Review and apply it through your [definition's review workflow](/factories/factory-as-code/#where-the-definition-lives). On the **Blueprint** page, confirm the update hold has cleared.
+
+### Ejecting to local files
+
+You are never locked into a shared component. At any point, eject a shared component to edit its full configuration, including stages, transitions, or worker prompts. The component stops receiving Warp updates. For factory definitions managed by Warp, eject components in the factory dashboard:
+
+* **Blueprint or hosted stage** - On the **Blueprint** page, open the blueprint or stage menu and click **Eject**, then confirm. Ejecting a blueprint detaches the blueprint and makes its stages local while leaving hosted workers connected. Ejecting a stage detaches only that stage.
+* **Worker** - On the **Workers** page, open the worker with the **Warp default** badge, click **Eject**, and confirm. Only that worker stops receiving updates.
+
+:::note
+Ejecting stops automatic updates from Warp for the ejected component. Eject is available for Warp-managed factory definitions only. It is not currently supported for externally managed GitHub, GitLab, or Azure DevOps factories.
+:::
+
+### Browsing and validating with Factory MCP
+
+When authoring definitions with a coding agent, [Factory MCP](/factories/factory-mcp/) provides `list_warp_shared_factory_objects` to browse available component names and versions, and `get_warp_shared_factory_object_definition` to read a component's authored definition, parameters, and release notes. Running `validate_factory_files` validates Warp-hosted references against the newest versions their constraints admit.
+
+## Related pages
+
+* [Factory Blueprints](/factories/blueprints/) - Understand blueprint stages, transitions, and gates
+* [Factory Workers](/factories/factory-agents/) - Learn how workers run stages and retain context
+* [Factory definition as code](/factories/factory-as-code/) - Look up the `blueprint` and worker frontmatter schema
+* [Factory dashboard](/factories/factory-dashboard/) - View blueprint updates, repair holds, and eject Warp-managed components
+* [Factory MCP](/factories/factory-mcp/) - Browse shared components and validate definition files from a coding agent

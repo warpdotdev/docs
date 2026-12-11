@@ -48,6 +48,10 @@ If your factory definition is hosted by Warp, edit worker settings in the factor
 
 5. In the top-right corner, click **Save**.
 
+Workers that use a Warp-hosted [shared worker](/factories/shared-components/) inherit its prompt and settings by default. You can customize supported parameters and settings without losing Warp updates.
+
+For full control, eject the worker. If your factory definition is managed by Warp, click the **Eject** icon on the worker's detail page, then confirm. You can then edit the full prompt and settings, but that worker no longer receives Warp updates.
+
 <span id="choose-models-and-harnesses-per-agent" />
 
 ## Choose models and harnesses per worker
@@ -131,6 +135,7 @@ If your factory definition is hosted by Warp, edit the harness, auth, and model 
 
 ## Related pages
 
+* [Using shared factory components](/factories/shared-components/) - Extend and customize Warp-hosted workers
 * [Factory Workers](/factories/factory-agents/) - Understand worker and stage responsibilities
 * [Creating custom workers](/factories/factory-agents/creating-custom-agents/)
 * [Factory Skills](/factories/factory-skills/)

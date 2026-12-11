@@ -15,7 +15,7 @@ Keep each stage's procedure, required inputs, outputs, transitions, and gates in
 
 ## The default workers
 
-A new factory starts with these workers. Reassign stages or [add custom workers](/factories/factory-agents/creating-custom-agents/) when work needs different resources or instructions.
+A new factory starts with these workers. Reassign stages, extend a Warp-hosted [shared worker](/factories/shared-components/), or [add custom workers](/factories/factory-agents/creating-custom-agents/) when work needs different resources or instructions. For Warp-managed definitions, you can [eject a shared worker](/factories/shared-components/#ejecting-to-local-files) so you can edit it directly. Ejecting requires a factory definition managed by Warp and stops Warp updates for that worker.
 
 | Worker | What it does | What it produces |
 | --- | --- | --- |
@@ -92,6 +92,7 @@ Configure [human decisions in the blueprint](/factories/blueprints/#gates-ask-fo
 
 ## Related pages
 
+* [Using shared factory components](/factories/shared-components/) - Extend Warp-hosted blueprints and workers
 * [Configuring factory workers](/factories/factory-agents/configuration/)
 * [Creating custom workers](/factories/factory-agents/creating-custom-agents/)
 * [How Warp Factories work](/factories/how-factories-work/)
