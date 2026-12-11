@@ -1,0 +1,104 @@
+---
+title: Purchasing usage and controlling spending
+topic: support
+description: >-
+  Purchase Warp usage, configure auto-reload and monthly purchase limits, and manage shared purchased balances.
+---
+import BillingNavigation from '@components/BillingNavigation.astro';
+
+If your available balance doesn't cover the agent work you want to run in Warp, you can purchase additional usage separately from your plan subscription. To check which balance a run can use, see [Plans and funding](/support-and-community/plans-and-billing/plans-and-funding/).
+
+## Purchase limits versus usage limits
+
+| Control | What it limits | What it does not do |
+| --- | --- | --- |
+| Self-serve monthly spend limit | One-time usage purchases and auto-reloads across the team | Does not cap consumption of an existing balance or the entire invoice |
+| Enterprise spending limits | Usage consumption within the configured workspace, team, or user scope | Purchasing more usage does not raise a consumption cap |
+
+Subscription payments, taxes, and external inference-provider bills are not one combined usage-purchase cap.
+
+## Buying usage
+
+On eligible plans, any active team member can make a one-time purchase within the team's monthly spend limit. Admins manage auto-reload, the limit, and the saved payment method. If the purchase control is unavailable, ask an admin.
+
+### Purchases for Warp Agent plans
+
+On Free plans, open the [Warp upgrade page](https://app.warp.dev/upgrade). In the purchase card, choose the amount of usage to buy without subscribing. These purchases do not include a premium.
+
+On eligible paid plans, open **Settings** > **Billing and usage** in the Warp app. Choose the amount of usage for a one-time purchase. Runs use the member's included allowance before eligible purchased usage.
+
+### Purchases for Warp Factories
+
+To review your factory's shared balance and make a one-time purchase, follow the steps in [Purchasing usage](/support-and-community/plans-and-billing/factory-billing/#purchasing-usage).
+
+For current usage purchase amounts and prices, see [Warp Agent pricing](https://www.warp.dev/pricing?product=warp) or [Warp Factories pricing](https://www.warp.dev/pricing), depending on your plan. If your account bills in credits, use the credit quantity and price shown in your billing controls. Where a purchase premium applies, it increases the amount you pay for usage. It does not change the metered inference or compute rate.
+
+## Payment attribution and expiration
+
+Purchases charge the team's saved payment method, not a separate card for each member. A card saved during the first purchase can become the default for later purchases and auto-reloads. To change or remove it, follow [Managing payment methods](/support-and-community/plans-and-billing/managing-billing/#payment-methods).
+
+Purchased usage is added to the team's shared balance, covers applicable inference, hosted compute, and platform usage, and expires 12 months after purchase. It rolls over across billing cycles. A plan change does not restart the original expiration. New purchases use the current plan's price.
+
+<span id="id-2.-enable-auto-reload" />
+
+## Enabling auto-reload
+
+Auto-reload purchases your selected amount of usage when the applicable included allowance is exhausted and the purchased balance runs low. It is off by default. The Free-plan purchase card supports one-time purchases only.
+
+Any member's usage can trigger repeated reloads, including scheduled and agent API key runs that draw from the shared balance. Reloads use the same prices as one-time purchases. A reload is blocked if it would exceed the team's monthly purchase limit.
+
+A team admin can configure auto-reload where the controls are available:
+
+1. For Warp Agent plans, open **Settings** > **Billing and usage** in the Warp app. For factory teams, follow the steps to [open the team's billing controls](/support-and-community/plans-and-billing/factory-billing/#opening-the-admin-panel).
+2. Review the team's [monthly spend limit](#configuring-a-monthly-spend-limit) before enabling automatic purchases.
+3. Turn on **Auto-reload**. Choose the amount to buy each time.
+
+## Configuring a monthly spend limit
+
+One-time usage purchases and auto-reloads count toward the same team-wide monthly spend limit. This limits additional purchases, not consumption of an existing balance or your entire invoice. Taxes can increase the amount paid beyond the purchase limit. See [Purchase limits versus usage limits](#purchase-limits-versus-usage-limits).
+
+For paid Warp Agent plans, the purchase limit follows a monthly cycle even with an annual subscription. That cycle can differ from the included-usage reset. On Free plans, the purchase limit resets at the start of each calendar month in UTC.
+
+Only team owners and admins can change the limit. Auto-reload does not need to be enabled.
+
+1. Open the [Warp Admin Panel](https://app.warp.dev/admin/). Confirm the team, then click **Billing**.
+2. In the "Additional usage" card, or "Add-on credits" on credit-billed accounts, find "Monthly spend limit" and click **Edit limit**.
+3. Enter the limit and click **Save**. After "Updated monthly spend limit" appears, confirm the displayed limit matches the amount you entered.
+
+You can also access purchase-limit controls through **Settings** > **Billing and usage** in the Warp app. If the control is unavailable, confirm you have selected the correct team and [contact support](mailto:support@warp.dev).
+
+If a purchase is blocked by the limit, choose a smaller purchase amount or ask a team owner or admin to raise the limit.
+
+## Enterprise spending controls
+
+For contracted consumption limits, roles, and alerts, use [Enterprise spending controls](/support-and-community/plans-and-billing/enterprise-billing/#spending-controls). These limits are separate from the purchase limit above.
+
+## When team membership changes
+
+Purchased usage stays tied to the team that bought it. Leaving or being removed ends your access; rejoining restores access to unused, unexpired usage. Before deleting a team with unused purchased usage, contact [support@warp.dev](mailto:support@warp.dev).
+
+
+<span id="warp-terminal" />
+<span id="warp-factories" />
+<span id="how-purchased-usage-works" />
+<span id="who-can-purchase-usage" />
+<span id="purchasing-usage" />
+<span id="1-buy-on-demand" />
+<span id="2-enable-auto-reload" />
+<span id="tracking-purchases-and-team-usage" />
+<span id="plan-changes-and-cancellations" />
+<span id="warp-terminal-and-local-agents" />
+<span id="how-do-add-on-credits-work" />
+<span id="who-can-purchase-add-on-credits" />
+<span id="purchasing-add-on-credits" />
+<span id="configuring-a-monthly-purchase-limit" />
+<span id="billing-and-credit-usage" />
+<span id="teams-using-add-on-credits" />
+
+<BillingNavigation page="support-and-community/plans-and-billing/purchasing-usage" />
+
+## Related pages
+
+* [Usage and billing](/support-and-community/plans-and-billing/usage-and-billing/) - Understand charges and inspect usage
+* [Plans and funding](/support-and-community/plans-and-billing/plans-and-funding/) - Choose a plan and identify which balance funds a run
+* [Managing billing](/support-and-community/plans-and-billing/managing-billing/) - Manage invoices, payment details, subscriptions, and refunds

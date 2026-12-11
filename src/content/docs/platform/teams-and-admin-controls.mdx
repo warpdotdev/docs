@@ -11,7 +11,7 @@ A Warp team groups people and resources so you can manage membership, access, an
 
 On the {VARS.WARP_AUTOMATION_PLATFORM}, teams share configuration for agent workflows. For example, a team can use a shared environment and team-owned secrets for a scheduled repository check instead of relying on one developer's personal credentials.
 
-Individual users can also start standalone cloud runs without a team. Membership, plan access, funding, and external authorization are separate requirements. Check [cloud run access and billing](/platform/team-access-billing-and-identity/) before configuring a workflow. For factory membership and controls, use [Warp Factories team administration](/factories/teams-and-admin-controls/).
+Individual users can also start standalone cloud runs without a team. Membership, plan access, funding, and external authorization are separate requirements. Check [cloud run access and billing](/platform/access-and-identity/) before configuring a workflow. For factory membership and controls, use [Warp Factories team administration](/factories/teams-and-admin-controls/).
 
 ## Team roles and administrative scope
 
@@ -23,7 +23,7 @@ These human team roles govern membership and shared settings:
 * **Team admin** - Manages the team's membership and configurable settings. Additional admins depend on the plan and are not Enterprise-only.
 * **Member** - Uses shared resources within the applicable policies. Membership alone does not grant administration.
 
-Warp Agent plans support additional admins on Build, Max, Business, and Enterprise, but not Free. See [plans and pricing](/support-and-community/plans-and-billing/plans-pricing-refunds/) for plan details. For factory-plan requirements, use [Warp Factories team administration](/factories/teams-and-admin-controls/#team-roles-and-factory-access).
+Warp Agent plans support additional admins on Build, Max, Business, and Enterprise, but not Free. See [plans and pricing](/support-and-community/plans-and-billing/plans-and-funding/) for plan details. For factory-plan requirements, use [Warp Factories team administration](/factories/teams-and-admin-controls/#team-roles-and-factory-access).
 
 {/* VERIFY: Confirm legacy Warp Agent subscriptions and customer-facing treatment of account-specific admin entitlements before merge. */}
 
@@ -40,7 +40,7 @@ If you don't belong to a team, you can create one for standalone integrations wi
 3. Enter a name in "Team name" and click **Create team**.
 4. Confirm the message says your named team was created. Review the available integration controls.
 
-Creating a team does not enable integrations on an ineligible plan or fund runs. If the integration controls are unavailable, review [integration access requirements](/platform/team-access-billing-and-identity/#requirements-for-integrations) and [run funding](/platform/team-access-billing-and-identity/#usage-requirements).
+Creating a team does not enable integrations on an ineligible plan or fund runs. If the integration controls are unavailable, review [integration access requirements](/platform/access-and-identity/#requirements-for-integrations) and [run funding](/platform/access-and-identity/#usage-requirements).
 
 {/* VERIFY: Test first-team creation from the standalone Integrations page in production, including Create team, the named success message, and integration availability afterward. Client routes, the creation mutation, and server authorization were source-checked; no live-account test was performed. */}
 
@@ -127,7 +127,7 @@ You must be a team owner or admin to remove a member from a self-serve team. The
 3. Check the email address and team in the confirmation. Click **Remove**.
 4. Confirm the person no longer appears in the member list.
 
-To leave a team from the browser, ask another admin to remove your membership. See [usage when team membership changes](/support-and-community/plans-and-billing/add-on-credits/#when-team-membership-changes) for balance access and per-seat billing consequences.
+To leave a team from the browser, ask another admin to remove your membership. See [usage when team membership changes](/support-and-community/plans-and-billing/purchasing-usage/#when-team-membership-changes) for balance access and per-seat billing consequences.
 
 {/* VERIFY: Test self-serve member removal in the production Admin Panel, including the menu label, confirmation, and resulting access. Source was checked; no live-account test was performed. */}
 
@@ -139,7 +139,7 @@ In the Admin Panel, confirm the team or workspace before opening the relevant se
 
 Under **Platform**, **Enabled GitHub Orgs** associates the team with GitHub App installations for supported standalone workflows. The app installation's repository selection is configured in GitHub, not by team membership alone.
 
-Follow [Team GitHub authorization](/platform/team-access-billing-and-identity/#team-github-authorization) for setup. Personal API keys, agent API keys, and integration-triggered runs use different identities. Do not apply one run's repository-access or billing rule to every trigger.
+Follow [Team GitHub authorization](/platform/access-and-identity/#team-github-authorization) for setup. Personal API keys, agent API keys, and integration-triggered runs use different identities. Do not apply one run's repository-access or billing rule to every trigger.
 
 ### Shared credentials and models
 
@@ -157,13 +157,13 @@ For workspace collection policies, use the [Enterprise Admin Panel](/enterprise/
 
 ## Usage and run visibility
 
-Use [cloud run access and billing](/platform/team-access-billing-and-identity/#billing-for-cloud-agent-runs) to determine the user or team billed for a standalone run. Schedules and agent API keys can draw from different balances. Check the balance for the billed account rather than assuming all team workflows use one personal allowance.
+Use [cloud run access and billing](/platform/access-and-identity/#billing-for-cloud-agent-runs) to determine the user or team billed for a standalone run. Schedules and agent API keys can draw from different balances. Check the balance for the billed account rather than assuming all team workflows use one personal allowance.
 
 Use the [cloud agent management surfaces](/platform/managing-cloud-agents/) to inspect runs. Enterprise workspace admins can manage team-owned runs across teams. That authority does not automatically grant access to personally owned runs. See [workspace run visibility](/enterprise/team-management/workspaces/#cloud-agent-run-visibility).
 
 ## Related pages
 
-* [Access, billing, and identity permissions](/platform/team-access-billing-and-identity/)
+* [Access, billing, and identity permissions](/platform/access-and-identity/)
 * [Cloud agent accounts](/platform/agents/)
 * [Enterprise roles and permissions](/enterprise/team-management/roles-and-permissions/)
 * [Admin Panel for Enterprise workspaces](/enterprise/team-management/admin-panel/)

@@ -1,0 +1,675 @@
+{
+	"baselineCommit": "62c271f348fa78ad39a762ac312f745d5decb72a",
+	"originalQuestionCount": 52,
+	"questions": [
+		{
+			"question": "Which plan should my team choose for Warp Factories?",
+			"originalId": "which-plan-should-my-team-choose-for-warp-factories",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#which-plan-should-my-team-choose-for-warp-factories",
+			"requiredTerms": [
+				"Start",
+				"Scale",
+				"Enterprise",
+				"shared"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/factory-billing/#plans-and-funding"
+		},
+		{
+			"question": "Does my Warp Agent subscription fund factory runs?",
+			"originalId": "does-my-warp-agent-subscription-fund-factory-runs",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#does-my-warp-agent-subscription-fund-factory-runs",
+			"requiredTerms": [
+				"No.",
+				"personal allowance",
+				"shared"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/factory-billing/#funding-factory-runs"
+		},
+		{
+			"question": "Where do I manage billing for Warp Factories?",
+			"originalId": "where-do-i-manage-billing-for-warp-factories",
+			"disposition": "task-guide",
+			"destination": "/support-and-community/plans-and-billing/factory-billing/#opening-the-admin-panel",
+			"requiredTerms": [
+				"team",
+				"admin",
+				"Open billing"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/factory-billing/#opening-the-admin-panel"
+		},
+		{
+			"question": "How can I upgrade and subscribe to a Warp plan?",
+			"originalId": "how-can-i-upgrade-and-subscribe-to-a-warp-plan",
+			"disposition": "task-guide",
+			"destination": "/support-and-community/plans-and-billing/managing-billing/#upgrading-a-warp-agent-plan",
+			"requiredTerms": [
+				"payment",
+				"invoice",
+				"active members"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/managing-billing/#upgrading-a-warp-agent-plan"
+		},
+		{
+			"question": "How can I get the most out of my Warp plan?",
+			"originalId": "how-can-i-get-the-most-out-of-my-warp-plan",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#how-can-i-get-the-most-out-of-my-warp-plan",
+			"requiredTerms": [
+				"allowance",
+				"team controls",
+				"actual"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#plans-and-allowances"
+		},
+		{
+			"question": "How can I subscribe to a Warp Enterprise plan?",
+			"originalId": "how-can-i-subscribe-to-a-warp-enterprise-plan",
+			"disposition": "task-guide",
+			"destination": "/support-and-community/plans-and-billing/enterprise-billing/#managing-billing",
+			"requiredTerms": [
+				"sales",
+				"subscription",
+				"existing",
+				"account manager"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/enterprise-billing/#managing-billing"
+		},
+		{
+			"question": "What counts as a team member and how does billing work for members?",
+			"originalId": "what-counts-as-a-team-member-and-how-does-billing-work-for-members",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#what-counts-as-a-team-member-and-how-does-billing-work-for-members",
+			"requiredTerms": [
+				"all active",
+				"prorated",
+				"unused",
+				"same plan"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#member-billing"
+		},
+		{
+			"question": "What is the value of joining or creating a team on Warp?",
+			"originalId": "what-is-the-value-of-joining-or-creating-a-team-on-warp",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#what-is-the-value-of-joining-or-creating-a-team-on-warp",
+			"requiredTerms": [
+				"Teams share",
+				"limits",
+				"factory"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#member-billing"
+		},
+		{
+			"question": "My co-workers are using Warp but we\u2019re not on a Team together yet. How does billing work?",
+			"originalId": "my-co-workers-are-using-warp-but-were-not-on-a-team-together-yet-how-does-billing-work",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#my-co-workers-are-using-warp-but-were-not-on-a-team-together-yet-how-does-billing-work",
+			"requiredTerms": [
+				"email domain",
+				"does not",
+				"before inviting"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#member-billing"
+		},
+		{
+			"question": "How does usage work if logged into the same account on multiple devices?",
+			"originalId": "how-does-usage-work-if-logged-into-the-same-account-on-multiple-devices",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#how-does-usage-work-if-logged-into-the-same-account-on-multiple-devices",
+			"requiredTerms": [
+				"account",
+				"not separately",
+				"device"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/usage-and-billing/#tracking-usage"
+		},
+		{
+			"question": "How do I manage my billing?",
+			"originalId": "how-do-i-manage-my-billing",
+			"disposition": "task-guide",
+			"destination": "/support-and-community/plans-and-billing/managing-billing/#opening-the-billing-portal",
+			"requiredTerms": [
+				"owner or admin",
+				"Non-admin",
+				"Manage billing",
+				"browser-only"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/managing-billing/#opening-the-billing-portal"
+		},
+		{
+			"question": "What happens when I downgrade during a billing cycle?",
+			"originalId": "what-happens-when-i-downgrade-during-a-billing-cycle",
+			"disposition": "task-guide",
+			"destination": "/support-and-community/plans-and-billing/managing-billing/#downgrading",
+			"requiredTerms": [
+				"immediately",
+				"prorated",
+				"not on unused",
+				"invoice"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/managing-billing/#downgrading"
+		},
+		{
+			"question": "How do I cancel my subscription?",
+			"originalId": "how-do-i-cancel-my-subscription",
+			"disposition": "task-guide",
+			"destination": "/support-and-community/plans-and-billing/managing-billing/#cancelling",
+			"requiredTerms": [
+				"renewal",
+				"refund",
+				"per-seat",
+				"remaining period"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/managing-billing/#cancelling"
+		},
+		{
+			"question": "What happens if I upgrade from monthly to annual billing?",
+			"originalId": "what-happens-if-i-upgrade-from-monthly-to-annual-billing",
+			"disposition": "task-guide",
+			"destination": "/support-and-community/plans-and-billing/managing-billing/#switching-from-monthly-to-annual",
+			"requiredTerms": [
+				"Build",
+				"Max",
+				"Business",
+				"overlapping",
+				"Scale"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/managing-billing/#switching-from-monthly-to-annual"
+		},
+		{
+			"question": "What happens to unused credits?",
+			"originalId": "what-happens-to-unused-credits",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#what-happens-to-unused-credits",
+			"requiredTerms": [
+				"does not roll over",
+				"12-month",
+				"team"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage"
+		},
+		{
+			"question": "What happens if my payment fails?",
+			"originalId": "what-happens-if-my-payment-fails",
+			"disposition": "task-guide",
+			"destination": "/support-and-community/plans-and-billing/managing-billing/#payment-problems",
+			"requiredTerms": [
+				"Stripe",
+				"past-due",
+				"unpaid invoices",
+				"restores"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/managing-billing/#payment-problems"
+		},
+		{
+			"question": "What counts as a credit?",
+			"originalId": "what-counts-as-a-credit",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#what-counts-as-a-credit",
+			"requiredTerms": [
+				"usage unit",
+				"not a token",
+				"does not change",
+				"contracts"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/usage-and-billing/#dollar-usage-and-credits"
+		},
+		{
+			"question": "What counts as an AI token?",
+			"originalId": "what-counts-as-an-ai-token",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#what-counts-as-an-ai-token",
+			"requiredTerms": [
+				"chunks of text",
+				"different prices",
+				"separate"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/usage-and-billing/#how-inference-cost-is-calculated"
+		},
+		{
+			"question": "How often do my credits reset?",
+			"originalId": "how-often-do-my-credits-reset",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#how-often-do-my-credits-reset",
+			"requiredTerms": [
+				"monthly",
+				"annual",
+				"does not roll over",
+				"12 months"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage"
+		},
+		{
+			"question": "How do credits work for multi-seat teams?",
+			"originalId": "how-do-credits-work-for-multi-seat-teams",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#how-do-credits-work-for-multi-seat-teams",
+			"requiredTerms": [
+				"per-seat",
+				"shared",
+				"cannot use"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage"
+		},
+		{
+			"question": "How do platform credits factor in?",
+			"originalId": "how-do-platform-credits-factor-in",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#how-do-platform-credits-factor-in",
+			"requiredTerms": [
+				"billable agent time",
+				"not another",
+				"local-run"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/usage-and-billing/#platform-usage"
+		},
+		{
+			"question": "What if I need more AI usage than my plan includes?",
+			"originalId": "what-if-i-need-more-ai-usage-than-my-plan-includes",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#what-if-i-need-more-ai-usage-than-my-plan-includes",
+			"requiredTerms": [
+				"purchase",
+				"larger allowance",
+				"organization-size",
+				"charges remain"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage"
+		},
+		{
+			"question": "Can I buy usage on the Free plan without subscribing?",
+			"originalId": "can-i-buy-usage-on-the-free-plan-without-subscribing",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#can-i-buy-usage-on-the-free-plan-without-subscribing",
+			"requiredTerms": [
+				"Yes.",
+				"one-time",
+				"without subscribing",
+				"12-month"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/purchasing-usage/#buying-usage"
+		},
+		{
+			"question": "Who on my team can purchase usage?",
+			"originalId": "who-on-my-team-can-purchase-usage",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#who-on-my-team-can-purchase-usage",
+			"requiredTerms": [
+				"any active",
+				"monthly spend limit",
+				"Admins"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/purchasing-usage/#buying-usage"
+		},
+		{
+			"question": "Which card is charged when a team member buys usage?",
+			"originalId": "which-card-is-charged-when-a-team-member-buys-usage",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#which-card-is-charged-when-a-team-member-buys-usage",
+			"requiredTerms": [
+				"saved for the team",
+				"not a separate",
+				"default"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/purchasing-usage/#payment-attribution-and-expiration"
+		},
+		{
+			"question": "How do I change or remove the card saved for my team?",
+			"originalId": "how-do-i-change-or-remove-the-card-saved-for-my-team",
+			"disposition": "task-guide",
+			"destination": "/support-and-community/plans-and-billing/managing-billing/#payment-methods",
+			"requiredTerms": [
+				"Team admins",
+				"non-admin",
+				"saved card",
+				"billing portal"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/managing-billing/#payment-methods"
+		},
+		{
+			"question": "How does auto-reload work for teams?",
+			"originalId": "how-does-auto-reload-work-for-teams",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#how-does-auto-reload-work-for-teams",
+			"requiredTerms": [
+				"admin",
+				"exhausted",
+				"shared balance",
+				"blocked"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/purchasing-usage/#enabling-auto-reload"
+		},
+		{
+			"question": "How are cloud agent runs on team plans billed when no individual user triggered them?",
+			"originalId": "how-are-cloud-agent-runs-on-team-plans-billed-when-no-individual-user-triggered-them",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#how-are-cloud-agent-runs-on-team-plans-billed-when-no-individual-user-triggered-them",
+			"requiredTerms": [
+				"Factory",
+				"standalone",
+				"creator",
+				"cloud agent"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#funding-standalone-cloud-runs"
+		},
+		{
+			"question": "Does the Free plan include AI usage?",
+			"originalId": "does-the-free-plan-include-ai-usage",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#does-the-free-plan-include-ai-usage",
+			"requiredTerms": [
+				"pay-as-you-go",
+				"without subscribing",
+				"prompt suggestions"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#warp-agent-plans"
+		},
+		{
+			"question": "Can I use a Free plan if I'm a developer at a large company or organization?",
+			"originalId": "can-i-use-a-free-plan-if-im-a-developer-at-a-large-company-or-organization",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#can-i-use-a-free-plan-if-im-a-developer-at-a-large-company-or-organization",
+			"requiredTerms": [
+				"any company size",
+				"separate",
+				"eligibility"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#warp-agent-plans"
+		},
+		{
+			"question": "Are there any Warp discounts for students, non-profits, or open-source teams?",
+			"originalId": "are-there-any-warp-discounts-for-students-non-profits-or-open-source-teams",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#are-there-any-warp-discounts-for-students-non-profits-or-open-source-teams",
+			"requiredTerms": [
+				"does not",
+				"student",
+				"non-profit",
+				"build"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#discounts"
+		},
+		{
+			"question": "Where is Warp Drive data for my team stored?",
+			"originalId": "where-is-warp-drive-data-for-my-team-stored",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#where-is-warp-drive-data-for-my-team-stored",
+			"requiredTerms": [
+				"Warp Drive",
+				"Google Cloud Platform",
+				"United States"
+			],
+			"detailOwner": "https://www.warp.dev/legal/security"
+		},
+		{
+			"question": "Does Warp have a SOC 2 Type 2 attestation?",
+			"originalId": "does-warp-have-a-soc-2-type-2-attestation",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#does-warp-have-a-soc-2-type-2-attestation",
+			"requiredTerms": [
+				"attestation",
+				"Trust Center",
+				"scope"
+			],
+			"detailOwner": "/enterprise/security-and-compliance/trust-center/"
+		},
+		{
+			"question": "Does Warp have Zero Data Retention policies with LLM providers?",
+			"originalId": "does-warp-have-zero-data-retention-policies-with-llm-providers",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#does-warp-have-zero-data-retention-policies-with-llm-providers",
+			"requiredTerms": [
+				"model",
+				"provider account",
+				"configuration",
+				"exceptions"
+			],
+			"detailOwner": "/support-and-community/privacy-and-security/privacy/#zero-data-retention-zdr"
+		},
+		{
+			"question": "How can I enable Zero Data Retention in Warp?",
+			"originalId": "how-can-i-enable-zero-data-retention-in-warp",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#how-can-i-enable-zero-data-retention-in-warp",
+			"requiredTerms": [
+				"model",
+				"inference source",
+				"not provider retention",
+				"separate"
+			],
+			"detailOwner": "/support-and-community/privacy-and-security/privacy/#provider-retention-analytics-and-storage"
+		},
+		{
+			"question": "Can I bring my own API key?",
+			"originalId": "can-i-bring-my-own-api-key",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#can-i-bring-my-own-api-key",
+			"requiredTerms": [
+				"Personal BYOK",
+				"local",
+				"Free",
+				"organization-size",
+				"Factories"
+			],
+			"detailOwner": "/agents/inference/bring-your-own-api-key/"
+		},
+		{
+			"question": "Does Warp support custom inference endpoints?",
+			"originalId": "does-warp-support-custom-inference-endpoints",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#does-warp-support-custom-inference-endpoints",
+			"requiredTerms": [
+				"OpenAI-compatible",
+				"separately",
+				"different eligibility"
+			],
+			"detailOwner": "/agents/inference/custom-inference-endpoint/"
+		},
+		{
+			"question": "Does Warp support other model routers or \"Bring Your Own LLM\"?",
+			"originalId": "does-warp-support-other-model-routers-or-bring-your-own-llm",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#does-warp-support-other-model-routers-or-bring-your-own-llm",
+			"requiredTerms": [
+				"BYOLLM",
+				"different",
+				"cloud-run",
+				"before"
+			],
+			"detailOwner": "/enterprise/enterprise-features/bring-your-own-llm/"
+		},
+		{
+			"question": "What features are available during multi-harness orchestration beta?",
+			"originalId": "what-features-are-available-during-multi-harness-orchestration-beta",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#what-features-are-available-during-multi-harness-orchestration-beta",
+			"requiredTerms": [
+				"Scale",
+				"Enterprise",
+				"Standalone",
+				"Agent Memory"
+			],
+			"detailOwner": "/factories/harnesses/"
+		},
+		{
+			"question": "What payment options are available for Warp's self-service plans?",
+			"originalId": "what-payment-options-are-available-for-warps-self-service-plans",
+			"disposition": "task-guide",
+			"destination": "/support-and-community/plans-and-billing/managing-billing/#payment-methods",
+			"requiredTerms": [
+				"Stripe",
+				"Apple Pay",
+				"Google Pay",
+				"ACH",
+				"Safari",
+				"Chrome"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/managing-billing/#payment-methods"
+		},
+		{
+			"question": "How do I get a refund?",
+			"originalId": "how-do-i-get-a-refund",
+			"disposition": "task-guide",
+			"destination": "/support-and-community/plans-and-billing/managing-billing/#requesting-a-refund",
+			"requiredTerms": [
+				"24 hours",
+				"15 days",
+				"consume no usage",
+				"remaining full months",
+				"excluding the first month",
+				"none of that purchase",
+				"Conversation ID"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/managing-billing/#requesting-a-refund"
+		},
+		{
+			"question": "Why doesn't my promo code work or why was it disabled?",
+			"originalId": "why-doesnt-my-promo-code-work-or-why-was-it-disabled",
+			"disposition": "task-guide",
+			"destination": "/support-and-community/plans-and-billing/managing-billing/#promotion-codes",
+			"requiredTerms": [
+				"one promotion",
+				"expiration",
+				"does not transfer",
+				"abuse"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/managing-billing/#promotion-codes"
+		},
+		{
+			"question": "How can I subscribe to Warp as tax exempt?",
+			"originalId": "how-can-i-subscribe-to-warp-as-tax-exempt",
+			"disposition": "task-guide",
+			"destination": "/support-and-community/plans-and-billing/managing-billing/#tax-exemptions",
+			"requiredTerms": [
+				"before paying",
+				"do not complete",
+				"proof",
+				"confirmation"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/managing-billing/#tax-exemptions"
+		},
+		{
+			"question": "Why can't I subscribe to Warp?",
+			"originalId": "why-cant-i-subscribe-to-warp",
+			"disposition": "task-guide",
+			"destination": "/support-and-community/plans-and-billing/managing-billing/#payment-problems",
+			"requiredTerms": [
+				"Stripe",
+				"card networks",
+				"restricted businesses"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/managing-billing/#payment-problems"
+		},
+		{
+			"question": "I have a question and need help. How can I reach a human at Warp?",
+			"originalId": "i-have-a-question-and-need-help-how-can-i-reach-a-human-at-warp",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#i-have-a-question-and-need-help-how-can-i-reach-a-human-at-warp",
+			"requiredTerms": [
+				"billing@warp.dev",
+				"support@warp.dev",
+				"security@warp.dev",
+				"privacy@warp.dev"
+			],
+			"detailOwner": "/support-and-community/#contact-support"
+		},
+		{
+			"question": "Are there new seat limits per plan?",
+			"originalId": "are-there-new-seat-limits-per-plan",
+			"disposition": "updated",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#what-are-the-seat-limits-for-my-plan",
+			"requiredTerms": [
+				"current limits",
+				"not the same",
+				"team subscription"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#seat-limits",
+			"currentQuestion": "What are the seat limits for my plan?"
+		},
+		{
+			"question": "What if my team is already above the new seat limit?",
+			"originalId": "what-if-my-team-is-already-above-the-new-seat-limit",
+			"disposition": "updated",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#what-if-my-team-is-above-its-plans-seat-limit",
+			"requiredTerms": [
+				"Existing members",
+				"at or above",
+				"backfill",
+				"more capacity"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#seat-limits",
+			"currentQuestion": "What if my team is above its plan's seat limit?"
+		},
+		{
+			"question": "How are add-on credits being attributed differently?",
+			"originalId": "how-are-add-on-credits-being-attributed-differently",
+			"disposition": "updated",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#are-purchased-balances-shared-across-my-team",
+			"requiredTerms": [
+				"team-shared",
+				"member-specific",
+				"stay assigned",
+				"shared-before-individual"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#included-and-purchased-usage",
+			"currentQuestion": "Are purchased balances shared across my team?"
+		},
+		{
+			"question": "What happens to my purchased usage if I leave the team?",
+			"originalId": "what-happens-to-my-purchased-usage-if-i-leave-the-team",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#what-happens-to-my-purchased-usage-if-i-leave-the-team",
+			"requiredTerms": [
+				"team",
+				"ends your access",
+				"rejoining",
+				"unexpired"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/purchasing-usage/#when-team-membership-changes"
+		},
+		{
+			"question": "Can I bring my own API key on the Free plan now?",
+			"originalId": "can-i-bring-my-own-api-key-on-the-free-plan-now",
+			"disposition": "consolidated",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#can-i-bring-my-own-api-key",
+			"requiredTerms": [
+				"Personal BYOK",
+				"local",
+				"Free",
+				"organization-size",
+				"Factories"
+			],
+			"detailOwner": "/agents/inference/bring-your-own-api-key/",
+			"consolidatedWith": "can-i-bring-my-own-api-key"
+		},
+		{
+			"question": "What is the new custom inference endpoint feature?",
+			"originalId": "what-is-the-new-custom-inference-endpoint-feature",
+			"disposition": "consolidated",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#does-warp-support-custom-inference-endpoints",
+			"requiredTerms": [
+				"OpenAI-compatible",
+				"separately",
+				"different eligibility"
+			],
+			"detailOwner": "/agents/inference/custom-inference-endpoint/",
+			"consolidatedWith": "does-warp-support-custom-inference-endpoints"
+		},
+		{
+			"question": "I'm a team admin. What do I need to do?",
+			"originalId": "im-a-team-admin-what-do-i-need-to-do",
+			"disposition": "retained",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#im-a-team-admin-what-do-i-need-to-do",
+			"requiredTerms": [
+				"seat limits",
+				"auto-reload",
+				"cannot fund factory",
+				"payment method",
+				"platform"
+			],
+			"detailOwner": "/support-and-community/plans-and-billing/plans-and-funding/#seat-limits"
+		}
+	]
+}
