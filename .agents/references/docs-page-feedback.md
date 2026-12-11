@@ -1,92 +1,67 @@
-# Docs site analytics (BigQuery / Metabase)
+# Docs site analytics
 
-Inspired by
-[GitBook site analytics](https://gitbook.com/docs/analytics/insights)
-(Traffic, Agents & MCP, feedback, search, broken links). Warp Docs lands
-the same class of signals in BigQuery through RudderStack — **no app
-database**.
+Site metrics (page views, feedback, search, agent retrieve, 404s) go through
+RudderStack into the same website-events warehouse path as `docs_404` — **no
+app database**. An internal Metabase dashboard visualizes them for the docs
+team. Pasteable warehouse SQL lives in
+[docs-page-feedback-metabase.sql](./docs-page-feedback-metabase.sql)
+(one Metabase question per `SELECT`).
 
-## Pipeline
-
-```text
-Browser /server
-  → RudderStack (PUBLIC_RUDDERSTACK_WRITE_KEY + DATA_PLANE_URL)
-  → warp-data-357114.prod.stg_website_events
-  → Metabase BigQuery prod (database id 2)
-```
-
-Same path as `docs_404` / `weekly-404-monitor`.
+Secondary (not warehouse): Vercel Web Analytics custom event
+`DocsPageFeedback` from `PageHelpfulness.astro` when `window.va` is present.
 
 ## Events (`event_type = 'track'`)
 
-| Event | Source | GitBook analogue |
-| --- | --- | --- |
-| `docs_page_view` | `RudderStackAnalytics` + `page()` | Traffic views |
-| `docs_page_feedback` | `PageHelpfulness.astro` | Traffic feedback |
-| `docs_search` | `DocsSearchTracking` (Pagefind) | Traffic search |
-| `docs_agent_retrieve` | `GET /retrieve` server | Agents & MCP |
-| `docs_404` | `Docs404Tracking.astro` | Broken links |
+| Event | Source |
+| --- | --- |
+| `docs_page_view` | `RudderStackAnalytics` + `page()` |
+| `docs_page_feedback` | `PageHelpfulness.astro` |
+| `docs_search` | `DocsSearchTracking` (Pagefind) |
+| `docs_agent_retrieve` | `GET /retrieve` (server) |
+| `docs_404` | `Docs404Tracking.astro` |
 
-AI Assistant Q&A quality stays in **Kapa** analytics (not this table).
+Ask AI / Q&A quality stays in **Kapa** product analytics, not these events.
 
-### Shared page properties
+### Properties
 
-`page_path`, `page_url`, `page_title`, `page_section`, `referrer`, `search`
+- **Page-ish:** `page_path`, `page_url`, `page_title`, `page_section`,
+  `referrer`, `search`
+- **Feedback:** `vote` (`up`/`down`), `comment`, plus page fields above
+- **Search:** `query` (max 200), `query_length`, `result_count` (numeric,
+  including 0), `source` (`pagefind`), `page_path`
+- **Agent retrieve:** `query_length`, `status`, `ok`, `chunk_count`,
+  `user_agent`, `user_agent_class` — **never** raw query text
 
-### Feedback properties
+Prefer warehouse column `event_name` for filters.
 
-`page_path`, `page_url`, `vote` (`up`/`down`), `comment`, `referrer`
+## Env
 
-### Search properties
-
-`query` (max 200), `query_length`, `result_count`, `source` (`pagefind`),
-`page_path`
-
-### Agent retrieve properties (no raw query text)
-
-`query_length`, `status`, `ok`, `chunk_count`, `user_agent`,
-`user_agent_class` (`browser` / `script` / `bot_or_agent` / `unknown`)
-
-## Vercel env (required)
-
-Already used for 404s — set on **all** environments:
+Set on all Vercel environments (same as 404 tracking):
 
 - `PUBLIC_RUDDERSTACK_WRITE_KEY`
-- `PUBLIC_RUDDERSTACK_DATA_PLANE_URL` (proxied via `https://app.warp.dev`;
-  keep `vercel.json` `connect-src` aligned)
+- `PUBLIC_RUDDERSTACK_DATA_PLANE_URL` (must stay allowed in `vercel.json`
+  `connect-src`)
 
-Without these, **no** pageview, feedback, search, agent, or 404 events reach
-BQ.
-
-## Metabase dashboard
-
-1. [warp.metabaseapp.com](https://warp.metabaseapp.com) → New SQL →
-   **BigQuery prod**
-2. Paste queries from
-   [docs-page-feedback-metabase.sql](./docs-page-feedback-metabase.sql)
-3. Suggested cards (GitBook-style):
-   - Daily overview by event (query 8)
-   - Page views by section / top pages (1–2)
-   - Feedback + helpful rate vs views (3–5)
-   - Top searches (6)
-   - Agent retrieve volume (7)
-   - Keep existing 404 monitor for broken URLs
-
-Smoke: query 9 after merge + traffic.
-
-## Implementation files
+## Code
 
 - `src/lib/docs-site-analytics.js` — event names + server track helper
-- `src/components/RudderStackAnalytics.astro` — load SDK + page view
-- `src/components/DocsSearchTracking.astro` — Pagefind search
-- `src/components/PageHelpfulness.astro` — thumbs
-- `src/components/Docs404Tracking.astro` — 404s
-- `src/lib/kapa-agent-retrieval.js` — agent retrieve track
-- `.agents/references/docs-page-feedback-metabase.sql`
+- `src/components/RudderStackAnalytics.astro`
+- `src/components/DocsSearchTracking.astro` /
+  `src/lib/docs-search-analytics.js`
+- `src/components/PageHelpfulness.astro`
+- `src/components/Docs404Tracking.astro`
+- `src/lib/kapa-agent-retrieval.js` (retrieve track + `waitUntil`)
 
-## Rolling into doc improvements
+## Extending
 
-1. Metabase downvotes + comments + low helpful_rate pages
-2. Kapa gaps / uncertain answers
-3. Top `docs_search` queries with weak docs hits
-4. Log decisions in `.kapa/docs-improvements.md`
+1. Emit the new event from code (constants in `docs-site-analytics.js`).
+2. Document name + properties here.
+3. Add a numbered `SELECT` to the SQL reference file.
+4. Add a Metabase question from that query on the internal docs analytics
+   dashboard (docs team).
+
+## Using the metrics
+
+Downvotes + comments, weak search result_count, and Kapa gaps feed doc
+fixes. Log improvement decisions in `.kapa/docs-improvements.md` when
+applicable.
