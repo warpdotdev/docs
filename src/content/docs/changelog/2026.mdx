@@ -6,6 +6,28 @@ description: >-
 
 Submit bugs and feature requests on our [GitHub board!](https://github.com/warpdotdev/Warp/issues/new/choose)
 
+### 2026.12.10 (v0.2026.12.09.08.19)
+
+**Improvements**
+
+* Cloud agents load skill catalogs scoped to their working directory. ([#17095](https://github.com/warpdotdev/warp/pull/17095))
+* Removed reusable team invite links; use email invitations to invite teammates. ([#16999](https://github.com/warpdotdev/warp/pull/16999))
+* Agents can use command activity signals to better assess long-running commands. ([#17097](https://github.com/warpdotdev/warp/pull/17097))
+
+**Bug fixes**
+
+* Fixed multiline prompts being corrupted when starting or resuming Codex in PowerShell. ([#17061](https://github.com/warpdotdev/warp/pull/17061))
+* Fixed Claude Code cloud agents not receiving Warp's system instructions when a run resumes an earlier session. ([#17107](https://github.com/warpdotdev/warp/pull/17107))
+* Fixed a crash at the end of Warp Agent CLI runs when the run's terminal window had already closed. ([#16077](https://github.com/warpdotdev/warp/pull/16077))
+* Fixed missing command tracking in Bash when prompt callbacks run after shell integration arms preexec. ([#17098](https://github.com/warpdotdev/warp/pull/17098))
+
+**Oz updates**
+
+* Follow-ups on long-running cloud agent runs no longer fail to share the agent session because restored conversation history was re-sent on every follow-up. ([#17099](https://github.com/warpdotdev/warp/pull/17099))
+* Report failed third-party harness conversation saves instead of silently reporting success. ([#16767](https://github.com/warpdotdev/warp/pull/16767))
+* Fixed native agents remaining in Waiting after resuming from wait_for_events. ([#17044](https://github.com/warpdotdev/warp/pull/17044))
+* Fixed repository checkout failing with "Access is denied" on Windows cloud agents. ([#17026](https://github.com/warpdotdev/warp/pull/17026))
+
 ### 2026.12.03 (v0.2026.12.02.08.21)
 
 **Improvements**

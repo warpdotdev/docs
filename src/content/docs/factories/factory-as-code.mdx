@@ -938,11 +938,11 @@ Optional `platform.strict` defaults to `false`, which forwards only explicitly s
 ## `routers/<name>.yaml`
 
 **Optional resource.**
-Router files define factory-owned custom model routers. Use the file name anywhere the definition accepts a model.
+Router files define factory-owned custom model routers. Use a lowercase slug with the `.yaml` extension, and reference it as `router:<slug>` anywhere the definition accepts a Warp Agent model (for example, `model: router:by-task` for `routers/by-task.yaml`).
 
 | Field | Requirement | Description |
 | --- | --- | --- |
-| `name` | Optional | Display label. |
+| `name` | Optional | Display label. Defaults to the file's slug when omitted. |
 | `type` | Required | `complexity` or `prompt`. |
 | `default` | Required | Concrete model used when no route matches. |
 | `routing` | Optional | Type-specific routing rules. |
