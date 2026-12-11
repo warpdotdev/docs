@@ -1,6 +1,275 @@
 {
-  "claims": [],
-  "page_sha256": "6d5b1d050101c7a7960decccd42ed009dccd9bf3c09f847dcdca392c50d5a16a",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:5a629855451c7c7316a4325cd5dbb5b2849bbe3689a53c7a538b294bd02c0715",
+      "claim_id": "sha256:d79cbe4679f5a5b8466567b4e054c2433c4b8eecc49f781ac1c59e4663bf237b",
+      "entity": "conversation-forks",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "inherits-history",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "the new thread starts with the same context and history as the original.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/conversation-forking.mdx",
+        "content_sha256": "b0d8844ca23813b958c6d6ccb2ed2b4cb09a42a42556991a27790be281d59998",
+        "heading": "Conversation Forking",
+        "heading_anchor": "conversation-forking",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/conversation-forking.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/conversation-forking/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8afddba9e89bce54d537663814ff17404366d62a47912baacca99ea7996c3693",
+      "claim_id": "sha256:fcae7d2a600b92e898668e8b721624ac37f5d0121ad6ad314b1f2203a5e260e1",
+      "entity": "conversation-forks",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "changes-original",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Any follow-ups in the forked conversation do **not** impact the original.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/conversation-forking.mdx",
+        "content_sha256": "b0d8844ca23813b958c6d6ccb2ed2b4cb09a42a42556991a27790be281d59998",
+        "heading": "Conversation Forking",
+        "heading_anchor": "conversation-forking",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/conversation-forking.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/conversation-forking/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:79bcf263e7409095cc2fbe19ae3db601f45cf009e604fc38a08371812cda057e",
+      "claim_id": "sha256:b9553ebbd3765a2a6fe1315d5e83bf35aa018c44047dff15318d05250690974d",
+      "entity": "conversation-forks",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "preserves-model-and-profile",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Your selected model and execution profile are preserved in the forked conversation.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/conversation-forking.mdx",
+        "content_sha256": "b0d8844ca23813b958c6d6ccb2ed2b4cb09a42a42556991a27790be281d59998",
+        "heading": "Conversation Forking",
+        "heading_anchor": "conversation-forking",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/conversation-forking.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/conversation-forking/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1411a55eec3b744573550c43dbc9d1e14e40ef1feffd413aa646e0b5c6dad7b8",
+      "claim_id": "sha256:c147520f18caebec76ee7b3bec6feaa714468bc6a2333e7a4903056d594cef25",
+      "entity": "conversation-forks",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-layout",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Forking opens the new conversation in a **new split pane**",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/conversation-forking.mdx",
+        "content_sha256": "b0d8844ca23813b958c6d6ccb2ed2b4cb09a42a42556991a27790be281d59998",
+        "heading": "Fork layout behavior",
+        "heading_anchor": "fork-layout-behavior",
+        "line_end": 100,
+        "line_start": 100,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/conversation-forking.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/conversation-forking/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "split-pane"
+        ],
+        "raw": [
+          "split-pane"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3e6ea5f9509d30f8ee0f0e79464cb3d367929ee73b60a591f49a82e5e1079a58",
+      "claim_id": "sha256:32c2ca0b43a74e332b5742d1a00a999a538d720c2efd42d3359ce56014ab3879",
+      "entity": "fork-and-compact",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-summarizes-conversation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Type `/fork-and-compact` to fork the current conversation and automatically compact the forked version.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/conversation-forking.mdx",
+        "content_sha256": "b0d8844ca23813b958c6d6ccb2ed2b4cb09a42a42556991a27790be281d59998",
+        "heading": "4. Using the `/fork-and-compact` slash command",
+        "heading_anchor": "4-using-the-fork-and-compact-slash-command",
+        "line_end": 67,
+        "line_start": 67,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/conversation-forking.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/conversation-forking/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:40a5fdfd5cce78b4ae52b15d7b052c7ce86fa84df8681b5a6935461e4cad08de",
+      "claim_id": "sha256:20828d2cb687f44b7a5c39bde4fbe1493a5e584d2ddb93d991eefde204b7312a",
+      "entity": "fork-from",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "excludes-later-messages",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "everything up to and including that exchange is included in the fork, but subsequent messages are excluded.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/conversation-forking.mdx",
+        "content_sha256": "b0d8844ca23813b958c6d6ccb2ed2b4cb09a42a42556991a27790be281d59998",
+        "heading": "5. Using the `/fork-from` slash command",
+        "heading_anchor": "5-using-the-fork-from-slash-command",
+        "line_end": 78,
+        "line_start": 78,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/conversation-forking.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/conversation-forking/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "b0d8844ca23813b958c6d6ccb2ed2b4cb09a42a42556991a27790be281d59998",
   "path": "src/content/docs/agents/local-agents/interacting-with-agents/conversation-forking.mdx",
   "schema_version": 1
 }

@@ -1,6 +1,191 @@
 {
-  "claims": [],
-  "page_sha256": "dbd3e40a95535907b735bf5b09174532618259beb7368f70cb330b416a9c1062",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:92acce734fc236af18f92bae8bea3962ddc6fb50d4abc8873f009839cafa1507",
+      "claim_id": "sha256:ba5ccf3f18729bb26d3bee8920664569ce8e0f6fb5ddc7f624c8e5912329c282",
+      "entity": "voice-input",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "transcription-provider",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The transcription is powered by [Wispr Flow](https://wisprflow.ai/).",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/interacting-with-agents/voice",
+        "canonical_route": "/agents/local-agents/interacting-with-agents/voice",
+        "content_sha256": "1b114a608d66eb432dd84800b404f3e51132691e97fe5ab2115f5d72c46b2d3b",
+        "heading": "Privacy & security",
+        "heading_anchor": "privacy-security",
+        "line_end": 78,
+        "line_start": 78,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/voice.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/voice/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "wispr-flow"
+        ],
+        "raw": [
+          "wispr-flow"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ae3fdc52a04e1270eadf71943d6f4da895e7ded0e9d44c4649cf315f7751f378",
+      "claim_id": "sha256:f7e72cbb9347eb063deba2cf4b91ed0ce7f37570eb760435e8ec801aea373f72",
+      "entity": "voice-input",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "retains-recording-after-transcription",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Voice data is processed in real-time by Wispr Flow and is not retained as a recording after transcription.",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/interacting-with-agents/voice",
+        "canonical_route": "/agents/local-agents/interacting-with-agents/voice",
+        "content_sha256": "1b114a608d66eb432dd84800b404f3e51132691e97fe5ab2115f5d72c46b2d3b",
+        "heading": "Privacy & security",
+        "heading_anchor": "privacy-security",
+        "line_end": 78,
+        "line_start": 78,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/voice.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/voice/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7fad347d92b05e4471431637ec175aa8b8b0564ec7a90b36b22ccf9494af784d",
+      "claim_id": "sha256:16d80f8e6d9d6f2ad1f9609d91f0b58801dfebfdcb1526d0002a74f94128a6fe",
+      "entity": "voice-input",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "limited-to-agent-mode",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Voice input is not limited to just Agent Mode - it works across all of Warp's input interfaces.",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/interacting-with-agents/voice",
+        "canonical_route": "/agents/local-agents/interacting-with-agents/voice",
+        "content_sha256": "1b114a608d66eb432dd84800b404f3e51132691e97fe5ab2115f5d72c46b2d3b",
+        "heading": "Sample use cases",
+        "heading_anchor": "sample-use-cases",
+        "line_end": 69,
+        "line_start": 69,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/voice.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/voice/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:176428e1370efac67f400ee229546be5797060aff17ad939cc952f5d488818f8",
+      "claim_id": "sha256:7dbf4f88082544b6e65ee51b4c60124550e263d4ae2c9bac447cac8706b98150",
+      "entity": "voice-input",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "has-anti-abuse-limits",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Voice features have anti-abuse limits in place",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/interacting-with-agents/voice",
+        "canonical_route": "/agents/local-agents/interacting-with-agents/voice",
+        "content_sha256": "1b114a608d66eb432dd84800b404f3e51132691e97fe5ab2115f5d72c46b2d3b",
+        "heading": "Voice input for agents",
+        "heading_anchor": "voice-input-for-agents",
+        "line_end": 82,
+        "line_start": 82,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/voice.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/voice/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing-policy",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "1b114a608d66eb432dd84800b404f3e51132691e97fe5ab2115f5d72c46b2d3b",
   "path": "src/content/docs/agents/local-agents/interacting-with-agents/voice.mdx",
   "schema_version": 1
 }

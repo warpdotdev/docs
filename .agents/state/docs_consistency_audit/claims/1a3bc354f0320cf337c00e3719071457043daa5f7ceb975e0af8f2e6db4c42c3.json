@@ -1,6 +1,221 @@
 {
-  "claims": [],
-  "page_sha256": "08c6719b0560383be436511aade0cfbac4b79f5f46f1cd661467216a047cd387",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:8ce42d32bca59124d7cdb5c94fe2db0bb0b25edda7be789ff4c2df43e4f932d7",
+      "claim_id": "sha256:676b7dad7da304ad08b80443e669f448e20d511923af9a191c52f00ae67dcb9d",
+      "entity": "oz-skills",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "repository-qualified-spec-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": true,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`owner/repo:skill-name` - Skill by name in a specific repository (recommended for cloud runs)",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/skills.mdx",
+        "content_sha256": "9ef7106c68cfdd28c6efb4efd99e3bad972c9d247481494fecd34a1debe32527",
+        "heading": "With full path",
+        "heading_anchor": "with-full-path",
+        "line_end": 31,
+        "line_start": 31,
+        "path": "src/content/docs/agents/cli/oz-cli/skills.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/skills/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f347590bce1a78d5a6b372d5bb960ff3ce12357f5817cab5e7dc2b5883bed2ad",
+      "claim_id": "sha256:ae9fcb15f5acce5f90bae14467dbe3fc6e03be4e25670bfef8ab4768dc411b4c",
+      "entity": "oz-skills",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "path-spec-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": true,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`path/to/SKILL.md` - Skill by full path in your current directory",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/skills.mdx",
+        "content_sha256": "9ef7106c68cfdd28c6efb4efd99e3bad972c9d247481494fecd34a1debe32527",
+        "heading": "With full path",
+        "heading_anchor": "with-full-path",
+        "line_end": 36,
+        "line_start": 36,
+        "path": "src/content/docs/agents/cli/oz-cli/skills.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/skills/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bb7e7fcff370aceb8299383a6dfe4e00246c17b873a59923bcf4763920ec1cf3",
+      "claim_id": "sha256:e8411d4f257ab082851a1b995bff411b586e52db128f7042e675d8ce0f441caa",
+      "entity": "oz-skills",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "prompt-role",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": true,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The `--prompt` adds additional context or parameters for that specific run.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/skills.mdx",
+        "content_sha256": "9ef7106c68cfdd28c6efb4efd99e3bad972c9d247481494fecd34a1debe32527",
+        "heading": "Run a code review skill",
+        "heading_anchor": "run-a-code-review-skill",
+        "line_end": 57,
+        "line_start": 57,
+        "path": "src/content/docs/agents/cli/oz-cli/skills.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/skills/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": "additional-context",
+        "raw": "additional-context",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2dc278005ccfd2329e14dc72b43d88e95b776431238dc7aa9d76e8418c014151",
+      "claim_id": "sha256:20419361b73d569dd5a5ceebc30377b883b0c6f53c503a3f6a0fc459d101a916",
+      "entity": "oz-agent-run-cloud",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "skill-run-auto-name",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "cloud"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": true,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "the run `name` is automatically set to the skill name",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/skills.mdx",
+        "content_sha256": "9ef7106c68cfdd28c6efb4efd99e3bad972c9d247481494fecd34a1debe32527",
+        "heading": "Run a code review skill",
+        "heading_anchor": "run-a-code-review-skill",
+        "line_end": 60,
+        "line_start": 60,
+        "path": "src/content/docs/agents/cli/oz-cli/skills.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/skills/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f0be222035095c24e911eba653c028bd1eb9f6c91beb91ef7ae77d034225298f",
+      "claim_id": "sha256:c9777516a4822f2bff738ffd01b2a6ec39dffffdf1b672e0117c8a19eab58e50",
+      "entity": "oz-local-skills",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-discovered",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "local"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": true,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For local agent runs, skills from your current repository are automatically discovered.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/skills.mdx",
+        "content_sha256": "9ef7106c68cfdd28c6efb4efd99e3bad972c9d247481494fecd34a1debe32527",
+        "heading": "Skills via the {{WARP_AGENT_CLI}}",
+        "heading_anchor": "skills-via-the-warpagentcli",
+        "line_end": 64,
+        "line_start": 64,
+        "path": "src/content/docs/agents/cli/oz-cli/skills.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/skills/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "9ef7106c68cfdd28c6efb4efd99e3bad972c9d247481494fecd34a1debe32527",
   "path": "src/content/docs/agents/cli/oz-cli/skills.mdx",
   "schema_version": 1
 }

@@ -1,36 +1,6 @@
 {
   "authority_rules_version": 1,
   "backlog_pages": [
-    "src/content/docs/agents/agent-memory/index.mdx",
-    "src/content/docs/agents/cli/oz-cli/index.mdx",
-    "src/content/docs/agents/cli/oz-cli/integration-setup.mdx",
-    "src/content/docs/agents/cli/oz-cli/quickstart.mdx",
-    "src/content/docs/agents/cli/oz-cli/skills.mdx",
-    "src/content/docs/agents/cli/permissions-and-profiles.mdx",
-    "src/content/docs/agents/cli/reference.mdx",
-    "src/content/docs/agents/getting-started/faqs.mdx",
-    "src/content/docs/agents/index.mdx",
-    "src/content/docs/agents/inference/bring-your-own-api-key.mdx",
-    "src/content/docs/agents/local-agents/active-ai.mdx",
-    "src/content/docs/agents/local-agents/agent-context/blocks-as-context.mdx",
-    "src/content/docs/agents/local-agents/agent-context/images-as-context.mdx",
-    "src/content/docs/agents/local-agents/agent-context/index.mdx",
-    "src/content/docs/agents/local-agents/agent-context/selection-as-context.mdx",
-    "src/content/docs/agents/local-agents/agent-context/urls-as-context.mdx",
-    "src/content/docs/agents/local-agents/agent-context/using-to-add-context.mdx",
-    "src/content/docs/agents/local-agents/code-diffs.mdx",
-    "src/content/docs/agents/local-agents/generate.mdx",
-    "src/content/docs/agents/local-agents/interacting-with-agents/agent-questions.mdx",
-    "src/content/docs/agents/local-agents/interacting-with-agents/conversation-forking.mdx",
-    "src/content/docs/agents/local-agents/interacting-with-agents/index.mdx",
-    "src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
-    "src/content/docs/agents/local-agents/interacting-with-agents/voice.mdx",
-    "src/content/docs/code/code-editor/file-tree.mdx",
-    "src/content/docs/code/code-editor/index.mdx",
-    "src/content/docs/code/code-review.mdx",
-    "src/content/docs/code/overview.mdx",
-    "src/content/docs/code/ssh-feature-support.mdx",
-    "src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
     "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
     "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
     "src/content/docs/enterprise/support-and-resources/feedback-and-feature-requests.mdx",
@@ -479,34 +449,71 @@
     "src/content/docs/factories/api-and-sdk/troubleshooting/errors/operation-not-supported.mdx": "claims/4db766bb8d2165bc74ad5da54bc078588249e9f5fc734ff9bf337e51d66ac549.json",
     "src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-not-found.mdx": "claims/74319091b9ebcf4fd484442c8e416329a754bf6d81a474b701147c9b1073dfb3.json",
     "src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-unavailable.mdx": "claims/0a0db4588b9f61dc615bef3c01e6151ee9380fd1457e967951834c9ffbe6b4c9.json",
+    "src/content/docs/factories/artifacts.mdx": "claims/6db149305e14491f922afc8eb6f5c02543a4564902db252bfe2a1bf354e3f315.json",
+    "src/content/docs/factories/automation-triggers.mdx": "claims/02095144531fac8ba3af1020f5f6d05d9f55202d6a0fde3f5ccbc4516609bcc3.json",
     "src/content/docs/factories/automations.mdx": "claims/8e0b6e0d27c958da5481b82ec68e52950c93ebd42755f4d679ed775c79c717cb.json",
     "src/content/docs/factories/benchmarks.mdx": "claims/705ec31a609f48d2a0a6e7a3b1c14eae926e202dd206e7393a567dc209b9d1ab.json",
+    "src/content/docs/factories/blueprints.mdx": "claims/17f6c006a2f82c1dc398a91fd9f6f117658f7153240833b26560193120105c86.json",
+    "src/content/docs/factories/blueprints/gates.mdx": "claims/ff78cf7af9963fbff0e53ca3a508d55e7182ce18c54137899feb87c56a6e12c1.json",
+    "src/content/docs/factories/blueprints/routes.mdx": "claims/da0f97a08ef61332e3c90b502c15f13dcb9ef42dd59906f8f1c6a1600800b679.json",
+    "src/content/docs/factories/blueprints/stages.mdx": "claims/fa28f7fe982a423e88d15df97805c0dfe3c72850e3a1acc90fb768f2e50f6889.json",
     "src/content/docs/factories/code-forges/other-code-forges.mdx": "claims/c9ff34ffafd07d6703ebfd3831817e8c7a8550fed8ecef4f972e6786a482d31d.json",
     "src/content/docs/factories/connect-your-factory.mdx": "claims/463c851bc5d1d81ed4c3d734358389892b290dff252288cda6f19b731e240c56.json",
-    "src/content/docs/factories/deployment-patterns.mdx": "claims/1a9fcf6882c857fff1e718ca289d164c23283b481c2cdfb5ee4615c02a2341f3.json",
     "src/content/docs/factories/developer-tools.mdx": "claims/876d233fff560b9877867b66eb15e12cce46a7c43648b39f75cafabf4c91b865.json",
+    "src/content/docs/factories/environments.mdx": "claims/6cf497c6392e5b2aef5e211124f682c27cba52d64420b02dfaf90adab9597d87.json",
+    "src/content/docs/factories/environments/configuring-environments.mdx": "claims/006d19742fc79686cdcdc758fca84b2d7de12fa68e68ac7dd13fdcadd8c6f436.json",
+    "src/content/docs/factories/environments/troubleshooting-environments.mdx": "claims/4e89e64fe95ada9c5c30f2a7e0ce71c82b8801c2fe743e77ea73f1905d5ffac9.json",
     "src/content/docs/factories/factory-agents.mdx": "claims/189f1408e7c0f4114ddbb72aa411bc1758b2699bf6b69e59e8937df0f752f13e.json",
+    "src/content/docs/factories/factory-agents/configuration.mdx": "claims/cac008d8b8de0d1760c69da013301f515b091a66448bab70804b97b6726ca722.json",
+    "src/content/docs/factories/factory-agents/creating-custom-agents.mdx": "claims/164e171338c3e7dcebf96a69405bef8d7bcd03a0e617e03136a368be39059b44.json",
     "src/content/docs/factories/factory-api.mdx": "claims/7aa3cccf3750e6ec4d44255439c4fdebfe3848d39d804fc921a8cc778c6c1f26.json",
     "src/content/docs/factories/factory-as-code.mdx": "claims/efd562c364b274ff53160a411a5550bce0ba52f0853f17fbbcbce34ba4b3f0fb.json",
     "src/content/docs/factories/factory-dashboard.mdx": "claims/013707f1615a04c296f6dd6c1b41d240784d10106049e8de3669bb31d42dfc71.json",
-    "src/content/docs/factories/factory-inbox.mdx": "claims/f778da676508ee922e35cd08fc141d5a9fd0ab89ec9992c2318639d0b4be29c9.json",
+    "src/content/docs/factories/factory-home.mdx": "claims/c3c240233924077a1813d6f2e75d47197f7adeb4dd5ca54fee8103abf1c4bb58.json",
     "src/content/docs/factories/factory-mcp.mdx": "claims/01f060bb51cd2d8007cb66a03e9d41b911fa22285a646933646e53d631e64b6d.json",
     "src/content/docs/factories/factory-skills.mdx": "claims/3c32ac827d98900b1bc64e519b0bfa1785437cf5872a0d61a6c13982a025134d.json",
+    "src/content/docs/factories/guides/github-issue-to-pull-request.mdx": "claims/8687a39c637015a0243b9cb4b364884c260cefd38efe2c7f1ec9fabcbfd4ba98.json",
+    "src/content/docs/factories/guides/index.mdx": "claims/867c5ca9bbf7b05dd1e6944dae4e2b1cffa71ddda55b4eac5b88d67f920f7090.json",
+    "src/content/docs/factories/guides/jira-to-pull-request.mdx": "claims/a394699c4455234999c21432b241afeae3e460e7797beba60a2a3e32dbf31431.json",
+    "src/content/docs/factories/guides/linear-to-pull-request.mdx": "claims/6c17f0c928e48e7e20d4abb1d69dbc11fecec5c8ab05b3add3fac0107c0eff1a.json",
+    "src/content/docs/factories/guides/microservices-factory.mdx": "claims/4ef4913ff7940689bb986fa4c36189e12ce962a33381b9f8c5524a4d2a035e00.json",
+    "src/content/docs/factories/guides/monorepo-factory.mdx": "claims/33f2d420bd63a5b1be9b93a97be1b27913db8aa01c38e479dc7a1dac4a6fe792.json",
+    "src/content/docs/factories/guides/multi-repository-factory.mdx": "claims/78460c474f42167bb35da1910010677d4d9511638f29e064a09021757b45dedb.json",
+    "src/content/docs/factories/guides/slack-to-pull-request.mdx": "claims/27c8cbabf32ef97788d18f15a871ebde4c9de0fc5c0f3b7d95e0b4511e39f9c6.json",
+    "src/content/docs/factories/guides/structuring-your-factory.mdx": "claims/678002523bba57d60fee592512073c64e1c37c5ce59cbcef754535f0632507c6.json",
+    "src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx": "claims/ed115c551081707f5028c791532ce4ead20552db2336d318afc8868d53d4acd3.json",
+    "src/content/docs/factories/guides/web-application-factory.mdx": "claims/57a8745683377886438908913453b9cb96857ebecce343408aacf7944b0a2079.json",
+    "src/content/docs/factories/harnesses/authentication.mdx": "claims/e4448f820bb2139a2b55aa316b2ca048045785f1bfca228963a2fd7fdbba2f63.json",
+    "src/content/docs/factories/harnesses/claude-code.mdx": "claims/d7b54d95c6fc131039806132cd847f465925c89fcd398744751ce617a1fdaadc.json",
+    "src/content/docs/factories/harnesses/codex.mdx": "claims/2cbcaaf1ee38cb08788339821a1340b846ab7db2907f998a415a8c8ed4f45d08.json",
+    "src/content/docs/factories/harnesses/index.mdx": "claims/bccde3a1426a2ceacb112803e2788ea2962e580dbfb62942a32585f2845f4daf.json",
+    "src/content/docs/factories/harnesses/pi.mdx": "claims/02fbd79a25b1d01b10c122756fe7d68c3820b511f8a1a71260c4e9cc7de85105.json",
+    "src/content/docs/factories/harnesses/warp-agent.mdx": "claims/709c91d860409a082241bbec7860eb1e54805442dbca4fb2ef6653bf81db7b72.json",
     "src/content/docs/factories/how-factories-work.mdx": "claims/6d2acac2840a73079517983f724082c7a1970b8a71eb1e1022f3c18cf9c805c2.json",
     "src/content/docs/factories/index.mdx": "claims/716198ab16d8ba7b1861dd963f9b4cbf24827a9197c366b06299406125a960c9.json",
-    "src/content/docs/factories/infrastructure-and-security.mdx": "claims/a46f7162ca410b90f3faaf9c302d49f540c40150ce4abb363d19214a3dfd268b.json",
+    "src/content/docs/factories/infrastructure.mdx": "claims/d10d08046aa115cd39f957b68faa602a0833f0ebd1b91ce70bf89d807955d193.json",
     "src/content/docs/factories/integrations/azure-devops.mdx": "claims/b5a35ccc31f7f8d51b16e4701562a16e9e84d662f8a6a48cfa81a35de21ef94d.json",
     "src/content/docs/factories/integrations/github.mdx": "claims/4d85f4977572d864d19a92c773fa428a5358084c0f1a8e1310ed5f1e3ed2fb91.json",
     "src/content/docs/factories/integrations/gitlab.mdx": "claims/916dba765341a236bd115e2066be3ec18a567f750eb97fa9a52ac90e2f5a883e.json",
     "src/content/docs/factories/integrations/jira.mdx": "claims/75675b3042523c0a58e9cff217efa1fd87023ec3c2cb4da89c3004a151c70649.json",
     "src/content/docs/factories/integrations/linear.mdx": "claims/545f4325be5ac0cf7a8efd08634b82ccadf79f19c4b49a020cdf933e6fabf47d.json",
+    "src/content/docs/factories/integrations/permissions.mdx": "claims/de789e3fc059246b0e7dc3f1d62ab784659b59d2becd5e6cee05ae2c6e2f4a19.json",
     "src/content/docs/factories/integrations/slack.mdx": "claims/b432fcb7e791a9d2f4c98803250352c2938c146e2b764a211537acdee066be7f.json",
     "src/content/docs/factories/integrations/teams.mdx": "claims/4db70eedc8766a6f3685c708892cd89779e803cafcf2d90f0a13587cdc26c850.json",
+    "src/content/docs/factories/link-existing-definition.mdx": "claims/1c79c8bf68d2d2b2cd12c4f67a777efb22e31efaf5118e343cffa0f252759278.json",
+    "src/content/docs/factories/managing-plans-and-billing.mdx": "claims/313ad1fff6605d6b46ec4ccb822364824a161a4b2a9851a8a12fd4fb149d7fd2.json",
+    "src/content/docs/factories/mcp.mdx": "claims/07d43c5be5584d5377c64aee130e0ac3617333b3398c8ae44ca11b4d62f2c64b.json",
     "src/content/docs/factories/measure-and-improve.mdx": "claims/f8fe334a0d59d2598737f905b768bdab1d932c009ebe19a88eaa7c3834f37548.json",
     "src/content/docs/factories/measure-and-improve/scorers.mdx": "claims/0ea9ac3984cc16af8151feaf609f068641248e55c653517ff98a0976bb97ad4d.json",
     "src/content/docs/factories/measure-and-improve/self-improvement.mdx": "claims/642f27ded24c57ffe30cdbd63acdc5078cf9adcd15c269ecdc7c9a47b4992f2b.json",
+    "src/content/docs/factories/permissions.mdx": "claims/8d4d60299185cf1ec448a4ee0eff5aeb59aa14d23ddf1310cef0c45547a39d12.json",
+    "src/content/docs/factories/preview-urls.mdx": "claims/28f57e91474dd4030f30145babaef2c06eddd4657d629c8ed68b2853f03c2c1d.json",
     "src/content/docs/factories/quickstart.mdx": "claims/7823c4c293491b4356d4753406203e56538216c93305c33f5e078a3ad941a409.json",
     "src/content/docs/factories/runners.mdx": "claims/2de14080b202b7b68727d5023408194116fd634912acc70e4a292cee968525e6.json",
+    "src/content/docs/factories/secrets.mdx": "claims/938d6e7bad38bb45ab55336d1714e436e7ea8d94324eb727dd3fbcaf7473ae50.json",
+    "src/content/docs/factories/secrets/aws-ecr.mdx": "claims/3dc2a707bd0228e55aa70863eb75bf735dccc456e6062274ad6fd869a943c067.json",
+    "src/content/docs/factories/security.mdx": "claims/d2c7bfb1d8ebac000cc805497019a53f0dec99248d8a790ed3975ff8c232cadd.json",
+    "src/content/docs/factories/self-hosting/data-storage.mdx": "claims/cbfa8da5e98716b8a41e7883914423ee4a7d7394afd059e815edaf71e2fde511.json",
     "src/content/docs/factories/self-hosting/direct-monorepo-worktrees.mdx": "claims/4db164f84631a055635073309b8a87c9118073bd0f34b5a642dd7b73a45021ad.json",
     "src/content/docs/factories/self-hosting/external-orchestrators.mdx": "claims/e1ac789fcc4715dd7334086b64f18d57cf5265f0da0971763bcc27e4f16e211a.json",
     "src/content/docs/factories/self-hosting/index.mdx": "claims/81a9c4e598c1602a5e828287ee9e0c6b031d6245777d07a72849733f6fec4185.json",
@@ -517,11 +524,21 @@
     "src/content/docs/factories/self-hosting/private-container-registry.mdx": "claims/94791870acf0ec2f73e048d9ae1bd92799b7b9332926fbaf8cc2a697e651ba2a.json",
     "src/content/docs/factories/self-hosting/quickstart.mdx": "claims/a755c6a44e41f785cb5eaf572678cc6381ad46c8552b98075eaf580c4ae61904.json",
     "src/content/docs/factories/self-hosting/reference.mdx": "claims/c609c58474b6dfb5834cafa5d021c1b762d5ae0baefe6fa93d5c72b3e8e5e318.json",
+    "src/content/docs/factories/self-hosting/security-and-networking.mdx": "claims/27f805c9f638332d7c1f2602110a41ec567f0ee304acd9f58ca70cae7a71f491.json",
     "src/content/docs/factories/self-hosting/troubleshooting.mdx": "claims/72a013467981cdb777c99d510a89d6073a8a43f4d9cd5eba53094435dc17c35b.json",
+    "src/content/docs/factories/teams-and-admin-controls.mdx": "claims/f49ed5e9afe00270f437a27d76df698bc07a5b3eb51c02c22077670786d6c6d0.json",
     "src/content/docs/factories/troubleshooting.mdx": "claims/518223dff2ff745470f9138a7b10a734572ec595e5c0c6ed0904e124387f93d5.json",
+    "src/content/docs/factories/use-cases/code-review.mdx": "claims/391a5b8d53ca953b8b5a4cb2fd85b01e7e979afd23cf9471c816e1c6ad6378a5.json",
+    "src/content/docs/factories/use-cases/computer-use-verification.mdx": "claims/5c6e610cbc585739b5b360a0c88b14e27404f019795439e33d64299f097ea156.json",
+    "src/content/docs/factories/use-cases/end-to-end-sdlc-automation.mdx": "claims/ec3f59fbcac99cdbe10beb43a02e3a57443ea60de6e35764df950f137db23171.json",
+    "src/content/docs/factories/use-cases/index.mdx": "claims/082af6c8875ef2add4170368664e90aa7fe1f648075dd05d158601e9709df541.json",
+    "src/content/docs/factories/use-cases/issue-implementation.mdx": "claims/1249ff44b2ba9d4bac68ccc8d96d8860e0b30ae45554557d5f5f1e2ce7deeab7.json",
+    "src/content/docs/factories/use-cases/issue-triage.mdx": "claims/8c01c3f556ad110c2662361c1d7d2c5f77c44d338f5018541a964b9b1132a9e2.json",
+    "src/content/docs/factories/use-cases/production-incident-resolution.mdx": "claims/488f9f550645cf2fa82e115c7a0b50e9efc2aadc8e8273e61475d1aef67aeb5b.json",
     "src/content/docs/factories/warp-hosting.mdx": "claims/bd10281fa6336af2096269272a376e4df6c74dabcc078419a87feb0d822b61f3.json",
     "src/content/docs/factories/webhooks.mdx": "claims/55bb3ab52d6c6ac2c0215ef39818f58e544308dcc8306c486d814357b5399788.json",
     "src/content/docs/factories/webhooks/vercel.mdx": "claims/0424021b53f84c35f4f5cb43aabd7e5cd3d1d630bccf5544cfaf240a6a1bd947.json",
+    "src/content/docs/factories/zero-data-retention.mdx": "claims/c7aa26c13c372f486f507ffe31b1824afef50ea067c9925093d128bad94d117f.json",
     "src/content/docs/getting-started/keyboard-shortcuts.mdx": "claims/0794a49c252e173985492ff3ddd76920fad80f7b2db4f48c76f3f6f148ebe77e.json",
     "src/content/docs/getting-started/migrate-to-warp/index.mdx": "claims/8105f6b5918772f7528296b87b3f6d2ac4d5ee6f55ae1bf8da02414f05a2228e.json",
     "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-claude-code.mdx": "claims/635ff111e91385cbfd5f63f76f752dbc3c11356ae002a37d78fa383ac3956304.json",
@@ -546,7 +563,7 @@
     "src/content/docs/guides/agent-workflows/how-to-run-multiple-ai-coding-agents.mdx": "claims/fd3b743b2bd573aa010472c84966e31c383a2d334d2cae6da897541a3c28bc4f.json",
     "src/content/docs/guides/agent-workflows/how-to-run-unattended-agents.mdx": "claims/0a38ddcbc5fc16f09aac8a465498fae1f54179040544cc19f0ef8dbac51434f7.json",
     "src/content/docs/guides/agent-workflows/how-to-use-voice-and-images-to-prompt-coding-agents.mdx": "claims/0d996ed9db6515900368e8dcba00d90d2f70f5a3a56d139931cd5b0366dfc16f.json",
-    "src/content/docs/guides/agent-workflows/run-a-software-factory-in-the-cloud.mdx": "claims/ce317afcb9f9b04dc9c85dbdfccaa97e3e4561d222f6944eb5659fa79cc5e8e8.json",
+    "src/content/docs/guides/agent-workflows/running-an-issue-to-pr-blueprint.mdx": "claims/bb859f8b6ef3f3ed0c55e7cdba4cc27faf0e554678589b71c836e5bbed9577e4.json",
     "src/content/docs/guides/agent-workflows/set-up-a-software-factory.mdx": "claims/ed2ecf0330499ebcae5f1ae4044a85afae1c0ce6ecbdb58699e8d6d550687459.json",
     "src/content/docs/guides/agent-workflows/understanding-your-codebase.mdx": "claims/9e9710bad082b79e637f47e1c4172550a81f16c61da544f1e98299987e7f0309.json",
     "src/content/docs/guides/agent-workflows/using-images-as-context-with-warp.mdx": "claims/c3c81d4f8ed48e050ab9940afb1b1ab4c915eedb2bf79fcfc737bb2ebac76996.json",
@@ -564,7 +581,6 @@
     "src/content/docs/guides/configuration/how-to-set-tech-stack-preferences-with-rules.mdx": "claims/90777ada43344029c207078ade6b9629b68122484f16677394830c1283976a7c.json",
     "src/content/docs/guides/configuration/how-to-set-up-self-serve-data-analytics-with-skills.mdx": "claims/eced0ba4601072f19f045b82ac8f0bc5bf12ad8afa7f5c100eda48ae13cb105a.json",
     "src/content/docs/guides/configuration/how-to-sync-your-monorepos.mdx": "claims/d104d8231155a9be6c9b155cd78a5dcc6c7793344030718409eb3b2eb70b893a.json",
-    "src/content/docs/guides/configuration/how-to-use-agent-profiles-efficiently.mdx": "claims/ac39abcd30da447faa23f0389a7d703bc27a91355a1b4198e57ac3404be7f6b6.json",
     "src/content/docs/guides/configuration/how-to-use-tokens-efficiently-with-ai-coding-agents.mdx": "claims/51ffec71f65a5e7a9b0c44f7d7f31e03a8c834890d8a673062c813d7a062e424.json",
     "src/content/docs/guides/configuration/trigger-reusable-actions-with-saved-prompts.mdx": "claims/5c1d7ff176de250a7f502727bd57ec709553b8b9075902c96a36e17028689f44.json",
     "src/content/docs/guides/devops/how-to-analyze-cloud-run-logs-gcloud.mdx": "claims/aa89ddb35ad7a44e6b12c40815b46e7ec976125f93ab4c68ec35c15ca12ac65c.json",
@@ -599,6 +615,7 @@
     "src/content/docs/guides/index.mdx": "claims/75cdd0aecfc92a8a251b3d18ef09089d86fde378216dcd98677c828db8cbc4f5.json",
     "src/content/docs/index.mdx": "claims/26d79e096cbe90b49aca96eaccece29641cf1567bc8ee4b936adbb58d5a271cd.json",
     "src/content/docs/knowledge-and-collaboration/admin-panel.mdx": "claims/79977edba5abfad1232af706eb84347fcae598139711e495868fc41a47e48586.json",
+    "src/content/docs/knowledge-and-collaboration/roles-and-permissions.mdx": "claims/0d6385feff980bfe251b6b5a24f881f2be37a03721847bef5037941d12bb13b7.json",
     "src/content/docs/knowledge-and-collaboration/session-sharing/index.mdx": "claims/9260d35774407e13465631479721562cd9741534ebd2bea15c4a489c6bb8508a.json",
     "src/content/docs/knowledge-and-collaboration/teams.mdx": "claims/59dce950d51f15f055d82656d42b3ec8bd39da021e3154da4811944b754889bf.json",
     "src/content/docs/knowledge-and-collaboration/warp-drive/agent-mode-context.mdx": "claims/697f47aa195c9cfad6c05d1909a0f52659b287d2353e90f7842c3ff9fa23983b.json",
@@ -611,20 +628,11 @@
     "src/content/docs/knowledge-and-collaboration/warp-drive/workflows.mdx": "claims/3114179fd61b35153a3ab27170de680f0e69ce31e3e1d78dd26f2f71e9d3fc53.json",
     "src/content/docs/platform/agents.mdx": "claims/47323185831a1f639f221d3cac3c821519c87e99efe130fca0e76c754d97fa2b.json",
     "src/content/docs/platform/architecture.mdx": "claims/a3d6de2d2b5befcfd4d722e189aed4f36318793d15403a6506483f9b6ac6747f.json",
-    "src/content/docs/platform/environments.mdx": "claims/4dfc9d0f3983b7ffe694d1388672fbb0923a58e421c77b4b20952644773aad79.json",
-    "src/content/docs/platform/environments/configuring-environments.mdx": "claims/da6180af15552bb272974e6b44daa68e3b790cefcde6cc7a36efc2692b792c6b.json",
-    "src/content/docs/platform/environments/troubleshooting-environments.mdx": "claims/952d658647a4972450584c55b2fdb34e20ec92652b67ab2571efc825789fc3d1.json",
-    "src/content/docs/platform/execution-security.mdx": "claims/e8a6c79ff60cf4565667da598e98a9a06d9f697ff832ced5356e3e5079abbf4e.json",
     "src/content/docs/platform/faqs.mdx": "claims/9d08686afc921712d035fa19aa8d8d0a2ab1c21c476d1d7b654123fa78dd1d1d.json",
     "src/content/docs/platform/handoff/cloud-to-cloud.mdx": "claims/84e491b88d606d66b72e2e5eff8e1cce3bc01d6ce21cdf532d051871b92be3a8.json",
     "src/content/docs/platform/handoff/index.mdx": "claims/39e2879045b6f7d9aca5c71a40399bec7034793f86d4bae4a52678e2db43c7a9.json",
     "src/content/docs/platform/handoff/local-to-cloud.mdx": "claims/5fd12c63f506fbeacfdbf90bcadf656e1814566f7b78f6b19ade71b9329daabf.json",
     "src/content/docs/platform/handoff/snapshots.mdx": "claims/1e0414232b62aaaff4212692dfbe6d911aa897cff473e51f2eb6c5aedd022c8d.json",
-    "src/content/docs/platform/harnesses/authentication.mdx": "claims/3c1f31e31fc1550fc20ce043e3dfea0f30651b64bb0ee8fc88a59e7dd48756c3.json",
-    "src/content/docs/platform/harnesses/claude-code.mdx": "claims/1c2d165756913514e1b1977e6d6446cc9b77b94ccff580104176de5738a512d2.json",
-    "src/content/docs/platform/harnesses/codex.mdx": "claims/ae58ae1bc393cb6dddbe0ba2415be5d3737b5e331c68027dcf7fd6c5d15b5144.json",
-    "src/content/docs/platform/harnesses/index.mdx": "claims/f8d517a2d68f78ab61fe91db391cf8c5bd25f2491873404cfb7a6357bbac828a.json",
-    "src/content/docs/platform/harnesses/warp-agent.mdx": "claims/1338531a8661dbf650e8ffab3111e571062231ef7cf6811dbf15b40d1eb41def.json",
     "src/content/docs/platform/index.mdx": "claims/f8c7eff924793fc9fa1d09ad2f7c1dee29f8e0ab2b1bf1d939d295b12eb45257.json",
     "src/content/docs/platform/integrations/azure-devops.mdx": "claims/9ee340578c57643f0e13c2d91eebb7ca1363d0290efce39b410c821f8d7b00ea.json",
     "src/content/docs/platform/integrations/bitbucket.mdx": "claims/a3c28f869a07bb020fe4a328a674da914e9635c3047c02477897fb584cef8a7b.json",
@@ -639,23 +647,21 @@
     "src/content/docs/platform/integrations/quickstart.mdx": "claims/e9b8f41562f09d3ef1eb778af8cd71aa6d7112c9cb7da72f0fe3493560261c63.json",
     "src/content/docs/platform/integrations/slack.mdx": "claims/0164ccf9dbfd3193a52703937d784b8aac49685f45c9b249ac3e1759c7b72423.json",
     "src/content/docs/platform/managing-cloud-agents.mdx": "claims/0954e0bb277abd88bbe90abe2a0e4d4ccf2042b4bbbbcf1f8116a26a0a140708.json",
-    "src/content/docs/platform/mcp.mdx": "claims/d48dd35251cec0390fdba1a6312343101331e49ce495e33d4772e5294b5b7147.json",
     "src/content/docs/platform/orchestration/index.mdx": "claims/cd57fbe076d834af0bd99bb670c17004c2caf1da5f2fc7a60a3b8423a0554718.json",
     "src/content/docs/platform/orchestration/multi-agent-runs.mdx": "claims/43b1396d54117b18dce9bb06e5332b6057af9ea8bef484c96b2e4745eef800aa.json",
     "src/content/docs/platform/overview.mdx": "claims/142fc2c8c03a783c539d3bfe68fdb8fd7a3f9375c76e84c229b0129137c84e26.json",
     "src/content/docs/platform/oz-web-app.mdx": "claims/56d9bd9736fed09ae6d0875de7a0dff8fa23131b7394fece200f86ea7e7aaebc.json",
     "src/content/docs/platform/quickstart.mdx": "claims/455fee9b3e688991dd37dea784aeb4138dfd3962157f378568c8b29a15d54b27.json",
     "src/content/docs/platform/secrets.mdx": "claims/dde5aab6ccdbcaacf18383746f3861ca2b51370590a24b033b3fb16a80e73734.json",
-    "src/content/docs/platform/skills-as-agents.mdx": "claims/fa2ef854ff9a0bd52e576d9d654e73512eb195d8acacd9a80e8d5b1b87ad6259.json",
     "src/content/docs/platform/team-access-billing-and-identity.mdx": "claims/8e9d32f82927f14e8a40274e63a8578a3ce0856b8b2d800d0f169d3625ae53f5.json",
-    "src/content/docs/platform/triggers/index.mdx": "claims/12d211e67cb99e92b5c997c5202a0ea8e2d2468039876e916395bf1ec1a7fea5.json",
+    "src/content/docs/platform/teams-and-admin-controls.mdx": "claims/c732be38a6abc8dae576477c142ae1b1b3c42123895cd17219f3e89ce647da3e.json",
+    "src/content/docs/platform/transitioning-from-oz.mdx": "claims/ce3370fd2c9ec8dfe5d47af9d8d62c0bafd18b102e3a6385ad888df1cd55c420.json",
     "src/content/docs/platform/triggers/scheduled-agents-quickstart.mdx": "claims/474041dff0c2167628f87415d96929785756c87b1c969ebd94e65842578ccc52.json",
     "src/content/docs/platform/triggers/scheduled-agents.mdx": "claims/43098bc766a2ec0ddf44c2719d32612b1d295ebc813112f7e2eeba25bbe5ee15.json",
     "src/content/docs/platform/unmanaged-execution.mdx": "claims/49343ad9c328e15747c22501d448f5ee89499a15de8602632172179c868dfc39.json",
     "src/content/docs/platform/viewing-cloud-agent-runs.mdx": "claims/088ac7beb7a07101ad44036323bcf5a6882eb690d3b1ec21f1e1efa8115e885c.json",
     "src/content/docs/quickstart.mdx": "claims/fc926d4c0f1b3b478345164867f6cce864a1b2bcd76914794222ef85288051a9.json",
     "src/content/docs/support-and-community/community/contributing.mdx": "claims/2a698e64c97a7a4249948f96be3b9aaa51b9ea13fd93ae0d56e7d189ab2355d1.json",
-    "src/content/docs/support-and-community/community/open-source-licenses.mdx": "claims/7f4bf010586518fcac2ef9929cd432ff1683287fe5c1a4e64c1aa1ab9bf3634e.json",
     "src/content/docs/support-and-community/community/refer-a-friend.mdx": "claims/fc56278551e75e94dde0e98c0cc7006b0cf6ca5bfc64e26c1b7513c23e72d5eb.json",
     "src/content/docs/support-and-community/community/warp-preview-and-alpha-program.mdx": "claims/b3258222a486669939815bdeaa5c971dd8f44281793869cfc80e0c540f7999b0.json",
     "src/content/docs/support-and-community/index.mdx": "claims/28e6a7aa65aab04cfbb316cbd80ffbde4313a929626718870a4e09cd007f129f.json",
@@ -749,7 +755,7 @@
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 1104,
+          "character_count": 1135,
           "heading": "",
           "line_end": 25,
           "line_start": 9
@@ -805,7 +811,7 @@
         },
         {
           "anchor": "join-the-waitlist",
-          "character_count": 185,
+          "character_count": 207,
           "heading": "Join the waitlist",
           "line_end": 94,
           "line_start": 91
@@ -818,8 +824,8 @@
           "line_start": 95
         }
       ],
-      "character_count": 8564,
-      "extraction_status": "unchanged",
+      "character_count": 8617,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -880,7 +886,7 @@
       "path": "src/content/docs/agents/agent-memory/index.mdx",
       "role": "canonical-overview",
       "route": "/agents/agent-memory/",
-      "source_sha256": "2e8a4fc048f930c072a00a5975856cbd4325ff6220d00c79c39959cbeb651fa1",
+      "source_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
       "title": "Agent Memory (Research Preview)"
     },
     "src/content/docs/agents/capabilities/agent-notifications.mdx": {
@@ -957,7 +963,7 @@
         }
       ],
       "character_count": 7400,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -1088,7 +1094,7 @@
         }
       ],
       "character_count": 10065,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -1216,7 +1222,7 @@
         }
       ],
       "character_count": 8895,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -1333,7 +1339,7 @@
         }
       ],
       "character_count": 4828,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -1571,7 +1577,7 @@
         }
       ],
       "character_count": 9339,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -1765,7 +1771,7 @@
         }
       ],
       "character_count": 10916,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -1928,7 +1934,7 @@
         }
       ],
       "character_count": 15629,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -2172,7 +2178,7 @@
         }
       ],
       "character_count": 20972,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -2336,7 +2342,7 @@
         }
       ],
       "character_count": 6987,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -2459,7 +2465,7 @@
         }
       ],
       "character_count": 6251,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -2781,7 +2787,7 @@
         }
       ],
       "character_count": 14837,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -3067,7 +3073,7 @@
         }
       ],
       "character_count": 10672,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -3133,7 +3139,7 @@
         }
       ],
       "character_count": 3003,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -3215,7 +3221,7 @@
         }
       ],
       "character_count": 4173,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -3310,7 +3316,7 @@
         }
       ],
       "character_count": 4980,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -3386,7 +3392,7 @@
         }
       ],
       "character_count": 3600,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -3447,7 +3453,7 @@
         }
       ],
       "character_count": 2923,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -3529,7 +3535,7 @@
         }
       ],
       "character_count": 6644,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -3626,7 +3632,7 @@
         }
       ],
       "character_count": 4903,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -3709,7 +3715,7 @@
         }
       ],
       "character_count": 4456,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -3980,7 +3986,7 @@
         }
       ],
       "character_count": 10358,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -4412,7 +4418,7 @@
         }
       ],
       "character_count": 11119,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -4604,7 +4610,7 @@
         }
       ],
       "character_count": 2845,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -4781,7 +4787,7 @@
         }
       ],
       "character_count": 12328,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -5194,230 +5200,230 @@
         },
         {
           "anchor": "running-locally-oz-agent-run",
-          "character_count": 1491,
-          "heading": "Running locally: \\`oz agent run\\`",
+          "character_count": 1489,
+          "heading": "Running locally: `oz agent run`",
           "line_end": 238,
           "line_start": 215
         },
         {
           "anchor": "running-agents-remotely-oz-agent-run-cloud",
-          "character_count": 3385,
-          "heading": "Running agents remotely: \\`oz agent run-cloud\\`",
-          "line_end": 277,
+          "character_count": 3674,
+          "heading": "Running agents remotely: `oz agent run-cloud`",
+          "line_end": 280,
           "line_start": 239
         },
         {
           "anchor": "run-claude-code-as-a-cloud-agent-authenticating-with-a-stored-anthropic-secret",
           "character_count": 477,
           "heading": "Run Claude Code as a cloud agent, authenticating with a stored Anthropic secret",
-          "line_end": 291,
-          "line_start": 278
+          "line_end": 294,
+          "line_start": 281
         },
         {
           "anchor": "naming-runs",
           "character_count": 942,
           "heading": "Naming runs",
-          "line_end": 307,
-          "line_start": 292
+          "line_end": 310,
+          "line_start": 295
         },
         {
           "anchor": "name-a-recurring-workflow-for-easy-tracking",
           "character_count": 212,
           "heading": "Name a recurring workflow for easy tracking",
-          "line_end": 313,
-          "line_start": 308
+          "line_end": 316,
+          "line_start": 311
         },
         {
           "anchor": "skill-based-runs-are-named-automatically",
           "character_count": 177,
           "heading": "Skill-based runs are named automatically",
-          "line_end": 320,
-          "line_start": 314
+          "line_end": 323,
+          "line_start": 317
         },
         {
           "anchor": "titling-runs",
           "character_count": 589,
           "heading": "Titling runs",
-          "line_end": 333,
-          "line_start": 321
+          "line_end": 336,
+          "line_start": 324
         },
         {
           "anchor": "starting-a-run-as-an-orchestration-child",
           "character_count": 927,
           "heading": "Starting a run as an orchestration child",
-          "line_end": 353,
-          "line_start": 334
+          "line_end": 356,
+          "line_start": 337
         },
         {
           "anchor": "reusing-saved-prompts-and-warp-drive-objects",
           "character_count": 263,
           "heading": "Reusing saved prompts and Warp Drive objects",
-          "line_end": 357,
-          "line_start": 354
+          "line_end": 360,
+          "line_start": 357
         },
         {
           "anchor": "choosing-an-execution-harness",
           "character_count": 976,
           "heading": "Choosing an execution harness",
-          "line_end": 374,
-          "line_start": 358
+          "line_end": 377,
+          "line_start": 361
         },
         {
           "anchor": "using-agent-profiles",
           "character_count": 285,
           "heading": "Using agent profiles",
-          "line_end": 380,
-          "line_start": 375
+          "line_end": 383,
+          "line_start": 378
         },
         {
           "anchor": "using-mcp-servers",
           "character_count": 397,
           "heading": "Using MCP servers",
-          "line_end": 386,
-          "line_start": 381
+          "line_end": 389,
+          "line_start": 384
         },
         {
           "anchor": "using-skills",
           "character_count": 330,
           "heading": "Using skills",
-          "line_end": 392,
-          "line_start": 387
+          "line_end": 395,
+          "line_start": 390
         },
         {
           "anchor": "collaboration",
           "character_count": 413,
           "heading": "Collaboration",
-          "line_end": 399,
-          "line_start": 393
+          "line_end": 402,
+          "line_start": 396
         },
         {
           "anchor": "share-the-agents-session-with-yourself",
           "character_count": 100,
           "heading": "Share the agent's session with yourself:",
-          "line_end": 402,
-          "line_start": 400
+          "line_end": 405,
+          "line_start": 403
         },
         {
           "anchor": "give-specific-users-view-only-access-to-a-session",
           "character_count": 162,
           "heading": "Give specific users view-only access to a session:",
-          "line_end": 405,
-          "line_start": 403
+          "line_end": 408,
+          "line_start": 406
         },
         {
           "anchor": "let-any-user-on-your-team-edit-the-session",
           "character_count": 603,
           "heading": "Let any user on your team edit the session:",
-          "line_end": 416,
-          "line_start": 406
+          "line_end": 419,
+          "line_start": 409
         },
         {
           "anchor": "additional-commands",
           "character_count": 105,
           "heading": "Additional commands",
-          "line_end": 420,
-          "line_start": 417
+          "line_end": 423,
+          "line_start": 420
         },
         {
           "anchor": "managing-named-agents",
           "character_count": 1031,
           "heading": "Managing named agents",
-          "line_end": 453,
-          "line_start": 421
+          "line_end": 456,
+          "line_start": 424
         },
         {
           "anchor": "rename-the-agent-and-swap-one-of-its-skills",
           "character_count": 173,
           "heading": "Rename the agent and swap one of its skills",
-          "line_end": 457,
-          "line_start": 454
+          "line_end": 460,
+          "line_start": 457
         },
         {
           "anchor": "clear-attributes-entirely",
           "character_count": 824,
           "heading": "Clear attributes entirely",
-          "line_end": 477,
-          "line_start": 458
+          "line_end": 480,
+          "line_start": 461
         },
         {
           "anchor": "oz-agent-skills",
           "character_count": 222,
           "heading": "`oz agent skills`",
-          "line_end": 486,
-          "line_start": 478
+          "line_end": 489,
+          "line_start": 481
         },
         {
           "anchor": "oz-run-list-oz-run-get",
           "character_count": 75,
           "heading": "`oz run list` / `oz run get`",
-          "line_end": 491,
-          "line_start": 487
+          "line_end": 494,
+          "line_start": 490
         },
         {
           "anchor": "list-recent-runs-default-10",
           "character_count": 68,
           "heading": "List recent runs (default: 10)",
-          "line_end": 495,
-          "line_start": 492
+          "line_end": 498,
+          "line_start": 495
         },
         {
           "anchor": "get-details-for-a-specific-run",
           "character_count": 57,
           "heading": "Get details for a specific run",
-          "line_end": 499,
-          "line_start": 496
+          "line_end": 502,
+          "line_start": 499
         },
         {
           "anchor": "run-conversations-and-messages",
           "character_count": 366,
           "heading": "Run conversations and messages",
-          "line_end": 512,
-          "line_start": 500
+          "line_end": 515,
+          "line_start": 503
         },
         {
           "anchor": "list-inbox-message-headers",
           "character_count": 137,
           "heading": "List inbox message headers",
-          "line_end": 516,
-          "line_start": 513
+          "line_end": 519,
+          "line_start": 516
         },
         {
           "anchor": "stream-new-messages-as-they-arrive-resume-reconnects-with-since-sequence",
           "character_count": 514,
           "heading": "Stream new messages as they arrive (resume reconnects with --since-sequence)",
-          "line_end": 538,
-          "line_start": 520
+          "line_end": 541,
+          "line_start": 523
         },
         {
           "anchor": "oz-model-list",
           "character_count": 96,
           "heading": "`oz model list`",
-          "line_end": 546,
-          "line_start": 539
+          "line_end": 549,
+          "line_start": 542
         },
         {
           "anchor": "oz-artifact-get-oz-artifact-download",
           "character_count": 167,
           "heading": "`oz artifact get` / `oz artifact download`",
-          "line_end": 558,
-          "line_start": 555
+          "line_end": 561,
+          "line_start": 558
         },
         {
           "anchor": "oz-federate-issue-token",
           "character_count": 246,
           "heading": "`oz federate issue-token`",
-          "line_end": 564,
-          "line_start": 559
+          "line_end": 567,
+          "line_start": 562
         },
         {
           "anchor": "troubleshooting",
           "character_count": 240,
           "heading": "Troubleshooting",
-          "line_end": 567,
-          "line_start": 565
+          "line_end": 570,
+          "line_start": 568
         }
       ],
-      "character_count": 25396,
+      "character_count": 25683,
       "extraction_status": "changed",
       "headings": [
         {
@@ -5493,303 +5499,303 @@
         {
           "anchor": "running-locally-oz-agent-run",
           "line_start": 215,
-          "text": "Running locally: \\`oz agent run\\`"
+          "text": "Running locally: `oz agent run`"
         },
         {
           "anchor": "running-agents-remotely-oz-agent-run-cloud",
           "line_start": 239,
-          "text": "Running agents remotely: \\`oz agent run-cloud\\`"
+          "text": "Running agents remotely: `oz agent run-cloud`"
         },
         {
           "anchor": "run-claude-code-as-a-cloud-agent-authenticating-with-a-stored-anthropic-secret",
-          "line_start": 278,
+          "line_start": 281,
           "text": "Run Claude Code as a cloud agent, authenticating with a stored Anthropic secret"
         },
         {
           "anchor": "naming-runs",
-          "line_start": 292,
+          "line_start": 295,
           "text": "Naming runs"
         },
         {
           "anchor": "name-a-recurring-workflow-for-easy-tracking",
-          "line_start": 308,
+          "line_start": 311,
           "text": "Name a recurring workflow for easy tracking"
         },
         {
           "anchor": "skill-based-runs-are-named-automatically",
-          "line_start": 314,
+          "line_start": 317,
           "text": "Skill-based runs are named automatically"
         },
         {
           "anchor": "titling-runs",
-          "line_start": 321,
+          "line_start": 324,
           "text": "Titling runs"
         },
         {
           "anchor": "starting-a-run-as-an-orchestration-child",
-          "line_start": 334,
+          "line_start": 337,
           "text": "Starting a run as an orchestration child"
         },
         {
           "anchor": "reusing-saved-prompts-and-warp-drive-objects",
-          "line_start": 354,
+          "line_start": 357,
           "text": "Reusing saved prompts and Warp Drive objects"
         },
         {
           "anchor": "choosing-an-execution-harness",
-          "line_start": 358,
+          "line_start": 361,
           "text": "Choosing an execution harness"
         },
         {
           "anchor": "using-agent-profiles",
-          "line_start": 375,
+          "line_start": 378,
           "text": "Using agent profiles"
         },
         {
           "anchor": "using-mcp-servers",
-          "line_start": 381,
+          "line_start": 384,
           "text": "Using MCP servers"
         },
         {
           "anchor": "using-skills",
-          "line_start": 387,
+          "line_start": 390,
           "text": "Using skills"
         },
         {
           "anchor": "collaboration",
-          "line_start": 393,
+          "line_start": 396,
           "text": "Collaboration"
         },
         {
           "anchor": "share-the-agents-session-with-yourself",
-          "line_start": 400,
+          "line_start": 403,
           "text": "Share the agent's session with yourself:"
         },
         {
           "anchor": "give-specific-users-view-only-access-to-a-session",
-          "line_start": 403,
+          "line_start": 406,
           "text": "Give specific users view-only access to a session:"
         },
         {
           "anchor": "let-any-user-on-your-team-edit-the-session",
-          "line_start": 406,
+          "line_start": 409,
           "text": "Let any user on your team edit the session:"
         },
         {
           "anchor": "additional-commands",
-          "line_start": 417,
+          "line_start": 420,
           "text": "Additional commands"
         },
         {
           "anchor": "managing-named-agents",
-          "line_start": 421,
+          "line_start": 424,
           "text": "Managing named agents"
         },
         {
           "anchor": "rename-the-agent-and-swap-one-of-its-skills",
-          "line_start": 454,
+          "line_start": 457,
           "text": "Rename the agent and swap one of its skills"
         },
         {
           "anchor": "clear-attributes-entirely",
-          "line_start": 458,
+          "line_start": 461,
           "text": "Clear attributes entirely"
         },
         {
           "anchor": "oz-agent-skills",
-          "line_start": 478,
+          "line_start": 481,
           "text": "`oz agent skills`"
         },
         {
           "anchor": "oz-run-list-oz-run-get",
-          "line_start": 487,
+          "line_start": 490,
           "text": "`oz run list` / `oz run get`"
         },
         {
           "anchor": "list-recent-runs-default-10",
-          "line_start": 492,
+          "line_start": 495,
           "text": "List recent runs (default: 10)"
         },
         {
           "anchor": "get-details-for-a-specific-run",
-          "line_start": 496,
+          "line_start": 499,
           "text": "Get details for a specific run"
         },
         {
           "anchor": "run-conversations-and-messages",
-          "line_start": 500,
+          "line_start": 503,
           "text": "Run conversations and messages"
         },
         {
           "anchor": "list-inbox-message-headers",
-          "line_start": 513,
+          "line_start": 516,
           "text": "List inbox message headers"
         },
         {
           "anchor": "read-one-message-body",
-          "line_start": 517,
+          "line_start": 520,
           "text": "Read one message body"
         },
         {
           "anchor": "stream-new-messages-as-they-arrive-resume-reconnects-with-since-sequence",
-          "line_start": 520,
+          "line_start": 523,
           "text": "Stream new messages as they arrive (resume reconnects with --since-sequence)"
         },
         {
           "anchor": "oz-model-list",
-          "line_start": 539,
+          "line_start": 542,
           "text": "`oz model list`"
         },
         {
           "anchor": "oz-environment-image-list",
-          "line_start": 547,
+          "line_start": 550,
           "text": "`oz environment image list`"
         },
         {
           "anchor": "oz-artifact-get-oz-artifact-download",
-          "line_start": 555,
+          "line_start": 558,
           "text": "`oz artifact get` / `oz artifact download`"
         },
         {
           "anchor": "oz-federate-issue-token",
-          "line_start": 559,
+          "line_start": 562,
           "text": "`oz federate issue-token`"
         },
         {
           "anchor": "troubleshooting",
-          "line_start": 565,
+          "line_start": 568,
           "text": "Troubleshooting"
         }
       ],
       "path": "src/content/docs/agents/cli/oz-cli/index.mdx",
       "role": "canonical-overview",
       "route": "/agents/cli/oz-cli/",
-      "source_sha256": "65edca28636c4917ec67051aef289b7e8539e16fa8dbb4a51cb6a7d96f3b82ba",
+      "source_sha256": "c903584a07cacb90f7a623a9abd0d7cd44522c6ef29ab41113c187d00b4061d0",
       "title": "{{WARP_AGENT_CLI}} reference"
     },
     "src/content/docs/agents/cli/oz-cli/integration-setup.mdx": {
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 1196,
+          "character_count": 1115,
           "heading": "",
-          "line_end": 30,
+          "line_end": 28,
           "line_start": 9
         },
         {
           "anchor": "how-integrations-and-environments-work",
-          "character_count": 1864,
+          "character_count": 1845,
           "heading": "How integrations and environments work",
-          "line_end": 69,
-          "line_start": 31
+          "line_end": 65,
+          "line_start": 29
         },
         {
           "anchor": "1-creating-an-environment",
           "character_count": 497,
           "heading": "1. Creating an environment",
-          "line_end": 83,
-          "line_start": 70
+          "line_end": 79,
+          "line_start": 66
         },
         {
           "anchor": "before-you-begin",
-          "character_count": 376,
+          "character_count": 364,
           "heading": "Before you begin",
-          "line_end": 94,
-          "line_start": 84
+          "line_end": 88,
+          "line_start": 80
         },
         {
           "anchor": "option-1-guided-environment-setup-recommended",
           "character_count": 512,
           "heading": "Option 1: Guided environment setup (recommended)",
-          "line_end": 102,
-          "line_start": 95
+          "line_end": 96,
+          "line_start": 89
         },
         {
           "anchor": "file-paths",
           "character_count": 63,
           "heading": "File paths",
-          "line_end": 105,
-          "line_start": 103
+          "line_end": 99,
+          "line_start": 97
         },
         {
           "anchor": "ownerrepo",
           "character_count": 81,
           "heading": "owner/repo",
-          "line_end": 108,
-          "line_start": 106
+          "line_end": 102,
+          "line_start": 100
         },
         {
           "anchor": "github-urls",
           "character_count": 629,
           "heading": "GitHub URLs",
-          "line_end": 121,
-          "line_start": 109
+          "line_end": 115,
+          "line_start": 103
         },
         {
           "anchor": "option-2-create-an-environment-with-the-cli",
           "character_count": 1370,
           "heading": "Option 2: Create an environment with the CLI",
-          "line_end": 158,
-          "line_start": 122
+          "line_end": 152,
+          "line_start": 116
         },
         {
           "anchor": "example-environments",
           "character_count": 745,
           "heading": "Example environments",
-          "line_end": 164,
-          "line_start": 159
+          "line_end": 158,
+          "line_start": 153
         },
         {
           "anchor": "2-authorizing-github",
           "character_count": 145,
           "heading": "2. Authorizing GitHub",
-          "line_end": 168,
-          "line_start": 165
+          "line_end": 162,
+          "line_start": 159
         },
         {
           "anchor": "team-level-github-authorization",
-          "character_count": 1107,
+          "character_count": 1095,
           "heading": "Team-level GitHub authorization",
-          "line_end": 205,
-          "line_start": 192
+          "line_end": 197,
+          "line_start": 186
         },
         {
           "anchor": "3-setting-up-an-integration",
-          "character_count": 403,
+          "character_count": 391,
           "heading": "3. Setting up an integration",
-          "line_end": 217,
-          "line_start": 206
+          "line_end": 207,
+          "line_start": 198
         },
         {
           "anchor": "or",
-          "character_count": 1304,
+          "character_count": 1280,
           "heading": "or",
-          "line_end": 251,
-          "line_start": 218
+          "line_end": 237,
+          "line_start": 208
         },
         {
           "anchor": "updating-an-integration",
-          "character_count": 799,
+          "character_count": 787,
           "heading": "Updating an integration",
-          "line_end": 275,
-          "line_start": 252
+          "line_end": 259,
+          "line_start": 238
         },
         {
           "anchor": "how-are-environments-used-at-runtime",
           "character_count": 1335,
           "heading": "How are environments used at runtime?",
-          "line_end": 298,
-          "line_start": 276
+          "line_end": 282,
+          "line_start": 260
         },
         {
           "anchor": "related-pages",
           "character_count": 249,
           "heading": "Related pages",
-          "line_end": 304,
-          "line_start": 299
+          "line_end": 288,
+          "line_start": 283
         }
       ],
-      "character_count": 13768,
+      "character_count": 13596,
       "extraction_status": "changed",
       "headings": [
         {
@@ -5799,99 +5805,99 @@
         },
         {
           "anchor": "how-integrations-and-environments-work",
-          "line_start": 31,
+          "line_start": 29,
           "text": "How integrations and environments work"
         },
         {
           "anchor": "1-creating-an-environment",
-          "line_start": 70,
+          "line_start": 66,
           "text": "1. Creating an environment"
         },
         {
           "anchor": "before-you-begin",
-          "line_start": 84,
+          "line_start": 80,
           "text": "Before you begin"
         },
         {
           "anchor": "option-1-guided-environment-setup-recommended",
-          "line_start": 95,
+          "line_start": 89,
           "text": "Option 1: Guided environment setup (recommended)"
         },
         {
           "anchor": "file-paths",
-          "line_start": 103,
+          "line_start": 97,
           "text": "File paths"
         },
         {
           "anchor": "ownerrepo",
-          "line_start": 106,
+          "line_start": 100,
           "text": "owner/repo"
         },
         {
           "anchor": "github-urls",
-          "line_start": 109,
+          "line_start": 103,
           "text": "GitHub URLs"
         },
         {
           "anchor": "option-2-create-an-environment-with-the-cli",
-          "line_start": 122,
+          "line_start": 116,
           "text": "Option 2: Create an environment with the CLI"
         },
         {
           "anchor": "example-environments",
-          "line_start": 159,
+          "line_start": 153,
           "text": "Example environments"
         },
         {
           "anchor": "2-authorizing-github",
-          "line_start": 165,
+          "line_start": 159,
           "text": "2. Authorizing GitHub"
         },
         {
           "anchor": "how-github-authorization-works",
-          "line_start": 169,
+          "line_start": 163,
           "text": "How GitHub authorization works"
         },
         {
           "anchor": "ongoing-permissions",
-          "line_start": 183,
+          "line_start": 177,
           "text": "Ongoing permissions"
         },
         {
           "anchor": "team-level-github-authorization",
-          "line_start": 192,
+          "line_start": 186,
           "text": "Team-level GitHub authorization"
         },
         {
           "anchor": "3-setting-up-an-integration",
-          "line_start": 206,
+          "line_start": 198,
           "text": "3. Setting up an integration"
         },
         {
           "anchor": "or",
-          "line_start": 218,
+          "line_start": 208,
           "text": "or"
         },
         {
           "anchor": "updating-an-integration",
-          "line_start": 252,
+          "line_start": 238,
           "text": "Updating an integration"
         },
         {
           "anchor": "how-are-environments-used-at-runtime",
-          "line_start": 276,
+          "line_start": 260,
           "text": "How are environments used at runtime?"
         },
         {
           "anchor": "related-pages",
-          "line_start": 299,
+          "line_start": 283,
           "text": "Related pages"
         }
       ],
       "path": "src/content/docs/agents/cli/oz-cli/integration-setup.mdx",
       "role": "docs-prose",
       "route": "/agents/cli/oz-cli/integration-setup/",
-      "source_sha256": "70f11f0213db96494620f27768e2cde0b0a7bf87b254fb3dccae100f5cf8d225",
+      "source_sha256": "0b6d8515c014a423a5ea922755dce4a4a6dca99b4fd5c9cc7a1b28c1de33add8",
       "title": "Integration setup"
     },
     "src/content/docs/agents/cli/oz-cli/mcp-servers.mdx": {
@@ -6024,7 +6030,7 @@
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 803,
+          "character_count": 711,
           "heading": "",
           "line_end": 19,
           "line_start": 8
@@ -6079,8 +6085,8 @@
           "line_start": 93
         }
       ],
-      "character_count": 4954,
-      "extraction_status": "unchanged",
+      "character_count": 4862,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -6126,7 +6132,7 @@
       "path": "src/content/docs/agents/cli/oz-cli/quickstart.mdx",
       "role": "docs-prose",
       "route": "/agents/cli/oz-cli/quickstart/",
-      "source_sha256": "6f42e5f9a1105ad86559f5ba86ce4bb1d71f657d6df0c1629291b5c629ac0dab",
+      "source_sha256": "33652b6f15032841bda4a42242baf206328c6cd37f372c50e062a96c9d8b4c35",
       "title": "CLI quickstart"
     },
     "src/content/docs/agents/cli/oz-cli/skills.mdx": {
@@ -6154,35 +6160,42 @@
         },
         {
           "anchor": "with-full-path",
-          "character_count": 411,
+          "character_count": 678,
           "heading": "With full path",
-          "line_end": 34,
+          "line_end": 37,
           "line_start": 25
         },
         {
           "anchor": "run-a-deploy-skill-from-a-specific-repo",
           "character_count": 192,
           "heading": "Run a deploy skill from a specific repo",
-          "line_end": 45,
-          "line_start": 40
+          "line_end": 48,
+          "line_start": 43
         },
         {
           "anchor": "run-a-code-review-skill",
           "character_count": 460,
           "heading": "Run a code review skill",
-          "line_end": 58,
-          "line_start": 46
+          "line_end": 61,
+          "line_start": 49
         },
         {
-          "anchor": "using-skills-with-local-agents",
-          "character_count": 351,
-          "heading": "Using skills with local agents",
-          "line_end": 67,
-          "line_start": 59
+          "anchor": "by-name-or-path-in-the-current-directory",
+          "character_count": 197,
+          "heading": "By name or path in the current directory",
+          "line_end": 70,
+          "line_start": 67
+        },
+        {
+          "anchor": "qualified-by-repository",
+          "character_count": 206,
+          "heading": "Qualified by repository",
+          "line_end": 75,
+          "line_start": 71
         }
       ],
-      "character_count": 2599,
-      "extraction_status": "unchanged",
+      "character_count": 3115,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -6206,29 +6219,39 @@
         },
         {
           "anchor": "using-skills-with-cloud-agents",
-          "line_start": 35,
+          "line_start": 38,
           "text": "Using skills with cloud agents"
         },
         {
           "anchor": "run-a-deploy-skill-from-a-specific-repo",
-          "line_start": 40,
+          "line_start": 43,
           "text": "Run a deploy skill from a specific repo"
         },
         {
           "anchor": "run-a-code-review-skill",
-          "line_start": 46,
+          "line_start": 49,
           "text": "Run a code review skill"
         },
         {
           "anchor": "using-skills-with-local-agents",
-          "line_start": 59,
+          "line_start": 62,
           "text": "Using skills with local agents"
+        },
+        {
+          "anchor": "by-name-or-path-in-the-current-directory",
+          "line_start": 67,
+          "text": "By name or path in the current directory"
+        },
+        {
+          "anchor": "qualified-by-repository",
+          "line_start": 71,
+          "text": "Qualified by repository"
         }
       ],
       "path": "src/content/docs/agents/cli/oz-cli/skills.mdx",
       "role": "docs-prose",
       "route": "/agents/cli/oz-cli/skills/",
-      "source_sha256": "08c6719b0560383be436511aade0cfbac4b79f5f46f1cd661467216a047cd387",
+      "source_sha256": "9ef7106c68cfdd28c6efb4efd99e3bad972c9d247481494fecd34a1debe32527",
       "title": "Skills via the {{WARP_AGENT_CLI}}"
     },
     "src/content/docs/agents/cli/oz-cli/troubleshooting.mdx": {
@@ -6500,7 +6523,7 @@
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 450,
+          "character_count": 392,
           "heading": "",
           "line_end": 10,
           "line_start": 7
@@ -6542,20 +6565,20 @@
         },
         {
           "anchor": "profile-fields",
-          "character_count": 1355,
+          "character_count": 1343,
           "heading": "Profile fields",
-          "line_end": 97,
+          "line_end": 95,
           "line_start": 79
         },
         {
           "anchor": "related-pages",
-          "character_count": 448,
+          "character_count": 445,
           "heading": "Related pages",
-          "line_end": 102,
-          "line_start": 98
+          "line_end": 100,
+          "line_start": 96
         }
       ],
-      "character_count": 6912,
+      "character_count": 6839,
       "extraction_status": "changed",
       "headings": [
         {
@@ -6595,14 +6618,14 @@
         },
         {
           "anchor": "related-pages",
-          "line_start": 98,
+          "line_start": 96,
           "text": "Related pages"
         }
       ],
       "path": "src/content/docs/agents/cli/permissions-and-profiles.mdx",
       "role": "docs-prose",
       "route": "/agents/cli/permissions-and-profiles/",
-      "source_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+      "source_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
       "title": "Permissions and profiles in the Warp Agent CLI"
     },
     "src/content/docs/agents/cli/quickstart.mdx": {
@@ -6835,63 +6858,63 @@
         },
         {
           "anchor": "troubleshooting",
-          "character_count": 318,
+          "character_count": 250,
           "heading": "Troubleshooting",
-          "line_end": 257,
+          "line_end": 255,
           "line_start": 250
         },
         {
           "anchor": "viewing-and-sharing-logs",
           "character_count": 964,
           "heading": "Viewing and sharing logs",
-          "line_end": 267,
-          "line_start": 258
+          "line_end": 265,
+          "line_start": 256
         },
         {
           "anchor": "the-browser-doesnt-open-during-sign-in",
           "character_count": 768,
           "heading": "The browser doesn't open during sign-in",
-          "line_end": 277,
-          "line_start": 268
+          "line_end": 275,
+          "line_start": 266
         },
         {
           "anchor": "login-failed",
           "character_count": 328,
           "heading": "\"Login failed\"",
-          "line_end": 285,
-          "line_start": 278
+          "line_end": 283,
+          "line_start": 276
         },
         {
           "anchor": "signed-in-to-the-wrong-account",
           "character_count": 226,
           "heading": "Signed in to the wrong account",
-          "line_end": 290,
-          "line_start": 286
+          "line_end": 288,
+          "line_start": 284
         },
         {
           "anchor": "could-not-restore-conversation-when-resuming",
           "character_count": 525,
           "heading": "\"Could not restore conversation\" when resuming",
-          "line_end": 298,
-          "line_start": 291
+          "line_end": 296,
+          "line_start": 289
         },
         {
           "anchor": "updating",
           "character_count": 915,
           "heading": "Updating",
-          "line_end": 312,
-          "line_start": 299
+          "line_end": 310,
+          "line_start": 297
         },
         {
           "anchor": "getting-help",
           "character_count": 435,
           "heading": "Getting help",
-          "line_end": 317,
-          "line_start": 313
+          "line_end": 315,
+          "line_start": 311
         }
       ],
-      "character_count": 16560,
-      "extraction_status": "unchanged",
+      "character_count": 16492,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -6985,44 +7008,44 @@
         },
         {
           "anchor": "viewing-and-sharing-logs",
-          "line_start": 258,
+          "line_start": 256,
           "text": "Viewing and sharing logs"
         },
         {
           "anchor": "the-browser-doesnt-open-during-sign-in",
-          "line_start": 268,
+          "line_start": 266,
           "text": "The browser doesn't open during sign-in"
         },
         {
           "anchor": "login-failed",
-          "line_start": 278,
+          "line_start": 276,
           "text": "\"Login failed\""
         },
         {
           "anchor": "signed-in-to-the-wrong-account",
-          "line_start": 286,
+          "line_start": 284,
           "text": "Signed in to the wrong account"
         },
         {
           "anchor": "could-not-restore-conversation-when-resuming",
-          "line_start": 291,
+          "line_start": 289,
           "text": "\"Could not restore conversation\" when resuming"
         },
         {
           "anchor": "updating",
-          "line_start": 299,
+          "line_start": 297,
           "text": "Updating"
         },
         {
           "anchor": "getting-help",
-          "line_start": 313,
+          "line_start": 311,
           "text": "Getting help"
         }
       ],
       "path": "src/content/docs/agents/cli/reference.mdx",
       "role": "docs-prose",
       "route": "/agents/cli/reference/",
-      "source_sha256": "e7fce7b75f9dddcc0c289122a4a4ea255e000e9194d43a1ff43fd5d9f90d3fa7",
+      "source_sha256": "f38ed73c8f92070cf80f25c367773bc5c984c21ff56da5c080d904263874bd38",
       "title": "Warp Agent CLI reference"
     },
     "src/content/docs/agents/getting-started/faqs.mdx": {
@@ -7105,7 +7128,7 @@
           "line_start": 91
         }
       ],
-      "character_count": 7369,
+      "character_count": 7391,
       "extraction_status": "changed",
       "headings": [
         {
@@ -7187,14 +7210,14 @@
       "path": "src/content/docs/agents/getting-started/faqs.mdx",
       "role": "faq",
       "route": "/agents/getting-started/faqs/",
-      "source_sha256": "ded423c73ebbba42a6a07b2b8a5dbf5cb0dc2fc8c09007e7ac68af0b24c3f43e",
+      "source_sha256": "56d04cf212b95d7bd5ccc4835bd05f39fd9618ca4081c006a520ced4cca3ae7c",
       "title": "Frequently asked questions about agents"
     },
     "src/content/docs/agents/index.mdx": {
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 553,
+          "character_count": 533,
           "heading": "",
           "line_end": 15,
           "line_start": 7
@@ -7256,8 +7279,8 @@
           "line_start": 95
         }
       ],
-      "character_count": 7102,
-      "extraction_status": "unchanged",
+      "character_count": 7082,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -7308,7 +7331,7 @@
       "path": "src/content/docs/agents/index.mdx",
       "role": "canonical-overview",
       "route": "/agents/",
-      "source_sha256": "de8aec00dea2025cf97f6810ecf92eda962af5ddc521cc4f0fa316bf49c21cfd",
+      "source_sha256": "b70d78f14ba67dfc55278980dc23d597e92cc6b477ddaa9f7ed2d911d47746cf",
       "title": "Agents overview"
     },
     "src/content/docs/agents/inference/bring-your-own-api-key.mdx": {
@@ -7322,83 +7345,83 @@
         },
         {
           "anchor": "how-byok-differs-from-custom-inference-endpoints-and-byollm",
-          "character_count": 2358,
+          "character_count": 2396,
           "heading": "How BYOK differs from custom inference endpoints and BYOLLM",
-          "line_end": 39,
+          "line_end": 40,
           "line_start": 21
         },
         {
           "anchor": "how-byok-works",
           "character_count": 494,
           "heading": "How BYOK works",
-          "line_end": 47,
-          "line_start": 40
+          "line_end": 48,
+          "line_start": 41
         },
         {
           "anchor": "enabling-byok",
-          "character_count": 712,
+          "character_count": 761,
           "heading": "Enabling BYOK",
-          "line_end": 61,
-          "line_start": 48
+          "line_end": 64,
+          "line_start": 49
         },
         {
           "anchor": "byok-usage-and-billing-behavior",
           "character_count": 35,
           "heading": "BYOK usage and billing behavior",
-          "line_end": 63,
-          "line_start": 62
+          "line_end": 66,
+          "line_start": 65
         },
         {
           "anchor": "auto-model",
           "character_count": 685,
           "heading": "Auto Model",
-          "line_end": 73,
-          "line_start": 64
+          "line_end": 76,
+          "line_start": 67
         },
         {
           "anchor": "inference-usage",
           "character_count": 1344,
           "heading": "Inference usage",
-          "line_end": 90,
-          "line_start": 74
+          "line_end": 93,
+          "line_start": 77
         },
         {
           "anchor": "failover-and-fallback-behavior",
-          "character_count": 718,
+          "character_count": 767,
           "heading": "Failover and fallback behavior",
-          "line_end": 105,
-          "line_start": 91
+          "line_end": 110,
+          "line_start": 94
         },
         {
           "anchor": "zero-data-retention-zdr-and-byok",
           "character_count": 1280,
           "heading": "Zero Data Retention (ZDR) and BYOK",
-          "line_end": 123,
-          "line_start": 106
+          "line_end": 128,
+          "line_start": 111
         },
         {
           "anchor": "teams-on-warp-agent-plans",
           "character_count": 410,
           "heading": "Teams on Warp Agent plans",
-          "line_end": 129,
-          "line_start": 124
+          "line_end": 134,
+          "line_start": 129
         },
         {
           "anchor": "teams-on-warp-factories-plans",
           "character_count": 436,
           "heading": "Teams on Warp Factories plans",
-          "line_end": 135,
-          "line_start": 130
+          "line_end": 140,
+          "line_start": 135
         },
         {
           "anchor": "related-pages",
           "character_count": 878,
           "heading": "Related pages",
-          "line_end": 143,
-          "line_start": 136
+          "line_end": 148,
+          "line_start": 141
         }
       ],
-      "character_count": 10642,
+      "character_count": 10778,
       "extraction_status": "changed",
       "headings": [
         {
@@ -7413,59 +7436,59 @@
         },
         {
           "anchor": "how-byok-works",
-          "line_start": 40,
+          "line_start": 41,
           "text": "How BYOK works"
         },
         {
           "anchor": "enabling-byok",
-          "line_start": 48,
+          "line_start": 49,
           "text": "Enabling BYOK"
         },
         {
           "anchor": "byok-usage-and-billing-behavior",
-          "line_start": 62,
+          "line_start": 65,
           "text": "BYOK usage and billing behavior"
         },
         {
           "anchor": "auto-model",
-          "line_start": 64,
+          "line_start": 67,
           "text": "Auto Model"
         },
         {
           "anchor": "inference-usage",
-          "line_start": 74,
+          "line_start": 77,
           "text": "Inference usage"
         },
         {
           "anchor": "failover-and-fallback-behavior",
-          "line_start": 91,
+          "line_start": 94,
           "text": "Failover and fallback behavior"
         },
         {
           "anchor": "zero-data-retention-zdr-and-byok",
-          "line_start": 106,
+          "line_start": 111,
           "text": "Zero Data Retention (ZDR) and BYOK"
         },
         {
           "anchor": "teams-on-warp-agent-plans",
-          "line_start": 124,
+          "line_start": 129,
           "text": "Teams on Warp Agent plans"
         },
         {
           "anchor": "teams-on-warp-factories-plans",
-          "line_start": 130,
+          "line_start": 135,
           "text": "Teams on Warp Factories plans"
         },
         {
           "anchor": "related-pages",
-          "line_start": 136,
+          "line_start": 141,
           "text": "Related pages"
         }
       ],
       "path": "src/content/docs/agents/inference/bring-your-own-api-key.mdx",
       "role": "docs-prose",
       "route": "/agents/inference/bring-your-own-api-key/",
-      "source_sha256": "dd44db4e4f090b72c8788212f592ca777db7e7e163ba2f1a1170b2762d19708b",
+      "source_sha256": "7ef1cc0008de2a94cc179f0113bfb275e6c0e33122462bc01610979dab8f19b3",
       "title": "Bring Your Own API Key"
     },
     "src/content/docs/agents/inference/chatgpt-subscription.mdx": {
@@ -7654,7 +7677,7 @@
         }
       ],
       "character_count": 5012,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -7827,7 +7850,7 @@
         }
       ],
       "character_count": 10148,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -7999,7 +8022,7 @@
         }
       ],
       "character_count": 9490,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -8335,7 +8358,7 @@
         }
       ],
       "character_count": 13563,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -8428,56 +8451,56 @@
       "candidate_sections": [
         {
           "anchor": "prompt-suggestions",
-          "character_count": 491,
+          "character_count": 540,
           "heading": "Prompt Suggestions",
-          "line_end": 21,
+          "line_end": 23,
           "line_start": 14
         },
         {
           "anchor": "accepting-a-prompt-suggestion",
-          "character_count": 958,
+          "character_count": 1007,
           "heading": "Accepting a prompt suggestion",
-          "line_end": 33,
-          "line_start": 22
+          "line_end": 37,
+          "line_start": 24
         },
         {
           "anchor": "next-command",
-          "character_count": 885,
+          "character_count": 934,
           "heading": "Next Command",
-          "line_end": 47,
-          "line_start": 34
+          "line_end": 53,
+          "line_start": 38
         },
         {
           "anchor": "billing",
           "character_count": 218,
           "heading": "Billing",
-          "line_end": 55,
-          "line_start": 52
+          "line_end": 61,
+          "line_start": 58
         },
         {
           "anchor": "suggested-code-diffs",
-          "character_count": 876,
+          "character_count": 974,
           "heading": "Suggested Code Diffs",
-          "line_end": 65,
-          "line_start": 56
+          "line_end": 75,
+          "line_start": 62
         },
         {
           "anchor": "using-a-suggested-code-diff",
           "character_count": 759,
           "heading": "Using a suggested code diff",
-          "line_end": 75,
-          "line_start": 66
+          "line_end": 85,
+          "line_start": 76
         },
         {
           "anchor": "active-ai-privacy",
           "character_count": 157,
           "heading": "Active AI privacy",
-          "line_end": 78,
-          "line_start": 76
+          "line_end": 88,
+          "line_start": 86
         }
       ],
-      "character_count": 5265,
-      "extraction_status": "unchanged",
+      "character_count": 5510,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -8491,44 +8514,44 @@
         },
         {
           "anchor": "accepting-a-prompt-suggestion",
-          "line_start": 22,
+          "line_start": 24,
           "text": "Accepting a prompt suggestion"
         },
         {
           "anchor": "next-command",
-          "line_start": 34,
+          "line_start": 38,
           "text": "Next Command"
         },
         {
           "anchor": "accepting-next-command-suggestions",
-          "line_start": 48,
+          "line_start": 54,
           "text": "Accepting Next Command suggestions"
         },
         {
           "anchor": "billing",
-          "line_start": 52,
+          "line_start": 58,
           "text": "Billing"
         },
         {
           "anchor": "suggested-code-diffs",
-          "line_start": 56,
+          "line_start": 62,
           "text": "Suggested Code Diffs"
         },
         {
           "anchor": "using-a-suggested-code-diff",
-          "line_start": 66,
+          "line_start": 76,
           "text": "Using a suggested code diff"
         },
         {
           "anchor": "active-ai-privacy",
-          "line_start": 76,
+          "line_start": 86,
           "text": "Active AI privacy"
         }
       ],
       "path": "src/content/docs/agents/local-agents/active-ai.mdx",
       "role": "docs-prose",
       "route": "/agents/local-agents/active-ai/",
-      "source_sha256": "5e69ee2a8db25653f83102a836242fc9de1cf0dc6db532c42d02dc7080349808",
+      "source_sha256": "acdc5987e8b28bad036622c6373d15c5922f1335ab37f2acfde89d4595fd7be9",
       "title": "Active AI Recommendations"
     },
     "src/content/docs/agents/local-agents/agent-context/blocks-as-context.mdx": {
@@ -8542,7 +8565,7 @@
         },
         {
           "anchor": "attaching-blocks-as-context",
-          "character_count": 3558,
+          "character_count": 3590,
           "heading": "Attaching blocks as context",
           "line_end": 75,
           "line_start": 11
@@ -8562,8 +8585,8 @@
           "line_start": 100
         }
       ],
-      "character_count": 5789,
-      "extraction_status": "unchanged",
+      "character_count": 5823,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -8594,7 +8617,7 @@
       "path": "src/content/docs/agents/local-agents/agent-context/blocks-as-context.mdx",
       "role": "docs-prose",
       "route": "/agents/local-agents/agent-context/blocks-as-context/",
-      "source_sha256": "66cc67cc32391b9eb5e952e9db54fee876827899d8fc68a8f2afaf0e5e6667f0",
+      "source_sha256": "57d6967cdd51be752b6b3d8fa5e045d0e1f2152ee14a806cb4f4fc0ed6648948",
       "title": "Blocks as Context"
     },
     "src/content/docs/agents/local-agents/agent-context/images-as-context.mdx": {
@@ -8605,6 +8628,13 @@
           "heading": "",
           "line_end": 9,
           "line_start": 7
+        },
+        {
+          "anchor": "attaching-images-as-context",
+          "character_count": 648,
+          "heading": "**Attaching images as context**",
+          "line_end": 23,
+          "line_start": 10
         },
         {
           "anchor": "images-in-cloud-conversations",
@@ -8621,8 +8651,8 @@
           "line_start": 30
         }
       ],
-      "character_count": 1847,
-      "extraction_status": "unchanged",
+      "character_count": 1887,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -8648,21 +8678,21 @@
       "path": "src/content/docs/agents/local-agents/agent-context/images-as-context.mdx",
       "role": "docs-prose",
       "route": "/agents/local-agents/agent-context/images-as-context/",
-      "source_sha256": "f6cbe014f1e563e164f37cd2ac730ebd430dd4d02b1de98806576ad529340301",
+      "source_sha256": "68b19d7a32a6be8ab371099f7d690f17dd5410e2f29ff64f68d4c49c66f3fa0f",
       "title": "Images as Context"
     },
     "src/content/docs/agents/local-agents/agent-context/index.mdx": {
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 1800,
+          "character_count": 1860,
           "heading": "",
           "line_end": 22,
           "line_start": 1
         }
       ],
-      "character_count": 1801,
-      "extraction_status": "unchanged",
+      "character_count": 1861,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -8673,35 +8703,35 @@
       "path": "src/content/docs/agents/local-agents/agent-context/index.mdx",
       "role": "canonical-overview",
       "route": "/agents/local-agents/agent-context/",
-      "source_sha256": "e17549d9557ed353c344f43c57db6cff47f48eaf36b76a88425d4ff8e8f3ec9e",
+      "source_sha256": "101e229301699480630c0d47473b49093bbe7f9061db6cb38ac6c4e1e9258207",
       "title": "Agent context overview"
     },
     "src/content/docs/agents/local-agents/agent-context/selection-as-context.mdx": {
       "candidate_sections": [
         {
           "anchor": "attaching-selections-from-warps-native-code-editor",
-          "character_count": 897,
+          "character_count": 927,
           "heading": "Attaching selections from Warp's native code editor",
           "line_end": 24,
           "line_start": 10
         },
         {
           "anchor": "attaching-selections-from-warps-code-review-panel",
-          "character_count": 696,
+          "character_count": 794,
           "heading": "Attaching selections from Warp\u2019s Code Review panel",
-          "line_end": 38,
+          "line_end": 42,
           "line_start": 25
         },
         {
           "anchor": "attaching-code-to-a-third-party-agent-session",
           "character_count": 616,
           "heading": "Attaching code to a third-party agent session",
-          "line_end": 45,
-          "line_start": 39
+          "line_end": 49,
+          "line_start": 43
         }
       ],
-      "character_count": 2626,
-      "extraction_status": "unchanged",
+      "character_count": 2754,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -8720,28 +8750,28 @@
         },
         {
           "anchor": "attaching-code-to-a-third-party-agent-session",
-          "line_start": 39,
+          "line_start": 43,
           "text": "Attaching code to a third-party agent session"
         }
       ],
       "path": "src/content/docs/agents/local-agents/agent-context/selection-as-context.mdx",
       "role": "docs-prose",
       "route": "/agents/local-agents/agent-context/selection-as-context/",
-      "source_sha256": "ff157ceca7e54975bdb3f9a382e474ba5c33da7e721ace78bf53ba065ba8ed64",
+      "source_sha256": "709aca785b4b0fee4a3ab0f96580515c66454e4b14cc1d2dfdc67debd497754c",
       "title": "Selection as Context"
     },
     "src/content/docs/agents/local-agents/agent-context/urls-as-context.mdx": {
       "candidate_sections": [
         {
           "anchor": "referencing-websites-via-urls",
-          "character_count": 886,
+          "character_count": 916,
           "heading": "Referencing websites via URLs",
           "line_end": 25,
           "line_start": 10
         }
       ],
-      "character_count": 1270,
-      "extraction_status": "unchanged",
+      "character_count": 1300,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -8757,7 +8787,7 @@
       "path": "src/content/docs/agents/local-agents/agent-context/urls-as-context.mdx",
       "role": "docs-prose",
       "route": "/agents/local-agents/agent-context/urls-as-context/",
-      "source_sha256": "ba7c384db56beeb72a61334d1ca2b2897b982c1c931a72679cab7496afbc1c0f",
+      "source_sha256": "9f8743d1dd6d98bf2af2ce74ebd909850ba2a975fc0f1caf78d3d9877212cf36",
       "title": "URLs as Context"
     },
     "src/content/docs/agents/local-agents/agent-context/using-to-add-context.mdx": {
@@ -8771,7 +8801,7 @@
         },
         {
           "anchor": "how-the-context-menu-works",
-          "character_count": 1617,
+          "character_count": 1694,
           "heading": "How the @ context menu works",
           "line_end": 37,
           "line_start": 11
@@ -8798,8 +8828,8 @@
           "line_start": 58
         }
       ],
-      "character_count": 4635,
-      "extraction_status": "unchanged",
+      "character_count": 4712,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -8835,7 +8865,7 @@
       "path": "src/content/docs/agents/local-agents/agent-context/using-to-add-context.mdx",
       "role": "docs-prose",
       "route": "/agents/local-agents/agent-context/using-to-add-context/",
-      "source_sha256": "296401fd581dec8d3532f0b29c3f2a19326108c57a70ed70cbcbc38beaa7e345",
+      "source_sha256": "e9567d192d39c2f8b3590a1980004e7ff0c69ee7a6b31a12b47ef72ee21f7257",
       "title": "Using @ to Add Context"
     },
     "src/content/docs/agents/local-agents/cloud-conversations.mdx": {
@@ -9038,28 +9068,28 @@
         },
         {
           "anchor": "reviewing-code-diffs",
-          "character_count": 1331,
+          "character_count": 1349,
           "heading": "Reviewing code diffs",
-          "line_end": 33,
+          "line_end": 31,
           "line_start": 13
         },
         {
           "anchor": "refining-or-editing-the-diffs",
-          "character_count": 817,
+          "character_count": 835,
           "heading": "Refining or editing the diffs",
-          "line_end": 62,
-          "line_start": 46
+          "line_end": 58,
+          "line_start": 44
         },
         {
           "anchor": "demo-editing-agent-code-in-warp",
           "character_count": 300,
           "heading": "Demo: Editing Agent Code in Warp",
-          "line_end": 71,
-          "line_start": 67
+          "line_end": 67,
+          "line_start": 63
         }
       ],
-      "character_count": 4037,
-      "extraction_status": "unchanged",
+      "character_count": 4071,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -9073,29 +9103,29 @@
         },
         {
           "anchor": "navigating-and-applying-diffs",
-          "line_start": 34,
+          "line_start": 32,
           "text": "Navigating and applying diffs"
         },
         {
           "anchor": "refining-or-editing-the-diffs",
-          "line_start": 46,
+          "line_start": 44,
           "text": "Refining or editing the diffs"
         },
         {
           "anchor": "accepting-diffs-and-continuing-in-agent-mode",
-          "line_start": 63,
+          "line_start": 59,
           "text": "Accepting diffs and continuing in Agent Mode"
         },
         {
           "anchor": "demo-editing-agent-code-in-warp",
-          "line_start": 67,
+          "line_start": 63,
           "text": "Demo: Editing Agent Code in Warp"
         }
       ],
       "path": "src/content/docs/agents/local-agents/code-diffs.mdx",
       "role": "docs-prose",
       "route": "/agents/local-agents/code-diffs/",
-      "source_sha256": "e72c63ed9a6d4c8367126ee38283b4d605d45ad24506802bacf04863fef2645b",
+      "source_sha256": "578747c87d212fdbc1dafae7e3f64ec28661ec5c812bbac582b18dd00e0ea4cf",
       "title": "Agent code diffs and review"
     },
     "src/content/docs/agents/local-agents/generate.mdx": {
@@ -9109,21 +9139,21 @@
         },
         {
           "anchor": "generate-commands-as-command-line-input",
-          "character_count": 932,
+          "character_count": 962,
           "heading": "Generate commands as command-line input",
           "line_end": 40,
           "line_start": 25
         },
         {
           "anchor": "legacy-generate-text-and-contextual-suggestions-in-interactive-clis",
-          "character_count": 4211,
+          "character_count": 4271,
           "heading": "\\[Legacy] Generate text and contextual suggestions in interactive CLIs",
           "line_end": 95,
           "line_start": 41
         }
       ],
-      "character_count": 6269,
-      "extraction_status": "unchanged",
+      "character_count": 6359,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -9154,7 +9184,7 @@
       "path": "src/content/docs/agents/local-agents/generate.mdx",
       "role": "docs-prose",
       "route": "/agents/local-agents/generate/",
-      "source_sha256": "d1ce3d9338e8f4ac2ae9c9844b5d1c6339818c60696f59bb524d9854ca9d72b4",
+      "source_sha256": "3af74feb734ce62f6096e507ba614bcc77e2cbac6a719638b91144d359c54eed",
       "title": "Generate (Legacy)"
     },
     "src/content/docs/agents/local-agents/interacting-with-agents/agent-questions.mdx": {
@@ -9188,8 +9218,8 @@
           "line_start": 51
         }
       ],
-      "character_count": 4284,
-      "extraction_status": "unchanged",
+      "character_count": 4288,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -9225,70 +9255,70 @@
       "path": "src/content/docs/agents/local-agents/interacting-with-agents/agent-questions.mdx",
       "role": "docs-prose",
       "route": "/agents/local-agents/interacting-with-agents/agent-questions/",
-      "source_sha256": "34c26bccf90957b9483b4f91b4801a1b0be28f36ec2f9965ac21f0f8b3482137",
+      "source_sha256": "42e94ea9a9cc60542efd9a7679652f78d195bed5626e9fe04231a1dee92f8740",
       "title": "Agent questions"
     },
     "src/content/docs/agents/local-agents/interacting-with-agents/conversation-forking.mdx": {
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 461,
+          "character_count": 456,
           "heading": "",
           "line_end": 12,
           "line_start": 7
         },
         {
           "anchor": "1-from-the-command-palette",
-          "character_count": 1018,
+          "character_count": 1165,
           "heading": "1. From the Command Palette",
-          "line_end": 41,
+          "line_end": 47,
           "line_start": 26
         },
         {
           "anchor": "2-from-the-footer-of-the-most-recent-ai-response-block",
-          "character_count": 406,
+          "character_count": 455,
           "heading": "2. From the footer of the most recent AI response block",
-          "line_end": 47,
-          "line_start": 42
-        },
-        {
-          "anchor": "3-using-the-fork-slash-command",
-          "character_count": 546,
-          "heading": "3. Using the `/fork` slash command",
-          "line_end": 56,
+          "line_end": 55,
           "line_start": 48
         },
         {
+          "anchor": "3-using-the-fork-slash-command",
+          "character_count": 535,
+          "heading": "3. Using the `/fork` slash command",
+          "line_end": 64,
+          "line_start": 56
+        },
+        {
           "anchor": "4-using-the-fork-and-compact-slash-command",
-          "character_count": 646,
+          "character_count": 684,
           "heading": "4. Using the `/fork-and-compact` slash command",
-          "line_end": 65,
-          "line_start": 57
+          "line_end": 75,
+          "line_start": 65
         },
         {
           "anchor": "5-using-the-fork-from-slash-command",
           "character_count": 394,
           "heading": "5. Using the `/fork-from` slash command",
-          "line_end": 71,
-          "line_start": 66
+          "line_end": 81,
+          "line_start": 76
         },
         {
           "anchor": "fork-from-anywhere-in-a-conversation",
           "character_count": 1133,
           "heading": "Fork from anywhere in a conversation",
-          "line_end": 87,
-          "line_start": 72
+          "line_end": 97,
+          "line_start": 82
         },
         {
-          "anchor": "settings",
-          "character_count": 456,
-          "heading": "Settings",
-          "line_end": 96,
-          "line_start": 88
+          "anchor": "fork-layout-behavior",
+          "character_count": 390,
+          "heading": "Fork layout behavior",
+          "line_end": 101,
+          "line_start": 98
         }
       ],
-      "character_count": 6583,
-      "extraction_status": "unchanged",
+      "character_count": 6730,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -9312,44 +9342,44 @@
         },
         {
           "anchor": "2-from-the-footer-of-the-most-recent-ai-response-block",
-          "line_start": 42,
+          "line_start": 48,
           "text": "2. From the footer of the most recent AI response block"
         },
         {
           "anchor": "3-using-the-fork-slash-command",
-          "line_start": 48,
+          "line_start": 56,
           "text": "3. Using the `/fork` slash command"
         },
         {
           "anchor": "4-using-the-fork-and-compact-slash-command",
-          "line_start": 57,
+          "line_start": 65,
           "text": "4. Using the `/fork-and-compact` slash command"
         },
         {
           "anchor": "5-using-the-fork-from-slash-command",
-          "line_start": 66,
+          "line_start": 76,
           "text": "5. Using the `/fork-from` slash command"
         },
         {
           "anchor": "fork-from-anywhere-in-a-conversation",
-          "line_start": 72,
+          "line_start": 82,
           "text": "Fork from anywhere in a conversation"
         },
         {
-          "anchor": "settings",
-          "line_start": 88,
-          "text": "Settings"
+          "anchor": "fork-layout-behavior",
+          "line_start": 98,
+          "text": "Fork layout behavior"
         },
         {
           "anchor": "using-forked-conversations",
-          "line_start": 97,
+          "line_start": 102,
           "text": "Using forked conversations"
         }
       ],
       "path": "src/content/docs/agents/local-agents/interacting-with-agents/conversation-forking.mdx",
       "role": "docs-prose",
       "route": "/agents/local-agents/interacting-with-agents/conversation-forking/",
-      "source_sha256": "6d5b1d050101c7a7960decccd42ed009dccd9bf3c09f847dcdca392c50d5a16a",
+      "source_sha256": "b0d8844ca23813b958c6d6ccb2ed2b4cb09a42a42556991a27790be281d59998",
       "title": "Conversation Forking"
     },
     "src/content/docs/agents/local-agents/interacting-with-agents/index.mdx": {
@@ -9362,120 +9392,120 @@
           "line_start": 7
         },
         {
-          "anchor": "conversations-with-warps-agent",
-          "character_count": 874,
-          "heading": "Conversations with Warp's Agent",
-          "line_end": 26,
+          "anchor": "conversations-with-the-warp-agent",
+          "character_count": 864,
+          "heading": "Conversations with the Warp Agent",
+          "line_end": 24,
           "line_start": 13
         },
         {
           "anchor": "staying-in-a-conversation-follow-ups",
           "character_count": 873,
           "heading": "Staying in a conversation (follow-ups)",
-          "line_end": 37,
-          "line_start": 27
+          "line_end": 35,
+          "line_start": 25
         },
         {
           "anchor": "agent-tips-in-the-input",
-          "character_count": 660,
+          "character_count": 709,
           "heading": "Agent tips in the input",
           "line_end": 48,
-          "line_start": 38
+          "line_start": 36
         },
         {
           "anchor": "managing-conversations",
-          "character_count": 449,
+          "character_count": 437,
           "heading": "Managing conversations",
-          "line_end": 58,
+          "line_end": 56,
           "line_start": 49
         },
         {
           "anchor": "starting-a-new-conversation",
           "character_count": 1242,
           "heading": "Starting a new conversation",
-          "line_end": 83,
-          "line_start": 59
+          "line_end": 81,
+          "line_start": 57
         },
         {
           "anchor": "context-window-management",
           "character_count": 613,
           "heading": "Context window management",
-          "line_end": 89,
-          "line_start": 84
+          "line_end": 87,
+          "line_start": 82
         },
         {
           "anchor": "warp-provides-a-context-window-usage-indicator-to-help-you-track-this",
-          "character_count": 1298,
+          "character_count": 1482,
           "heading": "Warp provides a **context window usage indicator** to help you track this:",
-          "line_end": 111,
-          "line_start": 90
+          "line_end": 115,
+          "line_start": 88
         },
         {
           "anchor": "context-window-usage-breakdown",
           "character_count": 1109,
           "heading": "Context window usage breakdown",
-          "line_end": 124,
-          "line_start": 112
+          "line_end": 128,
+          "line_start": 116
         },
         {
           "anchor": "conversation-segmentation",
-          "character_count": 1124,
+          "character_count": 1173,
           "heading": "Conversation segmentation",
-          "line_end": 152,
-          "line_start": 125
+          "line_end": 158,
+          "line_start": 129
         },
         {
           "anchor": "conversation-panel",
-          "character_count": 465,
+          "character_count": 501,
           "heading": "Conversation Panel",
-          "line_end": 158,
-          "line_start": 153
+          "line_end": 166,
+          "line_start": 159
         },
         {
           "anchor": "past",
-          "character_count": 396,
+          "character_count": 637,
           "heading": "Past",
-          "line_end": 182,
-          "line_start": 171
+          "line_end": 190,
+          "line_start": 179
         },
         {
           "anchor": "conversation-storage",
-          "character_count": 795,
+          "character_count": 902,
           "heading": "Conversation storage",
-          "line_end": 196,
-          "line_start": 183
+          "line_end": 204,
+          "line_start": 191
         },
         {
           "anchor": "search",
           "character_count": 261,
           "heading": "Search",
-          "line_end": 203,
-          "line_start": 197
+          "line_end": 211,
+          "line_start": 205
         },
         {
           "anchor": "navigation-behavior",
-          "character_count": 954,
+          "character_count": 1156,
           "heading": "Navigation behavior",
-          "line_end": 223,
-          "line_start": 210
+          "line_end": 231,
+          "line_start": 218
         },
         {
           "anchor": "ways-to-move-around",
-          "character_count": 381,
+          "character_count": 475,
           "heading": "Ways to move around",
-          "line_end": 227,
-          "line_start": 224
+          "line_end": 235,
+          "line_start": 232
         },
         {
           "anchor": "exit-confirmation-for-in-progress-conversations",
-          "character_count": 702,
+          "character_count": 719,
           "heading": "Exit confirmation for in-progress conversations",
-          "line_end": 240,
-          "line_start": 228
+          "line_end": 246,
+          "line_start": 236
         }
       ],
-      "character_count": 13626,
-      "extraction_status": "unchanged",
+      "character_count": 14583,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -9483,18 +9513,18 @@
           "text": ""
         },
         {
-          "anchor": "conversations-with-warps-agent",
+          "anchor": "conversations-with-the-warp-agent",
           "line_start": 13,
-          "text": "Conversations with Warp's Agent"
+          "text": "Conversations with the Warp Agent"
         },
         {
           "anchor": "staying-in-a-conversation-follow-ups",
-          "line_start": 27,
+          "line_start": 25,
           "text": "Staying in a conversation (follow-ups)"
         },
         {
           "anchor": "agent-tips-in-the-input",
-          "line_start": 38,
+          "line_start": 36,
           "text": "Agent tips in the input"
         },
         {
@@ -9504,84 +9534,84 @@
         },
         {
           "anchor": "starting-a-new-conversation",
-          "line_start": 59,
+          "line_start": 57,
           "text": "Starting a new conversation"
         },
         {
           "anchor": "context-window-management",
-          "line_start": 84,
+          "line_start": 82,
           "text": "Context window management"
         },
         {
           "anchor": "warp-provides-a-context-window-usage-indicator-to-help-you-track-this",
-          "line_start": 90,
+          "line_start": 88,
           "text": "Warp provides a **context window usage indicator** to help you track this:"
         },
         {
           "anchor": "context-window-usage-breakdown",
-          "line_start": 112,
+          "line_start": 116,
           "text": "Context window usage breakdown"
         },
         {
           "anchor": "conversation-segmentation",
-          "line_start": 125,
+          "line_start": 129,
           "text": "Conversation segmentation"
         },
         {
           "anchor": "conversation-panel",
-          "line_start": 153,
+          "line_start": 159,
           "text": "Conversation Panel"
         },
         {
           "anchor": "panel-layout",
-          "line_start": 159,
+          "line_start": 167,
           "text": "Panel layout"
         },
         {
           "anchor": "active",
-          "line_start": 163,
+          "line_start": 171,
           "text": "Active"
         },
         {
           "anchor": "past",
-          "line_start": 171,
+          "line_start": 179,
           "text": "Past"
         },
         {
           "anchor": "conversation-storage",
-          "line_start": 183,
+          "line_start": 191,
           "text": "Conversation storage"
         },
         {
           "anchor": "search",
-          "line_start": 197,
+          "line_start": 205,
           "text": "Search"
         },
         {
           "anchor": "new-conversation",
-          "line_start": 204,
+          "line_start": 212,
           "text": "New conversation"
         },
         {
           "anchor": "navigation-behavior",
-          "line_start": 210,
+          "line_start": 218,
           "text": "Navigation behavior"
         },
         {
           "anchor": "ways-to-move-around",
-          "line_start": 224,
+          "line_start": 232,
           "text": "Ways to move around"
         },
         {
           "anchor": "exit-confirmation-for-in-progress-conversations",
-          "line_start": 228,
+          "line_start": 236,
           "text": "Exit confirmation for in-progress conversations"
         }
       ],
       "path": "src/content/docs/agents/local-agents/interacting-with-agents/index.mdx",
       "role": "canonical-overview",
       "route": "/agents/local-agents/interacting-with-agents/",
-      "source_sha256": "e299ad1932629771325b19b3b4de178c0f0c01b83852cdeac92917bcec26f5e6",
+      "source_sha256": "620557acec870caff633cfbc7eba2ffe087b7eefe325e1d60cfb63f215322349",
       "title": "Interacting with agents"
     },
     "src/content/docs/agents/local-agents/interacting-with-agents/prompt-queueing.mdx": {
@@ -9762,7 +9792,7 @@
         },
         {
           "anchor": "key-terminology",
-          "character_count": 537,
+          "character_count": 551,
           "heading": "Key terminology",
           "line_end": 26,
           "line_start": 16
@@ -9776,98 +9806,98 @@
         },
         {
           "anchor": "terminal-mode-default",
-          "character_count": 2152,
+          "character_count": 2189,
           "heading": "Terminal mode (default)",
           "line_end": 70,
           "line_start": 39
         },
         {
           "anchor": "agent-conversation-view-expanded-ui",
-          "character_count": 861,
+          "character_count": 879,
           "heading": "Agent conversation view (expanded UI)",
-          "line_end": 89,
+          "line_end": 87,
           "line_start": 71
         },
         {
           "anchor": "customizing-the-input-toolbelt",
           "character_count": 1851,
           "heading": "Customizing the input toolbelt",
-          "line_end": 110,
-          "line_start": 90
+          "line_end": 108,
+          "line_start": 88
         },
         {
           "anchor": "cloud-agent-conversations",
           "character_count": 1732,
           "heading": "Cloud agent conversations",
-          "line_end": 139,
-          "line_start": 111
+          "line_end": 137,
+          "line_start": 109
         },
         {
           "anchor": "understanding-auto-detection",
-          "character_count": 469,
+          "character_count": 518,
           "heading": "Understanding auto-detection",
           "line_end": 145,
-          "line_start": 140
+          "line_start": 138
         },
         {
-          "anchor": "defaults-for-new-vs-existing-users",
-          "character_count": 250,
-          "heading": "Defaults for new vs existing users",
-          "line_end": 186,
-          "line_start": 181
+          "anchor": "defaults",
+          "character_count": 193,
+          "heading": "Defaults",
+          "line_end": 184,
+          "line_start": 179
         },
         {
           "anchor": "a-use-the-agent-or-new-slash-command",
           "character_count": 356,
           "heading": "A) Use the `/agent` or `/new` slash command",
-          "line_end": 199,
-          "line_start": 193
+          "line_end": 197,
+          "line_start": 191
         },
         {
           "anchor": "b-use-the-keyboard-shortcut",
           "character_count": 333,
           "heading": "B) Use the keyboard shortcut",
-          "line_end": 209,
-          "line_start": 200
+          "line_end": 207,
+          "line_start": 198
         },
         {
           "anchor": "c-quicksend-with-auto-detection",
           "character_count": 522,
           "heading": "C) Quicksend with auto-detection",
-          "line_end": 219,
-          "line_start": 210
+          "line_end": 217,
+          "line_start": 208
         },
         {
           "anchor": "d-continue-from-the-up-arrow-history-menu",
           "character_count": 296,
           "heading": "D) Continue from the up-arrow history menu",
-          "line_end": 223,
-          "line_start": 220
+          "line_end": 221,
+          "line_start": 218
         },
         {
           "anchor": "e-click-an-active-ai-suggestion",
           "character_count": 300,
           "heading": "E) Click an active AI suggestion",
-          "line_end": 229,
-          "line_start": 224
+          "line_end": 227,
+          "line_start": 222
         },
         {
           "anchor": "navigating-conversations",
           "character_count": 266,
           "heading": "Navigating conversations",
-          "line_end": 233,
-          "line_start": 230
+          "line_end": 231,
+          "line_start": 228
         },
         {
           "anchor": "using-slash-commands",
-          "character_count": 2121,
+          "character_count": 2216,
           "heading": "Using slash commands",
           "line_end": 271,
-          "line_start": 234
+          "line_start": 232
         },
         {
           "anchor": "forking-conversations",
-          "character_count": 1234,
+          "character_count": 1254,
           "heading": "Forking conversations",
           "line_end": 301,
           "line_start": 272
@@ -9888,56 +9918,56 @@
         },
         {
           "anchor": "2-enable-auto-detection-in-agent-mode",
-          "character_count": 708,
+          "character_count": 639,
           "heading": "2. Enable auto-detection in Agent Mode",
-          "line_end": 329,
+          "line_end": 325,
           "line_start": 313
         },
         {
           "anchor": "keyboard-shortcuts-quick-reference",
           "character_count": 140,
           "heading": "Keyboard shortcuts (quick reference)",
-          "line_end": 333,
-          "line_start": 330
+          "line_end": 329,
+          "line_start": 326
         },
         {
           "anchor": "navigation-and-mode-switching",
-          "character_count": 899,
+          "character_count": 959,
           "heading": "Navigation and mode switching",
-          "line_end": 345,
-          "line_start": 334
+          "line_end": 341,
+          "line_start": 330
         },
         {
           "anchor": "input-modifiers",
           "character_count": 218,
           "heading": "Input modifiers",
-          "line_end": 352,
-          "line_start": 346
+          "line_end": 348,
+          "line_start": 342
         },
         {
           "anchor": "conversation-actions",
-          "character_count": 387,
+          "character_count": 407,
           "heading": "Conversation actions",
-          "line_end": 359,
-          "line_start": 353
+          "line_end": 355,
+          "line_start": 349
         },
         {
           "anchor": "in-slash-command-fork-menus",
-          "character_count": 233,
+          "character_count": 241,
           "heading": "In slash command / fork menus",
-          "line_end": 366,
-          "line_start": 360
+          "line_end": 362,
+          "line_start": 356
         },
         {
           "anchor": "customizing-keybindings",
           "character_count": 631,
           "heading": "Customizing keybindings",
-          "line_end": 378,
-          "line_start": 367
+          "line_end": 374,
+          "line_start": 363
         }
       ],
-      "character_count": 20092,
-      "extraction_status": "unchanged",
+      "character_count": 20275,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -9971,17 +10001,17 @@
         },
         {
           "anchor": "customizing-the-input-toolbelt",
-          "line_start": 90,
+          "line_start": 88,
           "text": "Customizing the input toolbelt"
         },
         {
           "anchor": "cloud-agent-conversations",
-          "line_start": 111,
+          "line_start": 109,
           "text": "Cloud agent conversations"
         },
         {
           "anchor": "understanding-auto-detection",
-          "line_start": 140,
+          "line_start": 138,
           "text": "Understanding auto-detection"
         },
         {
@@ -10000,53 +10030,53 @@
           "text": "Override methods"
         },
         {
-          "anchor": "defaults-for-new-vs-existing-users",
-          "line_start": 181,
-          "text": "Defaults for new vs existing users"
+          "anchor": "defaults",
+          "line_start": 179,
+          "text": "Defaults"
         },
         {
           "anchor": "entering-and-navigating-conversations",
-          "line_start": 187,
+          "line_start": 185,
           "text": "Entering and navigating conversations"
         },
         {
           "anchor": "how-to-enter-a-conversation",
-          "line_start": 189,
+          "line_start": 187,
           "text": "How to enter a conversation"
         },
         {
           "anchor": "a-use-the-agent-or-new-slash-command",
-          "line_start": 193,
+          "line_start": 191,
           "text": "A) Use the `/agent` or `/new` slash command"
         },
         {
           "anchor": "b-use-the-keyboard-shortcut",
-          "line_start": 200,
+          "line_start": 198,
           "text": "B) Use the keyboard shortcut"
         },
         {
           "anchor": "c-quicksend-with-auto-detection",
-          "line_start": 210,
+          "line_start": 208,
           "text": "C) Quicksend with auto-detection"
         },
         {
           "anchor": "d-continue-from-the-up-arrow-history-menu",
-          "line_start": 220,
+          "line_start": 218,
           "text": "D) Continue from the up-arrow history menu"
         },
         {
           "anchor": "e-click-an-active-ai-suggestion",
-          "line_start": 224,
+          "line_start": 222,
           "text": "E) Click an active AI suggestion"
         },
         {
           "anchor": "navigating-conversations",
-          "line_start": 230,
+          "line_start": 228,
           "text": "Navigating conversations"
         },
         {
           "anchor": "using-slash-commands",
-          "line_start": 234,
+          "line_start": 232,
           "text": "Using slash commands"
         },
         {
@@ -10071,46 +10101,46 @@
         },
         {
           "anchor": "keyboard-shortcuts-quick-reference",
-          "line_start": 330,
+          "line_start": 326,
           "text": "Keyboard shortcuts (quick reference)"
         },
         {
           "anchor": "navigation-and-mode-switching",
-          "line_start": 334,
+          "line_start": 330,
           "text": "Navigation and mode switching"
         },
         {
           "anchor": "input-modifiers",
-          "line_start": 346,
+          "line_start": 342,
           "text": "Input modifiers"
         },
         {
           "anchor": "conversation-actions",
-          "line_start": 353,
+          "line_start": 349,
           "text": "Conversation actions"
         },
         {
           "anchor": "in-slash-command-fork-menus",
-          "line_start": 360,
+          "line_start": 356,
           "text": "In slash command / fork menus"
         },
         {
           "anchor": "customizing-keybindings",
-          "line_start": 367,
+          "line_start": 363,
           "text": "Customizing keybindings"
         }
       ],
       "path": "src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
       "role": "docs-prose",
       "route": "/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/",
-      "source_sha256": "cd35fb2146cfac325ec2f48d2982bd00179aa6ad632d096232c1162f64c051fb",
+      "source_sha256": "fb507d1dc4567ac24dd2bed8e4dd3feb22cdd73c58f2ccc73baafe9f515fc044",
       "title": "Terminal and Agent modes"
     },
     "src/content/docs/agents/local-agents/interacting-with-agents/voice.mdx": {
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 773,
+          "character_count": 686,
           "heading": "",
           "line_end": 19,
           "line_start": 9
@@ -10124,14 +10154,14 @@
         },
         {
           "anchor": "using-voice",
-          "character_count": 1163,
+          "character_count": 1193,
           "heading": "Using voice",
           "line_end": 62,
           "line_start": 30
         },
         {
           "anchor": "sample-use-cases",
-          "character_count": 1235,
+          "character_count": 1265,
           "heading": "Sample use cases",
           "line_end": 75,
           "line_start": 63
@@ -10145,14 +10175,14 @@
         },
         {
           "anchor": "common-issues",
-          "character_count": 1300,
+          "character_count": 1296,
           "heading": "Common issues",
           "line_end": 92,
           "line_start": 86
         }
       ],
-      "character_count": 5474,
-      "extraction_status": "unchanged",
+      "character_count": 5443,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -10203,7 +10233,7 @@
       "path": "src/content/docs/agents/local-agents/interacting-with-agents/voice.mdx",
       "role": "docs-prose",
       "route": "/agents/local-agents/interacting-with-agents/voice/",
-      "source_sha256": "dbd3e40a95535907b735bf5b09174532618259beb7368f70cb330b416a9c1062",
+      "source_sha256": "1b114a608d66eb432dd84800b404f3e51132691e97fe5ab2115f5d72c46b2d3b",
       "title": "Voice input for agents"
     },
     "src/content/docs/agents/local-agents/interactive-code-review.mdx": {
@@ -10678,35 +10708,35 @@
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 834,
+          "character_count": 883,
           "heading": "",
-          "line_end": 17,
+          "line_end": 19,
           "line_start": 7
         },
         {
           "anchor": "opening-the-file-tree",
-          "character_count": 678,
+          "character_count": 727,
           "heading": "Opening the file tree",
-          "line_end": 30,
-          "line_start": 18
+          "line_end": 34,
+          "line_start": 20
         },
         {
           "anchor": "browsing-and-opening-files",
           "character_count": 185,
           "heading": "Browsing and opening files",
-          "line_end": 34,
-          "line_start": 31
+          "line_end": 38,
+          "line_start": 35
         },
         {
           "anchor": "file-and-folder-actions",
-          "character_count": 1224,
+          "character_count": 1311,
           "heading": "File and folder actions",
-          "line_end": 58,
-          "line_start": 35
+          "line_end": 64,
+          "line_start": 39
         }
       ],
-      "character_count": 3083,
-      "extraction_status": "unchanged",
+      "character_count": 3268,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -10715,24 +10745,24 @@
         },
         {
           "anchor": "opening-the-file-tree",
-          "line_start": 18,
+          "line_start": 20,
           "text": "Opening the file tree"
         },
         {
           "anchor": "browsing-and-opening-files",
-          "line_start": 31,
+          "line_start": 35,
           "text": "Browsing and opening files"
         },
         {
           "anchor": "file-and-folder-actions",
-          "line_start": 35,
+          "line_start": 39,
           "text": "File and folder actions"
         }
       ],
       "path": "src/content/docs/code/code-editor/file-tree.mdx",
       "role": "docs-prose",
       "route": "/code/code-editor/file-tree/",
-      "source_sha256": "cbdc1df210485770816f6415b116fd830d1c2fa0b00905f6e08d016cfc594335",
+      "source_sha256": "ac8498025cc056aa455a4e2f880a527280848f5404478239495e6e2c1738ffea",
       "title": "File Tree (Project Explorer)"
     },
     "src/content/docs/code/code-editor/find-and-replace.mdx": {
@@ -10795,42 +10825,42 @@
         },
         {
           "anchor": "opening-files-in-warp",
-          "character_count": 1050,
+          "character_count": 1107,
           "heading": "Opening files in Warp",
-          "line_end": 29,
+          "line_end": 31,
           "line_start": 13
         },
         {
           "anchor": "tabbed-file-viewer",
-          "character_count": 757,
+          "character_count": 806,
           "heading": "Tabbed file viewer",
-          "line_end": 43,
-          "line_start": 30
+          "line_end": 47,
+          "line_start": 32
         },
         {
           "anchor": "file-layout-options",
           "character_count": 291,
           "heading": "File layout options",
-          "line_end": 50,
-          "line_start": 44
+          "line_end": 54,
+          "line_start": 48
         },
         {
           "anchor": "supported-languages",
           "character_count": 369,
           "heading": "Supported languages",
-          "line_end": 58,
-          "line_start": 51
+          "line_end": 62,
+          "line_start": 55
         },
         {
           "anchor": "other-editor-features",
           "character_count": 881,
           "heading": "Other editor features",
-          "line_end": 71,
-          "line_start": 63
+          "line_end": 75,
+          "line_start": 67
         }
       ],
-      "character_count": 4455,
-      "extraction_status": "unchanged",
+      "character_count": 4561,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -10844,34 +10874,34 @@
         },
         {
           "anchor": "tabbed-file-viewer",
-          "line_start": 30,
+          "line_start": 32,
           "text": "Tabbed file viewer"
         },
         {
           "anchor": "file-layout-options",
-          "line_start": 44,
+          "line_start": 48,
           "text": "File layout options"
         },
         {
           "anchor": "supported-languages",
-          "line_start": 51,
+          "line_start": 55,
           "text": "Supported languages"
         },
         {
           "anchor": "shared-buffers",
-          "line_start": 59,
+          "line_start": 63,
           "text": "Shared buffers"
         },
         {
           "anchor": "other-editor-features",
-          "line_start": 63,
+          "line_start": 67,
           "text": "Other editor features"
         }
       ],
       "path": "src/content/docs/code/code-editor/index.mdx",
       "role": "canonical-overview",
       "route": "/code/code-editor/",
-      "source_sha256": "bfa3cffe677be19e85c6f1c25234b9ee079410a3363a57bcfdd530a471ec09b5",
+      "source_sha256": "781c8e2bc112d15e87a87f91fc3c3d0912000b182e20d97b66a1438eebadd7a0",
       "title": "Built-in Code Editor"
     },
     "src/content/docs/code/code-editor/language-server-protocol.mdx": {
@@ -11043,98 +11073,98 @@
         },
         {
           "anchor": "overview",
-          "character_count": 1610,
+          "character_count": 1599,
           "heading": "Overview",
-          "line_end": 36,
+          "line_end": 34,
           "line_start": 12
         },
         {
           "anchor": "1-git-diff-chip-terminal-input",
           "character_count": 786,
           "heading": "1. Git diff chip (terminal input)",
-          "line_end": 58,
-          "line_start": 45
+          "line_end": 56,
+          "line_start": 43
         },
         {
           "anchor": "2-agent-conversation-review-changes-button",
-          "character_count": 747,
+          "character_count": 749,
           "heading": "2. Agent conversation: review changes button",
-          "line_end": 72,
-          "line_start": 59
+          "line_end": 70,
+          "line_start": 57
         },
         {
           "anchor": "3-agent-conversation-toolbelt-bottom-right",
           "character_count": 502,
           "heading": "3. Agent conversation: toolbelt (bottom right)",
-          "line_end": 81,
-          "line_start": 73
+          "line_end": 79,
+          "line_start": 71
         },
         {
           "anchor": "4-warp-tab-bar",
-          "character_count": 179,
+          "character_count": 181,
           "heading": "4. Warp tab bar",
-          "line_end": 85,
-          "line_start": 82
+          "line_end": 83,
+          "line_start": 80
         },
         {
           "anchor": "viewing-all-edited-files",
-          "character_count": 610,
+          "character_count": 598,
           "heading": "Viewing all edited files",
-          "line_end": 98,
-          "line_start": 86
+          "line_end": 94,
+          "line_start": 84
         },
         {
           "anchor": "reviewing-diffs",
-          "character_count": 1697,
+          "character_count": 1682,
           "heading": "Reviewing diffs",
-          "line_end": 128,
-          "line_start": 99
+          "line_end": 124,
+          "line_start": 95
         },
         {
           "anchor": "attaching-diffs-as-context",
           "character_count": 693,
           "heading": "Attaching diffs as context",
-          "line_end": 139,
-          "line_start": 129
+          "line_end": 135,
+          "line_start": 125
         },
         {
           "anchor": "reverting-diffs",
           "character_count": 734,
           "heading": "Reverting diffs",
-          "line_end": 150,
-          "line_start": 140
+          "line_end": 146,
+          "line_start": 136
         },
         {
           "anchor": "opening-files-from-code-review",
-          "character_count": 1150,
+          "character_count": 1135,
           "heading": "Opening files from Code Review",
-          "line_end": 166,
-          "line_start": 151
+          "line_end": 162,
+          "line_start": 147
         },
         {
           "anchor": "directly-editing-code-diffs",
           "character_count": 339,
           "heading": "Directly editing code diffs",
-          "line_end": 175,
-          "line_start": 167
+          "line_end": 171,
+          "line_start": 163
         },
         {
           "anchor": "sending-comments-to-a-running-agent",
           "character_count": 690,
           "heading": "Sending comments to a running agent",
-          "line_end": 185,
-          "line_start": 176
+          "line_end": 181,
+          "line_start": 172
         },
         {
           "anchor": "discarding-all-changes",
-          "character_count": 918,
+          "character_count": 910,
           "heading": "Discarding all changes",
-          "line_end": 199,
-          "line_start": 186
+          "line_end": 193,
+          "line_start": 182
         }
       ],
-      "character_count": 11526,
-      "extraction_status": "unchanged",
+      "character_count": 11469,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -11148,74 +11178,74 @@
         },
         {
           "anchor": "opening-the-code-review-panel",
-          "line_start": 37,
+          "line_start": 35,
           "text": "Opening the Code Review panel"
         },
         {
           "anchor": "1-git-diff-chip-terminal-input",
-          "line_start": 45,
+          "line_start": 43,
           "text": "1. Git diff chip (terminal input)"
         },
         {
           "anchor": "2-agent-conversation-review-changes-button",
-          "line_start": 59,
+          "line_start": 57,
           "text": "2. Agent conversation: review changes button"
         },
         {
           "anchor": "3-agent-conversation-toolbelt-bottom-right",
-          "line_start": 73,
+          "line_start": 71,
           "text": "3. Agent conversation: toolbelt (bottom right)"
         },
         {
           "anchor": "4-warp-tab-bar",
-          "line_start": 82,
+          "line_start": 80,
           "text": "4. Warp tab bar"
         },
         {
           "anchor": "viewing-all-edited-files",
-          "line_start": 86,
+          "line_start": 84,
           "text": "Viewing all edited files"
         },
         {
           "anchor": "reviewing-diffs",
-          "line_start": 99,
+          "line_start": 95,
           "text": "Reviewing diffs"
         },
         {
           "anchor": "attaching-diffs-as-context",
-          "line_start": 129,
+          "line_start": 125,
           "text": "Attaching diffs as context"
         },
         {
           "anchor": "reverting-diffs",
-          "line_start": 140,
+          "line_start": 136,
           "text": "Reverting diffs"
         },
         {
           "anchor": "opening-files-from-code-review",
-          "line_start": 151,
+          "line_start": 147,
           "text": "Opening files from Code Review"
         },
         {
           "anchor": "directly-editing-code-diffs",
-          "line_start": 167,
+          "line_start": 163,
           "text": "Directly editing code diffs"
         },
         {
           "anchor": "sending-comments-to-a-running-agent",
-          "line_start": 176,
+          "line_start": 172,
           "text": "Sending comments to a running agent"
         },
         {
           "anchor": "discarding-all-changes",
-          "line_start": 186,
+          "line_start": 182,
           "text": "Discarding all changes"
         }
       ],
       "path": "src/content/docs/code/code-review.mdx",
       "role": "docs-prose",
       "route": "/code/code-review/",
-      "source_sha256": "d8581a2368fec16dff9668a66a7b75890a5b3c6392f4898b384a9504209cf007",
+      "source_sha256": "1b79523a2e7d0578032f1158916b98711ca2c967ce4fd17b1f2f0ff6c746ee6a",
       "title": "Code Review panel"
     },
     "src/content/docs/code/git-worktrees.mdx": {
@@ -11317,14 +11347,14 @@
         },
         {
           "anchor": "from-prompt-to-production",
-          "character_count": 934,
+          "character_count": 880,
           "heading": "From prompt to production",
           "line_end": 25,
           "line_start": 15
         },
         {
           "anchor": "coding-agent",
-          "character_count": 449,
+          "character_count": 374,
           "heading": "Coding agent",
           "line_end": 29,
           "line_start": 26
@@ -11345,7 +11375,7 @@
         },
         {
           "anchor": "getting-started-with-coding-in-warp",
-          "character_count": 465,
+          "character_count": 495,
           "heading": "Getting started with coding in Warp",
           "line_end": 75,
           "line_start": 67
@@ -11379,8 +11409,8 @@
           "line_start": 92
         }
       ],
-      "character_count": 7812,
-      "extraction_status": "unchanged",
+      "character_count": 7713,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -11436,14 +11466,14 @@
       "path": "src/content/docs/code/overview.mdx",
       "role": "docs-prose",
       "route": "/code/overview/",
-      "source_sha256": "425249be66f242822e06abe955e67f2e87096ba0ca6a5156c6dcb77da6a0f5e5",
+      "source_sha256": "b57c9ed07d00e88bdce8124d85db1a4359216ba580e0fe621298b1b71ccc4f92",
       "title": "Code overview"
     },
     "src/content/docs/code/ssh-feature-support.mdx": {
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 943,
+          "character_count": 956,
           "heading": "",
           "line_end": 13,
           "line_start": 7
@@ -11463,8 +11493,8 @@
           "line_start": 36
         }
       ],
-      "character_count": 4364,
-      "extraction_status": "unchanged",
+      "character_count": 4377,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -11485,7 +11515,7 @@
       "path": "src/content/docs/code/ssh-feature-support.mdx",
       "role": "docs-prose",
       "route": "/code/ssh-feature-support/",
-      "source_sha256": "6f53390fd33368d52ad8cc178d30f7f5c3a17140da06a1f04c787cf8be77f8f3",
+      "source_sha256": "ef8333e37e719379e5371d74112bae10ac2853f53103e8e1659678661e4fdd90",
       "title": "Feature support over SSH"
     },
     "src/content/docs/enterprise/enterprise-features/analytics-api.mdx": {
@@ -11589,15 +11619,15 @@
           "line_start": 306
         },
         {
-          "anchor": "related-resources",
-          "character_count": 522,
-          "heading": "Related resources",
+          "anchor": "related-pages",
+          "character_count": 514,
+          "heading": "Related pages",
           "line_end": 315,
           "line_start": 310
         }
       ],
-      "character_count": 15717,
-      "extraction_status": "unchanged",
+      "character_count": 15709,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -11680,15 +11710,15 @@
           "text": "What time range can I query?"
         },
         {
-          "anchor": "related-resources",
+          "anchor": "related-pages",
           "line_start": 310,
-          "text": "Related resources"
+          "text": "Related pages"
         }
       ],
       "path": "src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
       "role": "docs-prose",
       "route": "/enterprise/enterprise-features/analytics-api/",
-      "source_sha256": "9fd7dfc0a1184ee35bd53d6bb1a4fe7dbac01adbdf0845fc7981fec8f9deb015",
+      "source_sha256": "7299fe5bb03e379f5a318a9728dc9053a402d1163ea208781ca141e2636f4caf",
       "title": "Enterprise Analytics API"
     },
     "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx": {
@@ -11990,7 +12020,7 @@
         }
       ],
       "character_count": 7529,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -12261,7 +12291,7 @@
         }
       ],
       "character_count": 19222,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -12688,7 +12718,7 @@
         }
       ],
       "character_count": 25994,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -13125,7 +13155,7 @@
         }
       ],
       "character_count": 12261,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -13730,7 +13760,7 @@
         }
       ],
       "character_count": 9858,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -14054,7 +14084,7 @@
         }
       ],
       "character_count": 8402,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -14304,7 +14334,7 @@
         }
       ],
       "character_count": 13031,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -14525,7 +14555,7 @@
         }
       ],
       "character_count": 5310,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -14784,7 +14814,7 @@
         }
       ],
       "character_count": 6497,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -15285,7 +15315,7 @@
         }
       ],
       "character_count": 12954,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -15489,7 +15519,7 @@
         }
       ],
       "character_count": 6130,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -17040,6 +17070,6 @@
   },
   "schema_version": 1,
   "source_repositories": {
-    "docs": "a5083bf6ff7744846c7fcf7507179ce009fbf7de"
+    "docs": "25fe683d5d618839699c4d03a2cb68fc7af4b041"
   }
 }

@@ -1,6 +1,139 @@
 {
-  "claims": [],
-  "page_sha256": "ff157ceca7e54975bdb3f9a382e474ba5c33da7e721ace78bf53ba065ba8ed64",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:959962e0d8c53e5f6b5d3983c5861a5d105bc4e2a8ad46c7b5dfd8c044167b28",
+      "claim_id": "sha256:90dc529b69160d3ff86c7d890303301434c8fa2e3d4dbbd66c27b2291be3fcce",
+      "entity": "editor-selection-context",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "includes-path-lines-content",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp inserts the file path, line numbers, and content into your prompt automatically.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/agent-context/selection-as-context.mdx",
+        "content_sha256": "709aca785b4b0fee4a3ab0f96580515c66454e4b14cc1d2dfdc67debd497754c",
+        "heading": "Selection as Context",
+        "heading_anchor": "selection-as-context",
+        "line_end": 8,
+        "line_start": 8,
+        "path": "src/content/docs/agents/local-agents/agent-context/selection-as-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/selection-as-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:090e162f6054dcddea9225604cfa9c0daaeb7ebca5efdf3e810acb44455d6760",
+      "claim_id": "sha256:849448ece78325e2d3e9781d86e1335f16cd49e40a96bc4c7a5921dc13304754",
+      "entity": "diff-context",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "includes-path-and-changed-lines",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Attaching a diff will automatically insert the relevant file path and changed lines into your prompt.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/agent-context/selection-as-context.mdx",
+        "content_sha256": "709aca785b4b0fee4a3ab0f96580515c66454e4b14cc1d2dfdc67debd497754c",
+        "heading": "Attaching selections from Warp\u2019s Code Review panel",
+        "heading_anchor": "attaching-selections-from-warps-code-review-panel",
+        "line_end": 35,
+        "line_start": 35,
+        "path": "src/content/docs/agents/local-agents/agent-context/selection-as-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/selection-as-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:85d595b28dafc4f2b8c850eb3299fcbdebad1e60e73ded0258d945dcf4cc418c",
+      "claim_id": "sha256:a92815ac91a870cae311fcc826886898fc16e5479271090b7dba2740cebc4ae3",
+      "entity": "editor-selection-context",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supports-third-party-cli-agents",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can select code, files, or snippets and feed them directly to a running third-party CLI agent session",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/agent-context/selection-as-context.mdx",
+        "content_sha256": "709aca785b4b0fee4a3ab0f96580515c66454e4b14cc1d2dfdc67debd497754c",
+        "heading": "Attaching code to a third-party agent session",
+        "heading_anchor": "attaching-code-to-a-third-party-agent-session",
+        "line_end": 45,
+        "line_start": 45,
+        "path": "src/content/docs/agents/local-agents/agent-context/selection-as-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/selection-as-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "709aca785b4b0fee4a3ab0f96580515c66454e4b14cc1d2dfdc67debd497754c",
   "path": "src/content/docs/agents/local-agents/agent-context/selection-as-context.mdx",
   "schema_version": 1
 }

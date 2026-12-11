@@ -26,7 +26,7 @@
       "quote": "**Shell commands, file edits, file reads, MCP tool calls** - `agent_decides`.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "How permissions work",
         "heading_anchor": "how-permissions-work",
         "line_end": 17,
@@ -74,7 +74,7 @@
       "quote": "For file edits, `agent_decides` still prompts every time",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "How permissions work",
         "heading_anchor": "how-permissions-work",
         "line_end": 17,
@@ -119,7 +119,7 @@
       "quote": "Matching commands require approval even when `execute_commands` is `always_allow`.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "How permissions work",
         "heading_anchor": "how-permissions-work",
         "line_end": 19,
@@ -162,7 +162,7 @@
       "quote": "Auto-approve is scoped to a single conversation",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "Auto-approve",
         "heading_anchor": "auto-approve",
         "line_end": 35,
@@ -207,7 +207,7 @@
       "quote": "new conversations start with it off.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "Auto-approve",
         "heading_anchor": "auto-approve",
         "line_end": 35,
@@ -250,7 +250,7 @@
       "quote": "including commands that match your own command denylist.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "Auto-approve",
         "heading_anchor": "auto-approve",
         "line_end": 38,
@@ -293,7 +293,7 @@
       "quote": "always require approval and are never bypassed, regardless of this setting.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "Auto-approve",
         "heading_anchor": "auto-approve",
         "line_end": 48,
@@ -336,7 +336,7 @@
       "quote": "auto_approve_bypasses_command_denylist = false",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "Auto-approve",
         "heading_anchor": "auto-approve",
         "line_end": 45,
@@ -379,7 +379,7 @@
       "quote": "the CLI always runs with the profile under the reserved `default` key:",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "Execution profiles",
         "heading_anchor": "execution-profiles",
         "line_end": 52,
@@ -422,7 +422,7 @@
       "quote": "They never sync to the cloud",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "Execution profiles",
         "heading_anchor": "execution-profiles",
         "line_end": 69,
@@ -465,7 +465,7 @@
       "quote": "they are separate from the Agent Profiles you configure in the Warp app.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "Execution profiles",
         "heading_anchor": "execution-profiles",
         "line_end": 69,
@@ -508,7 +508,7 @@
       "quote": "The CLI picks up saved changes automatically.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "Execution profiles",
         "heading_anchor": "execution-profiles",
         "line_end": 67,
@@ -551,7 +551,7 @@
       "quote": "Setting `command_denylist` replaces the built-in default denylist",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "Execution profiles",
         "heading_anchor": "execution-profiles",
         "line_end": 64,
@@ -594,7 +594,7 @@
       "quote": "Omitting the field keeps the defaults.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "Execution profiles",
         "heading_anchor": "execution-profiles",
         "line_end": 64,
@@ -637,7 +637,7 @@
       "quote": "`always_ask`, `ask_except_in_auto_approve`, or `never`.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "Profile fields",
         "heading_anchor": "profile-fields",
         "line_end": 86,
@@ -684,11 +684,11 @@
       "quote": "the CLI keeps the last valid configuration while it's running",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "Profile fields",
         "heading_anchor": "profile-fields",
-        "line_end": 95,
-        "line_start": 95,
+        "line_end": 94,
+        "line_start": 94,
         "path": "src/content/docs/agents/cli/permissions-and-profiles.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/cli/permissions-and-profiles/",
@@ -727,11 +727,11 @@
       "quote": "falls back to the built-in default profile on the next launch",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "Profile fields",
         "heading_anchor": "profile-fields",
-        "line_end": 95,
-        "line_start": 95,
+        "line_end": 94,
+        "line_start": 94,
         "path": "src/content/docs/agents/cli/permissions-and-profiles.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/cli/permissions-and-profiles/",
@@ -770,11 +770,11 @@
       "quote": "The profile collection is validated as a whole.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/permissions-and-profiles.mdx",
-        "content_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+        "content_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
         "heading": "Profile fields",
         "heading_anchor": "profile-fields",
-        "line_end": 95,
-        "line_start": 95,
+        "line_end": 94,
+        "line_start": 94,
         "path": "src/content/docs/agents/cli/permissions-and-profiles.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/cli/permissions-and-profiles/",
@@ -788,7 +788,7 @@
       }
     }
   ],
-  "page_sha256": "7f133f13f70ce536cb923792918e969f0ce6628339dd4da7975ae0e85055e1b8",
+  "page_sha256": "56d401663d2655723f013116c0f201a84b8e37a53989243f44fb9391a9419115",
   "path": "src/content/docs/agents/cli/permissions-and-profiles.mdx",
   "schema_version": 1
 }

@@ -32,11 +32,11 @@
       "quote": "The file tree also works over SSH on macOS and Linux when Warp's [SSH extension](/terminal/warpify/ssh/#installing-the-ssh-extension) is installed on the remote host.",
       "source": {
         "canonical_identity": "path:src/content/docs/code/code-editor/file-tree.mdx",
-        "content_sha256": "cbdc1df210485770816f6415b116fd830d1c2fa0b00905f6e08d016cfc594335",
+        "content_sha256": "ac8498025cc056aa455a4e2f880a527280848f5404478239495e6e2c1738ffea",
         "heading": "",
         "heading_anchor": "",
-        "line_end": 15,
-        "line_start": 15,
+        "line_end": 17,
+        "line_start": 17,
         "path": "src/content/docs/code/code-editor/file-tree.mdx",
         "repository": "warpdotdev/docs",
         "route": "/code/code-editor/file-tree/",
@@ -48,9 +48,93 @@
         "normalized": true,
         "type": "boolean"
       }
+    },
+    {
+      "claim_content_fingerprint": "sha256:079324eba90a72b6660c18e43862abcf1c995294eddce31f6b837231266bbfcd",
+      "claim_id": "sha256:23b04ff5855354e0968d710b712ce0ed10e28183b9ca9f3baf13a8e64dfc82b4",
+      "entity": "file-tree",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-git-repository",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The file tree is available in any directory",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/code-editor/file-tree.mdx",
+        "content_sha256": "ac8498025cc056aa455a4e2f880a527280848f5404478239495e6e2c1738ffea",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/code/code-editor/file-tree.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/code-editor/file-tree/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:07d583443e3bd7778dea4e7aecf024ec7bda27cfb13d8e5c7a4ae5def7dd8218",
+      "claim_id": "sha256:10660feea9b67087b4c97da0c2bfc763837b0c82f50be1a20ad4cb083e0869ec",
+      "entity": "file-tree",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "updates-with-file-changes",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "it automatically reflects your project structure as files are added, removed, or changed.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/code-editor/file-tree.mdx",
+        "content_sha256": "ac8498025cc056aa455a4e2f880a527280848f5404478239495e6e2c1738ffea",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/code/code-editor/file-tree.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/code-editor/file-tree/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
     }
   ],
-  "page_sha256": "cbdc1df210485770816f6415b116fd830d1c2fa0b00905f6e08d016cfc594335",
+  "page_sha256": "ac8498025cc056aa455a4e2f880a527280848f5404478239495e6e2c1738ffea",
   "path": "src/content/docs/code/code-editor/file-tree.mdx",
   "schema_version": 1
 }

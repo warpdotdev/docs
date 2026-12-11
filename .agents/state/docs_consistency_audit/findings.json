@@ -652,6 +652,7 @@
       "audit_run_id": "01a25bf6-591c-72cc-8087-bd634fba3e58",
       "authority_reason": "The guide's own executable example and the public static command definition independently agree on the hyphenated spelling.",
       "canonical_source": "app/src/search/slash_command_menu/static_commands/commands.rs",
+      "carried_forward_due_to_incomplete_run": true,
       "category": "slash-command",
       "claims": [
         {
@@ -746,7 +747,7 @@
       "finding_id": "sha256:83299ac4cb3fd5fd5d611fd9839cb32d16f4baeb5ac83f3868f39b521c5c0297",
       "first_seen_run": "01a25bf6-591c-72cc-8087-bd634fba3e58",
       "last_seen_run": "01a25bf6-591c-72cc-8087-bd634fba3e58",
-      "lifecycle": "new",
+      "lifecycle": "existing",
       "predicate": "defined",
       "qualifier_status": "complete",
       "rationale": "The guide tells readers to run verbatim commands and correctly shows /open-project-rules in its code block, then describes /open project rules as the command that opens the editor. The transcript-only note does not make the contradictory executable instruction historical-only. Public command registration uses the hyphenated name on the GUI repository surface, which matches this guide's workflow.",
@@ -1273,10 +1274,348 @@
       "topic": "product-behavior",
       "verdict": "contradiction"
     },
+    "sha256:c450821b56a073447e30386b4d4258fd9aacc11e8f92a346f2bd25a2cb5b53d9": {
+      "audit_run_id": "01a26643-0fee-79a8-91f2-33f9ac420fa1",
+      "authority_reason": "The overview and dedicated SSH matrix explicitly scope native diff availability and fallback by extension installation, unlike the broad local-only statement.",
+      "canonical_source": {
+        "path": "src/content/docs/code/overview.mdx",
+        "repository": "warpdotdev/docs"
+      },
+      "category": "product-behavior",
+      "claims": [
+        {
+          "claim_content_fingerprint": "sha256:913123e72f7b2297a0153b8a432a6e1dda3bf2cb734890e61c737b2238e2609a",
+          "claim_id": "sha256:efbe83168e6746b8d90a753f96557cb3ff683d95baa8bca6b453025bee6401fd",
+          "entity": "native-code-diffs",
+          "extraction_confidence": "high",
+          "polarity": "affirmative",
+          "predicate": "available-over-ssh",
+          "qualifiers": {
+            "actors": [],
+            "architectures": [],
+            "environments": [
+              "ssh"
+            ],
+            "exceptions": [],
+            "install_methods": [],
+            "legacy": false,
+            "operating_systems": [],
+            "plans": [],
+            "release_statuses": [],
+            "shells": [],
+            "time_scope": null,
+            "versions": []
+          },
+          "quote": "The agent can make changes on remote or Docker repositories, but falls back to using terminal commands (i.e. `sed`, `grep` ) to make the changes.",
+          "source": {
+            "canonical_identity": "path:src/content/docs/agents/local-agents/code-diffs.mdx",
+            "content_sha256": "578747c87d212fdbc1dafae7e3f64ec28661ec5c812bbac582b18dd00e0ea4cf",
+            "heading": "Reviewing code diffs",
+            "heading_anchor": "reviewing-code-diffs",
+            "line_end": 23,
+            "line_start": 23,
+            "path": "src/content/docs/agents/local-agents/code-diffs.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/agents/local-agents/code-diffs/",
+            "visibility": "public"
+          },
+          "source_class": "docs-prose",
+          "topic": "product-behavior",
+          "value": {
+            "normalized": false,
+            "raw": false,
+            "type": "boolean"
+          }
+        },
+        {
+          "claim_content_fingerprint": "sha256:5d1f1bc5fba80877d745a5e354874542fe368d9be5f7eb7939ef753ea9c578ba",
+          "claim_id": "sha256:b2fd30be532b5fe1f1b64d63a401c540f5235fe5b5567ff3583911b1d4398b30",
+          "entity": "native-code-diffs",
+          "extraction_confidence": "high",
+          "polarity": "affirmative",
+          "predicate": "available-over-ssh",
+          "qualifiers": {
+            "actors": [],
+            "architectures": [],
+            "environments": [
+              "ssh"
+            ],
+            "exceptions": [],
+            "install_methods": [
+              "ssh-extension"
+            ],
+            "legacy": false,
+            "operating_systems": [
+              "linux",
+              "macos"
+            ],
+            "plans": [],
+            "release_statuses": [],
+            "shells": [],
+            "time_scope": null,
+            "versions": []
+          },
+          "quote": "With the [SSH extension](/terminal/warpify/ssh/#installing-the-ssh-extension) installed on a remote macOS or Linux host, the coding agent applies edits using Warp's native diff tool over SSH.",
+          "source": {
+            "canonical_identity": "path:src/content/docs/code/overview.mdx",
+            "content_sha256": "b57c9ed07d00e88bdce8124d85db1a4359216ba580e0fe621298b1b71ccc4f92",
+            "heading": "How it works",
+            "heading_anchor": "how-it-works",
+            "line_end": 39,
+            "line_start": 39,
+            "path": "src/content/docs/code/overview.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/code/overview/",
+            "visibility": "public"
+          },
+          "source_class": "docs-prose",
+          "topic": "product-behavior",
+          "value": {
+            "normalized": true,
+            "raw": true,
+            "type": "boolean"
+          }
+        }
+      ],
+      "confidence": "high",
+      "context_complete": true,
+      "entity": "native-code-diffs",
+      "finding_content_fingerprint": "sha256:dc6e42691f2ca81add41bbe38a83ce57955ad96975125af425eb7c2b9a28b424",
+      "finding_id": "sha256:c450821b56a073447e30386b4d4258fd9aacc11e8f92a346f2bd25a2cb5b53d9",
+      "first_seen_run": "01a26643-0fee-79a8-91f2-33f9ac420fa1",
+      "last_seen_run": "01a26643-0fee-79a8-91f2-33f9ac420fa1",
+      "lifecycle": "new",
+      "predicate": "available-over-ssh",
+      "qualifier_status": "complete",
+      "rationale": "The code-diffs page says the coding agent only works locally and remote repositories fall back to terminal commands without an SSH-extension exception. The code overview explicitly describes native diffs on remote macOS and Linux hosts with the extension, limiting terminal fallback to hosts without it. The dedicated SSH support matrix corroborates that distinction.",
+      "rationale_class": "missing-ssh-extension-exception",
+      "reopened": false,
+      "requires_human_review": true,
+      "scope_quotes": [
+        {
+          "quote": "The agent can make changes on remote or Docker repositories, but falls back to using terminal commands (i.e. `sed`, `grep` ) to make the changes.",
+          "source": {
+            "canonical_identity": "path:src/content/docs/agents/local-agents/code-diffs.mdx",
+            "content_sha256": "578747c87d212fdbc1dafae7e3f64ec28661ec5c812bbac582b18dd00e0ea4cf",
+            "heading": "Reviewing code diffs",
+            "heading_anchor": "reviewing-code-diffs",
+            "line_end": 23,
+            "line_start": 23,
+            "path": "src/content/docs/agents/local-agents/code-diffs.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/agents/local-agents/code-diffs/",
+            "visibility": "public"
+          }
+        },
+        {
+          "quote": "With the [SSH extension](/terminal/warpify/ssh/#installing-the-ssh-extension) installed on a remote macOS or Linux host, the coding agent applies edits using Warp's native diff tool over SSH.",
+          "source": {
+            "canonical_identity": "path:src/content/docs/code/overview.mdx",
+            "content_sha256": "b57c9ed07d00e88bdce8124d85db1a4359216ba580e0fe621298b1b71ccc4f92",
+            "heading": "How it works",
+            "heading_anchor": "how-it-works",
+            "line_end": 39,
+            "line_start": 39,
+            "path": "src/content/docs/code/overview.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/code/overview/",
+            "visibility": "public"
+          }
+        },
+        {
+          "quote": "* **Native code diffs** \u2014 The Agent applies edits as inline [code diffs](/agents/local-agents/code-diffs/) you can review and approve, instead of using `sed` or other shell commands.",
+          "source": {
+            "content_sha256": "ef8333e37e719379e5371d74112bae10ac2853f53103e8e1659678661e4fdd90",
+            "heading": "Features that work over SSH",
+            "heading_anchor": "features-that-work-over-ssh",
+            "line_end": 33,
+            "line_start": 33,
+            "path": "src/content/docs/code/ssh-feature-support.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/code/ssh-feature-support/",
+            "visibility": "public"
+          }
+        }
+      ],
+      "severity": "medium",
+      "source_commit": "25fe683d5d618839699c4d03a2cb68fc7af4b041",
+      "status": "active",
+      "suggested_resolution": "Qualify the local-only and remote-fallback wording with the documented SSH-extension exception and link to the SSH feature-support reference; preserve Docker and unsupported-host limitations.",
+      "suggested_resolution_class": "qualify-remote-fallback",
+      "title": "Code-diffs page omits native SSH diffs supported with the extension",
+      "topic": "product-behavior",
+      "verdict": "stale"
+    },
+    "sha256:c530fc882bb5afff1ef19d6ddfa8378c1c65fd7f91d36270ec3d57966339f672": {
+      "audit_run_id": "01a26643-0fee-79a8-91f2-33f9ac420fa1",
+      "authority_reason": "The Codex feature page owns setup, but public client code retains both native and plugin instructions. An owner must confirm the supported release scope before reconciling the two public descriptions.",
+      "canonical_source": "human-review",
+      "category": "product-behavior",
+      "claims": [
+        {
+          "claim_content_fingerprint": "sha256:f7ce5413be7782587ce5c48a5bb1466fcd4aeafd89df7acc822fc8277f2727cc",
+          "claim_id": "sha256:a9b76d0283f8e725e2a8b6b2e6d2a7308529d6a383d08b7370bcc8c83b93746a",
+          "entity": "codex-notifications",
+          "extraction_confidence": 1.0,
+          "polarity": "affirmative",
+          "predicate": "setup-mechanism",
+          "qualifiers": {
+            "actors": [],
+            "architectures": [],
+            "environments": [],
+            "exceptions": [],
+            "install_methods": [],
+            "legacy": false,
+            "operating_systems": [],
+            "plans": [],
+            "release_statuses": [],
+            "shells": [],
+            "time_scope": null,
+            "versions": []
+          },
+          "quote": "This is powered by the Warp plugin for Codex, published from the [warpdotdev/codex-warp](https://github.com/warpdotdev/codex-warp) plugin marketplace.",
+          "source": {
+            "canonical_identity": "path:src/content/docs/agents/cli-agents/codex.mdx",
+            "content_sha256": "c67f3e2d4f543c43a8a764d33eb336eecc7a283b25a12f89188e89b85b13a66c",
+            "heading": "Setting up notifications",
+            "heading_anchor": "setting-up-notifications",
+            "line_end": 23,
+            "line_start": 23,
+            "path": "src/content/docs/agents/cli-agents/codex.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/agents/cli-agents/codex/",
+            "visibility": "public"
+          },
+          "source_class": "canonical-doc",
+          "topic": "product-behavior",
+          "value": {
+            "normalized": [
+              "warp-plugin"
+            ],
+            "raw": [
+              "warp-plugin"
+            ],
+            "type": "enum"
+          }
+        },
+        {
+          "claim_content_fingerprint": "sha256:e594500493b6ba9337a7c3838ef6b6dda435fcc6e1299edf75196744f1046022",
+          "claim_id": "sha256:d116fe60aa600ad7e20245633d63042eeb6f8eaac8114220643b7bc164c584fc",
+          "entity": "codex-notifications",
+          "extraction_confidence": 1.0,
+          "polarity": "affirmative",
+          "predicate": "setup-mechanism",
+          "qualifiers": {
+            "actors": [],
+            "architectures": [],
+            "environments": [],
+            "exceptions": [],
+            "install_methods": [],
+            "legacy": false,
+            "operating_systems": [],
+            "plans": [],
+            "release_statuses": [],
+            "shells": [],
+            "time_scope": null,
+            "versions": []
+          },
+          "quote": "Codex uses a native config change.",
+          "source": {
+            "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
+            "content_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
+            "heading": "Feature support",
+            "heading_anchor": "feature-support",
+            "line_end": 78,
+            "line_start": 78,
+            "path": "src/content/docs/agents/cli-agents/overview.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/agents/cli-agents/overview/",
+            "visibility": "public"
+          },
+          "source_class": "canonical-doc",
+          "topic": "product-behavior",
+          "value": {
+            "normalized": [
+              "native-config-change"
+            ],
+            "raw": [
+              "native-config-change"
+            ],
+            "type": "enum"
+          }
+        }
+      ],
+      "confidence": "high",
+      "context_complete": true,
+      "entity": "codex-notifications",
+      "finding_content_fingerprint": "sha256:b593c7ac3bb08ed551d1303781a9072260acd862f1f77337269cbd4733f6c8c1",
+      "finding_id": "sha256:c530fc882bb5afff1ef19d6ddfa8378c1c65fd7f91d36270ec3d57966339f672",
+      "first_seen_run": "01a26643-0fee-79a8-91f2-33f9ac420fa1",
+      "last_seen_run": "01a26643-0fee-79a8-91f2-33f9ac420fa1",
+      "lifecycle": "new",
+      "predicate": "setup-mechanism",
+      "qualifier_status": "complete",
+      "rationale": "The overview says Codex uses a native config change, while the Codex page unconditionally requires the Warp plugin and supplies plugin-install commands. Neither public section qualifies the distinction by version or rollout. The public implementation retains both paths behind a feature choice, so it cannot establish one universal shipped setup.",
+      "rationale_class": "notification-setup-conflict",
+      "reopened": false,
+      "requires_human_review": true,
+      "scope_quotes": [
+        {
+          "quote": "This is powered by the Warp plugin for Codex, published from the [warpdotdev/codex-warp](https://github.com/warpdotdev/codex-warp) plugin marketplace.",
+          "source": {
+            "canonical_identity": "path:src/content/docs/agents/cli-agents/codex.mdx",
+            "content_sha256": "c67f3e2d4f543c43a8a764d33eb336eecc7a283b25a12f89188e89b85b13a66c",
+            "heading": "Setting up notifications",
+            "heading_anchor": "setting-up-notifications",
+            "line_end": 23,
+            "line_start": 23,
+            "path": "src/content/docs/agents/cli-agents/codex.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/agents/cli-agents/codex/",
+            "visibility": "public"
+          }
+        },
+        {
+          "quote": "Codex uses a native config change.",
+          "source": {
+            "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
+            "content_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
+            "heading": "Feature support",
+            "heading_anchor": "feature-support",
+            "line_end": 78,
+            "line_start": 78,
+            "path": "src/content/docs/agents/cli-agents/overview.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/agents/cli-agents/overview/",
+            "visibility": "public"
+          }
+        },
+        {
+          "quote": "fn install_instructions(&self) -> &'static PluginInstructions {\n        if FeatureFlag::CodexPlugin.is_enabled() {\n            &PLUGIN_INSTALL_INSTRUCTIONS\n        } else {\n            &NATIVE_INSTALL_INSTRUCTIONS\n        }\n    }",
+          "source": {
+            "content_sha256": "c3a675dc19d8ff581f3d477507a44985f7d1ab03f8f8fdfb559970dc881e4aa9",
+            "line_end": 209,
+            "line_start": 203,
+            "path": "app/src/terminal/cli_agent_sessions/plugin_manager/codex.rs",
+            "repository": "warpdotdev/warp",
+            "visibility": "public"
+          }
+        }
+      ],
+      "severity": "medium",
+      "source_commit": "25fe683d5d618839699c4d03a2cb68fc7af4b041",
+      "status": "active",
+      "suggested_resolution": "Confirm the released Codex notification path, then align the overview with the owning setup page or document any real version-specific exception.",
+      "suggested_resolution_class": "reconcile-public-setup-scope",
+      "title": "Codex notification setup disagrees between overview and agent page",
+      "topic": "product-behavior",
+      "verdict": "contradiction"
+    },
     "sha256:db01cc4d2475faeae60b33604e5795a969863b34226f41c7e1e8c0255d12c206": {
       "audit_run_id": "01a25bf6-591c-72cc-8087-bd634fba3e58",
       "authority_reason": "The public setting declaration owns the literal built-in default for this exact exported TOML path; live-release behavior was not checked.",
       "canonical_source": "app/src/settings/ai.rs",
+      "carried_forward_due_to_incomplete_run": true,
       "category": "settings-default",
       "claims": [
         {
@@ -1371,7 +1710,7 @@
       "finding_id": "sha256:db01cc4d2475faeae60b33604e5795a969863b34226f41c7e1e8c0255d12c206",
       "first_seen_run": "01a25bf6-591c-72cc-8087-bd634fba3e58",
       "last_seen_run": "01a25bf6-591c-72cc-8087-bd634fba3e58",
-      "lifecycle": "new",
+      "lifecycle": "existing",
       "predicate": "default-value",
       "qualifier_status": "complete",
       "rationale": "The settings reference says omitted settings use built-in defaults and lists ai_auto_detection_enabled as true. The public declaration for the exact TOML path sets false for all platforms and surfaces with no field-level feature gate; its getter only adds the global AI-enabled condition. No adjacent reference text scopes the true value to another version or migrated account. This establishes source/reference drift, not the default in a verified deployed release.",

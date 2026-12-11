@@ -25,7 +25,7 @@
       "source": {
         "canonical_identity": "route:/agents/cli/oz-cli/quickstart",
         "canonical_route": "/agents/cli/oz-cli/quickstart",
-        "content_sha256": "6f42e5f9a1105ad86559f5ba86ce4bb1d71f657d6df0c1629291b5c629ac0dab",
+        "content_sha256": "33652b6f15032841bda4a42242baf206328c6cd37f372c50e062a96c9d8b4c35",
         "heading": "2. Authenticate",
         "heading_anchor": "2-authenticate",
         "line_end": 43,
@@ -67,7 +67,7 @@
       "source": {
         "canonical_identity": "route:/agents/cli/oz-cli/quickstart",
         "canonical_route": "/agents/cli/oz-cli/quickstart",
-        "content_sha256": "6f42e5f9a1105ad86559f5ba86ce4bb1d71f657d6df0c1629291b5c629ac0dab",
+        "content_sha256": "33652b6f15032841bda4a42242baf206328c6cd37f372c50e062a96c9d8b4c35",
         "heading": "3. Run an agent",
         "heading_anchor": "3-run-an-agent",
         "line_end": 63,
@@ -111,7 +111,7 @@
       "source": {
         "canonical_identity": "route:/agents/cli/oz-cli/quickstart",
         "canonical_route": "/agents/cli/oz-cli/quickstart",
-        "content_sha256": "6f42e5f9a1105ad86559f5ba86ce4bb1d71f657d6df0c1629291b5c629ac0dab",
+        "content_sha256": "33652b6f15032841bda4a42242baf206328c6cd37f372c50e062a96c9d8b4c35",
         "heading": "3. Run an agent",
         "heading_anchor": "3-run-an-agent",
         "line_end": 67,
@@ -153,7 +153,7 @@
       "source": {
         "canonical_identity": "route:/agents/cli/oz-cli/quickstart",
         "canonical_route": "/agents/cli/oz-cli/quickstart",
-        "content_sha256": "6f42e5f9a1105ad86559f5ba86ce4bb1d71f657d6df0c1629291b5c629ac0dab",
+        "content_sha256": "33652b6f15032841bda4a42242baf206328c6cd37f372c50e062a96c9d8b4c35",
         "heading": "3. Run an agent",
         "heading_anchor": "3-run-an-agent",
         "line_end": 63,
@@ -195,7 +195,7 @@
       "source": {
         "canonical_identity": "route:/agents/cli/oz-cli/quickstart",
         "canonical_route": "/agents/cli/oz-cli/quickstart",
-        "content_sha256": "6f42e5f9a1105ad86559f5ba86ce4bb1d71f657d6df0c1629291b5c629ac0dab",
+        "content_sha256": "33652b6f15032841bda4a42242baf206328c6cd37f372c50e062a96c9d8b4c35",
         "heading": "3. Run an agent",
         "heading_anchor": "3-run-an-agent",
         "line_end": 68,
@@ -213,7 +213,7 @@
       }
     }
   ],
-  "page_sha256": "6f42e5f9a1105ad86559f5ba86ce4bb1d71f657d6df0c1629291b5c629ac0dab",
+  "page_sha256": "33652b6f15032841bda4a42242baf206328c6cd37f372c50e062a96c9d8b4c35",
   "path": "src/content/docs/agents/cli/oz-cli/quickstart.mdx",
   "schema_version": 1
 }

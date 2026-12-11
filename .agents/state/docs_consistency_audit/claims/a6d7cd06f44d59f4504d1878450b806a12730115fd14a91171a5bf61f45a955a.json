@@ -3,7 +3,7 @@
     {
       "category": "product-behavior",
       "claim_content_fingerprint": "sha256:367b1bce851dcba05a8f1a2eb4e1608a579860756a578169d64974134005d7de",
-      "claim_id": "sha256:bfe1dc906e449c5d52cdf78ddd5d427642b201e124f4ea5e982b2daa6675ad7f",
+      "claim_id": "sha256:7aa7358ed43c38383ebcf13625b4c8a225939a50ead1477d329c5b8d5ab5cb9f",
       "entity": "warp-agent",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -24,9 +24,8 @@
       },
       "quote": "running commands in a real terminal and using the output to decide what to do next.",
       "source": {
-        "canonical_identity": "route:/agents",
-        "canonical_route": "/agents",
-        "content_sha256": "de8aec00dea2025cf97f6810ecf92eda962af5ddc521cc4f0fa316bf49c21cfd",
+        "canonical_identity": "path:src/content/docs/agents/index.mdx",
+        "content_sha256": "b70d78f14ba67dfc55278980dc23d597e92cc6b477ddaa9f7ed2d911d47746cf",
         "heading": "",
         "heading_anchor": "",
         "line_end": 10,
@@ -46,7 +45,7 @@
     {
       "category": "product-behavior",
       "claim_content_fingerprint": "sha256:2670ad658c29b9ca4467cf0281d706b05cdad7d44bcf82e1e6eb49b3ab19d734",
-      "claim_id": "sha256:5a6c47cbb464edc95f45605abc0c23256e4741767893ef8884dd0aecedf216c8",
+      "claim_id": "sha256:0e3c4c47ca44fd0f35d5a6e6289a423b9556a113ac81230a6795f7a6ad99a3e3",
       "entity": "warp-agent",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -67,9 +66,8 @@
       },
       "quote": "drives interactive programs like REPLs, database shells, and full-screen apps.",
       "source": {
-        "canonical_identity": "route:/agents",
-        "canonical_route": "/agents",
-        "content_sha256": "de8aec00dea2025cf97f6810ecf92eda962af5ddc521cc4f0fa316bf49c21cfd",
+        "canonical_identity": "path:src/content/docs/agents/index.mdx",
+        "content_sha256": "b70d78f14ba67dfc55278980dc23d597e92cc6b477ddaa9f7ed2d911d47746cf",
         "heading": "What makes the Warp Agent different",
         "heading_anchor": "what-makes-the-warp-agent-different",
         "line_end": 28,
@@ -89,7 +87,7 @@
     {
       "category": "product-behavior",
       "claim_content_fingerprint": "sha256:ef95d9b2c354d06cfd1473614a12b855fa9b7584eef9475d74cd765ace167cb2",
-      "claim_id": "sha256:3bb9255f34a3566f3a6e5ea539e8eae334918290f7e6eb0ff5ae377ddfb9e2ef",
+      "claim_id": "sha256:16241b187f6e96a70313fdc2c103ae7d5597a275babf23fc6b23f623152aa698",
       "entity": "warp-client",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -110,9 +108,8 @@
       },
       "quote": "Warp's client is open source under [AGPL v3]",
       "source": {
-        "canonical_identity": "route:/agents",
-        "canonical_route": "/agents",
-        "content_sha256": "de8aec00dea2025cf97f6810ecf92eda962af5ddc521cc4f0fa316bf49c21cfd",
+        "canonical_identity": "path:src/content/docs/agents/index.mdx",
+        "content_sha256": "b70d78f14ba67dfc55278980dc23d597e92cc6b477ddaa9f7ed2d911d47746cf",
         "heading": "Open source",
         "heading_anchor": "open-source",
         "line_end": 97,
@@ -134,7 +131,7 @@
     {
       "category": "product-behavior",
       "claim_content_fingerprint": "sha256:dc7e487ab8bafd048966eaca01ef298fa9ee29f28d1cd5795d98bc53da0cedf4",
-      "claim_id": "sha256:3dfda7c05be50ab14837ac288b2e3a5800f02d4bc528782e1d5bc64905d86f17",
+      "claim_id": "sha256:b2792ed43fd78977dd071ea6e4d9b4c772a095210e47d1c677b418b0bf5b2379",
       "entity": "warp-agent",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -155,9 +152,8 @@
       },
       "quote": "You reach the same agent three ways.",
       "source": {
-        "canonical_identity": "route:/agents",
-        "canonical_route": "/agents",
-        "content_sha256": "de8aec00dea2025cf97f6810ecf92eda962af5ddc521cc4f0fa316bf49c21cfd",
+        "canonical_identity": "path:src/content/docs/agents/index.mdx",
+        "content_sha256": "b70d78f14ba67dfc55278980dc23d597e92cc6b477ddaa9f7ed2d911d47746cf",
         "heading": "Where to use the Warp Agent",
         "heading_anchor": "where-to-use-the-warp-agent",
         "line_end": 18,
@@ -181,7 +177,7 @@
     {
       "category": "permissions",
       "claim_content_fingerprint": "sha256:a858e5de310bb0e08bd7e87f88b12f4c42e8796d70757e1e3d1a263d1faa3816",
-      "claim_id": "sha256:5e194865edeed638347e0c31e442c99ceaada66c3c68544395ff65a0ee1c05d7",
+      "claim_id": "sha256:26e5d7fa2017b610bf7670a8f4a0d5557a5f2ff742a84b9a37f4cfe85d9be971",
       "entity": "warp-agent-actions",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -202,9 +198,8 @@
       },
       "quote": "Set how much it does on its own with [Agent Profiles and permissions]",
       "source": {
-        "canonical_identity": "route:/agents",
-        "canonical_route": "/agents",
-        "content_sha256": "de8aec00dea2025cf97f6810ecf92eda962af5ddc521cc4f0fa316bf49c21cfd",
+        "canonical_identity": "path:src/content/docs/agents/index.mdx",
+        "content_sha256": "b70d78f14ba67dfc55278980dc23d597e92cc6b477ddaa9f7ed2d911d47746cf",
         "heading": "What makes the Warp Agent different",
         "heading_anchor": "what-makes-the-warp-agent-different",
         "line_end": 31,
@@ -224,7 +219,7 @@
     {
       "category": "product-behavior",
       "claim_content_fingerprint": "sha256:95447d159c257ba544fa2203393d526710d4e1db7f01e2870c71666bf61acd84",
-      "claim_id": "sha256:f4629a9198997ae218c37394d37324642e630213d1389faa62d856f2f56863bb",
+      "claim_id": "sha256:55a1482ca1bc21bfb5b6b733d6e1ec84c6bded8fa6745c14997d161d1fb476d8",
       "entity": "agent-context",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -245,9 +240,8 @@
       },
       "quote": "[Rules](/agents/capabilities/rules/), [Skills](/agents/capabilities/skills/), [MCP servers](/agents/capabilities/mcp/), and [Codebase Context](/agents/capabilities/codebase-context/) apply the same way in the app, the CLI, and the cloud.",
       "source": {
-        "canonical_identity": "route:/agents",
-        "canonical_route": "/agents",
-        "content_sha256": "de8aec00dea2025cf97f6810ecf92eda962af5ddc521cc4f0fa316bf49c21cfd",
+        "canonical_identity": "path:src/content/docs/agents/index.mdx",
+        "content_sha256": "b70d78f14ba67dfc55278980dc23d597e92cc6b477ddaa9f7ed2d911d47746cf",
         "heading": "What makes the Warp Agent different",
         "heading_anchor": "what-makes-the-warp-agent-different",
         "line_end": 29,
@@ -267,7 +261,7 @@
     {
       "category": "product-behavior",
       "claim_content_fingerprint": "sha256:53479d746282938859f09d02cee09eb159528551160c190444ee030eba220a3f",
-      "claim_id": "sha256:c9b1d44581e7bb4b973757fc51065a22c6e6de517525d2ffd50cda3ac0a0b820",
+      "claim_id": "sha256:357062beea2eda677341a7cba114956d6af60998f4dd197df318645b5782c087",
       "entity": "cloud-agent",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -290,9 +284,8 @@
       },
       "quote": "without keeping a session open.",
       "source": {
-        "canonical_identity": "route:/agents",
-        "canonical_route": "/agents",
-        "content_sha256": "de8aec00dea2025cf97f6810ecf92eda962af5ddc521cc4f0fa316bf49c21cfd",
+        "canonical_identity": "path:src/content/docs/agents/index.mdx",
+        "content_sha256": "b70d78f14ba67dfc55278980dc23d597e92cc6b477ddaa9f7ed2d911d47746cf",
         "heading": "Where to use the Warp Agent",
         "heading_anchor": "where-to-use-the-warp-agent",
         "line_end": 22,
@@ -311,7 +304,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:4fd563dcbd6d6889613fdc222e55cf7dafdb94c4b13d324490d538d363769fea",
-      "claim_id": "sha256:5338ac31334428d97978624cd572b5c6edc36f17c85ce457473333d44832c980",
+      "claim_id": "sha256:5bf4326c3170edf1b1f0d421df9af9728d4ea899b8eef0ca05fbccc76251461a",
       "entity": "warp-analytics",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -332,9 +325,8 @@
       },
       "quote": "Turning off analytics doesn't turn off conversation storage.",
       "source": {
-        "canonical_identity": "route:/agents",
-        "canonical_route": "/agents",
-        "content_sha256": "de8aec00dea2025cf97f6810ecf92eda962af5ddc521cc4f0fa316bf49c21cfd",
+        "canonical_identity": "path:src/content/docs/agents/index.mdx",
+        "content_sha256": "b70d78f14ba67dfc55278980dc23d597e92cc6b477ddaa9f7ed2d911d47746cf",
         "heading": "Privacy and security",
         "heading_anchor": "privacy-and-security",
         "line_end": 77,
@@ -353,7 +345,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:3be8b79cbd944484502c81876892654eb27b4a70bd5c8d7bfac6014cd23d0c75",
-      "claim_id": "sha256:04357b95d3befdfc3b745721c1c6b6f9a87538f643f0756da7dad6cd051dfcf9",
+      "claim_id": "sha256:830b8b497b6c519e0eb1fcb457eafee791b7680fdc5be39cd82696280a1bf59b",
       "entity": "warp-ai-features",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -374,9 +366,8 @@
       },
       "quote": "You can disable Warp's AI features entirely",
       "source": {
-        "canonical_identity": "route:/agents",
-        "canonical_route": "/agents",
-        "content_sha256": "de8aec00dea2025cf97f6810ecf92eda962af5ddc521cc4f0fa316bf49c21cfd",
+        "canonical_identity": "path:src/content/docs/agents/index.mdx",
+        "content_sha256": "b70d78f14ba67dfc55278980dc23d597e92cc6b477ddaa9f7ed2d911d47746cf",
         "heading": "Privacy and security",
         "heading_anchor": "privacy-and-security",
         "line_end": 79,
@@ -395,7 +386,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:120db8006d45c3edee0de199ed48cbe3c0f606d0a8c5bf1ed80784c412aac7d0",
-      "claim_id": "sha256:9cb49552e7a4b5b01495d91580ecb98736c5dc5f5acf59fe77b0574adc324c5b",
+      "claim_id": "sha256:02b39e54e583714f4f3ea7cda0607f3ba14522bb099206101067529cb78fd4fc",
       "entity": "warp",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -416,9 +407,8 @@
       },
       "quote": "Warp has obtained a [SOC 2 Type 2 attestation](https://www.warp.dev/legal/security).",
       "source": {
-        "canonical_identity": "route:/agents",
-        "canonical_route": "/agents",
-        "content_sha256": "de8aec00dea2025cf97f6810ecf92eda962af5ddc521cc4f0fa316bf49c21cfd",
+        "canonical_identity": "path:src/content/docs/agents/index.mdx",
+        "content_sha256": "b70d78f14ba67dfc55278980dc23d597e92cc6b477ddaa9f7ed2d911d47746cf",
         "heading": "Privacy and security",
         "heading_anchor": "privacy-and-security",
         "line_end": 73,
@@ -436,7 +426,7 @@
       }
     }
   ],
-  "page_sha256": "de8aec00dea2025cf97f6810ecf92eda962af5ddc521cc4f0fa316bf49c21cfd",
+  "page_sha256": "b70d78f14ba67dfc55278980dc23d597e92cc6b477ddaa9f7ed2d911d47746cf",
   "path": "src/content/docs/agents/index.mdx",
   "schema_version": 1
 }

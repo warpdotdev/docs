@@ -1,6 +1,227 @@
 {
-  "claims": [],
-  "page_sha256": "296401fd581dec8d3532f0b29c3f2a19326108c57a70ed70cbcbc38beaa7e345",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:1200d0a3496bd79dc64ece1d477fb85b0571f60c86db129eff4e3aba3d3a4fb3",
+      "claim_id": "sha256:105a5c9d30746acac9791d59c5afaf7a63f68b7f53b164fb72c13b7eb385e8b1",
+      "entity": "at-context-search",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "root-scope",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "the search in the @-context menu is always relative to the root of the Git repository, even when you're working in a subdirectory.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/agent-context/using-to-add-context.mdx",
+        "content_sha256": "e9567d192d39c2f8b3590a1980004e7ff0c69ee7a6b31a12b47ef72ee21f7257",
+        "heading": "How the @ context menu works",
+        "heading_anchor": "how-the-context-menu-works",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/agents/local-agents/agent-context/using-to-add-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/using-to-add-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "git-repository-root",
+        "raw": "git-repository-root",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b649d3e9390f0952d435fc1c34d8c31d0643c649e9cae95ce6b8b37ac8f8a899",
+      "claim_id": "sha256:e7e4191a8bf985ccc41c855bcdff12644388d27c35a3129a63da42f464e58c92",
+      "entity": "at-context-search",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-indexing",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "no codebase indexing (via [Codebase Context](/agents/capabilities/codebase-context/)) is required",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/agent-context/using-to-add-context.mdx",
+        "content_sha256": "e9567d192d39c2f8b3590a1980004e7ff0c69ee7a6b31a12b47ef72ee21f7257",
+        "heading": "How the @ context menu works",
+        "heading_anchor": "how-the-context-menu-works",
+        "line_end": 26,
+        "line_start": 26,
+        "path": "src/content/docs/agents/local-agents/agent-context/using-to-add-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/using-to-add-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:aac281543986c9665510c4d0929139cc7926bf87215b258665172a3cc07ee8ba",
+      "claim_id": "sha256:38f18479d15b11b0de1f1a29716333964336aaeae6c4812f9db2a3bd655c4d08",
+      "entity": "at-context-search",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "respects-gitignore",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The search also respects `.gitignore` rules and will exclude ignored files from the results.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/agent-context/using-to-add-context.mdx",
+        "content_sha256": "e9567d192d39c2f8b3590a1980004e7ff0c69ee7a6b31a12b47ef72ee21f7257",
+        "heading": "How the @ context menu works",
+        "heading_anchor": "how-the-context-menu-works",
+        "line_end": 26,
+        "line_start": 26,
+        "path": "src/content/docs/agents/local-agents/agent-context/using-to-add-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/using-to-add-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:25f5d3a32b59a4351a7b63e67fd5f905a90ef7db73964ff8da997f0b3ebe1040",
+      "claim_id": "sha256:eb357cf2b2f5ca0989d332535f2047189674c12113fc14d975484626feee80dd",
+      "entity": "at-context-search",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supports-live-blocks",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can also reference live blocks, not just those that have already completed execution.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/agent-context/using-to-add-context.mdx",
+        "content_sha256": "e9567d192d39c2f8b3590a1980004e7ff0c69ee7a6b31a12b47ef72ee21f7257",
+        "heading": "Referencing blocks from other sessions",
+        "heading_anchor": "referencing-blocks-from-other-sessions",
+        "line_end": 64,
+        "line_start": 64,
+        "path": "src/content/docs/agents/local-agents/agent-context/using-to-add-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/using-to-add-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:12f9deb373c6f3585c29204621087c0ddef0d13205b2bc811286eda9ef9c85ec",
+      "claim_id": "sha256:f7dbb334cb69d05ad887356cec0bb981fc8f24c0d188dede608a7aed5bd6b791",
+      "entity": "at-context-search",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supports-code-symbols",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The @ menu can also be used to fuzzy-search for code symbols in your codebase.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/agent-context/using-to-add-context.mdx",
+        "content_sha256": "e9567d192d39c2f8b3590a1980004e7ff0c69ee7a6b31a12b47ef72ee21f7257",
+        "heading": "Referencing code symbols",
+        "heading_anchor": "referencing-code-symbols",
+        "line_end": 40,
+        "line_start": 40,
+        "path": "src/content/docs/agents/local-agents/agent-context/using-to-add-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/using-to-add-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "e9567d192d39c2f8b3590a1980004e7ff0c69ee7a6b31a12b47ef72ee21f7257",
   "path": "src/content/docs/agents/local-agents/agent-context/using-to-add-context.mdx",
   "schema_version": 1
 }

@@ -1,6 +1,133 @@
 {
-  "claims": [],
-  "page_sha256": "d1ce3d9338e8f4ac2ae9c9844b5d1c6339818c60696f59bb524d9854ca9d72b4",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:99332a6c51fe2f9470b94ad6465c958bbcfd0ff1897bbc14d8837c56dcc4da1b",
+      "claim_id": "sha256:f591d2b9b39acd2bcf2f7c3fb2592111da87cdf8cfa7de2f77ee5941144dc1d8",
+      "entity": "generate",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-online",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": true,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Currently, you need to be online to use this feature.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/generate.mdx",
+        "content_sha256": "3af74feb734ce62f6096e507ba614bcc77e2cbac6a719638b91144d359c54eed",
+        "heading": "Generate (Legacy)",
+        "heading_anchor": "generate-legacy",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/agents/local-agents/generate.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/generate/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:af307ca72ad24e0f75df438d720bd1082a9c613a2b4757e188437e5d271314ef",
+      "claim_id": "sha256:74cb344865bb88f438d0f62f75ecf9bac5ef1d4a239a72b1af87c709bffe4ed7",
+      "entity": "generate",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "opt-in",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": true,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "is completely opt-in.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/generate.mdx",
+        "content_sha256": "3af74feb734ce62f6096e507ba614bcc77e2cbac6a719638b91144d359c54eed",
+        "heading": "Generate (Legacy)",
+        "heading_anchor": "generate-legacy",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/agents/local-agents/generate.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/generate/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b74a11d0ca99c66dc09025fc117173d1b723dc830804023a0f5e6302f75e9c97",
+      "claim_id": "sha256:bb8dcbf412dbddf53cd638a5c90d03f7e2142137ae004f28182a97df915d4c90",
+      "entity": "generate-interactive-cli",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "replaced-by-full-terminal-use",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": true,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Our legacy Generate feature which works in interactive CLIs has been replaced by",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/generate.mdx",
+        "content_sha256": "3af74feb734ce62f6096e507ba614bcc77e2cbac6a719638b91144d359c54eed",
+        "heading": "\\[Legacy] Generate text and contextual suggestions in interactive CLIs",
+        "heading_anchor": "legacy-generate-text-and-contextual-suggestions-in-interactive-clis",
+        "line_end": 44,
+        "line_start": 44,
+        "path": "src/content/docs/agents/local-agents/generate.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/generate/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "3af74feb734ce62f6096e507ba614bcc77e2cbac6a719638b91144d359c54eed",
   "path": "src/content/docs/agents/local-agents/generate.mdx",
   "schema_version": 1
 }
