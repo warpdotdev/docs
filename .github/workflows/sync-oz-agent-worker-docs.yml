@@ -168,7 +168,7 @@ jobs:
           4. Run `.agents/skills/sync_worker_docs/scripts/extract_worker_surfaces.py diff` across `base_commit..source_commit` (or `source_ref`) with `--enforce-forward` when `base_ref_override` is empty (no-op cleanly if `status == "noop_stale"`; fail on divergent histories), and inspect the git diff and in-repo `docs/`.
           5. Update only the affected pages under `src/content/docs/factories/self-hosting/` and update `.agents/skills/sync_worker_docs/references/last_synced_commit.json`.
           6. If no user-facing documentation changes are needed, report a no-op result and do not push or open/update a PR.
-          7. Run `python3 .agents/skills/style_lint/style_lint.py --changed` and `npm run build` before committing and pushing.
+          7. Commit the changes locally on `automation/sync-oz-agent-worker-docs`, then run `python3 .agents/skills/style_lint/style_lint.py --changed` (confirming all edited `.mdx` pages are scanned with 0 issues) and `npm run build` before pushing; amend and re-run if any check fails.
           8. Push `automation/sync-oz-agent-worker-docs` and open or update the single PR against `warpdotdev/docs` `main` (draft when `create_draft_pr` is `true`), applying the `factory:docs-factory` label.
           """
 

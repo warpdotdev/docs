@@ -95,15 +95,18 @@ Follow `AGENTS.md` and `.agents/references/compliance-claims-policy.md` for ever
    - Keep `reference.mdx` consistent with Go struct tags, defaults, validation constraints, and `mergeConfig` precedence.
    - Update `.agents/skills/sync_worker_docs/references/last_synced_commit.json` with the new `commit`, `ref`, and UTC `updated_at` timestamp.
 
-8. **Validate before committing and pushing.**
-   Run both checks from the root of `warpdotdev/docs` and fix any errors:
+8. **Commit locally and validate before pushing.**
+   `style_lint.py --changed` inspects committed diffs against `origin/main` (`origin/main...HEAD`), so commit the updated pages and `last_synced_commit.json` locally on `automation/sync-oz-agent-worker-docs` first, then run both checks from the root of `warpdotdev/docs`:
    ```bash
+   git add src/content/docs/factories/self-hosting/ .agents/skills/sync_worker_docs/references/last_synced_commit.json
+   git commit -m "docs: sync self-hosted worker docs with oz-agent-worker <ref>"
    python3 .agents/skills/style_lint/style_lint.py --changed
    npm run build
    ```
+   Confirm `style_lint.py --changed` scans every edited `.mdx` page with `0` issues. If either check fails, fix the issue, `git commit --amend --no-edit`, and re-run both checks until clean.
 
-9. **Commit, push, and open or update the PR.**
-   - Commit the validated changes on `automation/sync-oz-agent-worker-docs` and push to `origin/automation/sync-oz-agent-worker-docs`.
+9. **Push and open or update the PR.**
+   - Push the validated commit on `automation/sync-oz-agent-worker-docs` to `origin/automation/sync-oz-agent-worker-docs`.
    - **If `PR_NUMBER` was found in step 1:** update the existing PR title and body so they reflect the full synced commit range and all changed surfaces across the open PR.
    - **If no open PR existed:** create a PR against `main` (`--draft` when `create_draft_pr` is `true`) with label `factory:docs-factory`.
    - Include in the PR body: the synced `oz-agent-worker` commit range and release ref, a concise summary of changed surfaces and updated pages, and the exact validation commands and results.
