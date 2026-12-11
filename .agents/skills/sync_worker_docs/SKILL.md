@@ -65,17 +65,22 @@ Follow `AGENTS.md` and `.agents/references/compliance-claims-policy.md` for ever
    - **Automated (`repository_dispatch`) runs:** ALWAYS read `BASE_COMMIT` from `commit` in `.agents/skills/sync_worker_docs/references/last_synced_commit.json` on the prepared standing branch. Treat `dispatch_base_commit` from the dispatch payload as informational trigger metadata only — never let it override the recorded checkpoint, so a failed or superseded earlier release is included in the next sync range.
    - **Manual (`workflow_dispatch`) runs:** use `base_ref_override` when explicitly provided; otherwise read `commit` from `.agents/skills/sync_worker_docs/references/last_synced_commit.json`.
    - `SOURCE_COMMIT`: resolve `source_commit` (when provided) or `source_ref` (default `main`) to a full SHA with `git -C "$WORKER_DIR" rev-parse`.
-   - If `BASE_COMMIT == SOURCE_COMMIT`, stop and report a no-op result without pushing or opening/updating a PR.
+   - **Stale-source / out-of-order guard (automated runs without `base_ref_override`):**
+     - If `SOURCE_COMMIT == BASE_COMMIT` or `git -C "$WORKER_DIR" merge-base --is-ancestor "$SOURCE_COMMIT" "$BASE_COMMIT"` succeeds, the target release is already incorporated; stop and report a no-op result without editing docs, regressing `last_synced_commit.json`, or pushing.
+     - If `BASE_COMMIT` is not an ancestor of `SOURCE_COMMIT` (divergent histories), stop and report an error instead of advancing the checkpoint.
 
 4. **Run the deterministic surface extractor.**
+   Pass `--enforce-forward` on automated runs (and manual runs without `base_ref_override`); omit `--enforce-forward` only when an explicit manual `base_ref_override` is supplied:
    ```bash
    python3 .agents/skills/sync_worker_docs/scripts/extract_worker_surfaces.py diff \
      --repo "$WORKER_DIR" \
      --base "$BASE_COMMIT" \
      --head "$SOURCE_COMMIT" \
+     --enforce-forward \
      --output /tmp/worker_surface_diff.json
    ```
-   If the extractor exits with code `2`, stop and report the parser failure rather than proceeding silently.
+   - If the extractor reports `"status": "noop_stale"`, stop and report a no-op result without modifying docs or pushing.
+   - If the extractor exits with code `2`, stop and report the parser or divergent-history failure rather than proceeding silently.
 
 5. **Review both the surface diff and the full relevant git diff.**
    - Inspect `/tmp/worker_surface_diff.json` for every added, removed, or changed CLI flag, YAML key, environment variable, and Helm value.

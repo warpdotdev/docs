@@ -480,6 +480,95 @@ class TestSyncWorkflowInvariants(unittest.TestCase):
         # Historical review_request_removed only: does NOT request anyone
         self.assertEqual(run_scenario("bob", "", "", "alice"), [])
 
+    def test_enforce_forward_handles_stale_equal_divergent_and_manual_override(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            repo = Path(tmpdir) / "worker"
+            repo.mkdir()
+
+            def git(*args: str) -> str:
+                proc = subprocess.run(
+                    ["git", "-C", str(repo), "--no-pager", *args],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                )
+                return proc.stdout.strip()
+
+            def commit_state(message: str, main_go: str) -> str:
+                (repo / "main.go").write_text(main_go, encoding="utf-8")
+                (repo / "internal" / "config").mkdir(parents=True, exist_ok=True)
+                (repo / "internal" / "config" / "config.go").write_text(SAMPLE_CONFIG_GO, encoding="utf-8")
+                (repo / "charts" / "oz-agent-worker").mkdir(parents=True, exist_ok=True)
+                (repo / "charts" / "oz-agent-worker" / "values.yaml").write_text(SAMPLE_VALUES_YAML, encoding="utf-8")
+                git("add", ".")
+                git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", message)
+                return git("rev-parse", "HEAD")
+
+            git("init", "-b", "main")
+            sha_v1 = commit_state("v1", SAMPLE_MAIN_GO)
+            sha_v2 = commit_state(
+                "v2",
+                SAMPLE_MAIN_GO.replace(
+                    'CollectTaskLogs *bool    `help:"Collect logs" env:"OZ_COLLECT_TASK_LOGS"`',
+                    'CollectTaskLogs *bool    `help:"Collect logs" env:"OZ_COLLECT_TASK_LOGS"`\n\tExtraFlag string `help:"Extra"`',
+                ),
+            )
+
+            # Create a divergent branch off v1
+            git("checkout", "-b", "side", sha_v1)
+            sha_divergent = commit_state(
+                "side",
+                SAMPLE_MAIN_GO.replace(
+                    'CollectTaskLogs *bool    `help:"Collect logs" env:"OZ_COLLECT_TASK_LOGS"`',
+                    'CollectTaskLogs *bool    `help:"Collect logs" env:"OZ_COLLECT_TASK_LOGS"`\n\tSideFlag string `help:"Side"`',
+                ),
+            )
+
+            def run_diff(base: str, head: str, enforce_forward: bool) -> subprocess.CompletedProcess[str]:
+                cmd = [sys.executable, str(_SCRIPT), "diff", "--repo", str(repo), "--base", base, "--head", head]
+                if enforce_forward:
+                    cmd.append("--enforce-forward")
+                return subprocess.run(cmd, capture_output=True, text=True, check=False)
+
+            # 1. Forward automated run (v1 -> v2) succeeds and detects --extra-flag
+            fwd = run_diff(sha_v1, sha_v2, enforce_forward=True)
+            self.assertEqual(fwd.returncode, 0, fwd.stderr)
+            fwd_data = json.loads(fwd.stdout)
+            self.assertEqual(fwd_data["status"], "ok")
+            self.assertEqual(fwd_data["relationship"], "forward")
+            self.assertIn("--extra-flag", fwd_data["surfaces"]["cli_flags"]["added"])
+
+            # 2. Out-of-order / stale release (checkpoint=v2, incoming source=v1) no-ops cleanly
+            stale = run_diff(sha_v2, sha_v1, enforce_forward=True)
+            self.assertEqual(stale.returncode, 0, stale.stderr)
+            stale_data = json.loads(stale.stdout)
+            self.assertEqual(stale_data["status"], "noop_stale")
+            self.assertEqual(stale_data["relationship"], "stale")
+            self.assertFalse(stale_data["has_changes"])
+            self.assertEqual(stale_data["changed_doc_relevant_files"], [])
+
+            # 3. Equal commit (checkpoint=v2, incoming source=v2) no-ops cleanly
+            eq = run_diff(sha_v2, sha_v2, enforce_forward=True)
+            self.assertEqual(eq.returncode, 0, eq.stderr)
+            eq_data = json.loads(eq.stdout)
+            self.assertEqual(eq_data["status"], "noop_stale")
+            self.assertEqual(eq_data["relationship"], "equal")
+            self.assertFalse(eq_data["has_changes"])
+
+            # 4. Divergent histories (checkpoint=v2, incoming source=side) fails with exit 2
+            div = run_diff(sha_v2, sha_divergent, enforce_forward=True)
+            self.assertEqual(div.returncode, 2, f"expected exit 2, got {div.returncode}: {div.stdout}")
+            self.assertIn("divergent", div.stderr.lower())
+
+            # 5. Intentional manual base_ref_override (without --enforce-forward) still diffs non-linear refs
+            manual = run_diff(sha_v2, sha_divergent, enforce_forward=False)
+            self.assertEqual(manual.returncode, 0, manual.stderr)
+            manual_data = json.loads(manual.stdout)
+            self.assertEqual(manual_data["status"], "ok")
+            self.assertEqual(manual_data["relationship"], "divergent")
+            self.assertIn("--side-flag", manual_data["surfaces"]["cli_flags"]["added"])
+            self.assertIn("--extra-flag", manual_data["surfaces"]["cli_flags"]["removed"])
+
 
 if __name__ == "__main__":
     unittest.main()

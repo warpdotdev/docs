@@ -165,7 +165,7 @@ jobs:
           1. Prepare the standing branch `automation/sync-oz-agent-worker-docs` first (check out and merge `origin/main` if an open PR exists, otherwise branch from `origin/main`) before reading the checkpoint or editing files.
           2. Clone `https://github.com/warpdotdev/oz-agent-worker.git` into a temporary directory outside the `docs` checkout.
           3. Resolve `base_commit` from `.agents/skills/sync_worker_docs/references/last_synced_commit.json` on the prepared standing branch for automated runs (treat `dispatch_base_commit` as metadata only); use `base_ref_override` only when explicitly provided by manual `workflow_dispatch`.
-          4. Run `.agents/skills/sync_worker_docs/scripts/extract_worker_surfaces.py diff` across `base_commit..source_commit` (or `source_ref`), and inspect the git diff and in-repo `docs/`.
+          4. Run `.agents/skills/sync_worker_docs/scripts/extract_worker_surfaces.py diff` across `base_commit..source_commit` (or `source_ref`) with `--enforce-forward` when `base_ref_override` is empty (no-op cleanly if `status == "noop_stale"`; fail on divergent histories), and inspect the git diff and in-repo `docs/`.
           5. Update only the affected pages under `src/content/docs/factories/self-hosting/` and update `.agents/skills/sync_worker_docs/references/last_synced_commit.json`.
           6. If no user-facing documentation changes are needed, report a no-op result and do not push or open/update a PR.
           7. Run `python3 .agents/skills/style_lint/style_lint.py --changed` and `npm run build` before committing and pushing.

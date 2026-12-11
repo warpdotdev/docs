@@ -475,9 +475,61 @@ def diff_surface_inventories(
     return diff
 
 
-def diff_surfaces(repo: Path, base_ref: str, head_ref: str) -> dict[str, Any]:
+def _is_ancestor(repo: Path, ancestor_sha: str, descendant_sha: str) -> bool:
+    proc = subprocess.run(
+        ["git", "-C", str(repo), "--no-pager", "merge-base", "--is-ancestor", ancestor_sha, descendant_sha],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode == 0:
+        return True
+    if proc.returncode == 1:
+        return False
+    raise SurfaceExtractionError(
+        f"git merge-base --is-ancestor failed (exit {proc.returncode}): {proc.stderr.strip()}"
+    )
+
+
+def classify_commit_relationship(repo: Path, base_sha: str, head_sha: str) -> str:
+    if base_sha == head_sha:
+        return "equal"
+    if _is_ancestor(repo, base_sha, head_sha):
+        return "forward"
+    if _is_ancestor(repo, head_sha, base_sha):
+        return "stale"
+    return "divergent"
+
+
+def _empty_surface_diff() -> dict[str, dict[str, Any]]:
+    return {
+        category: {"added": {}, "removed": {}, "changed": {}}
+        for category in SURFACE_CATEGORIES
+    }
+
+
+def diff_surfaces(
+    repo: Path, base_ref: str, head_ref: str, *, enforce_forward: bool = False
+) -> dict[str, Any]:
     base_sha = _run_git(repo, ["rev-parse", base_ref]).strip()
     head_sha = _run_git(repo, ["rev-parse", head_ref]).strip()
+    relationship = classify_commit_relationship(repo, base_sha, head_sha)
+
+    if enforce_forward:
+        if relationship in ("equal", "stale"):
+            return {
+                "base": base_sha,
+                "head": head_sha,
+                "relationship": relationship,
+                "status": "noop_stale",
+                "has_changes": False,
+                "surfaces": _empty_surface_diff(),
+                "changed_doc_relevant_files": [],
+            }
+        if relationship == "divergent":
+            raise SurfaceExtractionError(
+                f"Refusing automated sync across divergent histories: base {base_sha} and head {head_sha} share no ancestor-descendant relationship."
+            )
 
     base_inventory = extract_surfaces(repo, base_sha)
     head_inventory = extract_surfaces(repo, head_sha)
@@ -498,6 +550,8 @@ def diff_surfaces(repo: Path, base_ref: str, head_ref: str) -> dict[str, Any]:
     return {
         "base": base_sha,
         "head": head_sha,
+        "relationship": relationship,
+        "status": "ok",
         "has_changes": has_surface_diff or bool(doc_relevant),
         "surfaces": surface_diff,
         "changed_doc_relevant_files": doc_relevant,
@@ -527,6 +581,11 @@ def main(argv: list[str] | None = None) -> int:
     diff_parser.add_argument("--repo", required=True, help="Path to oz-agent-worker checkout.")
     diff_parser.add_argument("--base", required=True, help="Base git ref.")
     diff_parser.add_argument("--head", required=True, help="Head git ref.")
+    diff_parser.add_argument(
+        "--enforce-forward",
+        action="store_true",
+        help="No-op when head is equal to or an ancestor of base; fail with exit 2 on divergent histories.",
+    )
     diff_parser.add_argument("--output", default=None, help="Optional JSON output file path.")
 
     args = parser.parse_args(argv)
@@ -536,7 +595,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "extract":
             result = extract_surfaces(repo, args.ref)
         else:
-            result = diff_surfaces(repo, args.base, args.head)
+            result = diff_surfaces(
+                repo, args.base, args.head, enforce_forward=args.enforce_forward
+            )
         _write_output(result, args.output)
         return 0
     except SurfaceExtractionError as exc:
