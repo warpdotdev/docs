@@ -1,30 +1,11 @@
--- Docs site analytics → BigQuery → Metabase
--- Table: `warp-data-357114.prod.stg_website_events`
--- Pipeline: RudderStack (same as docs_404 / weekly-404-monitor)
--- Metabase: Native query → database "BigQuery prod" (id 2)
--- Live dashboard: https://warp.metabaseapp.com/dashboard/15808-docs-site-analytics
--- Card map + how to extend: docs-page-feedback.md
+-- Warehouse SQL for docs site analytics (RudderStack website-events path).
+-- Event contract + code pointers: docs-page-feedback.md
+-- One Metabase / BI question per SELECT (do not paste this file whole).
 --
--- Events (track unless noted):
---   docs_page_view       — HTML page views (also RS page() calls)
---   docs_page_feedback   — footer thumbs
---   docs_search          — Pagefind search queries
---   docs_agent_retrieve  — GET /retrieve (agents / MCP-style content)
---   docs_404             — broken URLs
---
--- GitBook Insights mapping:
---   Traffic → page_view + search + feedback
---   Agents & MCP → agent_retrieve
---   Broken links → docs_404
---   AI Assistant → Kapa product analytics (not this table)
---
--- IMPORTANT: Create one Metabase question per SELECT below. BigQuery / Metabase
--- will not treat this file as multi-card input if pasted whole.
+-- Events: docs_page_view, docs_page_feedback, docs_search,
+--         docs_agent_retrieve, docs_404
 
--- ---------------------------------------------------------------------------
--- 1) Page views by section (last 28 days) — Traffic
--- Card: Docs — page views by section (28d) | Bar | X=page_section Y=page_views
--- ---------------------------------------------------------------------------
+-- 1) Page views by section (28d)
 SELECT
   JSON_VALUE(event_properties, '$.page_section') AS page_section,
   COUNT(*) AS page_views,
@@ -36,10 +17,7 @@ WHERE event_type = 'track'
 GROUP BY 1
 ORDER BY page_views DESC;
 
--- ---------------------------------------------------------------------------
--- 2) Top pages by views (last 28 days)
--- Card: Docs — top pages by views (28d) | Table
--- ---------------------------------------------------------------------------
+-- 2) Top pages by views (28d)
 SELECT
   JSON_VALUE(event_properties, '$.page_path') AS page_path,
   COUNT(*) AS page_views,
@@ -52,10 +30,7 @@ GROUP BY 1
 ORDER BY page_views DESC
 LIMIT 200;
 
--- ---------------------------------------------------------------------------
--- 3) Feedback up/down by page (last 28 days)
--- Card: Docs — feedback votes by page (28d) | Table
--- ---------------------------------------------------------------------------
+-- 3) Feedback up/down by page (28d)
 SELECT
   JSON_VALUE(event_properties, '$.page_path') AS page_path,
   JSON_VALUE(event_properties, '$.vote') AS vote,
@@ -69,10 +44,7 @@ GROUP BY 1, 2
 ORDER BY votes DESC
 LIMIT 500;
 
--- ---------------------------------------------------------------------------
--- 4) Downvotes with comments
--- Card: Docs — downvote comments (28d) | Table | full width
--- ---------------------------------------------------------------------------
+-- 4) Down votes with comments (28d)
 SELECT
   event_date,
   JSON_VALUE(event_properties, '$.page_path') AS page_path,
@@ -88,11 +60,7 @@ WHERE event_type = 'track'
 ORDER BY event_timestamp DESC
 LIMIT 500;
 
--- ---------------------------------------------------------------------------
--- 5) Helpfulness rate vs page views (min feedback volume)
--- Card: Docs — helpful rate vs views (28d, min 5 votes) | Table
--- May be empty until enough pages have ≥5 votes.
--- ---------------------------------------------------------------------------
+-- 5) Helpful rate vs views (28d, min 5 feedback votes)
 WITH views AS (
   SELECT
     JSON_VALUE(event_properties, '$.page_path') AS page_path,
@@ -129,10 +97,7 @@ WHERE IFNULL(f.feedback_total, 0) >= 5
 ORDER BY downs DESC, page_views DESC
 LIMIT 200;
 
--- ---------------------------------------------------------------------------
--- 6) Top search queries (last 28 days)
--- Card: Docs — top searches (28d) | Table
--- ---------------------------------------------------------------------------
+-- 6) Top search queries (28d)
 SELECT
   JSON_VALUE(event_properties, '$.query') AS query,
   COUNT(*) AS searches,
@@ -146,11 +111,7 @@ GROUP BY 1
 ORDER BY searches DESC
 LIMIT 200;
 
--- ---------------------------------------------------------------------------
--- 7) Agent retrieve volume (Agents & MCP analogue)
--- Card: Docs — agent retrieve by UA class (28d)
--- Line: X=event_date Y=retrieves series=user_agent_class
--- ---------------------------------------------------------------------------
+-- 7) Agent retrieve volume by day / UA class (28d)
 SELECT
   event_date,
   JSON_VALUE(event_properties, '$.user_agent_class') AS user_agent_class,
@@ -167,11 +128,7 @@ WHERE event_type = 'track'
 GROUP BY 1, 2
 ORDER BY 1, 2;
 
--- ---------------------------------------------------------------------------
--- 8) Daily traffic overview (history spine)
--- Card: Docs — daily events by type (90d)
--- Line: X=event_date Y=events series/breakout=event_name
--- ---------------------------------------------------------------------------
+-- 8) Daily event counts (90d) — line: X=event_date Y=events series=event_name
 SELECT
   event_date,
   event_name,
@@ -190,10 +147,7 @@ WHERE event_type = 'track'
 GROUP BY 1, 2
 ORDER BY 1, 2;
 
--- ---------------------------------------------------------------------------
--- 9) Smoke test — any docs analytics in last 7 days
--- Card: Docs — smoke event counts (7d) | Bar | X=event_name Y=n
--- ---------------------------------------------------------------------------
+-- 9) Smoke — event counts last 7d
 SELECT
   event_name,
   COUNT(*) AS n
