@@ -24,7 +24,9 @@ Warp ships the `warp/core@^1` blueprint (`1.0.0`) with three shared workers:
 * researcher (`warp/core/researcher@^1`) - Answers specific informational questions without modifying files.
 * task worker (`warp/core/task-worker@^1`) - Owns a change in one persistent conversation through `triage`, `spec`, `implement`, `security-check`, and `review`.
 
-The blueprint routes bounded questions to `research` and change requests to `work`, which runs `triage`, `spec`, `implement`, `security-check`, and `review`. It includes three human gates: `scoping` for pre-work clarifications, `approval` for specification sign-off, and `handoff` for delivering pull requests for a human merge decision. Small, well-defined changes can skip `spec`; larger or ambiguous requests pause for decisions before implementation.
+The blueprint sends informational questions to `research` and change requests to `work`. Change requests move through triage, planning, implementation, security checks, and review. Small, well-defined changes can skip planning.
+
+Human checkpoints clarify the request, approve the specification, and review the resulting pull request before deciding whether to merge. Larger or ambiguous requests pause for decisions before implementation.
 
 ### Customizing `warp/core@^1`
 
@@ -51,7 +53,7 @@ Supported version constraints:
 * **Exact version** - Pin a canonical semantic version such as `1.0.0` (no leading `v`, no build metadata) to stay on one release until you change it.
 * **`latest`** - Resolves to the highest stable non-prerelease version across all major versions, including breaking major updates.
 
-Published production versions are immutable. Yanked versions are excluded from new resolution, including exact pins. Referencing the same hosted worker at two conflicting constraints in one factory definition fails validation.
+Once published, a production version cannot be changed. Updates are published as new versions. Withdrawn versions cannot be selected, even when you specify the exact version number. Referencing the same hosted worker at two conflicting constraints in one factory definition fails validation.
 
 ## Extending a shared blueprint
 
