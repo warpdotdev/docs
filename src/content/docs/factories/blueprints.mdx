@@ -21,7 +21,7 @@ For example, your issue-to-PR workflow can send a well-defined bug directly to i
 
 The blueprint lives in `factory.yaml`. Each stage names a worker from the factory's worker definitions. A stage named `planning` might use the `spec` worker; another stage might use that same worker for a different procedure.
 
-Instead of authoring every stage from scratch, you can extend a Warp-hosted [shared blueprint](/factories/shared-components/) (such as `warp/core@^1`) and customize it with parameters, worker replacements, and gate overrides.
+Instead of authoring every stage from scratch, you can extend a Warp-hosted [shared blueprint](/factories/shared-components/) (such as `warp/core@^1`) and customize it with parameters, worker replacements, and gate overrides. For Warp-managed definitions, you can [eject a shared blueprint or stage](/factories/shared-components/#ejecting-to-local-files) into independent local files at any point if you need changes beyond its supported overlays.
 
 ## Blueprints and worker definitions
 

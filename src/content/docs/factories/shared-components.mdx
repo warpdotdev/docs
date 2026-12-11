@@ -7,14 +7,14 @@ sidebar:
   label: "Shared components"
 ---
 
-Shared factory components are reusable blueprints and workers hosted by Warp and published in the [`warpdotdev/shared-factory-objects`](https://github.com/warpdotdev/shared-factory-objects) repository. Instead of authoring every stage and worker prompt from scratch, your factory extends a published component, adapts it with named parameters and overrides, and receives compatible updates automatically.
+Shared factory components are reusable blueprints and workers hosted by Warp and published in the [`warpdotdev/shared-factory-objects`](https://github.com/warpdotdev/shared-factory-objects) repository. Start from a published component, adapt it with named parameters and overlays, and receive compatible updates automatically. There is no lock-in: at any point, if you want full control or need a change that parameters and overlays cannot express, you can [eject](#ejecting-to-local-files) a Warp-managed component into independent local files that you own and edit freely.
 
 ## Key features
 
 * **Published workflows** - Start from Warp's maintained blueprints and workers rather than writing every stage prompt and transition by hand.
 * **Structured customization** - Tune stage and worker instructions through named parameters, replace individual workers, or override gates without copying the full definition.
 * **Versioned updates** - Track compatible releases automatically with semantic version ranges, or pin an exact version when you want manual control.
-* **Safe upgrade holds and eject** - Keep running on the last applied version if a new release conflicts with your customizations, or eject a Warp-managed component into local files for full editing control.
+* **Eject at any time with no lock-in** - Keep running on the last applied version if an update conflicts with your customizations, or [eject](#ejecting-to-local-files) a Warp-managed component into independent local files whenever you need changes beyond its supported parameters and overlays.
 
 ## The core workflow
 
@@ -55,7 +55,7 @@ Published production versions are immutable. Yanked versions are excluded from n
 
 ## Extending a shared blueprint
 
-You can extend a shared blueprint at the root `blueprint` key in `factory.yaml` or inside a stage (`blueprint.stages.<stage>.extends`), up to a maximum nesting depth of two `extends` steps below your factory. An extending blueprint or stage inherits the base graph and cannot override `worker`, `start`, or `stages` directly.
+You can extend a shared blueprint at the root `blueprint` key in `factory.yaml` or inside a stage (`blueprint.stages.<stage>.extends`), up to a maximum nesting depth of two `extends` steps below your factory. An extending blueprint or stage inherits the base graph and cannot override `worker`, `start`, or `stages` directly. If you need to restructure stages or transitions beyond what overlays support, [eject](#ejecting-to-local-files) the Warp-managed blueprint or stage into local files at any point.
 
 To embed `warp/core@^1` inside a stage and customize it with overlays, edit `factory.yaml`:
 
@@ -130,7 +130,7 @@ In the factory dashboard, the "Warp Factory update blocked" dialog shows the cur
 
 ### Ejecting to local files
 
-If you want to edit a shared component's full graph or prompt beyond its supported overlays, you can eject it into independent local files in the factory dashboard:
+You are never locked into a shared component. At any point, if you outgrow its parameters and overlays or need to restructure stages, transitions, or a base worker prompt, you can eject it into independent local files that you own and edit freely in the factory dashboard:
 
 * **Blueprint or hosted stage** - On the **Blueprint** page, open the blueprint or stage menu and click **Eject**, then confirm. Ejecting a blueprint detaches the blueprint and makes its stages local while leaving hosted workers connected. Ejecting a stage detaches only that stage.
 * **Worker** - On the **Workers** page, open the worker with the **Warp default** badge, click **Eject**, and confirm. Only that worker stops receiving updates.

@@ -244,7 +244,7 @@ Retain the other required `factory.yaml` fields when adding the fragment, then [
 
 #### Extending a shared blueprint
 
-A root `blueprint` or a nested stage (`blueprint.stages.<stage>`) can extend a Warp-hosted shared blueprint with `extends` (up to two `extends` steps below the factory). When `extends` is set, inline `worker`, `start`, and `stages` are disallowed; customize the imported workflow with overlay fields instead. See [Using shared factory components](/factories/shared-components/) for version constraints, `warp/core@^1`, updates, and ejecting.
+A root `blueprint` or a nested stage (`blueprint.stages.<stage>`) can extend a Warp-hosted shared blueprint with `extends` (up to two `extends` steps below the factory). When `extends` is set, inline `worker`, `start`, and `stages` are disallowed; customize the imported workflow with overlay fields instead, or [eject the Warp-managed blueprint or stage](/factories/shared-components/#ejecting-to-local-files) into local files at any point if you need to edit the full graph. See [Using shared factory components](/factories/shared-components/) for version constraints, `warp/core@^1`, updates, and ejecting.
 
 | Field | Description |
 | --- | --- |
