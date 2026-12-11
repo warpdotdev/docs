@@ -242,6 +242,20 @@ blueprint:
 
 Retain the other required `factory.yaml` fields when adding the fragment, then [validate the complete definition](#validate-a-definition). A parser pass checks structure and references, not whether the prose covers every outcome or the run has the required access.
 
+#### Extending a shared blueprint
+
+A root `blueprint` or a nested stage (`blueprint.stages.<stage>`) can extend a Warp-hosted shared blueprint with `extends` (up to two `extends` steps below the factory). When `extends` is set, inline `worker`, `start`, and `stages` are disallowed; customize the imported workflow with overlay fields instead. See [Using shared factory components](/factories/shared-components/) for version constraints, `warp/core@^1`, updates, and ejecting.
+
+| Field | Description |
+| --- | --- |
+| `extends` | Hosted blueprint reference in `warp/<name>@<constraint>` format (for example, `warp/core@^1`, `warp/core@~1.0`, `warp/core@1.0.0`, or `warp/core@latest`). |
+| `params` | Mapping of flat stage names to stage prompt parameters. Choices accept a string or `{ text: "..." }`; slots accept `{ text: "..." }` or `{ text: "" }`. |
+| `staffing` | Mapping of flat stage names (or `foreman` for the imported root scope) to local worker names or hosted worker references. |
+| `workers` | Mapping of hosted worker names (`warp/<roster>/<name>`, without `@<constraint>`) to local worker directory names that replace them across the extended blueprint. |
+| `gateOverrides` | Mapping of flat stage names to gate overrides: `null` to remove an existing gate, or `{ when, prompt, outputs }` to patch or add a gate. |
+
+Referencing the same hosted worker at conflicting version constraints in one definition fails validation. When a local worker in `workers` extends the hosted worker it replaces, its constraint must admit the version selected by the base blueprint.
+
 ### `alias`
 
 **Optional at apply time for existing factories; required when the
@@ -730,6 +744,8 @@ All frontmatter keys are optional.
 
 | Field | Description |
 | --- | --- |
+| `extends` | Hosted worker reference in `warp/<roster>/<name>@<constraint>` format (for example, `warp/core/task-worker@^1`). |
+| `params` | Named prompt parameter overrides for a worker that uses `extends`. Set choices as strings and text slots as `{ text: "..." }` (use `additional_instructions` to append without replacing defaults). |
 | `description` | What the worker does. |
 | [`workerRole`](#workerrole) or `agentType` | The worker's role. Set only one. |
 | `credentialStrategy` | Overrides the factory-level [`credentialStrategy`](#credentialstrategy). Omit it to keep the worker's current setting. |
@@ -739,7 +755,7 @@ All frontmatter keys are optional.
 | `runner`, `environmentId`, `secrets`, `mcpServers`, `workerHost`, `computerUseModel` | Override the corresponding [`workerDefaults`](#workerdefaults), subject to each field's inheritance rules. |
 | `idleTimeoutMinutes` | Keeps a completed session available for follow-up for 1 through 60 minutes. Omit it or use `null` to inherit. Without an inherited or run-level value, Warp uses 10 minutes, or 60 minutes for an orchestrated child run. |
 
-A worker's `harness` object is a sparse override of [`workerDefaults.harness`](#workerdefaultsharness). Set `auth` to `null` to clear inherited authentication. Worker-level `mcpServers` entries use the same transport keys as the factory-level [`mcpServers`](#mcpservers) map.
+A worker's `harness` object is a sparse override of [`workerDefaults.harness`](#workerdefaultsharness), or of the base worker's `harness` when using `extends` (merged field-by-field unless `type` changes). Set `auth` to `null` to clear inherited authentication. Worker-level `mcpServers` entries use the same transport keys as the factory-level [`mcpServers`](#mcpservers) map. When extending a hosted worker, put parameter overrides in frontmatter `params` rather than the Markdown body; see [Extending a shared worker](/factories/shared-components/#extending-a-shared-worker).
 
 <span id="agenttype" />
 

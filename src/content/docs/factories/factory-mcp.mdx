@@ -137,8 +137,10 @@ The onboarding tools from `list_teams` through `create_factory` require browser 
 | Tool | What it does |
 | --- | --- |
 | `list_factories` | Lists the factories you can access. |
+| `list_warp_shared_factory_objects` | Lists Warp-hosted [shared factory component](/factories/shared-components/) names and available versions, with optional `kind` and `name` filters. |
+| `get_warp_shared_factory_object_definition` | Returns the authored definition, structured prompt parameters, resolved version, and release notes for one Warp-hosted shared blueprint or worker. |
 | `get_factory_file_schema` | Returns the JSON Schema documents for factory definition files, as a catalog or one document at a time. |
-| `validate_factory_files` | Validates a complete factory definition tree without saving or applying it. |
+| `validate_factory_files` | Validates a complete factory definition tree without saving or applying it, checking Warp-hosted references against the newest versions their constraints admit. |
 | `list_teams` | Lists current memberships and first-time joinable team choices. |
 | `create_team` | Creates the authenticated user's first team with a confirmed name. |
 | `join_team` | Joins a team selected from the first-time discovery choices. |
@@ -159,6 +161,7 @@ The onboarding tools from `list_teams` through `create_factory` require browser 
 
 ## Related pages
 
+* [Using shared factory components](/factories/shared-components/) - Extend Warp-hosted blueprints and workers
 * [Factory definition as code](/factories/factory-as-code/) - Every file and key in a factory definition, the JSON Schema behind them, and how to validate a change
 * [Factory Workers](/factories/factory-agents/) - Understand the foreman and other factory workers
 * [How Warp Factories work](/factories/how-factories-work/) - The task lifecycle and the agents that move work through it
