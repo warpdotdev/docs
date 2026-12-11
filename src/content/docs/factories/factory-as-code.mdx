@@ -244,7 +244,7 @@ Retain the other required `factory.yaml` fields when adding the fragment, then [
 
 #### Extending a shared blueprint
 
-A root `blueprint` or a nested stage (`blueprint.stages.<stage>`) can extend a Warp-hosted shared blueprint with `extends` (up to two `extends` steps below the factory). When `extends` is set, inline `worker`, `start`, and `stages` are disallowed; customize the imported workflow with overlay fields instead, or [eject the Warp-managed blueprint or stage](/factories/shared-components/#ejecting-to-local-files) into local files at any point if you need to edit the full graph. See [Using shared factory components](/factories/shared-components/) for version constraints, `warp/core@^1`, updates, and ejecting.
+A root `blueprint` or a nested stage (`blueprint.stages.<stage>`) can extend a Warp-hosted shared blueprint with `extends` (up to two `extends` steps below the factory). When `extends` is set, inline `worker`, `start`, and `stages` are disallowed; customize the imported workflow with overlay fields instead.
 
 | Field | Description |
 | --- | --- |
@@ -255,6 +255,10 @@ A root `blueprint` or a nested stage (`blueprint.stages.<stage>`) can extend a W
 | `gateOverrides` | Nested mapping of flat stage names to gate names (`gateOverrides.<stage>.<gate>`). Set an existing gate to `null` to remove it, or pass `{ when, prompt, outputs }` to patch or add a gate. |
 
 Referencing the same hosted worker at conflicting version constraints in one definition fails validation. When a local worker in `workers` extends the hosted worker it replaces, its constraint must admit the version selected by the base blueprint.
+
+To edit the inherited stages and transitions directly, [eject the blueprint or stage](/factories/shared-components/#ejecting-to-local-files). Ejecting is available for Warp-managed factory definitions and stops Warp updates for that component.
+
+See [Using shared factory components](/factories/shared-components/) for examples, version constraints, and update behavior.
 
 ### `alias`
 
@@ -755,7 +759,11 @@ All frontmatter keys are optional.
 | `runner`, `environmentId`, `secrets`, `mcpServers`, `workerHost`, `computerUseModel` | Override the corresponding [`workerDefaults`](#workerdefaults), subject to each field's inheritance rules. |
 | `idleTimeoutMinutes` | Keeps a completed session available for follow-up for 1 through 60 minutes. Omit it or use `null` to inherit. Without an inherited or run-level value, Warp uses 10 minutes, or 60 minutes for an orchestrated child run. |
 
-A worker's `harness` object is a sparse override of [`workerDefaults.harness`](#workerdefaultsharness), or of the base worker's `harness` when using `extends` (merged field-by-field unless `type` changes). Set `auth` to `null` to clear inherited authentication. Worker-level `mcpServers` entries use the same transport keys as the factory-level [`mcpServers`](#mcpservers) map. When extending a hosted worker, put parameter overrides in frontmatter `params` rather than the Markdown body; see [Extending a shared worker](/factories/shared-components/#extending-a-shared-worker).
+A worker's `harness` overrides only the fields you specify, inheriting the rest from [`workerDefaults.harness`](#workerdefaultsharness) or, when using `extends`, the shared worker's `harness`. Changing `type` replaces the inherited harness configuration. Set `auth` to `null` to clear inherited authentication.
+
+Worker-level `mcpServers` entries use the same transport keys as the factory-level [`mcpServers`](#mcpservers) map.
+
+When extending a shared worker, set prompt parameters in the frontmatter's `params` field, not in the Markdown body. See [Extending a shared worker](/factories/shared-components/#extending-a-shared-worker).
 
 <span id="agenttype" />
 

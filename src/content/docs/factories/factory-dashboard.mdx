@@ -74,7 +74,9 @@ A blueprint graph describes the workflow; inspect the run conversation, PR diff,
 
 When a factory extends Warp-hosted [shared factory components](/factories/shared-components/), the **Blueprint** page shows the "Hosted Blueprint and worker updates" card with release notes for newly applied versions. If a new release conflicts with your local customizations, Warp keeps your factory on its last applied version and opens the "Warp Factory update blocked" dialog, where you can keep the current version or launch an automated repair run.
 
-For Warp-managed definitions, you can click **Eject** from the blueprint, hosted stage, or **Workers** header to copy the component into independent local files and stop automatic updates. Eject is not currently supported for externally managed GitHub, GitLab, or Azure DevOps factories.
+For full control, eject a shared blueprint, stage, or worker. If your factory definition is managed by Warp, click **Eject** in the blueprint or stage menu, or on the worker's detail page, then confirm. You can then edit that component directly, but it no longer receives Warp updates.
+
+Ejecting isn't currently supported for factory definitions managed in GitHub, GitLab, or Azure DevOps.
 
 <span id="manage-agents-and-automations" />
 
