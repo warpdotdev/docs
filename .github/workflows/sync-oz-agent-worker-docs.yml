@@ -67,13 +67,15 @@ jobs:
           if event_name == "repository_dispatch":
               raw_source_ref = (os.environ.get("DISPATCH_SOURCE_REF") or "main").strip()
               raw_source_commit = (os.environ.get("DISPATCH_SOURCE_COMMIT") or "").strip()
-              raw_base_ref = (os.environ.get("DISPATCH_BASE_COMMIT") or "").strip()
+              raw_dispatch_base_commit = (os.environ.get("DISPATCH_BASE_COMMIT") or "").strip()
+              raw_base_ref_override = ""
               raw_pr_authors = (os.environ.get("DISPATCH_PR_AUTHORS") or "").strip()
               raw_create_draft_pr = (os.environ.get("DISPATCH_CREATE_DRAFT_PR") or "true").strip()
           else:
               raw_source_ref = (os.environ.get("WORKFLOW_SOURCE_REF") or "main").strip()
               raw_source_commit = ""
-              raw_base_ref = (os.environ.get("WORKFLOW_BASE_REF") or "").strip()
+              raw_dispatch_base_commit = ""
+              raw_base_ref_override = (os.environ.get("WORKFLOW_BASE_REF") or "").strip()
               raw_pr_authors = ""
               raw_create_draft_pr = (os.environ.get("WORKFLOW_CREATE_DRAFT_PR") or "true").strip()
 
@@ -93,7 +95,8 @@ jobs:
 
           source_ref = validate_ref("source_ref", raw_source_ref, required=True)
           source_commit = validate_ref("source_commit", raw_source_commit, required=False)
-          base_ref = validate_ref("base_ref", raw_base_ref, required=False)
+          dispatch_base_commit = validate_ref("dispatch_base_commit", raw_dispatch_base_commit, required=False)
+          base_ref_override = validate_ref("base_ref_override", raw_base_ref_override, required=False)
 
           authors = []
           for token in raw_pr_authors.split(","):
@@ -119,7 +122,8 @@ jobs:
               "source": event_name,
               "source_ref": source_ref,
               "source_commit": source_commit,
-              "base_ref": base_ref,
+              "dispatch_base_commit": dispatch_base_commit,
+              "base_ref_override": base_ref_override,
               "pr_authors": ",".join(authors),
               "create_draft_pr": create_draft_pr,
           }
@@ -158,13 +162,14 @@ jobs:
           ```
 
           Follow `.agents/skills/sync_worker_docs/SKILL.md`:
-          1. Clone `https://github.com/warpdotdev/oz-agent-worker.git` into a temporary directory outside the `docs` checkout.
-          2. Resolve `base_commit` from `base_ref` if provided, or from `.agents/skills/sync_worker_docs/references/last_synced_commit.json`.
-          3. Run `.agents/skills/sync_worker_docs/scripts/extract_worker_surfaces.py diff` across `base_commit..source_commit` (or `source_ref`), and inspect the git diff and in-repo `docs/`.
-          4. Update only the affected pages under `src/content/docs/factories/self-hosting/` and update `.agents/skills/sync_worker_docs/references/last_synced_commit.json`.
-          5. If no user-facing documentation changes are needed, report a no-op result and do not open or update a PR.
-          6. Run `python3 .agents/skills/style_lint/style_lint.py --changed` and `npm run build` before pushing.
-          7. Push to the standing branch `automation/sync-oz-agent-worker-docs` and open or update the single PR against `warpdotdev/docs` `main` (draft when `create_draft_pr` is `true`), applying the `factory:docs-factory` label.
+          1. Prepare the standing branch `automation/sync-oz-agent-worker-docs` first (check out and merge `origin/main` if an open PR exists, otherwise branch from `origin/main`) before reading the checkpoint or editing files.
+          2. Clone `https://github.com/warpdotdev/oz-agent-worker.git` into a temporary directory outside the `docs` checkout.
+          3. Resolve `base_commit` from `.agents/skills/sync_worker_docs/references/last_synced_commit.json` on the prepared standing branch for automated runs (treat `dispatch_base_commit` as metadata only); use `base_ref_override` only when explicitly provided by manual `workflow_dispatch`.
+          4. Run `.agents/skills/sync_worker_docs/scripts/extract_worker_surfaces.py diff` across `base_commit..source_commit` (or `source_ref`), and inspect the git diff and in-repo `docs/`.
+          5. Update only the affected pages under `src/content/docs/factories/self-hosting/` and update `.agents/skills/sync_worker_docs/references/last_synced_commit.json`.
+          6. If no user-facing documentation changes are needed, report a no-op result and do not push or open/update a PR.
+          7. Run `python3 .agents/skills/style_lint/style_lint.py --changed` and `npm run build` before committing and pushing.
+          8. Push `automation/sync-oz-agent-worker-docs` and open or update the single PR against `warpdotdev/docs` `main` (draft when `create_draft_pr` is `true`), applying the `factory:docs-factory` label.
           """
 
           with open("/tmp/oz_prompt.txt", "w", encoding="utf-8") as f:
@@ -217,9 +222,10 @@ jobs:
             exit 1
           fi
 
-      # Reviewer policy: request at most one human reviewer, assigned once, only
-      # when pr_authors resolves to a single non-bot GitHub login. Never re-add a
-      # reviewer a human removed.
+      # Reviewer policy: request at most one human reviewer, assigned once for
+      # the lifetime of the PR, only when pr_authors resolves to a single non-bot
+      # GitHub login. Skip if the PR has any active request, submitted human
+      # review, or historical review_requested/review_request_removed event.
       - name: Assign single worker PR author as reviewer
         if: steps.oz-wait.outputs.oz_run_status == 'succeeded'
         env:
@@ -257,18 +263,22 @@ jobs:
             exit 0
           fi
 
-          _norm() { printf '%s' "${1##*/}" | tr 'A-Z' 'a-z'; }
-          REMOVED=$(gh api "repos/warpdotdev/docs/issues/$PR_NUMBER/timeline" --paginate \
-            --jq '[.[] | select(.event == "review_request_removed")
-                   | (.requested_reviewer.login // .requested_team.slug // empty)] | unique | join(",")' \
+          PRIOR_REVIEWS=$(gh api "repos/warpdotdev/docs/pulls/$PR_NUMBER/reviews" --paginate \
+            --jq '[.[] | select(.user.type == "User" and (.user.login | test("\\[bot\\]"; "i") | not)) | .user.login] | unique | join(",")' \
             2>/dev/null || echo "")
-          IFS=',' read -ra GONE <<< "$REMOVED"
-          for G in "${GONE[@]}"; do
-            if [[ -n "$G" && "$(_norm "$G")" == "$(_norm "$REVIEWER")" ]]; then
-              echo "A human removed $REVIEWER from PR #$PR_NUMBER — not re-adding."
-              exit 0
-            fi
-          done
+          if [[ -n "$PRIOR_REVIEWS" ]]; then
+            echo "PR #$PR_NUMBER already has submitted human review(s) from: $PRIOR_REVIEWS — not adding a reviewer."
+            exit 0
+          fi
+
+          PRIOR_EVENTS=$(gh api "repos/warpdotdev/docs/issues/$PR_NUMBER/timeline" --paginate \
+            --jq '[.[] | select(.event == "review_requested" or .event == "review_request_removed")
+                   | (.requested_reviewer.login // .requested_team.slug // .event)] | unique | join(",")' \
+            2>/dev/null || echo "")
+          if [[ -n "$PRIOR_EVENTS" ]]; then
+            echo "PR #$PR_NUMBER already has historical review-request activity ($PRIOR_EVENTS) — not adding a reviewer."
+            exit 0
+          fi
 
           echo "Assigning reviewer: $REVIEWER"
           gh pr edit "$PR_NUMBER" --add-reviewer "$REVIEWER" --repo warpdotdev/docs 2>&1 || \

@@ -287,5 +287,199 @@ class TestWorkerRepoRegression(unittest.TestCase):
         self.assertIn("README.md", report["changed_doc_relevant_files"])
 
 
+class TestSyncWorkflowInvariants(unittest.TestCase):
+    _WORKFLOW_PATH = _DOCS_ROOT / ".github" / "workflows" / "sync-oz-agent-worker-docs.yml"
+
+    def _extract_step_script(self, step_name: str) -> str:
+        lines = self._WORKFLOW_PATH.read_text(encoding="utf-8").splitlines()
+        in_step = False
+        in_run = False
+        run_indent = 0
+        body: list[str] = []
+        for line in lines:
+            if f"- name: {step_name}" in line:
+                in_step = True
+                continue
+            if in_step and not in_run:
+                if line.strip() == "run: |":
+                    in_run = True
+                    run_indent = len(line) - len(line.lstrip(" ")) + 2
+                continue
+            if in_run:
+                if line.strip() and (len(line) - len(line.lstrip(" "))) < run_indent:
+                    break
+                body.append(line[run_indent:] if len(line) >= run_indent else "")
+        self.assertTrue(body, f"Step {step_name!r} run block not found")
+        return "\n".join(body) + "\n"
+
+    def test_automated_dispatch_does_not_override_checkpoint_and_manual_preserves_override(self) -> None:
+        script = self._extract_step_script("Normalize trigger inputs")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_dispatch = Path(tmpdir) / "dispatch.out"
+            env = {
+                **os.environ,
+                "GITHUB_OUTPUT": str(out_dispatch),
+                "EVENT_NAME": "repository_dispatch",
+                "DISPATCH_SOURCE_REF": "v2026-12-10-00-00-00",
+                "DISPATCH_SOURCE_COMMIT": "ccc3333",
+                "DISPATCH_BASE_COMMIT": "bbb2222",
+                "DISPATCH_PR_AUTHORS": "alice",
+                "DISPATCH_CREATE_DRAFT_PR": "true",
+            }
+            proc = subprocess.run(["bash", "-euo", "pipefail", "-c", script], env=env, capture_output=True, text=True, check=False)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            parsed = dict(
+                line.split("=", 1)
+                for line in out_dispatch.read_text(encoding="utf-8").splitlines()
+                if "=" in line and not line.startswith(" ")
+            )
+            self.assertEqual(parsed["base_ref_override"], "")
+            self.assertEqual(parsed["dispatch_base_commit"], "bbb2222")
+            self.assertEqual(parsed["source_commit"], "ccc3333")
+
+            out_manual = Path(tmpdir) / "manual.out"
+            env_manual = {
+                **os.environ,
+                "GITHUB_OUTPUT": str(out_manual),
+                "EVENT_NAME": "workflow_dispatch",
+                "WORKFLOW_SOURCE_REF": "v2026-12-10-00-00-00",
+                "WORKFLOW_BASE_REF": "aaa1111",
+                "WORKFLOW_CREATE_DRAFT_PR": "true",
+            }
+            proc = subprocess.run(["bash", "-euo", "pipefail", "-c", script], env=env_manual, capture_output=True, text=True, check=False)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            parsed_manual = dict(
+                line.split("=", 1)
+                for line in out_manual.read_text(encoding="utf-8").splitlines()
+                if "=" in line and not line.startswith(" ")
+            )
+            self.assertEqual(parsed_manual["base_ref_override"], "aaa1111")
+            self.assertEqual(parsed_manual["dispatch_base_commit"], "")
+
+    def test_two_consecutive_syncs_on_standing_branch_preserve_checkpoint_without_conflict(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            remote = tmp / "origin.git"
+            subprocess.run(["git", "init", "--bare", str(remote)], check=True, capture_output=True)
+
+            def git(cwd: Path, *args: str) -> str:
+                proc = subprocess.run(
+                    ["git", "-C", str(cwd), "--no-pager", *args],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                )
+                return proc.stdout.strip()
+
+            seed = tmp / "seed"
+            subprocess.run(["git", "clone", str(remote), str(seed)], check=True, capture_output=True)
+            git(seed, "config", "user.name", "Test")
+            git(seed, "config", "user.email", "test@example.com")
+            git(seed, "checkout", "-b", "main")
+            ckpt = seed / ".agents" / "skills" / "sync_worker_docs" / "references" / "last_synced_commit.json"
+            ckpt.parent.mkdir(parents=True)
+            ckpt.write_text(json.dumps({"commit": "aaa1111"}) + "\n", encoding="utf-8")
+            doc = seed / "src" / "content" / "docs" / "factories" / "self-hosting" / "reference.mdx"
+            doc.parent.mkdir(parents=True)
+            doc.write_text("# Reference\n\nInitial\n", encoding="utf-8")
+            git(seed, "add", ".")
+            git(seed, "commit", "-m", "initial")
+            git(seed, "push", "-u", "origin", "main")
+            subprocess.run(["git", "--git-dir", str(remote), "symbolic-ref", "HEAD", "refs/heads/main"], check=True)
+
+            # Sync 1: open standing branch PR updating checkpoint aaa1111 -> bbb2222
+            run1 = tmp / "run1"
+            subprocess.run(["git", "clone", str(remote), str(run1)], check=True, capture_output=True)
+            git(run1, "config", "user.name", "Test")
+            git(run1, "config", "user.email", "test@example.com")
+            git(run1, "fetch", "origin", "main")
+            git(run1, "checkout", "-B", "automation/sync-oz-agent-worker-docs", "origin/main")
+            (run1 / ".agents/skills/sync_worker_docs/references/last_synced_commit.json").write_text(
+                json.dumps({"commit": "bbb2222"}) + "\n", encoding="utf-8"
+            )
+            (run1 / "src/content/docs/factories/self-hosting/reference.mdx").write_text(
+                "# Reference\n\nInitial\nSync 1\n", encoding="utf-8"
+            )
+            git(run1, "add", ".")
+            git(run1, "commit", "-m", "sync 1")
+            git(run1, "push", "-u", "origin", "automation/sync-oz-agent-worker-docs")
+
+            # Sync 2 starts from fresh main checkout while Sync 1 PR is still open.
+            # Following SKILL.md step 1, it checks out the standing branch BEFORE reading checkpoint or editing.
+            run2 = tmp / "run2"
+            subprocess.run(["git", "clone", str(remote), str(run2)], check=True, capture_output=True)
+            git(run2, "config", "user.name", "Test")
+            git(run2, "config", "user.email", "test@example.com")
+            git(run2, "fetch", "origin", "main", "automation/sync-oz-agent-worker-docs")
+            git(run2, "checkout", "-B", "automation/sync-oz-agent-worker-docs", "origin/automation/sync-oz-agent-worker-docs")
+            git(run2, "merge", "--no-edit", "origin/main")
+
+            ckpt_run2 = json.loads(
+                (run2 / ".agents/skills/sync_worker_docs/references/last_synced_commit.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(ckpt_run2["commit"], "bbb2222")
+            (run2 / ".agents/skills/sync_worker_docs/references/last_synced_commit.json").write_text(
+                json.dumps({"commit": "ccc3333"}) + "\n", encoding="utf-8"
+            )
+            (run2 / "src/content/docs/factories/self-hosting/reference.mdx").write_text(
+                "# Reference\n\nInitial\nSync 1\nSync 2\n", encoding="utf-8"
+            )
+            git(run2, "add", ".")
+            git(run2, "commit", "-m", "sync 2")
+            git(run2, "push", "origin", "automation/sync-oz-agent-worker-docs")
+
+            final_doc = git(run2, "show", "origin/automation/sync-oz-agent-worker-docs:src/content/docs/factories/self-hosting/reference.mdx")
+            self.assertIn("Sync 1", final_doc)
+            self.assertIn("Sync 2", final_doc)
+
+    def test_reviewer_assignment_is_strictly_add_once(self) -> None:
+        script = self._extract_step_script("Assign single worker PR author as reviewer")
+
+        def run_scenario(pr_authors: str, review_requests: str, prior_reviews: str, prior_events: str) -> list[str]:
+            with tempfile.TemporaryDirectory() as tmpdir:
+                tmp = Path(tmpdir)
+                log_file = tmp / "gh_edits.log"
+                fake_gh = tmp / "gh"
+                fake_gh.write_text(
+                    "#!/usr/bin/env bash\n"
+                    "set -euo pipefail\n"
+                    'if [[ "$1" == "pr" && "$2" == "list" ]]; then echo "123"; exit 0; fi\n'
+                    'if [[ "$1" == "pr" && "$2" == "view" ]]; then echo "${MOCK_REQUESTED:-}"; exit 0; fi\n'
+                    'if [[ "$1" == "api" && "$2" == *"/reviews" ]]; then echo "${MOCK_REVIEWS:-}"; exit 0; fi\n'
+                    'if [[ "$1" == "api" && "$2" == *"/timeline" ]]; then echo "${MOCK_EVENTS:-}"; exit 0; fi\n'
+                    'if [[ "$1" == "pr" && "$2" == "edit" ]]; then echo "$*" >> "${MOCK_LOG}"; exit 0; fi\n'
+                    'exit 0\n',
+                    encoding="utf-8",
+                )
+                fake_gh.chmod(0o755)
+                env = {
+                    **os.environ,
+                    "PATH": f"{tmp}:{os.environ['PATH']}",
+                    "GH_TOKEN": "dummy",
+                    "PR_AUTHORS": pr_authors,
+                    "MOCK_REQUESTED": review_requests,
+                    "MOCK_REVIEWS": prior_reviews,
+                    "MOCK_EVENTS": prior_events,
+                    "MOCK_LOG": str(log_file),
+                }
+                proc = subprocess.run(["bash", "-euo", "pipefail", "-c", script], env=env, capture_output=True, text=True, check=False)
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                return log_file.read_text(encoding="utf-8").splitlines() if log_file.exists() else []
+
+        # Fresh PR: assigns single human author
+        edits = run_scenario("alice", "", "", "")
+        self.assertEqual(len(edits), 1)
+        self.assertIn("--add-reviewer alice", edits[0])
+
+        # Completed review by alice (reviewRequests now empty): does NOT re-request alice
+        self.assertEqual(run_scenario("alice", "", "alice", "alice"), [])
+
+        # Completed review by alice, later release by bob: does NOT request bob
+        self.assertEqual(run_scenario("bob", "", "alice", "alice"), [])
+
+        # Historical review_request_removed only: does NOT request anyone
+        self.assertEqual(run_scenario("bob", "", "", "alice"), [])
+
+
 if __name__ == "__main__":
     unittest.main()

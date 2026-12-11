@@ -30,50 +30,9 @@ Follow `AGENTS.md` and `.agents/references/compliance-claims-policy.md` for ever
 
 ## Procedure
 
-1. **Clone `warpdotdev/oz-agent-worker` outside the `docs` checkout.**
-   ```bash
-   WORKER_DIR=$(mktemp -d /tmp/oz-agent-worker-XXXXXX)
-   git clone https://github.com/warpdotdev/oz-agent-worker.git "$WORKER_DIR"
-   ```
-
-2. **Resolve the commit range.**
-   - `BASE_COMMIT`: use `base_ref` from the trigger payload when provided; otherwise read `commit` from `.agents/skills/sync_worker_docs/references/last_synced_commit.json`.
-   - `SOURCE_COMMIT`: resolve `source_commit` or `source_ref` (default `main`) to a full SHA with `git -C "$WORKER_DIR" rev-parse`.
-   - If `BASE_COMMIT == SOURCE_COMMIT`, stop and report a no-op result.
-
-3. **Run the deterministic surface extractor.**
-   ```bash
-   python3 .agents/skills/sync_worker_docs/scripts/extract_worker_surfaces.py diff \
-     --repo "$WORKER_DIR" \
-     --base "$BASE_COMMIT" \
-     --head "$SOURCE_COMMIT" \
-     --output /tmp/worker_surface_diff.json
-   ```
-   If the extractor exits with code `2`, stop and report the parser failure rather than proceeding silently.
-
-4. **Review both the surface diff and the full relevant git diff.**
-   - Inspect `/tmp/worker_surface_diff.json` for every added, removed, or changed CLI flag, YAML key, environment variable, and Helm value.
-   - Inspect `git -C "$WORKER_DIR" diff "$BASE_COMMIT..$SOURCE_COMMIT" -- <file>` for every path in `changed_doc_relevant_files` to catch behavioral changes with no schema diff (such as `mergeConfig` precedence rules, default changes, validation errors, RBAC changes, or deprecation aliases).
-   - Inspect `git -C "$WORKER_DIR" log --oneline "$BASE_COMMIT..$SOURCE_COMMIT"` to understand commit intent.
-
-5. **Decide whether documentation needs an update.**
-   - If the diff contains only internal refactors, dependency pins, CI changes, or test-only changes with no user-visible impact, report a no-op result and do not open or update a PR.
-
-6. **Update the affected docs pages and baseline metadata.**
-   - Apply minimal, accurate edits to the affected pages under `src/content/docs/factories/self-hosting/`.
-   - Keep `reference.mdx` consistent with Go struct tags, defaults, validation constraints, and `mergeConfig` precedence.
-   - Update `.agents/skills/sync_worker_docs/references/last_synced_commit.json` with the new `commit`, `ref`, and UTC `updated_at` timestamp.
-
-7. **Validate before pushing.**
-   Run both checks from the root of `warpdotdev/docs` and fix any errors:
-   ```bash
-   python3 .agents/skills/style_lint/style_lint.py --changed
-   npm run build
-   ```
-
-8. **Push to the standing branch and open or update the PR.**
+1. **Prepare the standing branch first.**
    - Standing branch: `automation/sync-oz-agent-worker-docs`.
-   - Check for an existing open PR:
+   - Check for an existing open PR before reading the checkpoint or making any edits:
      ```bash
      PR_NUMBER=$(GH_PAGER=cat gh pr list \
        --repo warpdotdev/docs \
@@ -84,7 +43,63 @@ Follow `AGENTS.md` and `.agents/references/compliance-claims-policy.md` for ever
        --json number \
        --jq '.[0].number // empty')
      ```
-   - **If an open PR exists:** fetch `origin/main` and `origin/automation/sync-oz-agent-worker-docs`, check out `automation/sync-oz-agent-worker-docs`, merge `origin/main` cleanly (preserving unmerged sync changes), commit the new updates, push, and update the PR title and body so they cover the full synced commit range.
-   - **If no open PR exists:** branch `automation/sync-oz-agent-worker-docs` from `origin/main`, commit, push, and create a PR against `main` with `--draft` when `create_draft_pr` is `true` and label `factory:docs-factory`.
+   - **If an open PR exists:** fetch `origin/main` and `origin/automation/sync-oz-agent-worker-docs`, check out `automation/sync-oz-agent-worker-docs`, and merge `origin/main` cleanly so all unmerged sync edits and the branch's `last_synced_commit.json` checkpoint are preserved:
+     ```bash
+     git fetch origin main automation/sync-oz-agent-worker-docs
+     git checkout -B automation/sync-oz-agent-worker-docs origin/automation/sync-oz-agent-worker-docs
+     git merge --no-edit origin/main
+     ```
+   - **If no open PR exists:** fetch `origin/main` and branch off it:
+     ```bash
+     git fetch origin main
+     git checkout -B automation/sync-oz-agent-worker-docs origin/main
+     ```
+
+2. **Clone `warpdotdev/oz-agent-worker` outside the `docs` checkout.**
+   ```bash
+   WORKER_DIR=$(mktemp -d /tmp/oz-agent-worker-XXXXXX)
+   git clone https://github.com/warpdotdev/oz-agent-worker.git "$WORKER_DIR"
+   ```
+
+3. **Resolve the commit range from the prepared branch's checkpoint.**
+   - **Automated (`repository_dispatch`) runs:** ALWAYS read `BASE_COMMIT` from `commit` in `.agents/skills/sync_worker_docs/references/last_synced_commit.json` on the prepared standing branch. Treat `dispatch_base_commit` from the dispatch payload as informational trigger metadata only — never let it override the recorded checkpoint, so a failed or superseded earlier release is included in the next sync range.
+   - **Manual (`workflow_dispatch`) runs:** use `base_ref_override` when explicitly provided; otherwise read `commit` from `.agents/skills/sync_worker_docs/references/last_synced_commit.json`.
+   - `SOURCE_COMMIT`: resolve `source_commit` (when provided) or `source_ref` (default `main`) to a full SHA with `git -C "$WORKER_DIR" rev-parse`.
+   - If `BASE_COMMIT == SOURCE_COMMIT`, stop and report a no-op result without pushing or opening/updating a PR.
+
+4. **Run the deterministic surface extractor.**
+   ```bash
+   python3 .agents/skills/sync_worker_docs/scripts/extract_worker_surfaces.py diff \
+     --repo "$WORKER_DIR" \
+     --base "$BASE_COMMIT" \
+     --head "$SOURCE_COMMIT" \
+     --output /tmp/worker_surface_diff.json
+   ```
+   If the extractor exits with code `2`, stop and report the parser failure rather than proceeding silently.
+
+5. **Review both the surface diff and the full relevant git diff.**
+   - Inspect `/tmp/worker_surface_diff.json` for every added, removed, or changed CLI flag, YAML key, environment variable, and Helm value.
+   - Inspect `git -C "$WORKER_DIR" diff "$BASE_COMMIT..$SOURCE_COMMIT" -- <file>` for every path in `changed_doc_relevant_files` to catch behavioral changes with no schema diff (such as `mergeConfig` precedence rules, default changes, validation errors, RBAC changes, or deprecation aliases).
+   - Inspect `git -C "$WORKER_DIR" log --oneline "$BASE_COMMIT..$SOURCE_COMMIT"` to understand commit intent.
+
+6. **Decide whether documentation needs an update.**
+   - If the diff contains only internal refactors, dependency pins, CI changes, or test-only changes with no user-visible impact, report a no-op result and do not commit, push, or open/update a PR.
+
+7. **Update the affected docs pages and baseline metadata on the standing branch.**
+   - Apply minimal, accurate edits to the affected pages under `src/content/docs/factories/self-hosting/`.
+   - Keep `reference.mdx` consistent with Go struct tags, defaults, validation constraints, and `mergeConfig` precedence.
+   - Update `.agents/skills/sync_worker_docs/references/last_synced_commit.json` with the new `commit`, `ref`, and UTC `updated_at` timestamp.
+
+8. **Validate before committing and pushing.**
+   Run both checks from the root of `warpdotdev/docs` and fix any errors:
+   ```bash
+   python3 .agents/skills/style_lint/style_lint.py --changed
+   npm run build
+   ```
+
+9. **Commit, push, and open or update the PR.**
+   - Commit the validated changes on `automation/sync-oz-agent-worker-docs` and push to `origin/automation/sync-oz-agent-worker-docs`.
+   - **If `PR_NUMBER` was found in step 1:** update the existing PR title and body so they reflect the full synced commit range and all changed surfaces across the open PR.
+   - **If no open PR existed:** create a PR against `main` (`--draft` when `create_draft_pr` is `true`) with label `factory:docs-factory`.
    - Include in the PR body: the synced `oz-agent-worker` commit range and release ref, a concise summary of changed surfaces and updated pages, and the exact validation commands and results.
    - Clean up temporary files (`/tmp/oz-agent-worker-*`, `/tmp/worker_surface_diff.json`) before finishing; never commit scratch artifacts.
