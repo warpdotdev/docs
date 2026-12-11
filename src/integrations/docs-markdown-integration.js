@@ -290,6 +290,27 @@ function createMarkdownConverter() {
 
 	service.use(gfm);
 
+	// turndown-plugin-gfm emits single-tilde strikethrough (~text~) instead of
+	// GFM double-tilde (~~text~~), and leaves pipe characters unescaped inside
+	// table cells, which breaks GFM table columns even inside inline code spans.
+	service.addRule('strikethrough', {
+		filter: ['del', 's', 'strike'],
+		replacement(content) {
+			return `~~${content}~~`;
+		},
+	});
+
+	service.addRule('tableCell', {
+		filter: ['th', 'td'],
+		replacement(content, node) {
+			const cells = Array.from(node.parentNode?.children ?? []);
+			const index = cells.indexOf(node);
+			const prefix = index === 0 ? '| ' : ' ';
+			const escaped = content.trim().replace(/\r?\n+/g, ' ').replace(/\|/g, '\\|');
+			return `${prefix}${escaped} |`;
+		},
+	});
+
 	service.addRule('tabPanelHeading', {
 		filter: (node) => isElement(node) && node.hasAttribute('data-markdown-tab'),
 		replacement(content, node) {
