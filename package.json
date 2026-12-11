@@ -22,6 +22,7 @@
     "test:heading-vars": "node --test src/plugins/heading-vars-core.test.mjs",
     "test:sidebar": "node scripts/validate-sidebar.mjs",
     "test:billing-navigation": "node scripts/validate-billing-navigation.mjs",
+    "test:billing-legacy-routes": "node scripts/validate-billing-legacy-routes.mjs",
     "test:billing-anchors": "node --test src/lib/billing-navigation.test.mjs",
     "test:sidebar-current-page": "node --test src/lib/sidebar-current-page.test.mjs",
     "test:docs-markdown": "node --test src/integrations/docs-markdown-integration.test.js",

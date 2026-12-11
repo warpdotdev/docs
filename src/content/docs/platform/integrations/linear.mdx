@@ -11,7 +11,7 @@ import { VARS } from '@data/vars';
 
 The Linear integration lets your team delegate development work directly to agents from inside Linear. When you tag @warp on an issue or comment, an agent will spin up in the cloud, clone the repos defined in your environment, and begin working through the task.
 
-Agents post updates inside Linear and provide a link to join the remote session. GitHub operations use the run's configured [execution identity](/platform/team-access-billing-and-identity/#personal-tokens-vs-github-app-tokens). Runs acting as you use your GitHub authorization.
+Agents post updates inside Linear and provide a link to join the remote session. GitHub operations use the run's configured [execution identity](/platform/access-and-identity/#personal-tokens-vs-github-app-tokens). Runs acting as you use your GitHub authorization.
 
 For event-driven factory workflows, use the [Linear trigger reference](https://docs.warp.dev/factories/automation-triggers/#linear) to select exact event names, filter keys, and label or comment subscriptions.
 
@@ -64,14 +64,14 @@ Results from code-changing tasks can include:
 * A title and description based on the Linear issue and the agent's work
 * A summary and pull request link in the Linear issue
 
-Pull request attribution follows the run's [execution identity](/platform/team-access-billing-and-identity/#personal-tokens-vs-github-app-tokens), not necessarily the requester.
+Pull request attribution follows the run's [execution identity](/platform/access-and-identity/#personal-tokens-vs-github-app-tokens), not necessarily the requester.
 
 ---
 
 ### Requirements
 
 * **Team membership** - Join a [Warp team](/platform/teams-and-admin-controls/#joining-a-team), or [create your first team](/platform/teams-and-admin-controls/#creating-your-first-team). Team creation does not enable integration access on an ineligible plan.
-* **Plan access** - A team plan that supports [integrations](/platform/team-access-billing-and-identity/#requirements-for-integrations).
+* **Plan access** - A team plan that supports [integrations](/platform/access-and-identity/#requirements-for-integrations).
 * **Usage balance** - Available usage for integration-triggered runs. Add usage if needed. See [cloud agent billing](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs).
 * **Infrastructure** - By default, agents run on Warp-hosted infrastructure. Enterprise teams can [self-host agents](/factories/self-hosting/) on their own infrastructure.
 * **Identity** - Complete [first-use account linking](#first-use-account-linking) if prompted.
@@ -83,7 +83,7 @@ Pull request attribution follows the run's [execution identity](/platform/team-a
 
 ### First-use account linking
 
-If Warp responds with a linking prompt instead of starting a run, follow [Linking your Linear account](/platform/team-access-billing-and-identity/#linking-your-linear-account). Linking does not automatically retry your original request. Reply to Warp in the original Linear session after linking, then confirm Warp acknowledges the request and provides run updates.
+If Warp responds with a linking prompt instead of starting a run, follow [Linking your Linear account](/platform/access-and-identity/#linking-your-linear-account). Linking does not automatically retry your original request. Reply to Warp in the original Linear session after linking, then confirm Warp acknowledges the request and provides run updates.
 
 ### How to configure the integration
 

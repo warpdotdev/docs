@@ -9,7 +9,7 @@ sidebar:
 import { VARS } from '@data/vars';
 import BillingNavigation from '@components/BillingNavigation.astro';
 
-Cloud agent access depends on your plan and team membership. Billing follows the user or team responsible for the run.
+For standalone cloud agents, your plan and team membership determine access. Account linking identifies the requester, while the run's execution identity determines which authorization it uses.
 
 For membership, human roles, and shared settings, use [Teams and admin controls](/platform/teams-and-admin-controls/). The requirements below apply to standalone cloud-agent workflows. Factory access and funding have separate guidance.
 
@@ -21,7 +21,7 @@ Cloud agents can be used in two ways:
 
 **Individual users** (without a team):
 * Can run cloud agents via CLI or API
-* Use available [usage balances](/support-and-community/plans-and-billing/usage-and-billing/) for inference, hosted compute, and platform charges
+* Use available usage for inference, hosted compute, and platform charges
 * Agents run on Warp-hosted infrastructure
 * Cannot use integrations (Slack, Linear, Jira, GitHub) or self-hosted agents
 
@@ -33,6 +33,11 @@ Cloud agents can be used in two ways:
 * Teams on Build, Max, or Business need available usage for cloud agents and integrations
 
 ---
+
+<span id="billing" />
+<span id="additional-notes-how-cloud-agents-use-credits" />
+<span id="how-credit-usage-works" />
+<span id="billing-for-cloud-agent-runs" />
 
 ## Usage requirements
 
@@ -77,18 +82,14 @@ Integrations are created at the team level, not per-user. Installing Slack or Li
 
 When someone triggers a cloud agent for the first time, Warp may prompt them to grant GitHub authorization so the agent can open pull requests or push branches under their identity. This allows each run to use the correct permissions without requiring additional setup from an admin.
 
-#### Requirements for integrations
+### Requirements for integrations
 
-Integrations start [cloud runs](/platform/). For the charge breakdown, see [Usage and billing](/support-and-community/plans-and-billing/usage-and-billing/).
+Integrations start [cloud runs](/platform/).
 
 Your team must meet the following requirements to run integrations:
 
 * You must be on a **Build, Max, or Business** plan with [usage purchases](/support-and-community/plans-and-billing/add-on-credits/) enabled, or an eligible **Enterprise** plan.
 * The billed user or team must meet the [usage requirements](#usage-requirements).
-
-See [billing for cloud agent runs](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs) for run attribution and what happens when usage runs out.
-
-For Enterprise payment or contract questions, follow [Enterprise billing management](/support-and-community/plans-and-billing/pricing-faqs/#enterprise-billing).
 
 ### Identity mapping
 
@@ -182,7 +183,7 @@ To change which repositories the GitHub App can access, edit the app installatio
 
 ## Data and permissions
 
-#### Slack / Linear
+### Slack / Linear
 
 Installing the {VARS.WARP_AUTOMATION_PLATFORM} app gives Warp access to the Slack channels or Linear teams where the app is installed.
 
@@ -193,7 +194,7 @@ Installing the {VARS.WARP_AUTOMATION_PLATFORM} app gives Warp access to the Slac
 
 Warp stores only the content required for the agent to complete its task. You can message @warp directly, mention it in channels, or tag it on specific issues depending on the integration.
 
-#### GitHub
+### GitHub
 
 GitHub access follows the run's configured execution identity:
 
@@ -206,20 +207,20 @@ Runs triggered by an `@warp-agent` mention through the [GitHub integration](/pla
 
 ---
 
-## Billing
+## Managing unattended workflows
 
-For charges, balances, and the user or team billed for each trigger, see [Plans and funding](https://docs.warp.dev/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs).
+For automated workflows that write to repositories, configure [team GitHub authorization](#team-github-authorization), or use a [personal API key](/agents/cli/oz-cli/api-keys/) to act as an individual user.
 
-#### Who configures triggers and workflows
+### Who configures triggers and workflows
 
 All triggers and instructions used by cloud agents are defined and controlled by your team’s authorized users.
 
 * Admins or other authorized users decide which triggers exist, when they fire, and what the agent should do in response.
 * Trigger behavior and the agent’s instructions (system prompts, workflow steps, repo access, etc.) are fully managed by your admins or other designated users.
 
-#### Staying aware of usage
+### Staying aware of usage
 
-Before relying on unattended runs, review their triggers and [funding](https://docs.warp.dev/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs).
+Review your triggers and available balance before relying on unattended runs. In the Warp app, open **Settings** > **Billing and usage** for usage and purchase controls.
 
 ---
 
@@ -235,14 +236,9 @@ If a cloud agent or integration run fails with an error code, use the error refe
 
 <span id="related-resources" />
 
-<span id="additional-notes-how-cloud-agents-use-credits" />
-<span id="how-credit-usage-works" />
-<span id="billing-for-cloud-agent-runs" />
-
-<BillingNavigation page="platform/team-access-billing-and-identity" />
+<BillingNavigation page="platform/access-and-identity" />
 
 ## Related pages
 
-* [Purchasing usage and controlling spending](/support-and-community/plans-and-billing/add-on-credits/) - Shared balances, auto-reload, and purchase limits
-* [Platform usage](/support-and-community/plans-and-billing/usage-and-billing/#platform-usage) - Agent-hour billing for cloud runs
+* [Teams and admin controls](/platform/teams-and-admin-controls/)
 * [Usage and billing](/support-and-community/plans-and-billing/usage-and-billing/) - Charge components and billing units

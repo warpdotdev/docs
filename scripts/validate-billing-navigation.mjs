@@ -8,8 +8,9 @@ const output = join(repo, '.vercel/output/static');
 const migration = JSON.parse(readFileSync(join(repo, 'src/data/billing-migration.json'), 'utf8'));
 const base = 'support-and-community/plans-and-billing/';
 const owners = ['usage-and-billing', 'plans-pricing-refunds', 'add-on-credits', 'managing-billing', 'pricing-faqs', 'factory-billing', 'enterprise-billing'].map(name => base + name);
+owners.push(base.slice(0, -1));
 const load = path => parseHTML(readFileSync(join(output, path, 'index.html'), 'utf8')).document;
-for (const retired of ['enterprise/support-and-resources/billing', 'factories/managing-plans-and-billing', base + 'credits']) {
+for (const retired of ['enterprise/support-and-resources/billing', 'factories/managing-plans-and-billing', base + 'credits', base + 'platform-credits', 'platform/team-access-billing-and-identity']) {
 	assert.equal(existsSync(join(repo, 'src/content/docs', retired + '.mdx')), false);
 	assert.equal(existsSync(join(output, retired, 'index.html')), false);
 	assert.equal(existsSync(join(output, retired + '.md')), false);
@@ -69,6 +70,12 @@ for (const path of owners) {
 	}
 }
 const usage = load(owners[0]);
+const landing = load(base);
+assert.equal(landing.querySelector('h1')?.textContent.trim(), 'Plans and billing');
+assert.deepEqual([...landing.querySelectorAll('main .sl-markdown-content > ul:first-of-type > li > strong')].map(node => node.textContent),
+	['Inference', 'Compute', 'Platform'], 'billing landing page must explain the three charges');
+assert.equal(landing.querySelector('script[data-billing-navigation]'), null, 'billing landing must not auto-redirect');
+assert.ok(!landing.querySelector('meta[name="robots"]')?.getAttribute('content').includes('noindex'));
 assert.ok(usage.getElementById('example-cloud-run'));
 assert.ok(usage.getElementById('platform-usage'));
 assert.ok(usage.getElementById('local-platform-charges')?.closest('[role="tabpanel"]'));
@@ -81,6 +88,9 @@ assert.equal(coverage.originalQuestionCount, 52);
 assert.equal(coverage.questions.length, coverage.originalQuestionCount);
 assert.equal(new Set(coverage.questions.map(question => question.originalId)).size, coverage.originalQuestionCount);
 const faq = load(owners[4]);
+assert.equal(coverage.questions.filter(question => question.disposition === 'updated').length, 3);
+assert.ok(!faq.querySelector('main .sl-markdown-content').textContent.includes('May 2026'));
+assert.ok(!load(owners[1]).querySelector('main .sl-markdown-content').textContent.includes('May 21'));
 assert.equal(faq.querySelectorAll('main h3').length, 36);
 assert.equal(faq.querySelectorAll('main starlight-tabs').length, 0, 'FAQ questions must remain visible');
 for (const question of coverage.questions) {

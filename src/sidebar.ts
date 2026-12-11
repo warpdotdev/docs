@@ -403,7 +403,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 			label: 'Factories',
 			link: '/factories/',
 			icon: 'setting',
-			badge: { text: 'Early Access', variant: 'note' },
 			// Group labels are noun phrases naming a subject area, not imperative
 			// verbs. Every other tab does this -- 'Agent configuration',
 			// 'Triggers & integrations', 'Plans & billing', 'Team management' --
@@ -732,7 +731,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							],
 						},
 						{ label: 'API & SDKs', link: '/factories/developer-tools/' },
-						{ slug: 'platform/team-access-billing-and-identity', label: 'Cloud run access and identity' },
+						{ slug: 'platform/access-and-identity', label: 'Cloud run access and identity' },
 						{ slug: 'platform/faqs', label: 'Cloud agent FAQs' },
 						{ slug: 'platform/unmanaged-execution', label: 'Unmanaged execution' },
 					],
@@ -828,6 +827,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 				{
 					label: 'Plans & billing',
 					items: [
+						{ slug: 'support-and-community/plans-and-billing', label: 'Overview' },
 						{
 							label: 'Usage and billing',
 							collapsed: true,

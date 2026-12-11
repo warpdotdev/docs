@@ -114,7 +114,7 @@ Each release runs a single worker replica. To scale out, install more releases w
 
 **Required:**
 
-* `worker.workerId` — The worker ID (same as `--worker-id`).
+* `worker.workerId` — The worker ID (same as `--worker-id`). Must not start with lowercase `warp` (such as `warp-`), which is reserved for Warp-hosted compute.
 * `image.tag` — The worker image tag to deploy.
 
 **Worker configuration:**

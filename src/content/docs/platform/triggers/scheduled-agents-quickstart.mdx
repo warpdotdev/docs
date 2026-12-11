@@ -18,7 +18,7 @@ Watch this short demo of creating and testing a scheduled agent:
 
 ## Prerequisites
 
-* **A Warp account** - An account with [cloud agent access](/platform/team-access-billing-and-identity/).
+* **A Warp account** - An account with [cloud agent access](/platform/access-and-identity/).
 * **Usage balance** - Available usage for the [user or team billed for the schedule](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs). Add usage if needed. See [run identity](#run-identity-and-pull-request-authorship) before choosing which agent runs it.
 * **A cloud environment** - Agents run inside a configured environment that includes repos and other dependencies. If you don't have one, follow the [Cloud agents quickstart](/platform/quickstart/) to create one first.
 
@@ -41,7 +41,7 @@ Watch this short demo of creating and testing a scheduled agent:
 The **Agent** setting controls the identity behind every run, which determines how the agent authenticates to GitHub:
 
 * **Quick run** (default) - Runs execute as the user who created the schedule, using that person's GitHub credentials. Pull requests the agent opens are authored by that person.
-* **Cloud agent** - Runs execute as the [cloud agent](/platform/agents/) you select. With [team GitHub authorization](/platform/team-access-billing-and-identity/#team-github-authorization) configured, the agent authenticates as the [Warp Factories](/factories/) GitHub App, so pull requests are authored by the app instead of an individual.
+* **Cloud agent** - Runs execute as the [cloud agent](/platform/agents/) you select. With [team GitHub authorization](/platform/access-and-identity/#team-github-authorization) configured, the agent authenticates as the [Warp Factories](/factories/) GitHub App, so pull requests are authored by the app instead of an individual.
 
 Choose a cloud agent for any schedule that opens pull requests. Pull requests authored by the app are clearly attributable to automation, and anyone on the team can review and approve them — including the person who created the schedule, who cannot approve a pull request authored by their own account.
 

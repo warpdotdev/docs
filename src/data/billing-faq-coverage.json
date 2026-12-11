@@ -578,40 +578,43 @@
 		{
 			"question": "Are there new seat limits per plan?",
 			"originalId": "are-there-new-seat-limits-per-plan",
-			"disposition": "retained",
-			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#are-there-new-seat-limits-per-plan",
+			"disposition": "updated",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#what-are-the-seat-limits-for-my-plan",
 			"requiredTerms": [
-				"May 2026",
+				"current limits",
 				"not the same",
 				"team subscription"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#existing-teams-and-balances"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#team-limits-and-purchased-balances",
+			"currentQuestion": "What are the seat limits for my plan?"
 		},
 		{
 			"question": "What if my team is already above the new seat limit?",
 			"originalId": "what-if-my-team-is-already-above-the-new-seat-limit",
-			"disposition": "retained",
-			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#what-if-my-team-is-already-above-the-new-seat-limit",
+			"disposition": "updated",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#what-if-my-team-is-above-its-plans-seat-limit",
 			"requiredTerms": [
 				"Existing members",
 				"at or above",
 				"backfill",
 				"more capacity"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#existing-teams-and-balances"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#team-limits-and-purchased-balances",
+			"currentQuestion": "What if my team is above its plan's seat limit?"
 		},
 		{
 			"question": "How are add-on credits being attributed differently?",
 			"originalId": "how-are-add-on-credits-being-attributed-differently",
-			"disposition": "retained",
-			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#how-are-add-on-credits-being-attributed-differently",
+			"disposition": "updated",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#are-purchased-balances-shared-across-my-team",
 			"requiredTerms": [
-				"May 21",
-				"August",
+				"team-shared",
 				"member-specific",
-				"stay assigned"
+				"stay assigned",
+				"shared-before-individual"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#existing-teams-and-balances"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#team-limits-and-purchased-balances",
+			"currentQuestion": "Are purchased balances shared across my team?"
 		},
 		{
 			"question": "What happens to my purchased usage if I leave the team?",
@@ -666,7 +669,7 @@
 				"payment method",
 				"platform"
 			],
-			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#existing-teams-and-balances"
+			"detailOwner": "/support-and-community/plans-and-billing/plans-pricing-refunds/#team-limits-and-purchased-balances"
 		}
 	]
 }

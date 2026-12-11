@@ -88,7 +88,7 @@ The key type determines who the run acts as, which usage balances it can draw fr
 
 * Run as a cloud agent on your team.
 * Follow the [team billing rules for cloud runs](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-standalone-cloud-runs).
-* Use the [Warp Factories](/factories/) GitHub App when [team GitHub authorization](/platform/team-access-billing-and-identity/#team-github-authorization) is configured. Without team GitHub authorization, agent keys are still useful for tasks that don't need to write to GitHub, such as analysis, monitoring, or triage.
+* Use the [Warp Factories](/factories/) GitHub App when [team GitHub authorization](/platform/access-and-identity/#team-github-authorization) is configured. Without team GitHub authorization, agent keys are still useful for tasks that don't need to write to GitHub, such as analysis, monitoring, or triage.
 
 Review [purchase controls](/support-and-community/plans-and-billing/add-on-credits/) before relying on unattended runs.
 
@@ -183,12 +183,12 @@ oz api-key expire "api-exploration" --force
 
 * **Use environment variables.** Avoid passing API keys directly in commands where they may be logged or visible in shell history.
 * **Set appropriate expiration.** Use shorter expiration times for development and testing; consider longer durations for stable production workflows.
-* **Configure team GitHub authorization for agents that write to GitHub.** Personal keys authenticate as you with your GitHub permissions. Agent keys authenticate via the [Warp Factories GitHub App](/platform/team-access-billing-and-identity/#team-github-authorization) when team GitHub authorization is configured in the Admin Panel.
+* **Configure team GitHub authorization for agents that write to GitHub.** Personal keys authenticate as you with your GitHub permissions. Agent keys authenticate via the [Warp Factories GitHub App](/platform/access-and-identity/#team-github-authorization) when team GitHub authorization is configured in the Admin Panel.
 * **Rotate keys periodically.** Create new keys and retire old ones on a regular schedule to limit exposure from compromised credentials.
 * **Store securely.** Use secret managers (like 1Password CLI, HashiCorp Vault, or cloud provider secret services) rather than plain text files.
 
 ## Related pages
 
 * [Factory endpoints](/factories/factory-api/) - Submit work and check endpoint-specific permissions
-* [Access and identity permissions](/platform/team-access-billing-and-identity/)
+* [Access and identity permissions](/platform/access-and-identity/)
 * [Running agents with an external orchestrator](/factories/self-hosting/external-orchestrators/) - Keep worker credentials separate from run creation

@@ -208,6 +208,13 @@ jobs:
           npm run test:platform-reference-migration
           npm run test:article-retirements
 
+      - name: Validate billing journeys and historical routes
+        run: |
+          npm run test:billing-navigation
+          npm run test:billing-legacy-routes
+          npm run test:billing-anchors
+          npm run test:sidebar
+
       - name: Check internal links
         run: python3 .agents/skills/check_for_broken_links/check_links.py --internal-only
       - name: Test redirect invariants

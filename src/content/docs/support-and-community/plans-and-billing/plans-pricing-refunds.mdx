@@ -7,7 +7,9 @@ description: >-
 import { VARS } from '@data/vars';
 import BillingNavigation from '@components/BillingNavigation.astro';
 
-Warp Agent plans and Warp Factories plans are separate. Choose the family for your work, then check which balance can fund it. For charge calculations rather than funding rules, see [Usage and billing](/support-and-community/plans-and-billing/usage-and-billing/).
+Warp Agent plans cover agent work in the Warp app and CLI. Warp Factories plans cover your team's factory workflows and use separate shared funding. Your plan determines the included usage, team controls, and billing terms available to you.
+
+Compare current prices and limits on [Warp Agent pricing](https://www.warp.dev/pricing?product=warp) or [Warp Factories pricing](https://www.warp.dev/pricing). For charge calculations, see [Usage and billing](/support-and-community/plans-and-billing/usage-and-billing/).
 
 ## Plans and allowances
 
@@ -37,7 +39,7 @@ All members on one Warp Agent team subscription have the same plan. Sharing an e
 
 ### Existing Warp plans
 
-Existing Build, Max, and Business subscriptions can have different per-seat allowances from new subscriptions. Use the amount shown in [Billing and usage](/support-and-community/plans-and-billing/usage-and-billing/#checking-your-balance), not the current price card, for your account's allowance.
+Existing Build, Max, and Business subscriptions retain their plan-specific per-seat allowances. Use the amount shown in [Billing and usage](/support-and-community/plans-and-billing/usage-and-billing/#checking-your-balance), not the current price card, for your account's allowance. Enterprise contracts retain their agreed pools and terms.
 
 ### Warp Factories plans
 
@@ -57,7 +59,7 @@ Standalone cloud billing follows the trigger and the user or cloud agent the run
 * **Agent API key runs** - Use eligible shared team usage, not the team owner's personal included allowance. Cloud agents do not receive a separate per-seat allowance.
 * **User-created schedules** - Use the creator's eligible usage by default. A schedule configured to run as a cloud agent uses shared team usage instead.
 
-Check the [configured execution identity](https://docs.warp.dev/platform/team-access-billing-and-identity/) for integration-triggered runs rather than assuming the requester is always billed. Standalone GitHub integration mentions are attributed to the teammate who wrote the mention, and that teammate's team is billed.
+Check the [configured execution identity](https://docs.warp.dev/platform/access-and-identity/) for integration-triggered runs rather than assuming the requester is always billed. Standalone GitHub integration mentions are attributed to the teammate who wrote the mention, and that teammate's team is billed.
 
 If no usable balance remains, follow the [insufficient usage recovery steps](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/) for the billed account. Repeated unattended runs can trigger purchases subject to the team's [purchase limit](/support-and-community/plans-and-billing/add-on-credits/#configuring-a-monthly-spend-limit).
 
@@ -65,13 +67,13 @@ If no usable balance remains, follow the [insufficient usage recovery steps](/fa
 
 Contracted allowances, shared pools, and credit-billed terms are covered in [Enterprise billing](/support-and-community/plans-and-billing/enterprise-billing/#usage-under-your-contract).
 
-## Existing teams and balances
+<span id="existing-teams-and-balances" />
 
-The May 2026 seat caps govern adding members, not removing existing access. Teams already above a cap retain existing seats but cannot add or backfill members until below the cap or on a plan with more capacity.
+## Team limits and purchased balances
 
-Before May 21, 2026, purchases were pooled across members. Purchases made from May 21 through August 2026 were member-specific. Remaining balances from that period stay assigned to the purchasing member; new purchases are team-shared. The shared-before-individual spending order above applies when both can fund the work.
+Seat limits govern adding members, not removing existing access. Teams already above their plan's cap retain existing seats but cannot add or backfill members until below the cap or on a plan with more capacity.
 
-If Warp converts an existing self-serve credit pack to dollar usage, it retains the higher of its face value or equivalent inference value. A partially used pack keeps the remaining proportion and its original expiration. Check the displayed balance rather than applying one exchange rate to every pack.
+New purchases are team-shared. If your team has a remaining member-specific purchased balance, that balance stays assigned to its purchaser. The shared-before-individual spending order above applies when both can fund the work.
 
 ## Discounts
 

@@ -8,7 +8,7 @@ sidebar:
 ---
 import { VARS } from '@data/vars';
 
-A factory definition is a versioned tree of YAML and Markdown files rooted at `factory.yaml`. It defines [Factory Workers](/factories/factory-agents/), an optional [Factory Blueprints](/factories/blueprints/) workflow, automations, runners, model routers, benchmarks, scorers, skills, and webhooks. Keys are case-sensitive.
+A factory definition is a versioned tree of YAML and Markdown files rooted at `factory.yaml`. Warp's format implements the MIT-licensed [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec). It defines [Factory Workers](/factories/factory-agents/), an optional [Factory Blueprints](/factories/blueprints/) workflow, automations, runners, model routers, benchmarks, scorers, skills, and webhooks. Keys are case-sensitive.
 
 Each worker file (`workers/<name>/worker.md`) defines a worker's role, execution settings, and shared instructions. A [blueprint](#blueprint) assigns a worker to a stage by its directory name (`stages.<name>.worker`), and supplies that stage's procedure, inputs, outputs, and gates.
 
@@ -160,10 +160,12 @@ name: payments-factory
 
 This YAML-extension configuration doesn't validate Markdown frontmatter. Use one of the [definition validators](#validate-a-definition) for Markdown files.
 
+For the open specification's JSON Schemas, see [Open Factory Spec schemas](https://github.com/warpdotdev/open-factory-spec/tree/main/schemas).
+
 ## `factory.yaml`
 
 **Required resource.**
-The root document names the factory, scopes it to repositories, and sets execution defaults.
+The root document names the factory, scopes it to repositories, and sets execution defaults. See the [Open Factory Spec `factory.yaml` guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/factory.md) and [full specification](https://github.com/warpdotdev/open-factory-spec/blob/main/SPEC.md).
 
 ```yaml title="factory.yaml"
 schemaVersion: v1alpha1
@@ -187,7 +189,7 @@ workerDefaults:
 
 {/* VERIFY: Confirm public Blueprint availability and successful application of a complete definition before publication; parser validation does not check team-dependent resources. */}
 
-Declares the workflow's stages, workers, transitions, and gates. See [Factory Blueprints](/factories/blueprints/) for the model and [Running an issue-to-PR blueprint](https://docs.warp.dev/guides/agent-workflows/running-an-issue-to-pr-blueprint/) for the complete exercise.
+Declares the workflow's stages, workers, transitions, and gates. See [Factory Blueprints](/factories/blueprints/) for the model, [Running an issue-to-PR blueprint](https://docs.warp.dev/guides/agent-workflows/running-an-issue-to-pr-blueprint/) for the complete exercise, and the [Open Factory Spec blueprints guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/blueprints.md) for the vendor-neutral specification.
 
 The blueprint derives worker delegation from stage assignments.
 
@@ -668,7 +670,7 @@ For per-agent harnesses and managed-secret authentication, see [`multi-harness`]
 #### `workerDefaults.workerHost`
 
 **Optional.**
-Where runs execute: `warp` for Warp-hosted compute, or the ID of a connected [self-hosted worker](/factories/self-hosting/). Omit the key for the workspace default. At the worker or automation level, use `null` or an empty string to clear an inherited host. Configure the backend on the worker; the definition selects only the worker and runner.
+Where runs execute: `warp` for Warp-hosted compute, or the ID of a connected [self-hosted worker](/factories/self-hosting/). Omit the key for the workspace default. Other values starting with lowercase `warp` (such as `warp-prod-01`) are reserved and rejected by validation. Use `warp` for Warp-hosted execution. At the worker or automation level, use `null` or an empty string to clear an inherited host. Configure the backend on the worker; the definition selects only the worker and runner.
 
 <span id="agentdefaultscomputerusemodel" />
 
@@ -710,7 +712,7 @@ Workers and automations can override `computerUseModel`. An omitted or `null` wo
 ## `workers/<name>/worker.md`
 
 **Required resource.** Every definition includes at least one worker file.
-Each worker has one file. The directory names the worker, the YAML frontmatter configures it, and the Markdown body contains its instructions.
+Each worker has one file. The directory names the worker, the YAML frontmatter configures it, and the Markdown body contains its instructions. See the [Open Factory Spec workers guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/workers.md) for the portable specification.
 
 For a blueprint worker, this file supplies execution settings and instructions shared across its stages. The blueprint supplies the assigned stage's procedure, inputs, outputs, and gates.
 
@@ -777,7 +779,7 @@ Legacy worker path for existing `agents/` definitions. It uses the same frontmat
 ## `automations/<name>/automation.md`
 
 **Optional resource.**
-Each automation has one file. The directory names the automation, the frontmatter defines its triggers and execution settings, and the Markdown body contains the starting prompt.
+Each automation has one file. The directory names the automation, the frontmatter defines its triggers and execution settings, and the Markdown body contains the starting prompt. See the [Open Factory Spec automations guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/automations.md) for the portable specification.
 
 ```markdown title="automations/labeled-issue/automation.md"
 ---
@@ -856,7 +858,7 @@ The `harness` object uses the same sparse override as an agent. Automation-level
 ## `runners/<name>.yaml`
 
 **Optional resource.**
-Runner files define compute. Agents and automations select a file by name with `runner`. See [cloud agent runners](/factories/runners/) for runtime behavior and [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) for Linux and macOS examples.
+Runner files define compute. Agents and automations select a file by name with `runner`. See [cloud agent runners](/factories/runners/) for runtime behavior, [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) for Linux and macOS examples, and the [Open Factory Spec runners guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/runners.md) for the portable specification.
 
 ```yaml title="runners/linux-build.yaml"
 description: Linux runner for payments builds and tests
@@ -887,7 +889,7 @@ Adds tools to the sandbox without changing the run's selected harness.
 
 | Field | Description |
 | --- | --- |
-| `capabilities.harnesses` | Additional CLI harnesses: `claude`, `claude-code` (an alias for `claude`), `codex`, `gemini`, or `pi`. Don't repeat a harness or its alias. The Warp Agent is always available and can't be listed here. |
+| `capabilities.harnesses` | Additional CLI harnesses: `claude`, `claude-code` (an alias for `claude`), `codex`, or `pi`. Don't repeat a harness or its alias. The Warp Agent is always available and can't be listed here. |
 | `capabilities.computerUse` | Set to `true` to include Computer Use tools. |
 
 For example, this Linux runner adds Codex and Computer Use tools:
@@ -965,7 +967,7 @@ Factory members who can access the router can also select it from model catalogs
 ## `benchmarks/<suite-slug>/suite.yaml`
 
 **Optional resource.**
-Benchmark suite files define trials for one worker, one blueprint stage, or a complete task, with reusable configurations and an ordered task list. The directory slug is the suite's stable identity; changing `name` doesn't move the file. See [benchmarking factory configurations](/factories/benchmarks/) for how to run a suite.
+Benchmark suite files define trials for one worker, one blueprint stage, or a complete task, with reusable configurations and an ordered task list. The directory slug is the suite's stable identity; changing `name` doesn't move the file. See [benchmarking factory configurations](/factories/benchmarks/) for how to run a suite and the [Open Factory Spec benchmarks guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/benchmarks.md) for the portable specification.
 
 ```yaml title="benchmarks/pull-request-review/suite.yaml"
 name: Pull request review
@@ -1056,7 +1058,7 @@ The GitHub or GitLab repositories and commits used as the task's starting state.
 ## `scorers/<name>/scorer.md`
 
 **Optional resource.**
-Scorer files classify sampled runs against a rubric. The directory is a stable slug; `name` identifies the Scorer. Frontmatter defines the labels and scoring settings, and the Markdown body holds the rubric. See [Configuring Scorers](/factories/measure-and-improve/scorers/) for how scores are used.
+Scorer files classify sampled runs against a rubric. The directory is a stable slug; `name` identifies the Scorer. Frontmatter defines the labels and scoring settings, and the Markdown body holds the rubric. See [Configuring Scorers](/factories/measure-and-improve/scorers/) for how scores are used and the [Open Factory Spec scorers guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/scorers.md) for the portable specification.
 
 ```markdown title="scorers/tests-run/scorer.md"
 ---
@@ -1148,7 +1150,7 @@ Place Self-improvement-specific skills at `self-improvement/skills/<skill-name>/
 ## `webhooks/<name>.yaml`
 
 **Optional resource.**
-Webhook files define [authenticated URLs](/factories/webhooks/) for JSON POST requests. Automation `webhook` triggers subscribe to them; the file name identifies the webhook. `secretName` references an existing [managed secret](/factories/secrets/), not secret material.
+Webhook files define [authenticated URLs](/factories/webhooks/) for JSON POST requests. Automation `webhook` triggers subscribe to them; the file name identifies the webhook. `secretName` references an existing [managed secret](/factories/secrets/), not secret material. See the [Open Factory Spec webhooks guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/webhooks.md) for the portable specification.
 
 ```yaml title="webhooks/internal-ci.yaml"
 authMode: token
@@ -1188,7 +1190,7 @@ On a Warp-managed factory, creating a webhook in the dashboard writes this file 
 ## Skills
 
 **Optional resource.**
-A skill is a directory containing `SKILL.md`, not a YAML key. Put shared skills under `skills/`. Worker-specific skills use `workers/<name>/skills/` in a `workers/` tree or `agents/<name>/skills/` in an `agents/` tree. To reuse skills elsewhere in the same repository or in an external repository, add a YAML reference file instead of copying the skill folders. See [factory skills](/factories/factory-skills/) for placement and [skills for agents](/agents/capabilities/skills/) for the file format.
+A skill is a directory containing `SKILL.md`, not a YAML key. Put shared skills under `skills/`. Worker-specific skills use `workers/<name>/skills/` in a `workers/` tree or `agents/<name>/skills/` in an `agents/` tree. To reuse skills elsewhere in the same repository or in an external repository, add a YAML reference file instead of copying the skill folders. See [factory skills](/factories/factory-skills/) for placement, [skills for agents](/agents/capabilities/skills/) for the file format, and the [Open Factory Spec skills guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/skills.md) for the portable specification.
 
 ### Skill reference files
 
@@ -1354,3 +1356,4 @@ Replace `SELF_HOSTED_WORKER_ID` with the worker's ID and pair it with a runner w
 * [Factory-definition pull request checks](/factories/integrations/github/#factory-definition-pull-request-checks) - Review validation results and protect merges
 * [Factory dashboard](/factories/factory-dashboard/#edit-definitions-in-the-factory-definition-tab) - Edit a Warp-managed definition
 * [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples) - Copy complete factory definitions and validation workflows
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Read the MIT-licensed specification, component guides, and portable JSON Schemas

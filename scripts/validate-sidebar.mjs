@@ -62,14 +62,14 @@ for (const route of ['', 'agents', 'factories', 'platform/overview']) {
 }
 for (const route of ['agents/inference/model-choice', 'agents/cli/models-and-usage',
 	'support-and-community/plans-and-billing/factory-billing', 'factories/infrastructure',
-	'platform', 'platform/team-access-billing-and-identity']) {
+	'platform', 'platform/access-and-identity']) {
 	assert.ok([...documentAt(route).querySelectorAll('main a[href]')].some((link) => {
 		const url = new URL(link.getAttribute('href'), `https://docs.warp.dev/${route}/`);
 		return url.origin === 'https://docs.warp.dev' && url.pathname === `/${billingRoute}/`;
 	}), `missing contextual billing handoff: /${route}`);
 }
 assert.ok(documentAt('platform/overview').querySelector(
-	'.sidebar-pane a[href="/platform/team-access-billing-and-identity/"]'),
+	'.sidebar-pane a[href="/platform/access-and-identity/"]'),
 	'standalone access and identity must retain its existing entry point');
 const billing = documentAt(billingRoute);
 assert.equal(billing.querySelector('h1')?.id, '_top',
@@ -111,6 +111,7 @@ assert.ok(documentAt('enterprise').querySelector('.sidebar-pane a[href="/support
 const supportBilling = [...documentAt('support-and-community').querySelectorAll('.sidebar-pane details')]
 	.find(group => group.querySelector(':scope > summary')?.textContent.trim() === 'Plans & billing');
 assert.deepEqual([...supportBilling.querySelectorAll('a[href]')].map(link => link.getAttribute('href')), [
+	'/support-and-community/plans-and-billing/',
 	'/support-and-community/plans-and-billing/usage-and-billing/',
 	'/support-and-community/plans-and-billing/factory-billing/',
 	'/support-and-community/plans-and-billing/enterprise-billing/',

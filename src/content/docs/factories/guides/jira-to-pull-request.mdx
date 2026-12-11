@@ -62,7 +62,7 @@ Connecting the Jira site to your workspace grants integration access; automation
 
    This example omits `worker`, so requests go to the foreman. Its project filter matches every agent session in that project.
 
-   For opt-in intake, add `labels: [factory-ready]` and apply the label before assigning Warp. The filter reads the work item's current labels when the session starts. Jira label names are case-sensitive. `keywords` does not restrict `agent_session_created`; use projects and labels to narrow sessions.
+   For opt-in intake, add `labels: [factory-ready]` and apply the label before assigning Warp. The filter reads the work item's current labels when the session starts. Jira label names are case-sensitive. `keywords` does not restrict `agent_session_created`; use `project_keys` and `labels`, or use `jql` instead. Because `jql` replaces `project_keys` and current-label filters and cannot be combined with them, move all project, label, and exclusion conditions into the query. See [Jira queries](/factories/automation-triggers/#jira-queries).
 
    Avoid overlapping project filters across factories. If two factories match the same project's session, both handle that work item.
 
