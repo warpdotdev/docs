@@ -252,7 +252,7 @@ A root `blueprint` or a nested stage (`blueprint.stages.<stage>`) can extend a W
 | `params` | Mapping of flat stage names to stage prompt parameters. Choices accept a string or `{ text: "..." }`; slots accept `{ text: "..." }` or `{ text: "" }`. |
 | `staffing` | Mapping of flat stage names (or `foreman` for the imported root scope) to local worker names or hosted worker references. |
 | `workers` | Mapping of hosted worker names (`warp/<roster>/<name>`, without `@<constraint>`) to local worker directory names that replace them across the extended blueprint. |
-| `gateOverrides` | Mapping of flat stage names to gate overrides: `null` to remove an existing gate, or `{ when, prompt, outputs }` to patch or add a gate. |
+| `gateOverrides` | Nested mapping of flat stage names to gate names (`gateOverrides.<stage>.<gate>`). Set an existing gate to `null` to remove it, or pass `{ when, prompt, outputs }` to patch or add a gate. |
 
 Referencing the same hosted worker at conflicting version constraints in one definition fails validation. When a local worker in `workers` extends the hosted worker it replaces, its constraint must admit the version selected by the base blueprint.
 

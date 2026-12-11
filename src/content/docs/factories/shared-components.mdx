@@ -51,7 +51,7 @@ Supported version constraints:
 * **Exact version** - Pin a canonical semantic version such as `1.0.0` (no leading `v`, no build metadata) to stay on one release until you change it.
 * **`latest`** - Resolves to the highest stable non-prerelease version across all major versions, including breaking major updates.
 
-Published production versions are immutable. If Warp yanks a version, range constraints and `latest` skip it; exact version pins continue to resolve it so existing factories don't break. Referencing the same hosted worker at two conflicting constraints in one factory definition fails validation.
+Published production versions are immutable. Yanked versions are excluded from new resolution, including exact pins. Referencing the same hosted worker at two conflicting constraints in one factory definition fails validation.
 
 ## Extending a shared blueprint
 
@@ -73,7 +73,7 @@ blueprint:
         warp/core/task-worker: task-worker
       params:
         implement:
-          visual_verification: required
+          visual_verification: always
       gateOverrides:
         spec:
           approval: null
@@ -126,7 +126,7 @@ If a newly published version conflicts with your local customizations (for examp
 In the factory dashboard, the "Warp Factory update blocked" dialog shows the current pinned version, the available version, the release notes, and the conflict detail. From that dialog you can:
 
 1. Click **Keep current version** to stay on the current version while you investigate or adjust your files manually.
-2. Click **Update to vVERSION** (or **Update with agent** when multiple components are held) to launch an automated repair run that updates your customizations for the new version.
+2. Click **Update to vVERSION** (or **Update with agent** when multiple components are held) to start an agent run that proposes the smallest change to resolve the conflict while keeping your version ranges and customizations. Review and apply the proposed update through your [definition's normal review workflow](/factories/factory-as-code/#where-the-definition-lives), then confirm the update hold clears on the **Blueprint** page.
 
 ### Ejecting to local files
 
