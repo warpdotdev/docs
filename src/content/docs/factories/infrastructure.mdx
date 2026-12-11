@@ -10,7 +10,7 @@ import { VARS } from '@data/vars';
 
 Choose an execution model for your factory based on where its code must run and who operates the compute. Warp-hosted execution is the default. Managed self-hosting keeps checkout and command execution in your network while Warp coordinates the work.
 
-Both options use the same [factory definition](/factories/factory-as-code/), [runners](/factories/runners/), and [factory dashboard](/factories/factory-dashboard/). The execution host changes the location of checkout, command execution, and the sandbox filesystem. Review inference, storage, and credential boundaries separately in [Factory security](/factories/security/).
+Both options use the same [factory definition](/factories/factory-as-code/), [runners](/factories/runners/), and [factory dashboard](/factories/factory-dashboard/). The execution host changes the location of checkout, command execution, and the sandbox filesystem. Review inference, storage, and credential boundaries separately in [factory security](/factories/security/).
 
 ## Choose an execution model
 
@@ -47,7 +47,7 @@ For a description of the architecture, see the [cloud agent run lifecycle](/plat
 
 * Route integration events, schedules, and webhooks to workers with [factory automations](/factories/automations/).
 * Send work from Slack, Linear, Jira, GitHub, and GitLab through [factory integrations](/factories/connect-your-factory/).
-* Find a factory and dispatch work by UID from your service using [Factory endpoints](/factories/factory-api/).
+* Find a factory and dispatch work by UID from your service using [factory endpoints](/factories/factory-api/).
 * Coding agents can hand work to a factory through [Factory MCP](/factories/factory-mcp/).
 
 For standalone cloud-agent triggers, see [cloud agents](/platform/).
@@ -70,7 +70,7 @@ For backend selection guidance, including Command and one-shot Direct options, s
 
 Task platforms depend on the backend: Docker uses a `linux/amd64` or `linux/arm64` daemon, Kubernetes uses Linux task nodes, and Direct uses the OS and architecture of the self-hosted runner's host. A native self-hosted runner on macOS or Windows can connect to a Linux Docker daemon; the task still runs on Linux. See [Runner settings by execution host](/factories/runners/#runner-settings-by-execution-host).
 
-See the [network requirements](/factories/self-hosting/security-and-networking/#network-requirements) for outbound destinations and ports, and the [Self-hosting quickstart](/factories/self-hosting/quickstart/) to connect a self-hosted runner. The factory definition selects the connected self-hosted runner with [`workerHost`](/factories/factory-as-code/#agentdefaultsworkerhost). For a complete configuration with compatible compute settings, see [`self-hosted-worker`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/self-hosted-worker).
+See the [network requirements](/factories/self-hosting/security-and-networking/#network-requirements) for outbound destinations and ports, and the [Self-hosting quickstart](/factories/self-hosting/quickstart/) to connect a self-hosted runner. The factory definition selects the connected self-hosted runner with [`workerHost`](/factories/factory-as-code/#agentdefaultsworkerhost). For a complete configuration with compatible compute settings, see [`self-hosted-worker`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/self-hosted-worker).
 
 Unmanaged self-hosted agents and other CLI agents can't serve as a factory's execution host, but they can exchange work with a factory through [Factory MCP](/factories/factory-mcp/).
 
