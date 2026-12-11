@@ -57,7 +57,9 @@ Once published, a production version cannot be changed. Updates are published as
 
 ## Extending a shared blueprint
 
-You can extend a shared blueprint at the root `blueprint` key in `factory.yaml` or inside a stage (`blueprint.stages.<stage>.extends`), up to a maximum nesting depth of two `extends` steps below your factory. An extending blueprint or stage inherits the base graph and cannot override `worker`, `start`, or `stages` directly. If you need to restructure stages or transitions beyond what overlays support, [eject](#ejecting-to-local-files) the Warp-managed blueprint or stage into local files at any point.
+Use `extends` at the root `blueprint` key in `factory.yaml` or within a stage (`blueprint.stages.<stage>.extends`) to reuse a shared blueprint. Up to two `extends` steps are supported below the factory. Omit `worker`, `start`, and `stages` from that same configuration block and customize the inherited workflow with the fields below.
+
+To edit the inherited stages and transitions directly, [eject](#ejecting-to-local-files) the blueprint or stage. Ejecting is available for Warp-managed factory definitions and stops Warp updates for that component.
 
 To embed `warp/core@^1` inside a stage and customize it with overlays, edit `factory.yaml`:
 
@@ -86,7 +88,7 @@ This example assumes your factory defines local `foreman` and `task-worker` file
 
 Supported blueprint overlay fields:
 
-* **`params.<stage>.<param>`** - Sets stage prompt parameters using flat stage names (no `/` path prefix). Choice parameters accept a bare string or `{ text: "..." }`; text slots accept `{ text: "..." }` or `{ text: "" }`.
+* **`params.<stage>.<param>`** - Sets stage prompt parameters using flat stage names (no `/` path prefix). Choice parameters accept a bare string or `{ text: "..." }`. Text slots accept `{ text: "..." }` or `{ text: "" }`.
 * **`staffing.<stage>`** - Reassigns a stage (or `foreman` for the imported root scope) to a local worker or hosted worker reference.
 * **`workers.<warp/roster/name>`** - Replaces a hosted worker everywhere the extended blueprint staffs it with a local worker directory name. When that local worker extends the hosted worker, its version constraint must admit the version selected by the base blueprint.
 * **`gateOverrides.<stage>.<gate>`** - Sets an existing gate to `null` to remove it, or passes `{ when, prompt, outputs }` to override fields or add a gate.
