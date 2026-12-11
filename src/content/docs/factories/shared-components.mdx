@@ -112,10 +112,10 @@ params:
 Other frontmatter fields override the base worker's defaults. A `harness` block merges field-by-field unless `type` changes, and `model` and `harness` remain mutually exclusive.
 
 :::caution
-Set worker parameter overrides in frontmatter `params` rather than in the Markdown body. A text override replaces a parameter's default; use `additional_instructions` to append guidance without replacing existing sections. Defining a local worker extension does not replace a hosted worker in an extended blueprint until you map it with `workers` or `staffing`.
+Set worker parameters in frontmatter `params`, not the Markdown body. Text overrides replace default instructions. To add guidance without replacing instructions, use `additional_instructions`. To use your local worker in an extended blueprint, map it with `workers` or `staffing`.
 :::
 
-Hosted workers do not install skill files. Provide integration skills (such as GitHub, Slack, or Linear) in your own factory definition; the hosted core workers fall back to built-in forge guidance when a skill isn't present.
+Hosted workers do not install skill files. You can add integration skills, such as GitHub, Slack, or Linear, to your factory definition. When a code-hosting skill is missing, hosted core workers use built-in guidance for that service.
 
 ## Managing updates and ejecting
 
@@ -130,7 +130,7 @@ If a newly published version conflicts with your local customizations (for examp
 In the factory dashboard, the "Warp Factory update blocked" dialog shows the current pinned version, the available version, the release notes, and the conflict detail. From that dialog you can:
 
 1. Click **Keep current version** to stay on the current version while you investigate or adjust your files manually.
-2. Click **Update to vVERSION** (or **Update with agent** when multiple components are held) to start an agent run that proposes the smallest change to resolve the conflict while keeping your version ranges and customizations. Review and apply the proposed update through your [definition's normal review workflow](/factories/factory-as-code/#where-the-definition-lives), then confirm the update hold clears on the **Blueprint** page.
+2. Click **Update to vVERSION** (or **Update with agent** for multiple blocked components). An agent proposes a minimal fix that preserves your version ranges and customizations. Review and apply it through your [definition's review workflow](/factories/factory-as-code/#where-the-definition-lives). On the **Blueprint** page, confirm the update hold has cleared.
 
 ### Ejecting to local files
 
