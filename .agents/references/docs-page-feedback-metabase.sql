@@ -1,24 +1,11 @@
--- Docs site analytics → BigQuery → Metabase
--- Table: `warp-data-357114.prod.stg_website_events`
--- Pipeline: RudderStack (same as docs_404 / weekly-404-monitor)
--- Metabase: Native query → database "BigQuery prod" (id 2)
+-- Warehouse SQL for docs site analytics (RudderStack website-events path).
+-- Event contract + code pointers: docs-page-feedback.md
+-- One Metabase / BI question per SELECT (do not paste this file whole).
 --
--- Events (track unless noted):
---   docs_page_view       — HTML page views (also RS page() calls)
---   docs_page_feedback   — footer thumbs
---   docs_search          — Pagefind search queries
---   docs_agent_retrieve  — GET /retrieve (agents / MCP-style content)
---   docs_404             — broken URLs
---
--- GitBook Insights mapping:
---   Traffic → page_view + search + feedback
---   Agents & MCP → agent_retrieve
---   Broken links → docs_404
---   AI Assistant → Kapa product analytics (not this table)
+-- Events: docs_page_view, docs_page_feedback, docs_search,
+--         docs_agent_retrieve, docs_404
 
--- ---------------------------------------------------------------------------
--- 1) Page views by section (last 28 days) — Traffic
--- ---------------------------------------------------------------------------
+-- 1) Page views by section (28d)
 SELECT
   JSON_VALUE(event_properties, '$.page_section') AS page_section,
   COUNT(*) AS page_views,
@@ -30,9 +17,7 @@ WHERE event_type = 'track'
 GROUP BY 1
 ORDER BY page_views DESC;
 
--- ---------------------------------------------------------------------------
--- 2) Top pages by views (last 28 days)
--- ---------------------------------------------------------------------------
+-- 2) Top pages by views (28d)
 SELECT
   JSON_VALUE(event_properties, '$.page_path') AS page_path,
   COUNT(*) AS page_views,
@@ -45,9 +30,7 @@ GROUP BY 1
 ORDER BY page_views DESC
 LIMIT 200;
 
--- ---------------------------------------------------------------------------
--- 3) Feedback up/down by page (last 28 days)
--- ---------------------------------------------------------------------------
+-- 3) Feedback up/down by page (28d)
 SELECT
   JSON_VALUE(event_properties, '$.page_path') AS page_path,
   JSON_VALUE(event_properties, '$.vote') AS vote,
@@ -61,9 +44,7 @@ GROUP BY 1, 2
 ORDER BY votes DESC
 LIMIT 500;
 
--- ---------------------------------------------------------------------------
--- 4) Downvotes with comments
--- ---------------------------------------------------------------------------
+-- 4) Down votes with comments (28d)
 SELECT
   event_date,
   JSON_VALUE(event_properties, '$.page_path') AS page_path,
@@ -79,9 +60,7 @@ WHERE event_type = 'track'
 ORDER BY event_timestamp DESC
 LIMIT 500;
 
--- ---------------------------------------------------------------------------
--- 5) Helpfulness rate vs page views (min feedback volume)
--- ---------------------------------------------------------------------------
+-- 5) Helpful rate vs views (28d, min 5 feedback votes)
 WITH views AS (
   SELECT
     JSON_VALUE(event_properties, '$.page_path') AS page_path,
@@ -118,9 +97,7 @@ WHERE IFNULL(f.feedback_total, 0) >= 5
 ORDER BY downs DESC, page_views DESC
 LIMIT 200;
 
--- ---------------------------------------------------------------------------
--- 6) Top search queries (last 28 days)
--- ---------------------------------------------------------------------------
+-- 6) Top search queries (28d)
 SELECT
   JSON_VALUE(event_properties, '$.query') AS query,
   COUNT(*) AS searches,
@@ -134,15 +111,15 @@ GROUP BY 1
 ORDER BY searches DESC
 LIMIT 200;
 
--- ---------------------------------------------------------------------------
--- 7) Agent retrieve volume (Agents & MCP analogue)
--- ---------------------------------------------------------------------------
+-- 7) Agent retrieve volume by day / UA class (28d)
 SELECT
   event_date,
   JSON_VALUE(event_properties, '$.user_agent_class') AS user_agent_class,
   COUNT(*) AS retrieves,
-  COUNTIF(JSON_VALUE(event_properties, '$.ok') = 'true'
-    OR JSON_VALUE(event_properties, '$.ok') = '1') AS ok_count,
+  COUNTIF(
+    JSON_VALUE(event_properties, '$.ok') = 'true'
+    OR JSON_VALUE(event_properties, '$.ok') = '1'
+  ) AS ok_count,
   AVG(SAFE_CAST(JSON_VALUE(event_properties, '$.chunk_count') AS INT64)) AS avg_chunks
 FROM `warp-data-357114.prod.stg_website_events`
 WHERE event_type = 'track'
@@ -151,9 +128,7 @@ WHERE event_type = 'track'
 GROUP BY 1, 2
 ORDER BY 1, 2;
 
--- ---------------------------------------------------------------------------
--- 8) Daily traffic overview
--- ---------------------------------------------------------------------------
+-- 8) Daily event counts (90d) — line: X=event_date Y=events series=event_name
 SELECT
   event_date,
   event_name,
@@ -172,10 +147,10 @@ WHERE event_type = 'track'
 GROUP BY 1, 2
 ORDER BY 1, 2;
 
--- ---------------------------------------------------------------------------
--- 9) Smoke test — any docs analytics in last 7 days
--- ---------------------------------------------------------------------------
-SELECT event_name, COUNT(*) AS n
+-- 9) Smoke — event counts last 7d
+SELECT
+  event_name,
+  COUNT(*) AS n
 FROM `warp-data-357114.prod.stg_website_events`
 WHERE event_type = 'track'
   AND event_name IN (
