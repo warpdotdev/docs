@@ -56,6 +56,8 @@ Self-hosted runner settings don't provision capacity. Worker configuration contr
 
 ## Operating systems
 
+For Warp-hosted Windows and macOS VMs, check [preinstalled software](#preinstalled-software) before writing `setupCommands`.
+
 <Tabs>
   <TabItem label="Linux">
     Warp-hosted Linux runners execute the agent in a fresh Docker container. The selected image provides the agent's base filesystem and toolchain.
@@ -110,6 +112,86 @@ Self-hosted runner settings don't provision capacity. Worker configuration contr
     Self-hosted Docker and Kubernetes backends run Linux tasks, even when the worker process runs on another OS. Use [Warp-hosted execution](/factories/warp-hosting/) for Windows runners.
   </TabItem>
 </Tabs>
+
+## Preinstalled software
+
+Warp-hosted Windows and macOS VMs include common build tools, language runtimes, and SDKs so you can limit `setupCommands` to project-specific dependencies. Linux runners use the toolchain from your Docker image, and self-hosted workers use your own host or container environment.
+
+Preinstalled versions change as Warp updates VM images. If your build depends on a specific version, install or pin it in `setupCommands`.
+
+### Windows
+
+Warp-hosted Windows runners run Windows Server 2022 Standard (x86-64, build `20348.5761`).
+
+| Category | Software |
+| --- | --- |
+| Shells | PowerShell 7.6.8, Windows PowerShell 5.1, Git Bash 5.3.15 |
+| Source control and utilities | Git 2.56.0, GitHub CLI 2.103.0, jq 1.8.2 |
+| Package managers | Chocolatey 2.7.4, npm 10.9.9, Yarn 1.22.22 |
+| Visual Studio | Visual Studio Enterprise 2022 (17.14.42) |
+| Native build tools | MSVC toolsets 14.29 and 14.44, MSBuild 17.14, CMake 3.31.6, Ninja 1.13.2, LLVM 20.1.8 |
+| Windows SDKs | 10.0.17763.0, 10.0.19041.0, 10.0.22621.0, 10.0.26100.0 |
+| .NET SDKs | 8.0, 9.0, and 10.0 SDK families |
+| .NET runtimes | .NET, ASP.NET Core, and Windows Desktop 8.0, 9.0, and 10.0 |
+| Rust | Rust and Cargo 1.99.1 (MSVC toolchain) |
+| Node.js | 22.23.4 on `PATH`; 24.22.1 installed |
+| Python | 3.12.10 on `PATH`; 3.11, 3.13, 3.14, and 3.15 installed |
+| Java | Temurin JDK 8 on `PATH`; JDKs 11, 17, 21, and 25 installed |
+| Other language tools | Go 1.24.13 and Ruby 3.3.12 on `PATH`; Maven 3.9.16, Gradle 9.8.2 |
+| Cloud tools | AWS CLI, Azure CLI |
+| Browsers | Chrome, Edge, Firefox |
+
+MSVC (`cl.exe`) and MSBuild aren't on the default `PATH`. Initialize the Visual Studio developer environment in your setup script before calling them by name, and use `vswhere` to locate Visual Studio instead of hardcoding a path.
+
+Common tools that aren't preinstalled include `winget`, Scoop, pnpm, `protoc`, `cargo-nextest`, and `gcloud`. Install them in `setupCommands` if your workflow needs them.
+
+To check what's available in your Windows runner at runtime:
+
+```powershell
+Get-Command git, pwsh, dotnet, node, python, cmake
+dotnet --list-sdks
+dotnet --list-runtimes
+vswhere -all -products '*' -format json -utf8
+```
+
+### macOS
+
+The default macOS 26 runner image uses macOS 26.6.2 (build `25G83`) on Apple Silicon. macOS 14, 15, and 27 images ship with different versions.
+
+| Category | Software |
+| --- | --- |
+| Shells | zsh 5.9, system Bash 3.2.57, Homebrew Bash 5.3.20 |
+| Source control and utilities | Git 2.56.0, GitHub CLI 2.103.3, jq 1.8.2 |
+| Package managers | Homebrew 7.0.12, npm 11.20.0, Yarn 1.22.22, pnpm 12.16.1, Bundler 4.0.23, CocoaPods 1.17.0 |
+| Xcode | 26.2, 26.3, 26.4.1, 26.5, 26.6, 27.0, 27.1, and 27.2 |
+| Default Apple toolchain | Xcode 26.4.1, Swift 6.3.1, Apple Clang 21.0.0 |
+| Apple SDKs | macOS, iOS, tvOS, watchOS, visionOS, and DriverKit (in the selected Xcode) |
+| Simulator runtimes | iOS, tvOS, watchOS, and visionOS |
+| Build tools | CMake 4.4.5, Homebrew LLVM |
+| Rust | Rust and Cargo 1.99.1 |
+| Node.js | 26.13.0 on `PATH` |
+| Python | Homebrew Python 3.15.2 and 3.14.10; Command Line Tools Python 3.9.6 |
+| Java | Homebrew JDKs 17 and 27 |
+| Other language tools | Go 1.27.3, Ruby 3.4.12 on `PATH`, Maven 3.10.0, Gradle 9.8.2 |
+| Cloud tools | AWS CLI, Azure CLI, Google Cloud CLI |
+| Browsers | Chrome, Safari |
+
+Multiple Xcode versions are installed side by side, and the newest version isn't always active by default. Check or switch the active developer directory with `xcode-select` before building.
+
+Common tools that aren't preinstalled include Ninja, `protoc`, and `cargo-nextest`. Install them with Homebrew in `setupCommands` if your workflow needs them.
+
+To check the OS version, active Xcode toolchain, and available simulator runtimes in your macOS runner:
+
+```bash
+sw_vers
+xcode-select -p
+xcodebuild -version
+xcrun simctl list runtimes
+```
+
+### Warp-supplied CLI tools
+
+Warp bundles GitHub CLI (`gh`), GitLab CLI (`glab` 1.126.0), and `jq` with the runner runtime. On Windows and macOS VMs, the VM's preinstalled `gh` and `jq` appear earlier on `PATH` and take precedence over Warp's bundled copies. Run `gh --version`, `glab --version`, and `jq --version` to confirm the active versions in your runner.
 
 ## Managing runners with the legacy CLI
 
