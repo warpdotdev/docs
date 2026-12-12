@@ -1,6 +1,227 @@
 {
-  "claims": [],
-  "page_sha256": "34c26bccf90957b9483b4f91b4801a1b0be28f36ec2f9965ac21f0f8b3482137",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:db97e8211b0c0be003d6bfbe984c064aee19bb3beffb0d69d3953a796d10a27f",
+      "claim_id": "sha256:889bd1c2711ff379b249e21d023c0684883ea93dad0fb54c4fcffb689b752195",
+      "entity": "agent-questions",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-skip",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can skip questions. The Agent receives the skipped state and continues with its best judgment.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/agent-questions.mdx",
+        "content_sha256": "42e94ea9a9cc60542efd9a7679652f78d195bed5626e9fe04231a1dee92f8740",
+        "heading": "Key features",
+        "heading_anchor": "key-features",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/agent-questions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/agent-questions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6218b0e92e0ac0b499261977ee192ee09707410ded0dc6a8dc143dbd3a78b5c5",
+      "claim_id": "sha256:9cdeb9df66a3e7540d79d06232f923d90e89efd28a76dc7cfb71652961999e0e",
+      "entity": "agent-questions",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supports-multiple-questions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A single card can contain multiple questions",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/agent-questions.mdx",
+        "content_sha256": "42e94ea9a9cc60542efd9a7679652f78d195bed5626e9fe04231a1dee92f8740",
+        "heading": "Key features",
+        "heading_anchor": "key-features",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/agent-questions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/agent-questions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e20287047df136d120ed8def15f54b0b46a11f1e989126836f3d4fec3f522f38",
+      "claim_id": "sha256:3be1c30e59dadba4d2cb42a40c012d72d7dc20e1b5ab2a525025b6e655a7bcaf",
+      "entity": "ask-questions-never",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "pauses-for-questions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The Agent does not pause for clarifying questions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/agent-questions.mdx",
+        "content_sha256": "42e94ea9a9cc60542efd9a7679652f78d195bed5626e9fe04231a1dee92f8740",
+        "heading": "Controlling when the Agent asks questions",
+        "heading_anchor": "controlling-when-the-agent-asks-questions",
+        "line_end": 45,
+        "line_start": 45,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/agent-questions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/agent-questions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9672a4f23e97a8e817c4d07bbbaec9bdc1b8f48a4d9e1e55510f3cc7e43080d1",
+      "claim_id": "sha256:6e3f49a0db5ee1920b9b326f60062f728cb5a353a5894761ffe400387ff293bd",
+      "entity": "ask-questions-unless-auto-approve",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "pauses-in-auto-approve",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp skips questions while auto-approve is on.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/agent-questions.mdx",
+        "content_sha256": "42e94ea9a9cc60542efd9a7679652f78d195bed5626e9fe04231a1dee92f8740",
+        "heading": "Controlling when the Agent asks questions",
+        "heading_anchor": "controlling-when-the-agent-asks-questions",
+        "line_end": 46,
+        "line_start": 46,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/agent-questions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/agent-questions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:715bc4a1a54269a038e20548412848bc13666fccbfb58aee2993cb84c7942d12",
+      "claim_id": "sha256:94824ca1013ff89ffea12c8440d16487f0904f9b3bc9a1b2accbe4b4513af86f",
+      "entity": "ask-questions-always",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "pauses-in-auto-approve",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The Agent can pause for your answer even when auto-approve is on.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/agent-questions.mdx",
+        "content_sha256": "42e94ea9a9cc60542efd9a7679652f78d195bed5626e9fe04231a1dee92f8740",
+        "heading": "Controlling when the Agent asks questions",
+        "heading_anchor": "controlling-when-the-agent-asks-questions",
+        "line_end": 47,
+        "line_start": 47,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/agent-questions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/agent-questions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "42e94ea9a9cc60542efd9a7679652f78d195bed5626e9fe04231a1dee92f8740",
   "path": "src/content/docs/agents/local-agents/interacting-with-agents/agent-questions.mdx",
   "schema_version": 1
 }

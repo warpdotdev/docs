@@ -1,13 +1,12 @@
 {
   "claims": [
     {
-      "category": "product-behavior",
-      "claim_content_fingerprint": "sha256:aed7fb98e75c82ac73daacebb3e848498bae62631ef64637fa9d763316d2f706",
-      "claim_id": "sha256:26ce53eb5977ef6def7cc94d8999f4fc7528b19ee1c431c6a69b3ae24292e781",
-      "entity": "computer-use-pr-artifacts",
-      "extraction_confidence": 0.95,
+      "claim_content_fingerprint": "sha256:1b67d75e06a5d44d7b16b6343dca26fe49cc79deca378414f4e4ad979634008d",
+      "claim_id": "sha256:674760868d9347129e4ad1421e55678ce063acbdd1359c2c205ed16b9d0fbd56",
+      "entity": "capture-sharing",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "maximum-screenshots",
+      "predicate": "same-across-harnesses",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -22,29 +21,381 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Up to 10 screenshots are attached per pull request.",
+      "quote": "Runs on the Warp Agent and runs on a [third-party harness with Computer Use](/agents/capabilities/computer-use/#computer-use-with-third-party-harnesses) attach and share captures the same way, under the same team setting.",
       "source": {
-        "canonical_identity": "route:/agents/capabilities/computer-use/artifacts-in-prs",
-        "canonical_route": "/agents/capabilities/computer-use/artifacts-in-prs",
-        "content_sha256": "b8606682976e14ef36664d16cbe9faced3c3fbf660331eb8a63d154c056a53c1",
-        "heading": "What gets attached",
-        "heading_anchor": "what-gets-attached",
-        "line_end": 17,
-        "line_start": 17,
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "content_sha256": "d8c9b70e26f117f7eb7c2cb3b9de316d47dc9f79c278f6ce2ce54a6fcea4bb36",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 12,
+        "line_start": 12,
         "path": "src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/computer-use/artifacts-in-prs/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2575813d0b8e1f8ecfe5d6a14289921e8792fcb82c9810ce0e6f2d6d555243d6",
+      "claim_id": "sha256:0c56fd7f76e5080bc2673e64de9c9ea38c920ff53332a24a6c4ae36bb5740b42",
+      "entity": "pr-artifact-screenshots",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "maximum",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Screenshots** - UI states the agent captures during its Computer Use session. Up to 10 screenshots are attached per pull request.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "content_sha256": "d8c9b70e26f117f7eb7c2cb3b9de316d47dc9f79c278f6ce2ce54a6fcea4bb36",
+        "heading": "What gets attached",
+        "heading_anchor": "what-gets-attached",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/artifacts-in-prs/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
         "normalized": 10,
+        "raw": 10,
         "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ff6f2bc36c2aed01375d48be7de7f6cf90f1db8b97379a827bd22f865d4a270c",
+      "claim_id": "sha256:9f5b931e83a2b427ce1550e8fa9fb20a5359ba6f730ea0bd282ef3f7f37c4bd3",
+      "entity": "agent-artifact-attachments",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "default-mode",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Link only (default)** - Screenshots and recordings are attached as private links to a media page that shows one capture. Warp checks each viewer's access when they open the link.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "content_sha256": "d8c9b70e26f117f7eb7c2cb3b9de316d47dc9f79c278f6ce2ce54a6fcea4bb36",
+        "heading": "Attachment modes",
+        "heading_anchor": "attachment-modes",
+        "line_end": 25,
+        "line_start": 25,
+        "path": "src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/artifacts-in-prs/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": [
+          "link-only"
+        ],
+        "raw": [
+          "link-only"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ee912a87c03f691e6c494efc7e0e110957470ca5cc62a63acd78a6695bb99bf7",
+      "claim_id": "sha256:cb3f2a20c2ca118f49f351f9f7b1ff629bf544c64d863fb78b1eb3ce51c3fea8",
+      "entity": "agent-artifact-attachments",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "checks-viewer-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "link-only"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Link only (default)** - Screenshots and recordings are attached as private links to a media page that shows one capture. Warp checks each viewer's access when they open the link.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "content_sha256": "d8c9b70e26f117f7eb7c2cb3b9de316d47dc9f79c278f6ce2ce54a6fcea4bb36",
+        "heading": "Attachment modes",
+        "heading_anchor": "attachment-modes",
+        "line_end": 25,
+        "line_start": 25,
+        "path": "src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/artifacts-in-prs/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1f431b10aca380b74042669e55d9b46e5b4aa1cd05c08461b98406eaa30042f0",
+      "claim_id": "sha256:f803dfb684f72f399fbdac3feca59d83aa246057752c28d3ae3807ac0b8253da",
+      "entity": "agent-artifact-attachments",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "publicly-accessible",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "embed"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Embed** - Screenshots render inline, and recordings appear as links with preview thumbnails when available. The linked media is published at stable, publicly accessible URLs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "content_sha256": "d8c9b70e26f117f7eb7c2cb3b9de316d47dc9f79c278f6ce2ce54a6fcea4bb36",
+        "heading": "Attachment modes",
+        "heading_anchor": "attachment-modes",
+        "line_end": 26,
+        "line_start": 26,
+        "path": "src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/artifacts-in-prs/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6e22e2094db364296ebbfa77a7749219d881ed9e504846638142f2a29cbcb824",
+      "claim_id": "sha256:1a4eaafa77b12101d3bf2657fb4f83fbd7faac33b8acd613558204929d7dd167",
+      "entity": "agent-artifact-attachments",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "pr-attachments-enabled",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "disabled"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Disabled** - No screenshots or recordings are attached to pull requests.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "content_sha256": "d8c9b70e26f117f7eb7c2cb3b9de316d47dc9f79c278f6ce2ce54a6fcea4bb36",
+        "heading": "Attachment modes",
+        "heading_anchor": "attachment-modes",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/artifacts-in-prs/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:28e24477926c8ec2f67a292f522ade5c663526a05b2a7a87a26d69a207b659b8",
+      "claim_id": "sha256:fef972bdb0ad95cb529b437130ae4696cb33cec65800ac1f9b60869f640a29f3",
+      "entity": "agent-artifact-attachments",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "configurable-by",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Team admins control the attachment mode from the [Admin Panel](https://app.warp.dev/admin/):",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "content_sha256": "d8c9b70e26f117f7eb7c2cb3b9de316d47dc9f79c278f6ce2ce54a6fcea4bb36",
+        "heading": "Changing the attachment mode",
+        "heading_anchor": "changing-the-attachment-mode",
+        "line_end": 35,
+        "line_start": 35,
+        "path": "src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/artifacts-in-prs/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "team-admin"
+        ],
+        "raw": [
+          "team-admin"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ec3fabe88e49bd095773cb741c3fec1e28d017098dab1fbfb697014e08b70f8c",
+      "claim_id": "sha256:836252246bf6b9d2f059d628510b7293dd710a3d6587ce075d34a9069729a72c",
+      "entity": "capture-sharing",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "current-run-only",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Ask an agent to share Computer Use screenshots or video recordings in a Slack message, Linear comment, issue or pull request comment, or chat reply. The agent receives links for captures from its current run and chooses the relevant ones. Captures from child agents stay with those child runs, so each child agent must share its own links.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "content_sha256": "d8c9b70e26f117f7eb7c2cb3b9de316d47dc9f79c278f6ce2ce54a6fcea4bb36",
+        "heading": "Sharing captures outside pull requests",
+        "heading_anchor": "sharing-captures-outside-pull-requests",
+        "line_end": 43,
+        "line_start": 43,
+        "path": "src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/artifacts-in-prs/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:673717e3ea98e812e72e200eacc2896e6562f03171d2f75834a2c8b0512a9cc8",
+      "claim_id": "sha256:bd2bede28838dc82467ff915cdcd2aab24457061e59b1ccd9632c81bfd43f5f7",
+      "entity": "capture-sharing",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "links-available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "disabled"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Disabled** - The agent can't get links for sharing captures.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "content_sha256": "d8c9b70e26f117f7eb7c2cb3b9de316d47dc9f79c278f6ce2ce54a6fcea4bb36",
+        "heading": "Sharing captures outside pull requests",
+        "heading_anchor": "sharing-captures-outside-pull-requests",
+        "line_end": 51,
+        "line_start": 51,
+        "path": "src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/artifacts-in-prs/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
       }
     }
   ],
-  "page_sha256": "b8606682976e14ef36664d16cbe9faced3c3fbf660331eb8a63d154c056a53c1",
+  "page_sha256": "d8c9b70e26f117f7eb7c2cb3b9de316d47dc9f79c278f6ce2ce54a6fcea4bb36",
   "path": "src/content/docs/agents/capabilities/computer-use/artifacts-in-prs.mdx",
   "schema_version": 1
 }

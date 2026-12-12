@@ -1,6 +1,517 @@
 {
-  "claims": [],
-  "page_sha256": "55e1c58ca0a53bb923ad329468458104f7aa85bab3e4e1805eaba3e02c2cd3cd",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:b5f3ecc969ba0ab33787711d77dc9d3315d08692b0d3f28df0c45fdbe43296fd",
+      "claim_id": "sha256:d43711a14af002d03cde930c76aec69780961d4b63482d89f235402a970d3460",
+      "entity": "cli-handoff",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "includes-untracked-files",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp snapshots your uncommitted repository changes, including untracked files, and applies them in the cloud run.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "content_sha256": "e891104624d448a1955bf0a89904d60f839cfc5167db255230a1c2b74205d2d2",
+        "heading": "Hand off to a cloud agent",
+        "heading_anchor": "hand-off-to-a-cloud-agent",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/cloud-and-orchestration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d2ecd0a84d43727a54428054c363aa162b01e9be5445fc55075145d888a7a012",
+      "claim_id": "sha256:3ed1ce87793f3ebad1c8a0c1f55f6860fe07c9c87a0533093a2726d0f042500e",
+      "entity": "cli-handoff",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "leaves-local-conversation-intact",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp forks the conversation, so the cloud agent sees the full transcript and your local conversation stays untouched.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "content_sha256": "e891104624d448a1955bf0a89904d60f839cfc5167db255230a1c2b74205d2d2",
+        "heading": "Hand off to a cloud agent",
+        "heading_anchor": "hand-off-to-a-cloud-agent",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/cloud-and-orchestration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:10b9e64b39bc8c56318962c96c31b43af19626f7d024319d04fc3da823229a42",
+      "claim_id": "sha256:21541af9f7917dada80a692ce9f5dcd9ac73a236295a6a8d584c390b0945f1ed",
+      "entity": "cli-handoff",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "available-with-active-command-or-children",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can't hand off while a command is still running, or while the conversation has child agents that are in progress or blocked.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "content_sha256": "e891104624d448a1955bf0a89904d60f839cfc5167db255230a1c2b74205d2d2",
+        "heading": "Hand off a conversation",
+        "heading_anchor": "hand-off-a-conversation",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/cloud-and-orchestration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:087824ed5840ef62233dbef9ff72fa5b558dbd56015a6b5f8aff326170212c70",
+      "claim_id": "sha256:96b0eeeccaf1dd906a06f56bd8d135e2de92dd32ab256b05c863ded5ac583b26",
+      "entity": "cli-handoff",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "moves-orchestration-children",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Handing off an orchestrator forks only its own conversation. The orchestration and its child agents stay local.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "content_sha256": "e891104624d448a1955bf0a89904d60f839cfc5167db255230a1c2b74205d2d2",
+        "heading": "Hand off a conversation",
+        "heading_anchor": "hand-off-a-conversation",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/cloud-and-orchestration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:aba34782c7003c8bdbba192ddac8a5872de16d3a6264818b8c3ac1c5687a5fce",
+      "claim_id": "sha256:3a7e374dad6aa99dd1468bc3c78c46fab4c4eb9abb953d9f513f91bae3202f15",
+      "entity": "cli-cloud-resume",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-finished-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Cloud runs that are still in progress or blocked can't be opened in the CLI.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "content_sha256": "e891104624d448a1955bf0a89904d60f839cfc5167db255230a1c2b74205d2d2",
+        "heading": "Resume cloud conversations",
+        "heading_anchor": "resume-cloud-conversations",
+        "line_end": 53,
+        "line_start": 53,
+        "path": "src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/cloud-and-orchestration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:50868d5e317fa93dc845b2070bae3c8ef26d110aab67705d8b8ff151752415a6",
+      "claim_id": "sha256:13603d4cf0621311b81db56c2bf95a9900b90b6b0137bee51dd7771af82f0502",
+      "entity": "cli-cloud-resume",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "warp-agent-only",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Conversations that ran with a different harness, such as Claude Code or Codex, can't be opened in the CLI.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "content_sha256": "e891104624d448a1955bf0a89904d60f839cfc5167db255230a1c2b74205d2d2",
+        "heading": "Resume cloud conversations",
+        "heading_anchor": "resume-cloud-conversations",
+        "line_end": 54,
+        "line_start": 54,
+        "path": "src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/cloud-and-orchestration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:29e4c4f395a9e9416dd70ae9995a1f8b9bfa8d3c2ba97004dd0483723a24aa43",
+      "claim_id": "sha256:2cc7cf9efc48306e8ac23892efbabc7a95d2933a00d4507e478eed16629605b8",
+      "entity": "cli-orchestration",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "approval-required-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "By default, no child agents launch until you approve.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "content_sha256": "e891104624d448a1955bf0a89904d60f839cfc5167db255230a1c2b74205d2d2",
+        "heading": "Multi-agent orchestration",
+        "heading_anchor": "multi-agent-orchestration",
+        "line_end": 68,
+        "line_start": 68,
+        "path": "src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/cloud-and-orchestration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5b1e22d1d6f66d77fa7d1075de8c76f68e541e203ba80748c1c0274a304f99da",
+      "claim_id": "sha256:f99869628dc757420b5af271fe0b2ea7697cab106e8291daa6ee6cb8d5364527",
+      "entity": "cli-orchestration",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "never-blocks-children",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "**Always allow** skips the approval card, and **Never** blocks child agents entirely.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "content_sha256": "e891104624d448a1955bf0a89904d60f839cfc5167db255230a1c2b74205d2d2",
+        "heading": "Multi-agent orchestration",
+        "heading_anchor": "multi-agent-orchestration",
+        "line_end": 68,
+        "line_start": 68,
+        "path": "src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/cloud-and-orchestration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:02ee69183d28bf2e34fb71b995d8cc84bea50a8636b94e2e3f2ba577d423f857",
+      "claim_id": "sha256:05c662c346f42b684fbfa8b1bfab8312c3349d0f6c0125870966d5fa58559eeb",
+      "entity": "cli-orchestration",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "local-child-harness",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Local children always run the Warp Agent.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "content_sha256": "e891104624d448a1955bf0a89904d60f839cfc5167db255230a1c2b74205d2d2",
+        "heading": "Multi-agent orchestration",
+        "heading_anchor": "multi-agent-orchestration",
+        "line_end": 83,
+        "line_start": 83,
+        "path": "src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/cloud-and-orchestration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp-agent"
+        ],
+        "raw": [
+          "warp-agent"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f61874a0a424f6346ebe4982f974437d1aacda926e3d9e30032fdc695f6ba871",
+      "claim_id": "sha256:b8b944c29e444b347ab01103dd6c7adb3b09becce23feb0f3b6eb9d7522bf00e",
+      "entity": "cli-orchestration",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "cloud-child-input-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Cloud child sessions in the CLI only show status. They don't accept input.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "content_sha256": "e891104624d448a1955bf0a89904d60f839cfc5167db255230a1c2b74205d2d2",
+        "heading": "Multi-agent orchestration",
+        "heading_anchor": "multi-agent-orchestration",
+        "line_end": 87,
+        "line_start": 87,
+        "path": "src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/cloud-and-orchestration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d67198b37aa3bf42f33df57297930a9825d3c052238950b75763f2b8d7c04b64",
+      "claim_id": "sha256:0e57853d0bc47be25525dcbeb62e97847a0068fe86eca0157fb5b594f5d3d959",
+      "entity": "cli-orchestration",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "tab-switch-preserves-session",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Transcript position, input drafts, and running work are all preserved while you view another agent",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "content_sha256": "e891104624d448a1955bf0a89904d60f839cfc5167db255230a1c2b74205d2d2",
+        "heading": "Managing child agents",
+        "heading_anchor": "managing-child-agents",
+        "line_end": 100,
+        "line_start": 100,
+        "path": "src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/cloud-and-orchestration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ecafd4e00f2308d1fd8cc546c10a7206fc8bfa517764968a9a466c8f112ebd13",
+      "claim_id": "sha256:03c14e8c3dd920aa4115330f14779900938030d36142b4c27d27bed98f3fa7d2",
+      "entity": "cli-orchestration",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "child-kill-keypress-count",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "child-session"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "While viewing a child** - Press `Ctrl+C` twice.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "content_sha256": "e891104624d448a1955bf0a89904d60f839cfc5167db255230a1c2b74205d2d2",
+        "heading": "Kill a child agent",
+        "heading_anchor": "kill-a-child-agent",
+        "line_end": 109,
+        "line_start": 109,
+        "path": "src/content/docs/agents/cli/cloud-and-orchestration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/cloud-and-orchestration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 2,
+        "raw": 2,
+        "type": "integer"
+      }
+    }
+  ],
+  "page_sha256": "e891104624d448a1955bf0a89904d60f839cfc5167db255230a1c2b74205d2d2",
   "path": "src/content/docs/agents/cli/cloud-and-orchestration.mdx",
   "schema_version": 1
 }

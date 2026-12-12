@@ -1,6 +1,502 @@
 {
-  "claims": [],
-  "page_sha256": "cda9018e195b8e5e82166e2dc7cd5b6941ed8b7873043ced6badb2e03906a8f5",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:4a72432a98a75d99dc110244f85d9a942898ddce7936a34ce5df1351dfc150be",
+      "claim_id": "sha256:0c39321ac8abf24807d25bdfa43118fe0962b3479475d4c7a311696846932d5c",
+      "entity": "sso-existing-accounts",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "linking-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "existing users who signed up with email or OAuth will need to [link their accounts to SSO](https://app.warp.dev/link_sso)",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "content_sha256": "4d7b336b17a596919746eb0c850c5cf0e4f22f251051eab49833dffb9200017f",
+        "heading": "Step 1: Configure Single Sign-On (SSO)",
+        "heading_anchor": "step-1-configure-single-sign-on-sso",
+        "line_end": 29,
+        "line_start": 29,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-enterprise/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "security",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:898f7f41add8731f017106ec25c0c9b162127ed6f32a46decba2251d1189322c",
+      "claim_id": "sha256:c735c79d092d9d9d7d7627ec10912a02ec1932712acbcca75d99c1768b2e131b",
+      "entity": "sso-login",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "supported-protocols",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp supports Okta, Microsoft Entra ID, Google Workspace, OneLogin, and SAML 2.0 or OIDC compatible providers through [WorkOS](https://workos.com).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "content_sha256": "4d7b336b17a596919746eb0c850c5cf0e4f22f251051eab49833dffb9200017f",
+        "heading": "Step 1: Configure Single Sign-On (SSO)",
+        "heading_anchor": "step-1-configure-single-sign-on-sso",
+        "line_end": 22,
+        "line_start": 22,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-enterprise/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": [
+          "saml-2.0",
+          "oidc"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ecfa769781ffb39a9011bf184c9e958f81d3445580fafb0a63d4166468023c59",
+      "claim_id": "sha256:23a6e30c2cc933f10ca5d22767c11aeebfc5b5fbe992b025b7a1e94bde647406",
+      "entity": "sso-setup",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-warp-coordination",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Contact your account team or [Enterprise support](https://www.warp.dev/contact-sales) to coordinate SSO setup.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "content_sha256": "4d7b336b17a596919746eb0c850c5cf0e4f22f251051eab49833dffb9200017f",
+        "heading": "Step 1: Configure Single Sign-On (SSO)",
+        "heading_anchor": "step-1-configure-single-sign-on-sso",
+        "line_end": 24,
+        "line_start": 24,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-enterprise/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d7fadf98725d277b206c999845e7a6216edcc98cfa4d98eabdf01de8191ecbc6",
+      "claim_id": "sha256:51e4b9667988ad4eb07c0c76f367f60196ae93a093b47be22aa0b0b31bca3fcb",
+      "entity": "enterprise-plan",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "self-serve-upgrade-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Applying the Enterprise plan is not self-service.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "content_sha256": "4d7b336b17a596919746eb0c850c5cf0e4f22f251051eab49833dffb9200017f",
+        "heading": "Initial Enterprise provisioning",
+        "heading_anchor": "initial-enterprise-provisioning",
+        "line_end": 40,
+        "line_start": 40,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-enterprise/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f19c1fcc821abb43d2b66b77168c9c019361d478cd14e2b38011c22e9a329510",
+      "claim_id": "sha256:71eb99e98f271c87538c54cb263d3adeaf9ae08e6f746ae3c223db03a34bb379",
+      "entity": "workspace-membership",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "automatically-joins-every-team",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Workspace membership does not automatically join every team.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "content_sha256": "4d7b336b17a596919746eb0c850c5cf0e4f22f251051eab49833dffb9200017f",
+        "heading": "Workspace and team settings",
+        "heading_anchor": "workspace-and-team-settings",
+        "line_end": 50,
+        "line_start": 50,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-enterprise/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cb3489add2ebd889fb67f4f598571dca7153f8c4c63349f5a24fd5a3fa10b774",
+      "claim_id": "sha256:6e738406540f085148379d651f5e238f6a6b0005e477b25c1860c715bc82bca1",
+      "entity": "workspace-admin",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "inherits-team-admin",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Manages workspace-wide membership and settings, and inherits administration access to its teams.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "content_sha256": "4d7b336b17a596919746eb0c850c5cf0e4f22f251051eab49833dffb9200017f",
+        "heading": "User roles and permissions",
+        "heading_anchor": "user-roles-and-permissions",
+        "line_end": 72,
+        "line_start": 72,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-enterprise/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0e037cfea15e1bbf191e9920da17a7f8cf2dbe3a6fed7524f15634646ee841fe",
+      "claim_id": "sha256:a0447fe571235b408118076f8fbe1bfaf96cb4cd45373840294f8e1519b96716",
+      "entity": "team-admin",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "has-workspace-wide-authority",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Manages the assigned team without automatically gaining workspace-wide authority.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "content_sha256": "4d7b336b17a596919746eb0c850c5cf0e4f22f251051eab49833dffb9200017f",
+        "heading": "User roles and permissions",
+        "heading_anchor": "user-roles-and-permissions",
+        "line_end": 73,
+        "line_start": 73,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-enterprise/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:36a8d10f210e77903571afe613de6cdb1bb964256d2f6a15a8f19be4c13bbc17",
+      "claim_id": "sha256:1b1acbe82535a007bb4f4bcba5e39d00dac2bf7e5dad91695160c704bd174059",
+      "entity": "team-admin",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "can-override-workspace-enforced-value",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Team admins cannot override a workspace-enforced value.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "content_sha256": "4d7b336b17a596919746eb0c850c5cf0e4f22f251051eab49833dffb9200017f",
+        "heading": "How settings enforcement works",
+        "heading_anchor": "how-settings-enforcement-works",
+        "line_end": 98,
+        "line_start": 98,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-enterprise/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e434dfb2b90100d1b693d69e962ebdd4364fe48a0fe4572040fe747cbb989549",
+      "claim_id": "sha256:25f14838037ffe5d35bdee66e89d887773f774b3d5ad77e7378d5203cc259843",
+      "entity": "workspace-and-team-roles",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "changing-one-transfers-other",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Changing one role does not transfer the other.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "content_sha256": "4d7b336b17a596919746eb0c850c5cf0e4f22f251051eab49833dffb9200017f",
+        "heading": "Managing admins",
+        "heading_anchor": "managing-admins",
+        "line_end": 80,
+        "line_start": 80,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-enterprise/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:250f3b8431904202363bdb2f5259ab5b08875398e60177a81056c1fe83247776",
+      "claim_id": "sha256:d26380bb441230104786237b8767c7fe28ad2408e6d0ce541d0b4857610d48e1",
+      "entity": "workspace-only-member",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "team-required-for-cloud-or-factory-runs",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For a workspace invitation, if no open team is available, the recipient can join only the workspace. Add that person to a team before they start cloud agent or factory runs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "content_sha256": "4d7b336b17a596919746eb0c850c5cf0e4f22f251051eab49833dffb9200017f",
+        "heading": "Inviting users",
+        "heading_anchor": "inviting-users",
+        "line_end": 66,
+        "line_start": 66,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-enterprise/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e0363a23ed49eeb5a0319ead31ff096faa9d1747f5b12cb9b2085d9434959fd4",
+      "claim_id": "sha256:128ed066e48ed8e3fd38c6435f2f50e133300dbe47c696e6ba9e3c6481c726d9",
+      "entity": "enterprise-team-creation",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "workspace-admin-can-create-teams",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Once the workspace is ready, workspace admins can [create additional teams and choose their visibility](/enterprise/team-management/teams/#creating-teams-and-choosing-visibility).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "content_sha256": "4d7b336b17a596919746eb0c850c5cf0e4f22f251051eab49833dffb9200017f",
+        "heading": "Initial Enterprise provisioning",
+        "heading_anchor": "initial-enterprise-provisioning",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-enterprise/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fc7bfead9a5e44929784a74b50ecf0144bd4b051ef5afea0ab8efad2f7e4042e",
+      "claim_id": "sha256:3f5f5717dc4b2653598aae4d9515308136931e48d6be71e5a0e1e93dd7698259",
+      "entity": "workspace-policies",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "delegation-universal",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Not every control supports delegation.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "content_sha256": "4d7b336b17a596919746eb0c850c5cf0e4f22f251051eab49833dffb9200017f",
+        "heading": "How settings enforcement works",
+        "heading_anchor": "how-settings-enforcement-works",
+        "line_end": 100,
+        "line_start": 100,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-enterprise/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "4d7b336b17a596919746eb0c850c5cf0e4f22f251051eab49833dffb9200017f",
   "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
   "schema_version": 1
 }

@@ -1,6 +1,137 @@
 {
-  "claims": [],
-  "page_sha256": "39e335661038b9b2824ce546dd1b3e3eda81c83235e400818a32b5c36d91cc50",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:6bc2cbf9230dcb9c94712f997d41ca3c2ae96b9bf07014574b9710e9cb3b3640",
+      "claim_id": "sha256:7b0fb5a0f1e369501fd8c205ffcd2c273f349f982d90a7ac5b216afe902956f4",
+      "entity": "opencode-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "setup-method",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp supports agent notifications for OpenCode through a plugin.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/opencode.mdx",
+        "content_sha256": "1b28712359efde6a7b37c2bff79f2663788ffb0841f59bf709359981d7879f05",
+        "heading": "Setting up notifications",
+        "heading_anchor": "setting-up-notifications",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/agents/cli-agents/opencode.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/opencode/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp-plugin"
+        ],
+        "raw": [
+          "warp-plugin"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e8804ec2ab0a80cb28cf4a5d5aff38f21da195bc30601ae9bc1756d5af6cbb91",
+      "claim_id": "sha256:84f663b88c0c8025bd059f7a72a367b62d9d25451792ecadc5ae5bf1c3a6c006",
+      "entity": "opencode-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "plugin-identifier",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "add `\"@warp-dot-dev/opencode-warp\"` to the `plugin` array",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/opencode.mdx",
+        "content_sha256": "1b28712359efde6a7b37c2bff79f2663788ffb0841f59bf709359981d7879f05",
+        "heading": "Setting up notifications",
+        "heading_anchor": "setting-up-notifications",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/agents/cli-agents/opencode.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/opencode/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "@warp-dot-dev/opencode-warp",
+        "raw": "@warp-dot-dev/opencode-warp",
+        "type": "parameter"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2adfabf44e0a9d27a83c71c25af8779e2032aaa02baea009b48a283c0660d842",
+      "claim_id": "sha256:ff494df81483d76ac16395df39f5e6c94827448580f7783d9632a1fd50792412",
+      "entity": "opencode-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "plugin-install-chip",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp displays an installation chip in the terminal when you run OpenCode",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/opencode.mdx",
+        "content_sha256": "1b28712359efde6a7b37c2bff79f2663788ffb0841f59bf709359981d7879f05",
+        "heading": "Setting up notifications",
+        "heading_anchor": "setting-up-notifications",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/agents/cli-agents/opencode.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/opencode/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "1b28712359efde6a7b37c2bff79f2663788ffb0841f59bf709359981d7879f05",
   "path": "src/content/docs/agents/cli-agents/opencode.mdx",
   "schema_version": 1
 }

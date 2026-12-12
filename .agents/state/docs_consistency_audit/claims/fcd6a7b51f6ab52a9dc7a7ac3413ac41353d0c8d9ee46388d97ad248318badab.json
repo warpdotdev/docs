@@ -1,6 +1,133 @@
 {
-  "claims": [],
-  "page_sha256": "a876d695a295515eb97dd7612721117631096cb5b566593d7a7a8fae7abcdeca",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:8c890fd59d67b2d46b53db8687b27333d17f836f8728ea0d78b0b40ae71bf6da",
+      "claim_id": "sha256:bd2272b2afee2790ec82046dd1ac56821111f02c8d1bc4f3fd9ec89091613678",
+      "entity": "task-lists",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-configuration",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "No configuration is needed\u2014the agent detects and creates task lists automatically.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/task-lists.mdx",
+        "content_sha256": "7753b938246930c631b7651dea3d64e5dc15f455875c5a4ae8071144b950b492",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 9,
+        "line_start": 9,
+        "path": "src/content/docs/agents/capabilities/task-lists.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/task-lists/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d253abcb89b7b4221126b039b2faf8ebb10bf1dd95218c14bbeca5bda79aa647",
+      "claim_id": "sha256:758921217466a897aeb6dfeaeb29d02644a8880851ccb932644ae0dbd89f50e4",
+      "entity": "task-lists",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "sequential-execution",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The Agent works through each task in sequence, updating statuses in real time.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/task-lists.mdx",
+        "content_sha256": "7753b938246930c631b7651dea3d64e5dc15f455875c5a4ae8071144b950b492",
+        "heading": "How task lists work",
+        "heading_anchor": "how-task-lists-work",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/agents/capabilities/task-lists.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/task-lists/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4ca8c5f00b8f3b3b540bee2e32f683b10c5a00cc103cbc8ce6ea8203e61c1855",
+      "claim_id": "sha256:c9d571ca73abba88480acca796bf23419a7bfef7d1cf04407fdd4002f57a8e36",
+      "entity": "task-lists",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "view-toggle-interrupts-agent",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can collapse or expand the view at any time without interrupting the Agent.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/task-lists.mdx",
+        "content_sha256": "7753b938246930c631b7651dea3d64e5dc15f455875c5a4ae8071144b950b492",
+        "heading": "Task list access",
+        "heading_anchor": "task-list-access",
+        "line_end": 44,
+        "line_start": 44,
+        "path": "src/content/docs/agents/capabilities/task-lists.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/task-lists/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "7753b938246930c631b7651dea3d64e5dc15f455875c5a4ae8071144b950b492",
   "path": "src/content/docs/agents/capabilities/task-lists.mdx",
   "schema_version": 1
 }

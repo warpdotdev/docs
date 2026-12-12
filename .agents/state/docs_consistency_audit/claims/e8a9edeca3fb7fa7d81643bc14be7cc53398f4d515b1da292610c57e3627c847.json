@@ -1,6 +1,615 @@
 {
-  "claims": [],
-  "page_sha256": "dbc501a54943cbe63587ba09d520a90edc9364017d54bb1dc8595c67235eaf35",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:a4f58d00306a108b6bdffe8d87aea0b07a048395db0435913f193d9ab869beb3",
+      "claim_id": "sha256:a2fac836211f73806785e41c835ed54b21ef42bde0be368d74cd7b97784837a3",
+      "entity": "warp-cli-vim",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "setting-persists",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "run `/vim-mode` to toggle Vim keybindings in the input. The setting persists across sessions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "content_sha256": "d95ef8286a145c576a030d4c938b50a5bd7bbc0f531f302dd3f22b13878d278d",
+        "heading": "Vim mode",
+        "heading_anchor": "vim-mode",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/input-and-shell-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:74597d50f0f237639dfa91dfc0a01a9157521cf32466a5a20873092d55c2c5fc",
+      "claim_id": "sha256:9cb4c7fb9ba67f1731a6870e61e81b9485bf48d70d0acbd31aeba7c9e1a6507f",
+      "entity": "warp-cli-input",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "command-shortcuts-require-kitty",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Command-modified shortcuts require a terminal with the Kitty keyboard protocol enabled.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "content_sha256": "d95ef8286a145c576a030d4c938b50a5bd7bbc0f531f302dd3f22b13878d278d",
+        "heading": "Editing basics",
+        "heading_anchor": "editing-basics",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/input-and-shell-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:69251a144952d19f4c85ca1346afccadf485e1790365920304b435b785c8bf4a",
+      "claim_id": "sha256:38c3c01ae239c7f33999b96a6ace54a82127bab53e29ec172d50b70df3544af0",
+      "entity": "warp-cli-history",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "enter-executes-immediately",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "It doesn't insert it for editing.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "content_sha256": "d95ef8286a145c576a030d4c938b50a5bd7bbc0f531f302dd3f22b13878d278d",
+        "heading": "Input history",
+        "heading_anchor": "input-history",
+        "line_end": 46,
+        "line_start": 46,
+        "path": "src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/input-and-shell-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1119bce5256f96e768cff2a2855903a50a7a7fe6a3d8db7e75e7096219bd05ad",
+      "claim_id": "sha256:5e01462b7c3947142a2ad60ca3cd10c70fb18e3a8cda73eaddb3d9fcc11d0e27",
+      "entity": "warp-cli-clipboard",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "remote-protocol",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "the CLI writes the clipboard through the OSC 52 escape sequence",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "content_sha256": "d95ef8286a145c576a030d4c938b50a5bd7bbc0f531f302dd3f22b13878d278d",
+        "heading": "Selection and clipboard",
+        "heading_anchor": "selection-and-clipboard",
+        "line_end": 64,
+        "line_start": 64,
+        "path": "src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/input-and-shell-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "osc52"
+        ],
+        "raw": [
+          "osc52"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e11d28790dbe84cd208fa192523445c669e3770dc78b798b176176bb77657f8e",
+      "claim_id": "sha256:90bc356002cb896506792207000d20abec8a4a4eacb0e4f63d65fa6df06785bb",
+      "entity": "warp-cli-images",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "maximum-per-prompt",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Supported formats are PNG, JPEG, GIF, and WebP, with up to 20 images per prompt.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "content_sha256": "d95ef8286a145c576a030d4c938b50a5bd7bbc0f531f302dd3f22b13878d278d",
+        "heading": "Attach images",
+        "heading_anchor": "attach-images",
+        "line_end": 74,
+        "line_start": 74,
+        "path": "src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/input-and-shell-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 20,
+        "raw": 20,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e4e94b8100cbb168bed7c0eabef7767dfb87ab9f5a2ba5b9c9aeba97c9fa238c",
+      "claim_id": "sha256:5f56086aa4378ff51bb1e98e25c23d9748741ab410e91bb9c1c69bb4718be49b",
+      "entity": "warp-cli-images",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "supported-formats",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Supported formats are PNG, JPEG, GIF, and WebP, with up to 20 images per prompt.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "content_sha256": "d95ef8286a145c576a030d4c938b50a5bd7bbc0f531f302dd3f22b13878d278d",
+        "heading": "Attach images",
+        "heading_anchor": "attach-images",
+        "line_end": 74,
+        "line_start": 74,
+        "path": "src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/input-and-shell-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "png",
+          "jpeg",
+          "gif",
+          "webp"
+        ],
+        "raw": [
+          "png",
+          "jpeg",
+          "gif",
+          "webp"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:168dc4482f534f302e970ae3f82130dfec3499928f9a21c962f1444b5f0abdaf",
+      "claim_id": "sha256:998d8313b7b315a76ad71c31c3afbec203330e9725088a25a8b72aa3cb985537",
+      "entity": "warp-cli-voice",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "linux"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Voice input isn't currently included in the official Linux build.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "content_sha256": "d95ef8286a145c576a030d4c938b50a5bd7bbc0f531f302dd3f22b13878d278d",
+        "heading": "Voice input",
+        "heading_anchor": "voice-input",
+        "line_end": 83,
+        "line_start": 83,
+        "path": "src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/input-and-shell-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0a5275c502e379c8e2f4822df56f8662f72a1dfc56274d0ac26f818d236049bb",
+      "claim_id": "sha256:7c12b3d8f731d00a7816e644239353bab3138da81c585753a1ccd2fa3718d6b0",
+      "entity": "warp-cli-voice",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "slash-command-clears-input",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`/voice` clears the input before recording, and `Ctrl+S` keeps what you've already typed.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "content_sha256": "d95ef8286a145c576a030d4c938b50a5bd7bbc0f531f302dd3f22b13878d278d",
+        "heading": "Voice input",
+        "heading_anchor": "voice-input",
+        "line_end": 89,
+        "line_start": 89,
+        "path": "src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/input-and-shell-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b3968539a45f5ad25f71b04a7408bd6bf6b96a461a04d57bb6ba52325eada627",
+      "claim_id": "sha256:f7c9479de126bb0fd0d6a7814d254b021191925674eaf3bef9db616b9c08c2ee",
+      "entity": "warp-cli-input",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "default-mode",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "by default, pressing `Enter` sends your text to the agent as a prompt.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "content_sha256": "d95ef8286a145c576a030d4c938b50a5bd7bbc0f531f302dd3f22b13878d278d",
+        "heading": "Shell mode",
+        "heading_anchor": "shell-mode",
+        "line_end": 102,
+        "line_start": 102,
+        "path": "src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/input-and-shell-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "agent"
+        ],
+        "raw": [
+          "agent"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c39a512bb7d08207028955911782faea3cb540d551e5c1c8fdea8dd5667b0109",
+      "claim_id": "sha256:3cca57508656f0477c00657a1901d692cc85bbd44d617076ecb70f809f871fad",
+      "entity": "warp-cli-shell",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "cancels-agent-response",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Running a shell command cancels the agent's in-progress response, if there is one.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "content_sha256": "d95ef8286a145c576a030d4c938b50a5bd7bbc0f531f302dd3f22b13878d278d",
+        "heading": "Shell mode",
+        "heading_anchor": "shell-mode",
+        "line_end": 112,
+        "line_start": 112,
+        "path": "src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/input-and-shell-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a53f52a41bea2d126984e27b7902f0a97dbc264dbfad2d75d73e6496fafd875c",
+      "claim_id": "sha256:91b565d9fb63b0b0c50f4633b7e1c432c227d0845985aac8f4d0be87a41f8a9f",
+      "entity": "warp-cli-input",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "natural-language-detection-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Out of the box, the CLI never guesses what your input is: everything goes to the agent unless you enter shell mode.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "content_sha256": "d95ef8286a145c576a030d4c938b50a5bd7bbc0f531f302dd3f22b13878d278d",
+        "heading": "Natural language detection",
+        "heading_anchor": "natural-language-detection",
+        "line_end": 117,
+        "line_start": 117,
+        "path": "src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/input-and-shell-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c2bfc59802f529a9dd3c7500adb7f97dcd4cf5831208f0e9719236f279a5327d",
+      "claim_id": "sha256:5d72f625c836082b437adf001caa22715b5fadd8893ffc99b3cf9096f43860a6",
+      "entity": "warp-cli-shell",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "concurrent-commands-per-session",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "One command runs in the session at a time.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "content_sha256": "d95ef8286a145c576a030d4c938b50a5bd7bbc0f531f302dd3f22b13878d278d",
+        "heading": "Long-running and interactive commands",
+        "heading_anchor": "long-running-and-interactive-commands",
+        "line_end": 132,
+        "line_start": 132,
+        "path": "src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/input-and-shell-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 1,
+        "raw": 1,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:83e7635a61715355a356b2bfa17418a9a3d498b9a4a72c6de40ee7242aa4c79f",
+      "claim_id": "sha256:961fb46b30886180f258297156d068115fa328571bf3f99fb4f992e30a3ec6e7",
+      "entity": "warp-cli-shell",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "alternate-screen-preserves-conversation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When the app exits, the transcript returns with your conversation intact.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "content_sha256": "d95ef8286a145c576a030d4c938b50a5bd7bbc0f531f302dd3f22b13878d278d",
+        "heading": "Full-screen terminal apps",
+        "heading_anchor": "full-screen-terminal-apps",
+        "line_end": 139,
+        "line_start": 139,
+        "path": "src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/input-and-shell-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:14f32a876becb11d55c594b426294ef2e70cb1abc539f989fba64b92bbecbb46",
+      "claim_id": "sha256:924529102311bab38956367655d6bd16255d7503236b4a516ebb300ac0b21e22",
+      "entity": "warp-cli-input",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "ctrl-d-exits-empty-input",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "**`Ctrl+D`** - Exits immediately when the input is empty.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "content_sha256": "d95ef8286a145c576a030d4c938b50a5bd7bbc0f531f302dd3f22b13878d278d",
+        "heading": "Stopping commands and exiting",
+        "heading_anchor": "stopping-commands-and-exiting",
+        "line_end": 153,
+        "line_start": 153,
+        "path": "src/content/docs/agents/cli/input-and-shell-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/input-and-shell-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "d95ef8286a145c576a030d4c938b50a5bd7bbc0f531f302dd3f22b13878d278d",
   "path": "src/content/docs/agents/cli/input-and-shell-commands.mdx",
   "schema_version": 1
 }

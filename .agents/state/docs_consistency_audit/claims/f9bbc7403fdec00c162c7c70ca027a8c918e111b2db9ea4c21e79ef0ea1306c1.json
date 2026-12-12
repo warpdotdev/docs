@@ -1,6 +1,277 @@
 {
-  "claims": [],
-  "page_sha256": "5b081c39552faee715abc14cafa76b61a47feea18a29a15608c74df7d3faa1ee",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:d6014cafeec9c0a0d9cfe419e8dcf650f96933c0bbe6de3f8ae367f4ce19d490",
+      "claim_id": "sha256:28cb71fbb50eaac11f1ba8bca2883bbb3643ce99300121c41b5bf3e44495f5e8",
+      "entity": "third-party-cli-agents",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "listed-in-conversation-panel",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "local"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Claude Code, Codex, OpenCode, and other third-party CLI agents do **not** appear there.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
+        "content_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
+        "heading": "Where third-party CLI agents appear",
+        "heading_anchor": "where-third-party-cli-agents-appear",
+        "line_end": 53,
+        "line_start": 53,
+        "path": "src/content/docs/agents/cli-agents/overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:46398ad95cd86a17b061649c0db8e8d8d246ad3ca22869fb43bd2bee8e2b07bf",
+      "claim_id": "sha256:7d9eff632c40750c56b805e6841bb4d43e2339d2b18ba3efe6e7226fd601bc10",
+      "entity": "third-party-cli-agents",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "listed-in-management-panel",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "local"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Manages Warp-managed agents and cloud runs. Third-party CLI agents do **not** appear there.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
+        "content_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
+        "heading": "Where third-party CLI agents appear",
+        "heading_anchor": "where-third-party-cli-agents-appear",
+        "line_end": 54,
+        "line_start": 54,
+        "path": "src/content/docs/agents/cli-agents/overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0ebdfb75af092c0160a41bc46516f42adc09f3a31159182daa3c1d51f0a866ee",
+      "claim_id": "sha256:561d5d06c6ed3c8a25aad4d29596463fd1345a00e13497acd64245bfd1fab703",
+      "entity": "cli-agent-toolbelt",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "layout-persists",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Your layout is saved and persists across app restarts.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
+        "content_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
+        "heading": "Customizing the toolbelt",
+        "heading_anchor": "customizing-the-toolbelt",
+        "line_end": 82,
+        "line_start": 82,
+        "path": "src/content/docs/agents/cli-agents/overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e594500493b6ba9337a7c3838ef6b6dda435fcc6e1299edf75196744f1046022",
+      "claim_id": "sha256:d116fe60aa600ad7e20245633d63042eeb6f8eaac8114220643b7bc164c584fc",
+      "entity": "codex-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "setup-mechanism",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Codex uses a native config change.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
+        "content_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
+        "heading": "Feature support",
+        "heading_anchor": "feature-support",
+        "line_end": 78,
+        "line_start": 78,
+        "path": "src/content/docs/agents/cli-agents/overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "native-config-change"
+        ],
+        "raw": [
+          "native-config-change"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d2ec8afb5369fe61f662553de2af277ce5ce66e723cac7825a30f85303d9f082",
+      "claim_id": "sha256:f503bd6ed95ca62049d9b3075d72eee0911f33ca5e8b1f648923c0cbde13319d",
+      "entity": "cli-agent-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "supported",
+      "qualifiers": {
+        "actors": [
+          "goose",
+          "grok-build",
+          "hermes",
+          "kiro-cli",
+          "mistral-vibe"
+        ],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "don't support agent notifications yet.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
+        "content_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
+        "heading": "Feature support",
+        "heading_anchor": "feature-support",
+        "line_end": 74,
+        "line_start": 74,
+        "path": "src/content/docs/agents/cli-agents/overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e9b822fc6f0496bca68204e2dff3ecbf9366725bd8534ef14f6448a4073152df",
+      "claim_id": "sha256:626855c6bc32150274bdbe0c577b7ee42a5689e168d403781112c671c51e5df0",
+      "entity": "cli-agent-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "supported",
+      "qualifiers": {
+        "actors": [
+          "antigravity"
+        ],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "requires-structured-cli-notifications"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "can report task completion and requests for input when its CLI emits structured notifications.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
+        "content_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
+        "heading": "Feature support",
+        "heading_anchor": "feature-support",
+        "line_end": 76,
+        "line_start": 76,
+        "path": "src/content/docs/agents/cli-agents/overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
   "path": "src/content/docs/agents/cli-agents/overview.mdx",
   "schema_version": 1
 }

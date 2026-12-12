@@ -1,11 +1,146 @@
 {
   "claims": [
     {
-      "category": "privacy",
-      "claim_content_fingerprint": "sha256:522b6de36db0d99a9649fb77d9c97b6487f8f62f372babe40a8e680f59edd28f",
-      "claim_id": "sha256:715061b07ee5bcc88985426b37010b1a58cc34a6c2ba65dd3fc2b81f736e6946",
-      "entity": "computer-use-recording",
-      "extraction_confidence": 0.95,
+      "claim_content_fingerprint": "sha256:52dfe5246d805bf9d740b48a0dc9b67cdf053a76951935efeae2c6ad90a3ed11",
+      "claim_id": "sha256:430ca0dd90c794e7232b1806ddb5a5ef7ae3c4ee6275aeb39f38961a11588aaf",
+      "entity": "computer-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "enabled-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "cloud"
+        ],
+        "exceptions": [
+          "turned-off-for-run"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "1. **Confirm Computer Use is enabled.** Computer Use is enabled by default for cloud agent runs, including [runs on Claude Code, Codex, or Pi](/agents/capabilities/computer-use/#computer-use-with-third-party-harnesses), so no setup is needed unless it was turned off for your run. See [Enabling Computer Use](/agents/capabilities/computer-use/#enabling-computer-use) for how to control it in the Warp app, the {VARS.WARP_AGENT_CLI}, or the {VARS.WARP_PLATFORM_API}.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
+        "content_sha256": "fea65946ab8074e4a10735ae45a3ccc828778990e02a30d62738acdaa4f9b187",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 34,
+        "line_start": 34,
+        "path": "src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/testing-and-recordings/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ef1953b4e79612589f41070ca55f53f02c29840e1c43f598587e372c224e56ee",
+      "claim_id": "sha256:8335d51e6a5e80706f8a6baf4e9170913c5f66df39e44948ba457ca0d22b3553",
+      "entity": "computer-use-recordings",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-separate-approval",
+      "qualifiers": {
+        "actors": [
+          "warp-agent"
+        ],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "requires-computer-use-approval"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "2. **Agent starts recording.** Once Computer Use is active, the agent begins a screen capture inside the sandbox. The recording is gated by your session's Computer Use approval. If you've already approved Computer Use for the run, recording starts automatically without a separate prompt.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
+        "content_sha256": "fea65946ab8074e4a10735ae45a3ccc828778990e02a30d62738acdaa4f9b187",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 35,
+        "line_start": 35,
+        "path": "src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/testing-and-recordings/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3c8657c8c5c7262033c88dfab531fc4ffb83d82f3aa0483f9c53d0b76ec2f45f",
+      "claim_id": "sha256:6ae109deba2b1de82b8d81c217f077100455587f960fa9eda67d9252e9aa598d",
+      "entity": "computer-use-recordings",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-computer-use-approval",
+      "qualifiers": {
+        "actors": [
+          "third-party-harness"
+        ],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "On a third-party harness, the agent starts and stops each recording without showing Warp's Computer Use approval prompt, and Warp processes and uploads the video the same way when the recording stops.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
+        "content_sha256": "fea65946ab8074e4a10735ae45a3ccc828778990e02a30d62738acdaa4f9b187",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 40,
+        "line_start": 40,
+        "path": "src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/testing-and-recordings/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a95251874dae77d5a653a5dbf4222e1cf3f5ba8b05137932e2066ed93904480d",
+      "claim_id": "sha256:f35f6cb92a49d91bb3de239846e914a82ebb0ee4a58aa71d1a58ce7848bcba8f",
+      "entity": "computer-use-recordings",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "captures-local-desktop",
       "qualifiers": {
@@ -22,62 +157,56 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "It never captures your local desktop, terminal, credentials, or anything outside the sandbox.",
+      "quote": "- **Sandbox-only capture** - The recording is taken from inside the isolated sandbox environment. It never captures your local desktop, terminal, credentials, or anything outside the sandbox.",
       "source": {
-        "canonical_identity": "route:/agents/capabilities/computer-use/testing-and-recordings",
-        "canonical_route": "/agents/capabilities/computer-use/testing-and-recordings",
-        "content_sha256": "e6f087ddcc2c6af2d120e6f86be1ee76949594f96055402466c7e6bd6fb10e65",
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
+        "content_sha256": "fea65946ab8074e4a10735ae45a3ccc828778990e02a30d62738acdaa4f9b187",
         "heading": "What's in a recording",
         "heading_anchor": "whats-in-a-recording",
-        "line_end": 61,
-        "line_start": 61,
+        "line_end": 63,
+        "line_start": 63,
         "path": "src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/computer-use/testing-and-recordings/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "privacy",
       "value": {
         "normalized": false,
+        "raw": false,
         "type": "boolean"
       }
     },
     {
-      "category": "product-behavior",
-      "claim_content_fingerprint": "sha256:ec07b5e87efe0f9821b34f08698a207d648fce793a7645fcc2c31705e9d4e5e3",
-      "claim_id": "sha256:74eec52fc70532ec0e79443b04ea2c6411f2ba270e18a9a857d7b8f39fad974d",
-      "entity": "computer-use",
-      "extraction_confidence": 0.95,
+      "claim_content_fingerprint": "sha256:e13b52036d576b224aa4bfb62aa17eb10ea7b35e9638476dda464030016f65e2",
+      "claim_id": "sha256:2f5de7874132a8ffb5c380a47b108f0446f40210491c0a03f543d767681ad57e",
+      "entity": "computer-use-recordings",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "enabled-by-default",
+      "predicate": "uploads-raw-on-processing-failure",
       "qualifiers": {
         "actors": [],
         "architectures": [],
-        "environments": [
-          "cloud"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
         "plans": [],
-        "release_statuses": [
-          "ga"
-        ],
+        "release_statuses": [],
         "shells": [],
         "time_scope": null,
         "versions": []
       },
-      "quote": "Computer Use is enabled by default for cloud agent runs on Warp's built-in harness",
+      "quote": "Post-processing is best-effort: if the cut or overlay burn-in step fails for any reason, the original capture is uploaded without annotations. You still get a video, just without the smart cut or overlay pills.",
       "source": {
-        "canonical_identity": "route:/agents/capabilities/computer-use/testing-and-recordings",
-        "canonical_route": "/agents/capabilities/computer-use/testing-and-recordings",
-        "content_sha256": "e6f087ddcc2c6af2d120e6f86be1ee76949594f96055402466c7e6bd6fb10e65",
-        "heading": "How it works",
-        "heading_anchor": "how-it-works",
-        "line_end": 34,
-        "line_start": 34,
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
+        "content_sha256": "fea65946ab8074e4a10735ae45a3ccc828778990e02a30d62738acdaa4f9b187",
+        "heading": "What's in a recording",
+        "heading_anchor": "whats-in-a-recording",
+        "line_end": 66,
+        "line_start": 66,
         "path": "src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/computer-use/testing-and-recordings/",
@@ -87,17 +216,17 @@
       "topic": "product-behavior",
       "value": {
         "normalized": true,
+        "raw": true,
         "type": "boolean"
       }
     },
     {
-      "category": "product-behavior",
-      "claim_content_fingerprint": "sha256:94c311b02fb81b830c5736b77cbcbc272642316ee569d5d3ebfd55e60b0d5528",
-      "claim_id": "sha256:afb0a734d6d86e2fa8ec1c37f91a80f166cccaba5c283d421ff4eefec5471df3",
-      "entity": "computer-use-recording",
-      "extraction_confidence": 0.95,
+      "claim_content_fingerprint": "sha256:a4eda5c4b53b338fead1d85dd1f4e8b3a71e381e018d4626c7352120a835af54",
+      "claim_id": "sha256:82d303bf81e1ad4a88dc883ac42472734737487bef1d121728e0811f0ad7b7b5",
+      "entity": "computer-use-recordings",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "maximum-duration",
+      "predicate": "maximum-duration-seconds",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -112,35 +241,34 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "maximum duration of **10 minutes**",
+      "quote": "Each recording has a maximum duration of **10 minutes** and a maximum file size of **1 GiB**. When either limit is hit, the capture is stopped and finalized automatically.",
       "source": {
-        "canonical_identity": "route:/agents/capabilities/computer-use/testing-and-recordings",
-        "canonical_route": "/agents/capabilities/computer-use/testing-and-recordings",
-        "content_sha256": "e6f087ddcc2c6af2d120e6f86be1ee76949594f96055402466c7e6bd6fb10e65",
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
+        "content_sha256": "fea65946ab8074e4a10735ae45a3ccc828778990e02a30d62738acdaa4f9b187",
         "heading": "Recording was cut short",
         "heading_anchor": "recording-was-cut-short",
-        "line_end": 112,
-        "line_start": 112,
+        "line_end": 114,
+        "line_start": 114,
         "path": "src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/computer-use/testing-and-recordings/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
         "normalized": 600,
+        "raw": 600,
         "type": "duration"
       }
     },
     {
-      "category": "product-behavior",
-      "claim_content_fingerprint": "sha256:8959f877d69d7ea7ef7f6c876fffb70f8b7dc16f0df22c6b2e8141f53eb305d7",
-      "claim_id": "sha256:57d7995386acc7863e65461eef358beff462fa7de48ff665040b57f496ffc150",
-      "entity": "computer-use-recording",
-      "extraction_confidence": 0.95,
+      "claim_content_fingerprint": "sha256:8231778c840df82b23bc6fe478b96115d32bb945b79fb66e58d6e432e2f858aa",
+      "claim_id": "sha256:da42cd45b9327ffb1553bea13b5b9473ddd26debe453164fc8ec3a6af3a5edf5",
+      "entity": "computer-use-recordings",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "maximum-file-size",
+      "predicate": "maximum-bytes",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -155,29 +283,71 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "maximum file size of **1 GiB**",
+      "quote": "Each recording has a maximum duration of **10 minutes** and a maximum file size of **1 GiB**. When either limit is hit, the capture is stopped and finalized automatically.",
       "source": {
-        "canonical_identity": "route:/agents/capabilities/computer-use/testing-and-recordings",
-        "canonical_route": "/agents/capabilities/computer-use/testing-and-recordings",
-        "content_sha256": "e6f087ddcc2c6af2d120e6f86be1ee76949594f96055402466c7e6bd6fb10e65",
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
+        "content_sha256": "fea65946ab8074e4a10735ae45a3ccc828778990e02a30d62738acdaa4f9b187",
         "heading": "Recording was cut short",
         "heading_anchor": "recording-was-cut-short",
-        "line_end": 112,
-        "line_start": 112,
+        "line_end": 114,
+        "line_start": 114,
         "path": "src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/computer-use/testing-and-recordings/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
-        "normalized": "1 GiB",
+        "normalized": 1073741824,
+        "raw": 1073741824,
         "type": "bytes"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cbdd99e635bc92900a0be118cd0d6e44b218d7b1d5fb9934956dd7d76ac1a5fc",
+      "claim_id": "sha256:eaef4ea44f1ad404396db1d214d1ac07ccaaa295ea34f1c72a08e89f62256fcc",
+      "entity": "computer-use-recordings",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "uploaded-on-cancellation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If the conversation is cancelled while a recording is active, the recording is discarded rather than uploaded.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
+        "content_sha256": "fea65946ab8074e4a10735ae45a3ccc828778990e02a30d62738acdaa4f9b187",
+        "heading": "Recording was cut short",
+        "heading_anchor": "recording-was-cut-short",
+        "line_end": 116,
+        "line_start": 116,
+        "path": "src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/testing-and-recordings/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
       }
     }
   ],
-  "page_sha256": "e6f087ddcc2c6af2d120e6f86be1ee76949594f96055402466c7e6bd6fb10e65",
+  "page_sha256": "fea65946ab8074e4a10735ae45a3ccc828778990e02a30d62738acdaa4f9b187",
   "path": "src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
   "schema_version": 1
 }

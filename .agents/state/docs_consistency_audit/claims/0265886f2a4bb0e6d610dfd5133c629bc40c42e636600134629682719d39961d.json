@@ -1,6 +1,854 @@
 {
-  "claims": [],
-  "page_sha256": "68fd5a02a8640b8ff62ddd10fa11100ee600b0ebdeb876d385b4d9055668ff9a",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:d477b683034cef4ec18821c7dbbd83d0344e7b42a502eba0136079254fc605e8",
+      "claim_id": "sha256:11b51d21ff2b781e4307b5adc67e9a465395460741485ba0975cfeb67a6a667a",
+      "entity": "custom-routers",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "supports-custom-endpoint-models",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can't route to an Auto model, another router, or a model from a [custom inference endpoint]",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "Author a router as a file",
+        "heading_anchor": "author-a-router-as-a-file",
+        "line_end": 66,
+        "line_start": 66,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f72844157f84184e339ddf91e22a737bcaa012a40af33c43782d1905002ef678",
+      "claim_id": "sha256:bfada64f8dd2f85c001bc7bc90059dc32f3d8dbb6ff3c5e2fc76bb653b609234",
+      "entity": "custom-router-rules",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "first-match-wins",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp evaluates rules from top to bottom, and the first rule that matches wins.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "Rule-based routing",
+        "heading_anchor": "rule-based-routing",
+        "line_end": 47,
+        "line_start": 47,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8988154145732d3f0691f08794b34770a67e9f7538ad521eebf6b9bffc462183",
+      "claim_id": "sha256:301e106bf09055eaf2f49bd239f11def76cc34f134c03fabf43e9cbb3a55bfcd",
+      "entity": "custom-router-rules",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If no rule matches, Warp uses the required default model.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "Rule-based routing",
+        "heading_anchor": "rule-based-routing",
+        "line_end": 48,
+        "line_start": 48,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7d7f13dec2d759cd3f823ef261f227a93878ec7f17482095b6e6906923225f62",
+      "claim_id": "sha256:d4deb5a09151fd6ae73022db79f179b42855b93e51548d5d7e7fbec9d659d6c4",
+      "entity": "custom-routers",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "configuration-directory",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Custom routers are stored as YAML files in `~/.warp/custom_model_routers/`, with one router per file.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "Author a router as a file",
+        "heading_anchor": "author-a-router-as-a-file",
+        "line_end": 64,
+        "line_start": 64,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "~/.warp/custom_model_routers/",
+        "type": "path"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d40f71b564ddfd46b88efc2c0769e1c6e6ab3977c3401136bdabb5689d43717e",
+      "claim_id": "sha256:60bce89f13a83370736f8c192629118f696bf15bc33722b94c5ce41d9bd50a79",
+      "entity": "custom-routers",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-restart-for-file-changes",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "reloads automatically when you add, edit, or remove one, with no restart required.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "Author a router as a file",
+        "heading_anchor": "author-a-router-as-a-file",
+        "line_end": 64,
+        "line_start": 64,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:25d3dc89efcb32b1360ad8e4549f316efa1a4a9c03fa93f3a42392d4f149b823",
+      "claim_id": "sha256:99c4104ed52d257375b430ec7f9a31c7b6d41ec39e67961b25cb0bdb6f144af4",
+      "entity": "team-synced-custom-routers",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "available",
+      "qualifiers": {
+        "actors": [
+          "team-admin"
+        ],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Team-synced routers are an Enterprise feature, and only admins can create or edit them.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "Team-synced routers",
+        "heading_anchor": "team-synced-routers",
+        "line_end": 108,
+        "line_start": 108,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:138e9c5d82ec55bc033cd435be74cfb0d2834f3a33839c04c6e28cb36600d3ef",
+      "claim_id": "sha256:022093035d2ed414d4c88211f5b64f70990dc94615883909ce67eb925c181349",
+      "entity": "custom-routers",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "supports-byok",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "After the router selects a model, Warp applies your API keys as it would when selecting that model directly.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "Using your own API keys (BYOK)",
+        "heading_anchor": "using-your-own-api-keys-byok",
+        "line_end": 126,
+        "line_start": 126,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:19623a428409c9af9530d93ed3426e6e70d21b2cc70b36bcfb72faf8acf58f23",
+      "claim_id": "sha256:ee28aa0e49c79194fddc2544f7fb0a81141bc386c9838f259ee390375e88787a",
+      "entity": "auto-models",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "consumes-warp-credits",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "byok"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp's built-in Auto models use Warp-provided inference even when BYOK is configured.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "Using your own API keys (BYOK)",
+        "heading_anchor": "using-your-own-api-keys-byok",
+        "line_end": 128,
+        "line_start": 128,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "billing-policy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f1e6915435d9c7eaf55b959901a9aceda8e19ff780ec1825127487d63fd79399",
+      "claim_id": "sha256:569a113834c7b0517efde89396f0b953bbe6a0469149149dcb1d00b576b5424f",
+      "entity": "custom-routers",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "appear-in-model-picker",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A custom router appears in the [model picker](/agents/inference/model-choice/#how-to-change-models) as its own entry, alongside Warp's built-in Auto models and individual models.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bc58b3e0a75b4f8fe9e80a3d5bf85f03ad0b38e7e5aaac94277e7119c51d83b2",
+      "claim_id": "sha256:384392785bfeba8cd6b72599441b1f6adb558410b83e88fb3fcee2e1b9dc9c16",
+      "entity": "custom-routers",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "complexity-levels",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp classifies each task as easy, medium, or hard and routes to the model you assigned to that level.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "Complexity-based routing",
+        "heading_anchor": "complexity-based-routing",
+        "line_end": 39,
+        "line_start": 39,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8416d3d8ecb911202ee42bf236f4d03a7fa170f09ea0a8c00ee888eb0d45bda8",
+      "claim_id": "sha256:8fe37953117908839b350caf70be281f2e4e8c35609f20b372e413ddb58985f5",
+      "entity": "custom-router-parse-failure",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "skips-only-invalid-file",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If a file can't be parsed, Warp shows a non-blocking error identifying the file and skips it; your other routers keep working.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "Author a router as a file",
+        "heading_anchor": "author-a-router-as-a-file",
+        "line_end": 97,
+        "line_start": 97,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e71024d1daab5e69c87a930415f804245f3d5d2cbadf296df269da2eac4c55d5",
+      "claim_id": "sha256:a2a5f638ffa2ea8f89f54a8217dc541c364d2db4b72843f3449945c39bd97bfd",
+      "entity": "custom-router-inference",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "uses-provider-billing",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "byok"
+        ],
+        "exceptions": [
+          "requests-without-matching-key"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Your provider bills inference covered by a matching key; requests without a matching key use Warp-provided inference.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "Using your own API keys (BYOK)",
+        "heading_anchor": "using-your-own-api-keys-byok",
+        "line_end": 126,
+        "line_start": 126,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "billing-policy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7fdcd0de505e8254582304f042a5a5ce07219979706e2e3cef7f2e932ffae27c",
+      "claim_id": "sha256:62c2cdcacd2bc495b2b064893e87fcec2de3c87868f55814f4d4900e91bbfd8a",
+      "entity": "custom-routers",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "uses-conversation-sticky-model",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "complexity-router-easy-prompt-may-reselect",
+          "unavailable-model"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The router resolves to a concrete model when the conversation needs a selection. Warp normally reuses that choice for later prompts rather than routing every prompt independently.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:96af00e9a24322e0fd0abaf6149e9d309a4d1d5ede4198e82a6c89f1e40a1976",
+      "claim_id": "sha256:7ba2395cc4b6bcb20d9fa9a63e4b6106fd98c1b964dc5c30df1533bdc30acde4",
+      "entity": "custom-routers",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "supports-auto-model-targets",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A router can't target an Auto model or another router.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 30,
+        "line_start": 30,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fa9330bcaa082457c3747dfbdeb3f0ac8fb4d958b0d0f6413826cf8b8d150957",
+      "claim_id": "sha256:fc69627dd4d468787855494f0fd41391d84d6e3c6a9138ebdb82985bbb913fa1",
+      "entity": "personal-provider-key",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "takes-precedence-over-team-key",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "local"
+        ],
+        "exceptions": [
+          "admin-permits-personal-keys"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A member's key can take precedence in local runs only when the admin permits personal keys.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "Using your own API keys (BYOK)",
+        "heading_anchor": "using-your-own-api-keys-byok",
+        "line_end": 131,
+        "line_start": 131,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8d17ff9a6b8d0a95969afe9aa67c693aa1af864e03ecc8b22f90d619d0babfe3",
+      "claim_id": "sha256:514139d143eaa884860a9a0d4035e5ffd53e32c8683901dfbd598009754a8e47",
+      "entity": "custom-router-unavailable-model",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "falls-back-to-router-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "organization-model-policies"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If a router targets an unavailable model, Warp tries its default and then a built-in default, subject to your organization's model policies.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "Model availability and fallback",
+        "heading_anchor": "model-availability-and-fallback",
+        "line_end": 136,
+        "line_start": 136,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:537d285da6c914c8147446de7ac4dde97bc839b8299462e1498f60f001aa9eec",
+      "claim_id": "sha256:31404348e4bd276e24c9e6db7cc5b00640b6de90946b0b8c3d5ea27125ce357e",
+      "entity": "custom-router-unusable-models",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "uses-built-in-fallback",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "organization-model-policies"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp tries its default and then a built-in default, subject to your organization's model policies.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "Model availability and fallback",
+        "heading_anchor": "model-availability-and-fallback",
+        "line_end": 136,
+        "line_start": 136,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:823117e478a43fbf6acfec7c4ab9ba077750ea78f28124a83c53c95059e0e5f6",
+      "claim_id": "sha256:7e59cca5e12d51e6bb51dde2aa8c33859f78469cf73d688acc920e176324d94d",
+      "entity": "custom-router-unusable-models",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "uses-disabled-model",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If no permitted model is available, the request fails rather than using a disabled model.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "Model availability and fallback",
+        "heading_anchor": "model-availability-and-fallback",
+        "line_end": 136,
+        "line_start": 136,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:369753c7c9ba9b4fb504fc04ffb255e2458f42cba194126f9411e914835059f6",
+      "claim_id": "sha256:c47ef05fb459da9f478c4cd9ecfdab77e1055fc4c8d25d0e1a259d44ee04eb71",
+      "entity": "complexity-router",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "unset-level-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "An unset Easy or Hard level uses Medium. If Medium is unset, Warp uses Default. Default also applies when classification cannot select a level.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "Complexity-based routing",
+        "heading_anchor": "complexity-based-routing",
+        "line_end": 39,
+        "line_start": 39,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "easy-or-hard-to-medium;medium-to-default;unclassified-to-default",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8be537a13e18a8abc6218e5546778e76bbaa865621488468379522ed7b72d0cc",
+      "claim_id": "sha256:b56e08ce5973c8100985f48ebaf2e3df394cfa20efecbdf2929f184e9f30fd0f",
+      "entity": "rule-based-router",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "reselects-after-easy-prompt",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "selected-model-unavailable"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Complexity-based routers can choose again after an easy prompt, such as a greeting or a short question. Rule-based routers keep their first selection while it remains available to the router.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+        "content_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 25,
+        "line_start": 25,
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-routers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "e15f22321d7ef39bc67b75833c11a3f938faad5422a50d1bee94fa6218702154",
   "path": "src/content/docs/agents/inference/custom-routers.mdx",
   "schema_version": 1
 }
