@@ -734,7 +734,9 @@ GET /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/trials -> src/content/d
 GET /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/trials/{trial_uid} -> src/content/docs/factories/factory-api.mdx
 POST /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/cancel -> src/content/docs/factories/factory-api.mdx
 POST /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/rescore -> internal
-POST /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/rerun -> internal
+# Replaced removed /rerun endpoint (pruned 2026-12-12); absent from released OpenAPI at warp-server 76afa41a97.
+POST /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/add-runs -> internal
+POST /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/retry-failed -> internal
 # Name-update operations are x-internal upstream and absent from the released
 # export at warp-server 9b20e42237. Recheck publication by HTTP method as well
 # as path: a published GET does not release the PATCH on the same path.
@@ -767,6 +769,36 @@ GET /shared-factory-objects/warp/definition -> internal
 # router/handlers/public_api/source_folders.go). Marked x-internal: true upstream
 # and absent from the released OpenAPI spec at warp-server 2063bdef58.
 GET /source/folders -> internal
+# Unreleased public_api routes absent from developers/agent-api-openapi.yaml at
+# warp-server 76afa41a97 (2026-12-12). Recheck public publication and GA individually.
+POST /agent/runs/mark-all-read -> internal
+GET /agent/runs/{runId}/preferences -> internal
+PATCH /agent/runs/{runId}/preferences -> internal
+PUT /agent/runs/{runId}/self-improvement/report -> internal
+GET /compute/active-capacity -> internal
+GET /compute/capacity-alert -> internal
+GET /factory/{uid}/definition-changes -> internal
+GET /factory/{uid}/definition-changes/{change_id} -> internal
+GET /factory/{uid}/definition-changes/{change_id}/file -> internal
+GET /factory/{uid}/definition-changes/{change_id}/preview -> internal
+GET /factory/{uid}/definition-changes/{change_id}/tree -> internal
+POST /factory/{uid}/eject -> internal
+GET /factory/{uid}/projects -> internal
+POST /factory/{uid}/projects -> internal
+GET /factory/{uid}/projects/{project_uid} -> internal
+PATCH /factory/{uid}/projects/{project_uid} -> internal
+POST /factory/{uid}/source/restore -> internal
+POST /harness-support/inputs/delivered -> internal
+GET /harness-support/pending-inputs -> internal
+GET /projects -> internal
+GET /projects/{project_uid} -> internal
+POST /projects/{project_uid}/coordinator-run -> internal
+POST /projects/{project_uid}/coordinator-run/attachments/prepare -> internal
+GET /projects/{project_uid}/members -> internal
+POST /projects/{project_uid}/members -> internal
+DELETE /projects/{project_uid}/members/{user_uid} -> internal
+PATCH /projects/{project_uid}/preferences -> internal
+GET /projects/{project_uid}/usage -> internal
 
 # Conversation steering and history routes marked `x-internal: true` upstream
 # (agent_conversation_steering.go, conversation_replay_history.go, agent_webhooks.go,
@@ -879,6 +911,8 @@ GET /memory_stores/{uid}/memories/{memoryUid}/versions -> gated:AIMemories
 # (appearance.theme, mapped internal below) and isn't present in the GUI, so it
 # stays internal like the other Warp Agent CLI-only commands.
 /theme -> internal
+# Internal TUI-only staging IAP routing toggle (static_commands/commands.rs:174).
+/iap -> internal
 
 ## Settings -> doc pages
 
