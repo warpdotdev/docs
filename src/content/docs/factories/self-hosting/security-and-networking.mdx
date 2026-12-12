@@ -6,7 +6,7 @@ description: >-
 
 [Self-hosted runners](/factories/self-hosting/#managed-architecture) check out repositories and execute agent workloads on your infrastructure. Warp coordinates runs and receives their results. These requirements also apply to [standalone unmanaged agents](/platform/unmanaged-execution/).
 
-Use this reference to configure outbound network access, backend permissions, and isolation for self-hosted execution. For the broader factory-wide data, inference, credential, and access boundaries, start with [Factory security](/factories/security/).
+Use this reference to configure outbound network access, backend permissions, and isolation for self-hosted execution. For the broader factory-wide data, inference, credential, and access boundaries, start with [factory security](/factories/security/).
 
 ## Data boundaries
 
@@ -86,7 +86,7 @@ Warp services above use port `443`; your registries, repositories, and internal 
 
 ### Kubernetes backend
 
-* **Self-hosted runner permissions** - The self-hosted runner uses namespace-scoped RBAC permissions to manage Jobs and read Pods, logs, and events. The task namespace must allow a root init container unless native image volumes are enabled.
+* **Self-hosted runner permissions** - The self-hosted runner uses namespace-scoped RBAC permissions to manage Jobs and read Pods, logs, and events. The task namespace must allow root init containers when native image volumes are unavailable or disabled (`kubernetesBackend.useImageVolumes` defaults to `null` and falls back to root init containers), when a task uses a read-write sidecar, or when you configure `kubernetesBackend.taskVolume`. Native image volumes avoid root init containers only for read-only sidecar mounts.
 * **Kubernetes service accounts** - The self-hosted runner Deployment ServiceAccount is separate from the task Job `serviceAccountName` in `pod_template`. Scope each to its workload.
 * **API key management** - Store `WARP_API_KEY` in a Kubernetes Secret and inject it only into the self-hosted runner. Add task credentials through `pod_template` or an external secrets operator.
 * **Task isolation** - Each task runs as a Kubernetes Job and Pod. Successful Jobs are removed. With cleanup enabled, failed or orphaned Jobs remain for 24 hours by default; `--no-cleanup` keeps them without a TTL.

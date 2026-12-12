@@ -168,29 +168,26 @@ The script performs these coverage audits:
    `crates/warp_cli/src/` (recursive subcommands like `oz run message send`, skipping
    `hide = true`) and checks the CLI reference docs. Per-module `--long` flags are
    additionally tracked in the snapshot for change detection.
-4. **API endpoint coverage** — extracts public routes from warp-server
+4. **API endpoint and query parameter coverage** — extracts public routes from warp-server
    `router/handlers/public_api/*.go` (nested gin groups resolved, caller-passed group
-   prefixes matched positionally) and checks them against
+   prefixes matched positionally), checks them against
    `developers/agent-api-openapi.yaml` (param-name-insensitive: `{runId}` matches
-   `{run_id}`) and the API reference docs. Report publication drift through
+   `{run_id}`) and the API reference docs, and verifies documented query filter parameter
+   names in `src/content/docs/factories/api-and-sdk/` match released OpenAPI query
+   parameters (catching unknown or renamed parameters such as `config_name` vs `name`).
+   Report publication drift through
    `.agents/references/openapi-publication.md`; fix canonical contract errors
    with warp-server's `update-open-api-spec`. **warp-server is private** (see
    Public vs. private surfaces): a flagged endpoint is documentable only once it
    is part of the released public Oz Agent API. Never hand-draft API docs or reveal an unreleased
    endpoint — route released endpoint gaps to the server workflow owner, and
    map the rest `-> internal` or defer them.
-5. **Slash command coverage** — parses the static registry in the warp client repo's
-   `app/src/search/slash_command_menu/static_commands/` and checks each `/command`
-   is mentioned in docs.
-
-   **Known limitation: this check is repo-wide, not surface-scoped.** A command counts as
-   covered when *any* page mentions it (`audit_slash_commands` in `scripts/audit_docs.py`
-   searches every docs page), so a command documented on the GUI slash-commands page reads
-   as covered even when the CLI reference omits it. That is how `/usage` reached a release
-   undocumented for CLI users — only the changelog cross-check caught it. The CLI and
-   settings audits scope their search to the pages that own those surfaces; this one does
-   not. Until that is fixed, do not read a slash command's `doc_covered` bucket as
-   "documented in the right place."
+5. **Slash command coverage (surface-scoped)** — parses the static registry in the warp
+   client repo's `app/src/search/slash_command_menu/static_commands/` along with each
+   command's `SlashCommandSurfaces` (`GuiOnly`, `TuiOnly`, `GuiAndTui`) and checks that
+   each `/command` is documented in its owning GUI (`agents/capabilities/slash-commands.mdx`,
+   `agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx`) and/or CLI
+   (`agents/cli/reference.mdx`, `agents/cli/input-and-shell-commands.mdx`) reference pages.
 6. **Settings coverage** — parses every `toml_path: "section.key"` setting
    registration in the warp client repo (the same registry the JSON-schema generator uses)
    and checks the all-settings reference page documents it. Private and
@@ -213,9 +210,11 @@ The script performs these coverage audits:
 
 Snapshot-only surfaces (no standing coverage audit, but added/removed/changed items
 are reported by `--diff`): Oz web app routes (`AgentsApp.tsx`), server-side agent
-tools (multi_agent tool registries), bundled + channel-gated skills
-(`resources/bundled/skills`, `resources/channel-gated-skills`), and per-module CLI
-flags.
+tools (`multi_agent` tool registries), built-in managed MCP server tools
+(`logic/ai/ambient_agents/managed_mcp/warp_*_mcp` catalogs — `warp-server` surfaces
+subject to Gate 0 / `server_rollout.py` before documenting publicly), bundled +
+channel-gated skills (`resources/bundled/skills`, `resources/channel-gated-skills`),
+and per-module CLI flags.
 
 Present the report to the user, grouped by category and sorted by severity.
 
@@ -283,8 +282,8 @@ findings force pruning when code moves underneath the map.
 
 The snapshot at `references/surface_snapshot.json` records all extracted surfaces
 (flags + rollout status, CLI commands and per-module flags, API routes, slash
-commands, settings + status, Oz web app routes, server-side agent tools, bundled
-skills) plus the last-seen docs-changelog version. It makes change detection
+commands, settings + status, Oz web app routes, server-side agent tools, built-in
+managed MCP server tools, bundled skills) plus the last-seen docs-changelog version. It makes change detection
 possible: a feature flag that is deleted after stabilizing (per the warp repo's
 remove-feature-flag policy) would otherwise vanish from the audit's universe
 silently. When a new surface type is introduced, diffing against an older snapshot
@@ -298,8 +297,8 @@ Diff mode reports, since the snapshot was last updated:
 - **Added / removed / promoted surfaces** — e.g. a new GA flag (high), a flag promoted
   dogfood→ga (high), a removed flag ("feature stabilized or killed — verify docs and
   map entry"), new/removed CLI commands and `--flags`, API routes, slash commands,
-  settings (with status promotions), Oz web app routes, server-side agent tools, and
-  bundled skills.
+  settings (with status promotions), Oz web app routes, server-side agent tools,
+  built-in managed MCP server tools, and bundled skills.
 - **Changelog items to verify** — "New features", "Improvements", and "Oz updates"
   bullets from `src/content/docs/changelog/<year>.mdx` entries newer than the
   snapshot's last-seen version. This is the best signal for launches no static code

@@ -1,0 +1,33 @@
+name: AEO experiment review reminders
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: aeo-experiment-review-reminders
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    name: Check AEO review dates
+    runs-on: ubuntu-latest
+    steps:
+      # Always use trusted main, including for a manual dispatch from another ref.
+      # This workflow never executes PR code with its issue-write token.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Post due-date reminders
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/aeo-experiment-followup.mjs --apply

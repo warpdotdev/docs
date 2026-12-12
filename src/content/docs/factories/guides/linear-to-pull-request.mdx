@@ -16,7 +16,7 @@ Use the [Factory Blueprints](/factories/blueprints/) workflow created during [fa
 ## Prerequisites
 
 * A [factory](/factories/quickstart/) with access to the target repository and permission to push branches and open pull requests.
-* Linear [connected to the factory](/factories/integrations/linear/#connect-linear), with the Warp app authorized to access your team. A factory connects either Linear or Jira, not both.
+* Linear [connected to the factory](/factories/integrations/linear/#connect-linear), with the Warp app authorized to access your team.
 * Each requester's Linear account linked to their Warp account.
 * Available shared team usage for factory runs. Add usage if needed. See [funding factory runs](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs).
 * Permission to edit the [factory definition](/factories/factory-as-code/#where-the-definition-lives).
@@ -54,7 +54,7 @@ Keep session acknowledgement, PR attachment, and the issue-state requirements be
    do not merge.
    ```
 
-   This example omits `agent`, so requests go to the foreman. Optional filters include `projects` for project names, `labels` for the issue's current labels, and `keywords` for the text that opened the session.
+   This example omits `worker`, so requests go to the foreman. Optional filters include `projects` for project names, `labels` for the issue's current labels, and `keywords` for the text that opened the session.
 
    `agent_session_created` does not accept a workflow-state filter. For state-based intake, use `issue_state_changed` with `states`, as shown in [implementing approved issues](/factories/use-cases/issue-implementation/). See [Linear events and filters](/factories/automation-triggers/#linear).
 
@@ -146,4 +146,4 @@ Check that no other automation matches the test delegation.
 ## Related pages
 
 * [Connect Linear to your factory](/factories/integrations/linear/) - Permissions, other Linear events, and replying to a waiting run
-* [Factory automations](/factories/automations/) - How matching works and how to edit filters
+* [Factory Automations](/factories/automations/) - How matching works and how to edit filters

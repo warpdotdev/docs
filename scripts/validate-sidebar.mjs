@@ -57,6 +57,14 @@ function groupNamed(document, label) {
 		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === label);
 }
 const configurationGroup = groupNamed(factories, 'Factory configuration');
+assert.equal(factories.querySelector('.sidebar-pane a[href="/factories/factory-dashboard/"]')
+	?.textContent.trim(), 'Metrics', 'metrics navigation must match the desktop web app');
+for (const route of ['factories/factory-dashboard', 'factories/measure-and-improve']) {
+	assert.ok(documentAt(route).getElementById('read-metrics-on-the-dashboard-page'),
+		`lost published dashboard fragment: ${route}`);
+	assert.ok(documentAt(route).getElementById('read-metrics-on-the-metrics-page'),
+		`missing Metrics heading fragment: ${route}`);
+}
 const infrastructureGroup = groupNamed(factories, 'Infrastructure');
 const hostingGroup = groupNamed(factories, 'Hosting');
 assert.ok(infrastructureGroup?.hasAttribute('open'), 'Infrastructure must be expanded on entry');
@@ -97,6 +105,56 @@ const sectionLabels = [...factories.querySelectorAll('.sidebar-pane sl-sidebar-s
 assert.ok(sectionLabels.indexOf('Integrations') >= 0);
 assert.ok(sectionLabels.indexOf('Integrations') < sectionLabels.indexOf('Measure & improve'),
 	'Integrations must precede Measure & improve');
+const integrationsGroup = groupNamed(factories, 'Integrations');
+const forgesGroup = groupNamed(factories, 'Code forges');
+assert.equal(integrationsGroup.parentElement.closest('details'), null, 'Integrations must be first-level');
+assert.ok(integrationsGroup.hasAttribute('open'), 'Integrations must be expanded on entry');
+assert.equal(forgesGroup.parentElement.closest('details'), integrationsGroup, 'Code forges belongs under Integrations');
+assert.ok(!forgesGroup.hasAttribute('open'), 'Code forges must default to collapsed');
+assert.ok(!sectionLabels.includes('Code forges'), 'Code forges must not remain first-level');
+const integrationGroups = [...factories.querySelectorAll('.sidebar-pane details')]
+	.filter((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Integrations');
+assert.equal(integrationGroups.length, 1, 'duplicate Integrations group');
+assert.equal(integrationsGroup.querySelector('a[href="/factories/integrations/permissions/"]')
+	?.textContent.trim(), 'Integration permissions', 'wrong integration permissions label');
+const forgeRoutes = [
+	'factories/integrations/github', 'factories/integrations/gitlab',
+	'factories/integrations/azure-devops', 'factories/code-forges/other-code-forges',
+];
+const directIntegrationRoutes = [
+	'factories/connect-your-factory', 'factories/integrations/permissions',
+	'factories/integrations/slack', 'factories/integrations/teams',
+	'factories/integrations/linear', 'factories/integrations/jira',
+];
+assert.deepEqual([...forgesGroup.querySelectorAll('a[href]')].map((link) => link.getAttribute('href')),
+	forgeRoutes.map((route) => `/${route}/`), 'wrong code-forge order or contents');
+assert.deepEqual([...integrationsGroup.querySelectorAll(':scope > ul > li')].map((item) =>
+	item.querySelector(':scope > a')?.getAttribute('href') ??
+	item.querySelector(':scope > details > summary')?.textContent.trim()),
+	[
+		'/factories/connect-your-factory/', '/factories/integrations/permissions/', 'Code forges',
+		'/factories/integrations/slack/', '/factories/integrations/teams/',
+		'/factories/integrations/linear/', '/factories/integrations/jira/',
+	], 'wrong Integrations order or nesting');
+for (const route of [...forgeRoutes, ...directIntegrationRoutes]) {
+	const links = factories.querySelectorAll(`.sidebar-pane sl-sidebar-state-persist a[href="/${route}/"]`);
+	assert.equal(links.length, 1, `duplicate or missing integration: ${route}`);
+	assert.equal(links[0].closest('details'), forgeRoutes.includes(route) ? forgesGroup : integrationsGroup,
+		`wrong integration owner: ${route}`);
+}
+for (const route of forgeRoutes) {
+	const document = documentAt(route);
+	const activeIntegrations = groupNamed(document, 'Integrations');
+	const activeForges = groupNamed(document, 'Code forges');
+	assert.equal(document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'),
+		'/factories/', `forge left Factories topic: ${route}`);
+	assert.ok(activeIntegrations.hasAttribute('open'), `active Integrations ancestor closed: ${route}`);
+	assert.ok(activeForges.hasAttribute('open'), `active Code forges ancestor closed: ${route}`);
+	assert.equal(activeForges.parentElement.closest('details'), activeIntegrations);
+	assert.ok(activeForges.querySelector(`a[href="/${route}/"][aria-current="page"]`),
+		`forge missing current link: ${route}`);
+	assert.ok(!groupNamed(document, 'Hosting').hasAttribute('open'), `unrelated Hosting opened: ${route}`);
+}
 const automation = [...factories.querySelectorAll('.sidebar-pane details')]
 	.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Automations');
 assert.ok(automation?.querySelector('a[href="/factories/automations/"]'));
@@ -171,6 +229,13 @@ for (const route of ['terminal/entry/command-history', 'terminal/blocks/find',
 	}
 }
 const platform = documentAt('platform/overview');
+const platformForges = groupNamed(platform, 'Code forges');
+assert.equal(platformForges.parentElement.closest('details'), groupNamed(platform, 'Agent configuration'),
+	'standalone Code forges must remain under Agent configuration');
+assert.ok(!platformForges.hasAttribute('open'), 'standalone Code forges must remain collapsed');
+assert.deepEqual([...platformForges.querySelectorAll('a[href]')].map((link) => link.getAttribute('href')),
+	['azure-devops', 'bitbucket', 'gitlab'].map((name) => `/platform/integrations/${name}/`),
+	'standalone code-forge destinations changed');
 const intake = [...platform.querySelectorAll('.sidebar-pane details')]
 	.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Triggers & integrations');
 assert.equal(intake.querySelector(':scope > ul > li > a')?.getAttribute('href'), '/platform/integrations/');

@@ -3,6 +3,7 @@ import Default from '@astrojs/starlight/components/Head.astro';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import RudderStackAnalytics from './RudderStackAnalytics.astro';
+import DocsSearchTracking from './DocsSearchTracking.astro';
 import ArticleImageLightbox from './ArticleImageLightbox.astro';
 import KapaWebMcp from './KapaWebMcp.astro';
 import { DOCS_ORIGIN } from '../lib/site.js';
@@ -24,16 +25,14 @@ const fontsHref =
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap';
 const WARP_ORIGIN = 'https://www.warp.dev';
 const organizationId = `${WARP_ORIGIN}/#organization`;
+const documentationTopics = ['software factory', 'terminal', 'coding agents', 'cloud agents', 'Warp Factories', 'Warp Agent CLI'];
 const organizationJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': organizationId,
   name: 'Warp',
   description: 'Warp builds Warp Factories: open infrastructure for cloud software factories, defined in code.',
-  // Product terms that also appear in the homepage text. Agent-readiness
-  // scanners (ora) read knowsAbout to search "Warp <term>" instead of the
-  // ambiguous bare brand name.
-  knowsAbout: ['software factory', 'terminal'],
+  knowsAbout: documentationTopics,
   url: WARP_ORIGIN,
   logo: {
     '@type': 'ImageObject',
@@ -53,6 +52,7 @@ const websiteJsonLd = JSON.stringify({
   '@type': 'WebSite',
   '@id': `${DOCS_ORIGIN}/#website`,
   name: 'Warp Docs',
+  keywords: documentationTopics,
   description: 'Documentation for Warp, the agentic development environment: the Warp terminal, Warp agents, the Automation Platform for cloud agents, and Warp Factories for running software factories.',
   url: DOCS_ORIGIN,
   publisher: { '@id': organizationId },
@@ -194,6 +194,7 @@ const websiteJsonLd = JSON.stringify({
   onload="this.media='all'"
 />
 <RudderStackAnalytics />
+<DocsSearchTracking />
 <ArticleImageLightbox />
 {/* WebMCP page tool for in-browser agents; custom Ask chat stays separate. */}
 <KapaWebMcp />

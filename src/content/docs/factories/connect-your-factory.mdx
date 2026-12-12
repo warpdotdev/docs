@@ -15,9 +15,9 @@ GitHub, GitLab.com, and Azure DevOps Services connect both repositories and prov
 
 ## Choose a source
 
-Pick the sources that match where work starts for your team. You can connect multiple sources, but not both Linear and Jira at the same time. Choose either issue tracker during setup, or connect one later from the factory's settings or [definition](/factories/factory-as-code/).
+Pick the sources that match where work starts for your team. You can connect multiple sources, including both Linear and Jira, during setup or later from the factory's settings or [definition](/factories/factory-as-code/).
 
-Once a source is connected, here's the concrete action that hands it work — each links to that integration's full instructions rather than repeating them.
+Once a source is connected, use the corresponding action to start work:
 
 | Source | Best for | Start work by | Continues in |
 | --- | --- | --- | --- |
@@ -49,15 +49,18 @@ After connecting, send a test request, such as mentioning the factory in Slack o
 flowchart LR
   Event["Event from a<br/>connected tool"] --> Automation["Matching<br/>automation"]
   Schedule["Schedule"] --> Automation
-  Automation --> Foreman["Foreman agent"]
-  Direct["Direct request"] --> Foreman
-  Foreman --> Work["Work item"]
+  Automation --> Target["Selected worker<br/>or blueprint stage"]
+  Target --> Work["Work item"]
+  Direct["Direct request"] --> Foreman["Foreman agent"]
+  Foreman --> Work
   Work --> Results["Results posted<br/>back to the source"]
 ```
 
 An event from a connected tool starts the automation based on filter matching, such as a specific repository, channel, or label. Schedules start their automation on a timer, and direct requests go straight to the factory.
 
-Every request lands with the foreman agent, which turns it into a work item and dispatches the agents each stage needs. A reply in the same thread, issue, or pull request continues that work item instead of starting a new one, and repeated event deliveries don't create duplicates. See [How Warp Factories work](/factories/how-factories-work/) for the full lifecycle, including where people stay in the loop.
+An automation targets a worker directly or enters a blueprint stage through the foreman. Without an explicit target, it uses the factory's foreman. See [Factory Automations](/factories/automations/).
+
+Eligible follow-ups can continue a linked work item, but a reply doesn't always resume the original run. For example, [Linear issue comments need a matching automation](/factories/automation-triggers/#label-intake-and-comment-handling), and an unlinked comment can start separate work. See [How Warp Factories work](/factories/how-factories-work/) for the lifecycle and human review points.
 
 ## Review the default automations
 
@@ -71,7 +74,7 @@ When you create a factory through the setup wizard, Warp adds default automation
 * **Slack** - Starts work from mentions and messages, as described in the [Slack integration guide](/factories/integrations/slack/).
 * **Microsoft Teams** - Starts work from app mentions in the channels you configured, including shared channels when the sender is in the same Microsoft 365 organization as the Warp app install and has linked that account to Warp. See the [Microsoft Teams integration guide](/factories/integrations/teams/).
 
-These defaults are starting points. Review each automation's filters, agent, and run settings, and adjust them to match your workflow. For automation files you can adapt, such as CI failure triage, a scheduled dependency audit, and Slack reaction intake, see [`common-automations`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/common-automations) in the [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples) repository.
+These defaults are starting points. Review each automation's filters, agent, and run settings, and adjust them to match your workflow. For automation files you can adapt, such as CI failure triage, a scheduled dependency audit, and Slack reaction intake, see [`common-automations`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/common-automations) in the [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples) repository.
 
 ## Custom webhooks
 
@@ -90,9 +93,9 @@ The [Factory MCP](/factories/factory-mcp/) connects local coding agents and othe
 Not every task starts in an external tool:
 
 * Start a direct run for one-off work. Click **New** on the factory's Runs page and describe the task to the foreman, the same way you would from Slack or an issue tracker.
-* Create a scheduled automation for recurring work, such as maintenance or reports. See [Triggers and integrations](/platform/integrations/) for how schedules and other triggers work across the platform.
+* Create a scheduled automation for recurring work, such as maintenance or reports. Declare its UTC schedule in the automation's definition. See [inline schedules](/factories/factory-as-code/#triggersschedule) for syntax and update behavior.
 
-This automation from [`common-automations`](https://github.com/warpdotdev/warp-factory-examples/tree/484a8b431d79407a4623b57503be1dd983080cf5/examples/common-automations) runs a dependency audit every Monday:
+This automation from [`common-automations`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/common-automations) runs a dependency audit every Monday at 09:00 UTC:
 
 ```markdown title="automations/weekly-dependency-audit/automation.md"
 ---

@@ -36,10 +36,10 @@ Choose the Jira Cloud site you want to connect, review the requested permissions
 
 In your Jira site, open **Manage apps**. Find **Warp**, open its three-dot actions menu, then click **Configure**.
 
-The configuration page URL for the production app follows this pattern:
+The configuration page URL for the Marketplace app follows this pattern:
 
 ```text
-https://<your-site-subdomain>.atlassian.net/jira/settings/apps/configure/40dbc167-16d9-4b68-9752-277c5a52aa01/34808a52-a321-44c2-bac4-a15eb316df50/static/warp-jira-configure/34808a52-a321-44c2-bac4-a15eb316df50
+https://<your-site-subdomain>.atlassian.net/jira/settings/apps/configure/bd55734c-96fd-4fe2-afa1-02a49f1a1e7e/833449fa-55e2-4e90-8ce3-f06387f6e1a7
 ```
 
 Replace `<your-site-subdomain>` with your Jira Cloud site subdomain.
@@ -66,15 +66,40 @@ When the run finishes, Warp posts a summary comment to the issue with links to a
 
 This step is for any user who triggers runs — it doesn't require Jira admin permissions. The first time you trigger a run, Warp posts a comment prompting you to connect your Jira account to Warp. Connecting attributes your Jira-triggered runs to your Warp account; the run doesn't start until your account is connected. After connecting, re-add the `warp-agent` label to start the run.
 
-1. Follow the link in the comment to open the Warp page in your Jira personal settings. The link for the production app follows this pattern:
+1. Follow the link in the comment to open the Warp page in your Jira personal settings. The link for the Marketplace app follows this pattern:
 
    ```text
-   https://<your-site-subdomain>.atlassian.net/jira/settings/personal/apps/40dbc167-16d9-4b68-9752-277c5a52aa01/34808a52-a321-44c2-bac4-a15eb316df50
+   https://<your-site-subdomain>.atlassian.net/jira/settings/personal/apps/bd55734c-96fd-4fe2-afa1-02a49f1a1e7e/833449fa-55e2-4e90-8ce3-f06387f6e1a7
    ```
 
 2. Click **Connect to Warp**. A Warp page opens and links your account automatically. Sign in to Warp first if prompted.
 
 The page displays **Jira account connected** when the link succeeds, and the settings page shows a **Connected to Warp** badge. Runs you trigger from then on are attributed to you.
+
+---
+
+### Available Jira tools
+
+When Jira is connected, cloud agents have access to built-in Jira MCP tools to read, search, and update issues during a run.
+
+Write operations act as the connected Warp Forge app bot. Issue and discovery reads use the acting user's Jira permissions when user-scoped reads are enabled for the app, and otherwise use the app bot.
+
+| Tool | Description |
+| --- | --- |
+| `get_issue` | Fetch an issue by key or ID. Returns compact details and available transitions by default; accepts `fields` (such as `["attachment"]` to list attachment IDs and filenames, or `*all`), `expand`, and `include_watchers`. |
+| `search_issues` | Search issues with raw JQL (default 20 results, max 50). Returns compact issue summaries. |
+| `get_projects` | List accessible Jira projects (`id`, `key`, and `name`). |
+| `create_issue` | Create an issue in a project, with optional `parent_key` and custom or system JSON fields via `additional_fields`. |
+| `edit_issue` | Edit an issue's summary, description, labels, assignee, or custom and system JSON `fields`. Omitted fields stay unchanged. |
+| `transition_issue` | Move an issue to a different workflow status using a valid `transition_id` from `get_issue`. |
+| `add_comment` | Post a plain-text comment, edit an existing comment (`comment_id`), or post a threaded reply (`parent_comment_id`). |
+| `download_attachment` | Return a short-lived, signed, credential-free download URL (valid for about 10 minutes) and `curl` command for an attachment by `attachment_id` (from `get_issue` with `fields: ["attachment"]`) rather than the file content itself. Fetch the returned URL to read the file. |
+| `upload_attachment` | Attach a persisted file or screenshot from the current run to an existing issue (10 MiB limit). |
+| `watch_issue` | Add or remove a watcher on an issue by Atlassian `account_id` without changing the assignee. |
+| `lookup_account_id` | Look up active human Atlassian account IDs by display name or email (default 10 results, max 50). Requires Jira's "Browse users and groups" permission. |
+| `get_project_issue_types_metadata` | List a project's create issue types (IDs and exact names), paginated. |
+| `get_issue_type_fields_metadata` | List create-screen field schemas and allowed values for an issue type (defaults to required fields only), paginated. |
+| `update_status` | Update the interim progress status shown in Rovo chat for an active Jira-triggered run. Does not post a Jira comment. |
 
 ---
 
