@@ -277,29 +277,43 @@ export async function handleRetrieveGet(request, options = {}) {
 				/* ignore parse errors for analytics only */
 			}
 		}
+		const retrieveProps = buildAgentRetrieveProperties({
+			query_length: queryResult.query.length,
+			status: upstreamResponse.status,
+			ok: upstreamResponse.ok,
+			chunk_count: chunkCount,
+			user_agent: request.headers.get('user-agent') || '',
+		});
 		const analyticsPromise = Promise.resolve(
-			trackDocsEventFromEnv(
-				DOCS_ANALYTICS_EVENTS.AGENT_RETRIEVE,
-				buildAgentRetrieveProperties({
-					query_length: queryResult.query.length,
-					status: upstreamResponse.status,
-					ok: upstreamResponse.ok,
-					chunk_count: chunkCount,
-					user_agent: request.headers.get('user-agent') || '',
-				}),
-				{
-					// Never reuse the Kapa upstream fetchImpl — tests mock that.
-					fetchImpl: options.analyticsFetchImpl ?? globalThis.fetch,
-					writeKey: options.analyticsWriteKey,
-					dataPlaneUrl: options.analyticsDataPlaneUrl,
-				},
-			),
+			trackDocsEventFromEnv(DOCS_ANALYTICS_EVENTS.AGENT_RETRIEVE, retrieveProps, {
+				// Never reuse the Kapa upstream fetchImpl — tests mock that.
+				fetchImpl: options.analyticsFetchImpl ?? globalThis.fetch,
+				writeKey: options.analyticsWriteKey,
+				dataPlaneUrl: options.analyticsDataPlaneUrl,
+			}),
 		).catch(() => false);
 
+		// Vercel VA dual-emit (redacted). No-ops without session headers.
+		const vaPromise = import('./docs-vercel-analytics.js')
+			.then(({ DOCS_VA_EVENTS, buildDocsVaAgentRetrieveData, trackDocsVaServer }) =>
+				trackDocsVaServer(
+					DOCS_VA_EVENTS.AGENT_RETRIEVE,
+					buildDocsVaAgentRetrieveData({
+						ok: retrieveProps.ok,
+						status: retrieveProps.status,
+						userAgentClass: retrieveProps.user_agent_class,
+					}),
+					{ request },
+				),
+			)
+			.catch(() => false);
+
+		const both = Promise.all([analyticsPromise, vaPromise]).then(() => true);
+
 		if (typeof options.waitUntil === 'function') {
-			options.waitUntil(analyticsPromise);
+			options.waitUntil(both);
 		} else {
-			await analyticsPromise;
+			await both;
 		}
 	} catch {
 		/* analytics must never fail the retrieve path */

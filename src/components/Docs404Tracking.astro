@@ -15,7 +15,8 @@
 
 <script is:inline>
 	(function () {
-		var brokenUrl = window.location.origin + window.location.pathname;
+		var path = window.location.pathname || '/';
+		var brokenUrl = window.location.origin + path;
 		var referrer = document.referrer ? new URL(document.referrer).origin : '';
 
 		// RudderStackAnalytics.astro (loaded via CustomHead.astro in <head>) stubs
@@ -27,6 +28,14 @@
 			window.rudderanalytics.track('docs_404', {
 				broken_url: brokenUrl,
 				referrer: referrer,
+			});
+		}
+
+		// Vercel Web Analytics — redacted path only (self-improve loop / MCP).
+		if (typeof window.va === 'function') {
+			window.va('event', {
+				name: 'Docs404',
+				data: { path: path.slice(0, 200) },
 			});
 		}
 	})();
