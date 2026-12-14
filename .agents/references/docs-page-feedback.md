@@ -42,6 +42,8 @@ No app database.
 | `DocsAgentRetrieve` | Not emitted from `/retrieve` (avoids request URL leak) |
 
 Never put feedback comments or search query strings in VA payloads.
+`CustomHead` sets `window.webAnalyticsBeforeSend` to strip query/hash from
+event URLs. External referrer capture remains native VA SDK behavior.
 
 ## Env
 

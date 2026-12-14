@@ -199,6 +199,30 @@ const websiteJsonLd = JSON.stringify({
 {/* WebMCP page tool for in-browser agents; custom Ask chat stays separate. */}
 <KapaWebMcp />
 
+{/*
+  Vercel Analytics reads window.webAnalyticsBeforeSend (see @vercel/analytics/astro).
+  Strip query/hash from event URLs so custom + pageview payloads do not send
+  ?q= / tokens. External referrer `r` is added by the SDK after beforeSend and
+  cannot be scrubbed here (pre-existing native VA behavior).
+*/}
+<script is:inline>
+	(function () {
+		window.webAnalyticsBeforeSend = function (event) {
+			if (!event || typeof event !== 'object') return event;
+			try {
+				if (typeof event.url === 'string' && event.url) {
+					var u = new URL(event.url, window.location.origin);
+					u.search = '';
+					u.hash = '';
+					event = Object.assign({}, event, { url: u.toString() });
+				}
+			} catch (_e) {
+				/* keep original event if URL parse fails */
+			}
+			return event;
+		};
+	})();
+</script>
 <Analytics />
 <SpeedInsights />
 <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
