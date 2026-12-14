@@ -1,6 +1,133 @@
 {
-  "claims": [],
-  "page_sha256": "14512182a64d6043e4179e4b2fddc90ceadb45bef06f21e0f788176012d34cc7",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:0dc30e13136aa1b4866491d7809eb0d346112671269590f6377d431b8f86c318",
+      "claim_id": "sha256:eea954e6d127c28338491fa05df543fa3134906d2f0e0f50c2bfa247124ce27f",
+      "entity": "integration_not_configured",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "cause",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The `integration_not_configured` error occurs when a task requires an integration whose setup has not been completed (for example, missing OAuth tokens or unfinished configuration steps).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/integration-not-configured.mdx",
+        "content_sha256": "0bd85cdc8db1b834ea5504e9f9b7760e23ffa00c62be6f032ef635fb9d37542f",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 10,
+        "line_start": 10,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/integration-not-configured.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/integration-not-configured/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": "incomplete integration setup",
+        "raw": "incomplete integration setup",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ff9c1c1dc6c2e4a544a100843795677e60357a2ebbba48fda669695b447c0d6c",
+      "claim_id": "sha256:9aa287db3dcbfd020a93a8a2c58ab3e14d959f5ece25ae671aca67048cd8e83a",
+      "entity": "integration_not_configured",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "http-status",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **HTTP Status:** `400 Bad Request`",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/integration-not-configured.mdx",
+        "content_sha256": "0bd85cdc8db1b834ea5504e9f9b7760e23ffa00c62be6f032ef635fb9d37542f",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/integration-not-configured.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/integration-not-configured/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": 400,
+        "raw": 400,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4dfb359e9df094988e5a883ac5c004cd1a2695f39c21ce272b82284855adabf7",
+      "claim_id": "sha256:bdf6d9e9c9854c66158f89e594a2520b1b95e97dd361ff777fdb26cb8ef95379",
+      "entity": "integration_not_configured",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-retryable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Retryable:** No",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/integration-not-configured.mdx",
+        "content_sha256": "0bd85cdc8db1b834ea5504e9f9b7760e23ffa00c62be6f032ef635fb9d37542f",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/integration-not-configured.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/integration-not-configured/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "0bd85cdc8db1b834ea5504e9f9b7760e23ffa00c62be6f032ef635fb9d37542f",
   "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/integration-not-configured.mdx",
   "schema_version": 1
 }

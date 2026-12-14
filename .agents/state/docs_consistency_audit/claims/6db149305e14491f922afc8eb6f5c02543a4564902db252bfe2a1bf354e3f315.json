@@ -1,5 +1,358 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:5401ee946c2a344c6c7cebc6b6a2eccce2e00cd1bd1a0887cdbefad4d290f296",
+      "claim_id": "sha256:c2cfde019f08390c2a56cf5dd1110af7daa1577f455bcfa3d3a9d04806434700",
+      "entity": "sandbox-files",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-saved-as-artifacts",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A file left on a worker's filesystem isn't automatically a saved artifact. Ask the agent to upload the file and return it as a result. Keep code changes in a repository and pull request rather than relying on a sandbox file.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/artifacts.mdx",
+        "content_sha256": "923dea1c61a9f67bdff256fb9b09559bd20737184bb6e13b05b97429505c4de1",
+        "heading": "Artifacts and linked outputs",
+        "heading_anchor": "artifacts-and-linked-outputs",
+        "line_end": 25,
+        "line_start": 25,
+        "path": "src/content/docs/factories/artifacts.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/artifacts/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f5140210c513b34cab461427971c9ef27fd1f2478b5e50424558e90de36dcad8",
+      "claim_id": "sha256:69ad1cc2a5fff8f6db6c47d74e65ea50fa50f8255900009de7d58f58a267ee51",
+      "entity": "private-media-link",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "grants-access-by-copying",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Private media link** - Ask the capturing agent to return links to selected screenshots or recordings. Warp checks the viewer's access when the link opens. Copying a link doesn't grant access.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/artifacts.mdx",
+        "content_sha256": "923dea1c61a9f67bdff256fb9b09559bd20737184bb6e13b05b97429505c4de1",
+        "heading": "Sharing an artifact",
+        "heading_anchor": "sharing-an-artifact",
+        "line_end": 58,
+        "line_start": 58,
+        "path": "src/content/docs/factories/artifacts.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/artifacts/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0c7a6cc7a4454b23e2a535a3a25023bb690114b82b9764e67822c0fd5ffba90a",
+      "claim_id": "sha256:dfe4735fc2cec4baabb74fd30cf74e9c08bd3c4a0f8fc8a7471a4320fb21ffbb",
+      "entity": "public-media-embed",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "accessible-to-anyone-with-url",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Public media embed** - Use only for content you intend to publish. Requesting permitted embed URLs makes the media accessible to anyone with the URL. [Media attachment modes](https://docs.warp.dev/agents/capabilities/computer-use/artifacts-in-prs/#attachment-modes) own the team policy and controls.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/artifacts.mdx",
+        "content_sha256": "923dea1c61a9f67bdff256fb9b09559bd20737184bb6e13b05b97429505c4de1",
+        "heading": "Sharing an artifact",
+        "heading_anchor": "sharing-an-artifact",
+        "line_end": 59,
+        "line_start": 59,
+        "path": "src/content/docs/factories/artifacts.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/artifacts/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a084935be69004c34b57160bc9c40e7c5941830892fed38db1536e634d03bd18",
+      "claim_id": "sha256:19c4257eda0643c06c50a98a04afe094454569bcdde9a57ada9a213c75a85473",
+      "entity": "run-artifact",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "types",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   The run response uses `PLAN`, `PULL_REQUEST`, `SCREENSHOT`, `FILE`, and `EXTERNAL_REFERENCE`. Recordings use `FILE` with a video MIME type, not a separate video artifact type. For a pull request or external reference, follow the destination URL in `data.url` instead of passing it to artifact download.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/artifacts.mdx",
+        "content_sha256": "923dea1c61a9f67bdff256fb9b09559bd20737184bb6e13b05b97429505c4de1",
+        "heading": "Retrieving an artifact with the API",
+        "heading_anchor": "retrieving-an-artifact-with-the-api",
+        "line_end": 97,
+        "line_start": 97,
+        "path": "src/content/docs/factories/artifacts.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/artifacts/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": [
+          "PLAN",
+          "PULL_REQUEST",
+          "SCREENSHOT",
+          "FILE",
+          "EXTERNAL_REFERENCE"
+        ],
+        "raw": [
+          "PLAN",
+          "PULL_REQUEST",
+          "SCREENSHOT",
+          "FILE",
+          "EXTERNAL_REFERENCE"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5af0f50e6e5d4b95c4b59af83ac17204b861a0a6c3325f9d01a2cfb8ec94c553",
+      "claim_id": "sha256:f9b2d48ff653540024304a3ceb64e8b2e7bc247e7685a9c65a0e265178670911",
+      "entity": "recording-artifact",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "type",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   The run response uses `PLAN`, `PULL_REQUEST`, `SCREENSHOT`, `FILE`, and `EXTERNAL_REFERENCE`. Recordings use `FILE` with a video MIME type, not a separate video artifact type. For a pull request or external reference, follow the destination URL in `data.url` instead of passing it to artifact download.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/artifacts.mdx",
+        "content_sha256": "923dea1c61a9f67bdff256fb9b09559bd20737184bb6e13b05b97429505c4de1",
+        "heading": "Retrieving an artifact with the API",
+        "heading_anchor": "retrieving-an-artifact-with-the-api",
+        "line_end": 97,
+        "line_start": 97,
+        "path": "src/content/docs/factories/artifacts.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/artifacts/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": [
+          "FILE"
+        ],
+        "raw": [
+          "FILE"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:394d4bb05ef1b0ebb57cfcaf4ef7f46e7dc97249c86144f4a2094b1f7458a36d",
+      "claim_id": "sha256:be5d2951ec5c1b29cb81077873fdfa1aab39cfbf3c3d415bc7d61b4988a5f3d2",
+      "entity": "plan-artifact-retrieval",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "returns-content-inline",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   For `FILE` and `SCREENSHOT`, the response contains `data.download_url`, `data.expires_at`, and `data.content_type`. For `PLAN`, it returns content inline rather than a downloadable file. The [API reference](/api/) defines the response fields and errors.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/artifacts.mdx",
+        "content_sha256": "923dea1c61a9f67bdff256fb9b09559bd20737184bb6e13b05b97429505c4de1",
+        "heading": "Retrieving an artifact with the API",
+        "heading_anchor": "retrieving-an-artifact-with-the-api",
+        "line_end": 109,
+        "line_start": 109,
+        "path": "src/content/docs/factories/artifacts.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/artifacts/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:88984fda7382b03a6571b1afebd8aa8ea87b3f00a7a0d160e0c82e9a47ec97b9",
+      "claim_id": "sha256:b19ece34e844546fd198b05fb5fbb516bb42926474ad6719bbb64762a5231fa0",
+      "entity": "artifact-download",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "redirects-to-temporary-signed-url",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Check the downloaded rows against the report request. The endpoint redirects to a temporary signed URL. Keep the artifact UID as the durable reference and request a fresh URL when needed. Don't store signed URLs as permanent share links or print them in logs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/artifacts.mdx",
+        "content_sha256": "923dea1c61a9f67bdff256fb9b09559bd20737184bb6e13b05b97429505c4de1",
+        "heading": "Retrieving an artifact with the API",
+        "heading_anchor": "retrieving-an-artifact-with-the-api",
+        "line_end": 122,
+        "line_start": 122,
+        "path": "src/content/docs/factories/artifacts.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/artifacts/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:13b6bd7e61e6b4c14d39c8eb57e277c75b23520b4e53418a969640df542226f6",
+      "claim_id": "sha256:70f0c23ec8bbbf4ff2746c832b0686c5ff72a145ac51fd6c9f1972b917c66575",
+      "entity": "artifact-retrieval",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "publishes-artifact",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Private retrieval requires authentication and authorization. An existing public artifact can be retrieved without authentication, but the retrieval endpoints don't make an artifact public. A `401` means authentication is required; a `403` means the caller lacks access. A `404` can mean a missing artifact or unsupported type.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/artifacts.mdx",
+        "content_sha256": "923dea1c61a9f67bdff256fb9b09559bd20737184bb6e13b05b97429505c4de1",
+        "heading": "Retrieving an artifact with the API",
+        "heading_anchor": "retrieving-an-artifact-with-the-api",
+        "line_end": 124,
+        "line_start": 124,
+        "path": "src/content/docs/factories/artifacts.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/artifacts/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "923dea1c61a9f67bdff256fb9b09559bd20737184bb6e13b05b97429505c4de1",
   "path": "src/content/docs/factories/artifacts.mdx",
   "schema_version": 1

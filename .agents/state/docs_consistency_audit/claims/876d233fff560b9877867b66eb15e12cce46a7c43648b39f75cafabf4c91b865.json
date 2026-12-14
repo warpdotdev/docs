@@ -1,6 +1,133 @@
 {
-  "claims": [],
-  "page_sha256": "f365b15f862d889606a515752e9d81e6707741913cab22f38df9176de7161ec1",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:530977f3e809fc120d1524e9b965b61f901982e949f161ff395a58d4306b125f",
+      "claim_id": "sha256:1e80eb5590c7a2ebfa98e0d9cdc2ca337862e1093b1143fd5ec0711feee79c8e",
+      "entity": "factory-and-standalone-api",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "share-authentication-and-sdks",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The {VARS.WARP_PLATFORM_API} serves both factories and standalone cloud agent runs. The factory endpoints send work to a factory; agent and run endpoints start and manage standalone runs. Both endpoint families use the same API key, API reference, SDKs, and error model.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/developer-tools.mdx",
+        "content_sha256": "d850b546af66555040f41309dbf391be2ed3c8c1f977d0605f75538066208505",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 11,
+        "line_start": 11,
+        "path": "src/content/docs/factories/developer-tools.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/developer-tools/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1ce75e8c65940c03bfc2b184e1563658a1fa545a7edb58a376fd2faade5f2e48",
+      "claim_id": "sha256:6ae26135ef21d0f1803946b9638cc1d01aaed8f555e6b20cc5913acb878cd9e6",
+      "entity": "python-sdk",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "package-name",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **[Python SDK](https://pypi.org/project/warp-platform-sdk/)** - Install `warp-platform-sdk` to make typed requests from Python.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/developer-tools.mdx",
+        "content_sha256": "d850b546af66555040f41309dbf391be2ed3c8c1f977d0605f75538066208505",
+        "heading": "Choose an API surface",
+        "heading_anchor": "choose-an-api-surface",
+        "line_end": 24,
+        "line_start": 24,
+        "path": "src/content/docs/factories/developer-tools.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/developer-tools/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": "warp-platform-sdk",
+        "raw": "warp-platform-sdk",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1dd14c5dac3a202e8d3ca442bbac019c59512bf28f26ff6ec3480d29281abc16",
+      "claim_id": "sha256:2b962d3f672cc6872e7edcfcacf2d660ac87b626a88bda9df590a023bfe8ce69",
+      "entity": "typescript-sdk",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "package-name",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **[TypeScript SDK](https://www.npmjs.com/package/@warp-dot-dev/warp-platform-sdk)** - Install `@warp-dot-dev/warp-platform-sdk` to make typed requests from TypeScript.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/developer-tools.mdx",
+        "content_sha256": "d850b546af66555040f41309dbf391be2ed3c8c1f977d0605f75538066208505",
+        "heading": "Choose an API surface",
+        "heading_anchor": "choose-an-api-surface",
+        "line_end": 25,
+        "line_start": 25,
+        "path": "src/content/docs/factories/developer-tools.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/developer-tools/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": "@warp-dot-dev/warp-platform-sdk",
+        "raw": "@warp-dot-dev/warp-platform-sdk",
+        "type": "free-text"
+      }
+    }
+  ],
+  "page_sha256": "d850b546af66555040f41309dbf391be2ed3c8c1f977d0605f75538066208505",
   "path": "src/content/docs/factories/developer-tools.mdx",
   "schema_version": 1
 }

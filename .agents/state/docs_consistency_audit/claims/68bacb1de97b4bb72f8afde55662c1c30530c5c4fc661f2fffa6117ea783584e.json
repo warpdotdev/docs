@@ -1,7 +1,7 @@
 {
   "claims": [
     {
-      "claim_content_fingerprint": "sha256:49f7f79178ff13a43545799c923d9d2dd1ac0d7aaf6faab9105b91273c204cca",
+      "claim_content_fingerprint": "sha256:5be41e2d7629e68156b0e6d82e2538a253ba80144c05ab902e757fa27cf86ad4",
       "claim_id": "sha256:02b47e68f2d48749a3e377791b44efe2fc0f16a7954562c425b826db87b58af1",
       "entity": "warp-desktop",
       "extraction_confidence": "high",
@@ -24,29 +24,34 @@
       "quote": "Warp is available for macOS, Linux, and Windows.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
-        "content_sha256": "d31e1ff2470fcb7b5b78f32b4142e0e3481a39392a39e4dd9d606a41f4a26e1f",
+        "content_sha256": "883be76118e77dc65d258e03d8c9c97170846b1958a7df49a26d2a1605dac138",
         "heading": "1. Download and install Warp",
         "heading_anchor": "1-download-and-install-warp",
-        "line_end": 19,
-        "line_start": 19,
+        "line_end": 17,
+        "line_start": 17,
         "path": "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/getting-started/getting-started-developers/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
         "normalized": [
-          "macos",
           "linux",
+          "macos",
+          "windows"
+        ],
+        "raw": [
+          "linux",
+          "macos",
           "windows"
         ],
         "type": "enum"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:303ac9f0bc699f8dfc004ff33a07a4daec79d0a50effd493af87499a6bd464d4",
+      "claim_content_fingerprint": "sha256:2ab24da937350ab3b68aad11d43e80466af31127c03d7a51c41585fe7bcc2bea",
       "claim_id": "sha256:e7592d72e3df8dacf60b5a923a3b8f5c4fa5d0365059fee3ca0d8f2e5276d89b",
       "entity": "warp-desktop",
       "extraction_confidence": "high",
@@ -68,28 +73,29 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "macOS 10.15 Catalina or later",
+      "quote": "* **macOS** - Download the `.dmg` installer (macOS 10.15 Catalina or later)",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
-        "content_sha256": "d31e1ff2470fcb7b5b78f32b4142e0e3481a39392a39e4dd9d606a41f4a26e1f",
+        "content_sha256": "883be76118e77dc65d258e03d8c9c97170846b1958a7df49a26d2a1605dac138",
         "heading": "Download Warp",
         "heading_anchor": "download-warp",
-        "line_end": 25,
-        "line_start": 25,
+        "line_end": 23,
+        "line_start": 23,
         "path": "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/getting-started/getting-started-developers/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
         "normalized": "10.15",
+        "raw": "10.15",
         "type": "version"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:5ceb03642f20b449b036a9e95d2dfc9783496e30ef19c506b75de054d7e30e7b",
+      "claim_content_fingerprint": "sha256:a44658c9a2f6af6a62ce6c3693ccb5d3caa303ae94b20be9638199c69dcb0f24",
       "claim_id": "sha256:9d96fb949e32cae1a23842a0d18fec694739ed78a269d68834e00fa893395aae",
       "entity": "warp-desktop",
       "extraction_confidence": "high",
@@ -111,29 +117,30 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Windows 10 or later",
+      "quote": "* **Windows** - Download the `.exe` installer (Windows 10 or later)",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
-        "content_sha256": "d31e1ff2470fcb7b5b78f32b4142e0e3481a39392a39e4dd9d606a41f4a26e1f",
+        "content_sha256": "883be76118e77dc65d258e03d8c9c97170846b1958a7df49a26d2a1605dac138",
         "heading": "Download Warp",
         "heading_anchor": "download-warp",
-        "line_end": 27,
-        "line_start": 27,
+        "line_end": 25,
+        "line_start": 25,
         "path": "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/getting-started/getting-started-developers/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
         "normalized": 10,
+        "raw": "10",
         "type": "version"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:b369ff9fc9fe4634d77b8f5e942d5cb836559da165c86c9832546a5b373e6774",
-      "claim_id": "sha256:a4780e5f615ac0fb6cce0742debcff550c5633706f17cfb43cf4384d4e56678a",
+      "claim_content_fingerprint": "sha256:c1e90505299fe21393dbc838c8b009d8bf8b9b26206c5cd0664a4f8c76324af6",
+      "claim_id": "sha256:6a19c37bf6a3e8050fb168cbe83ba07774ec789a75ed60d870eae4dffeb8e60a",
       "entity": "sso-login",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -146,36 +153,83 @@
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
-        "plans": [],
+        "plans": [
+          "enterprise"
+        ],
         "release_statuses": [],
         "shells": [],
         "time_scope": null,
         "versions": []
       },
-      "quote": "Do not attempt to launch Warp directly from your SSO provider's app portal (e.g., Okta dashboard). This will result in an error.",
+      "quote": "Do not attempt to launch Warp directly from your SSO provider's app portal (e.g., Okta dashboard). This will result in an error. Always log in through the [Warp login page](https://app.warp.dev/login).",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
-        "content_sha256": "d31e1ff2470fcb7b5b78f32b4142e0e3481a39392a39e4dd9d606a41f4a26e1f",
+        "content_sha256": "883be76118e77dc65d258e03d8c9c97170846b1958a7df49a26d2a1605dac138",
         "heading": "Logging in with SSO",
         "heading_anchor": "logging-in-with-sso",
-        "line_end": 65,
-        "line_start": 65,
+        "line_end": 63,
+        "line_start": 63,
         "path": "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/getting-started/getting-started-developers/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "security",
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
       "value": {
         "normalized": false,
+        "raw": false,
         "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:b71586242544b6c5c6ae220a60c461b6dfde9c400c700fd4b46c1f391bd53805",
-      "claim_id": "sha256:b318fbf723bafde3fb521383ff43944c3c2c93ec54248e5148746b9a30f24e19",
-      "entity": "codebase-indexing",
+      "claim_content_fingerprint": "sha256:abbb57b77bd5c693c541287109756f8ece7d4490e016fe9581400175e551b0d4",
+      "claim_id": "sha256:b707f056bf885749bacaed55d8aa1264ba73e7ab6bf55d434df8af062d98b886",
+      "entity": "codebase-context",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "indexes-git-repositories",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Codebase Context indexes your Git repositories so agents can understand your code and provide accurate, context-aware responses across large, multi-repo systems.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
+        "content_sha256": "883be76118e77dc65d258e03d8c9c97170846b1958a7df49a26d2a1605dac138",
+        "heading": "Codebase Context",
+        "heading_anchor": "codebase-context",
+        "line_end": 88,
+        "line_start": 88,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-developers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ad8b4adcc51c66ba282dd6fa635ebd1188102f2796d6c2579537429fd602b399",
+      "claim_id": "sha256:4d0b2614caee3f489a34d354d0156f706ede52825d638ee6520b14396cddf234",
+      "entity": "codebase-context",
       "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "maximum-files-per-repository",
@@ -187,36 +241,39 @@
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
-        "plans": [],
+        "plans": [
+          "enterprise"
+        ],
         "release_statuses": [],
         "shells": [],
         "time_scope": null,
         "versions": []
       },
-      "quote": "Up to 200,000 files per repository",
+      "quote": "* Up to 200,000 files per repository",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
-        "content_sha256": "d31e1ff2470fcb7b5b78f32b4142e0e3481a39392a39e4dd9d606a41f4a26e1f",
+        "content_sha256": "883be76118e77dc65d258e03d8c9c97170846b1958a7df49a26d2a1605dac138",
         "heading": "Codebase Context",
         "heading_anchor": "codebase-context",
-        "line_end": 116,
-        "line_start": 116,
+        "line_end": 114,
+        "line_start": 114,
         "path": "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/getting-started/getting-started-developers/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
         "normalized": 200000,
+        "raw": 200000,
         "type": "integer"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:10d2bc96dd5f151f831483503b5514111075da4a010a331a3ab825cfe6548829",
-      "claim_id": "sha256:12de39ae731dcbb3d1f38ad9e23044e0b3313881394bf7b70cbd6763a96ed8d6",
-      "entity": "codebase-indexing",
+      "claim_content_fingerprint": "sha256:c3d14c0b2ab84ba09d17c70d768e3187e5e33808db8058a34cbd3efcb071b6ea",
+      "claim_id": "sha256:c21ab5289ccc4ca835aa07117992daed69f3344911d003659999fff2c171f13d",
+      "entity": "codebase-context",
       "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "respects-ignore-files",
@@ -228,29 +285,35 @@
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
-        "plans": [],
+        "plans": [
+          "enterprise"
+        ],
         "release_statuses": [],
         "shells": [],
         "time_scope": null,
         "versions": []
       },
-      "quote": "Files excluded in `.gitignore` or `.warpindexingignore` are automatically skipped",
+      "quote": "* Files excluded in `.gitignore` or `.warpindexingignore` are automatically skipped",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
-        "content_sha256": "d31e1ff2470fcb7b5b78f32b4142e0e3481a39392a39e4dd9d606a41f4a26e1f",
+        "content_sha256": "883be76118e77dc65d258e03d8c9c97170846b1958a7df49a26d2a1605dac138",
         "heading": "Codebase Context",
         "heading_anchor": "codebase-context",
-        "line_end": 117,
-        "line_start": 117,
+        "line_end": 115,
+        "line_start": 115,
         "path": "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/getting-started/getting-started-developers/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
+      "source_class": "docs-prose",
+      "topic": "privacy",
       "value": {
         "normalized": [
+          ".gitignore",
+          ".warpindexingignore"
+        ],
+        "raw": [
           ".gitignore",
           ".warpindexingignore"
         ],
@@ -258,55 +321,58 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:7190c4699d88be9a28d9ab4f0a557af15a6250e93d17e271d5f849f00c4dc0df",
-      "claim_id": "sha256:0ff480e080ff1145e5c2a062e8d45455d287920c1c8b788367d26254a3bfa49a",
-      "entity": "indexed-source-code",
+      "claim_content_fingerprint": "sha256:f5374da433cece43926afb6a8cc1c0c69e47e674f062dad07f5002a1e53e4208",
+      "claim_id": "sha256:54f720f8b74690e9a6012365dbfe7533ab915e2b7bc0bd8501d449f8133c7eb9",
+      "entity": "codebase-context",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "stored-on-warp-servers",
+      "predicate": "stores-source-code",
       "qualifiers": {
         "actors": [],
         "architectures": [],
         "environments": [
-          "codebase-indexing"
+          "indexing"
         ],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
-        "plans": [],
+        "plans": [
+          "enterprise"
+        ],
         "release_statuses": [],
         "shells": [],
         "time_scope": null,
         "versions": []
       },
-      "quote": "The code itself is not saved\u2014only the embeddings are persisted.",
+      "quote": "During indexing, your code is sent to Warp's servers for processing where embeddings are created and stored. The code itself is not saved\u2014only the embeddings are persisted. This allows agents to understand your codebase structure and context without storing your actual source code.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
-        "content_sha256": "d31e1ff2470fcb7b5b78f32b4142e0e3481a39392a39e4dd9d606a41f4a26e1f",
+        "content_sha256": "883be76118e77dc65d258e03d8c9c97170846b1958a7df49a26d2a1605dac138",
         "heading": "Codebase Context",
         "heading_anchor": "codebase-context",
-        "line_end": 121,
-        "line_start": 121,
+        "line_end": 119,
+        "line_start": 119,
         "path": "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/getting-started/getting-started-developers/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "privacy",
       "value": {
         "normalized": false,
+        "raw": false,
         "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:85faf310605e36aa50373e4a7be86ff927d67b26f326bb7887709121f387bc18",
-      "claim_id": "sha256:d1b42a36f51470a6feb9cef1f22ed18090d2beb9a126a39102feebc2d54b79a8",
-      "entity": "cloud-conversation-code-snippets",
+      "claim_content_fingerprint": "sha256:c76186e7b9548f12dde0a72f534d7454d173b97341cbd2078d7d792b42afc859",
+      "claim_id": "sha256:138d493ff321ab019db0f78da10092105746ffde1c798203efe30d65fb51da3c",
+      "entity": "cloud-agent-conversations",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "stored-on-warp-servers",
+      "predicate": "may-store-code-snippets",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -323,28 +389,75 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Code snippets may be stored as part of conversation records when agents create or modify files, since diffs are preserved in the conversation history.",
+      "quote": "For cloud agents: Code snippets may be stored as part of conversation records when agents create or modify files, since diffs are preserved in the conversation history.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
-        "content_sha256": "d31e1ff2470fcb7b5b78f32b4142e0e3481a39392a39e4dd9d606a41f4a26e1f",
+        "content_sha256": "883be76118e77dc65d258e03d8c9c97170846b1958a7df49a26d2a1605dac138",
         "heading": "Codebase Context",
         "heading_anchor": "codebase-context",
-        "line_end": 124,
-        "line_start": 124,
+        "line_end": 121,
+        "line_start": 121,
         "path": "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/getting-started/getting-started-developers/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "privacy",
       "value": {
         "normalized": true,
+        "raw": true,
         "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:78bb319f0f8945afbb88e0ba12c3e8f428cfc2c2a917304e7b0af6ed9a7698c0",
+      "claim_id": "sha256:79be3b06fb5ca981347999c3a331bd11ee1abdb4f1bd027ca69b8e60f0e91d04",
+      "entity": "agent-profiles",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "applies-to",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Agent Profiles let you configure how Warp's built-in agents behave. Profiles give you direct control over model selection, autonomy, tools, and permissions for your agent workflows.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
+        "content_sha256": "883be76118e77dc65d258e03d8c9c97170846b1958a7df49a26d2a1605dac138",
+        "heading": "Agent Profiles",
+        "heading_anchor": "agent-profiles",
+        "line_end": 126,
+        "line_start": 126,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-developers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp-built-in-agents"
+        ],
+        "raw": [
+          "warp-built-in-agents"
+        ],
+        "type": "enum"
       }
     }
   ],
-  "page_sha256": "d31e1ff2470fcb7b5b78f32b4142e0e3481a39392a39e4dd9d606a41f4a26e1f",
+  "page_sha256": "883be76118e77dc65d258e03d8c9c97170846b1958a7df49a26d2a1605dac138",
   "path": "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
   "schema_version": 1
 }

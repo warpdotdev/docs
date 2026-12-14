@@ -1,5 +1,440 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:119b892617ed87cffcbcd049087fd9435fcc4d5103a71cca3f46bf141b0a9d18",
+      "claim_id": "sha256:e24d32373be376b5611392709da3d3035641a1ab86be2aebad1946758cb577b3",
+      "entity": "factory-setup",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-separate-environment",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factories manage their workspace by default. Configure repositories in the [factory definition](/factories/factory-as-code/#repositories) and compute in [runners](/factories/runners/); creating a standalone environment is not a prerequisite.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/configuring-environments.mdx",
+        "content_sha256": "7efda27d5da3d6e195a283ea1ee239e87040b44023c481a3aae004a948a9f7d9",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 8,
+        "line_start": 8,
+        "path": "src/content/docs/factories/environments/configuring-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/configuring-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:854e517ba4a8bfb9619b19ecc46524cfc31c02b155b5d696f77716c1ebed682d",
+      "claim_id": "sha256:6e7a902c1e176a8ecb3aa47986f0f9bcf3794f4276ed11043b383d8784bd5bbe",
+      "entity": "container-image",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "recommended-libc",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Use a glibc-based image such as Debian, Ubuntu, or a default non-Alpine image from Docker Hub. If the runtime fails to start with a musl-based image such as Alpine, switch to a glibc-based image before retrying.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/configuring-environments.mdx",
+        "content_sha256": "7efda27d5da3d6e195a283ea1ee239e87040b44023c481a3aae004a948a9f7d9",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/factories/environments/configuring-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/configuring-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "glibc"
+        ],
+        "raw": [
+          "glibc"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:baaa62f42653b397fee552f903f7b794d0b4c79367eb8c0567ff0b1f9109a34a",
+      "claim_id": "sha256:808b5fac740295194259a7ecc5cf041530032f7999c080b9dd590602f162b7a1",
+      "entity": "setup-variable-file",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "applies-to-followups-and-mcp",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "To make values computed during setup available to the agent, append `KEY=VALUE` lines to the file at `$WARP_VARS_FILE`. Warp reads the file after setup and applies the values to the run, including follow-ups, harnesses, and MCP servers.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/configuring-environments.mdx",
+        "content_sha256": "7efda27d5da3d6e195a283ea1ee239e87040b44023c481a3aae004a948a9f7d9",
+        "heading": "Preserve variables after setup",
+        "heading_anchor": "preserve-variables-after-setup",
+        "line_end": 98,
+        "line_start": 98,
+        "path": "src/content/docs/factories/environments/configuring-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/configuring-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ed73452af468d91ef3179bad387007003f3f873844f18eddc6597264a92a9be2",
+      "claim_id": "sha256:0336b5d42043d1945bfb12b4e42228cf7be771d6a6bbba23cad85b34778bf5ff",
+      "entity": "setup-variable-file",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "expands-shell-expressions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Values are literal, not shell code: Warp doesn't expand `$HOME` or run command substitutions from the file. Expand a value in the setup command before writing it when needed. Use variable names containing ASCII letters, digits, and underscores, with a letter or underscore first.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/configuring-environments.mdx",
+        "content_sha256": "7efda27d5da3d6e195a283ea1ee239e87040b44023c481a3aae004a948a9f7d9",
+        "heading": "Preserve variables after setup",
+        "heading_anchor": "preserve-variables-after-setup",
+        "line_end": 110,
+        "line_start": 110,
+        "path": "src/content/docs/factories/environments/configuring-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/configuring-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8fa5980bfc3c9cb6be49d5506c66f7f951aac220e72dd3907479388df82987b8",
+      "claim_id": "sha256:06c3701f09f7a7801793332b96be7758d25c56ec41ccfb1e6f9e91a77442c6ca",
+      "entity": "setup-variables",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "override-managed-secrets",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Setup variables don't override variables supplied by the run or managed secrets, and names beginning with `WARP_` or `OZ_` are reserved. `PATH` is the exception: its entries are prepended to the existing path, with duplicates removed. Keep credentials in the secret configuration linked above.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/configuring-environments.mdx",
+        "content_sha256": "7efda27d5da3d6e195a283ea1ee239e87040b44023c481a3aae004a948a9f7d9",
+        "heading": "Preserve variables after setup",
+        "heading_anchor": "preserve-variables-after-setup",
+        "line_end": 112,
+        "line_start": 112,
+        "path": "src/content/docs/factories/environments/configuring-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/configuring-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6575ee39cf347c65263c631007913730d9a7606856d063bae57417f12205c4d9",
+      "claim_id": "sha256:31ddedc271b4631b4ff8e4fb14ac483819f32fa249c084c095942a5e7fb1c4d9",
+      "entity": "setup-path",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "entries-prepended-and-deduplicated",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Setup variables don't override variables supplied by the run or managed secrets, and names beginning with `WARP_` or `OZ_` are reserved. `PATH` is the exception: its entries are prepended to the existing path, with duplicates removed. Keep credentials in the secret configuration linked above.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/configuring-environments.mdx",
+        "content_sha256": "7efda27d5da3d6e195a283ea1ee239e87040b44023c481a3aae004a948a9f7d9",
+        "heading": "Preserve variables after setup",
+        "heading_anchor": "preserve-variables-after-setup",
+        "line_end": 112,
+        "line_start": 112,
+        "path": "src/content/docs/factories/environments/configuring-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/configuring-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:266193204a97d37f7d756b6ec26748cf8331cd4a0f11f10ff56ea705a4339ed8",
+      "claim_id": "sha256:9b40c41798f477837ef1dcd485f475a96cb44ef2ffcd08aa251c9edf0715ac6e",
+      "entity": "linux-container-run",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-root-user",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "container"
+        ],
+        "exceptions": [
+          "image-cannot-support-non-root"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "linux"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Linux container runs use a non-root user by default. Configure your image and setup commands for the selected user.\n\n### Understand how Warp chooses the container user\n\n* **Image with a non-root `USER`** - Warp respects the Dockerfile `USER` directive and runs the agent as that user.\n* **Image that starts as root** - Warp runs the agent as a dedicated `agent` user with passwordless `sudo`. The user has UID and GID 1000 when available.\n* **Image that cannot support a non-root user** - If Warp can't install `sudo` or the workspace isn't writable by the agent user, it logs a warning and continues as root.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/configuring-environments.mdx",
+        "content_sha256": "7efda27d5da3d6e195a283ea1ee239e87040b44023c481a3aae004a948a9f7d9",
+        "heading": "Configure container users",
+        "heading_anchor": "configure-container-users",
+        "line_end": 122,
+        "line_start": 116,
+        "path": "src/content/docs/factories/environments/configuring-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/configuring-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c5409afa32cf75095f35eb3765c1172e3ca667561247dd0e60777d021d7ebe95",
+      "claim_id": "sha256:3a6a91d231c9ebf722b908e2e25af3ea6d97e60ba6a7dc071629d88a1e8e7a7c",
+      "entity": "dedicated-agent-user",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "passwordless-sudo",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "container"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "linux"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Image that starts as root** - Warp runs the agent as a dedicated `agent` user with passwordless `sudo`. The user has UID and GID 1000 when available.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/configuring-environments.mdx",
+        "content_sha256": "7efda27d5da3d6e195a283ea1ee239e87040b44023c481a3aae004a948a9f7d9",
+        "heading": "Understand how Warp chooses the container user",
+        "heading_anchor": "understand-how-warp-chooses-the-container-user",
+        "line_end": 121,
+        "line_start": 121,
+        "path": "src/content/docs/factories/environments/configuring-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/configuring-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:57b25f99688887aba72a60b3c32b97503388c6a2f178b5928019d10676a8916a",
+      "claim_id": "sha256:4423bfaac91af72c9c9f2c3d636a2d03d4648231b2b6b4f0f5e7b306e1dab0ee",
+      "entity": "nonroot-disable-override",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "identifier",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "To temporarily restore root behavior while you update an image or setup commands, set `WARP_AGENT_NONROOT=0` in the image, such as with a Dockerfile `ENV` directive.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/configuring-environments.mdx",
+        "content_sha256": "7efda27d5da3d6e195a283ea1ee239e87040b44023c481a3aae004a948a9f7d9",
+        "heading": "Prepare images and setup commands",
+        "heading_anchor": "prepare-images-and-setup-commands",
+        "line_end": 131,
+        "line_start": 131,
+        "path": "src/content/docs/factories/environments/configuring-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/configuring-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": "WARP_AGENT_NONROOT=0",
+        "raw": "WARP_AGENT_NONROOT=0",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:517ad612b7f064cb9810b58ec7ca2a1000079e31b49140b8fdb6d1a433d88960",
+      "claim_id": "sha256:9a97787276ca5e66909219fd9188ff9053bb1d68d0e306517c199b00ea6a673c",
+      "entity": "team-environment-default-runner",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-same-team",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A [runner](/factories/runners/) is a reusable compute configuration for cloud agent runs. Run `oz runner list` to see the runners available to you and their UIDs. For a team environment, the runner must be owned by that same team.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/configuring-environments.mdx",
+        "content_sha256": "7efda27d5da3d6e195a283ea1ee239e87040b44023c481a3aae004a948a9f7d9",
+        "heading": "Set or replace the default runner",
+        "heading_anchor": "set-or-replace-the-default-runner",
+        "line_end": 174,
+        "line_start": 174,
+        "path": "src/content/docs/factories/environments/configuring-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/configuring-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "7efda27d5da3d6e195a283ea1ee239e87040b44023c481a3aae004a948a9f7d9",
   "path": "src/content/docs/factories/environments/configuring-environments.mdx",
   "schema_version": 1

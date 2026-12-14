@@ -1,6 +1,91 @@
 {
-  "claims": [],
-  "page_sha256": "d68858dc608dc1a6e03f2d2ff87623039b315ad2cba4a080f4e990d424bd69fa",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:94f369784804e38cc7d145a27501bfaa84e6f1475f09a12a1e2ecdbe9a67d73a",
+      "claim_id": "sha256:420b90772387fdbc76764b2dd834aecc77513b52a9b41d8081dc3609a0c2149d",
+      "entity": "not_authorized",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "http-status",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **HTTP Status:** `403 Forbidden`",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/not-authorized.mdx",
+        "content_sha256": "2b547fca673292b2df7ab27eda50309c0e5f2ef39429ac1c4626b06ba391d111",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/not-authorized.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/not-authorized/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": 403,
+        "raw": 403,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4dfb359e9df094988e5a883ac5c004cd1a2695f39c21ce272b82284855adabf7",
+      "claim_id": "sha256:07c781ab50708506c1c1671c26e7fa5523fedb471bab7fbb0aeca21ab36235b7",
+      "entity": "not_authorized",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-retryable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Retryable:** No",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/not-authorized.mdx",
+        "content_sha256": "2b547fca673292b2df7ab27eda50309c0e5f2ef39429ac1c4626b06ba391d111",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/not-authorized.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/not-authorized/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "2b547fca673292b2df7ab27eda50309c0e5f2ef39429ac1c4626b06ba391d111",
   "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/not-authorized.mdx",
   "schema_version": 1
 }

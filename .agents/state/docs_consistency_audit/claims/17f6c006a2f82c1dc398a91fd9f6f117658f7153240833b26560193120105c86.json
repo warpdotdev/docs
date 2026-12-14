@@ -1,5 +1,220 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:753eb5dfea0a468a3eaaec755967927886891ab7783cec9ef3c7dae452ae7456",
+      "claim_id": "sha256:c223c45da3fbabc9bf3f529af341dbabc7c44365e79090124b0f17e09fea3590",
+      "entity": "blueprint-worker",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "reuses-conversation-for-revisions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Worker** - An agent configured for the factory, with its own instructions, model, harness, and tools. It runs assigned stages and keeps its conversation for later stages or revisions on the same work item. See [factory workers](/factories/factory-agents/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "fd8a375282d9b7aae81190cdf4a758f55bbea20ae6f1f300d7e7ab01466cc49b",
+        "heading": "Stages, workers, and transitions",
+        "heading_anchor": "stages-workers-and-transitions",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5a792b74f6d1ed900a6ef1de4be7c52a2d24b77eda10a72c063af10861e7402c",
+      "claim_id": "sha256:cf5649d63f143859c934337140473c62ce3d1de4a83332aff454d2c538e7fc52",
+      "entity": "blueprint-workflow",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "overrides-competing-prompts",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Put stage-specific instructions, handoffs, transition conditions, and gates in the blueprint. For example, change the review loop there to return findings to implementation. The blueprint's workflow takes precedence over competing stage lists or delegation orders in other prompts.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "fd8a375282d9b7aae81190cdf4a758f55bbea20ae6f1f300d7e7ab01466cc49b",
+        "heading": "Blueprints and worker definitions",
+        "heading_anchor": "blueprints-and-worker-definitions",
+        "line_end": 26,
+        "line_start": 26,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b4d46a15282a6461d1b59a36235e1d31d0b4b045d605b9fc0fc7ae599f3dc11d",
+      "claim_id": "sha256:a1152df4ff56de3042de8e2264f1b27c99bb4e6cf08c391b0ce65a753b40a29c",
+      "entity": "blueprint-transitions",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "selection-order",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The worker driving a workflow evaluates its entry conditions in order and takes the first match. After a stage finishes, it evaluates that stage's outgoing conditions. Write conditions in prose that refers to the request, the stage's outputs, or a gate's answer.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "fd8a375282d9b7aae81190cdf4a758f55bbea20ae6f1f300d7e7ab01466cc49b",
+        "heading": "How a request moves through a blueprint",
+        "heading_anchor": "how-a-request-moves-through-a-blueprint",
+        "line_end": 36,
+        "line_start": 36,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "first-match"
+        ],
+        "raw": [
+          "first-match"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:aecc39f2e04708cf150b0db8e8215e6287661042ef518ef83f54ef988abab0f0",
+      "claim_id": "sha256:d98deb6d37b824bc0860ceb594c3969d5f5c7333943aa028397061da31e669d8",
+      "entity": "unmatched-blueprint-transition",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "asks-for-decision",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The transition order matters; the order you declare stages does not. If no condition fits, the worker asks for the missing decision instead of silently finishing. A follow-up resumes the stage it concerns rather than repeating intake.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "fd8a375282d9b7aae81190cdf4a758f55bbea20ae6f1f300d7e7ab01466cc49b",
+        "heading": "How a request moves through a blueprint",
+        "heading_anchor": "how-a-request-moves-through-a-blueprint",
+        "line_end": 53,
+        "line_start": 53,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:efd59561831364f6ebc78fd628a980d4c11c9a285a7ccad188b5e5c4aeafc3cb",
+      "claim_id": "sha256:92473d36e639a5b46e05f3c8572873c6d5134b460a9965c29860d3710666f58d",
+      "entity": "blueprint-gates",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "enforce-repository-permissions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Gates and prompts guide the workflow. They do not enforce repository permissions. Use repository rules and branch protection to control who can approve and merge a PR. Worker review is advisory, and a passing run does not replace your review of the diff and verification results.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "fd8a375282d9b7aae81190cdf4a758f55bbea20ae6f1f300d7e7ab01466cc49b",
+        "heading": "Human decisions at gates",
+        "heading_anchor": "human-decisions-at-gates",
+        "line_end": 63,
+        "line_start": 63,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "fd8a375282d9b7aae81190cdf4a758f55bbea20ae6f1f300d7e7ab01466cc49b",
   "path": "src/content/docs/factories/blueprints.mdx",
   "schema_version": 1

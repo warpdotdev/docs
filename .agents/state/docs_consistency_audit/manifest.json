@@ -1,42 +1,9 @@
 {
   "authority_rules_version": 1,
   "backlog_pages": [
-    "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
-    "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
-    "src/content/docs/enterprise/support-and-resources/feedback-and-feature-requests.mdx",
-    "src/content/docs/enterprise/support-and-resources/troubleshooting-login.mdx",
-    "src/content/docs/enterprise/team-management/teams.mdx",
-    "src/content/docs/enterprise/team-management/workspaces.mdx",
-    "src/content/docs/factories/api-and-sdk/index.mdx",
-    "src/content/docs/factories/api-and-sdk/quickstart.mdx",
-    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/infrastructure-timeout.mdx",
-    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx",
-    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/integration-not-configured.mdx",
-    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/internal-error.mdx",
-    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/invalid-request.mdx",
-    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/not-authorized.mdx",
-    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/operation-not-supported.mdx",
-    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-not-found.mdx",
-    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-unavailable.mdx",
-    "src/content/docs/factories/artifacts.mdx",
-    "src/content/docs/factories/automation-triggers.mdx",
-    "src/content/docs/factories/automations.mdx",
-    "src/content/docs/factories/benchmarks.mdx",
-    "src/content/docs/factories/blueprints.mdx",
-    "src/content/docs/factories/blueprints/gates.mdx",
-    "src/content/docs/factories/blueprints/routes.mdx",
-    "src/content/docs/factories/blueprints/stages.mdx",
-    "src/content/docs/factories/code-forges/other-code-forges.mdx",
-    "src/content/docs/factories/connect-your-factory.mdx",
-    "src/content/docs/factories/developer-tools.mdx",
-    "src/content/docs/factories/environments.mdx",
-    "src/content/docs/factories/environments/configuring-environments.mdx",
-    "src/content/docs/factories/environments/troubleshooting-environments.mdx",
-    "src/content/docs/factories/factory-agents.mdx",
-    "src/content/docs/factories/factory-agents/configuration.mdx",
-    "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
-    "src/content/docs/factories/factory-api.mdx",
-    "src/content/docs/factories/factory-as-code.mdx",
+    "src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+    "src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx",
+    "src/content/docs/agents/inference/model-choice.mdx",
     "src/content/docs/factories/factory-dashboard.mdx",
     "src/content/docs/factories/factory-home.mdx",
     "src/content/docs/factories/factory-mcp.mdx",
@@ -825,7 +792,7 @@
         }
       ],
       "character_count": 8617,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -5424,7 +5391,7 @@
         }
       ],
       "character_count": 25683,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -5796,7 +5763,7 @@
         }
       ],
       "character_count": 13596,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -6086,7 +6053,7 @@
         }
       ],
       "character_count": 4862,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -6195,7 +6162,7 @@
         }
       ],
       "character_count": 3115,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -6579,7 +6546,7 @@
         }
       ],
       "character_count": 6839,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -6914,7 +6881,7 @@
         }
       ],
       "character_count": 16492,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -7129,7 +7096,7 @@
         }
       ],
       "character_count": 7391,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -7280,7 +7247,7 @@
         }
       ],
       "character_count": 7082,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -7422,7 +7389,7 @@
         }
       ],
       "character_count": 10778,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -8500,7 +8467,7 @@
         }
       ],
       "character_count": 5510,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -8586,7 +8553,7 @@
         }
       ],
       "character_count": 5823,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -8652,7 +8619,7 @@
         }
       ],
       "character_count": 1887,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -8692,7 +8659,7 @@
         }
       ],
       "character_count": 1861,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -8731,7 +8698,7 @@
         }
       ],
       "character_count": 2754,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -8771,7 +8738,7 @@
         }
       ],
       "character_count": 1300,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -8829,7 +8796,7 @@
         }
       ],
       "character_count": 4712,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -9089,7 +9056,7 @@
         }
       ],
       "character_count": 4071,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -9153,7 +9120,7 @@
         }
       ],
       "character_count": 6359,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -9219,7 +9186,7 @@
         }
       ],
       "character_count": 4288,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -9318,7 +9285,7 @@
         }
       ],
       "character_count": 6730,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -9505,7 +9472,7 @@
         }
       ],
       "character_count": 14583,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -9967,7 +9934,7 @@
         }
       ],
       "character_count": 20275,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -10182,7 +10149,7 @@
         }
       ],
       "character_count": 5443,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -10736,7 +10703,7 @@
         }
       ],
       "character_count": 3268,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -10860,7 +10827,7 @@
         }
       ],
       "character_count": 4561,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -11164,7 +11131,7 @@
         }
       ],
       "character_count": 11469,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -11410,7 +11377,7 @@
         }
       ],
       "character_count": 7713,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -11494,7 +11461,7 @@
         }
       ],
       "character_count": 4377,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -11627,7 +11594,7 @@
         }
       ],
       "character_count": 15709,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -11837,21 +11804,21 @@
         },
         {
           "anchor": "choosing-a-deployment-model",
-          "character_count": 1029,
+          "character_count": 1021,
           "heading": "Choosing a deployment model",
           "line_end": 158,
           "line_start": 139
         },
         {
           "anchor": "related-pages",
-          "character_count": 909,
+          "character_count": 888,
           "heading": "Related pages",
           "line_end": 167,
           "line_start": 159
         }
       ],
-      "character_count": 10015,
-      "extraction_status": "unchanged",
+      "character_count": 9986,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -11957,7 +11924,7 @@
       "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
       "role": "docs-prose",
       "route": "/enterprise/enterprise-features/architecture-and-deployment/",
-      "source_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
+      "source_sha256": "d797d4fc0b0ef3c4b4ac67756a36a14fda4649760055f62e24d406cd6fdb9bc9",
       "title": "Architecture and deployment"
     },
     "src/content/docs/enterprise/enterprise-features/bring-your-own-llm.mdx": {
@@ -13348,154 +13315,154 @@
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 909,
+          "character_count": 897,
           "heading": "",
-          "line_end": 16,
+          "line_end": 14,
           "line_start": 7
         },
         {
           "anchor": "1-download-and-install-warp",
           "character_count": 82,
           "heading": "1. Download and install Warp",
-          "line_end": 20,
-          "line_start": 17
+          "line_end": 18,
+          "line_start": 15
         },
         {
           "anchor": "download-warp",
           "character_count": 307,
           "heading": "Download Warp",
-          "line_end": 28,
-          "line_start": 21
+          "line_end": 26,
+          "line_start": 19
         },
         {
           "anchor": "install-warp",
           "character_count": 173,
           "heading": "Install Warp",
-          "line_end": 37,
-          "line_start": 29
+          "line_end": 35,
+          "line_start": 27
         },
         {
           "anchor": "debianubuntu",
           "character_count": 49,
           "heading": "Debian/Ubuntu",
-          "line_end": 40,
-          "line_start": 38
+          "line_end": 38,
+          "line_start": 36
         },
         {
           "anchor": "fedorarhel",
           "character_count": 388,
           "heading": "Fedora/RHEL",
-          "line_end": 51,
-          "line_start": 41
+          "line_end": 49,
+          "line_start": 39
         },
         {
           "anchor": "2-log-in-to-your-team",
           "character_count": 26,
           "heading": "2. Log in to your team",
-          "line_end": 53,
-          "line_start": 52
+          "line_end": 51,
+          "line_start": 50
         },
         {
           "anchor": "logging-in-with-sso",
           "character_count": 549,
           "heading": "Logging in with SSO",
-          "line_end": 67,
-          "line_start": 54
+          "line_end": 65,
+          "line_start": 52
         },
         {
           "anchor": "logging-in-with-an-invite-link",
           "character_count": 354,
           "heading": "Logging in with an invite link",
-          "line_end": 75,
-          "line_start": 68
+          "line_end": 73,
+          "line_start": 66
         },
         {
           "anchor": "linking-an-existing-account-to-sso",
           "character_count": 416,
           "heading": "Linking an existing account to SSO",
-          "line_end": 85,
-          "line_start": 76
+          "line_end": 83,
+          "line_start": 74
         },
         {
           "anchor": "3-set-up-key-features",
           "character_count": 26,
           "heading": "3. Set up key features",
-          "line_end": 87,
-          "line_start": 86
+          "line_end": 85,
+          "line_start": 84
         },
         {
           "anchor": "codebase-context",
-          "character_count": 1660,
+          "character_count": 1648,
           "heading": "Codebase Context",
-          "line_end": 126,
-          "line_start": 88
+          "line_end": 122,
+          "line_start": 86
         },
         {
           "anchor": "agent-profiles",
           "character_count": 1021,
           "heading": "Agent Profiles",
-          "line_end": 150,
-          "line_start": 127
+          "line_end": 146,
+          "line_start": 123
         },
         {
           "anchor": "warp-drive",
           "character_count": 1488,
           "heading": "Warp Drive",
-          "line_end": 183,
-          "line_start": 151
+          "line_end": 179,
+          "line_start": 147
         },
         {
           "anchor": "mcp-model-context-protocol",
           "character_count": 779,
           "heading": "MCP (Model Context Protocol)",
-          "line_end": 202,
-          "line_start": 184
+          "line_end": 198,
+          "line_start": 180
         },
         {
           "anchor": "4-start-using-warp",
           "character_count": 23,
           "heading": "4. Start using Warp",
-          "line_end": 204,
-          "line_start": 203
+          "line_end": 200,
+          "line_start": 199
         },
         {
           "anchor": "everyday-workflows",
           "character_count": 1157,
           "heading": "Everyday workflows",
-          "line_end": 236,
-          "line_start": 205
+          "line_end": 232,
+          "line_start": 201
         },
         {
           "anchor": "learning-resources",
-          "character_count": 282,
+          "character_count": 288,
           "heading": "Learning resources",
-          "line_end": 245,
-          "line_start": 237
+          "line_end": 241,
+          "line_start": 233
         },
         {
           "anchor": "troubleshooting",
           "character_count": 122,
           "heading": "Troubleshooting",
-          "line_end": 249,
-          "line_start": 246
+          "line_end": 245,
+          "line_start": 242
         },
         {
           "anchor": "next-steps",
           "character_count": 375,
           "heading": "Next steps",
-          "line_end": 257,
-          "line_start": 250
+          "line_end": 253,
+          "line_start": 246
         },
         {
           "anchor": "support-and-feedback",
           "character_count": 496,
           "heading": "Support and feedback",
-          "line_end": 263,
-          "line_start": 258
+          "line_end": 259,
+          "line_start": 254
         }
       ],
-      "character_count": 10915,
-      "extraction_status": "unchanged",
+      "character_count": 10897,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -13504,109 +13471,109 @@
         },
         {
           "anchor": "1-download-and-install-warp",
-          "line_start": 17,
+          "line_start": 15,
           "text": "1. Download and install Warp"
         },
         {
           "anchor": "download-warp",
-          "line_start": 21,
+          "line_start": 19,
           "text": "Download Warp"
         },
         {
           "anchor": "install-warp",
-          "line_start": 29,
+          "line_start": 27,
           "text": "Install Warp"
         },
         {
           "anchor": "debianubuntu",
-          "line_start": 38,
+          "line_start": 36,
           "text": "Debian/Ubuntu"
         },
         {
           "anchor": "fedorarhel",
-          "line_start": 41,
+          "line_start": 39,
           "text": "Fedora/RHEL"
         },
         {
           "anchor": "2-log-in-to-your-team",
-          "line_start": 52,
+          "line_start": 50,
           "text": "2. Log in to your team"
         },
         {
           "anchor": "logging-in-with-sso",
-          "line_start": 54,
+          "line_start": 52,
           "text": "Logging in with SSO"
         },
         {
           "anchor": "logging-in-with-an-invite-link",
-          "line_start": 68,
+          "line_start": 66,
           "text": "Logging in with an invite link"
         },
         {
           "anchor": "linking-an-existing-account-to-sso",
-          "line_start": 76,
+          "line_start": 74,
           "text": "Linking an existing account to SSO"
         },
         {
           "anchor": "3-set-up-key-features",
-          "line_start": 86,
+          "line_start": 84,
           "text": "3. Set up key features"
         },
         {
           "anchor": "codebase-context",
-          "line_start": 88,
+          "line_start": 86,
           "text": "Codebase Context"
         },
         {
           "anchor": "agent-profiles",
-          "line_start": 127,
+          "line_start": 123,
           "text": "Agent Profiles"
         },
         {
           "anchor": "warp-drive",
-          "line_start": 151,
+          "line_start": 147,
           "text": "Warp Drive"
         },
         {
           "anchor": "mcp-model-context-protocol",
-          "line_start": 184,
+          "line_start": 180,
           "text": "MCP (Model Context Protocol)"
         },
         {
           "anchor": "4-start-using-warp",
-          "line_start": 203,
+          "line_start": 199,
           "text": "4. Start using Warp"
         },
         {
           "anchor": "everyday-workflows",
-          "line_start": 205,
+          "line_start": 201,
           "text": "Everyday workflows"
         },
         {
           "anchor": "learning-resources",
-          "line_start": 237,
+          "line_start": 233,
           "text": "Learning resources"
         },
         {
           "anchor": "troubleshooting",
-          "line_start": 246,
+          "line_start": 242,
           "text": "Troubleshooting"
         },
         {
           "anchor": "next-steps",
-          "line_start": 250,
+          "line_start": 246,
           "text": "Next steps"
         },
         {
           "anchor": "support-and-feedback",
-          "line_start": 258,
+          "line_start": 254,
           "text": "Support and feedback"
         }
       ],
       "path": "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
       "role": "docs-prose",
       "route": "/enterprise/getting-started/getting-started-developers/",
-      "source_sha256": "d31e1ff2470fcb7b5b78f32b4142e0e3481a39392a39e4dd9d606a41f4a26e1f",
+      "source_sha256": "883be76118e77dc65d258e03d8c9c97170846b1958a7df49a26d2a1605dac138",
       "title": "Getting started for developers"
     },
     "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx": {
@@ -14897,7 +14864,7 @@
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 239,
+          "character_count": 206,
           "heading": "",
           "line_end": 9,
           "line_start": 7
@@ -14938,15 +14905,15 @@
           "line_start": 54
         },
         {
-          "anchor": "related-resources",
-          "character_count": 136,
-          "heading": "Related resources",
+          "anchor": "related-pages",
+          "character_count": 132,
+          "heading": "Related pages",
           "line_end": 65,
           "line_start": 63
         }
       ],
-      "character_count": 3582,
-      "extraction_status": "unchanged",
+      "character_count": 3545,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -14979,15 +14946,15 @@
           "text": "Specialized contacts"
         },
         {
-          "anchor": "related-resources",
+          "anchor": "related-pages",
           "line_start": 63,
-          "text": "Related resources"
+          "text": "Related pages"
         }
       ],
       "path": "src/content/docs/enterprise/support-and-resources/feedback-and-feature-requests.mdx",
       "role": "docs-prose",
       "route": "/enterprise/support-and-resources/feedback-and-feature-requests/",
-      "source_sha256": "afe0353b20776008f70974e177a3adce48052faa79a0a9de416f1f4dddbb4e96",
+      "source_sha256": "5507b47d090580039019a3aa30c6356ea767578db8e7cda718749f9c62f1021c",
       "title": "Feedback and feature requests"
     },
     "src/content/docs/enterprise/support-and-resources/troubleshooting-login.mdx": {
@@ -15063,15 +15030,15 @@
           "line_start": 99
         },
         {
-          "anchor": "related-resources",
-          "character_count": 411,
-          "heading": "Related resources",
+          "anchor": "related-pages",
+          "character_count": 407,
+          "heading": "Related pages",
           "line_end": 108,
           "line_start": 104
         }
       ],
-      "character_count": 4849,
-      "extraction_status": "unchanged",
+      "character_count": 4845,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -15139,15 +15106,15 @@
           "text": "Getting help"
         },
         {
-          "anchor": "related-resources",
+          "anchor": "related-pages",
           "line_start": 104,
-          "text": "Related resources"
+          "text": "Related pages"
         }
       ],
       "path": "src/content/docs/enterprise/support-and-resources/troubleshooting-login.mdx",
       "role": "docs-prose",
       "route": "/enterprise/support-and-resources/troubleshooting-login/",
-      "source_sha256": "2135a24098ef43d7e09d19957cbf805a076a7b368f7c5816d9eb10397a9e6b5a",
+      "source_sha256": "5ad0d2a3784caba399001d4e34c397f087b51bcc4ff29031842b4509e2318899",
       "title": "Troubleshooting login"
     },
     "src/content/docs/enterprise/team-management/admin-panel.mdx": {
@@ -15571,233 +15538,217 @@
     "src/content/docs/enterprise/team-management/teams.mdx": {
       "candidate_sections": [
         {
-          "anchor": "what-is-a-team",
-          "character_count": 656,
-          "heading": "What is a team?",
-          "line_end": 19,
-          "line_start": 10
+          "anchor": "",
+          "character_count": 732,
+          "heading": "",
+          "line_end": 17,
+          "line_start": 8
         },
         {
-          "anchor": "creating-a-team",
-          "character_count": 700,
-          "heading": "Creating a team",
-          "line_end": 34,
-          "line_start": 20
+          "anchor": "creating-teams-and-choosing-visibility",
+          "character_count": 1237,
+          "heading": "Creating teams and choosing visibility",
+          "line_end": 38,
+          "line_start": 18
         },
         {
-          "anchor": "inviting-team-members",
-          "character_count": 402,
-          "heading": "Inviting team members",
-          "line_end": 42,
-          "line_start": 35
+          "anchor": "inviting-and-joining-members",
+          "character_count": 1661,
+          "heading": "Inviting and joining members",
+          "line_end": 61,
+          "line_start": 39
         },
         {
-          "anchor": "restricting-team-invites-by-domain",
-          "character_count": 519,
-          "heading": "Restricting team invites by domain",
-          "line_end": 54,
-          "line_start": 43
+          "anchor": "managing-team-access",
+          "character_count": 657,
+          "heading": "Managing team access",
+          "line_end": 74,
+          "line_start": 62
         },
         {
-          "anchor": "leaving-and-deleting-teams",
-          "character_count": 813,
-          "heading": "Leaving and deleting teams",
-          "line_end": 73,
-          "line_start": 59
+          "anchor": "removing-members-from-a-team",
+          "character_count": 1392,
+          "heading": "Removing members from a team",
+          "line_end": 92,
+          "line_start": 75
         },
         {
-          "anchor": "purchased-usage-when-membership-changes",
-          "character_count": 543,
-          "heading": "Purchased usage when membership changes",
-          "line_end": 77,
-          "line_start": 74
-        },
-        {
-          "anchor": "team-discoverability",
-          "character_count": 458,
-          "heading": "Team discoverability",
-          "line_end": 87,
-          "line_start": 78
-        },
-        {
-          "anchor": "transferring-team-ownership",
-          "character_count": 588,
-          "heading": "Transferring team ownership",
+          "anchor": "transferring-workspace-ownership",
+          "character_count": 446,
+          "heading": "Transferring workspace ownership",
           "line_end": 101,
-          "line_start": 88
+          "line_start": 93
         },
         {
-          "anchor": "team-roles-and-permissions",
-          "character_count": 740,
-          "heading": "Team roles and permissions",
-          "line_end": 113,
+          "anchor": "related-pages",
+          "character_count": 334,
+          "heading": "Related pages",
+          "line_end": 107,
           "line_start": 102
-        },
-        {
-          "anchor": "permissions-overview",
-          "character_count": 607,
-          "heading": "Permissions overview",
-          "line_end": 130,
-          "line_start": 114
-        },
-        {
-          "anchor": "multi-admin-support",
-          "character_count": 742,
-          "heading": "Multi-admin support",
-          "line_end": 147,
-          "line_start": 131
-        },
-        {
-          "anchor": "related-resources",
-          "character_count": 583,
-          "heading": "Related resources",
-          "line_end": 154,
-          "line_start": 148
         }
       ],
-      "character_count": 7810,
-      "extraction_status": "unchanged",
+      "character_count": 6671,
+      "extraction_status": "changed",
       "headings": [
         {
-          "anchor": "what-is-a-team",
-          "line_start": 10,
-          "text": "What is a team?"
+          "anchor": "",
+          "line_start": 8,
+          "text": ""
         },
         {
-          "anchor": "creating-a-team",
-          "line_start": 20,
-          "text": "Creating a team"
+          "anchor": "creating-teams-and-choosing-visibility",
+          "line_start": 18,
+          "text": "Creating teams and choosing visibility"
         },
         {
-          "anchor": "inviting-team-members",
-          "line_start": 35,
-          "text": "Inviting team members"
+          "anchor": "inviting-and-joining-members",
+          "line_start": 39,
+          "text": "Inviting and joining members"
         },
         {
-          "anchor": "restricting-team-invites-by-domain",
-          "line_start": 43,
-          "text": "Restricting team invites by domain"
+          "anchor": "managing-team-access",
+          "line_start": 62,
+          "text": "Managing team access"
         },
         {
-          "anchor": "joining-a-team",
-          "line_start": 55,
-          "text": "Joining a team"
+          "anchor": "removing-members-from-a-team",
+          "line_start": 75,
+          "text": "Removing members from a team"
         },
         {
-          "anchor": "leaving-and-deleting-teams",
-          "line_start": 59,
-          "text": "Leaving and deleting teams"
+          "anchor": "transferring-workspace-ownership",
+          "line_start": 93,
+          "text": "Transferring workspace ownership"
         },
         {
-          "anchor": "purchased-usage-when-membership-changes",
-          "line_start": 74,
-          "text": "Purchased usage when membership changes"
-        },
-        {
-          "anchor": "team-discoverability",
-          "line_start": 78,
-          "text": "Team discoverability"
-        },
-        {
-          "anchor": "transferring-team-ownership",
-          "line_start": 88,
-          "text": "Transferring team ownership"
-        },
-        {
-          "anchor": "team-roles-and-permissions",
+          "anchor": "related-pages",
           "line_start": 102,
-          "text": "Team roles and permissions"
-        },
-        {
-          "anchor": "permissions-overview",
-          "line_start": 114,
-          "text": "Permissions overview"
-        },
-        {
-          "anchor": "multi-admin-support",
-          "line_start": 131,
-          "text": "Multi-admin support"
-        },
-        {
-          "anchor": "related-resources",
-          "line_start": 148,
-          "text": "Related resources"
+          "text": "Related pages"
         }
       ],
       "path": "src/content/docs/enterprise/team-management/teams.mdx",
       "role": "docs-prose",
       "route": "/enterprise/team-management/teams/",
-      "source_sha256": "a6ed7e2b8aaebdd37baecb5937f826812ad10573a5d99b80eea8a437ec43a2e3",
-      "title": "Team management in Warp"
+      "source_sha256": "d8afd8a978e8736bd118124fc983f418b82284355ea518f63745da1cc3416dac",
+      "title": "Managing Enterprise teams"
     },
     "src/content/docs/enterprise/team-management/workspaces.mdx": {
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 258,
+          "character_count": 199,
           "heading": "",
           "line_end": 12,
           "line_start": 9
         },
         {
           "anchor": "workspaces-and-teams",
-          "character_count": 439,
+          "character_count": 871,
           "heading": "Workspaces and teams",
-          "line_end": 20,
+          "line_end": 28,
           "line_start": 13
         },
         {
           "anchor": "workspace-roles",
-          "character_count": 620,
+          "character_count": 718,
           "heading": "Workspace roles",
-          "line_end": 30,
-          "line_start": 21
+          "line_end": 38,
+          "line_start": 29
         },
         {
           "anchor": "unassigned-users",
-          "character_count": 339,
+          "character_count": 287,
           "heading": "Unassigned users",
-          "line_end": 62,
-          "line_start": 57
+          "line_end": 44,
+          "line_start": 39
+        },
+        {
+          "anchor": "workspace-settings-and-team-settings",
+          "character_count": 801,
+          "heading": "Workspace settings and team settings",
+          "line_end": 56,
+          "line_start": 45
         },
         {
           "anchor": "cloud-agent-run-visibility",
           "character_count": 531,
           "heading": "Cloud agent run visibility",
-          "line_end": 68,
+          "line_end": 62,
+          "line_start": 57
+        },
+        {
+          "anchor": "inviting-members",
+          "character_count": 245,
+          "heading": "Inviting members",
+          "line_end": 66,
           "line_start": 63
         },
         {
-          "anchor": "changing-workspace-roles",
-          "character_count": 1070,
-          "heading": "Changing workspace roles",
+          "anchor": "inviting-members-by-email",
+          "character_count": 1059,
+          "heading": "Inviting members by email",
           "line_end": 82,
-          "line_start": 69
+          "line_start": 67
         },
         {
-          "anchor": "workspace-settings-and-team-settings",
-          "character_count": 411,
-          "heading": "Workspace settings and team settings",
-          "line_end": 88,
+          "anchor": "sharing-a-workspace-invite-link",
+          "character_count": 680,
+          "heading": "Sharing a workspace invite link",
+          "line_end": 93,
           "line_start": 83
         },
         {
-          "anchor": "workspace-spend-limits",
-          "character_count": 421,
-          "heading": "Workspace spend limits",
-          "line_end": 94,
-          "line_start": 89
+          "anchor": "sharing-a-team-invite-link",
+          "character_count": 541,
+          "heading": "Sharing a team invite link",
+          "line_end": 103,
+          "line_start": 94
+        },
+        {
+          "anchor": "joining-through-an-invitation",
+          "character_count": 1013,
+          "heading": "Joining through an invitation",
+          "line_end": 117,
+          "line_start": 106
+        },
+        {
+          "anchor": "joining-an-open-team-after-signing-in",
+          "character_count": 731,
+          "heading": "Joining an open team after signing in",
+          "line_end": 129,
+          "line_start": 118
+        },
+        {
+          "anchor": "promoting-or-demoting-workspace-admins",
+          "character_count": 693,
+          "heading": "Promoting or demoting workspace admins",
+          "line_end": 141,
+          "line_start": 132
+        },
+        {
+          "anchor": "transferring-workspace-ownership",
+          "character_count": 773,
+          "heading": "Transferring workspace ownership",
+          "line_end": 152,
+          "line_start": 142
+        },
+        {
+          "anchor": "removing-a-workspace-member",
+          "character_count": 772,
+          "heading": "Removing a workspace member",
+          "line_end": 163,
+          "line_start": 153
         },
         {
           "anchor": "related-pages",
-          "character_count": 562,
+          "character_count": 633,
           "heading": "Related pages",
-          "line_end": 101,
-          "line_start": 95
+          "line_end": 170,
+          "line_start": 164
         }
       ],
-      "character_count": 6252,
-      "extraction_status": "unchanged",
+      "character_count": 10854,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -15811,59 +15762,89 @@
         },
         {
           "anchor": "workspace-roles",
-          "line_start": 21,
+          "line_start": 29,
           "text": "Workspace roles"
         },
         {
-          "anchor": "workspace-admin-permissions",
-          "line_start": 31,
-          "text": "Workspace admin permissions"
-        },
-        {
-          "anchor": "teams-inside-a-workspace",
-          "line_start": 38,
-          "text": "Teams inside a workspace"
-        },
-        {
-          "anchor": "joining-a-workspace-or-team",
-          "line_start": 47,
-          "text": "Joining a workspace or team"
-        },
-        {
           "anchor": "unassigned-users",
-          "line_start": 57,
+          "line_start": 39,
           "text": "Unassigned users"
         },
         {
-          "anchor": "cloud-agent-run-visibility",
-          "line_start": 63,
-          "text": "Cloud agent run visibility"
-        },
-        {
-          "anchor": "changing-workspace-roles",
-          "line_start": 69,
-          "text": "Changing workspace roles"
-        },
-        {
           "anchor": "workspace-settings-and-team-settings",
-          "line_start": 83,
+          "line_start": 45,
           "text": "Workspace settings and team settings"
         },
         {
-          "anchor": "workspace-spend-limits",
-          "line_start": 89,
-          "text": "Workspace spend limits"
+          "anchor": "cloud-agent-run-visibility",
+          "line_start": 57,
+          "text": "Cloud agent run visibility"
+        },
+        {
+          "anchor": "inviting-members",
+          "line_start": 63,
+          "text": "Inviting members"
+        },
+        {
+          "anchor": "inviting-members-by-email",
+          "line_start": 67,
+          "text": "Inviting members by email"
+        },
+        {
+          "anchor": "sharing-a-workspace-invite-link",
+          "line_start": 83,
+          "text": "Sharing a workspace invite link"
+        },
+        {
+          "anchor": "sharing-a-team-invite-link",
+          "line_start": 94,
+          "text": "Sharing a team invite link"
+        },
+        {
+          "anchor": "joining-a-workspace-or-team",
+          "line_start": 104,
+          "text": "Joining a workspace or team"
+        },
+        {
+          "anchor": "joining-through-an-invitation",
+          "line_start": 106,
+          "text": "Joining through an invitation"
+        },
+        {
+          "anchor": "joining-an-open-team-after-signing-in",
+          "line_start": 118,
+          "text": "Joining an open team after signing in"
+        },
+        {
+          "anchor": "changing-workspace-roles",
+          "line_start": 130,
+          "text": "Changing workspace roles"
+        },
+        {
+          "anchor": "promoting-or-demoting-workspace-admins",
+          "line_start": 132,
+          "text": "Promoting or demoting workspace admins"
+        },
+        {
+          "anchor": "transferring-workspace-ownership",
+          "line_start": 142,
+          "text": "Transferring workspace ownership"
+        },
+        {
+          "anchor": "removing-a-workspace-member",
+          "line_start": 153,
+          "text": "Removing a workspace member"
         },
         {
           "anchor": "related-pages",
-          "line_start": 95,
+          "line_start": 164,
           "text": "Related pages"
         }
       ],
       "path": "src/content/docs/enterprise/team-management/workspaces.mdx",
       "role": "docs-prose",
       "route": "/enterprise/team-management/workspaces/",
-      "source_sha256": "6f83e912f7e3eca0d942a8cb6f4cfa09ac5f1494dce1a92a52a26d09969f40dd",
+      "source_sha256": "14630aa867c415d6be79a6293dd1d0c75141047eb011d785a72965aa65834910",
       "title": "Workspaces for Enterprise teams"
     },
     "src/content/docs/factories/api-and-sdk/demo-sentry-monitoring-with-sdk.mdx": {
@@ -15926,91 +15907,91 @@
         },
         {
           "anchor": "use-agent-run-endpoints",
-          "character_count": 1194,
+          "character_count": 1560,
           "heading": "Use Agent & run endpoints",
-          "line_end": 32,
+          "line_end": 34,
           "line_start": 19
         },
         {
           "anchor": "choose-the-sdk-or-raw-rest",
           "character_count": 1204,
           "heading": "Choose the SDK or raw REST",
-          "line_end": 51,
-          "line_start": 33
+          "line_end": 53,
+          "line_start": 35
         },
         {
           "anchor": "api-base-url",
           "character_count": 95,
           "heading": "API base URL",
-          "line_end": 59,
-          "line_start": 52
+          "line_end": 61,
+          "line_start": 54
         },
         {
           "anchor": "agent-runs",
-          "character_count": 556,
+          "character_count": 740,
           "heading": "Agent runs",
-          "line_end": 73,
-          "line_start": 60
+          "line_end": 77,
+          "line_start": 62
         },
         {
           "anchor": "agent-configuration",
           "character_count": 1163,
           "heading": "Agent configuration",
-          "line_end": 87,
-          "line_start": 74
+          "line_end": 91,
+          "line_start": 78
         },
         {
           "anchor": "running-a-skill",
           "character_count": 652,
           "heading": "Running a skill",
-          "line_end": 103,
-          "line_start": 88
+          "line_end": 107,
+          "line_start": 92
         },
         {
           "anchor": "skill-actions-in-conversation-data",
           "character_count": 2444,
           "heading": "Skill actions in conversation data",
-          "line_end": 132,
-          "line_start": 104
+          "line_end": 136,
+          "line_start": 108
         },
         {
           "anchor": "route-a-run-to-a-self-hosted-worker",
           "character_count": 478,
           "heading": "Route a run to a self-hosted worker",
-          "line_end": 147,
-          "line_start": 133
+          "line_end": 151,
+          "line_start": 137
         },
         {
           "anchor": "key-endpoints",
-          "character_count": 924,
+          "character_count": 917,
           "heading": "Key endpoints",
-          "line_end": 169,
-          "line_start": 148
+          "line_end": 173,
+          "line_start": 152
         },
         {
           "anchor": "python-sdk",
           "character_count": 483,
           "heading": "Python SDK",
-          "line_end": 187,
-          "line_start": 172
+          "line_end": 191,
+          "line_start": 176
         },
         {
           "anchor": "typescript-sdk",
           "character_count": 582,
           "heading": "TypeScript SDK",
-          "line_end": 203,
-          "line_start": 188
+          "line_end": 207,
+          "line_start": 192
         },
         {
           "anchor": "related-pages",
-          "character_count": 458,
+          "character_count": 455,
           "heading": "Related pages",
-          "line_end": 209,
-          "line_start": 204
+          "line_end": 213,
+          "line_start": 208
         }
       ],
-      "character_count": 10997,
-      "extraction_status": "unchanged",
+      "character_count": 11537,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -16024,69 +16005,69 @@
         },
         {
           "anchor": "choose-the-sdk-or-raw-rest",
-          "line_start": 33,
+          "line_start": 35,
           "text": "Choose the SDK or raw REST"
         },
         {
           "anchor": "api-base-url",
-          "line_start": 52,
+          "line_start": 54,
           "text": "API base URL"
         },
         {
           "anchor": "agent-runs",
-          "line_start": 60,
+          "line_start": 62,
           "text": "Agent runs"
         },
         {
           "anchor": "agent-configuration",
-          "line_start": 74,
+          "line_start": 78,
           "text": "Agent configuration"
         },
         {
           "anchor": "running-a-skill",
-          "line_start": 88,
+          "line_start": 92,
           "text": "Running a skill"
         },
         {
           "anchor": "skill-actions-in-conversation-data",
-          "line_start": 104,
+          "line_start": 108,
           "text": "Skill actions in conversation data"
         },
         {
           "anchor": "route-a-run-to-a-self-hosted-worker",
-          "line_start": 133,
+          "line_start": 137,
           "text": "Route a run to a self-hosted worker"
         },
         {
           "anchor": "key-endpoints",
-          "line_start": 148,
+          "line_start": 152,
           "text": "Key endpoints"
         },
         {
           "anchor": "sdks",
-          "line_start": 170,
+          "line_start": 174,
           "text": "SDKs"
         },
         {
           "anchor": "python-sdk",
-          "line_start": 172,
+          "line_start": 176,
           "text": "Python SDK"
         },
         {
           "anchor": "typescript-sdk",
-          "line_start": 188,
+          "line_start": 192,
           "text": "TypeScript SDK"
         },
         {
           "anchor": "related-pages",
-          "line_start": 204,
+          "line_start": 208,
           "text": "Related pages"
         }
       ],
       "path": "src/content/docs/factories/api-and-sdk/index.mdx",
       "role": "canonical-overview",
       "route": "/factories/api-and-sdk/",
-      "source_sha256": "37d1957344f9804f09aa43b4231ec8c819ec5e262d38bc24b8a1506c9feeb7e6",
+      "source_sha256": "4712a3718fec45cb283206be4dff822a743403e0d6550525cb1b54995b2393d9",
       "title": "Agent & run endpoints"
     },
     "src/content/docs/factories/api-and-sdk/quickstart.mdx": {
@@ -16121,7 +16102,7 @@
         },
         {
           "anchor": "3-check-run-status",
-          "character_count": 948,
+          "character_count": 949,
           "heading": "3. Check run status",
           "line_end": 85,
           "line_start": 61
@@ -16135,14 +16116,14 @@
         },
         {
           "anchor": "next-steps",
-          "character_count": 1098,
+          "character_count": 1099,
           "heading": "Next steps",
           "line_end": 99,
           "line_start": 92
         }
       ],
-      "character_count": 5118,
-      "extraction_status": "unchanged",
+      "character_count": 5120,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -16183,7 +16164,7 @@
       "path": "src/content/docs/factories/api-and-sdk/quickstart.mdx",
       "role": "docs-prose",
       "route": "/factories/api-and-sdk/quickstart/",
-      "source_sha256": "40869512b3c00636beac87a3b0a26b6ccef335ace0d23a5e482f28f6b051292a",
+      "source_sha256": "3beffc564e9eb011fdb4ee34700b2c687e3c270752b94fe1a701602a6e179d96",
       "title": "{{WARP_PLATFORM_API}} quickstart"
     },
     "src/content/docs/factories/api-and-sdk/troubleshooting/errors/agent-process-failed.mdx": {
@@ -16989,6 +16970,179 @@
       "source_sha256": "533bf15b20644ea9a417b96f1185d2bcc596c360ec6b79b40392c2839374874e",
       "title": "API error codes"
     },
+    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/infrastructure-timeout.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "details",
+          "character_count": 108,
+          "heading": "Details",
+          "line_end": 24,
+          "line_start": 17
+        },
+        {
+          "anchor": "example-response",
+          "character_count": 387,
+          "heading": "Example response",
+          "line_end": 50,
+          "line_start": 35
+        },
+        {
+          "anchor": "how-to-resolve",
+          "character_count": 510,
+          "heading": "How to resolve",
+          "line_end": 58,
+          "line_start": 51
+        },
+        {
+          "anchor": "related",
+          "character_count": 333,
+          "heading": "Related",
+          "line_end": 63,
+          "line_start": 59
+        }
+      ],
+      "character_count": 2337,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 8,
+          "text": ""
+        },
+        {
+          "anchor": "details",
+          "line_start": 17,
+          "text": "Details"
+        },
+        {
+          "anchor": "when-does-this-occur",
+          "line_start": 25,
+          "text": "When does this occur?"
+        },
+        {
+          "anchor": "example-response",
+          "line_start": 35,
+          "text": "Example response"
+        },
+        {
+          "anchor": "how-to-resolve",
+          "line_start": 51,
+          "text": "How to resolve"
+        },
+        {
+          "anchor": "related",
+          "line_start": 59,
+          "text": "Related"
+        }
+      ],
+      "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/infrastructure-timeout.mdx",
+      "role": "docs-prose",
+      "route": "/factories/api-and-sdk/troubleshooting/errors/infrastructure-timeout/",
+      "source_sha256": "483d3c650a8bbe80c3b18b2ed5c6b592dacd98ca926a409f421b62e85448422f",
+      "title": "infrastructure_timeout"
+    },
+    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 732,
+          "heading": "",
+          "line_end": 15,
+          "line_start": 8
+        },
+        {
+          "anchor": "details",
+          "character_count": 97,
+          "heading": "Details",
+          "line_end": 23,
+          "line_start": 16
+        },
+        {
+          "anchor": "when-does-this-occur",
+          "character_count": 386,
+          "heading": "When does this occur?",
+          "line_end": 34,
+          "line_start": 24
+        },
+        {
+          "anchor": "example-response",
+          "character_count": 342,
+          "heading": "Example response",
+          "line_end": 48,
+          "line_start": 35
+        },
+        {
+          "anchor": "factory-runs",
+          "character_count": 589,
+          "heading": "Factory runs",
+          "line_end": 56,
+          "line_start": 51
+        },
+        {
+          "anchor": "standalone-cloud-runs",
+          "character_count": 596,
+          "heading": "Standalone cloud runs",
+          "line_end": 66,
+          "line_start": 57
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 503,
+          "heading": "Related pages",
+          "line_end": 72,
+          "line_start": 67
+        }
+      ],
+      "character_count": 3463,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 8,
+          "text": ""
+        },
+        {
+          "anchor": "details",
+          "line_start": 16,
+          "text": "Details"
+        },
+        {
+          "anchor": "when-does-this-occur",
+          "line_start": 24,
+          "text": "When does this occur?"
+        },
+        {
+          "anchor": "example-response",
+          "line_start": 35,
+          "text": "Example response"
+        },
+        {
+          "anchor": "how-to-resolve",
+          "line_start": 49,
+          "text": "How to resolve"
+        },
+        {
+          "anchor": "factory-runs",
+          "line_start": 51,
+          "text": "Factory runs"
+        },
+        {
+          "anchor": "standalone-cloud-runs",
+          "line_start": 57,
+          "text": "Standalone cloud runs"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 67,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx",
+      "role": "docs-prose",
+      "route": "/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/",
+      "source_sha256": "1a7d7449505c5139c4e00ce885b1d7eb3c3f0418869127a5aa37f72b705af60b",
+      "title": "insufficient_credits"
+    },
     "src/content/docs/factories/api-and-sdk/troubleshooting/errors/integration-disabled.mdx": {
       "candidate_sections": [
         {
@@ -17066,10 +17220,3838 @@
       "route": "/factories/api-and-sdk/troubleshooting/errors/integration-disabled/",
       "source_sha256": "059b157ca3e2418051a5da6108312fe1aab5b54706ed995b691879b7dce2cd21",
       "title": "integration_disabled"
+    },
+    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/integration-not-configured.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 229,
+          "heading": "",
+          "line_end": 13,
+          "line_start": 8
+        },
+        {
+          "anchor": "details",
+          "character_count": 99,
+          "heading": "Details",
+          "line_end": 21,
+          "line_start": 14
+        },
+        {
+          "anchor": "when-does-this-occur",
+          "character_count": 320,
+          "heading": "When does this occur?",
+          "line_end": 31,
+          "line_start": 22
+        },
+        {
+          "anchor": "example-response",
+          "character_count": 386,
+          "heading": "Example response",
+          "line_end": 57,
+          "line_start": 41
+        },
+        {
+          "anchor": "how-to-resolve",
+          "character_count": 286,
+          "heading": "How to resolve",
+          "line_end": 65,
+          "line_start": 58
+        },
+        {
+          "anchor": "related",
+          "character_count": 235,
+          "heading": "Related",
+          "line_end": 70,
+          "line_start": 66
+        }
+      ],
+      "character_count": 2019,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 8,
+          "text": ""
+        },
+        {
+          "anchor": "details",
+          "line_start": 14,
+          "text": "Details"
+        },
+        {
+          "anchor": "when-does-this-occur",
+          "line_start": 22,
+          "text": "When does this occur?"
+        },
+        {
+          "anchor": "additional-metadata-fields",
+          "line_start": 32,
+          "text": "Additional metadata fields"
+        },
+        {
+          "anchor": "example-response",
+          "line_start": 41,
+          "text": "Example response"
+        },
+        {
+          "anchor": "how-to-resolve",
+          "line_start": 58,
+          "text": "How to resolve"
+        },
+        {
+          "anchor": "related",
+          "line_start": 66,
+          "text": "Related"
+        }
+      ],
+      "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/integration-not-configured.mdx",
+      "role": "docs-prose",
+      "route": "/factories/api-and-sdk/troubleshooting/errors/integration-not-configured/",
+      "source_sha256": "0bd85cdc8db1b834ea5504e9f9b7760e23ffa00c62be6f032ef635fb9d37542f",
+      "title": "integration_not_configured"
+    },
+    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/internal-error.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "details",
+          "character_count": 121,
+          "heading": "Details",
+          "line_end": 20,
+          "line_start": 13
+        },
+        {
+          "anchor": "example-response",
+          "character_count": 434,
+          "heading": "Example response",
+          "line_end": 46,
+          "line_start": 31
+        },
+        {
+          "anchor": "how-to-resolve",
+          "character_count": 317,
+          "heading": "How to resolve",
+          "line_end": 57,
+          "line_start": 47
+        },
+        {
+          "anchor": "related",
+          "character_count": 225,
+          "heading": "Related",
+          "line_end": 61,
+          "line_start": 58
+        }
+      ],
+      "character_count": 1717,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 8,
+          "text": ""
+        },
+        {
+          "anchor": "details",
+          "line_start": 13,
+          "text": "Details"
+        },
+        {
+          "anchor": "when-does-this-occur",
+          "line_start": 21,
+          "text": "When does this occur?"
+        },
+        {
+          "anchor": "example-response",
+          "line_start": 31,
+          "text": "Example response"
+        },
+        {
+          "anchor": "how-to-resolve",
+          "line_start": 47,
+          "text": "How to resolve"
+        },
+        {
+          "anchor": "related",
+          "line_start": 58,
+          "text": "Related"
+        }
+      ],
+      "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/internal-error.mdx",
+      "role": "docs-prose",
+      "route": "/factories/api-and-sdk/troubleshooting/errors/internal-error/",
+      "source_sha256": "387559bbc7fe7438c72b75ed54e8b93bfb3afc0652f34dbc46971fd9e0e7c4ea",
+      "title": "internal_error"
+    },
+    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/invalid-request.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 142,
+          "heading": "",
+          "line_end": 13,
+          "line_start": 8
+        },
+        {
+          "anchor": "details",
+          "character_count": 99,
+          "heading": "Details",
+          "line_end": 21,
+          "line_start": 14
+        },
+        {
+          "anchor": "when-does-this-occur",
+          "character_count": 484,
+          "heading": "When does this occur?",
+          "line_end": 35,
+          "line_start": 22
+        },
+        {
+          "anchor": "example-response",
+          "character_count": 390,
+          "heading": "Example response",
+          "line_end": 51,
+          "line_start": 36
+        },
+        {
+          "anchor": "how-to-resolve",
+          "character_count": 206,
+          "heading": "How to resolve",
+          "line_end": 59,
+          "line_start": 52
+        },
+        {
+          "anchor": "related",
+          "character_count": 101,
+          "heading": "Related",
+          "line_end": 62,
+          "line_start": 60
+        }
+      ],
+      "character_count": 1590,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 8,
+          "text": ""
+        },
+        {
+          "anchor": "details",
+          "line_start": 14,
+          "text": "Details"
+        },
+        {
+          "anchor": "when-does-this-occur",
+          "line_start": 22,
+          "text": "When does this occur?"
+        },
+        {
+          "anchor": "example-response",
+          "line_start": 36,
+          "text": "Example response"
+        },
+        {
+          "anchor": "how-to-resolve",
+          "line_start": 52,
+          "text": "How to resolve"
+        },
+        {
+          "anchor": "related",
+          "line_start": 60,
+          "text": "Related"
+        }
+      ],
+      "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/invalid-request.mdx",
+      "role": "docs-prose",
+      "route": "/factories/api-and-sdk/troubleshooting/errors/invalid-request/",
+      "source_sha256": "9ffb594f5076c7c3dbc2849231b2baa67a050270b2cd8449323f43bf0f1fa745",
+      "title": "invalid_request"
+    },
+    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/not-authorized.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 199,
+          "heading": "",
+          "line_end": 13,
+          "line_start": 8
+        },
+        {
+          "anchor": "details",
+          "character_count": 97,
+          "heading": "Details",
+          "line_end": 21,
+          "line_start": 14
+        },
+        {
+          "anchor": "when-does-this-occur",
+          "character_count": 343,
+          "heading": "When does this occur?",
+          "line_end": 32,
+          "line_start": 22
+        },
+        {
+          "anchor": "example-response",
+          "character_count": 404,
+          "heading": "Example response",
+          "line_end": 48,
+          "line_start": 33
+        },
+        {
+          "anchor": "how-to-resolve",
+          "character_count": 222,
+          "heading": "How to resolve",
+          "line_end": 56,
+          "line_start": 49
+        },
+        {
+          "anchor": "related",
+          "character_count": 227,
+          "heading": "Related",
+          "line_end": 60,
+          "line_start": 57
+        }
+      ],
+      "character_count": 1660,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 8,
+          "text": ""
+        },
+        {
+          "anchor": "details",
+          "line_start": 14,
+          "text": "Details"
+        },
+        {
+          "anchor": "when-does-this-occur",
+          "line_start": 22,
+          "text": "When does this occur?"
+        },
+        {
+          "anchor": "example-response",
+          "line_start": 33,
+          "text": "Example response"
+        },
+        {
+          "anchor": "how-to-resolve",
+          "line_start": 49,
+          "text": "How to resolve"
+        },
+        {
+          "anchor": "related",
+          "line_start": 57,
+          "text": "Related"
+        }
+      ],
+      "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/not-authorized.mdx",
+      "role": "docs-prose",
+      "route": "/factories/api-and-sdk/troubleshooting/errors/not-authorized/",
+      "source_sha256": "2b547fca673292b2df7ab27eda50309c0e5f2ef39429ac1c4626b06ba391d111",
+      "title": "not_authorized"
+    },
+    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/operation-not-supported.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 191,
+          "heading": "",
+          "line_end": 13,
+          "line_start": 8
+        },
+        {
+          "anchor": "details",
+          "character_count": 108,
+          "heading": "Details",
+          "line_end": 21,
+          "line_start": 14
+        },
+        {
+          "anchor": "example-response",
+          "character_count": 357,
+          "heading": "Example response",
+          "line_end": 46,
+          "line_start": 32
+        },
+        {
+          "anchor": "how-to-resolve",
+          "character_count": 378,
+          "heading": "How to resolve",
+          "line_end": 56,
+          "line_start": 47
+        },
+        {
+          "anchor": "related",
+          "character_count": 250,
+          "heading": "Related",
+          "line_end": 61,
+          "line_start": 57
+        }
+      ],
+      "character_count": 1886,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 8,
+          "text": ""
+        },
+        {
+          "anchor": "details",
+          "line_start": 14,
+          "text": "Details"
+        },
+        {
+          "anchor": "when-does-this-occur",
+          "line_start": 22,
+          "text": "When does this occur?"
+        },
+        {
+          "anchor": "example-response",
+          "line_start": 32,
+          "text": "Example response"
+        },
+        {
+          "anchor": "how-to-resolve",
+          "line_start": 47,
+          "text": "How to resolve"
+        },
+        {
+          "anchor": "related",
+          "line_start": 57,
+          "text": "Related"
+        }
+      ],
+      "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/operation-not-supported.mdx",
+      "role": "docs-prose",
+      "route": "/factories/api-and-sdk/troubleshooting/errors/operation-not-supported/",
+      "source_sha256": "52eece9742fce5387d4695762edc353ae84e171d0612d5540b077d31d8365dde",
+      "title": "operation_not_supported"
+    },
+    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-not-found.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 240,
+          "heading": "",
+          "line_end": 13,
+          "line_start": 8
+        },
+        {
+          "anchor": "details",
+          "character_count": 97,
+          "heading": "Details",
+          "line_end": 21,
+          "line_start": 14
+        },
+        {
+          "anchor": "example-response",
+          "character_count": 375,
+          "heading": "Example response",
+          "line_end": 49,
+          "line_start": 34
+        },
+        {
+          "anchor": "how-to-resolve",
+          "character_count": 286,
+          "heading": "How to resolve",
+          "line_end": 57,
+          "line_start": 50
+        },
+        {
+          "anchor": "related",
+          "character_count": 185,
+          "heading": "Related",
+          "line_end": 61,
+          "line_start": 58
+        }
+      ],
+      "character_count": 1745,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 8,
+          "text": ""
+        },
+        {
+          "anchor": "details",
+          "line_start": 14,
+          "text": "Details"
+        },
+        {
+          "anchor": "when-does-this-occur",
+          "line_start": 22,
+          "text": "When does this occur?"
+        },
+        {
+          "anchor": "example-response",
+          "line_start": 34,
+          "text": "Example response"
+        },
+        {
+          "anchor": "how-to-resolve",
+          "line_start": 50,
+          "text": "How to resolve"
+        },
+        {
+          "anchor": "related",
+          "line_start": 58,
+          "text": "Related"
+        }
+      ],
+      "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-not-found.mdx",
+      "role": "docs-prose",
+      "route": "/factories/api-and-sdk/troubleshooting/errors/resource-not-found/",
+      "source_sha256": "9e825a770d61a0f45128eedb1c8c9e43126ec99132c161248df81f3977cb010e",
+      "title": "resource_not_found"
+    },
+    "src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-unavailable.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "details",
+          "character_count": 148,
+          "heading": "Details",
+          "line_end": 20,
+          "line_start": 13
+        },
+        {
+          "anchor": "when-does-this-occur",
+          "character_count": 318,
+          "heading": "When does this occur?",
+          "line_end": 29,
+          "line_start": 21
+        },
+        {
+          "anchor": "capacity-full",
+          "character_count": 455,
+          "heading": "Capacity full",
+          "line_end": 45,
+          "line_start": 32
+        },
+        {
+          "anchor": "sandbox-creation-failed",
+          "character_count": 522,
+          "heading": "Sandbox creation failed",
+          "line_end": 61,
+          "line_start": 46
+        },
+        {
+          "anchor": "how-to-resolve",
+          "character_count": 364,
+          "heading": "How to resolve",
+          "line_end": 74,
+          "line_start": 62
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 171,
+          "heading": "Related pages",
+          "line_end": 78,
+          "line_start": 75
+        }
+      ],
+      "character_count": 2385,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 8,
+          "text": ""
+        },
+        {
+          "anchor": "details",
+          "line_start": 13,
+          "text": "Details"
+        },
+        {
+          "anchor": "when-does-this-occur",
+          "line_start": 21,
+          "text": "When does this occur?"
+        },
+        {
+          "anchor": "example-responses",
+          "line_start": 30,
+          "text": "Example responses"
+        },
+        {
+          "anchor": "capacity-full",
+          "line_start": 32,
+          "text": "Capacity full"
+        },
+        {
+          "anchor": "sandbox-creation-failed",
+          "line_start": 46,
+          "text": "Sandbox creation failed"
+        },
+        {
+          "anchor": "how-to-resolve",
+          "line_start": 62,
+          "text": "How to resolve"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 75,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-unavailable.mdx",
+      "role": "docs-prose",
+      "route": "/factories/api-and-sdk/troubleshooting/errors/resource-unavailable/",
+      "source_sha256": "e4f0f6635ed2bb86443cb3a87b5b57fd54de31fbdd761798f576e1112fc11601",
+      "title": "resource_unavailable"
+    },
+    "src/content/docs/factories/artifacts.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 312,
+          "heading": "",
+          "line_end": 11,
+          "line_start": 8
+        },
+        {
+          "anchor": "artifacts-and-linked-outputs",
+          "character_count": 1454,
+          "heading": "Artifacts and linked outputs",
+          "line_end": 28,
+          "line_start": 12
+        },
+        {
+          "anchor": "finding-artifacts",
+          "character_count": 817,
+          "heading": "Finding artifacts",
+          "line_end": 36,
+          "line_start": 29
+        },
+        {
+          "anchor": "request-an-uploaded-report",
+          "character_count": 553,
+          "heading": "Request an uploaded report",
+          "line_end": 46,
+          "line_start": 39
+        },
+        {
+          "anchor": "request-a-plan-without-implementation",
+          "character_count": 479,
+          "heading": "Request a plan without implementation",
+          "line_end": 52,
+          "line_start": 47
+        },
+        {
+          "anchor": "sharing-an-artifact",
+          "character_count": 2095,
+          "heading": "Sharing an artifact",
+          "line_end": 70,
+          "line_start": 53
+        },
+        {
+          "anchor": "retrieving-an-artifact-with-the-api",
+          "character_count": 3162,
+          "heading": "Retrieving an artifact with the API",
+          "line_end": 125,
+          "line_start": 71
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 535,
+          "heading": "Related pages",
+          "line_end": 132,
+          "line_start": 126
+        }
+      ],
+      "character_count": 9664,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 8,
+          "text": ""
+        },
+        {
+          "anchor": "artifacts-and-linked-outputs",
+          "line_start": 12,
+          "text": "Artifacts and linked outputs"
+        },
+        {
+          "anchor": "finding-artifacts",
+          "line_start": 29,
+          "text": "Finding artifacts"
+        },
+        {
+          "anchor": "requesting-a-saved-result",
+          "line_start": 37,
+          "text": "Requesting a saved result"
+        },
+        {
+          "anchor": "request-an-uploaded-report",
+          "line_start": 39,
+          "text": "Request an uploaded report"
+        },
+        {
+          "anchor": "request-a-plan-without-implementation",
+          "line_start": 47,
+          "text": "Request a plan without implementation"
+        },
+        {
+          "anchor": "sharing-an-artifact",
+          "line_start": 53,
+          "text": "Sharing an artifact"
+        },
+        {
+          "anchor": "retrieving-an-artifact-with-the-api",
+          "line_start": 71,
+          "text": "Retrieving an artifact with the API"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 126,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/artifacts.mdx",
+      "role": "docs-prose",
+      "route": "/factories/artifacts/",
+      "source_sha256": "923dea1c61a9f67bdff256fb9b09559bd20737184bb6e13b05b97429505c4de1",
+      "title": "Finding and sharing artifacts"
+    },
+    "src/content/docs/factories/automation-triggers.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 498,
+          "heading": "",
+          "line_end": 19,
+          "line_start": 7
+        },
+        {
+          "anchor": "schemas-and-validation",
+          "character_count": 1246,
+          "heading": "Schemas and validation",
+          "line_end": 27,
+          "line_start": 20
+        },
+        {
+          "anchor": "matchers-and-defaults",
+          "character_count": 1402,
+          "heading": "Matchers and defaults",
+          "line_end": 50,
+          "line_start": 28
+        },
+        {
+          "anchor": "linear",
+          "character_count": 2374,
+          "heading": "Linear",
+          "line_end": 69,
+          "line_start": 51
+        },
+        {
+          "anchor": "label-intake-and-comment-handling",
+          "character_count": 1960,
+          "heading": "Label intake and comment handling",
+          "line_end": 109,
+          "line_start": 70
+        },
+        {
+          "anchor": "slack",
+          "character_count": 2350,
+          "heading": "Slack",
+          "line_end": 135,
+          "line_start": 110
+        },
+        {
+          "anchor": "github",
+          "character_count": 3586,
+          "heading": "GitHub",
+          "line_end": 163,
+          "line_start": 136
+        },
+        {
+          "anchor": "gitlab",
+          "character_count": 778,
+          "heading": "GitLab",
+          "line_end": 175,
+          "line_start": 164
+        },
+        {
+          "anchor": "azure-devops",
+          "character_count": 1469,
+          "heading": "Azure DevOps",
+          "line_end": 190,
+          "line_start": 176
+        },
+        {
+          "anchor": "jira",
+          "character_count": 1303,
+          "heading": "Jira",
+          "line_end": 205,
+          "line_start": 191
+        },
+        {
+          "anchor": "jira-queries",
+          "character_count": 1137,
+          "heading": "Jira queries",
+          "line_end": 226,
+          "line_start": 206
+        },
+        {
+          "anchor": "microsoft-teams",
+          "character_count": 783,
+          "heading": "Microsoft Teams",
+          "line_end": 236,
+          "line_start": 227
+        },
+        {
+          "anchor": "schedules",
+          "character_count": 529,
+          "heading": "Schedules",
+          "line_end": 256,
+          "line_start": 247
+        },
+        {
+          "anchor": "custom-webhooks",
+          "character_count": 611,
+          "heading": "Custom webhooks",
+          "line_end": 266,
+          "line_start": 257
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 350,
+          "heading": "Related pages",
+          "line_end": 272,
+          "line_start": 267
+        }
+      ],
+      "character_count": 21038,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 7,
+          "text": ""
+        },
+        {
+          "anchor": "schemas-and-validation",
+          "line_start": 20,
+          "text": "Schemas and validation"
+        },
+        {
+          "anchor": "matchers-and-defaults",
+          "line_start": 28,
+          "text": "Matchers and defaults"
+        },
+        {
+          "anchor": "linear",
+          "line_start": 51,
+          "text": "Linear"
+        },
+        {
+          "anchor": "label-intake-and-comment-handling",
+          "line_start": 70,
+          "text": "Label intake and comment handling"
+        },
+        {
+          "anchor": "slack",
+          "line_start": 110,
+          "text": "Slack"
+        },
+        {
+          "anchor": "github",
+          "line_start": 136,
+          "text": "GitHub"
+        },
+        {
+          "anchor": "gitlab",
+          "line_start": 164,
+          "text": "GitLab"
+        },
+        {
+          "anchor": "azure-devops",
+          "line_start": 176,
+          "text": "Azure DevOps"
+        },
+        {
+          "anchor": "jira",
+          "line_start": 191,
+          "text": "Jira"
+        },
+        {
+          "anchor": "jira-queries",
+          "line_start": 206,
+          "text": "Jira queries"
+        },
+        {
+          "anchor": "microsoft-teams",
+          "line_start": 227,
+          "text": "Microsoft Teams"
+        },
+        {
+          "anchor": "factory-work-items",
+          "line_start": 237,
+          "text": "Factory work items"
+        },
+        {
+          "anchor": "schedules",
+          "line_start": 247,
+          "text": "Schedules"
+        },
+        {
+          "anchor": "custom-webhooks",
+          "line_start": 257,
+          "text": "Custom webhooks"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 267,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/automation-triggers.mdx",
+      "role": "docs-prose",
+      "route": "/factories/automation-triggers/",
+      "source_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+      "title": "Events and filters for factory automations"
+    },
+    "src/content/docs/factories/automations.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 517,
+          "heading": "",
+          "line_end": 13,
+          "line_start": 9
+        },
+        {
+          "anchor": "how-matching-works",
+          "character_count": 780,
+          "heading": "How matching works",
+          "line_end": 23,
+          "line_start": 14
+        },
+        {
+          "anchor": "filters-dont-control-access",
+          "character_count": 610,
+          "heading": "Filters don't control access",
+          "line_end": 29,
+          "line_start": 24
+        },
+        {
+          "anchor": "what-each-source-can-filter-on",
+          "character_count": 1188,
+          "heading": "What each source can filter on",
+          "line_end": 46,
+          "line_start": 30
+        },
+        {
+          "anchor": "edit-filters-on-an-automation",
+          "character_count": 841,
+          "heading": "Edit filters on an automation",
+          "line_end": 61,
+          "line_start": 47
+        },
+        {
+          "anchor": "filters-in-definitions-as-code",
+          "character_count": 1265,
+          "heading": "Filters in definitions as code",
+          "line_end": 87,
+          "line_start": 62
+        },
+        {
+          "anchor": "target-a-blueprint-stage",
+          "character_count": 900,
+          "heading": "Target a blueprint stage",
+          "line_end": 95,
+          "line_start": 88
+        },
+        {
+          "anchor": "payload-filters-for-webhook-triggers",
+          "character_count": 1021,
+          "heading": "Payload filters for webhook triggers",
+          "line_end": 118,
+          "line_start": 96
+        },
+        {
+          "anchor": "payload-filter-reference",
+          "character_count": 1505,
+          "heading": "Payload filter reference",
+          "line_end": 137,
+          "line_start": 119
+        },
+        {
+          "anchor": "troubleshooting",
+          "character_count": 599,
+          "heading": "Troubleshooting",
+          "line_end": 142,
+          "line_start": 138
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 546,
+          "heading": "Related pages",
+          "line_end": 149,
+          "line_start": 143
+        }
+      ],
+      "character_count": 10002,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 9,
+          "text": ""
+        },
+        {
+          "anchor": "how-matching-works",
+          "line_start": 14,
+          "text": "How matching works"
+        },
+        {
+          "anchor": "filters-dont-control-access",
+          "line_start": 24,
+          "text": "Filters don't control access"
+        },
+        {
+          "anchor": "what-each-source-can-filter-on",
+          "line_start": 30,
+          "text": "What each source can filter on"
+        },
+        {
+          "anchor": "edit-filters-on-an-automation",
+          "line_start": 47,
+          "text": "Edit filters on an automation"
+        },
+        {
+          "anchor": "filters-in-definitions-as-code",
+          "line_start": 62,
+          "text": "Filters in definitions as code"
+        },
+        {
+          "anchor": "target-a-blueprint-stage",
+          "line_start": 88,
+          "text": "Target a blueprint stage"
+        },
+        {
+          "anchor": "payload-filters-for-webhook-triggers",
+          "line_start": 96,
+          "text": "Payload filters for webhook triggers"
+        },
+        {
+          "anchor": "payload-filter-reference",
+          "line_start": 119,
+          "text": "Payload filter reference"
+        },
+        {
+          "anchor": "troubleshooting",
+          "line_start": 138,
+          "text": "Troubleshooting"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 143,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/automations.mdx",
+      "role": "docs-prose",
+      "route": "/factories/automations/",
+      "source_sha256": "8bf32c03008c80e42ae482f5d7c03a13e59e8ae27c481f022df02e4b1554ce4e",
+      "title": "Factory Automations"
+    },
+    "src/content/docs/factories/benchmarks.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 584,
+          "heading": "",
+          "line_end": 17,
+          "line_start": 9
+        },
+        {
+          "anchor": "how-benchmarks-work",
+          "character_count": 1773,
+          "heading": "How benchmarks work",
+          "line_end": 39,
+          "line_start": 18
+        },
+        {
+          "anchor": "create-and-run-a-benchmark",
+          "character_count": 3526,
+          "heading": "Create and run a benchmark",
+          "line_end": 86,
+          "line_start": 40
+        },
+        {
+          "anchor": "configure-the-correctness-judge",
+          "character_count": 395,
+          "heading": "Configure the Correctness judge",
+          "line_end": 90,
+          "line_start": 87
+        },
+        {
+          "anchor": "review-benchmark-results",
+          "character_count": 2461,
+          "heading": "Review benchmark results",
+          "line_end": 127,
+          "line_start": 97
+        },
+        {
+          "anchor": "apply-a-benchmark-result",
+          "character_count": 758,
+          "heading": "Apply a benchmark result",
+          "line_end": 141,
+          "line_start": 134
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 364,
+          "heading": "Related pages",
+          "line_end": 146,
+          "line_start": 142
+        }
+      ],
+      "character_count": 11155,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 9,
+          "text": ""
+        },
+        {
+          "anchor": "how-benchmarks-work",
+          "line_start": 18,
+          "text": "How benchmarks work"
+        },
+        {
+          "anchor": "create-and-run-a-benchmark",
+          "line_start": 40,
+          "text": "Create and run a benchmark"
+        },
+        {
+          "anchor": "configure-the-correctness-judge",
+          "line_start": 87,
+          "text": "Configure the Correctness judge"
+        },
+        {
+          "anchor": "create-tasks-from-completed-runs",
+          "line_start": 91,
+          "text": "Create tasks from completed runs"
+        },
+        {
+          "anchor": "review-benchmark-results",
+          "line_start": 97,
+          "text": "Review benchmark results"
+        },
+        {
+          "anchor": "recover-missing-scores",
+          "line_start": 128,
+          "text": "Recover missing scores"
+        },
+        {
+          "anchor": "apply-a-benchmark-result",
+          "line_start": 134,
+          "text": "Apply a benchmark result"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 142,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/benchmarks.mdx",
+      "role": "docs-prose",
+      "route": "/factories/benchmarks/",
+      "source_sha256": "3fe198e38a75a14bb4200594c9a497e2ca1b5a3ff69a48da673fe8fe4a745e6f",
+      "title": "Benchmarking agent configurations"
+    },
+    "src/content/docs/factories/blueprints.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 677,
+          "heading": "",
+          "line_end": 14,
+          "line_start": 8
+        },
+        {
+          "anchor": "stages-workers-and-transitions",
+          "character_count": 1193,
+          "heading": "Stages, workers, and transitions",
+          "line_end": 23,
+          "line_start": 15
+        },
+        {
+          "anchor": "blueprints-and-worker-definitions",
+          "character_count": 1345,
+          "heading": "Blueprints and worker definitions",
+          "line_end": 33,
+          "line_start": 24
+        },
+        {
+          "anchor": "how-a-request-moves-through-a-blueprint",
+          "character_count": 938,
+          "heading": "How a request moves through a blueprint",
+          "line_end": 56,
+          "line_start": 34
+        },
+        {
+          "anchor": "human-decisions-at-gates",
+          "character_count": 634,
+          "heading": "Human decisions at gates",
+          "line_end": 64,
+          "line_start": 57
+        },
+        {
+          "anchor": "when-to-use-a-blueprint",
+          "character_count": 493,
+          "heading": "When to use a blueprint",
+          "line_end": 74,
+          "line_start": 69
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 603,
+          "heading": "Related pages",
+          "line_end": 80,
+          "line_start": 75
+        }
+      ],
+      "character_count": 6419,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 8,
+          "text": ""
+        },
+        {
+          "anchor": "stages-workers-and-transitions",
+          "line_start": 15,
+          "text": "Stages, workers, and transitions"
+        },
+        {
+          "anchor": "blueprints-and-worker-definitions",
+          "line_start": 24,
+          "text": "Blueprints and worker definitions"
+        },
+        {
+          "anchor": "how-a-request-moves-through-a-blueprint",
+          "line_start": 34,
+          "text": "How a request moves through a blueprint"
+        },
+        {
+          "anchor": "human-decisions-at-gates",
+          "line_start": 57,
+          "text": "Human decisions at gates"
+        },
+        {
+          "anchor": "definition-changes-and-work-already-running",
+          "line_start": 65,
+          "text": "Definition changes and work already running"
+        },
+        {
+          "anchor": "when-to-use-a-blueprint",
+          "line_start": 69,
+          "text": "When to use a blueprint"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 75,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/blueprints.mdx",
+      "role": "docs-prose",
+      "route": "/factories/blueprints/",
+      "source_sha256": "fd8a375282d9b7aae81190cdf4a758f55bbea20ae6f1f300d7e7ab01466cc49b",
+      "title": "Factory Blueprints"
+    },
+    "src/content/docs/factories/blueprints/gates.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 542,
+          "heading": "",
+          "line_end": 10,
+          "line_start": 6
+        },
+        {
+          "anchor": "require-plan-approval",
+          "character_count": 1267,
+          "heading": "Require plan approval",
+          "line_end": 35,
+          "line_start": 11
+        },
+        {
+          "anchor": "ask-when-a-condition-arises",
+          "character_count": 2071,
+          "heading": "Ask when a condition arises",
+          "line_end": 60,
+          "line_start": 36
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 320,
+          "heading": "Related pages",
+          "line_end": 65,
+          "line_start": 61
+        }
+      ],
+      "character_count": 4368,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 6,
+          "text": ""
+        },
+        {
+          "anchor": "require-plan-approval",
+          "line_start": 11,
+          "text": "Require plan approval"
+        },
+        {
+          "anchor": "ask-when-a-condition-arises",
+          "line_start": 36,
+          "text": "Ask when a condition arises"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 61,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/blueprints/gates.mdx",
+      "role": "docs-prose",
+      "route": "/factories/blueprints/gates/",
+      "source_sha256": "11856a38380e39d26e3f9c67b6394eb43a039c5727abe15b5be9a39a7e581278",
+      "title": "Adding gates to a blueprint"
+    },
+    "src/content/docs/factories/blueprints/routes.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 954,
+          "heading": "",
+          "line_end": 12,
+          "line_start": 6
+        },
+        {
+          "anchor": "set-the-entry-transition",
+          "character_count": 956,
+          "heading": "Set the entry transition",
+          "line_end": 36,
+          "line_start": 13
+        },
+        {
+          "anchor": "return-review-findings-for-revision",
+          "character_count": 1054,
+          "heading": "Return review findings for revision",
+          "line_end": 73,
+          "line_start": 54
+        },
+        {
+          "anchor": "test-the-paths",
+          "character_count": 1314,
+          "heading": "Test the paths",
+          "line_end": 112,
+          "line_start": 97
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 331,
+          "heading": "Related pages",
+          "line_end": 117,
+          "line_start": 113
+        }
+      ],
+      "character_count": 6649,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 6,
+          "text": ""
+        },
+        {
+          "anchor": "set-the-entry-transition",
+          "line_start": 13,
+          "text": "Set the entry transition"
+        },
+        {
+          "anchor": "example-send-different-requests-to-different-stages",
+          "line_start": 37,
+          "text": "Example: Send different requests to different stages"
+        },
+        {
+          "anchor": "return-review-findings-for-revision",
+          "line_start": 54,
+          "text": "Return review findings for revision"
+        },
+        {
+          "anchor": "stop-after-investigation",
+          "line_start": 74,
+          "text": "Stop after investigation"
+        },
+        {
+          "anchor": "test-the-paths",
+          "line_start": 97,
+          "text": "Test the paths"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 113,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/blueprints/routes.mdx",
+      "role": "docs-prose",
+      "route": "/factories/blueprints/routes/",
+      "source_sha256": "9eda4eee4341154705125362ac5adf09783b29ce4a14626d378177284d713de3",
+      "title": "Configuring blueprint transitions"
+    },
+    "src/content/docs/factories/blueprints/stages.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 1562,
+          "heading": "",
+          "line_end": 16,
+          "line_start": 6
+        },
+        {
+          "anchor": "choose-the-worker-and-instructions",
+          "character_count": 2104,
+          "heading": "Choose the worker and instructions",
+          "line_end": 47,
+          "line_start": 17
+        },
+        {
+          "anchor": "separate-research-from-decisions",
+          "character_count": 1661,
+          "heading": "Separate research from decisions",
+          "line_end": 63,
+          "line_start": 48
+        },
+        {
+          "anchor": "reuse-a-worker-across-stages",
+          "character_count": 728,
+          "heading": "Reuse a worker across stages",
+          "line_end": 71,
+          "line_start": 64
+        },
+        {
+          "anchor": "group-related-stages",
+          "character_count": 591,
+          "heading": "Group related stages",
+          "line_end": 77,
+          "line_start": 72
+        },
+        {
+          "anchor": "apply-and-check-the-handoff",
+          "character_count": 748,
+          "heading": "Apply and check the handoff",
+          "line_end": 84,
+          "line_start": 78
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 341,
+          "heading": "Related pages",
+          "line_end": 89,
+          "line_start": 85
+        }
+      ],
+      "character_count": 7915,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 6,
+          "text": ""
+        },
+        {
+          "anchor": "choose-the-worker-and-instructions",
+          "line_start": 17,
+          "text": "Choose the worker and instructions"
+        },
+        {
+          "anchor": "separate-research-from-decisions",
+          "line_start": 48,
+          "text": "Separate research from decisions"
+        },
+        {
+          "anchor": "reuse-a-worker-across-stages",
+          "line_start": 64,
+          "text": "Reuse a worker across stages"
+        },
+        {
+          "anchor": "group-related-stages",
+          "line_start": 72,
+          "text": "Group related stages"
+        },
+        {
+          "anchor": "apply-and-check-the-handoff",
+          "line_start": 78,
+          "text": "Apply and check the handoff"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 85,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/blueprints/stages.mdx",
+      "role": "docs-prose",
+      "route": "/factories/blueprints/stages/",
+      "source_sha256": "14e30f3a3626b5e374978947741e9d428566e82c171c4c61983bcb39f4355e76",
+      "title": "Defining blueprint stages"
+    },
+    "src/content/docs/factories/code-forges/other-code-forges.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 583,
+          "heading": "",
+          "line_end": 16,
+          "line_start": 9
+        },
+        {
+          "anchor": "prerequisites",
+          "character_count": 387,
+          "heading": "Prerequisites",
+          "line_end": 23,
+          "line_start": 17
+        },
+        {
+          "anchor": "azure-devops-server-credentials",
+          "character_count": 731,
+          "heading": "Azure DevOps Server credentials",
+          "line_end": 35,
+          "line_start": 24
+        },
+        {
+          "anchor": "create-the-factory-without-a-repository",
+          "character_count": 441,
+          "heading": "Create the factory without a repository",
+          "line_end": 45,
+          "line_start": 36
+        },
+        {
+          "anchor": "grant-the-clone-credential",
+          "character_count": 576,
+          "heading": "Grant the clone credential",
+          "line_end": 55,
+          "line_start": 46
+        },
+        {
+          "anchor": "clone-the-repository-from-the-default-runner",
+          "character_count": 1238,
+          "heading": "Clone the repository from the default runner",
+          "line_end": 78,
+          "line_start": 56
+        },
+        {
+          "anchor": "test-repository-access",
+          "character_count": 625,
+          "heading": "Test repository access",
+          "line_end": 94,
+          "line_start": 79
+        },
+        {
+          "anchor": "starting-work",
+          "character_count": 342,
+          "heading": "Starting work",
+          "line_end": 98,
+          "line_start": 95
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 470,
+          "heading": "Related pages",
+          "line_end": 104,
+          "line_start": 99
+        }
+      ],
+      "character_count": 5640,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 9,
+          "text": ""
+        },
+        {
+          "anchor": "prerequisites",
+          "line_start": 17,
+          "text": "Prerequisites"
+        },
+        {
+          "anchor": "azure-devops-server-credentials",
+          "line_start": 24,
+          "text": "Azure DevOps Server credentials"
+        },
+        {
+          "anchor": "create-the-factory-without-a-repository",
+          "line_start": 36,
+          "text": "Create the factory without a repository"
+        },
+        {
+          "anchor": "grant-the-clone-credential",
+          "line_start": 46,
+          "text": "Grant the clone credential"
+        },
+        {
+          "anchor": "clone-the-repository-from-the-default-runner",
+          "line_start": 56,
+          "text": "Clone the repository from the default runner"
+        },
+        {
+          "anchor": "test-repository-access",
+          "line_start": 79,
+          "text": "Test repository access"
+        },
+        {
+          "anchor": "starting-work",
+          "line_start": 95,
+          "text": "Starting work"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 99,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/code-forges/other-code-forges.mdx",
+      "role": "docs-prose",
+      "route": "/factories/code-forges/other-code-forges/",
+      "source_sha256": "f650fc0fbfd9e3673b54317dc1f2ec5698d38e96fb326a265f9e075db1dc07d3",
+      "title": "Connecting other code forges to your factory"
+    },
+    "src/content/docs/factories/connect-your-factory.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 741,
+          "heading": "",
+          "line_end": 15,
+          "line_start": 9
+        },
+        {
+          "anchor": "choose-a-source",
+          "character_count": 2954,
+          "heading": "Choose a source",
+          "line_end": 35,
+          "line_start": 16
+        },
+        {
+          "anchor": "connect-a-source",
+          "character_count": 1073,
+          "heading": "Connect a source",
+          "line_end": 45,
+          "line_start": 36
+        },
+        {
+          "anchor": "how-work-reaches-your-factory",
+          "character_count": 1233,
+          "heading": "How work reaches your factory",
+          "line_end": 64,
+          "line_start": 46
+        },
+        {
+          "anchor": "review-the-default-automations",
+          "character_count": 2145,
+          "heading": "Review the default automations",
+          "line_end": 78,
+          "line_start": 65
+        },
+        {
+          "anchor": "custom-webhooks",
+          "character_count": 361,
+          "heading": "Custom webhooks",
+          "line_end": 82,
+          "line_start": 79
+        },
+        {
+          "anchor": "factory-endpoints",
+          "character_count": 588,
+          "heading": "Factory endpoints",
+          "line_end": 86,
+          "line_start": 83
+        },
+        {
+          "anchor": "factory-mcp",
+          "character_count": 320,
+          "heading": "Factory MCP",
+          "line_end": 90,
+          "line_start": 87
+        },
+        {
+          "anchor": "direct-runs-and-schedules",
+          "character_count": 1113,
+          "heading": "Direct runs and schedules",
+          "line_end": 112,
+          "line_start": 91
+        }
+      ],
+      "character_count": 10778,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 9,
+          "text": ""
+        },
+        {
+          "anchor": "choose-a-source",
+          "line_start": 16,
+          "text": "Choose a source"
+        },
+        {
+          "anchor": "connect-a-source",
+          "line_start": 36,
+          "text": "Connect a source"
+        },
+        {
+          "anchor": "how-work-reaches-your-factory",
+          "line_start": 46,
+          "text": "How work reaches your factory"
+        },
+        {
+          "anchor": "review-the-default-automations",
+          "line_start": 65,
+          "text": "Review the default automations"
+        },
+        {
+          "anchor": "custom-webhooks",
+          "line_start": 79,
+          "text": "Custom webhooks"
+        },
+        {
+          "anchor": "factory-endpoints",
+          "line_start": 83,
+          "text": "Factory endpoints"
+        },
+        {
+          "anchor": "factory-mcp",
+          "line_start": 87,
+          "text": "Factory MCP"
+        },
+        {
+          "anchor": "direct-runs-and-schedules",
+          "line_start": 91,
+          "text": "Direct runs and schedules"
+        }
+      ],
+      "path": "src/content/docs/factories/connect-your-factory.mdx",
+      "role": "docs-prose",
+      "route": "/factories/connect-your-factory/",
+      "source_sha256": "f53d2f7ccc644e8db6f809ae43724e48440b030a30396c082c9afd9341c699c1",
+      "title": "Connect your factory"
+    },
+    "src/content/docs/factories/developer-tools.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 307,
+          "heading": "",
+          "line_end": 12,
+          "line_start": 9
+        },
+        {
+          "anchor": "get-started",
+          "character_count": 389,
+          "heading": "Get started",
+          "line_end": 18,
+          "line_start": 13
+        },
+        {
+          "anchor": "choose-an-api-surface",
+          "character_count": 1117,
+          "heading": "Choose an API surface",
+          "line_end": 29,
+          "line_start": 19
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 323,
+          "heading": "Related pages",
+          "line_end": 34,
+          "line_start": 30
+        }
+      ],
+      "character_count": 2372,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 9,
+          "text": ""
+        },
+        {
+          "anchor": "get-started",
+          "line_start": 13,
+          "text": "Get started"
+        },
+        {
+          "anchor": "choose-an-api-surface",
+          "line_start": 19,
+          "text": "Choose an API surface"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 30,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/developer-tools.mdx",
+      "role": "docs-prose",
+      "route": "/factories/developer-tools/",
+      "source_sha256": "d850b546af66555040f41309dbf391be2ed3c8c1f977d0605f75538066208505",
+      "title": "{{WARP_PLATFORM_API}} & SDKs"
+    },
+    "src/content/docs/factories/environments.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 876,
+          "heading": "",
+          "line_end": 14,
+          "line_start": 8
+        },
+        {
+          "anchor": "what-an-environment-includes",
+          "character_count": 1061,
+          "heading": "What an environment includes",
+          "line_end": 26,
+          "line_start": 15
+        },
+        {
+          "anchor": "how-environments-fit-into-cloud-agent-runs",
+          "character_count": 1032,
+          "heading": "How environments fit into cloud agent runs",
+          "line_end": 37,
+          "line_start": 27
+        },
+        {
+          "anchor": "when-to-use-an-environment",
+          "character_count": 848,
+          "heading": "When to use an environment",
+          "line_end": 49,
+          "line_start": 38
+        },
+        {
+          "anchor": "container-users-and-permissions",
+          "character_count": 254,
+          "heading": "Container users and permissions",
+          "line_end": 53,
+          "line_start": 50
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 630,
+          "heading": "Related pages",
+          "line_end": 60,
+          "line_start": 54
+        }
+      ],
+      "character_count": 4916,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 8,
+          "text": ""
+        },
+        {
+          "anchor": "what-an-environment-includes",
+          "line_start": 15,
+          "text": "What an environment includes"
+        },
+        {
+          "anchor": "how-environments-fit-into-cloud-agent-runs",
+          "line_start": 27,
+          "text": "How environments fit into cloud agent runs"
+        },
+        {
+          "anchor": "when-to-use-an-environment",
+          "line_start": 38,
+          "text": "When to use an environment"
+        },
+        {
+          "anchor": "container-users-and-permissions",
+          "line_start": 50,
+          "text": "Container users and permissions"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 54,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/environments.mdx",
+      "role": "docs-prose",
+      "route": "/factories/environments/",
+      "source_sha256": "32e14f9766a613200a89fa318a8c5a73568a7d2a3138e928d5d1b99a336057d9",
+      "title": "Environments for factory agents"
+    },
+    "src/content/docs/factories/environments/configuring-environments.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 728,
+          "heading": "",
+          "line_end": 11,
+          "line_start": 6
+        },
+        {
+          "anchor": "prerequisites",
+          "character_count": 1126,
+          "heading": "Prerequisites",
+          "line_end": 21,
+          "line_start": 12
+        },
+        {
+          "anchor": "create-an-environment-in-the-legacy-web-app",
+          "character_count": 780,
+          "heading": "Create an environment in the legacy web app",
+          "line_end": 33,
+          "line_start": 22
+        },
+        {
+          "anchor": "create-an-environment-with-guided-setup",
+          "character_count": 401,
+          "heading": "Create an environment with guided setup",
+          "line_end": 40,
+          "line_start": 34
+        },
+        {
+          "anchor": "local-paths",
+          "character_count": 73,
+          "heading": "Local paths",
+          "line_end": 43,
+          "line_start": 41
+        },
+        {
+          "anchor": "github-repositories",
+          "character_count": 87,
+          "heading": "GitHub repositories",
+          "line_end": 46,
+          "line_start": 44
+        },
+        {
+          "anchor": "github-url",
+          "character_count": 542,
+          "heading": "GitHub URL",
+          "line_end": 57,
+          "line_start": 47
+        },
+        {
+          "anchor": "create-an-environment-with-the-cli",
+          "character_count": 680,
+          "heading": "Create an environment with the CLI",
+          "line_end": 72,
+          "line_start": 58
+        },
+        {
+          "anchor": "environment-design-and-best-practices",
+          "character_count": 716,
+          "heading": "Environment design and best practices",
+          "line_end": 82,
+          "line_start": 73
+        },
+        {
+          "anchor": "setup-that-can-fail-on-rerun-or-drift-over-time",
+          "character_count": 503,
+          "heading": "Setup that can fail on rerun or drift over time",
+          "line_end": 95,
+          "line_start": 87
+        },
+        {
+          "anchor": "preserve-variables-after-setup",
+          "character_count": 1405,
+          "heading": "Preserve variables after setup",
+          "line_end": 113,
+          "line_start": 96
+        },
+        {
+          "anchor": "configure-container-users",
+          "character_count": 146,
+          "heading": "Configure container users",
+          "line_end": 117,
+          "line_start": 114
+        },
+        {
+          "anchor": "understand-how-warp-chooses-the-container-user",
+          "character_count": 493,
+          "heading": "Understand how Warp chooses the container user",
+          "line_end": 123,
+          "line_start": 118
+        },
+        {
+          "anchor": "prepare-images-and-setup-commands",
+          "character_count": 1072,
+          "heading": "Prepare images and setup commands",
+          "line_end": 133,
+          "line_start": 124
+        },
+        {
+          "anchor": "view-an-environment",
+          "character_count": 134,
+          "heading": "View an environment",
+          "line_end": 151,
+          "line_start": 144
+        },
+        {
+          "anchor": "add-or-remove-a-repository",
+          "character_count": 134,
+          "heading": "Add or remove a repository",
+          "line_end": 160,
+          "line_start": 157
+        },
+        {
+          "anchor": "add-or-remove-a-setup-command",
+          "character_count": 165,
+          "heading": "Add or remove a setup command",
+          "line_end": 164,
+          "line_start": 161
+        },
+        {
+          "anchor": "update-the-name-description-or-docker-image",
+          "character_count": 226,
+          "heading": "Update the name, description, or Docker image",
+          "line_end": 169,
+          "line_start": 165
+        },
+        {
+          "anchor": "set-or-replace-the-default-runner",
+          "character_count": 466,
+          "heading": "Set or replace the default runner",
+          "line_end": 177,
+          "line_start": 170
+        },
+        {
+          "anchor": "delete-an-environment",
+          "character_count": 223,
+          "heading": "Delete an environment",
+          "line_end": 187,
+          "line_start": 178
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 385,
+          "heading": "Related pages",
+          "line_end": 192,
+          "line_start": 188
+        }
+      ],
+      "character_count": 11020,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 6,
+          "text": ""
+        },
+        {
+          "anchor": "prerequisites",
+          "line_start": 12,
+          "text": "Prerequisites"
+        },
+        {
+          "anchor": "create-an-environment-in-the-legacy-web-app",
+          "line_start": 22,
+          "text": "Create an environment in the legacy web app"
+        },
+        {
+          "anchor": "create-an-environment-with-guided-setup",
+          "line_start": 34,
+          "text": "Create an environment with guided setup"
+        },
+        {
+          "anchor": "local-paths",
+          "line_start": 41,
+          "text": "Local paths"
+        },
+        {
+          "anchor": "github-repositories",
+          "line_start": 44,
+          "text": "GitHub repositories"
+        },
+        {
+          "anchor": "github-url",
+          "line_start": 47,
+          "text": "GitHub URL"
+        },
+        {
+          "anchor": "create-an-environment-with-the-cli",
+          "line_start": 58,
+          "text": "Create an environment with the CLI"
+        },
+        {
+          "anchor": "environment-design-and-best-practices",
+          "line_start": 73,
+          "text": "Environment design and best practices"
+        },
+        {
+          "anchor": "repeatable-setup",
+          "line_start": 83,
+          "text": "Repeatable setup"
+        },
+        {
+          "anchor": "setup-that-can-fail-on-rerun-or-drift-over-time",
+          "line_start": 87,
+          "text": "Setup that can fail on rerun or drift over time"
+        },
+        {
+          "anchor": "preserve-variables-after-setup",
+          "line_start": 96,
+          "text": "Preserve variables after setup"
+        },
+        {
+          "anchor": "configure-container-users",
+          "line_start": 114,
+          "text": "Configure container users"
+        },
+        {
+          "anchor": "understand-how-warp-chooses-the-container-user",
+          "line_start": 118,
+          "text": "Understand how Warp chooses the container user"
+        },
+        {
+          "anchor": "prepare-images-and-setup-commands",
+          "line_start": 124,
+          "text": "Prepare images and setup commands"
+        },
+        {
+          "anchor": "manage-environments",
+          "line_start": 134,
+          "text": "Manage environments"
+        },
+        {
+          "anchor": "list-environments",
+          "line_start": 138,
+          "text": "List environments"
+        },
+        {
+          "anchor": "view-an-environment",
+          "line_start": 144,
+          "text": "View an environment"
+        },
+        {
+          "anchor": "update-an-environment",
+          "line_start": 152,
+          "text": "Update an environment"
+        },
+        {
+          "anchor": "add-or-remove-a-repository",
+          "line_start": 157,
+          "text": "Add or remove a repository"
+        },
+        {
+          "anchor": "add-or-remove-a-setup-command",
+          "line_start": 161,
+          "text": "Add or remove a setup command"
+        },
+        {
+          "anchor": "update-the-name-description-or-docker-image",
+          "line_start": 165,
+          "text": "Update the name, description, or Docker image"
+        },
+        {
+          "anchor": "set-or-replace-the-default-runner",
+          "line_start": 170,
+          "text": "Set or replace the default runner"
+        },
+        {
+          "anchor": "delete-an-environment",
+          "line_start": 178,
+          "text": "Delete an environment"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 188,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/environments/configuring-environments.mdx",
+      "role": "docs-prose",
+      "route": "/factories/environments/configuring-environments/",
+      "source_sha256": "7efda27d5da3d6e195a283ea1ee239e87040b44023c481a3aae004a948a9f7d9",
+      "title": "Configuring cloud agent environments"
+    },
+    "src/content/docs/factories/environments/troubleshooting-environments.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 250,
+          "heading": "",
+          "line_end": 9,
+          "line_start": 6
+        },
+        {
+          "anchor": "setup-commands-fail-on-a-fresh-container",
+          "character_count": 590,
+          "heading": "Setup commands fail on a fresh container",
+          "line_end": 17,
+          "line_start": 10
+        },
+        {
+          "anchor": "setup-command-n-timed-out",
+          "character_count": 769,
+          "heading": "\"Setup command #N timed out\"",
+          "line_end": 25,
+          "line_start": 18
+        },
+        {
+          "anchor": "permission-denied-or-eacces",
+          "character_count": 603,
+          "heading": "`Permission denied` or `EACCES`",
+          "line_end": 33,
+          "line_start": 26
+        },
+        {
+          "anchor": "externalauthenticationrequired",
+          "character_count": 653,
+          "heading": "`external_authentication_required`",
+          "line_end": 41,
+          "line_start": 34
+        },
+        {
+          "anchor": "vm-failed-before-the-agent-could-run",
+          "character_count": 667,
+          "heading": "\"VM failed before the agent could run\"",
+          "line_end": 49,
+          "line_start": 42
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 406,
+          "heading": "Related pages",
+          "line_end": 54,
+          "line_start": 50
+        }
+      ],
+      "character_count": 4143,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 6,
+          "text": ""
+        },
+        {
+          "anchor": "setup-commands-fail-on-a-fresh-container",
+          "line_start": 10,
+          "text": "Setup commands fail on a fresh container"
+        },
+        {
+          "anchor": "setup-command-n-timed-out",
+          "line_start": 18,
+          "text": "\"Setup command #N timed out\""
+        },
+        {
+          "anchor": "permission-denied-or-eacces",
+          "line_start": 26,
+          "text": "`Permission denied` or `EACCES`"
+        },
+        {
+          "anchor": "externalauthenticationrequired",
+          "line_start": 34,
+          "text": "`external_authentication_required`"
+        },
+        {
+          "anchor": "vm-failed-before-the-agent-could-run",
+          "line_start": 42,
+          "text": "\"VM failed before the agent could run\""
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 50,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/environments/troubleshooting-environments.mdx",
+      "role": "docs-prose",
+      "route": "/factories/environments/troubleshooting-environments/",
+      "source_sha256": "e6af10e9e9e50dfcd54d31cb9e1d85d2908a24b822d284158556fc81c3b1fb9e",
+      "title": "Troubleshooting cloud agent environments"
+    },
+    "src/content/docs/factories/factory-agents.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 519,
+          "heading": "",
+          "line_end": 15,
+          "line_start": 9
+        },
+        {
+          "anchor": "the-default-workers",
+          "character_count": 920,
+          "heading": "The default workers",
+          "line_end": 27,
+          "line_start": 16
+        },
+        {
+          "anchor": "foreman",
+          "character_count": 1013,
+          "heading": "Foreman",
+          "line_end": 37,
+          "line_start": 28
+        },
+        {
+          "anchor": "foreman-name",
+          "character_count": 497,
+          "heading": "Foreman name",
+          "line_end": 43,
+          "line_start": 38
+        },
+        {
+          "anchor": "triage",
+          "character_count": 496,
+          "heading": "Triage",
+          "line_end": 55,
+          "line_start": 48
+        },
+        {
+          "anchor": "planning",
+          "character_count": 332,
+          "heading": "Planning",
+          "line_end": 61,
+          "line_start": 56
+        },
+        {
+          "anchor": "implementation",
+          "character_count": 319,
+          "heading": "Implementation",
+          "line_end": 65,
+          "line_start": 62
+        },
+        {
+          "anchor": "review",
+          "character_count": 346,
+          "heading": "Review",
+          "line_end": 69,
+          "line_start": 66
+        },
+        {
+          "anchor": "built-in-skills",
+          "character_count": 314,
+          "heading": "Built-in skills",
+          "line_end": 75,
+          "line_start": 70
+        },
+        {
+          "anchor": "configuring-and-extending-workers",
+          "character_count": 963,
+          "heading": "Configuring and extending workers",
+          "line_end": 92,
+          "line_start": 76
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 337,
+          "heading": "Related pages",
+          "line_end": 99,
+          "line_start": 93
+        }
+      ],
+      "character_count": 6461,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 9,
+          "text": ""
+        },
+        {
+          "anchor": "the-default-workers",
+          "line_start": 16,
+          "text": "The default workers"
+        },
+        {
+          "anchor": "foreman",
+          "line_start": 28,
+          "text": "Foreman"
+        },
+        {
+          "anchor": "foreman-name",
+          "line_start": 38,
+          "text": "Foreman name"
+        },
+        {
+          "anchor": "stage-responsibilities",
+          "line_start": 44,
+          "text": "Stage responsibilities"
+        },
+        {
+          "anchor": "triage",
+          "line_start": 48,
+          "text": "Triage"
+        },
+        {
+          "anchor": "planning",
+          "line_start": 56,
+          "text": "Planning"
+        },
+        {
+          "anchor": "implementation",
+          "line_start": 62,
+          "text": "Implementation"
+        },
+        {
+          "anchor": "review",
+          "line_start": 66,
+          "text": "Review"
+        },
+        {
+          "anchor": "built-in-skills",
+          "line_start": 70,
+          "text": "Built-in skills"
+        },
+        {
+          "anchor": "configuring-and-extending-workers",
+          "line_start": 76,
+          "text": "Configuring and extending workers"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 93,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/factory-agents.mdx",
+      "role": "docs-prose",
+      "route": "/factories/factory-agents/",
+      "source_sha256": "705d2408e4dca2a7772d64264fa4d5a1e73e15f8a2553c74391f22c3fd540f03",
+      "title": "Factory Workers"
+    },
+    "src/content/docs/factories/factory-agents/configuration.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 475,
+          "heading": "",
+          "line_end": 12,
+          "line_start": 7
+        },
+        {
+          "anchor": "prerequisites",
+          "character_count": 378,
+          "heading": "Prerequisites",
+          "line_end": 19,
+          "line_start": 13
+        },
+        {
+          "anchor": "choose-what-to-change",
+          "character_count": 962,
+          "heading": "Choose what to change",
+          "line_end": 36,
+          "line_start": 20
+        },
+        {
+          "anchor": "edit-worker-settings-and-instructions",
+          "character_count": 859,
+          "heading": "Edit worker settings and instructions",
+          "line_end": 52,
+          "line_start": 37
+        },
+        {
+          "anchor": "choose-models-and-harnesses-per-worker",
+          "character_count": 1601,
+          "heading": "Choose models and harnesses per worker",
+          "line_end": 72,
+          "line_start": 53
+        },
+        {
+          "anchor": "reviewing-inference-for-provider-zdr",
+          "character_count": 979,
+          "heading": "Reviewing inference for provider ZDR",
+          "line_end": 82,
+          "line_start": 73
+        },
+        {
+          "anchor": "factory-definition-hosted-by-warp",
+          "character_count": 603,
+          "heading": "Factory definition hosted by Warp",
+          "line_end": 92,
+          "line_start": 83
+        },
+        {
+          "anchor": "factory-definition-hosted-by-github",
+          "character_count": 746,
+          "heading": "Factory definition hosted by GitHub",
+          "line_end": 100,
+          "line_start": 93
+        },
+        {
+          "anchor": "checking-new-runs",
+          "character_count": 727,
+          "heading": "Checking new runs",
+          "line_end": 110,
+          "line_start": 101
+        },
+        {
+          "anchor": "configuring-a-third-party-harness",
+          "character_count": 1597,
+          "heading": "Configuring a third-party harness",
+          "line_end": 131,
+          "line_start": 111
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 298,
+          "heading": "Related pages",
+          "line_end": 137,
+          "line_start": 132
+        }
+      ],
+      "character_count": 9426,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 7,
+          "text": ""
+        },
+        {
+          "anchor": "prerequisites",
+          "line_start": 13,
+          "text": "Prerequisites"
+        },
+        {
+          "anchor": "choose-what-to-change",
+          "line_start": 20,
+          "text": "Choose what to change"
+        },
+        {
+          "anchor": "edit-worker-settings-and-instructions",
+          "line_start": 37,
+          "text": "Edit worker settings and instructions"
+        },
+        {
+          "anchor": "choose-models-and-harnesses-per-worker",
+          "line_start": 53,
+          "text": "Choose models and harnesses per worker"
+        },
+        {
+          "anchor": "reviewing-inference-for-provider-zdr",
+          "line_start": 73,
+          "text": "Reviewing inference for provider ZDR"
+        },
+        {
+          "anchor": "factory-definition-hosted-by-warp",
+          "line_start": 83,
+          "text": "Factory definition hosted by Warp"
+        },
+        {
+          "anchor": "factory-definition-hosted-by-github",
+          "line_start": 93,
+          "text": "Factory definition hosted by GitHub"
+        },
+        {
+          "anchor": "checking-new-runs",
+          "line_start": 101,
+          "text": "Checking new runs"
+        },
+        {
+          "anchor": "configuring-a-third-party-harness",
+          "line_start": 111,
+          "text": "Configuring a third-party harness"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 132,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+      "role": "docs-prose",
+      "route": "/factories/factory-agents/configuration/",
+      "source_sha256": "1b94928b448d464e41285633fb7dd5db669d64bc8ab9b0255c84d7b1b62ef854",
+      "title": "Configuring factory workers"
+    },
+    "src/content/docs/factories/factory-agents/creating-custom-agents.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 230,
+          "heading": "",
+          "line_end": 10,
+          "line_start": 7
+        },
+        {
+          "anchor": "prerequisites",
+          "character_count": 287,
+          "heading": "Prerequisites",
+          "line_end": 17,
+          "line_start": 11
+        },
+        {
+          "anchor": "create-a-worker-in-the-web-app",
+          "character_count": 927,
+          "heading": "Create a worker in the web app",
+          "line_end": 34,
+          "line_start": 18
+        },
+        {
+          "anchor": "define-a-worker-in-code",
+          "character_count": 483,
+          "heading": "Define a worker in code",
+          "line_end": 38,
+          "line_start": 35
+        },
+        {
+          "anchor": "add-skills",
+          "character_count": 326,
+          "heading": "Add skills",
+          "line_end": 49,
+          "line_start": 39
+        },
+        {
+          "anchor": "assign-the-worker-to-a-blueprint-stage",
+          "character_count": 825,
+          "heading": "Assign the worker to a blueprint stage",
+          "line_end": 61,
+          "line_start": 50
+        },
+        {
+          "anchor": "dispatch-a-configured-worker",
+          "character_count": 993,
+          "heading": "Dispatch a configured worker",
+          "line_end": 75,
+          "line_start": 62
+        },
+        {
+          "anchor": "change-settings-for-one-dispatch",
+          "character_count": 1919,
+          "heading": "Change settings for one dispatch",
+          "line_end": 100,
+          "line_start": 76
+        },
+        {
+          "anchor": "select-a-runner-for-a-task",
+          "character_count": 1666,
+          "heading": "Select a runner for a task",
+          "line_end": 140,
+          "line_start": 101
+        },
+        {
+          "anchor": "select-a-setup-profile-for-each-task",
+          "character_count": 3659,
+          "heading": "Select a setup profile for each task",
+          "line_end": 210,
+          "line_start": 141
+        },
+        {
+          "anchor": "metadata-limits-and-environment-variables",
+          "character_count": 988,
+          "heading": "Metadata limits and environment variables",
+          "line_end": 220,
+          "line_start": 211
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 401,
+          "heading": "Related pages",
+          "line_end": 227,
+          "line_start": 221
+        }
+      ],
+      "character_count": 12882,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 7,
+          "text": ""
+        },
+        {
+          "anchor": "prerequisites",
+          "line_start": 11,
+          "text": "Prerequisites"
+        },
+        {
+          "anchor": "create-a-worker-in-the-web-app",
+          "line_start": 18,
+          "text": "Create a worker in the web app"
+        },
+        {
+          "anchor": "define-a-worker-in-code",
+          "line_start": 35,
+          "text": "Define a worker in code"
+        },
+        {
+          "anchor": "add-skills",
+          "line_start": 39,
+          "text": "Add skills"
+        },
+        {
+          "anchor": "assign-the-worker-to-a-blueprint-stage",
+          "line_start": 50,
+          "text": "Assign the worker to a blueprint stage"
+        },
+        {
+          "anchor": "dispatch-a-configured-worker",
+          "line_start": 62,
+          "text": "Dispatch a configured worker"
+        },
+        {
+          "anchor": "change-settings-for-one-dispatch",
+          "line_start": 76,
+          "text": "Change settings for one dispatch"
+        },
+        {
+          "anchor": "select-a-runner-for-a-task",
+          "line_start": 101,
+          "text": "Select a runner for a task"
+        },
+        {
+          "anchor": "select-a-setup-profile-for-each-task",
+          "line_start": 141,
+          "text": "Select a setup profile for each task"
+        },
+        {
+          "anchor": "metadata-limits-and-environment-variables",
+          "line_start": 211,
+          "text": "Metadata limits and environment variables"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 221,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+      "role": "docs-prose",
+      "route": "/factories/factory-agents/creating-custom-agents/",
+      "source_sha256": "9f6b02e3763f77e96997d29cf53ef35faf4d552e3644fb4d6ba7f23c398d8cbb",
+      "title": "Creating custom workers"
+    },
+    "src/content/docs/factories/factory-api.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 252,
+          "heading": "",
+          "line_end": 12,
+          "line_start": 9
+        },
+        {
+          "anchor": "authentication",
+          "character_count": 536,
+          "heading": "Authentication",
+          "line_end": 18,
+          "line_start": 13
+        },
+        {
+          "anchor": "core-endpoints",
+          "character_count": 993,
+          "heading": "Core endpoints",
+          "line_end": 31,
+          "line_start": 19
+        },
+        {
+          "anchor": "choosing-how-work-reaches-a-factory",
+          "character_count": 895,
+          "heading": "Choosing how work reaches a factory",
+          "line_end": 42,
+          "line_start": 32
+        },
+        {
+          "anchor": "choosing-an-endpoint-family",
+          "character_count": 990,
+          "heading": "Choosing an endpoint family",
+          "line_end": 56,
+          "line_start": 43
+        },
+        {
+          "anchor": "search-factories-by-name",
+          "character_count": 152,
+          "heading": "Search factories by name",
+          "line_end": 66,
+          "line_start": 59
+        },
+        {
+          "anchor": "find-a-factory-by-name-or-alias-no-uids-needed-up-front",
+          "character_count": 136,
+          "heading": "Find a factory by name or alias \u2014 no UIDs needed up front",
+          "line_end": 70,
+          "line_start": 67
+        },
+        {
+          "anchor": "iteration-fetches-additional-pages-automatically",
+          "character_count": 237,
+          "heading": "Iteration fetches additional pages automatically",
+          "line_end": 82,
+          "line_start": 71
+        },
+        {
+          "anchor": "get-a-factory-when-the-uid-is-already-known",
+          "character_count": 192,
+          "heading": "Get a factory when the UID is already known",
+          "line_end": 93,
+          "line_start": 83
+        },
+        {
+          "anchor": "dispatch-a-run-to-a-factory",
+          "character_count": 956,
+          "heading": "Dispatch a run to a factory",
+          "line_end": 121,
+          "line_start": 94
+        },
+        {
+          "anchor": "permissions-and-attribution",
+          "character_count": 1147,
+          "heading": "Permissions and attribution",
+          "line_end": 134,
+          "line_start": 122
+        },
+        {
+          "anchor": "continue-and-monitor-the-run",
+          "character_count": 474,
+          "heading": "Continue and monitor the run",
+          "line_end": 154,
+          "line_start": 135
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 830,
+          "heading": "Related pages",
+          "line_end": 161,
+          "line_start": 155
+        }
+      ],
+      "character_count": 8034,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 9,
+          "text": ""
+        },
+        {
+          "anchor": "authentication",
+          "line_start": 13,
+          "text": "Authentication"
+        },
+        {
+          "anchor": "core-endpoints",
+          "line_start": 19,
+          "text": "Core endpoints"
+        },
+        {
+          "anchor": "choosing-how-work-reaches-a-factory",
+          "line_start": 32,
+          "text": "Choosing how work reaches a factory"
+        },
+        {
+          "anchor": "choosing-an-endpoint-family",
+          "line_start": 43,
+          "text": "Choosing an endpoint family"
+        },
+        {
+          "anchor": "discover-a-factory",
+          "line_start": 57,
+          "text": "Discover a factory"
+        },
+        {
+          "anchor": "search-factories-by-name",
+          "line_start": 59,
+          "text": "Search factories by name"
+        },
+        {
+          "anchor": "find-a-factory-by-name-or-alias-no-uids-needed-up-front",
+          "line_start": 67,
+          "text": "Find a factory by name or alias \u2014 no UIDs needed up front"
+        },
+        {
+          "anchor": "iteration-fetches-additional-pages-automatically",
+          "line_start": 71,
+          "text": "Iteration fetches additional pages automatically"
+        },
+        {
+          "anchor": "get-a-factory-when-the-uid-is-already-known",
+          "line_start": 83,
+          "text": "Get a factory when the UID is already known"
+        },
+        {
+          "anchor": "dispatch-a-run-to-a-factory",
+          "line_start": 94,
+          "text": "Dispatch a run to a factory"
+        },
+        {
+          "anchor": "permissions-and-attribution",
+          "line_start": 122,
+          "text": "Permissions and attribution"
+        },
+        {
+          "anchor": "continue-and-monitor-the-run",
+          "line_start": 135,
+          "text": "Continue and monitor the run"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 155,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/factory-api.mdx",
+      "role": "docs-prose",
+      "route": "/factories/factory-api/",
+      "source_sha256": "8057c1080d32562350effa1f8c73d300e478fcc97aed119ed609bc04952a3427",
+      "title": "Factory endpoints"
+    },
+    "src/content/docs/factories/factory-as-code.mdx": {
+      "candidate_sections": [
+        {
+          "anchor": "",
+          "character_count": 1071,
+          "heading": "",
+          "line_end": 16,
+          "line_start": 9
+        },
+        {
+          "anchor": "where-the-definition-lives",
+          "character_count": 1377,
+          "heading": "Where the definition lives",
+          "line_end": 29,
+          "line_start": 17
+        },
+        {
+          "anchor": "directory-structure",
+          "character_count": 1403,
+          "heading": "Directory structure",
+          "line_end": 78,
+          "line_start": 30
+        },
+        {
+          "anchor": "worker-and-agent-field-names",
+          "character_count": 927,
+          "heading": "Worker and agent field names",
+          "line_end": 99,
+          "line_start": 79
+        },
+        {
+          "anchor": "validate-a-definition",
+          "character_count": 423,
+          "heading": "Validate a definition",
+          "line_end": 103,
+          "line_start": 100
+        },
+        {
+          "anchor": "pull-request-checks",
+          "character_count": 294,
+          "heading": "Pull request checks",
+          "line_end": 107,
+          "line_start": 104
+        },
+        {
+          "anchor": "validate-locally-or-in-ci",
+          "character_count": 1651,
+          "heading": "Validate locally or in CI",
+          "line_end": 123,
+          "line_start": 108
+        },
+        {
+          "anchor": "validate-with-a-coding-agent",
+          "character_count": 574,
+          "heading": "Validate with a coding agent",
+          "line_end": 129,
+          "line_start": 124
+        },
+        {
+          "anchor": "json-schema",
+          "character_count": 1417,
+          "heading": "JSON Schema",
+          "line_end": 155,
+          "line_start": 130
+        },
+        {
+          "anchor": "yaml-language-server-schemahttpsappwarpdevapiv1factory-filesschemasv1alpha1factoryschemajson",
+          "character_count": 463,
+          "heading": "yaml-language-server: $schema=https://app.warp.dev/api/v1/factory-files/schemas/v1alpha1/factory.schema.json",
+          "line_end": 164,
+          "line_start": 156
+        },
+        {
+          "anchor": "factoryyaml",
+          "character_count": 927,
+          "heading": "`factory.yaml`",
+          "line_end": 185,
+          "line_start": 165
+        },
+        {
+          "anchor": "blueprint",
+          "character_count": 3996,
+          "heading": "`blueprint`",
+          "line_end": 244,
+          "line_start": 186
+        },
+        {
+          "anchor": "alias",
+          "character_count": 926,
+          "heading": "`alias`",
+          "line_end": 264,
+          "line_start": 245
+        },
+        {
+          "anchor": "credentialstrategy",
+          "character_count": 313,
+          "heading": "`credentialStrategy`",
+          "line_end": 269,
+          "line_start": 265
+        },
+        {
+          "anchor": "github",
+          "character_count": 739,
+          "heading": "`github`",
+          "line_end": 312,
+          "line_start": 301
+        },
+        {
+          "anchor": "githubmcpenabled",
+          "character_count": 481,
+          "heading": "`github.mcpEnabled`",
+          "line_end": 324,
+          "line_start": 313
+        },
+        {
+          "anchor": "codeforges",
+          "character_count": 271,
+          "heading": "`codeForges`",
+          "line_end": 329,
+          "line_start": 325
+        },
+        {
+          "anchor": "repositories",
+          "character_count": 476,
+          "heading": "`repositories`",
+          "line_end": 347,
+          "line_start": 330
+        },
+        {
+          "anchor": "benchmarkreposubstitutions",
+          "character_count": 305,
+          "heading": "`benchmarkRepoSubstitutions`",
+          "line_end": 352,
+          "line_start": 348
+        },
+        {
+          "anchor": "secrets",
+          "character_count": 146,
+          "heading": "`secrets`",
+          "line_end": 357,
+          "line_start": 353
+        },
+        {
+          "anchor": "networkpolicy",
+          "character_count": 1611,
+          "heading": "`networkPolicy`",
+          "line_end": 394,
+          "line_start": 358
+        },
+        {
+          "anchor": "factory-and-worker-scope",
+          "character_count": 582,
+          "heading": "Factory and worker scope",
+          "line_end": 412,
+          "line_start": 395
+        },
+        {
+          "anchor": "always-allowed-platform-services",
+          "character_count": 1773,
+          "heading": "Always-allowed platform services",
+          "line_end": 429,
+          "line_start": 413
+        },
+        {
+          "anchor": "built-in-policies-and-versions",
+          "character_count": 1229,
+          "heading": "Built-in policies and versions",
+          "line_end": 468,
+          "line_start": 440
+        },
+        {
+          "anchor": "kubernetes-support",
+          "character_count": 158,
+          "heading": "Kubernetes support",
+          "line_end": 472,
+          "line_start": 469
+        },
+        {
+          "anchor": "mcpservers",
+          "character_count": 698,
+          "heading": "`mcpServers`",
+          "line_end": 489,
+          "line_start": 473
+        },
+        {
+          "anchor": "cloudproviders",
+          "character_count": 687,
+          "heading": "`cloudProviders`",
+          "line_end": 508,
+          "line_start": 490
+        },
+        {
+          "anchor": "integrations",
+          "character_count": 994,
+          "heading": "`integrations`",
+          "line_end": 532,
+          "line_start": 509
+        },
+        {
+          "anchor": "compatibility-fields",
+          "character_count": 444,
+          "heading": "Compatibility fields",
+          "line_end": 539,
+          "line_start": 533
+        },
+        {
+          "anchor": "scorerdefaults",
+          "character_count": 509,
+          "heading": "`scorerDefaults`",
+          "line_end": 551,
+          "line_start": 540
+        },
+        {
+          "anchor": "selfimprovement",
+          "character_count": 801,
+          "heading": "`selfImprovement`",
+          "line_end": 564,
+          "line_start": 552
+        },
+        {
+          "anchor": "workerdefaults",
+          "character_count": 1476,
+          "heading": "`workerDefaults`",
+          "line_end": 587,
+          "line_start": 565
+        },
+        {
+          "anchor": "workerdefaultsmodel",
+          "character_count": 402,
+          "heading": "`workerDefaults.model`",
+          "line_end": 606,
+          "line_start": 588
+        },
+        {
+          "anchor": "custom-inference-endpoints-and-byok",
+          "character_count": 2323,
+          "heading": "Custom inference endpoints and BYOK",
+          "line_end": 639,
+          "line_start": 607
+        },
+        {
+          "anchor": "workerdefaultsharness",
+          "character_count": 1665,
+          "heading": "`workerDefaults.harness`",
+          "line_end": 669,
+          "line_start": 640
+        },
+        {
+          "anchor": "workerdefaultsworkerhost",
+          "character_count": 587,
+          "heading": "`workerDefaults.workerHost`",
+          "line_end": 676,
+          "line_start": 670
+        },
+        {
+          "anchor": "workerdefaultscomputerusemodel",
+          "character_count": 2773,
+          "heading": "`workerDefaults.computerUseModel`",
+          "line_end": 711,
+          "line_start": 677
+        },
+        {
+          "anchor": "workersnameworkermd",
+          "character_count": 2327,
+          "heading": "`workers/<name>/worker.md`",
+          "line_end": 745,
+          "line_start": 712
+        },
+        {
+          "anchor": "workerrole",
+          "character_count": 346,
+          "heading": "`workerRole`",
+          "line_end": 750,
+          "line_start": 746
+        },
+        {
+          "anchor": "spawnableby",
+          "character_count": 1679,
+          "heading": "`spawnableBy`",
+          "line_end": 774,
+          "line_start": 751
+        },
+        {
+          "anchor": "agentsnameagentmd",
+          "character_count": 435,
+          "heading": "`agents/<name>/agent.md`",
+          "line_end": 778,
+          "line_start": 775
+        },
+        {
+          "anchor": "automationsnameautomationmd",
+          "character_count": 1511,
+          "heading": "`automations/<name>/automation.md`",
+          "line_end": 806,
+          "line_start": 779
+        },
+        {
+          "anchor": "triggers",
+          "character_count": 859,
+          "heading": "`triggers`",
+          "line_end": 815,
+          "line_start": 807
+        },
+        {
+          "anchor": "triggersfilter",
+          "character_count": 1378,
+          "heading": "`triggers[].filter`",
+          "line_end": 834,
+          "line_start": 816
+        },
+        {
+          "anchor": "triggersschedule",
+          "character_count": 805,
+          "heading": "`triggers[].schedule`",
+          "line_end": 850,
+          "line_start": 835
+        },
+        {
+          "anchor": "runnersnameyaml",
+          "character_count": 1920,
+          "heading": "`runners/<name>.yaml`",
+          "line_end": 885,
+          "line_start": 858
+        },
+        {
+          "anchor": "capabilities",
+          "character_count": 994,
+          "heading": "`capabilities`",
+          "line_end": 912,
+          "line_start": 886
+        },
+        {
+          "anchor": "instanceshape",
+          "character_count": 373,
+          "heading": "`instanceShape`",
+          "line_end": 922,
+          "line_start": 913
+        },
+        {
+          "anchor": "platform",
+          "character_count": 1037,
+          "heading": "`platform`",
+          "line_end": 937,
+          "line_start": 923
+        },
+        {
+          "anchor": "routersnameyaml",
+          "character_count": 1560,
+          "heading": "`routers/<name>.yaml`",
+          "line_end": 969,
+          "line_start": 938
+        },
+        {
+          "anchor": "benchmarkssuite-slugsuiteyaml",
+          "character_count": 1755,
+          "heading": "`benchmarks/<suite-slug>/suite.yaml`",
+          "line_end": 999,
+          "line_start": 970
+        },
+        {
+          "anchor": "correctnessscorer",
+          "character_count": 372,
+          "heading": "`correctnessScorer`",
+          "line_end": 1009,
+          "line_start": 1000
+        },
+        {
+          "anchor": "configurations",
+          "character_count": 1071,
+          "heading": "`configurations`",
+          "line_end": 1025,
+          "line_start": 1010
+        },
+        {
+          "anchor": "deprecated-metadata",
+          "character_count": 142,
+          "heading": "Deprecated metadata",
+          "line_end": 1029,
+          "line_start": 1026
+        },
+        {
+          "anchor": "tasks",
+          "character_count": 214,
+          "heading": "`tasks`",
+          "line_end": 1034,
+          "line_start": 1030
+        },
+        {
+          "anchor": "benchmarkssuite-slugtaskstask-slugyaml",
+          "character_count": 1153,
+          "heading": "`benchmarks/<suite-slug>/tasks/<task-slug>.yaml`",
+          "line_end": 1055,
+          "line_start": 1035
+        },
+        {
+          "anchor": "startingreporefs",
+          "character_count": 464,
+          "heading": "`startingRepoRefs`",
+          "line_end": 1060,
+          "line_start": 1056
+        },
+        {
+          "anchor": "scorersnamescorermd",
+          "character_count": 2437,
+          "heading": "`scorers/<name>/scorer.md`",
+          "line_end": 1099,
+          "line_start": 1061
+        },
+        {
+          "anchor": "workers",
+          "character_count": 539,
+          "heading": "`workers`",
+          "line_end": 1111,
+          "line_start": 1100
+        },
+        {
+          "anchor": "labels",
+          "character_count": 233,
+          "heading": "`labels`",
+          "line_end": 1121,
+          "line_start": 1117
+        },
+        {
+          "anchor": "self-improvementagentmd",
+          "character_count": 1919,
+          "heading": "`self-improvement/agent.md`",
+          "line_end": 1148,
+          "line_start": 1122
+        },
+        {
+          "anchor": "self-improvement-skills",
+          "character_count": 374,
+          "heading": "Self-improvement skills",
+          "line_end": 1152,
+          "line_start": 1149
+        },
+        {
+          "anchor": "webhooksnameyaml",
+          "character_count": 1111,
+          "heading": "`webhooks/<name>.yaml`",
+          "line_end": 1170,
+          "line_start": 1153
+        },
+        {
+          "anchor": "authmode",
+          "character_count": 286,
+          "heading": "`authMode`",
+          "line_end": 1175,
+          "line_start": 1171
+        },
+        {
+          "anchor": "signaturescheme",
+          "character_count": 220,
+          "heading": "`signatureScheme`",
+          "line_end": 1180,
+          "line_start": 1176
+        },
+        {
+          "anchor": "secretname",
+          "character_count": 230,
+          "heading": "`secretName`",
+          "line_end": 1185,
+          "line_start": 1181
+        },
+        {
+          "anchor": "deliveryidheader",
+          "character_count": 440,
+          "heading": "`deliveryIdHeader`",
+          "line_end": 1192,
+          "line_start": 1186
+        },
+        {
+          "anchor": "skills",
+          "character_count": 678,
+          "heading": "Skills",
+          "line_end": 1197,
+          "line_start": 1193
+        },
+        {
+          "anchor": "skill-reference-files",
+          "character_count": 1025,
+          "heading": "Skill reference files",
+          "line_end": 1209,
+          "line_start": 1198
+        },
+        {
+          "anchor": "shared-skills-in-the-same-repository",
+          "character_count": 577,
+          "heading": "Shared skills in the same repository",
+          "line_end": 1221,
+          "line_start": 1210
+        },
+        {
+          "anchor": "skills-in-an-external-repository",
+          "character_count": 1034,
+          "heading": "Skills in an external repository",
+          "line_end": 1239,
+          "line_start": 1222
+        },
+        {
+          "anchor": "pin-skills-to-a-commit",
+          "character_count": 1023,
+          "heading": "Pin skills to a commit",
+          "line_end": 1265,
+          "line_start": 1240
+        },
+        {
+          "anchor": "example-factory-definition",
+          "character_count": 2152,
+          "heading": "Example factory definition",
+          "line_end": 1342,
+          "line_start": 1266
+        },
+        {
+          "anchor": "routing-to-a-self-hosted-worker",
+          "character_count": 559,
+          "heading": "Routing to a self-hosted worker",
+          "line_end": 1355,
+          "line_start": 1343
+        },
+        {
+          "anchor": "related-pages",
+          "character_count": 722,
+          "heading": "Related pages",
+          "line_end": 1362,
+          "line_start": 1356
+        }
+      ],
+      "character_count": 76502,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 9,
+          "text": ""
+        },
+        {
+          "anchor": "where-the-definition-lives",
+          "line_start": 17,
+          "text": "Where the definition lives"
+        },
+        {
+          "anchor": "directory-structure",
+          "line_start": 30,
+          "text": "Directory structure"
+        },
+        {
+          "anchor": "worker-and-agent-field-names",
+          "line_start": 79,
+          "text": "Worker and agent field names"
+        },
+        {
+          "anchor": "validate-a-definition",
+          "line_start": 100,
+          "text": "Validate a definition"
+        },
+        {
+          "anchor": "pull-request-checks",
+          "line_start": 104,
+          "text": "Pull request checks"
+        },
+        {
+          "anchor": "validate-locally-or-in-ci",
+          "line_start": 108,
+          "text": "Validate locally or in CI"
+        },
+        {
+          "anchor": "validate-with-a-coding-agent",
+          "line_start": 124,
+          "text": "Validate with a coding agent"
+        },
+        {
+          "anchor": "json-schema",
+          "line_start": 130,
+          "text": "JSON Schema"
+        },
+        {
+          "anchor": "yaml-language-server-schemahttpsappwarpdevapiv1factory-filesschemasv1alpha1factoryschemajson",
+          "line_start": 156,
+          "text": "yaml-language-server: $schema=https://app.warp.dev/api/v1/factory-files/schemas/v1alpha1/factory.schema.json"
+        },
+        {
+          "anchor": "factoryyaml",
+          "line_start": 165,
+          "text": "`factory.yaml`"
+        },
+        {
+          "anchor": "blueprint",
+          "line_start": 186,
+          "text": "`blueprint`"
+        },
+        {
+          "anchor": "alias",
+          "line_start": 245,
+          "text": "`alias`"
+        },
+        {
+          "anchor": "credentialstrategy",
+          "line_start": 265,
+          "text": "`credentialStrategy`"
+        },
+        {
+          "anchor": "restrictfollowupstostarter",
+          "line_start": 270,
+          "text": "`restrictFollowupsToStarter`"
+        },
+        {
+          "anchor": "allowserviceaccountfollowups",
+          "line_start": 286,
+          "text": "`allowServiceAccountFollowups`"
+        },
+        {
+          "anchor": "automations",
+          "line_start": 291,
+          "text": "`automations`"
+        },
+        {
+          "anchor": "github",
+          "line_start": 301,
+          "text": "`github`"
+        },
+        {
+          "anchor": "githubmcpenabled",
+          "line_start": 313,
+          "text": "`github.mcpEnabled`"
+        },
+        {
+          "anchor": "codeforges",
+          "line_start": 325,
+          "text": "`codeForges`"
+        },
+        {
+          "anchor": "repositories",
+          "line_start": 330,
+          "text": "`repositories`"
+        },
+        {
+          "anchor": "benchmarkreposubstitutions",
+          "line_start": 348,
+          "text": "`benchmarkRepoSubstitutions`"
+        },
+        {
+          "anchor": "secrets",
+          "line_start": 353,
+          "text": "`secrets`"
+        },
+        {
+          "anchor": "networkpolicy",
+          "line_start": 358,
+          "text": "`networkPolicy`"
+        },
+        {
+          "anchor": "factory-and-worker-scope",
+          "line_start": 395,
+          "text": "Factory and worker scope"
+        },
+        {
+          "anchor": "always-allowed-platform-services",
+          "line_start": 413,
+          "text": "Always-allowed platform services"
+        },
+        {
+          "anchor": "denying-all-outbound-access",
+          "line_start": 430,
+          "text": "Denying all outbound access"
+        },
+        {
+          "anchor": "built-in-policies-and-versions",
+          "line_start": 440,
+          "text": "Built-in policies and versions"
+        },
+        {
+          "anchor": "kubernetes-support",
+          "line_start": 469,
+          "text": "Kubernetes support"
+        },
+        {
+          "anchor": "mcpservers",
+          "line_start": 473,
+          "text": "`mcpServers`"
+        },
+        {
+          "anchor": "cloudproviders",
+          "line_start": 490,
+          "text": "`cloudProviders`"
+        },
+        {
+          "anchor": "integrations",
+          "line_start": 509,
+          "text": "`integrations`"
+        },
+        {
+          "anchor": "compatibility-fields",
+          "line_start": 533,
+          "text": "Compatibility fields"
+        },
+        {
+          "anchor": "scorerdefaults",
+          "line_start": 540,
+          "text": "`scorerDefaults`"
+        },
+        {
+          "anchor": "selfimprovement",
+          "line_start": 552,
+          "text": "`selfImprovement`"
+        },
+        {
+          "anchor": "workerdefaults",
+          "line_start": 565,
+          "text": "`workerDefaults`"
+        },
+        {
+          "anchor": "workerdefaultsmodel",
+          "line_start": 588,
+          "text": "`workerDefaults.model`"
+        },
+        {
+          "anchor": "custom-inference-endpoints-and-byok",
+          "line_start": 607,
+          "text": "Custom inference endpoints and BYOK"
+        },
+        {
+          "anchor": "workerdefaultsharness",
+          "line_start": 640,
+          "text": "`workerDefaults.harness`"
+        },
+        {
+          "anchor": "workerdefaultsworkerhost",
+          "line_start": 670,
+          "text": "`workerDefaults.workerHost`"
+        },
+        {
+          "anchor": "workerdefaultscomputerusemodel",
+          "line_start": 677,
+          "text": "`workerDefaults.computerUseModel`"
+        },
+        {
+          "anchor": "workersnameworkermd",
+          "line_start": 712,
+          "text": "`workers/<name>/worker.md`"
+        },
+        {
+          "anchor": "workerrole",
+          "line_start": 746,
+          "text": "`workerRole`"
+        },
+        {
+          "anchor": "spawnableby",
+          "line_start": 751,
+          "text": "`spawnableBy`"
+        },
+        {
+          "anchor": "agentsnameagentmd",
+          "line_start": 775,
+          "text": "`agents/<name>/agent.md`"
+        },
+        {
+          "anchor": "automationsnameautomationmd",
+          "line_start": 779,
+          "text": "`automations/<name>/automation.md`"
+        },
+        {
+          "anchor": "triggers",
+          "line_start": 807,
+          "text": "`triggers`"
+        },
+        {
+          "anchor": "triggersfilter",
+          "line_start": 816,
+          "text": "`triggers[].filter`"
+        },
+        {
+          "anchor": "triggersschedule",
+          "line_start": 835,
+          "text": "`triggers[].schedule`"
+        },
+        {
+          "anchor": "execution-overrides",
+          "line_start": 851,
+          "text": "Execution overrides"
+        },
+        {
+          "anchor": "runnersnameyaml",
+          "line_start": 858,
+          "text": "`runners/<name>.yaml`"
+        },
+        {
+          "anchor": "capabilities",
+          "line_start": 886,
+          "text": "`capabilities`"
+        },
+        {
+          "anchor": "instanceshape",
+          "line_start": 913,
+          "text": "`instanceShape`"
+        },
+        {
+          "anchor": "platform",
+          "line_start": 923,
+          "text": "`platform`"
+        },
+        {
+          "anchor": "routersnameyaml",
+          "line_start": 938,
+          "text": "`routers/<name>.yaml`"
+        },
+        {
+          "anchor": "benchmarkssuite-slugsuiteyaml",
+          "line_start": 970,
+          "text": "`benchmarks/<suite-slug>/suite.yaml`"
+        },
+        {
+          "anchor": "correctnessscorer",
+          "line_start": 1000,
+          "text": "`correctnessScorer`"
+        },
+        {
+          "anchor": "configurations",
+          "line_start": 1010,
+          "text": "`configurations`"
+        },
+        {
+          "anchor": "deprecated-metadata",
+          "line_start": 1026,
+          "text": "Deprecated metadata"
+        },
+        {
+          "anchor": "tasks",
+          "line_start": 1030,
+          "text": "`tasks`"
+        },
+        {
+          "anchor": "benchmarkssuite-slugtaskstask-slugyaml",
+          "line_start": 1035,
+          "text": "`benchmarks/<suite-slug>/tasks/<task-slug>.yaml`"
+        },
+        {
+          "anchor": "startingreporefs",
+          "line_start": 1056,
+          "text": "`startingRepoRefs`"
+        },
+        {
+          "anchor": "scorersnamescorermd",
+          "line_start": 1061,
+          "text": "`scorers/<name>/scorer.md`"
+        },
+        {
+          "anchor": "workers",
+          "line_start": 1100,
+          "text": "`workers`"
+        },
+        {
+          "anchor": "scorer-execution-settings",
+          "line_start": 1112,
+          "text": "Scorer execution settings"
+        },
+        {
+          "anchor": "labels",
+          "line_start": 1117,
+          "text": "`labels`"
+        },
+        {
+          "anchor": "self-improvementagentmd",
+          "line_start": 1122,
+          "text": "`self-improvement/agent.md`"
+        },
+        {
+          "anchor": "self-improvement-skills",
+          "line_start": 1149,
+          "text": "Self-improvement skills"
+        },
+        {
+          "anchor": "webhooksnameyaml",
+          "line_start": 1153,
+          "text": "`webhooks/<name>.yaml`"
+        },
+        {
+          "anchor": "authmode",
+          "line_start": 1171,
+          "text": "`authMode`"
+        },
+        {
+          "anchor": "signaturescheme",
+          "line_start": 1176,
+          "text": "`signatureScheme`"
+        },
+        {
+          "anchor": "secretname",
+          "line_start": 1181,
+          "text": "`secretName`"
+        },
+        {
+          "anchor": "deliveryidheader",
+          "line_start": 1186,
+          "text": "`deliveryIdHeader`"
+        },
+        {
+          "anchor": "skills",
+          "line_start": 1193,
+          "text": "Skills"
+        },
+        {
+          "anchor": "skill-reference-files",
+          "line_start": 1198,
+          "text": "Skill reference files"
+        },
+        {
+          "anchor": "shared-skills-in-the-same-repository",
+          "line_start": 1210,
+          "text": "Shared skills in the same repository"
+        },
+        {
+          "anchor": "skills-in-an-external-repository",
+          "line_start": 1222,
+          "text": "Skills in an external repository"
+        },
+        {
+          "anchor": "pin-skills-to-a-commit",
+          "line_start": 1240,
+          "text": "Pin skills to a commit"
+        },
+        {
+          "anchor": "example-factory-definition",
+          "line_start": 1266,
+          "text": "Example factory definition"
+        },
+        {
+          "anchor": "routing-to-a-self-hosted-worker",
+          "line_start": 1343,
+          "text": "Routing to a self-hosted worker"
+        },
+        {
+          "anchor": "related-pages",
+          "line_start": 1356,
+          "text": "Related pages"
+        }
+      ],
+      "path": "src/content/docs/factories/factory-as-code.mdx",
+      "role": "docs-prose",
+      "route": "/factories/factory-as-code/",
+      "source_sha256": "c336d8e3b41d8793bd8392f4f55d758664ec42581ed49a4149ea0d59eef60c75",
+      "title": "Factory definition as code"
     }
   },
   "schema_version": 1,
   "source_repositories": {
-    "docs": "25fe683d5d618839699c4d03a2cb68fc7af4b041"
+    "docs": "c4a7004f094bc357c54f298f5c30b037de24cf40"
   }
 }

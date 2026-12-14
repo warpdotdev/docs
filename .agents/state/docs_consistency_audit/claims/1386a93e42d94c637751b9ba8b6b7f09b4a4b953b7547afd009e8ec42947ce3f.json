@@ -1,5 +1,132 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:ff9c1c1dc6c2e4a544a100843795677e60357a2ebbba48fda669695b447c0d6c",
+      "claim_id": "sha256:3229bcf5c89b7e3eca4b5c0e75985c21ed4872daaea2fa71eec937c89aafc53c",
+      "entity": "invalid_request",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "http-status",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **HTTP Status:** `400 Bad Request`",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/invalid-request.mdx",
+        "content_sha256": "9ffb594f5076c7c3dbc2849231b2baa67a050270b2cd8449323f43bf0f1fa745",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/invalid-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/invalid-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": 400,
+        "raw": 400,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4dfb359e9df094988e5a883ac5c004cd1a2695f39c21ce272b82284855adabf7",
+      "claim_id": "sha256:062528da26005780312577a1d051f84fb8f3f3f588c8fdbb41b3cf80a3793c34",
+      "entity": "invalid_request",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-retryable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Retryable:** No",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/invalid-request.mdx",
+        "content_sha256": "9ffb594f5076c7c3dbc2849231b2baa67a050270b2cd8449323f43bf0f1fa745",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/invalid-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/invalid-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2b2c30a15a23a0f86076042c61dd8725a01aa8b2a8ebab2946a8c72283781daf",
+      "claim_id": "sha256:1fd34b586b083bc68b9ee6297e1e3c8fd87f2de506abcf7a691fda5c8d22d0ad",
+      "entity": "team-owned-tasks",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-team-scoped-environment",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* A team-owned task references a personal environment (team tasks require team-scoped environments)",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/invalid-request.mdx",
+        "content_sha256": "9ffb594f5076c7c3dbc2849231b2baa67a050270b2cd8449323f43bf0f1fa745",
+        "heading": "When does this occur?",
+        "heading_anchor": "when-does-this-occur",
+        "line_end": 30,
+        "line_start": 30,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/invalid-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/invalid-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "9ffb594f5076c7c3dbc2849231b2baa67a050270b2cd8449323f43bf0f1fa745",
   "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/invalid-request.mdx",
   "schema_version": 1

@@ -1,6 +1,17 @@
 # Docs consistency audit run log
 
 Scheduled and manual runs prepend one compact entry through the standing state branch.
+## 2026-12-14 — partial
+- Run: https://staging.warp.dev/conversation/a6b7d3be-2d51-4d44-bb08-85fad5b8d4a1
+- Source commits: docs c4a7004f094bc357c54f298f5c30b037de24cf40; public client 54f0b85805bb112c7b23693bd81753bc1897d731; private authority available (revision omitted)
+- Coverage: partial; 36/423 pages extracted, not fully audited; 103 unchanged pages reused; 284 deferred, including 44 selected pages after three bounded batches
+- Findings: 0 new; 0 changed; 0 resolved; 10 unchanged active; SSH finding reverified; known Codex mismatch reconfirmed without duplicating its legacy identity; eight saved findings not reverified as active
+- Suppressed: 0 rules; expired: 0; 94 agreeing pairs; two adapter misattributions; one intentional exception; one compliance pair and one known identity-transition duplicate withheld
+- Cost: 292900 extraction characters; 288 freshly extracted claims; 100 candidates; 12 bounded inline extraction/retry/adjudication passes; no separate model API calls
+- Sources unavailable / blocker: no blocker; generated CLI help not collected (public source fallback); 387 unprocessed shards, deferred manifest entries and absences, and all 28 receipts preserved byte-for-byte; style lint 22 issues delegated, UI refs 0 issues; no unit suites or benchmark; route-to-path identity migration needs maintainer review; no actionable change, no Slack post
+- State PR: https://github.com/warpdotdev/docs/pull/876
+- Fix PR: none (detection only)
+
 ## 2026-12-11 — partial
 - Run: https://staging.warp.dev/conversation/a545f779-e823-4d87-b804-b854ce7f70cc
 - Source commits: docs 25fe683d5d618839699c4d03a2cb68fc7af4b041; public client efb589213e4d6460d021e4cc4265737a9ef23fb2; private authority available (revision omitted)

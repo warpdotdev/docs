@@ -1,5 +1,330 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:b6f724bac8dd9076cddfe2cb25a420762b25d985b594441a3e35ea404608b5e6",
+      "claim_id": "sha256:40ac8507437aac6194758dc5ce11721caeebf8789c155e7bd0b89784ff0db1b9",
+      "entity": "blueprint-workflow",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "overrides-competing-prompts",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The blueprint's stage procedures and routing take precedence over workflow instructions in worker prompts. Editing a worker prompt is not a way to replace the blueprint's review loop.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/configuration.mdx",
+        "content_sha256": "1b94928b448d464e41285633fb7dd5db669d64bc8ab9b0255c84d7b1b62ef854",
+        "heading": "Choose what to change",
+        "heading_anchor": "choose-what-to-change",
+        "line_end": 33,
+        "line_start": 33,
+        "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/configuration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fcf58ffe53d86691f4633817b51ffdeb7b30aac6892aa038d6eeabbb1b50724a",
+      "claim_id": "sha256:d32d0f7ac5abdd13b4c07eea98e3a8b5dbebb3f9d5502408237c187cb5793174",
+      "entity": "github-hosted-definition-settings-ui",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "editable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If your factory definition is hosted by Warp, edit worker settings in the factory web app. If the definition is hosted by GitHub, settings are read-only in the app; edit the [definition files in your repository](/factories/factory-as-code/#where-the-definition-lives) instead.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/configuration.mdx",
+        "content_sha256": "1b94928b448d464e41285633fb7dd5db669d64bc8ab9b0255c84d7b1b62ef854",
+        "heading": "Edit worker settings and instructions",
+        "heading_anchor": "edit-worker-settings-and-instructions",
+        "line_end": 39,
+        "line_start": 39,
+        "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/configuration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:76f5c48af25cb04405f998ca2f4546e9e082105e158d975ffa8da7a2327bcd28",
+      "claim_id": "sha256:0b0bc715579fe44a03542d8212c9796a51a33c1960e2026bb4ae695cdab4ea2d",
+      "entity": "factory-worker-harnesses",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Choose each worker's model and harness in its settings. Supported harnesses include the Warp Agent, Claude Code, Codex, and [Pi](/factories/harnesses/pi/). A foreman using Claude Code or Codex can still dispatch other factory workers, whose runs are tracked as its children.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/configuration.mdx",
+        "content_sha256": "1b94928b448d464e41285633fb7dd5db669d64bc8ab9b0255c84d7b1b62ef854",
+        "heading": "Choose models and harnesses per worker",
+        "heading_anchor": "choose-models-and-harnesses-per-worker",
+        "line_end": 55,
+        "line_start": 55,
+        "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/configuration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "oz",
+          "claude",
+          "codex",
+          "pi"
+        ],
+        "raw": [
+          "oz",
+          "claude",
+          "codex",
+          "pi"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:68e9febd83739a760a720def3c16d5829486c2033c78cfd2c0a22c5caf313680",
+      "claim_id": "sha256:40bb8ad1b0e11ef377af7e378be33a1694fcddbda018547e389086d53e9a97b2",
+      "entity": "factory-third-party-harnesses",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "included-plans",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "existing-paid-plan-access-depends-on-team-settings"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Third-party harnesses are included on the Scale and Enterprise plans for Warp Factories. Existing paid-plan access depends on your team's plan and workspace settings. See [plan requirements](/factories/harnesses/#plan-requirements).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/configuration.mdx",
+        "content_sha256": "1b94928b448d464e41285633fb7dd5db669d64bc8ab9b0255c84d7b1b62ef854",
+        "heading": "Choose models and harnesses per worker",
+        "heading_anchor": "choose-models-and-harnesses-per-worker",
+        "line_end": 57,
+        "line_start": 57,
+        "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/configuration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": [
+          "SCALE",
+          "ENTERPRISE"
+        ],
+        "raw": [
+          "SCALE",
+          "ENTERPRISE"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b098be6ee0e568739c1c5598d339e5aeadfeaa2f5da9042dcb834bb25a59abf5",
+      "claim_id": "sha256:a02f3b529bb4f6dae41cf9715993f9ba851029eec86e5c6a500a52e075a0e54e",
+      "entity": "greeting-run",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "proves-all-provider-zdr-coverage",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If settings don't match, review overrides or [contact support](/support-and-community/troubleshooting-and-support/sending-us-feedback/) before sending sensitive work. A greeting checks the selected model, not [coverage for every AI request](/factories/zero-data-retention/#provider-zdr-coverage).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/configuration.mdx",
+        "content_sha256": "1b94928b448d464e41285633fb7dd5db669d64bc8ab9b0255c84d7b1b62ef854",
+        "heading": "Checking new runs",
+        "heading_anchor": "checking-new-runs",
+        "line_end": 109,
+        "line_start": 109,
+        "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/configuration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:73de13e09fecf05f0869dc357282dc5ecd6c86eb5e7735266f7b7f7d8ea555fd",
+      "claim_id": "sha256:589d400d760ed48ce8485e495c4057141c70d324b966578d2a63d7d68c818efa",
+      "entity": "claude-harness-auth",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "accepted-key-types",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   * Claude Code accepts an Anthropic API key, Anthropic Bedrock API key, or Anthropic Bedrock access key.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/configuration.mdx",
+        "content_sha256": "1b94928b448d464e41285633fb7dd5db669d64bc8ab9b0255c84d7b1b62ef854",
+        "heading": "Configuring a third-party harness",
+        "heading_anchor": "configuring-a-third-party-harness",
+        "line_end": 121,
+        "line_start": 121,
+        "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/configuration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": [
+          "anthropic-api-key",
+          "anthropic-bedrock-api-key",
+          "anthropic-bedrock-access-key"
+        ],
+        "raw": [
+          "anthropic-api-key",
+          "anthropic-bedrock-api-key",
+          "anthropic-bedrock-access-key"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9672db53d39b3fa2831a522ad1ad5d1775ab08e60f4b35fdbdd05febb903307f",
+      "claim_id": "sha256:5724a0978b869caad5bba0e624f98725aa7257f8d309759b9149e71708477946",
+      "entity": "codex-harness-auth",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "accepted-key-types",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   * Codex accepts an OpenAI API key.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/configuration.mdx",
+        "content_sha256": "1b94928b448d464e41285633fb7dd5db669d64bc8ab9b0255c84d7b1b62ef854",
+        "heading": "Configuring a third-party harness",
+        "heading_anchor": "configuring-a-third-party-harness",
+        "line_end": 122,
+        "line_start": 122,
+        "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/configuration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": [
+          "openai-api-key"
+        ],
+        "raw": [
+          "openai-api-key"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
   "page_sha256": "1b94928b448d464e41285633fb7dd5db669d64bc8ab9b0255c84d7b1b62ef854",
   "path": "src/content/docs/factories/factory-agents/configuration.mdx",
   "schema_version": 1

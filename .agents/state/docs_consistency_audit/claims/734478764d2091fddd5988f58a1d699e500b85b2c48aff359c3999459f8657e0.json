@@ -1,19 +1,16 @@
 {
   "claims": [
     {
-      "category": "product-behavior",
-      "claim_content_fingerprint": "sha256:887619d8cb04715a2f25577f76ee0c145a944b40962fc62cf65a243d79e38892",
-      "claim_id": "sha256:4d3f3f0806a36d9eb7382cca93c0f31652299a6ed12c21349984ac439c79d88d",
-      "entity": "hosted-agent-runs",
+      "claim_content_fingerprint": "sha256:4492d7f537e5fd5bc226167cddd52178d02884764c6e8fae75d9574b805aee22",
+      "claim_id": "sha256:e3d772b5e5b2f36ae70e215a2950eb057379195e22b57fba3500e3a90e2ea93d",
+      "entity": "inference-retention",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "execution-isolation",
+      "predicate": "depends-on",
       "qualifiers": {
         "actors": [],
         "architectures": [],
-        "environments": [
-          "warp-hosted"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -24,76 +21,76 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Agents execute in **isolated Docker containers** on Warp-hosted infrastructure (GCP).",
+      "quote": "* What your AI provider retains depends on the [model and provider account you use](/support-and-community/privacy-and-security/privacy/#zero-data-retention-zdr), not where the agent runs.",
       "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
-        "heading": "How it works",
-        "heading_anchor": "how-it-works",
-        "line_end": 39,
-        "line_start": 39,
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
+        "content_sha256": "d797d4fc0b0ef3c4b4ac67756a36a14fda4649760055f62e24d406cd6fdb9bc9",
+        "heading": "High-level data flow",
+        "heading_anchor": "high-level-data-flow",
+        "line_end": 30,
+        "line_start": 30,
         "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/architecture-and-deployment/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
+      "source_class": "docs-prose",
+      "topic": "privacy",
       "value": {
-        "normalized": "isolated docker containers",
+        "normalized": "model and provider account, not execution location",
+        "raw": "model and provider account, not execution location",
         "type": "free-text"
       }
     },
     {
-      "category": "product-behavior",
-      "claim_content_fingerprint": "sha256:4841f1bd57b103e74a7d7c59501429c207b52f4fcbfae38bb445de25352dba51",
-      "claim_id": "sha256:5e778a6b35bdb2a167d968e00fc4bc615ef00534f302c46efa72bc8125350d63",
-      "entity": "hosted-agent-runs",
+      "claim_content_fingerprint": "sha256:2960d1935355a9855c62c4c1f8b148bb84330b9c0823b1d21c92eeaa234469f4",
+      "claim_id": "sha256:7022b922196704f4381566e5f3bc8e70d270a18b0f1b9897bd9690d5ed0a3e18",
+      "entity": "self-hosted-code-context",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "environment-destroyed-after-run",
+      "predicate": "transits-warp-servers",
       "qualifiers": {
         "actors": [],
         "architectures": [],
         "environments": [
-          "warp-hosted"
+          "self-hosted"
         ],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
-        "plans": [],
+        "plans": [
+          "enterprise"
+        ],
         "release_statuses": [],
         "shells": [],
         "time_scope": null,
         "versions": []
       },
-      "quote": "Environments are ephemeral and destroyed after each run.",
+      "quote": "For organizations that need repository checkouts and command execution on their own infrastructure, Warp supports self-hosted execution. Prompts and run records can still include code from your repository and pass through Warp's servers.",
       "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
-        "heading": "How it works",
-        "heading_anchor": "how-it-works",
-        "line_end": 41,
-        "line_start": 41,
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
+        "content_sha256": "d797d4fc0b0ef3c4b4ac67756a36a14fda4649760055f62e24d406cd6fdb9bc9",
+        "heading": "Self-hosted execution",
+        "heading_anchor": "self-hosted-execution",
+        "line_end": 60,
+        "line_start": 60,
         "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/architecture-and-deployment/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
+      "source_class": "docs-prose",
+      "topic": "privacy",
       "value": {
         "normalized": true,
+        "raw": true,
         "type": "boolean"
       }
     },
     {
-      "category": "plan-gating",
-      "claim_content_fingerprint": "sha256:df8c8164f812568f4312b4f71a99262a43c91e40f38b85229cb09335c6a8958e",
-      "claim_id": "sha256:2156afcf5c994b3aa08889fca241cd43bbdcdba0b199de3301902df3720f319f",
+      "claim_content_fingerprint": "sha256:7cb1fbb2e84e78df1555503d751088f7aca9c1f129df8dcbb60b37770ab8ead4",
+      "claim_id": "sha256:20b4c0d3ae228fe72069d775bea643f008b79cffc86876be45d3847305d1c552",
       "entity": "self-hosted-execution",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -101,7 +98,9 @@
       "qualifiers": {
         "actors": [],
         "architectures": [],
-        "environments": [],
+        "environments": [
+          "self-hosted"
+        ],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -114,9 +113,8 @@
       },
       "quote": "Self-hosted execution is available exclusively on Warp's **Enterprise** plan.",
       "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
+        "content_sha256": "d797d4fc0b0ef3c4b4ac67756a36a14fda4649760055f62e24d406cd6fdb9bc9",
         "heading": "Self-hosted execution",
         "heading_anchor": "self-hosted-execution",
         "line_end": 63,
@@ -126,26 +124,25 @@
         "route": "/enterprise/enterprise-features/architecture-and-deployment/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "plan-gating",
       "value": {
         "normalized": "ENTERPRISE",
+        "raw": "ENTERPRISE",
         "type": "plan"
       }
     },
     {
-      "category": "product-behavior",
-      "claim_content_fingerprint": "sha256:47ac20395c1a60488e9de45661589fa27e30013b38d723cf04d0cc6b94685aad",
-      "claim_id": "sha256:d04117069dccb984f2602ca5d45416b7f7fbd2cf58eb9b2e9ce2a313e7139a91",
-      "entity": "self-hosted-unmanaged",
+      "claim_content_fingerprint": "sha256:cfc961fd098f7e4ad9651dc9b7cdc6d169627918b1d008e2279a44df74d2da27",
+      "claim_id": "sha256:0381f61b19a3c2dcb67a4dd383c1ff63da0052fa20511da7f5d9d4277fc5ed48",
+      "entity": "unmanaged-execution",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "requires-docker",
+      "predicate": "supported-operating-systems",
       "qualifiers": {
         "actors": [],
         "architectures": [],
         "environments": [
-          "self-hosted",
           "unmanaged"
         ],
         "exceptions": [],
@@ -158,11 +155,10 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Supports Linux, macOS, and Windows with no Docker dependency.",
+      "quote": "**Unmanaged** - Use `oz agent run` to run agents in your existing orchestrator or CI environment. Supports Linux, macOS, and Windows with no Docker dependency.",
       "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
+        "content_sha256": "d797d4fc0b0ef3c4b4ac67756a36a14fda4649760055f62e24d406cd6fdb9bc9",
         "heading": "Deployment modes",
         "heading_anchor": "deployment-modes",
         "line_end": 75,
@@ -172,56 +168,15 @@
         "route": "/enterprise/enterprise-features/architecture-and-deployment/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "category": "product-behavior",
-      "claim_content_fingerprint": "sha256:07efd87bc280580479a502b87e915dab23d29cd750d564ecfb09876fec8b5b72",
-      "claim_id": "sha256:1cbb010833d12fc76e57f242ba279baee5df7fad9525ca3a2fde9d15a34d1e96",
-      "entity": "self-hosted-unmanaged",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "supported-platforms",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "self-hosted",
-          "unmanaged"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Supports Linux, macOS, and Windows with no Docker dependency.",
-      "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
-        "heading": "Deployment modes",
-        "heading_anchor": "deployment-modes",
-        "line_end": 75,
-        "line_start": 75,
-        "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/architecture-and-deployment/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
         "normalized": [
+          "linux",
+          "macos",
+          "windows"
+        ],
+        "raw": [
           "linux",
           "macos",
           "windows"
@@ -230,18 +185,17 @@
       }
     },
     {
-      "category": "networking",
-      "claim_content_fingerprint": "sha256:96ba1b5ffa62d243bac02529ff5c0930bc0308892e320d17efd9d195d8617547",
-      "claim_id": "sha256:4031eef796cfbe4ff7523f875267046757fde7eabd723daedde87f25f150f4ea",
-      "entity": "self-hosted-agents",
+      "claim_content_fingerprint": "sha256:2066c62f68c67d164d9d90dabb605b2879cb392e28c649f64ac5c7a48c554a25",
+      "claim_id": "sha256:1f6ec35713b39a1eb62a2225b4d6cef668cdda8655a38aafa25ba54121b51522",
+      "entity": "unmanaged-execution",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "requires-inbound-access",
+      "predicate": "requires-docker",
       "qualifiers": {
         "actors": [],
         "architectures": [],
         "environments": [
-          "self-hosted"
+          "unmanaged"
         ],
         "exceptions": [],
         "install_methods": [],
@@ -253,173 +207,39 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "No inbound network access is required.",
+      "quote": "**Unmanaged** - Use `oz agent run` to run agents in your existing orchestrator or CI environment. Supports Linux, macOS, and Windows with no Docker dependency.",
       "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
-        "heading": "Network requirements",
-        "heading_anchor": "network-requirements",
-        "line_end": 89,
-        "line_start": 89,
-        "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/architecture-and-deployment/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "networking",
-      "value": {
-        "normalized": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:98a1f31e2b6ad3b93aa1b5ad23b771e697cd22d51acc189896d4bb05dc1a0ee7",
-      "claim_id": "sha256:e92c0776569e59309417ced60fe2ac24a337f265d8c2d33d6b2ddc2293a3dc38",
-      "entity": "self-hosted-code-context",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "transits-warp-servers",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "self-hosted"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Code context, tool output, and uploaded files can still become prompts or stored run data",
-      "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
-        "heading": "Split architecture",
-        "heading_anchor": "split-architecture",
-        "line_end": 70,
-        "line_start": 70,
-        "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/architecture-and-deployment/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "privacy",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:5918afe6fab8cd8172b3f4e8932464edce5970824c272478939a84ce3631957f",
-      "claim_id": "sha256:6db1ab0e2391ad7faec7a79be5f88c2dae2e94069baa78dd33dff69ee4d132d7",
-      "entity": "self-hosted-code-context",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "transits-warp-servers",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "self-hosted"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "prompts and run records that include code to pass through Warp's servers.",
-      "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
-        "heading": "When to use",
-        "heading_anchor": "when-to-use",
-        "line_end": 99,
-        "line_start": 99,
-        "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/architecture-and-deployment/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "privacy",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:1d048aa051ba8867cbb51b2d2db5a92072cd3702352be24580fc7855c6813e2c",
-      "claim_id": "sha256:18513ced2fb89760b40c93ac26f3d5f7ee55f0b82befc2397f2f8ab7a449dbe3",
-      "entity": "self-hosted-managed",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "execution-isolation",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "managed",
-          "self-hosted"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "The selected backend determines where tasks execute and how they are isolated.",
-      "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
+        "content_sha256": "d797d4fc0b0ef3c4b4ac67756a36a14fda4649760055f62e24d406cd6fdb9bc9",
         "heading": "Deployment modes",
         "heading_anchor": "deployment-modes",
-        "line_end": 84,
-        "line_start": 84,
+        "line_end": 75,
+        "line_start": 75,
         "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/architecture-and-deployment/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
-        "normalized": "backend-dependent",
-        "type": "free-text"
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:2869e24874a8b6a5e9f577bf464673758d584553f08eadfd9f996b842a9225dd",
-      "claim_id": "sha256:ab3aeea8d932a8a2e30c69f72c91360bc141eb1ce52d09f1779cb2a57b4859c9",
-      "entity": "self-hosted-worker",
+      "claim_content_fingerprint": "sha256:8649d3516b83e27c19a38e4101624eaf1e4df150e827e5aed26a65e1fcd3853e",
+      "claim_id": "sha256:0d08999550ac36a325f106180f1eaeea2bbc32743c8c0c0b40c45e4cc8cb8303",
+      "entity": "managed-runner",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "control-connection",
+      "predicate": "connection-protocol",
       "qualifiers": {
         "actors": [],
         "architectures": [],
         "environments": [
-          "managed",
-          "self-hosted"
+          "managed"
         ],
         "exceptions": [],
         "install_methods": [],
@@ -431,11 +251,10 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "The self-hosted runner process connects to the {VARS.WARP_AUTOMATION_PLATFORM} via WebSocket and receives tasks automatically.",
+      "quote": "* The self-hosted runner process connects to the {VARS.WARP_AUTOMATION_PLATFORM} via WebSocket and receives tasks automatically.",
       "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
+        "content_sha256": "d797d4fc0b0ef3c4b4ac67756a36a14fda4649760055f62e24d406cd6fdb9bc9",
         "heading": "Deployment modes",
         "heading_anchor": "deployment-modes",
         "line_end": 83,
@@ -445,20 +264,25 @@
         "route": "/enterprise/enterprise-features/architecture-and-deployment/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "networking",
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
       "value": {
-        "normalized": "outbound websocket",
-        "type": "free-text"
+        "normalized": [
+          "websocket"
+        ],
+        "raw": [
+          "websocket"
+        ],
+        "type": "enum"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:beb5095142d3a3ffb15c93bbdd7a636c2bfae2586b417bbf947ba917098ccc9f",
-      "claim_id": "sha256:15c01dfeaf17f3b7fb18e8a2f139834e996ebd79888edc1a9fe1c1ea4e7d369c",
-      "entity": "self-hosted-repository-checkouts",
+      "claim_content_fingerprint": "sha256:4bc021bbc20bd678b2ed1ebbad11b439155a993289123a5c2e49a08840d71d69",
+      "claim_id": "sha256:70844cf05fbc8c7f9c939a98cb7cda332de73d28944cc1043eb59c936d862529",
+      "entity": "self-hosted-execution",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "remain-on-customer-infrastructure",
+      "predicate": "requires-inbound-network",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -469,17 +293,64 @@
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
-        "plans": [],
+        "plans": [
+          "enterprise"
+        ],
         "release_statuses": [],
         "shells": [],
         "time_scope": null,
         "versions": []
       },
-      "quote": "Repository checkouts and version history remain on your infrastructure. Code excerpts can still appear in prompts and transcripts.",
+      "quote": "Self-hosted agents require **outbound-only** network access. No inbound network access is required.",
       "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
+        "content_sha256": "d797d4fc0b0ef3c4b4ac67756a36a14fda4649760055f62e24d406cd6fdb9bc9",
+        "heading": "Network requirements",
+        "heading_anchor": "network-requirements",
+        "line_end": 89,
+        "line_start": 89,
+        "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/architecture-and-deployment/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:956ac1c03eefbca73871b9fb1ef1d8569ab406413b85c1c53f5a56828e676c2c",
+      "claim_id": "sha256:4bab0ae41afaed1dad7591521cd7fb5628c510f9282c959efe9db70f106da7cb",
+      "entity": "self-hosted-code-context",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "transits-warp-servers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "self-hosted"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Source code** - Repository checkouts and version history remain on your infrastructure. Code excerpts can still appear in prompts and transcripts.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
+        "content_sha256": "d797d4fc0b0ef3c4b4ac67756a36a14fda4649760055f62e24d406cd6fdb9bc9",
         "heading": "What stays on customer infrastructure (self-hosted)",
         "heading_anchor": "what-stays-on-customer-infrastructure-self-hosted",
         "line_end": 123,
@@ -489,278 +360,8 @@
         "route": "/enterprise/enterprise-features/architecture-and-deployment/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "privacy",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:7702768d9e7944ebfb8830445bd58e1f83da442a0059b68d1fcc17e2506f858f",
-      "claim_id": "sha256:aa164a5fa7774500300ef954d145cab918c2482248bc98547988b953fb9165e0",
-      "entity": "warp-agent-inference",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "transits-warp-servers",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "The Warp Agent routes prompts and responses through Warp to the configured provider.",
-      "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
-        "heading": "Data sent to Warp's servers",
-        "heading_anchor": "data-sent-to-warps-servers",
-        "line_end": 135,
-        "line_start": 135,
-        "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/architecture-and-deployment/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "privacy",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:16d017002bd3943aa9b0483b58c32605ad8f292731ce4c8f901ab76617a1ae4e",
-      "claim_id": "sha256:1881bdf1bed0dcf477240fca00d6e4bdbe53b2b7d02a3bf4675010ebb8388400",
-      "entity": "third-party-harness-inference",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "calls-provider-directly",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Claude Code and Codex call their providers directly.",
-      "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
-        "heading": "Data sent to Warp's servers",
-        "heading_anchor": "data-sent-to-warps-servers",
-        "line_end": 135,
-        "line_start": 135,
-        "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/architecture-and-deployment/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "privacy",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:677c7adcc58c9bdfabde48ef1ca8c44d0401adc9bf3d5bee0d15d86c969540ed",
-      "claim_id": "sha256:378ec0aa81f7e45de3bc7c96cd93e583747523d1457a555b44b10ea2df54d4f2",
-      "entity": "cloud-agent-run-data",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "retained-after-workspace-destruction",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "cloud"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Transcripts, prompt attachments, and uploaded artifacts remain stored after the execution workspace is removed.",
-      "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
-        "heading": "Data sent to Warp's servers",
-        "heading_anchor": "data-sent-to-warps-servers",
-        "line_end": 136,
-        "line_start": 136,
-        "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/architecture-and-deployment/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "privacy",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:a3159f7fed25adb0ae5c30e04a7aa736532e9d56d88bf5ea338297a072968317",
-      "claim_id": "sha256:a613f7b61a8aa7a0a61639a44b7b8364ff5ca438eb8dcf4ed352edd5e6443855",
-      "entity": "provider-retention",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "determined-by-execution-location",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "depends on the [model and provider account you use](/support-and-community/privacy-and-security/privacy/#zero-data-retention-zdr), not where the agent runs.",
-      "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
-        "heading": "High-level data flow",
-        "heading_anchor": "high-level-data-flow",
-        "line_end": 30,
-        "line_start": 30,
-        "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/architecture-and-deployment/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "privacy",
-      "value": {
-        "normalized": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:aa4bb48408d77fcd1a6dc973bfbecc01e153d08b92dbe5cef9c9dd878ad51d1b",
-      "claim_id": "sha256:0bc206bff46eb8748d385f2f12acef8e131f29829da5513dab51bdba8e1d87ed",
-      "entity": "self-hosted-managed",
-      "extraction_confidence": "high",
-      "polarity": "positive",
-      "predicate": "supported-backends",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "managed",
-          "self-hosted"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "for Docker, Kubernetes, Direct, and Command options.",
-      "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
-        "heading": "Deployment modes",
-        "heading_anchor": "deployment-modes",
-        "line_end": 84,
-        "line_start": 84,
-        "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/architecture-and-deployment/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": [
-          "docker",
-          "kubernetes",
-          "direct",
-          "command"
-        ],
-        "raw": [
-          "docker",
-          "kubernetes",
-          "direct",
-          "command"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:7d8d312b6d9501cd2326c7ca9a02321c349d072aae7c7784fafec2343ab26f94",
-      "claim_id": "sha256:fac04b00991902c90dd31560664113c5180e899a902efe3d7324c3912f323583",
-      "entity": "cloud-agent-run-data",
-      "extraction_confidence": "high",
-      "polarity": "positive",
-      "predicate": "storage-configurable-by-enterprise-admin",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "cloud"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Enterprise admins can configure where this data is stored through [self-hosted agent data storage](/factories/self-hosting/data-storage/).",
-      "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
-        "heading": "Data sent to Warp's servers",
-        "heading_anchor": "data-sent-to-warps-servers",
-        "line_end": 136,
-        "line_start": 136,
-        "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/enterprise-features/architecture-and-deployment/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
       "value": {
         "normalized": true,
         "raw": true,
@@ -768,17 +369,16 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:9bcf35569d5d3d4fbc047c306053b74a8b258598a944a2d33740ceef5d52fb39",
-      "claim_id": "sha256:db6bc9395694efd16aa027664f1f89e49440d4cc21c16e14c216c300edc857f6",
-      "entity": "self-hosted-managed",
+      "claim_content_fingerprint": "sha256:f39d0a5ec4ed1f99fb33b86e76e6470582e52179854b2d7994a386585b76b3a0",
+      "claim_id": "sha256:e446bad37c2da4339619efe1922033fc99ecba720c19578bb009c527a70ce89a",
+      "entity": "warp-agent-inference",
       "extraction_confidence": "high",
-      "polarity": "positive",
-      "predicate": "requires-docker-hub-and-github",
+      "polarity": "affirmative",
+      "predicate": "routes-through-warp",
       "qualifiers": {
         "actors": [],
         "architectures": [],
         "environments": [
-          "managed",
           "self-hosted"
         ],
         "exceptions": [],
@@ -791,22 +391,109 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "For managed mode: access to Docker Hub and GitHub (for container images and repository access)",
+      "quote": "* **LLM inference** - The Warp Agent routes prompts and responses through Warp to the configured provider. Claude Code and Codex call their providers directly.",
       "source": {
-        "canonical_identity": "route:/enterprise/enterprise-features/architecture-and-deployment",
-        "canonical_route": "/enterprise/enterprise-features/architecture-and-deployment",
-        "content_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
-        "heading": "Network requirements",
-        "heading_anchor": "network-requirements",
-        "line_end": 94,
-        "line_start": 94,
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
+        "content_sha256": "d797d4fc0b0ef3c4b4ac67756a36a14fda4649760055f62e24d406cd6fdb9bc9",
+        "heading": "Data sent to Warp's servers",
+        "heading_anchor": "data-sent-to-warps-servers",
+        "line_end": 135,
+        "line_start": 135,
         "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/architecture-and-deployment/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "networking",
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f39d0a5ec4ed1f99fb33b86e76e6470582e52179854b2d7994a386585b76b3a0",
+      "claim_id": "sha256:ac6427a569eff04d64294081326da742a98b1ff2076d975305088ecc5f9e9f3b",
+      "entity": "claude-code-codex-inference",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "routes-directly-to-provider",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "self-hosted"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **LLM inference** - The Warp Agent routes prompts and responses through Warp to the configured provider. Claude Code and Codex call their providers directly.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
+        "content_sha256": "d797d4fc0b0ef3c4b4ac67756a36a14fda4649760055f62e24d406cd6fdb9bc9",
+        "heading": "Data sent to Warp's servers",
+        "heading_anchor": "data-sent-to-warps-servers",
+        "line_end": 135,
+        "line_start": 135,
+        "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/architecture-and-deployment/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c04633a1dedc3414a4f5a1b9b92fcd6bc56b6e5d7d8950ea3c1c493b243280a1",
+      "claim_id": "sha256:407de73d3d4623287f12dfa30dd5b8486375f8eec630bd02a6a98d035ce53884",
+      "entity": "run-records",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "persist-after-workspace-removal",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "self-hosted"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Run data** - Transcripts, prompt attachments, and uploaded artifacts remain stored after the execution workspace is removed. Enterprise admins can configure where this data is stored through [self-hosted agent data storage](/factories/self-hosting/data-storage/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
+        "content_sha256": "d797d4fc0b0ef3c4b4ac67756a36a14fda4649760055f62e24d406cd6fdb9bc9",
+        "heading": "Data sent to Warp's servers",
+        "heading_anchor": "data-sent-to-warps-servers",
+        "line_end": 136,
+        "line_start": 136,
+        "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/architecture-and-deployment/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
       "value": {
         "normalized": true,
         "raw": true,
@@ -814,7 +501,7 @@
       }
     }
   ],
-  "page_sha256": "02156f58bf9bb1af21595e989562e25f7978256e38da6a4145a2ea0af6d4fbdd",
+  "page_sha256": "d797d4fc0b0ef3c4b4ac67756a36a14fda4649760055f62e24d406cd6fdb9bc9",
   "path": "src/content/docs/enterprise/enterprise-features/architecture-and-deployment.mdx",
   "schema_version": 1
 }
