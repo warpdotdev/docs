@@ -44,7 +44,7 @@ Custom event names (stable):
 | `DocsPageFeedback` | `pagePath`, `vote`, `hasComment` |
 | `Docs404` | `path` or `requestPath` |
 | `DocsSearch` | `zeroResults`, `resultCount`, `pagePath` |
-| `DocsAgentRetrieve` | `ok`, `statusClass`, `uaClass` |
+| `DocsAgentRetrieve` | Not emitted server-side (no `/retrieve` URL leak) |
 
 Native pageviews may supplement volume context; do not treat them as the
 only signal.

@@ -43,6 +43,22 @@ test('sanitizeDocsVaData drops non-primitive values and caps strings', () => {
 	);
 });
 
+test('sanitizeDocsVaData denies sensitive keys case-insensitively', () => {
+	const data = sanitizeDocsVaData({
+		Query: 'secret search',
+		COMMENT: 'user wrote this',
+		searchQuery: 'also bad',
+		pagePath: '/ok/',
+		vote: 'up',
+	});
+	assert.deepEqual(data, { pagePath: '/ok/', vote: 'up' });
+});
+
+test('trackDocsVaServer is a hard no-op (no request URL leak)', async () => {
+	const { trackDocsVaServer } = await import('./docs-vercel-analytics.js');
+	assert.equal(await trackDocsVaServer('DocsAgentRetrieve', { ok: 'true' }), false);
+});
+
 test('buildDocsVaFeedbackData redacts to path vote hasComment', () => {
 	assert.deepEqual(
 		buildDocsVaFeedbackData({

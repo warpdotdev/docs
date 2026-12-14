@@ -39,7 +39,7 @@ No app database.
 | `DocsPageFeedback` | `pagePath`, `vote`, `hasComment` |
 | `Docs404` | `path` |
 | `DocsSearch` | `resultCount`, `queryLength`, `zeroResults`, `pagePath` |
-| `DocsAgentRetrieve` | `ok`, `statusClass`, `uaClass` |
+| `DocsAgentRetrieve` | Not emitted from `/retrieve` (avoids request URL leak) |
 
 Never put feedback comments or search query strings in VA payloads.
 

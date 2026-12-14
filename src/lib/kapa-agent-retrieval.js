@@ -284,6 +284,8 @@ export async function handleRetrieveGet(request, options = {}) {
 			chunk_count: chunkCount,
 			user_agent: request.headers.get('user-agent') || '',
 		});
+		// RudderStack only here. Do NOT call Vercel analytics/server with the
+		// Request — the SDK can attach request URL (including ?q=) and cookies.
 		const analyticsPromise = Promise.resolve(
 			trackDocsEventFromEnv(DOCS_ANALYTICS_EVENTS.AGENT_RETRIEVE, retrieveProps, {
 				// Never reuse the Kapa upstream fetchImpl — tests mock that.
@@ -293,27 +295,10 @@ export async function handleRetrieveGet(request, options = {}) {
 			}),
 		).catch(() => false);
 
-		// Vercel VA dual-emit (redacted). No-ops without session headers.
-		const vaPromise = import('./docs-vercel-analytics.js')
-			.then(({ DOCS_VA_EVENTS, buildDocsVaAgentRetrieveData, trackDocsVaServer }) =>
-				trackDocsVaServer(
-					DOCS_VA_EVENTS.AGENT_RETRIEVE,
-					buildDocsVaAgentRetrieveData({
-						ok: retrieveProps.ok,
-						status: retrieveProps.status,
-						userAgentClass: retrieveProps.user_agent_class,
-					}),
-					{ request },
-				),
-			)
-			.catch(() => false);
-
-		const both = Promise.all([analyticsPromise, vaPromise]).then(() => true);
-
 		if (typeof options.waitUntil === 'function') {
-			options.waitUntil(both);
+			options.waitUntil(analyticsPromise);
 		} else {
-			await both;
+			await analyticsPromise;
 		}
 	} catch {
 		/* analytics must never fail the retrieve path */

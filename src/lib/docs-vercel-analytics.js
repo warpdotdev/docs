@@ -48,19 +48,48 @@ const DENIED_VA_KEYS = new Set([
 	'query',
 	'comment',
 	'broken_url',
+	'brokenurl',
 	'page_url',
-	'pageUrl',
+	'pageurl',
 	'referrer',
+	'referer',
 	'user_agent',
-	'userAgent',
+	'useragent',
+	'cookie',
+	'authorization',
+	'url',
 ]);
+
+function isDeniedVaKey(key) {
+	const raw = String(key || '');
+	const k = raw.toLowerCase().replace(/[^a-z0-9]/g, '');
+	if (DENIED_VA_KEYS.has(k)) return true;
+	// Allow length/count metrics that merely contain the substring "query".
+	// Safe metric flags (must not treat as free-text comment/query fields).
+	if (
+		k === 'querylength' ||
+		k === 'resultcount' ||
+		k === 'zeroresults' ||
+		k === 'hascomment' ||
+		k === 'pagepath' ||
+		k === 'statusclass' ||
+		k === 'uaclass'
+	) {
+		return false;
+	}
+	// Catch aliases like searchQuery, userComment, rawQueryText, Cookie.
+	if (/(query|comment|cookie|useragent|authorization|referrer|referer)/i.test(raw)) {
+		return true;
+	}
+	return false;
+}
 
 export function sanitizeDocsVaData(data) {
 	/** @type {Record<string, VaProp>} */
 	const out = {};
 	for (const [key, value] of Object.entries(data || {})) {
 		if (value === undefined) continue;
-		if (DENIED_VA_KEYS.has(key)) continue;
+		if (isDeniedVaKey(key)) continue;
 		if (typeof value === 'string') {
 			out[key] = value.slice(0, 200);
 		} else if (typeof value === 'number') {
@@ -145,27 +174,15 @@ export function trackDocsVaClient(name, data) {
 }
 
 /**
- * Server-side custom event. Requires Vercel request/session headers when
- * available; otherwise no-ops without throwing.
+ * Server-side VA track is intentionally **not** used from docs handlers.
  *
- * @param {string} name
- * @param {Record<string, VaProp | undefined>} data
- * @param {{ request?: Request, headers?: Headers | Record<string, string> }} [ctx]
- * @returns {Promise<boolean>}
+ * `@vercel/analytics/server` attaches request URL / referer / cookie /
+ * user-agent when given a Request. `/retrieve?q=…` would leak raw query
+ * text into the analytics origin field. Prefer client `trackDocsVaClient`
+ * with redacted builders only.
+ *
+ * @returns {Promise<false>}
  */
-export async function trackDocsVaServer(name, data, ctx = {}) {
-	const eventName = String(name || '').trim();
-	if (!eventName) return false;
-	const props = sanitizeDocsVaData(data);
-	try {
-		const { track } = await import('@vercel/analytics/server');
-		/** @type {{ headers?: Headers | Record<string, string>, request?: Request }} */
-		const options = {};
-		if (ctx.request) options.request = ctx.request;
-		else if (ctx.headers) options.headers = ctx.headers;
-		await track(eventName, props, options);
-		return true;
-	} catch {
-		return false;
-	}
+export async function trackDocsVaServer() {
+	return false;
 }
