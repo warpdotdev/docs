@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseHTML } from 'linkedom';
+import { parse } from 'yaml';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', '--is-shallow-repository'), 'false', 'Verification requires full git history');
@@ -45,10 +46,18 @@ for (const entry of sample) {
 	assert.equal(metas[0].getAttribute('content'), expected, `${pathname}: meta differs from full-history git`);
 	assert.equal(entry.lastmod, expected, `${pathname}: sitemap differs from full-history git`);
 	const sidebar = document.querySelector('.sidebar-footer__updated time')?.getAttribute('datetime') ?? null;
-	results.push({ pathname, source, expected, meta: expected, lastmod: entry.lastmod, sidebar });
+	// This site's global lastUpdated setting is true; page frontmatter can
+	// explicitly hide the sidebar date or supply a distinct editorial date.
+	const frontmatter = (await readFile(source, 'utf8')).match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1];
+	const sidebarSetting = parse(frontmatter ?? '', { customTags: ['timestamp'] })?.lastUpdated;
+	const expectedSidebar = sidebarSetting === false
+		? null
+		: sidebarSetting instanceof Date ? sidebarSetting.toISOString() : expected;
+	assert.equal(sidebar, expectedSidebar, `${pathname}: sidebar differs from its configured date`);
+	results.push({ pathname, source, expected, expectedSidebar, meta: expected, lastmod: entry.lastmod, sidebar });
 }
 console.log(JSON.stringify({
 	target, urls: entries.length, dated: dated.length, distinctDates: new Set(dated.map((entry) => entry.lastmod)).size,
-	checked: results.length, wrongDates: 0, sidebarMatches: results.filter((entry) => entry.sidebar === entry.expected).length,
+	checked: results.length, wrongDates: 0, sidebarMatches: results.filter((entry) => entry.sidebar === entry.expectedSidebar).length,
 	pages: results,
 }, null, 2));
