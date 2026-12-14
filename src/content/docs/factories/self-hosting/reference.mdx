@@ -35,7 +35,7 @@ The following flags are available when starting the worker.
 * `--kubernetes-qps` — Kubernetes API requests per second (`float32`, non-negative). Defaults to `0` (uses the client-go default of `5`). Overrides YAML `backend.kubernetes.clientConfig.QPS` only when nonzero.
 * `--kubernetes-burst` — Kubernetes API request burst (`int`, non-negative). Defaults to `0` (uses the client-go default of `10`). Overrides YAML `backend.kubernetes.clientConfig.burst` only when nonzero.
 
-Worker IDs starting with `warp` are reserved and cannot be used. The worker refuses to start if `--worker-id` begins with `warp`.
+Worker IDs starting with lowercase `warp` (including `warp-` prefixes such as `warp-prod-01`) are reserved for Warp-hosted compute. Current `oz-agent-worker` releases refuse to start if `--worker-id` or `worker_id` begins with `warp`, and runs addressed to a `warp`-prefixed host route to Warp-hosted infrastructure instead of a self-hosted worker.
 
 ### Rootful Linux Docker example with all flags
 
@@ -162,7 +162,7 @@ backend:
 
 **Top-level:**
 
-* `worker_id` — Worker identifier (required via `worker_id` or `--worker-id`). Values starting with `warp` are reserved.
+* `worker_id` — Worker identifier (required via `worker_id` or `--worker-id`). Values starting with lowercase `warp` (such as `warp-`) are reserved for Warp-hosted compute.
 * `cleanup` — Whether to clean up after tasks. Defaults to `true`. Set to `false` to keep containers/workspaces for debugging (equivalent to `--no-cleanup`).
 * `max_concurrent_tasks` — Maximum concurrent tasks. Defaults to `0` (unlimited).
 * `max_prewarmed_sandboxes` — Maximum standby sandboxes to hold at once. Non-negative integer; defaults to `0` (shares `max_concurrent_tasks`, or unlimited when both are `0`). Supported by Docker, Kubernetes, and Direct (except in `target_dir` or `one_shot` mode); unsupported by Command.

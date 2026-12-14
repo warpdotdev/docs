@@ -1678,6 +1678,8 @@ def check_factory_proper_noun(lines: List[str], filepath: str) -> List[Issue]:
             nxt = re.match(r"\s+(\w+)", after)
             if nxt and nxt.group(1) in FACTORY_ALLOWED_NEXT_WORDS:
                 continue
+            if re.search(r"\bOpen\s+$", before) and re.match(r"\s+Spec\b", after):
+                continue
             if preceded_by_warp:
                 message = (
                     'Singular "Warp Factory" used as a platform name. The '

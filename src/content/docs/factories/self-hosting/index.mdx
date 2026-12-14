@@ -25,7 +25,7 @@ Choose a backend for the worker based on where each task should execute:
 ## Managed prerequisites
 
 * Outbound network access from the worker and agent runtime to Warp. No inbound port is required for task assignment. See [network requirements](/factories/self-hosting/security-and-networking/#network-requirements) for the destinations and ports to allow.
-* A worker ID for routing runs with `--host`.
+* A worker ID for routing runs with `--host`. Do not start a worker ID with lowercase `warp` (such as `warp-`), which is reserved for Warp-hosted compute.
 * Worker credentials. Docker, Kubernetes, Direct, and Command workers accept a [self-hosted worker API key](/agents/cli/oz-cli/api-keys/#creating-a-self-hosted-worker-api-key).
 
 Store the worker key in your secret manager and provide it as `WARP_API_KEY` or `--api-key`.
@@ -52,7 +52,7 @@ Start with the [Self-hosting quickstart](/factories/self-hosting/quickstart/) fo
 
 ### Routing runs to self-hosted workers
 
-Set the run's host to the connected worker's ID.
+Set the run's host to the connected worker's ID. Values starting with lowercase `warp` (such as `warp-`) are reserved and route runs to Warp-hosted infrastructure instead of a self-hosted worker.
 
 As a best practice, use different credentials for worker authentication and run creation. Use a self-hosted worker key for the worker, and a short-lived personal key or an authorized agent's key for the run creator. For an external system submitting factory work, use the target factory's foreman key with [factory endpoints](/factories/factory-api/). See [Creating and managing API keys](/agents/cli/oz-cli/api-keys/) for the creation flow and team-wide worker authentication.
 
