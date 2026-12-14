@@ -122,7 +122,7 @@ test('real route middleware and sidebar omit every date after failed history rec
 	const render = async () => {
 		const route = {
 			entry: { filePath: path.join(clone, 'old.md'), data: { title: 'Fixture' } },
-			lastUpdated: new Date('2026-03-01T00:00:00Z'), head: [], lang: 'en', toc: { items: [] },
+			lastUpdated: new Date('2026-03-01T00:00:00Z'), head: [], lang: 'en', toc: { items: [] }, sidebar: [],
 		};
 		const locals = { starlightRoute: route };
 		await onRequest({ locals, url: new URL('https://example.test/') });
