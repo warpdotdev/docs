@@ -181,6 +181,19 @@ Avoid words that are ambiguous between singular and plural.
 - **Tense**: Use present tense to describe how things work ("Warp indexes your codebase"). Use imperative for instructions ("Configure your environment").
 - **Person**: Use second person ("you") for instructions. Avoid first person plural ("we") in procedural content. First person is acceptable in conceptual or narrative text when referring to Warp as a company ("We designed the Automation Platform to...").
 
+#### Semicolons
+Prefer separate sentences. Use a semicolon only when both clauses are complete sentences and their connection is immediately clear, such as a direct, parallel contrast. Sharing a topic is not enough. If readers must infer a change in scope, a sequence, or a cause, state that relationship explicitly. Do not use a semicolon to compress separate instructions (see [Separate instructions and clarify their order](#separate-instructions-and-clarify-their-order)).
+
+- Acceptable: "The local test passed; the CI test failed." Both clauses report contrasting results for the same check. Separate sentences are also acceptable.
+- Avoid: "A plan change does not restart the original expiration; new purchases use the current plan's price."
+  - Prefer: "A plan change does not restart the original expiration. New purchases use the current plan's price."
+  - The first statement concerns existing usage and its expiration. The second switches to pricing for new purchases, so give it a separate sentence.
+- Avoid: "Where a purchase premium applies, it increases the amount you pay for usage; it does not change the metered inference or compute rate."
+  - Prefer: "Where a purchase premium applies, it increases the amount you pay for usage. It does not change the metered inference or compute rate."
+  - The billing distinction needs a clear pause. Related clauses do not require a semicolon when separate sentences are easier to read.
+
+The billing before-and-after examples reflect requester feedback on PR #1182. They illustrate clarity preferences, not grammatical errors or a blanket ban on semicolons.
+
 ### Inclusive language
 - Use gender-neutral pronouns ("they/them") for unknown users
 - Avoid ableist language ("simple," "easy," "just" — these dismiss the reader's experience)

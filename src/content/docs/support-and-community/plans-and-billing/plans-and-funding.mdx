@@ -1,0 +1,124 @@
+---
+title: Plans and funding
+topic: support
+description: >-
+  Compare Warp Agent plans, check shared allowance rules and existing balances, and identify which account funds standalone runs.
+---
+import { VARS } from '@data/vars';
+import BillingNavigation from '@components/BillingNavigation.astro';
+
+Warp Agent plans cover agent work in the Warp app and CLI. Warp Factories plans cover your team's factory workflows and use separate shared funding. Your plan determines the included usage, team controls, and billing terms available to you.
+
+Compare current prices and limits on [Warp Agent pricing](https://www.warp.dev/pricing?product=warp) or [Warp Factories pricing](https://www.warp.dev/pricing). For charge calculations, see [Usage and billing](/support-and-community/plans-and-billing/usage-and-billing/).
+
+## Plans and allowances
+
+<span id="warp-factories-plans" />
+
+For Warp Factories plan selection, shared funding, and upgrades, see [Warp Factories plans](/support-and-community/plans-and-billing/factory-billing/#warp-factories-plans). A Warp Agent subscription's included personal allowance does not fund factory runs.
+
+### Warp Agent plans
+
+Warp Agent plans cover agent work in the Warp app and the {VARS.WARP_CLI}, with plan-specific access to standalone cloud runs.
+
+| Plan | Choose it when |
+| --- | --- |
+| Free | You want pay-as-you-go agent work or your own inference without a subscription. |
+| Build | You want a monthly included usage allowance. |
+| Max | You need a larger allowance for heavier usage. |
+| Business | Your team needs per-seat billing, admin-configurable data controls, and SAML SSO. |
+| Enterprise | Your organization needs custom allowances, managed cloud-provider inference, or contract-specific administration and support. |
+
+See [Warp Agent pricing](https://www.warp.dev/pricing?product=warp) for current prices, allowances, and seat limits.
+
+<span id="warp-agent-allowances" />
+
+#### Included allowances
+
+Build, Max, and Business include usage for each seat. After a member's allowance runs out, eligible runs draw from purchased usage.
+
+<span id="existing-warp-plans" />
+
+Existing Build, Max, and Business subscriptions retain their plan-specific per-seat allowances. Use the amount shown in [Billing and usage](/support-and-community/plans-and-billing/usage-and-billing/#checking-your-balance), not the current price card, for your account's allowance. Enterprise contracts retain their agreed pools and terms.
+
+#### Free-plan funding
+
+On Free plans, you can [purchase usage](/support-and-community/plans-and-billing/purchasing-usage/#buying-usage) or [bring your own inference](https://docs.warp.dev/agents/inference/bring-your-own-api-key/) without subscribing. Personal BYOK has [organization-size requirements](https://docs.warp.dev/agents/inference/bring-your-own-api-key/).
+
+Warp-provided inference is pay-as-you-go on Free plans. Check your account for any included allowance. Without a usable allowance, purchased usage, or your own inference, conversations cannot use Warp-provided models, including conversations started from prompt suggestions.
+
+<span id="member-billing" />
+
+#### Billing for team members
+
+All members on one Warp Agent team subscription have the same plan. Paid per-seat subscriptions include all active members, including you.
+
+Adding a member adds a prorated seat charge. Monthly subscriptions bill the remaining days in the month. Annual subscriptions bill the remaining time in the year. A member leaving mid-cycle produces a credit for unused time on the next invoice.
+
+Sharing an email domain does not create a paid team subscription. [Create a team](/knowledge-and-collaboration/teams/) when you want shared resources, and check membership costs before inviting colleagues.
+
+<span id="existing-teams-and-balances" />
+<span id="team-limits-and-purchased-balances" />
+
+#### Seat limits
+
+Seat limits govern adding members, not removing existing access. Teams already above their plan's cap retain existing seats but cannot add or backfill members until below the cap or on a plan with more capacity.
+
+## Included and purchased usage
+
+Included usage is your plan's allowance. Purchased usage is additional usage bought separately. Allowances reset monthly, including on annual subscriptions, and do not roll over. Purchased usage rolls over across billing cycles and expires 12 months after purchase.
+
+Purchased usage is added to the team's shared balance. Existing member-specific purchased balances remain assigned to their purchasers. When both balances can fund a run, Warp uses the shared balance first.
+
+If your account has an allowance reserved for cloud runs, that allowance can be used before the general balance. See [purchases and spending controls](/support-and-community/plans-and-billing/purchasing-usage/) before starting unattended work.
+
+## Funding standalone cloud runs
+
+The usage balance charged for a standalone cloud run depends on how the run starts and whose identity it uses:
+
+* **Runs acting as a user** - Draw from that user's eligible included and purchased usage on the team.
+* **Agent API key runs** - Draw from eligible shared team usage, not the team owner's personal included allowance. Cloud agents do not receive a separate per-seat allowance.
+* **User-created schedules** - Draw from the creator's eligible usage by default. Schedules configured to run as a cloud agent draw from shared team usage instead.
+
+For integration-triggered runs, check the [configured execution identity](https://docs.warp.dev/platform/access-and-identity/) to identify the funding source. Standalone GitHub integration runs are attributed to the teammate who wrote the mention, and that teammate's team is billed.
+
+If no usable balance remains, follow the [insufficient usage recovery steps](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/) for the billed account.
+
+If auto-reload is enabled, unattended runs can trigger repeated purchases, subject to the team's [monthly purchase limit](/support-and-community/plans-and-billing/purchasing-usage/#configuring-a-monthly-spend-limit).
+
+## Enterprise funding
+
+For contracted allowances, shared pools, and credit-billed terms, see [Enterprise billing](/support-and-community/plans-and-billing/enterprise-billing/#usage-under-your-contract).
+
+## Discounts
+
+Warp does not currently offer student or non-profit discounts or program credits.
+
+The Free plan is available to developers at any company size. Alternatively, build and use Warp's open-source client directly. See [Contributing to Warp](/support-and-community/community/contributing/).
+
+
+<span id="upgrading-to-scale" />
+<span id="your-included-allowance" />
+<span id="warp-agent-plans-1" />
+<span id="warp-factories" />
+<span id="resets-and-billing-units" />
+<span id="existing-purchased-balances" />
+<span id="warps-refund-policies" />
+<span id="subscription-refund-policy" />
+<span id="purchased-usage-refund-policy" />
+<span id="warp-plans-and-pricing" />
+<span id="warp-terminal-and-agent-plans" />
+<span id="warp-terminal-plans" />
+<span id="warp-terminal-and-local-agents" />
+<span id="warp-terminal" />
+<span id="add-on-credits-refund-policy" />
+
+<span id="funding-factory-runs" />
+
+<BillingNavigation page="support-and-community/plans-and-billing/plans-and-funding" />
+
+## Related pages
+
+* [Usage and billing](/support-and-community/plans-and-billing/usage-and-billing/) - Understand charges and inspect usage
+* [Purchasing usage and controlling spending](/support-and-community/plans-and-billing/purchasing-usage/) - Add usage and configure purchase or consumption limits
+* [Managing billing](/support-and-community/plans-and-billing/managing-billing/) - Manage invoices, payment details, subscriptions, and refunds

@@ -12,7 +12,7 @@ Create an environment when a standalone cloud workflow needs repositories, a too
 ## Prerequisites
 
 * **GitHub repositories** - Add one or more repositories for the agent to clone and work in.
-* **GitHub authorization** - Give the run's repository identity access to the repositories. For factory runs, check the [GitHub connection](/factories/integrations/github/) and [credential strategy](/factories/factory-as-code/#credentialstrategy). Standalone automation using an agent API key follows [team GitHub authorization](/platform/team-access-billing-and-identity/#team-github-authorization).
+* **GitHub authorization** - Give the run's repository identity access to the repositories. For factory runs, check the [GitHub connection](/factories/integrations/github/) and [credential strategy](/factories/factory-as-code/#credentialstrategy). Standalone automation using an agent API key follows [team GitHub authorization](/platform/access-and-identity/#team-github-authorization).
 * **Docker image** - Use a publicly accessible image that can build and run your code. Official [node](https://hub.docker.com/_/node), [python](https://hub.docker.com/_/python), and [rust](https://hub.docker.com/_/rust) images work for many projects. You can also use [Warp's prebuilt dev images](https://github.com/warpdotdev/oz-dev-environments).
 
 Use a glibc-based image such as Debian, Ubuntu, or a default non-Alpine image from Docker Hub. If the runtime fails to start with a musl-based image such as Alpine, switch to a glibc-based image before retrying.

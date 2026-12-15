@@ -603,7 +603,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					label: 'Plans & support',
 					items: [
 						{ slug: 'factories/teams-and-admin-controls', label: 'Teams' },
-						{ slug: 'factories/managing-plans-and-billing', label: 'Plans' },
+						{ label: 'Plans and billing', link: '/support-and-community/plans-and-billing/factory-billing/' },
 						{ slug: 'platform/transitioning-from-oz', label: 'Transitioning from Oz' },
 						{ slug: 'factories/troubleshooting', label: 'Troubleshooting' },
 					],
@@ -731,7 +731,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							],
 						},
 						{ label: 'API & SDKs', link: '/factories/developer-tools/' },
-						{ slug: 'platform/team-access-billing-and-identity', label: 'Cloud run access and billing' },
+						{ slug: 'platform/access-and-identity', label: 'Cloud run access and identity' },
 						{ slug: 'platform/faqs', label: 'Cloud agent FAQs' },
 						{ slug: 'platform/unmanaged-execution', label: 'Unmanaged execution' },
 					],
@@ -804,6 +804,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 			// moved to the bottom of this tab in the same pass: the tab is entered
 			// for help far more often than for community links, so troubleshooting,
 			// billing, and privacy now come first.
+			id: 'support',
 			label: 'Support',
 			link: '/support-and-community/',
 			icon: 'comment',
@@ -827,11 +828,19 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					label: 'Plans & billing',
 					items: [
 						{ slug: 'support-and-community/plans-and-billing', label: 'Overview' },
-						{ slug: 'support-and-community/plans-and-billing/plans-pricing-refunds', label: 'Plans, pricing, and refunds' },
-						'support-and-community/plans-and-billing/credits',
-						'support-and-community/plans-and-billing/add-on-credits',
-						{ slug: 'support-and-community/plans-and-billing/platform-credits', label: 'Platform usage' },
-						'support-and-community/plans-and-billing/pricing-faqs',
+						{
+							label: 'Usage and billing',
+							collapsed: true,
+							items: [
+								{ slug: 'support-and-community/plans-and-billing/usage-and-billing', label: 'Overview' },
+								{ slug: 'support-and-community/plans-and-billing/factory-billing', label: 'Factory billing' },
+								{ slug: 'support-and-community/plans-and-billing/enterprise-billing', label: 'Enterprise billing' },
+							],
+						},
+						{ slug: 'support-and-community/plans-and-billing/plans-and-funding', label: 'Plans and funding' },
+						{ slug: 'support-and-community/plans-and-billing/purchasing-usage', label: 'Purchases and spending' },
+						{ slug: 'support-and-community/plans-and-billing/managing-billing', label: 'Managing billing' },
+						{ slug: 'support-and-community/plans-and-billing/pricing-faqs', label: 'Pricing FAQs' },
 					],
 				},
 				{
@@ -904,7 +913,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 				{
 					label: 'Support & resources',
 					items: [
-						'enterprise/support-and-resources/billing',
+						{ label: 'Billing', link: '/support-and-community/plans-and-billing/enterprise-billing/' },
 						{ slug: 'enterprise/support-and-resources/troubleshooting-login', label: 'Troubleshooting login' },
 						{ slug: 'enterprise/support-and-resources/feedback-and-feature-requests', label: 'Feedback and feature requests' },
 						{ slug: 'enterprise/getting-started/faq', label: 'FAQ' },
