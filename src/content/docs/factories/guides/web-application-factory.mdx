@@ -91,7 +91,7 @@ One implement worker can serve both areas when it knows where each lives and how
      Verification (the commands you ran and their results).
    ```
 
-2. If your factory uses `blueprint.extends: warp/core@^1`, you can stop after step 1 and pass test commands through `params.implement.verification_instructions` and browser checks through `visual_verification`. Because inline `stages` cannot coexist with `extends` in the same `blueprint` block, switch to an editable stage graph before completing steps 2–4 below or adding a custom `verify` stage:
+2. If your factory uses `blueprint.extends: warp/core@^1`, you can stop after step 1 and pass test commands through `params.implement.verification_instructions` and browser checks through `visual_verification`. Because inline `stages` cannot coexist with `extends` in the same `blueprint` block, switch to an editable stage graph before completing steps 3–5 below or adding a custom `verify` stage:
    * **Warp-managed definition** - [Eject the blueprint](/factories/shared-components/#ejecting-to-local-files) from the **Blueprint** page in the factory dashboard. Ejecting makes the stages local and stops automatic Warp updates for that blueprint.
    * **GitHub-backed definition** - Replace `blueprint.extends` in `factory.yaml` with an inline `blueprint` (`worker`, `start`, and `stages`), or embed `warp/core@^1` inside a custom outer stage graph as in [`embedded-core-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/embedded-core-blueprint).
 
