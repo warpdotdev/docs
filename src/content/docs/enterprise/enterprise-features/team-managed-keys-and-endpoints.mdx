@@ -47,7 +47,7 @@ Choose team-managed keys and endpoints to route through provider APIs (OpenAI, A
 ### First-party keys and custom endpoints
 
 * **First-party keys (BYOK)** - The admin adds an API key for a provider Warp supports (OpenAI, Anthropic, or Google). Members select the normal Warp model for that provider, and Warp uses the team key unless a permitted personal key takes precedence in a local run. See [member key precedence](#member-key-precedence).
-* **Custom endpoints (BYOE)** - The admin adds one or more custom inference endpoints, each with a name, API schema (**OpenAI Chat Completions**, **OpenAI Responses**, or **Anthropic Messages**), base URL, API key, and one or more models (a model slug sent to the endpoint and an optional display alias). Team endpoint models appear in every member's model picker labeled with the endpoint name, and in compatible third-party harness model pickers labeled `(Custom)`.
+* **Custom endpoints (BYOE)** - The admin adds one or more custom inference endpoints, each with a name, API schema (OpenAI Chat Completions, OpenAI Responses, or Anthropic Messages), base URL, API key, and one or more models (a model slug sent to the endpoint and an optional display alias). Team endpoint models appear in every member's model picker labeled with the endpoint name, and in compatible third-party harness model pickers labeled `(Custom)`.
 
 ### Third-party harness compatibility
 
@@ -55,10 +55,10 @@ In cloud and factory runs, third-party harnesses can route through team-managed 
 
 | Harness | Supported endpoint schemas |
 | --- | --- |
-| Warp Agent | **OpenAI Chat Completions**, **OpenAI Responses**, **Anthropic Messages** |
-| Claude Code | **Anthropic Messages** |
-| Codex | **OpenAI Responses** (ACP runs; native PTY gateways aren't supported) |
-| Pi | **Anthropic Messages**, **OpenAI Responses**, **OpenAI Chat Completions** |
+| Warp Agent | OpenAI Chat Completions, OpenAI Responses, Anthropic Messages |
+| Claude Code | Anthropic Messages |
+| Codex | OpenAI Responses (ACP runs; native PTY gateways aren't supported) |
+| Pi | Anthropic Messages, OpenAI Responses, OpenAI Chat Completions |
 
 If a selected custom endpoint is disabled, missing, or misconfigured at run startup, the run fails rather than falling back to another provider.
 
@@ -131,7 +131,7 @@ Warp encrypts team API keys and endpoint URLs at rest. Members receive model nam
 
 For the Warp Agent, Warp uses the stored credentials from Warp's servers without delivering them to member devices or cloud agent environments.
 
-For third-party harnesses (Claude Code, Codex, and Pi) running against a team custom endpoint, Warp delivers the resolved gateway URL and API key to the authorized cloud run sandbox at startup so the harness can call the gateway directly. Same-user code and the execution host can read that key during the run. See [Factory security credential boundaries](/factories/security/#credential-boundaries) for details.
+For third-party harnesses (Claude Code, Codex, and Pi) running against a team custom endpoint, Warp delivers the resolved gateway URL and API key to the authorized cloud run sandbox at startup so the harness can call the gateway directly. Same-user code and the execution host can read that key during the run. See [factory security credential boundaries](/factories/security/#credential-boundaries) for details.
 
 ### Zero Data Retention (ZDR)
 

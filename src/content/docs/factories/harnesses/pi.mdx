@@ -12,7 +12,7 @@ Pi is a coding agent that supports multiple model providers. Use it as a factory
 
 ## Models and credentials
 
-Choose a model from Pi's catalog or from a [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#third-party-harness-compatibility) in the agent's "Model" dropdown. Native Pi models use `provider/model` identifiers and depend on the selected credential or configured provider team defaults. Team custom endpoints support all three endpoint schemas (**Anthropic Messages**, **OpenAI Responses**, and **OpenAI Chat Completions**), appear labeled `(Custom)`, and use the endpoint's stored API key without a separate provider auth secret.
+Choose a model from Pi's catalog or from a [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#third-party-harness-compatibility) in the agent's "Model" dropdown. Native Pi models use `provider/model` identifiers and depend on the selected credential or configured provider team defaults. Team custom endpoints support all three endpoint schemas (Anthropic Messages, OpenAI Responses, and OpenAI Chat Completions), appear labeled `(Custom)`, and use the endpoint's stored API key without a separate provider auth secret.
 
 On Warp-hosted runs, Pi uses the selected model provider's configured team default unless you select a different team-owned provider secret. Pi accepts compatible Anthropic and OpenAI API key secrets, as well as LLM provider API key secrets for other providers in its catalog. A personal key stored on your device is not a factory credential.
 
