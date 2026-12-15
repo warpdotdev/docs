@@ -601,6 +601,23 @@ workerDefaults:
 | <span id="agentdefaultssecrets" />`secrets` | No | No defaults declared here | Managed secrets inherited by workers without their own list. A worker-level list replaces this list; factory-wide [`secrets`](#secrets) still apply. |
 | <span id="agentdefaultsmcpservers" />`mcpServers` | No | No defaults declared here | MCP servers inherited by workers without their own map. A worker-level map replaces this map; factory-wide servers still apply. Uses the [`mcpServers`](#mcpservers) syntax. |
 
+#### `workerDefaults.assignmentCommands`
+
+**Optional.**
+A list of shell-command strings run for each assignment, after workspace preparation (including runner [`setupCommands`](#runnersnameyaml)) and before the agent starts.
+
+A worker inherits this list when its frontmatter omits `assignmentCommands`. A worker-level list replaces the defaults rather than appending to them. Set `assignmentCommands: []` in the worker's frontmatter to clear the inherited commands.
+
+For example, if your runner image includes Node.js and npm, check their versions before each assignment:
+
+```yaml title="factory.yaml"
+workerDefaults:
+  model: auto
+  assignmentCommands:
+    - node --version
+    - npm --version
+```
+
 <span id="agentdefaultsmodel" />
 
 #### `workerDefaults.model`
@@ -766,6 +783,7 @@ All frontmatter keys are optional.
 | `networkPolicy` | Combines with the factory's [`networkPolicy`](#networkpolicy); denials at either scope take precedence over user-configured allowances. |
 | `model`, `harness` | Override the corresponding [`workerDefaults`](#workerdefaults). Set at most one. |
 | `runner`, `environmentId`, `secrets`, `mcpServers`, `workerHost`, `computerUseModel` | Override the corresponding [`workerDefaults`](#workerdefaults), subject to each field's inheritance rules. |
+| `assignmentCommands` | List of shell-command strings for each assignment. Inherits [`workerDefaults.assignmentCommands`](#workerdefaultsassignmentcommands) when omitted. A declared list replaces the defaults; `[]` clears them. |
 | `idleTimeoutMinutes` | Keeps a completed session available for follow-up for 1 through 60 minutes. Omit it or use `null` to inherit. Without an inherited or run-level value, Warp uses 10 minutes, or 60 minutes for an orchestrated child run. |
 
 A worker's `harness` overrides only the fields you specify, inheriting the rest from [`workerDefaults.harness`](#workerdefaultsharness) or, when using `extends`, the shared worker's `harness`. Changing `type` replaces the inherited harness configuration. Set `auth` to `null` to clear inherited authentication.
@@ -1030,6 +1048,8 @@ tasks:
 | `stage` | Exactly one target | None | Blueprint stage to enter directly for each trial. Trials stop when that stage completes. Mutually exclusive with `worker`, `agent`, and `scope_mode`. |
 | `scope_mode` | Exactly one target | None | Set to `task` to evaluate the complete logical task tree through the factory's normal entry worker. Mutually exclusive with `worker`, `agent`, and `stage`. |
 
+`scopeMode` is an alias for `scope_mode`. Set only one spelling.
+
 ### `correctnessScorer`
 
 **Optional.**
@@ -1127,6 +1147,8 @@ exactly one declared label.
 | <span id="samplingrate" />`samplingRate` | No | `10` | Percentage of eligible runs to score, from 0 through 100. Rounds to two decimal places; `0` disables automatic scoring. |
 | <span id="model" />`model` | When `scorerDefaults.model` is absent | `scorerDefaults.model` | Model that judges runs. A local value overrides the shared default. |
 | <span id="selfimprovement-1" />`selfImprovement` | No | `false` | When `true`, failing scores can feed Self-improvement, which proposes definition changes in pull requests. |
+
+`scopeMode` is an alias for `scope_mode`. Set only one spelling.
 
 <span id="agents" />
 
