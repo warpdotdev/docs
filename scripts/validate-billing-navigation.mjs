@@ -88,7 +88,7 @@ assert.equal(coverage.originalQuestionCount, 52);
 assert.equal(coverage.questions.length, coverage.originalQuestionCount);
 assert.equal(new Set(coverage.questions.map(question => question.originalId)).size, coverage.originalQuestionCount);
 const faq = load(owners[4]);
-assert.equal(coverage.questions.filter(question => question.disposition === 'updated').length, 3);
+assert.equal(coverage.questions.filter(question => question.disposition === 'updated').length, 4);
 assert.ok(!faq.querySelector('main .sl-markdown-content').textContent.includes('May 2026'));
 assert.ok(!load(owners[1]).querySelector('main .sl-markdown-content').textContent.includes('May 21'));
 assert.equal(faq.querySelectorAll('main h3').length, 36);

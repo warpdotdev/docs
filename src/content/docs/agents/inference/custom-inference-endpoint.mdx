@@ -10,7 +10,7 @@ Warp supports **custom inference endpoints** for users who want to power agents 
 **Your endpoint must be reachable at a public URL.** Requests route through Warp's servers (see [How it works](#how-it-works)), so Warp must be able to reach your endpoint over the public internet. `localhost`, private or internal network addresses, and internal-only services — such as a LiteLLM proxy that's only reachable inside your network — are rejected. To use an internal or local endpoint, first expose it at a public HTTPS URL. See [Network requirements](#network-requirements) for details.
 
 :::note
-For Warp Terminal and local agents, personal endpoints are available on the Free plan and eligible paid plans for individuals and organizations with 10 or fewer employees, subject to Warp's [Terms of Service](https://www.warp.dev/legal/terms-of-service). Larger organizations need the Business or Enterprise plan.
+For local Warp Agent runs, personal endpoints are available on the Free plan and eligible paid plans for individuals and organizations with 10 or fewer employees, subject to Warp's [Terms of Service](https://www.warp.dev/legal/terms-of-service). Larger organizations need the Business or Enterprise plan.
 :::
 
 ## Key features
@@ -69,9 +69,9 @@ External inference bills are not fully represented in Warp's usage totals.
 
 <span id="warp-terminal-and-local-agents" />
 
-### Warp Terminal
+### Warp Agent
 
-Local endpoint-routed runs on the Business and Enterprise plans incur [platform charges](/support-and-community/plans-and-billing/usage-and-billing/#local-platform-charges). The Free, Build, and Max plans do not incur local platform charges.
+Local endpoint-routed runs on the Business, Scale, and Enterprise plans incur [platform charges](/support-and-community/plans-and-billing/usage-and-billing/#local-platform-charges). The Free, Build, and Max plans do not incur local platform charges.
 
 ### Warp Factories
 

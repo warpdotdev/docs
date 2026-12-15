@@ -43,7 +43,7 @@ Existing Build, Max, and Business subscriptions retain their plan-specific per-s
 
 #### Free-plan funding
 
-On Free plans, you can [purchase usage](/support-and-community/plans-and-billing/purchasing-usage/#buying-usage) or [bring your own inference](https://docs.warp.dev/agents/inference/bring-your-own-api-key/) without subscribing. Personal BYOK has [organization-size requirements](https://docs.warp.dev/agents/inference/bring-your-own-api-key/).
+On Free plans, you can [purchase usage](/support-and-community/plans-and-billing/purchasing-usage/#buying-usage) or [bring your own inference](/agents/inference/bring-your-own-api-key/) without subscribing. Personal BYOK has [organization-size requirements](/agents/inference/bring-your-own-api-key/).
 
 Warp-provided inference is pay-as-you-go on Free plans. Check your account for any included allowance. Without a usable allowance, purchased usage, or your own inference, conversations cannot use Warp-provided models, including conversations started from prompt suggestions.
 
@@ -80,7 +80,7 @@ The usage balance charged for a standalone cloud run depends on how the run star
 * **Agent API key runs** - Draw from eligible shared team usage, not the team owner's personal included allowance. Cloud agents do not receive a separate per-seat allowance.
 * **User-created schedules** - Draw from the creator's eligible usage by default. Schedules configured to run as a cloud agent draw from shared team usage instead.
 
-For integration-triggered runs, check the [configured execution identity](https://docs.warp.dev/platform/access-and-identity/) to identify the funding source. Standalone GitHub integration runs are attributed to the teammate who wrote the mention, and that teammate's team is billed.
+For integration-triggered runs, check the [configured execution identity](/platform/access-and-identity/) to identify the funding source. Standalone GitHub integration runs are attributed to the teammate who wrote the mention, and that teammate's team is billed.
 
 If no usable balance remains, follow the [insufficient usage recovery steps](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/) for the billed account.
 
