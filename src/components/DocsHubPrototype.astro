@@ -1,0 +1,202 @@
+---
+import { hubProducts, hubResources } from '../data/docs-hub-prototype';
+import { HUB_PROTOTYPE_PREFIX, hubVariants } from '../lib/docs-hub-prototype.mjs';
+import { sidebarTopics } from '../sidebar';
+
+interface Props { variant: string }
+const { variant } = Astro.props;
+const selected = hubVariants.find((item) => item.id === variant)!;
+const sections = sidebarTopics.map((topic) => ({
+	label: typeof topic.label === 'string' ? topic.label : 'Documentation',
+	href: topic.link === '/' ? '/terminal/editor/' : topic.link,
+}));
+---
+
+<div class="hub-prototype not-content" data-hub-prototype={variant}>
+	<aside class="review-strip" aria-label="Prototype review controls" data-pagefind-ignore>
+		<div class="review-label">Landing-page study <span>· Not a published design</span></div>
+		<nav aria-label="Compare landing-page prototypes">
+			{hubVariants.map((item) => (
+				<a href={`${HUB_PROTOTYPE_PREFIX}${item.id}/`} aria-current={variant === item.id ? 'page' : undefined}>
+					{item.label}
+				</a>
+			))}
+		</nav>
+		<p>Links open the existing docs with their current navigation. Use your browser’s Back button to return.</p>
+	</aside>
+
+	<p class="hub-intro">Find the documentation for what you’re building, the terminal you use, or the agent you work with.</p>
+
+	{variant === 'products' && (
+		<section aria-label="Explore Warp">
+			<div class="section-heading"><h2>Explore Warp</h2><span>Choose your starting point</span></div>
+			<div class="product-grid">
+				{hubProducts.map((product, index) => (
+					<article class="product-card" data-product={product.id}>
+						<div class={`product-symbol symbol-${product.id}`} aria-hidden="true">{['⠿', '>_', '✳'][index]}</div>
+						<h3><a href={product.href} data-hub-destination>{product.name}<span aria-hidden="true"> ↗</span></a></h3>
+						<p>{product.summary}</p>
+						<ul class="doc-links">
+							{product.links.map((link) => (
+								<li><a href={link.href} data-hub-destination>{link.label}<span aria-hidden="true"> →</span></a></li>
+							))}
+						</ul>
+					</article>
+				))}
+			</div>
+		</section>
+	)}
+
+	{variant === 'tasks' && (
+		<>
+			<section aria-label="Explore Warp">
+				<div class="section-heading"><h2>Explore Warp</h2><span>Three ways to work</span></div>
+				<div class="product-grid compact-products">
+					{hubProducts.map((product) => (
+						<article data-product={product.id}>
+							<h3><a href={product.href} data-hub-destination>{product.name}<span aria-hidden="true"> ↗</span></a></h3>
+							<p>{product.summary}</p>
+						</article>
+					))}
+				</div>
+			</section>
+			<section aria-label="Start with a task">
+				<div class="section-heading"><h2>Start with a task</h2><span>Go directly to the instructions</span></div>
+				<div class="task-grid">
+					{hubProducts.flatMap((product) => product.links.map((link) => (
+						<a class="task-link" href={link.href} data-hub-destination data-product={product.id}>
+							<span class="eyebrow">{product.name} <span aria-hidden="true">/</span> {link.group}</span>
+							<span>{link.label}<span class="link-arrow" aria-hidden="true"> →</span></span>
+						</a>
+					)))}
+				</div>
+			</section>
+		</>
+	)}
+
+	{variant === 'directory' && (
+		<section aria-label="Browse the documentation">
+			<div class="section-heading"><h2>Browse the documentation</h2><span>Products, features, and platform</span></div>
+			<div class="directory">
+				{hubProducts.map((product, index) => (
+					<article class="directory-row" data-product={product.id}>
+						<div class="directory-product">
+							<span class="eyebrow" aria-hidden="true">0{index + 1}</span>
+							<h3><a href={product.href} data-hub-destination>{product.name}<span aria-hidden="true"> ↗</span></a></h3>
+							<p>{product.summary}</p>
+						</div>
+						<div class="directory-groups">
+							{[...new Set(product.links.map((link) => link.group))].map((group) => (
+								<div>
+									<h4>{group}</h4>
+									<ul class="doc-links">
+										{product.links.filter((link) => link.group === group).map((link) => (
+											<li><a href={link.href} data-hub-destination>{link.label}<span aria-hidden="true"> →</span></a></li>
+										))}
+									</ul>
+								</div>
+							))}
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
+	)}
+
+	<section class="resources" aria-label="Resources and support">
+		<div class="section-heading"><h2>Resources and support</h2><span>Across Warp</span></div>
+		<div class="resource-grid">
+			{hubResources.map((resource) => (
+				<a href={resource.href} data-hub-resource>
+					<span>{resource.label}<span aria-hidden="true"> →</span></span>
+					<small>{resource.description}</small>
+				</a>
+			))}
+		</div>
+	</section>
+
+	<details class="all-sections">
+		<summary>All current docs sections</summary>
+		<nav aria-label="All current documentation sections">
+			{sections.map((section) => <a href={section.href}>{section.label}</a>)}
+		</nav>
+	</details>
+
+	<details class="review-notes" data-pagefind-ignore>
+		<summary>Review this direction</summary>
+		<p>{selected.question}</p>
+		<p>All three variants use the same product descriptions and destination links. The proposed grouping places cloud workflows under Warp Factories and CLI under Warp Agent. Existing destination pages and tabs have not been reorganized.</p>
+		<p>Try finding factory setup, Terminal themes, CLI installation, a standalone schedule, and billing. Note your first choice, any backtracking, and whether the destination matches its label.</p>
+		<a href="/">Compare with the current homepage</a>
+	</details>
+</div>
+
+<style>
+	.hub-prototype { --hub-gap: 1.5rem; padding-bottom: 3rem; }
+	.hub-prototype :is(h2, h3, h4, p, ul) { margin: 0; }
+	.hub-prototype a { color: var(--sl-color-text-accent); text-decoration: none; }
+	.hub-prototype a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+	.hub-prototype :is(a, summary):focus-visible { outline: 2px solid var(--sl-color-accent-high); outline-offset: 4px; border-radius: var(--sl-radius-xs); }
+	.hub-prototype section + section { margin-top: 3rem; }
+	.hub-prototype .hub-intro { color: var(--sl-color-gray-2); font-size: 1.125rem; max-width: 43rem; margin: 1.5rem 0 3rem; line-height: 1.7; }
+	.review-strip { border: 1px solid var(--sl-color-gray-5); border-radius: var(--sl-radius-md); padding: 1rem 1.25rem; background: var(--sl-color-gray-7, color-mix(in srgb, var(--sl-color-black), var(--sl-color-gray-6) 35%)); }
+	.review-label { font-size: 0.8125rem; font-weight: 600; }
+	.review-label span { font-weight: 400; color: var(--sl-color-gray-3); }
+	.review-strip nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+	.review-strip nav a { padding: 0.375rem 0.625rem; font-size: 0.8125rem; border: 1px solid var(--sl-color-gray-5); border-radius: var(--sl-radius-sm); color: var(--sl-color-gray-2); }
+	.review-strip nav a[aria-current] { background: var(--sl-color-accent-low); border-color: var(--sl-color-accent); color: var(--sl-color-text-accent); }
+	.review-strip p { font-size: 0.8125rem; color: var(--sl-color-gray-3); }
+	.section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; margin-bottom: 1.25rem; }
+	.section-heading h2 { font-size: 1.25rem; letter-spacing: -0.025em; }
+	.section-heading > span { font-size: 0.8125rem; color: var(--sl-color-gray-3); }
+	.product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hub-gap); }
+	.product-card { border: 1px solid var(--sl-color-gray-5); border-radius: var(--sl-radius-lg); padding: 1.75rem 1.5rem; }
+	.product-symbol { font-family: var(--sl-font-mono); font-size: 1.75rem; margin-bottom: 2rem; color: var(--sl-color-text-accent); line-height: 1; }
+	.symbol-terminal { font-size: 1.5rem; }
+	.hub-prototype h3 { font-size: 1.25rem; letter-spacing: -0.025em; }
+	.hub-prototype h3 a { color: var(--sl-color-white); }
+	.hub-prototype h3 a span { color: var(--sl-color-gray-3); font-size: 1rem; }
+	.hub-prototype article p { color: var(--sl-color-gray-2); font-size: 0.9375rem; line-height: 1.65; margin: 0.75rem 0 1.75rem; }
+	.doc-links { list-style: none; padding: 0; display: grid; gap: 0.875rem; }
+	.doc-links a { font-size: 0.875rem; line-height: 1.5; }
+	.compact-products { padding-bottom: 1.25rem; border-bottom: 1px solid var(--sl-color-gray-5); }
+	.task-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+	.task-link { border: 1px solid var(--sl-color-gray-5); border-radius: var(--sl-radius-md); padding: 1rem 1.125rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9375rem; }
+	.task-link:hover { background: var(--sl-color-gray-7, var(--sl-color-gray-6)); }
+	.eyebrow { font-size: 0.6875rem; letter-spacing: 0.035em; color: var(--sl-color-gray-3); }
+	.link-arrow { white-space: nowrap; }
+	.directory { border-top: 1px solid var(--sl-color-gray-5); }
+	.directory-row { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; padding: 2rem 0; border-bottom: 1px solid var(--sl-color-gray-5); }
+	.directory-product h3 { margin-top: 0.5rem; }
+	.directory-product p { max-width: 23rem; }
+	.directory-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; align-content: start; }
+	.directory-groups h4 { color: var(--sl-color-gray-3); font-size: 0.8125rem; font-weight: 500; margin-bottom: 0.75rem; }
+	.resources { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--sl-color-gray-5); }
+	.resource-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+	.resource-grid a { display: flex; flex-direction: column; gap: 0.375rem; font-size: 0.875rem; }
+	.resource-grid small { font-size: 0.8125rem; color: var(--sl-color-gray-3); }
+	.all-sections, .review-notes { margin-top: 2rem; font-size: 0.875rem; }
+	summary { cursor: pointer; color: var(--sl-color-gray-2); padding: 0.375rem 0; }
+	.all-sections nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1rem; }
+	.review-notes { border-top: 1px solid var(--sl-color-gray-5); padding-top: 1rem; }
+	.review-notes p { max-width: 52rem; color: var(--sl-color-gray-2); margin: 1rem 0; line-height: 1.6; }
+	@media (max-width: 55rem) {
+		.product-grid { grid-template-columns: 1fr; }
+		.product-symbol { margin-bottom: 1.25rem; }
+		.task-grid, .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.directory-row { grid-template-columns: 1fr; gap: 0.5rem; }
+	}
+	@media (max-width: 32rem) {
+		.task-grid, .resource-grid, .directory-groups { grid-template-columns: 1fr; }
+		.product-card { padding: 1.25rem; }
+		.review-strip { padding: 0.875rem; }
+	}
+</style>
+
+<style is:global>
+	html:has([data-hub-prototype]) .main-pane .sl-container { max-width: 72rem; }
+	html:has([data-hub-prototype]) main { padding-top: 2rem; }
+	html:has([data-hub-prototype]) main > .content-panel:first-of-type { padding-bottom: 0; border: 0; }
+	html:has([data-hub-prototype]) h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.04em; }
+	html:has([data-hub-prototype]) main footer { display: none; }
+</style>

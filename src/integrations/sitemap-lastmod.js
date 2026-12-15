@@ -3,10 +3,12 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { parseHTML } from 'linkedom';
+import { isHubPrototypePath } from '../lib/docs-hub-prototype.mjs';
 
 export default function sitemapLastmod() {
 	let outputRoot;
 	const integration = sitemap({
+		filter: (page) => !isHubPrototypePath(new URL(page).pathname),
 		serialize: async (item) => {
 			const pathname = decodeURIComponent(new URL(item.url).pathname);
 			const htmlPath = path.join(outputRoot, pathname, 'index.html');
