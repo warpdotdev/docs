@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { getGitModifiedDate } from './git-history.js';
+import { withLastmod } from '../integrations/sitemap-lastmod.js';
 import { parseHTML } from 'linkedom';
 import { build } from 'esbuild';
 import { transform } from '@astrojs/compiler-rs';
@@ -82,7 +83,7 @@ test('a shallow clone with a reachable origin gets its full history back', () =>
 	assert.equal(getGitModifiedDate(path.join(clone, 'old.md'))?.toISOString(), '2026-01-01T00:00:00.000Z');
 });
 
-test('real route middleware and sidebar omit every date after failed history recovery', async () => {
+test('real sidebar omits untrusted dates and aligns automatic dates after history recovery', async () => {
 	const { dir, origin, git } = fixture();
 	const clone = path.join(dir, 'site');
 	git(dir, 'clone', '-q', '--depth', '1', `file://${origin}`, clone);
@@ -92,13 +93,14 @@ test('real route middleware and sidebar omit every date after failed history rec
 	assert.match(recovery.stderr, /dates will be omitted/);
 	// Compile the actual middleware and actual sidebar. Only unrelated virtual
 	// site configuration, table-of-contents children, and CSS are fixture inputs.
+	let globalLastUpdated = true;
 	const plugins = [{
 		name: 'starlight-fixture',
 		setup(bundler) {
 			bundler.onResolve({ filter: /^virtual:starlight\// }, ({ path }) => ({ path, namespace: 'fixture' }));
 			bundler.onLoad({ filter: /.*/, namespace: 'fixture' }, ({ path }) => ({
 				contents: path.endsWith('/user-config')
-					? 'export default { title: "Fixture", titleDelimiter: "|" };'
+					? `export default { title: "Fixture", titleDelimiter: "|", lastUpdated: ${globalLastUpdated} };`
 					: 'export default "nav";',
 			}));
 			bundler.onResolve({ filter: /^astro\/runtime\// }, ({ path }) => ({ path: import.meta.resolve(path), external: true }));
@@ -110,7 +112,7 @@ test('real route middleware and sidebar omit every date after failed history rec
 		const result = await build({ bundle: true, write: false, platform: 'node', format: 'esm', plugins, ...options });
 		return import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString('base64')}`);
 	};
-	const { onRequest } = await load({ entryPoints: [path.join(project, 'src/routeData.ts')] });
+	let { onRequest } = await load({ entryPoints: [path.join(project, 'src/routeData.ts')] });
 	const sidebar = path.join(project, 'src/components/CustomPageSidebar.astro');
 	const { default: Sidebar } = await load({
 		stdin: {
@@ -119,9 +121,9 @@ test('real route middleware and sidebar omit every date after failed history rec
 		},
 	});
 	const container = await AstroContainer.create();
-	const render = async () => {
+	const render = async (lastUpdated) => {
 		const route = {
-			entry: { filePath: path.join(clone, 'old.md'), data: { title: 'Fixture' } },
+			entry: { filePath: path.join(clone, 'old.md'), data: { title: 'Fixture', lastUpdated } },
 			lastUpdated: new Date('2026-03-01T00:00:00Z'), head: [], lang: 'en', toc: { items: [] }, sidebar: [],
 		};
 		const locals = { starlightRoute: route };
@@ -134,11 +136,30 @@ test('real route middleware and sidebar omit every date after failed history rec
 	assert.equal(Boolean(untrusted.querySelector('.sidebar-footer__updated')), false, 'No empty Last updated label');
 	assert.equal(untrustedRoute.lastUpdated, undefined);
 	assert.equal(untrustedRoute.head.some((entry) => entry.attrs?.property === 'article:modified_time'), false);
+	const { route: untrustedOverride, document: untrustedOverrideSidebar } = await render(new Date('2025-12-01T00:00:00Z'));
+	assert.equal(untrustedOverride.lastUpdated, undefined);
+	assert.equal(Boolean(untrustedOverrideSidebar.querySelector('.sidebar-footer__updated')), false);
 	// The same authored file regains its true date once complete history is available.
 	git(clone, 'fetch', '--unshallow', `file://${origin}`);
 	const { route: trustedRoute, document: trusted } = await render();
 	const expected = getGitModifiedDate(path.join(clone, 'old.md')).toISOString();
-	// Trusted history leaves Starlight's existing sidebar value untouched.
-	assert.equal(trusted.querySelector('.sidebar-footer__updated time')?.getAttribute('datetime'), '2026-03-01T00:00:00.000Z');
-	assert.equal(trustedRoute.head.find((entry) => entry.attrs?.property === 'article:modified_time')?.attrs.content, expected);
+	assert.equal(expected, '2026-01-01T00:00:00.000Z');
+	assert.equal(trusted.querySelector('.sidebar-footer__updated time')?.getAttribute('datetime'), expected);
+	const meta = trustedRoute.head.find((entry) => entry.attrs?.property === 'article:modified_time')?.attrs.content;
+	assert.equal(meta, expected);
+	assert.equal(withLastmod({ url: 'https://example.test/' }, `<meta property="article:modified_time" content="${meta}">`).lastmod, expected);
+	const { route: hiddenRoute, document: hiddenSidebar } = await render(false);
+	assert.equal(hiddenRoute.lastUpdated, undefined);
+	assert.equal(Boolean(hiddenSidebar.querySelector('.sidebar-footer__updated')), false);
+	const override = new Date('2025-12-01T00:00:00Z');
+	const { route: overrideRoute, document: overrideSidebar } = await render(override);
+	assert.equal(overrideRoute.lastUpdated.toISOString(), override.toISOString());
+	assert.equal(overrideSidebar.querySelector('.sidebar-footer__updated time')?.getAttribute('datetime'), override.toISOString());
+	assert.equal(overrideRoute.head.find((entry) => entry.attrs?.property === 'article:modified_time')?.attrs.content, expected);
+	globalLastUpdated = false;
+	({ onRequest } = await load({ entryPoints: [path.join(project, 'src/routeData.ts')] }));
+	const { document: globallyHidden } = await render();
+	assert.equal(Boolean(globallyHidden.querySelector('.sidebar-footer__updated')), false);
+	const { document: optedIn } = await render(true);
+	assert.equal(optedIn.querySelector('.sidebar-footer__updated time')?.getAttribute('datetime'), expected);
 });

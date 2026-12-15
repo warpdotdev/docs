@@ -19,10 +19,14 @@ export const onRequest = defineRouteMiddleware((context) => {
 	const route = context.locals.starlightRoute;
 	const head = route.head;
 	// Freshness describes the authored entry file, not transitive imports such
-	// as shared components or vars. Metadata and sitemap share its git date.
-	// Preserve Starlight's sidebar value only when that history is trustworthy.
+	// as shared components or vars. Automatic sidebar dates, metadata, and
+	// sitemap share its git date; explicit sidebar overrides remain separate.
 	const modified = getGitModifiedDate(route.entry.filePath);
 	if (modified) {
+		const sidebarSetting = route.entry.data.lastUpdated ?? config.lastUpdated;
+		route.lastUpdated = sidebarSetting instanceof Date
+			? sidebarSetting
+			: sidebarSetting ? modified : undefined;
 		head.push({
 			tag: 'meta',
 			attrs: { property: 'article:modified_time', content: modified.toISOString() },
