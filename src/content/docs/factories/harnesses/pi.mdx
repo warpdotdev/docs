@@ -12,9 +12,9 @@ Pi is a coding agent that supports multiple model providers. Use it as a factory
 
 ## Models and credentials
 
-Choose a model from Pi's catalog or from a [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#third-party-harness-compatibility) in the agent's "Model" dropdown. Native Pi models use `provider/model` identifiers and depend on the selected credential or configured provider team defaults. Team custom endpoints support all three endpoint schemas (Anthropic Messages, OpenAI Responses, and OpenAI Chat Completions), appear labeled `(Custom)`, and use the endpoint's stored API key without a separate provider auth secret.
+Choose a model from Pi's catalog or from a [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#harness-compatibility) in the agent's "Model" dropdown. Native Pi models use `provider/model` identifiers. Team endpoint models appear labeled `(Custom)` and use the endpoint's stored API key without a separate provider auth secret.
 
-On Warp-hosted runs, Pi uses the selected model provider's configured team default unless you select a different team-owned provider secret. Pi accepts compatible Anthropic and OpenAI API key secrets, as well as LLM provider API key secrets for other providers in its catalog. A personal key stored on your device is not a factory credential.
+For native catalog models on Warp-hosted runs, Pi uses the selected model provider's configured team default unless you select a different team-owned provider secret. Pi accepts compatible Anthropic and OpenAI API key secrets, as well as LLM provider API key secrets for other providers in its catalog. A personal key stored on your device is not a factory credential.
 
 Your provider bills inference. Warp's [platform and hosted-compute charges](/factories/harnesses/#billing) still apply. Selecting Pi does not make every local Pi extension or feature available in a factory run.
 
@@ -26,9 +26,11 @@ For a Warp-managed factory:
 
 1. Open the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>. Expand your factory in the sidebar, click **Workers**, then open the agent's **Settings** tab.
 2. Click the "Harness" dropdown and select **Pi**.
-3. If you are using a native catalog model without a team default, click the "Auth" dropdown and select a compatible team-owned provider secret. To create one, click **New LLM provider API key**, complete the provider, name, and API key fields, then click **Create secret**. If you are using a team custom endpoint, skip this step. Warp uses the endpoint's stored API key.
-4. Click the "Model" dropdown and select a model from the provider's catalog or an enabled team custom endpoint (labeled `(Custom)`). If you use a native catalog model with a team default, "Auth" displays **Team default** with the provider's secret name.
-5. Click **Save**.
+3. For a team custom endpoint model or a native catalog model with a team default, skip to step 6 without adding an auth secret. Otherwise, click the "Auth" dropdown. If a compatible team-owned provider secret is available, select it and skip to step 6.
+4. To add a new secret, click **New LLM provider API key**. Complete the provider, name, and API key fields.
+5. In the new-secret dialog, click **Create secret**.
+6. Click the "Model" dropdown and select a model from the provider's catalog or an enabled team custom endpoint (labeled `(Custom)`). If you use a native catalog model with a team default, "Auth" displays **Team default** with the provider's secret name.
+7. Click **Save**.
 
 The saved settings show Pi, the selected model, and its authentication. Start a new task for this agent and inspect its run in the [factory dashboard](/factories/factory-dashboard/) to confirm that the intended harness and model were used and that the provider accepted the credential.
 

@@ -638,7 +638,9 @@ workerDefaults:
   model: "custom:accounts/fireworks/models/glm-5p3"
 ```
 
-To route a third-party harness through a compatible team custom endpoint, set `harness.model` to the endpoint model reference. Omit `harness.auth`. Warp uses the endpoint's stored API key instead of a separate harness auth secret:
+To route a third-party harness through a compatible team custom endpoint, set `harness.model` to the endpoint model reference. Omit `harness.auth`. Warp uses the endpoint's stored API key instead of a separate harness auth secret.
+
+This example assumes you've configured a team endpoint named `corp-gateway` with the Anthropic Messages schema and added the model slug `claude-sonnet-4-6`. Replace the endpoint name and model slug with your configured values.
 
 ```yaml title="factory.yaml"
 workerDefaults:

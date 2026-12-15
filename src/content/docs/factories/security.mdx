@@ -54,7 +54,7 @@ Execution hosting doesn't select inference. Configure that boundary separately.
 
 ### Inference options for factory runs
 
-Factory agents execute as cloud agents. For runs using the Warp Agent, support varies by inference option:
+Factory agents execute as cloud agents. The table covers Warp Agent inference options and third-party harness support for team-managed custom endpoints:
 
 | Option | Support for factory runs | Team controls | Key boundary |
 | --- | --- | --- | --- |
@@ -79,6 +79,10 @@ For provider coverage, team collection controls in the Admin Panel, and factory 
 
 ### Networking for BYO inference endpoints
 
+Use the networking requirements for your selected harness. The harness determines where inference requests originate and whether private networking is supported.
+
+#### Warp Agent
+
 For factory runs using the Warp Agent and a team-managed inference endpoint, model requests are sent from Warp's servers, not your self-hosted runner or VPC. Your self-hosted runners execute checkout, tools, builds, and commands.
 
 Your inference gateway must accept connections from Warp's servers, even if your self-hosted runners can already reach it. For example, a TrueFoundry gateway on AWS needs a separate connection path for Warp's inference requests.
@@ -87,9 +91,15 @@ For a public HTTPS gateway, confirm the current backend egress addresses with yo
 
 These addresses identify Warp's servers, not connections from your self-hosted runners. The self-hosted runner's outbound connection to Warp doesn't require inbound ports on its host.
 
-If your gateway can't be exposed publicly, contact your Warp account team to confirm whether [private networking](https://docs.warp.dev/enterprise/enterprise-features/private-networking/) is available for your deployment. A private endpoint must be registered with Warp and reachable from Warp's servers; running a self-hosted runner doesn't establish this connection.
+If your gateway can't be exposed publicly, contact your Warp account team to confirm whether [private networking](https://docs.warp.dev/enterprise/enterprise-features/private-networking/) is available for your deployment. A private endpoint must be registered with Warp and reachable from Warp's servers. Running a self-hosted runner doesn't establish this connection.
 
-For third-party harnesses (Claude Code, Codex, and Pi) configured with a team-managed custom endpoint, the harness sends inference requests directly from the execution environment (Warp-hosted sandbox or self-hosted runner) to the gateway. Warp validates at startup that the endpoint uses a public HTTPS URL without query strings or fragments, so private networking applies to Warp Agent requests only. Allow outbound HTTPS access to your gateway from your execution environment and in any active [`networkPolicy`](/factories/factory-as-code/#networkpolicy).
+#### Third-party harnesses
+
+Claude Code, Codex, and Pi send inference requests directly from the execution environment to the team-managed gateway. This environment is either a Warp-hosted sandbox or a self-hosted runner.
+
+The endpoint must use a public HTTPS URL without query strings or fragments. Warp validates the URL at startup. Private networking isn't supported for this path.
+
+Allow outbound HTTPS access to your gateway from your execution environment and in any active [`networkPolicy`](/factories/factory-as-code/#networkpolicy).
 
 ## Credential boundaries
 
