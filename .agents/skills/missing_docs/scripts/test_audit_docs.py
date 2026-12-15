@@ -360,7 +360,7 @@ class TestConsistencyAudit(unittest.TestCase):
         self.assertEqual(blockers[0]["status"], "owner_confirmation")
         self.assertEqual(blockers[0]["owner"], "Product and Billing")
         self.assertEqual(blockers[0]["inconsistent_surfaces"], [
-            "src/content/docs/platform/team-access-billing-and-identity.mdx"
+            "src/content/docs/platform/access-and-identity.mdx"
         ])
         self.assertTrue(blockers[0]["unresolved_question"])
         self.assertTrue(blockers[0]["recheck_condition"])
