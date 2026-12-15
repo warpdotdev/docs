@@ -521,6 +521,30 @@ mcpServers:
     warpId: SENTRY_MCP_SERVER_ID
 ```
 
+### `hooks`
+
+**Optional.**
+[Agent Hooks](/factories/agent-hooks/) directories applied to every declared worker. Top-level `hooks` cannot be cleared by a worker and don't apply to Scorers or the Self-improvement agent. Requires the Warp Agent harness (`harness.type: oz` or `model: ...`) on every worker that receives hooks; sync rejects `hooks` when any affected worker, automation, or benchmark uses another harness.
+
+{/* TODO: Document allowDeferred on hook entries once deferred factory repositories (repositories[].deferred) are documented. */}
+
+* `format` - Required. Hook directory format. Currently accepts `cursor` (reads `hooks.json` inside `path`); additional formats are planned. See [Supported hook formats](/factories/agent-hooks/#supported-hook-formats).
+* `repository` - Optional. Attached repository (`owner`, `name`, and optional `codeForge`) containing the hook directory. Omit for an existing directory on the worker.
+* `path` - Required. Directory relative to the repository root (no leading `/`, no `..`, no backslashes; `.` for root) when `repository` is set, or an absolute directory on the worker starting with `/` when `repository` is omitted.
+* `strict` - Optional boolean (default `false`). When `true`, fails the run before start if the directory can't load, turns evaluation failures on blocking events into denials or halted prompts, and enforces `ask` on `preToolUse`.
+* `onAsk` - Optional (`deny` or `fail_run`, default `deny`). Controls headless behavior when a hook returns `ask`: `deny` denies the tool call and lets the run continue; `fail_run` denies the tool call and ends the run as failed.
+
+```yaml
+hooks:
+  - format: cursor
+    repository:
+      owner: acme
+      name: payments-service
+    path: .cursor
+    strict: true
+    onAsk: deny
+```
+
 ### `cloudProviders`
 
 **Optional.**
@@ -616,6 +640,7 @@ workerDefaults:
 | <span id="agentdefaultsenvironmentid" />`environmentId` | No | Warp manages the workspace from the factory's repositories | ID of an existing [environment](/factories/environments/). |
 | <span id="agentdefaultssecrets" />`secrets` | No | No defaults declared here | Managed secrets inherited by workers without their own list. A worker-level list replaces this list; factory-wide [`secrets`](#secrets) still apply. |
 | <span id="agentdefaultsmcpservers" />`mcpServers` | No | No defaults declared here | MCP servers inherited by workers without their own map. A worker-level map replaces this map; factory-wide servers still apply. Uses the [`mcpServers`](#mcpservers) syntax. |
+| <span id="agentdefaultshooks" />`hooks` | No | No defaults declared here | Hook directories inherited by workers without their own list. A worker can replace this list or clear it with `hooks: []`; factory-wide [`hooks`](#hooks) still apply. Uses the [`hooks`](#hooks) syntax. |
 
 #### `workerDefaults.assignmentCommands`
 
@@ -800,6 +825,7 @@ All frontmatter keys are optional.
 | `model`, `harness` | Override the corresponding [`workerDefaults`](#workerdefaults). Set at most one. |
 | `runner`, `environmentId`, `secrets`, `mcpServers`, `workerHost`, `computerUseModel` | Override the corresponding [`workerDefaults`](#workerdefaults), subject to each field's inheritance rules. |
 | `assignmentCommands` | List of shell-command strings for each assignment. Inherits [`workerDefaults.assignmentCommands`](#workerdefaultsassignmentcommands) when omitted. A declared list replaces the defaults; `[]` clears them. |
+| `hooks` | Overrides [`workerDefaults.hooks`](#agentdefaultshooks) (use `hooks: []` to clear) and takes merge and deduplication priority over factory-level [`hooks`](#hooks) (matching hooks run concurrently). Requires the Warp Agent harness. See [Agent Hooks](/factories/agent-hooks/). |
 | `idleTimeoutMinutes` | Keeps a completed session available for follow-up for 1 through 60 minutes. Omit it or use `null` to inherit. Without an inherited or run-level value, Warp uses 10 minutes, or 60 minutes for an orchestrated child run. |
 
 A worker's `harness` overrides only the fields you specify, inheriting the rest from [`workerDefaults.harness`](#workerdefaultsharness) or, when using `extends`, the shared worker's `harness`. Changing `type` replaces the inherited harness configuration. Set `auth` to `null` to clear inherited authentication.
