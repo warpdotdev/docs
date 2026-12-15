@@ -41,6 +41,8 @@ To make additional CLI harnesses or Computer Use tools available in a Linux sand
 
 For Warp-hosted runs, Warp provisions a sandbox and clones the repositories before setup. The runner's `setupCommands` run in order, followed by the environment's setup commands, before the agent begins. A setup command that exits with a nonzero status or runs longer than 30 minutes fails the run during environment setup.
 
+To pass variables computed in runner or environment `setupCommands` to the agent, harnesses, MCP servers, and follow-ups, append `KEY=VALUE` lines to `$WARP_VARS_FILE`. See [Preserve variables after setup](/factories/environments/configuring-environments/#preserve-variables-after-setup) for syntax and reserved prefixes. Self-hosted worker `setup_command` hooks use `$OZ_ENVIRONMENT_FILE` instead.
+
 Self-hosted backends apply runner settings differently, as described below.
 
 ## Runner settings by execution host
