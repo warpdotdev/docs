@@ -1,6 +1,7 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 import config from 'virtual:starlight/user-config';
 import { getMarkdownPathFromHtmlPath } from './lib/docs-markdown.js';
+import { getGitModifiedDate } from './lib/git-history.js';
 import { socialImageMeta } from './lib/social-image.js';
 
 /**
@@ -17,6 +18,22 @@ import { socialImageMeta } from './lib/social-image.js';
 export const onRequest = defineRouteMiddleware((context) => {
 	const route = context.locals.starlightRoute;
 	const head = route.head;
+	// Freshness describes the authored entry file, not transitive imports such
+	// as shared components or vars. Automatic sidebar dates, metadata, and
+	// sitemap share its git date; explicit sidebar overrides remain separate.
+	const modified = getGitModifiedDate(route.entry.filePath);
+	if (modified) {
+		const sidebarSetting = route.entry.data.lastUpdated ?? config.lastUpdated;
+		route.lastUpdated = sidebarSetting instanceof Date
+			? sidebarSetting
+			: sidebarSetting ? modified : undefined;
+		head.push({
+			tag: 'meta',
+			attrs: { property: 'article:modified_time', content: modified.toISOString() },
+		});
+	} else {
+		route.lastUpdated = undefined;
+	}
 
 	head.push({
 		tag: 'link',

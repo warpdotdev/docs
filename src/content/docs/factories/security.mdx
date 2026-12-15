@@ -7,7 +7,7 @@ sidebar:
   label: "Factory security"
 ---
 
-Warp Factories lets you choose where code runs, which providers serve inference, where run data is stored, and which credentials each agent receives. Review these boundaries separately: self-hosting execution doesn't automatically move inference or saved run data. For hosting comparisons and runner selection, see [Factory infrastructure](/factories/infrastructure/).
+Warp Factories lets you choose where code runs, which providers serve inference, where run data is stored, and which credentials each agent receives. Review these boundaries separately: self-hosting execution doesn't automatically move inference or saved run data. For hosting comparisons and runner selection, see [factory infrastructure](/factories/infrastructure/).
 
 Start here for factory-wide data, inference, credential, and access boundaries. For the domains, ports, and backend permissions needed to operate your own runners, use [Security and networking](/factories/self-hosting/security-and-networking/).
 
@@ -24,7 +24,7 @@ The diagram shows managed self-hosting with customer-configured inference and ru
 
 You can manage [factory and agent configuration as code](/factories/factory-as-code/) in a repository you control.
 
-With managed self-hosting, repository checkouts, commands, and sandbox files stay on machines you control. Prompts, results, transcripts, attachments, artifacts, and telemetry still flow through Warp and can contain code context. The Warp Agent sends model requests through Warp to the configured inference provider. Claude Code and Codex call their providers directly from the execution environment. See [Factory infrastructure](/factories/infrastructure/), [execution security](/factories/self-hosting/security-and-networking/), and [data security and boundaries](/platform/architecture/#data-security-and-boundaries) for details.
+With managed self-hosting, repository checkouts, commands, and sandbox files stay on machines you control. Prompts, results, transcripts, attachments, artifacts, and telemetry still flow through Warp and can contain code context. The Warp Agent sends model requests through Warp to the configured inference provider. Claude Code and Codex call their providers directly from the execution environment. See [factory infrastructure](/factories/infrastructure/), [execution security](/factories/self-hosting/security-and-networking/), and [data security and boundaries](/platform/architecture/#data-security-and-boundaries) for details.
 
 Self-hosting compute doesn't change storage automatically. Configure transcripts, artifacts, and prompt attachments independently through [self-hosted agent data storage](/factories/self-hosting/data-storage/); unmapped categories remain in Warp-managed storage. Warp still retains control-plane data, including configuration, lifecycle metadata, operational logs, and usage and billing records.
 
@@ -40,7 +40,7 @@ For self-hosted outbound destinations and ports, see [network requirements](/fac
 
 ## Runners
 
-Runner configuration and execution hosting are separate choices. See [Runners in Factory infrastructure](/factories/infrastructure/#runners) for the compute settings and their relationship to the execution host.
+Runner configuration and execution hosting are separate choices. See [runners in factory infrastructure](/factories/infrastructure/#runners) for the compute settings and their relationship to the execution host.
 
 ## Choose an execution host
 
@@ -110,7 +110,7 @@ Factory roles don't control specification or pull request review. For factory de
 
 ## Metering
 
-For how hosting and inference choices affect charges, see [Metering in Factory infrastructure](/factories/infrastructure/#metering) and the [platform usage reference](/support-and-community/plans-and-billing/platform-credits/).
+For how hosting and inference choices affect charges, see [metering in factory infrastructure](/factories/infrastructure/#metering) and the [platform usage reference](/support-and-community/plans-and-billing/platform-credits/).
 
 ## Deployment checklist
 
