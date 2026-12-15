@@ -626,6 +626,23 @@ workerDefaults:
 | <span id="agentdefaultsmcpservers" />`mcpServers` | No | No defaults declared here | MCP servers inherited by workers without their own map. A worker-level map replaces this map; factory-wide servers still apply. Uses the [`mcpServers`](#mcpservers) syntax. |
 | <span id="agentdefaultshooks" />`hooks` | No | No defaults declared here | Hook directories inherited by workers without their own list. A worker can replace this list or clear it with `hooks: []`; factory-wide [`hooks`](#hooks) still apply. Uses the [`hooks`](#hooks) syntax. |
 
+#### `workerDefaults.assignmentCommands`
+
+**Optional.**
+A list of shell-command strings run for each assignment, after workspace preparation (including runner [`setupCommands`](#runnersnameyaml)) and before the agent starts.
+
+A worker inherits this list when its frontmatter omits `assignmentCommands`. A worker-level list replaces the defaults rather than appending to them. Set `assignmentCommands: []` in the worker's frontmatter to clear the inherited commands.
+
+For example, if your runner image includes Node.js and npm, check their versions before each assignment:
+
+```yaml title="factory.yaml"
+workerDefaults:
+  model: auto
+  assignmentCommands:
+    - node --version
+    - npm --version
+```
+
 <span id="agentdefaultsmodel" />
 
 #### `workerDefaults.model`
@@ -649,23 +666,32 @@ harness:
 
 #### Custom inference endpoints and BYOK
 
-Factory runs can use [team-managed API keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/) with the Warp Agent harness (`type: oz`). Configure the provider credentials in the Admin Panel, not in the definition files. Personal [BYOK keys](/agents/inference/bring-your-own-api-key/) and [custom endpoints](/agents/inference/custom-inference-endpoint/) saved on your device aren't available to factory cloud runs.
+Factory runs can use [team-managed API keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/). First-party API keys (BYOK) apply to the Warp Agent harness (`type: oz`). Team custom endpoints (BYOE) work with the Warp Agent and compatible third-party harnesses (`claude`, `codex`, and `pi`). Configure provider credentials in the Admin Panel, not in definition files. Personal [BYOK keys](/agents/inference/bring-your-own-api-key/) and [custom endpoints](/agents/inference/custom-inference-endpoint/) saved on your device aren't available to factory cloud runs.
 
-| Inference source | `model` value |
+| Inference source | `model` or `harness.model` value |
 | --- | --- |
-| Team custom inference endpoint | `custom:<model-name>`, using the exact, case-sensitive model name configured on the endpoint, not its display alias or endpoint name. It must match exactly one configured model in the factory's team, and both the endpoint and model must be enabled. |
-| Team provider API key (BYOK) | The standard Warp `model_id` from [Agent model choice](/agents/inference/model-choice/), such as `claude-5-5-sonnet-high`. Don't add `custom:`. Warp uses the configured key for that provider. |
+| Team custom inference endpoint | `<endpoint-name>:<model-slug>` (preferred when multiple endpoints share a slug) or `custom:<model-slug>`, using the exact, case-sensitive model slug configured on the endpoint rather than its display alias. The reference must match one enabled model on an enabled endpoint with a [compatible schema for the harness](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#third-party-harness-compatibility). If a name is ambiguous, use the model's UUID. |
+| Team provider API key (BYOK, Warp Agent only) | The standard Warp `model_id` from [Agent model choice](/agents/inference/model-choice/), such as `claude-5-5-sonnet-high`. Don't add `custom:`. Warp uses the configured key for that provider. |
 
-For example, select a configured Fireworks AI endpoint model as the factory default:
+For example, select a configured Fireworks AI endpoint model as the Warp Agent factory default:
 
 ```yaml title="factory.yaml"
 workerDefaults:
   model: "custom:accounts/fireworks/models/glm-5p3"
 ```
 
-Other endpoint model names use the same prefix, such as `custom:firerouter/opus` or `custom:accounts/fireworks/models/kimi-k3`.
+To route a third-party harness through a compatible team custom endpoint, set `harness.model` to the endpoint model reference. Omit `harness.auth`. Warp uses the endpoint's stored API key instead of a separate harness auth secret.
 
-To select a different model for one worker, edit the YAML frontmatter in its existing [worker definition file](#workersnameworkermd). An explicit worker model overrides the factory default:
+This example assumes you've configured a team endpoint named `corp-gateway` with the Anthropic Messages schema and added the model slug `claude-sonnet-4-6`. Replace the endpoint name and model slug with your configured values.
+
+```yaml title="factory.yaml"
+workerDefaults:
+  harness:
+    type: claude
+    model: "corp-gateway:claude-sonnet-4-6"
+```
+
+To select a different model for one worker, edit the YAML frontmatter in its existing [worker definition file](#workersnameworkermd). An explicit worker model or harness overrides the factory default:
 
 ```markdown title="workers/reviewer/worker.md"
 ---
@@ -674,7 +700,7 @@ model: "custom:accounts/fireworks/models/kimi-k3"
 Review pull requests against the repository's standards.
 ```
 
-If the same block already has `harness`, replace it with `model` rather than keeping both. A top-level `model` selects the Warp Agent even when the inherited default uses Claude Code or Codex; those harnesses use their own [model and authentication settings](#workerdefaultsharness).
+If the same block already has `harness`, replace it with `model` rather than keeping both. A top-level `model` selects the Warp Agent even when the inherited default uses a third-party harness. To keep a third-party harness on a custom endpoint, set `harness.type` and `harness.model` instead.
 
 For a GitHub-backed factory, merge the change into its connected production branch and wait for a successful definition sync before starting a new run. Existing runs keep their selected model. See [definition validation](#validate-a-definition) if the change isn't applied.
 
@@ -704,7 +730,7 @@ Optional `auth` requires `source`:
 
 The `oz` harness supplies its own credentials and rejects `auth` and `reasoningLevel`. Third-party harnesses accept optional `reasoningLevel`.
 
-Pi requires `model` in `provider/model` form. A managed secret or team default must match the model's provider. For credentials configured on your self-hosted worker, use `auth.source: workerEnvironment`. See [Configuring the Pi harness](/factories/harnesses/pi/).
+Pi requires `model` in `provider/model` form for native catalog models, or `<endpoint-name>:<model-slug>` or `custom:<model-slug>` for a [team custom endpoint](#custom-inference-endpoints-and-byok). For native catalog models, a managed secret or team default must match the model's provider. Custom endpoint models use the endpoint's stored API key and don't require `auth`. For credentials configured on your self-hosted worker, use `auth.source: workerEnvironment`. See [Configuring the Pi harness](/factories/harnesses/pi/).
 
 For per-agent harnesses and managed-secret authentication, see [`multi-harness`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/multi-harness). To use the dashboard instead, see [configuring a third-party harness](/factories/factory-agents/configuration/#configuring-a-third-party-harness).
 
@@ -782,6 +808,7 @@ All frontmatter keys are optional.
 | `networkPolicy` | Combines with the factory's [`networkPolicy`](#networkpolicy); denials at either scope take precedence over user-configured allowances. |
 | `model`, `harness` | Override the corresponding [`workerDefaults`](#workerdefaults). Set at most one. |
 | `runner`, `environmentId`, `secrets`, `mcpServers`, `workerHost`, `computerUseModel` | Override the corresponding [`workerDefaults`](#workerdefaults), subject to each field's inheritance rules. |
+| `assignmentCommands` | List of shell-command strings for each assignment. Inherits [`workerDefaults.assignmentCommands`](#workerdefaultsassignmentcommands) when omitted. A declared list replaces the defaults; `[]` clears them. |
 | `hooks` | Overrides [`workerDefaults.hooks`](#agentdefaultshooks) (use `hooks: []` to clear) and takes merge and deduplication priority over factory-level [`hooks`](#hooks) (matching hooks run concurrently). Requires the Warp Agent harness. See [Agent Hooks](/factories/agent-hooks/). |
 | `idleTimeoutMinutes` | Keeps a completed session available for follow-up for 1 through 60 minutes. Omit it or use `null` to inherit. Without an inherited or run-level value, Warp uses 10 minutes, or 60 minutes for an orchestrated child run. |
 
@@ -1047,6 +1074,8 @@ tasks:
 | `stage` | Exactly one target | None | Blueprint stage to enter directly for each trial. Trials stop when that stage completes. Mutually exclusive with `worker`, `agent`, and `scope_mode`. |
 | `scope_mode` | Exactly one target | None | Set to `task` to evaluate the complete logical task tree through the factory's normal entry worker. Mutually exclusive with `worker`, `agent`, and `stage`. |
 
+`scopeMode` is an alias for `scope_mode`. Set only one spelling.
+
 ### `correctnessScorer`
 
 **Optional.**
@@ -1144,6 +1173,8 @@ exactly one declared label.
 | <span id="samplingrate" />`samplingRate` | No | `10` | Percentage of eligible runs to score, from 0 through 100. Rounds to two decimal places; `0` disables automatic scoring. |
 | <span id="model" />`model` | When `scorerDefaults.model` is absent | `scorerDefaults.model` | Model that judges runs. A local value overrides the shared default. |
 | <span id="selfimprovement-1" />`selfImprovement` | No | `false` | When `true`, failing scores can feed Self-improvement, which proposes definition changes in pull requests. |
+
+`scopeMode` is an alias for `scope_mode`. Set only one spelling.
 
 <span id="agents" />
 
