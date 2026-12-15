@@ -51,12 +51,12 @@ MCP server types you can add:
     | Property            | Type      | Required | Description                                                                         |
     | ------------------- | --------- | -------- | ----------------------------------------------------------------------------------- |
     | `command`           | string    | Yes      | The executable to launch (e.g., `npx`).                                             |
-    | `args`              | string\[] | Yes      | Array of command-line arguments passed to `command` (e.g., module name, paths).     |
+    | `args`              | string\[] | No       | Array of command-line arguments passed to `command` (e.g., module name, paths). Defaults to `[]`. |
     | `env`               | object    | No       | Key-value object of environment variables (e.g., API Tokens).                       |
     | `working_directory` | string    | No       | Working directory path where the command is run, used for resolving relative paths. |
   </TabItem>
   <TabItem label="Streamable HTTP or SSE Server (URL)">
-    Provide a URL where Warp can reach an already-running MCP server that supports Server-Sent Events.
+    Provide a URL where Warp can reach an already-running MCP server that supports Streamable HTTP or Server-Sent Events (SSE).
 
     <figure style={{ maxWidth: "375px" }}>
     ![Adding an SSE MCP Server (URL)](../../../../assets/agent-platform/mcp-servers-add-sse.png)
@@ -65,9 +65,9 @@ MCP server types you can add:
 
     **Streamable HTTP or SSE Server (URL) MCP Configuration Properties**
 
-    | Property  | Type   | Required | Description                                                       |
-    | --------- | ------ | -------- | ----------------------------------------------------------------- |
-    | `url`     | string | Yes      | The HTTP endpoint URL to connect to via Server-Sent Events (SSE). |
+    | Property  | Type   | Required | Description                                                                            |
+    | --------- | ------ | -------- | -------------------------------------------------------------------------------------- |
+    | `url`     | string | Yes      | The HTTP endpoint URL to connect to via Streamable HTTP or Server-Sent Events (SSE).   |
     | `headers` | object | No       | Key-value object of header variables (e.g., Authorization).       |
   </TabItem>
 </Tabs>
