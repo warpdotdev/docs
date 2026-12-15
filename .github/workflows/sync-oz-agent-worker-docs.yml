@@ -169,7 +169,7 @@ jobs:
           5. Update only the affected pages under `src/content/docs/factories/self-hosting/` and update `.agents/skills/sync_worker_docs/references/last_synced_commit.json`.
           6. If no user-facing documentation changes are needed, report a no-op result and do not push or open/update a PR.
           7. Commit the changes locally on `automation/sync-oz-agent-worker-docs`, then run `python3 .agents/skills/style_lint/style_lint.py --changed` (confirming all edited `.mdx` pages are scanned with 0 issues) and `npm run build` before pushing; amend and re-run if any check fails.
-          8. Push `automation/sync-oz-agent-worker-docs` and open or update the single PR against `warpdotdev/docs` `main` (draft when `create_draft_pr` is `true`), applying the `factory:docs-factory` label.
+          8. Push `automation/sync-oz-agent-worker-docs` (ordinary push when updating an open PR; `--force-with-lease` against the fetched remote tip only when resetting a stale remote branch with no open PR) and open or update the single PR against `warpdotdev/docs` `main` (draft when `create_draft_pr` is `true`), applying the `factory:docs-factory` label.
           """
 
           with open("/tmp/oz_prompt.txt", "w", encoding="utf-8") as f:
@@ -257,24 +257,31 @@ jobs:
               --json reviewRequests --jq '[.reviewRequests[] | .login // .slug // .name] | join(",")'
           }
 
-          EXISTING=$(read_requested)
+          if ! EXISTING=$(read_requested); then
+            echo "::warning::Failed to read active review requests for PR #$PR_NUMBER — skipping reviewer assignment."
+            exit 0
+          fi
           if [[ -n "$EXISTING" ]]; then
             echo "PR #$PR_NUMBER already has requested reviewer(s): $EXISTING — not adding more."
             exit 0
           fi
 
-          PRIOR_REVIEWS=$(gh api "repos/warpdotdev/docs/pulls/$PR_NUMBER/reviews" --paginate \
-            --jq '[.[] | select(.user.type == "User" and (.user.login | test("\\[bot\\]"; "i") | not)) | .user.login] | unique | join(",")' \
-            2>/dev/null || echo "")
+          if ! PRIOR_REVIEWS=$(gh api "repos/warpdotdev/docs/pulls/$PR_NUMBER/reviews" --paginate \
+            --jq '[.[] | select(.user.type == "User" and (.user.login | test("\\[bot\\]"; "i") | not)) | .user.login] | unique | join(",")'); then
+            echo "::warning::Failed to read review history for PR #$PR_NUMBER — skipping reviewer assignment."
+            exit 0
+          fi
           if [[ -n "$PRIOR_REVIEWS" ]]; then
             echo "PR #$PR_NUMBER already has submitted human review(s) from: $PRIOR_REVIEWS — not adding a reviewer."
             exit 0
           fi
 
-          PRIOR_EVENTS=$(gh api "repos/warpdotdev/docs/issues/$PR_NUMBER/timeline" --paginate \
+          if ! PRIOR_EVENTS=$(gh api "repos/warpdotdev/docs/issues/$PR_NUMBER/timeline" --paginate \
             --jq '[.[] | select(.event == "review_requested" or .event == "review_request_removed")
-                   | (.requested_reviewer.login // .requested_team.slug // .event)] | unique | join(",")' \
-            2>/dev/null || echo "")
+                   | (.requested_reviewer.login // .requested_team.slug // .event)] | unique | join(",")'); then
+            echo "::warning::Failed to read timeline history for PR #$PR_NUMBER — skipping reviewer assignment."
+            exit 0
+          fi
           if [[ -n "$PRIOR_EVENTS" ]]; then
             echo "PR #$PR_NUMBER already has historical review-request activity ($PRIOR_EVENTS) — not adding a reviewer."
             exit 0

@@ -49,9 +49,10 @@ Follow `AGENTS.md` and `.agents/references/compliance-claims-policy.md` for ever
      git checkout -B automation/sync-oz-agent-worker-docs origin/automation/sync-oz-agent-worker-docs
      git merge --no-edit origin/main
      ```
-   - **If no open PR exists:** fetch `origin/main` and branch off it:
+   - **If no open PR exists:** fetch `origin/main`, record the remote standing-branch tip (if a stale branch remains from a closed or squash-merged PR), and reset the local branch to `origin/main`:
      ```bash
      git fetch origin main
+     REMOTE_STANDING_TIP=$(git ls-remote --heads origin refs/heads/automation/sync-oz-agent-worker-docs | awk '{print $1}')
      git checkout -B automation/sync-oz-agent-worker-docs origin/main
      ```
 
@@ -106,8 +107,15 @@ Follow `AGENTS.md` and `.agents/references/compliance-claims-policy.md` for ever
    Confirm `style_lint.py --changed` scans every edited `.mdx` page with `0` issues. If either check fails, fix the issue, `git commit --amend --no-edit`, and re-run both checks until clean.
 
 9. **Push and open or update the PR.**
-   - Push the validated commit on `automation/sync-oz-agent-worker-docs` to `origin/automation/sync-oz-agent-worker-docs`.
-   - **If `PR_NUMBER` was found in step 1:** update the existing PR title and body so they reflect the full synced commit range and all changed surfaces across the open PR.
-   - **If no open PR existed:** create a PR against `main` (`--draft` when `create_draft_pr` is `true`) with label `factory:docs-factory`.
+   - **If `PR_NUMBER` was found in step 1:** push with an ordinary fast-forward push (`git push origin automation/sync-oz-agent-worker-docs`) and update the existing PR title and body so they reflect the full synced commit range and all changed surfaces across the open PR.
+   - **If no open PR existed:** push the validated commit to `origin/automation/sync-oz-agent-worker-docs`, using `--force-with-lease` against `REMOTE_STANDING_TIP` only when a stale remote standing branch existed (for example after a closed or squash-merged PR):
+     ```bash
+     if [[ -n "$REMOTE_STANDING_TIP" ]]; then
+       git push --force-with-lease="refs/heads/automation/sync-oz-agent-worker-docs:$REMOTE_STANDING_TIP" -u origin automation/sync-oz-agent-worker-docs
+     else
+       git push -u origin automation/sync-oz-agent-worker-docs
+     fi
+     ```
+     Then create a PR against `main` (`--draft` when `create_draft_pr` is `true`) with label `factory:docs-factory`.
    - Include in the PR body: the synced `oz-agent-worker` commit range and release ref, a concise summary of changed surfaces and updated pages, and the exact validation commands and results.
    - Clean up temporary files (`/tmp/oz-agent-worker-*`, `/tmp/worker_surface_diff.json`) before finishing; never commit scratch artifacts.

@@ -435,7 +435,15 @@ class TestSyncWorkflowInvariants(unittest.TestCase):
     def test_reviewer_assignment_is_strictly_add_once(self) -> None:
         script = self._extract_step_script("Assign single worker PR author as reviewer")
 
-        def run_scenario(pr_authors: str, review_requests: str, prior_reviews: str, prior_events: str) -> list[str]:
+        def run_scenario(
+            pr_authors: str,
+            review_requests: str,
+            prior_reviews: str,
+            prior_events: str,
+            *,
+            fail_reviews: bool = False,
+            fail_timeline: bool = False,
+        ) -> tuple[list[str], str]:
             with tempfile.TemporaryDirectory() as tmpdir:
                 tmp = Path(tmpdir)
                 log_file = tmp / "gh_edits.log"
@@ -445,8 +453,14 @@ class TestSyncWorkflowInvariants(unittest.TestCase):
                     "set -euo pipefail\n"
                     'if [[ "$1" == "pr" && "$2" == "list" ]]; then echo "123"; exit 0; fi\n'
                     'if [[ "$1" == "pr" && "$2" == "view" ]]; then echo "${MOCK_REQUESTED:-}"; exit 0; fi\n'
-                    'if [[ "$1" == "api" && "$2" == *"/reviews" ]]; then echo "${MOCK_REVIEWS:-}"; exit 0; fi\n'
-                    'if [[ "$1" == "api" && "$2" == *"/timeline" ]]; then echo "${MOCK_EVENTS:-}"; exit 0; fi\n'
+                    'if [[ "$1" == "api" && "$2" == *"/reviews" ]]; then\n'
+                    '  if [[ "${MOCK_FAIL_REVIEWS:-}" == "1" ]]; then echo "API error" >&2; exit 1; fi\n'
+                    '  echo "${MOCK_REVIEWS:-}"; exit 0\n'
+                    'fi\n'
+                    'if [[ "$1" == "api" && "$2" == *"/timeline" ]]; then\n'
+                    '  if [[ "${MOCK_FAIL_TIMELINE:-}" == "1" ]]; then echo "API error" >&2; exit 1; fi\n'
+                    '  echo "${MOCK_EVENTS:-}"; exit 0\n'
+                    'fi\n'
                     'if [[ "$1" == "pr" && "$2" == "edit" ]]; then echo "$*" >> "${MOCK_LOG}"; exit 0; fi\n'
                     'exit 0\n',
                     encoding="utf-8",
@@ -460,25 +474,160 @@ class TestSyncWorkflowInvariants(unittest.TestCase):
                     "MOCK_REQUESTED": review_requests,
                     "MOCK_REVIEWS": prior_reviews,
                     "MOCK_EVENTS": prior_events,
+                    "MOCK_FAIL_REVIEWS": "1" if fail_reviews else "",
+                    "MOCK_FAIL_TIMELINE": "1" if fail_timeline else "",
                     "MOCK_LOG": str(log_file),
                 }
                 proc = subprocess.run(["bash", "-euo", "pipefail", "-c", script], env=env, capture_output=True, text=True, check=False)
                 self.assertEqual(proc.returncode, 0, proc.stderr)
-                return log_file.read_text(encoding="utf-8").splitlines() if log_file.exists() else []
+                edits = log_file.read_text(encoding="utf-8").splitlines() if log_file.exists() else []
+                return edits, proc.stdout
 
         # Fresh PR: assigns single human author
-        edits = run_scenario("alice", "", "", "")
+        edits, _ = run_scenario("alice", "", "", "")
         self.assertEqual(len(edits), 1)
         self.assertIn("--add-reviewer alice", edits[0])
 
         # Completed review by alice (reviewRequests now empty): does NOT re-request alice
-        self.assertEqual(run_scenario("alice", "", "alice", "alice"), [])
+        self.assertEqual(run_scenario("alice", "", "alice", "alice")[0], [])
 
         # Completed review by alice, later release by bob: does NOT request bob
-        self.assertEqual(run_scenario("bob", "", "alice", "alice"), [])
+        self.assertEqual(run_scenario("bob", "", "alice", "alice")[0], [])
 
         # Historical review_request_removed only: does NOT request anyone
-        self.assertEqual(run_scenario("bob", "", "", "alice"), [])
+        self.assertEqual(run_scenario("bob", "", "", "alice")[0], [])
+
+        # Failed /reviews API call fails closed: skips assignment with warning
+        edits_fail_reviews, stdout_fail_reviews = run_scenario("alice", "", "", "", fail_reviews=True)
+        self.assertEqual(edits_fail_reviews, [])
+        self.assertIn("::warning::", stdout_fail_reviews)
+
+        # Failed /timeline API call fails closed: skips assignment with warning
+        edits_fail_timeline, stdout_fail_timeline = run_scenario("alice", "", "", "", fail_timeline=True)
+        self.assertEqual(edits_fail_timeline, [])
+        self.assertIn("::warning::", stdout_fail_timeline)
+
+    def test_standing_branch_reuse_after_closed_and_squash_merged_pr(self) -> None:
+        branch = "automation/sync-oz-agent-worker-docs"
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            remote = tmp / "origin.git"
+            subprocess.run(["git", "init", "--bare", str(remote)], check=True, capture_output=True)
+
+            def git(cwd: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+                return subprocess.run(
+                    ["git", "-C", str(cwd), "--no-pager", *args],
+                    check=check,
+                    capture_output=True,
+                    text=True,
+                )
+
+            seed = tmp / "seed"
+            subprocess.run(["git", "clone", str(remote), str(seed)], check=True, capture_output=True)
+            git(seed, "config", "user.name", "Test")
+            git(seed, "config", "user.email", "test@example.com")
+            git(seed, "checkout", "-b", "main")
+            doc = seed / "src" / "content" / "docs" / "factories" / "self-hosting" / "reference.mdx"
+            doc.parent.mkdir(parents=True)
+            doc.write_text("# Reference\n\nBase\n", encoding="utf-8")
+            git(seed, "add", ".")
+            git(seed, "commit", "-m", "initial")
+            git(seed, "push", "-u", "origin", "main")
+            subprocess.run(["git", "--git-dir", str(remote), "symbolic-ref", "HEAD", "refs/heads/main"], check=True)
+
+            # Case 1: Closed (unmerged) PR leaves stale commit on remote standing branch
+            git(seed, "checkout", "-b", branch, "origin/main")
+            doc.write_text("# Reference\n\nBase\nAbandoned\n", encoding="utf-8")
+            git(seed, "add", ".")
+            git(seed, "commit", "-m", "abandoned sync")
+            git(seed, "push", "-u", "origin", branch)
+
+            closed_run = tmp / "closed_run"
+            subprocess.run(["git", "clone", str(remote), str(closed_run)], check=True, capture_output=True)
+            git(closed_run, "config", "user.name", "Test")
+            git(closed_run, "config", "user.email", "test@example.com")
+            git(closed_run, "fetch", "origin", "main")
+            stale_tip = git(closed_run, "ls-remote", "--heads", "origin", f"refs/heads/{branch}").stdout.split()[0]
+            git(closed_run, "checkout", "-B", branch, "origin/main")
+            (closed_run / "src/content/docs/factories/self-hosting/reference.mdx").write_text(
+                "# Reference\n\nBase\nNext sync after close\n", encoding="utf-8"
+            )
+            git(closed_run, "add", ".")
+            git(closed_run, "commit", "-m", "next sync after close")
+
+            ordinary_push = git(closed_run, "push", "origin", branch, check=False)
+            self.assertNotEqual(ordinary_push.returncode, 0)
+
+            lease_push = git(
+                closed_run,
+                "push",
+                f"--force-with-lease=refs/heads/{branch}:{stale_tip}",
+                "-u",
+                "origin",
+                branch,
+            )
+            self.assertEqual(lease_push.returncode, 0)
+            after_close = git(closed_run, "show", f"origin/{branch}:src/content/docs/factories/self-hosting/reference.mdx").stdout
+            self.assertIn("Next sync after close", after_close)
+            self.assertNotIn("Abandoned", after_close)
+
+            # Case 2: Squash-merged PR (without deleting remote standing branch)
+            git(seed, "fetch", "origin", "main", branch)
+            git(seed, "checkout", "-B", branch, f"origin/{branch}")
+            doc.write_text("# Reference\n\nBase\nSquashed v1\n", encoding="utf-8")
+            git(seed, "add", ".")
+            git(seed, "commit", "-m", "squash part 1")
+            doc.write_text("# Reference\n\nBase\nSquashed v1\nSquashed v2\n", encoding="utf-8")
+            git(seed, "add", ".")
+            git(seed, "commit", "-m", "squash part 2")
+            git(seed, "push", "origin", branch)
+
+            # Simulate GitHub squash-merge onto main while leaving remote standing branch intact
+            git(seed, "checkout", "main")
+            git(seed, "merge", "--squash", branch)
+            git(seed, "commit", "-m", "squash merge sync PR")
+            git(seed, "push", "origin", "main")
+
+            squash_run = tmp / "squash_run"
+            subprocess.run(["git", "clone", str(remote), str(squash_run)], check=True, capture_output=True)
+            git(squash_run, "config", "user.name", "Test")
+            git(squash_run, "config", "user.email", "test@example.com")
+            git(squash_run, "fetch", "origin", "main")
+            squash_stale_tip = git(squash_run, "ls-remote", "--heads", "origin", f"refs/heads/{branch}").stdout.split()[0]
+            git(squash_run, "checkout", "-B", branch, "origin/main")
+            (squash_run / "src/content/docs/factories/self-hosting/reference.mdx").write_text(
+                "# Reference\n\nBase\nSquashed v1\nSquashed v2\nNext sync after squash\n", encoding="utf-8"
+            )
+            git(squash_run, "add", ".")
+            git(squash_run, "commit", "-m", "next sync after squash")
+
+            ordinary_after_squash = git(squash_run, "push", "origin", branch, check=False)
+            self.assertNotEqual(ordinary_after_squash.returncode, 0)
+
+            lease_after_squash = git(
+                squash_run,
+                "push",
+                f"--force-with-lease=refs/heads/{branch}:{squash_stale_tip}",
+                "-u",
+                "origin",
+                branch,
+            )
+            self.assertEqual(lease_after_squash.returncode, 0)
+            after_squash = git(squash_run, "show", f"origin/{branch}:src/content/docs/factories/self-hosting/reference.mdx").stdout
+            self.assertIn("Squashed v2", after_squash)
+            self.assertIn("Next sync after squash", after_squash)
+
+            # Lease rejects if remote moved after tip was recorded
+            stale_lease = git(
+                squash_run,
+                "push",
+                f"--force-with-lease=refs/heads/{branch}:{squash_stale_tip}",
+                "origin",
+                f"HEAD~1:refs/heads/{branch}",
+                check=False,
+            )
+            self.assertNotEqual(stale_lease.returncode, 0)
 
     def test_enforce_forward_handles_stale_equal_divergent_and_manual_override(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
