@@ -139,7 +139,8 @@
 			"billing-help": "/support-and-community/plans-and-billing/managing-billing/#billing-help",
 			"are-there-new-seat-limits-per-plan": "/support-and-community/plans-and-billing/pricing-faqs/#what-are-the-seat-limits-for-my-plan",
 			"what-if-my-team-is-already-above-the-new-seat-limit": "/support-and-community/plans-and-billing/pricing-faqs/#what-if-my-team-is-above-its-plans-seat-limit",
-			"how-are-add-on-credits-being-attributed-differently": "/support-and-community/plans-and-billing/pricing-faqs/#are-purchased-balances-shared-across-my-team"
+			"how-are-add-on-credits-being-attributed-differently": "/support-and-community/plans-and-billing/pricing-faqs/#are-purchased-balances-shared-across-my-team",
+			"what-features-are-available-during-multi-harness-orchestration-beta": "/support-and-community/plans-and-billing/pricing-faqs/#which-plans-include-third-party-harnesses-and-multi-harness-orchestration"
 		},
 		"sourceAnchors": [
 			"warp-factories",

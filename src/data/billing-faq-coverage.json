@@ -483,8 +483,8 @@
 		{
 			"question": "What features are available during multi-harness orchestration beta?",
 			"originalId": "what-features-are-available-during-multi-harness-orchestration-beta",
-			"disposition": "retained",
-			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#what-features-are-available-during-multi-harness-orchestration-beta",
+			"disposition": "updated",
+			"destination": "/support-and-community/plans-and-billing/pricing-faqs/#which-plans-include-third-party-harnesses-and-multi-harness-orchestration",
 			"requiredTerms": [
 				"Scale",
 				"Enterprise",
