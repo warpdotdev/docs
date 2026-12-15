@@ -64,6 +64,191 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/support-and-community/plans-and-billing/plans-pricing-refunds(/?)",
+      "destination": "/support-and-community/plans-and-billing/plans-and-funding/",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/plans-and-billing/plans-pricing-refunds.md",
+      "destination": "/support-and-community/plans-and-billing/plans-and-funding.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/plans-and-billing/add-on-credits(/?)",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/plans-and-billing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/agent-platform/integrations/integrations-overview/team-access-billing-and-identity-permissions.md",
+      "destination": "/platform/access-and-identity.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/agent-platform/platform/team-access-billing-and-identity-permissions.md",
+      "destination": "/platform/access-and-identity.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/plans-and-billing/overages-legacy.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/plans-pricing-and-billing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/plans-pricing-and-billing/overages-legacy.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/support-and-billing/plans-and-pricing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/support-and-billing/plans-and-pricing/reload-credits-add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/support-and-billing/plans-and-pricing/usage-overages.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/support-and-billing/subscription-management.md",
+      "destination": "/support-and-community/plans-and-billing/managing-billing.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/support-and-community/plans-pricing-and-billing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/support-and-community/plans-pricing-and-billing/overages-legacy.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-billing/plans-and-pricing/add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-billing/plans-and-pricing/reload-credits-add-on-credits.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-billing/plans-and-pricing/usage-overages.md",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/agent-platform/cloud-agents-and-orchestration/team-access-billing-and-identity.md",
+      "destination": "/platform/access-and-identity.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/platform/team-access-billing-and-identity(/?)",
+      "destination": "/platform/access-and-identity/",
+      "statusCode": 308
+    },
+    {
+      "source": "/platform/team-access-billing-and-identity.md",
+      "destination": "/platform/access-and-identity.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/platform/team-access-billing-and-identity-permissions.md",
+      "destination": "/platform/access-and-identity.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/plans-and-billing/platform-credits(/?)",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/#platform-usage",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/plans-and-billing/platform-credits.md",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/plans-pricing-and-billing/ai-credits.md",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/support-and-billing/plans-and-pricing/ai-credits.md",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/support-and-billing/plans-and-pricing/ai-requests.md",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/support-and-community/plans-and-billing/ai-credits.md",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/support-and-community/plans-pricing-and-billing/ai-credits.md",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-billing/plans-and-pricing/ai-credits.md",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/plans-and-billing/ai-credits.md",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/plans-and-billing/credits(/?)",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/plans-and-billing/credits.md",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/factories/managing-plans-and-billing(/?)",
+      "destination": "/support-and-community/plans-and-billing/factory-billing/",
+      "statusCode": 308
+    },
+    {
+      "source": "/factories/managing-plans-and-billing.md",
+      "destination": "/support-and-community/plans-and-billing/factory-billing.md",
+      "statusCode": 308
+    },
+    {
+      "source": "/enterprise/support-and-resources/billing(/?)",
+      "destination": "/support-and-community/plans-and-billing/enterprise-billing/",
+      "statusCode": 308
+    },
+    {
+      "source": "/enterprise/support-and-resources/billing.md",
+      "destination": "/support-and-community/plans-and-billing/enterprise-billing.md",
+      "statusCode": 308
+    },
+    {
       "source": "/factories/infrastructure-and-security(/?)",
       "destination": "/factories/security/",
       "statusCode": 308
@@ -1810,7 +1995,7 @@
     },
     {
       "source": "/agent-platform/integrations/integrations-overview/team-access-billing-and-identity-permissions(/?)",
-      "destination": "/platform/team-access-billing-and-identity/",
+      "destination": "/platform/access-and-identity/",
       "statusCode": 308
     },
     {
@@ -1910,7 +2095,7 @@
     },
     {
       "source": "/agent-platform/platform/team-access-billing-and-identity-permissions(/?)",
-      "destination": "/platform/team-access-billing-and-identity/",
+      "destination": "/platform/access-and-identity/",
       "statusCode": 308
     },
     {
@@ -3650,7 +3835,7 @@
     },
     {
       "source": "/support-and-community/help/plans-subscriptions-and-pricing(/?)",
-      "destination": "/support-and-community/plans-and-billing/plans-pricing-refunds/",
+      "destination": "/support-and-community/plans-and-billing/plans-and-funding/",
       "statusCode": 308
     },
     {
@@ -3710,22 +3895,22 @@
     },
     {
       "source": "/support-and-community/plans-and-billing/overages-legacy(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/plans-pricing-and-billing(/?)",
-      "destination": "/support-and-community/plans-and-billing/plans-pricing-refunds/",
+      "destination": "/support-and-community/plans-and-billing/plans-and-funding/",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/plans-pricing-and-billing/add-on-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/plans-pricing-and-billing/ai-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/credits/",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/",
       "statusCode": 308
     },
     {
@@ -3735,7 +3920,7 @@
     },
     {
       "source": "/support-and-community/plans-pricing-and-billing/overages-legacy(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
@@ -3790,7 +3975,7 @@
     },
     {
       "source": "/support-and-community/support-and-billing(/?)",
-      "destination": "/support-and-community/plans-and-billing/plans-pricing-refunds/",
+      "destination": "/support-and-community/plans-and-billing/plans-and-funding/",
       "statusCode": 308
     },
     {
@@ -3845,32 +4030,32 @@
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing(/?)",
-      "destination": "/support-and-community/plans-and-billing/plans-pricing-refunds/",
+      "destination": "/support-and-community/plans-and-billing/plans-and-funding/",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/add-on-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/add-on-credits#id-2.-enable-auto-reload",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/ai-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/credits/",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/ai-requests(/?)",
-      "destination": "/support-and-community/plans-and-billing/credits/",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/ai-requests#how-are-warp-ai-requests-calculated",
-      "destination": "/support-and-community/plans-and-billing/credits/",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/",
       "statusCode": 308
     },
     {
@@ -3915,12 +4100,12 @@
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/reload-credits-add-on-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-billing/plans-and-pricing/usage-overages(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
@@ -3955,7 +4140,7 @@
     },
     {
       "source": "/support-and-community/support-and-billing/subscription-management(/?)",
-      "destination": "/support-and-community/plans-and-billing/plans-pricing-refunds/",
+      "destination": "/support-and-community/plans-and-billing/managing-billing/",
       "statusCode": 308
     },
     {
@@ -3995,22 +4180,22 @@
     },
     {
       "source": "/support-and-community/support-and-community/plans-and-billing/ai-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/credits/",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-community/plans-pricing-and-billing(/?)",
-      "destination": "/support-and-community/plans-and-billing/plans-pricing-refunds/",
+      "destination": "/support-and-community/plans-and-billing/plans-and-funding/",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-community/plans-pricing-and-billing/add-on-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
       "source": "/support-and-community/support-and-community/plans-pricing-and-billing/ai-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/credits/",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/",
       "statusCode": 308
     },
     {
@@ -4020,7 +4205,7 @@
     },
     {
       "source": "/support-and-community/support-and-community/plans-pricing-and-billing/overages-legacy(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
@@ -5270,12 +5455,12 @@
     },
     {
       "source": "/support-and-billing/plans-and-pricing(/?)",
-      "destination": "/support-and-community/plans-and-billing/plans-pricing-refunds/",
+      "destination": "/support-and-community/plans-and-billing/plans-and-funding/",
       "statusCode": 308
     },
     {
       "source": "/support-and-billing/plans-and-pricing/add-on-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
@@ -5290,7 +5475,7 @@
     },
     {
       "source": "/support-and-billing/plans-and-pricing/reload-credits-add-on-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/add-on-credits/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
@@ -5350,7 +5535,7 @@
     },
     {
       "source": "/support-and-community/plans-and-billing/plans-and-pricing(/?)",
-      "destination": "/support-and-community/plans-and-billing/plans-pricing-refunds/",
+      "destination": "/support-and-community/plans-and-billing/plans-and-funding/",
       "statusCode": 308
     },
     {
@@ -5365,7 +5550,7 @@
     },
     {
       "source": "/support-and-billing/plans-and-pricing/ai-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/",
       "statusCode": 308
     },
     {
@@ -5430,7 +5615,7 @@
     },
     {
       "source": "/support-and-community/plans-and-billing/ai-credits(/?)",
-      "destination": "/support-and-community/plans-and-billing/",
+      "destination": "/support-and-community/plans-and-billing/usage-and-billing/",
       "statusCode": 308
     },
     {
@@ -5815,7 +6000,7 @@
     },
     {
       "source": "/support-and-billing/plans-and-pricing/usage-overages(/?)",
-      "destination": "/support-and-community/plans-and-billing/",
+      "destination": "/support-and-community/plans-and-billing/purchasing-usage/",
       "statusCode": 308
     },
     {
@@ -5940,7 +6125,7 @@
     },
     {
       "source": "/agent-platform/cloud-agents-and-orchestration/team-access-billing-and-identity(/?)",
-      "destination": "/platform/team-access-billing-and-identity/",
+      "destination": "/platform/access-and-identity/",
       "statusCode": 308
     },
     {
@@ -6705,7 +6890,7 @@
     },
     {
       "source": "/platform/team-access-billing-and-identity-permissions(/?)",
-      "destination": "/agents/",
+      "destination": "/platform/access-and-identity/",
       "statusCode": 308
     },
     {
@@ -6760,7 +6945,7 @@
     },
     {
       "source": "/help/plans-subscriptions-and-pricing(/?)",
-      "destination": "/support-and-community/plans-and-billing/plans-pricing-refunds/",
+      "destination": "/support-and-community/plans-and-billing/plans-and-funding/",
       "statusCode": 308
     },
     {
