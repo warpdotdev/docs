@@ -74,7 +74,7 @@ function originalIds(text) {
 }
 
 let fragments = 0;
-for (const revision of ['62c271f3', '25fe683d']) {
+for (const revision of ['3e74e694', '25fe683d']) {
 	for (const [oldPath, target] of [
 		[base + 'credits', base + 'usage-and-billing/'],
 		['/factories/managing-plans-and-billing', base + 'factory-billing/'],
@@ -114,7 +114,7 @@ for (const revision of ['62c271f3', '25fe683d']) {
 	}
 }
 
-const oldRules = new Map(JSON.parse(gitFile('62c271f3', 'vercel.json')).redirects.map(rule => [rule.source, rule.destination]));
+const oldRules = new Map(JSON.parse(gitFile('3e74e694', 'vercel.json')).redirects.map(rule => [rule.source, rule.destination]));
 const billing = /plans-and-billing|plans-and-pricing|plans-pricing-and-billing|support-and-billing|managing-plans-and-billing|enterprise\/support-and-resources\/billing|access-and-identity/;
 let changed = 0;
 for (const rule of config.redirects) {
@@ -147,7 +147,7 @@ while (handoff && !handoff.matches('.sl-heading-wrapper, h2')) handoff = handoff
 assert.equal(handoff?.querySelector('h2')?.id ?? handoff?.id, 'usage-requirements',
 	'without JavaScript, old billing fragments must land beside the funding handoff, not at the footer');
 assert.equal(htmlDestination('/support-and-community/support-and-billing/plans-and-pricing/add-on-credits/#id-2.-enable-auto-reload').url.pathname, base + 'purchasing-usage/');
-const purchaseOriginal = gitFile('655e63e4', `src/content/docs${base}add-on-credits.mdx`);
+const purchaseOriginal = gitFile('3e74e694', `src/content/docs${base}add-on-credits.mdx`);
 const purchasePage = load(base + 'purchasing-usage/');
 for (const id of originalIds(purchaseOriginal)) {
 	assert.ok(purchasePage.getElementById(id), `purchasing URL migration lost current fragment: ${id}`);
@@ -160,7 +160,7 @@ for (const source of [base + 'add-on-credits', base + 'add-on-credits/']) {
 	assert.equal(destination.hash, '#enabling-auto-reload');
 }
 assert.equal(markdownDestination(base + 'add-on-credits.md').pathname, base + 'purchasing-usage.md');
-const plansOriginal = gitFile('309ea20b', `src/content/docs${base}plans-pricing-refunds.mdx`);
+const plansOriginal = gitFile('3e74e694', `src/content/docs${base}plans-pricing-refunds.mdx`);
 const plansPage = load(base + 'plans-and-funding/');
 for (const id of originalIds(plansOriginal)) {
 	assert.ok(plansPage.getElementById(id), `plans URL migration lost current fragment: ${id}`);

@@ -20,7 +20,7 @@ Create a factory and turn a request into a pull request.
 ## Set up your factory
 
 :::note
-For GitHub and GitLab repositories, an agent connected to [Factory MCP](/factories/factory-mcp/#set-up-with-your-coding-agent) can run this setup. For Azure DevOps, follow the steps below in the {VARS.FACTORY_WEB_APP}. If the setup page is still open when the agent finishes, refresh it to see the new factory.
+For GitHub and GitLab, an agent using [Factory MCP](/factories/factory-mcp/#set-up-with-your-coding-agent) can run this setup. Refresh the setup page if it stays open. For Azure DevOps, follow the steps below in the {VARS.FACTORY_WEB_APP}.
 :::
 
 1. Open the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> and sign in if prompted. To switch teams, click your avatar, hover over the team name, and select another team.
@@ -32,7 +32,7 @@ For GitHub and GitLab repositories, an agent connected to [Factory MCP](/factori
    <figcaption>The factory setup control in the sidebar.</figcaption>
    </figure>
 
-   If you're asked how to create the factory, select **Create from scratch** and click **Continue**. To start from a `factory.yaml` that already lives in a repository, see [Creating a factory from an existing definition](/factories/link-existing-definition/).
+   If prompted, select **Create from scratch** and click **Continue**. For an existing repository `factory.yaml`, see [Creating a factory from an existing definition](/factories/link-existing-definition/).
 
 3. On the "Connect your code hosts" screen, select GitHub, GitLab, or Azure DevOps, then choose the organization or group to connect. For Azure DevOps, also choose a project. Click **Next**.
 
@@ -41,9 +41,7 @@ For GitHub and GitLab repositories, an agent connected to [Factory MCP](/factori
    <figcaption>The GitHub organization dropdown in factory setup.</figcaption>
    </figure>
 
-   If your organization restricts connections to Warp, involve a code-host administrator. Azure DevOps requires [one-time administrator approval](/factories/integrations/azure-devops/#requirements); you can send the approval link during setup.
-
-   For other code forges, see [Connecting other code forges to your factory](/factories/code-forges/other-code-forges/).
+   If your organization restricts Warp connections, involve a code-host administrator. Azure DevOps needs [one-time administrator approval](/factories/integrations/azure-devops/#requirements) via the approval link in setup. See [other code forges](/factories/code-forges/other-code-forges/) if yours is not listed.
 
 4. On the "Set up your factory" screen, select the repositories your factory will work on. See [sizing a factory](/factories/#sizing-a-factory).
 
@@ -52,18 +50,18 @@ For GitHub and GitLab repositories, an agent connected to [Factory MCP](/factori
    <figcaption>A repository search during factory setup.</figcaption>
    </figure>
 
-5. Enter a "Factory name". This sets the default [foreman name](/factories/factory-agents/#foreman-name), the handle your team @-mentions in Slack and Linear. Click **Next**.
+5. Enter a "Factory name" (the default [foreman name](/factories/factory-agents/#foreman-name) for @-mentions in Slack and Linear). Click **Next**.
 
    <figure style={{ maxWidth: "563px" }}>
    ![Factory setup with a sample factory name entered, an optional description field, an avatar, and the Next button.](../../../assets/factories/quickstart-factory-details.png)
    <figcaption>The factory name and optional details during setup.</figcaption>
    </figure>
 
-6. Review the default [Factory Blueprints](/factories/blueprints/) workflow in setup. Configure models and tools in [worker settings](/factories/factory-agents/configuration/).
+6. Review the default [`warp/core@^1` workflow](/factories/shared-components/) in [Factory Blueprints](/factories/blueprints/). Configure models and tools in [worker settings](/factories/factory-agents/configuration/).
 
    {/* VERIFY: Confirm the launch setup flow and Blueprint preview against the live product; replace the removed agent-selection screenshot with current setup proof before publication. */}
 
-7. Optionally, connect Slack and an issue tracker. You can add either later from [Connect your factory](/factories/connect-your-factory/).
+7. Optionally connect Slack or an issue tracker now, or later via [Connect your factory](/factories/connect-your-factory/).
 
 Warp creates the factory and opens its [dashboard](/factories/factory-dashboard/).
 
@@ -71,11 +69,9 @@ Warp creates the factory and opens its [dashboard](/factories/factory-dashboard/
 
 Send your foreman a request from the {VARS.FACTORY_WEB_APP}, [Slack, or an issue tracker](/factories/connect-your-factory/).
 
-1. In the web app sidebar, click **New Chat**.
+1. In the web app sidebar, click **New Chat**. Click the dropdown below the prompt input and select your factory.
 
-2. Click the dropdown below the prompt input and select your factory.
-
-3. Enter one small, verifiable change, then click the send arrow:
+2. Enter one small, verifiable change, then click the send arrow:
 
    ```text title="Example first request"
    Add a "Local development" section to README.md that summarizes the setup
@@ -83,23 +79,24 @@ Send your foreman a request from the {VARS.FACTORY_WEB_APP}, [Slack, or an issue
    repo's lint check, and open a pull request.
    ```
 
-4. The foreman dispatches the workers needed for the request and posts progress where it started. In the sidebar, click **Runs** to follow the [foreman and child runs](/factories/factory-dashboard/#inspect-runs). Requests for input also appear in the **Waiting on you** status filter on [Home](/factories/factory-home/).
+3. The foreman dispatches workers and posts progress where the request started. Click **Runs** in the sidebar to follow [foreman and child runs](/factories/factory-dashboard/#inspect-runs). Input requests also appear under **Waiting on you** on [Home](/factories/factory-home/).
 
-   If you sent the request from Slack, you can follow along in its thread:
+   In Slack, follow progress in the thread:
 
    <figure style={{ maxWidth: "563px" }}>
    ![A Slack thread where the Warp Factories app replies with tracking and triage progress updates, including links to open the session and view it in the factory.](../../../assets/factories/slack-factory-thread-reply.png)
    <figcaption>A factory Slack thread with live progress.</figcaption>
    </figure>
 
-5. When the foreman hands back the pull request, review the changes and validation results, then merge it according to your normal process.
+4. When the foreman returns the pull request, review the diff and check results, then merge it through your normal process.
 
 ## Optional: tune your factory
 
-Review your first pull request for gaps. Change workflow steps or approvals in the blueprint. Adjust worker instructions, skills, models, or tools in worker configuration. [Test one change at a time](/factories/guides/testing-and-tuning-your-factory/) before expanding the workload.
+Review your first pull request for gaps. Tune `warp/core@^1` with [shared component parameters and worker overlays](/factories/shared-components/) before writing inline stages, and adjust skills, models, or tools in worker settings. [Test one change at a time](/factories/guides/testing-and-tuning-your-factory/).
 
 ## Next steps
 
 * [Connect your factory](/factories/connect-your-factory/) - Configure intake sources
+* [Using shared factory components](/factories/shared-components/) - Tune `warp/core@^1` with parameters and overlays
 * [Factory Blueprints](/factories/blueprints/) - Customize workflow stages and human decisions
 * [Troubleshooting Warp Factories](/factories/troubleshooting/) - Fix common setup and run issues

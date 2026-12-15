@@ -289,6 +289,7 @@ A task Pod must find a node with room for its requests before `unschedulableTime
 * **Headroom** - Leave room on nodes for init containers, DaemonSets, and memory spikes, in addition to the task container's request.
 * **Autoscaling** - Keep `kubernetesBackend.unschedulableTimeout` longer than your slowest node provisioning. The default is `10m`.
 * **Placement** - `worker.nodeSelector`, `worker.tolerations`, and `worker.affinity` apply to the worker Deployment only. Set the same fields in `kubernetesBackend.podTemplate` for task Pods. A toleration doesn't reserve capacity on a tainted node, so pair it with a matching selector or affinity.
+* **Runner platform constraints** - By default (`platform.strict: false`), a runner forwards only explicitly set OS and architecture fields as scheduling preferences. Set `platform.strict: true` on the [runner](/factories/factory-as-code/#platform) to make its effective OS and architecture (defaults included) a hard scheduling requirement.
 
 ---
 

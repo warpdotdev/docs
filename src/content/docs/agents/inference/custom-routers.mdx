@@ -16,6 +16,7 @@ Custom routers choose a model for a conversation using complexity mappings or ru
 * **BYOK support** - With [your own API keys](/agents/inference/bring-your-own-api-key/) configured, inference for models covered by your keys is billed through your provider account instead of Warp.
 * **Settings or file** - Create a router in settings, or author it as a YAML file that Warp loads automatically.
 * **Team-synced routers** - Admins can share a router with an entire team (Enterprise).
+* **Factory routers** - Define factory-owned routers in `routers/<name>.yaml` and reference them as `router:<slug>` in [factory definitions](/factories/factory-as-code/#routersnameyaml).
 
 ## How it works
 
@@ -24,8 +25,6 @@ A custom router appears in the [model picker](/agents/inference/model-choice/#ho
 The router resolves to a concrete model when the conversation needs a selection. Warp normally reuses that choice for later prompts rather than routing every prompt independently.
 
 Complexity-based routers can choose again after an easy prompt, such as a greeting or a short question. Rule-based routers keep their first selection while it remains available to the router. Check the conversation's model indicator to see which model ran.
-
-{/* VERIFY: Confirm custom-router model reuse, complexity-level fallbacks, model-policy enforcement, and the complexity-only easy-prompt exception in a production client. Client/server routing and checked-in production configuration were source-checked; no live-account test was performed. */}
 
 :::note
 Router targets must be concrete models. A router can't target an Auto model or another router.
@@ -159,3 +158,4 @@ If a router targets an unavailable model, Warp tries its default and then a buil
 * [Custom inference endpoint](/agents/inference/custom-inference-endpoint/) - Route Warp through any OpenAI-compatible endpoint
 * [Team-managed LLM API keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/) - Configure shared provider keys and custom endpoints
 * [Admin Panel for Enterprise workspaces](/enterprise/team-management/admin-panel/#models-settings) - Manage team-wide settings, including team-synced routers
+* [Factory definition as code](/factories/factory-as-code/#routersnameyaml) - Define factory-owned custom model routers in `routers/<name>.yaml`
