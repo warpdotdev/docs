@@ -17,7 +17,7 @@ For Warp Terminal and local agents, personal endpoints are available on the Free
 
 * **OpenAI-compatible** - Works with any endpoint that implements the OpenAI Chat Completions API.
 * **Provider flexibility** - Use a model router (OpenRouter, LiteLLM), a model provider with an OpenAI-compatible surface (z.ai), or your own internal gateway exposed at a public URL.
-* **Provider-billed inference** - Your endpoint provider bills inference directly. Applicable [platform charges](/support-and-community/plans-and-billing/platform-credits/) remain.
+* **Provider-billed inference** - Your endpoint provider bills inference directly. Applicable [platform charges](/support-and-community/plans-and-billing/usage-and-billing/#platform-usage) remain.
 * **Personal configuration** - Your endpoint configuration is stored on your device for local Warp Agent runs. Admins on [eligible team plans](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#plan-eligibility) can configure shared endpoints instead.
 
 ## How it works
@@ -71,11 +71,11 @@ External inference bills are not fully represented in Warp's usage totals.
 
 ### Warp Terminal
 
-Local endpoint-routed runs on the Business and Enterprise plans incur [platform charges](/support-and-community/plans-and-billing/platform-credits/#warp-terminal-and-local-agents). The Free, Build, and Max plans do not incur local platform charges.
+Local endpoint-routed runs on the Business and Enterprise plans incur [platform charges](/support-and-community/plans-and-billing/usage-and-billing/#local-platform-charges). The Free, Build, and Max plans do not incur local platform charges.
 
 ### Warp Factories
 
-The Scale and Enterprise plans for Warp Factories support team-managed endpoints. Your provider bills inference; Warp's [platform and hosted-compute charges](/support-and-community/plans-and-billing/credits/) still apply. A personal endpoint configuration cannot fund or configure a factory run.
+The Scale and Enterprise plans for Warp Factories support team-managed endpoints. Your provider bills inference; Warp's [platform and hosted-compute charges](/support-and-community/plans-and-billing/usage-and-billing/) still apply. A personal endpoint configuration cannot fund or configure a factory run.
 
 <span id="auto-routing-still-uses-warp-credits" />
 
@@ -124,4 +124,4 @@ Choose a configuration based on who manages it and where your agents run:
 * [Bring Your Own API Key](/agents/inference/bring-your-own-api-key/) - Use your own OpenAI, Anthropic, or Google API keys
 * [Bring Your Own LLM](/enterprise/enterprise-features/bring-your-own-llm/) - Enterprise-managed inference through your cloud provider or approved infrastructure
 * [Agent model choice](/agents/inference/model-choice/) - Full list of supported models and `model_id` values
-* [Usage and billing](/support-and-community/plans-and-billing/credits/) - Inference, compute, and platform charges
+* [Usage and billing](/support-and-community/plans-and-billing/usage-and-billing/) - Inference, compute, and platform charges
