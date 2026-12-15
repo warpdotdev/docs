@@ -10,7 +10,7 @@ next: false
 
 Configure Warp Factories to work on one product in a shared repository. The factory tests affected packages, including dependents of shared code, and requests the shared-package owners' review before a person marks those PRs ready.
 
-Adapt [`monorepo-product`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/monorepo-product). Replace `acme/monorepo`, product directory `apps/web`, shared packages `packages/*`, and commands with your repository's equivalents.
+Start from Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/) when `skills/monorepo-ownership/SKILL.md` and stage `params` cover your product scope and checks. If you need custom `scope`, `implement`, and `review` stage prompts or outputs as shown below, transition to an editable inline blueprint before modifying the stage graph: [eject](/factories/shared-components/#ejecting-to-local-files) in a Warp-managed factory, or replace `extends` (or embed `warp/core@^1` inside an outer stage) in `factory.yaml`, because inline `stages` cannot coexist with `extends` in the same `blueprint` block. Adapt [`monorepo-product`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/monorepo-product). Replace `acme/monorepo`, product directory `apps/web`, shared packages `packages/*`, and commands with your repository's equivalents.
 
 ## How a monorepo factory works
 
@@ -67,7 +67,7 @@ Define scope, checks, and owner review in [Factory Blueprints](/factories/bluepr
    * Pull request conventions and escalation rules.
 
    See [factory skills](/factories/factory-skills/) for placement.
-4. In the blueprint's `scope` stage, require a scope check before implementation:
+4. In an inline blueprint's `scope` stage, require a scope check before implementation (if your factory extends `warp/core@^1`, keep these rules in `skills/monorepo-ownership/SKILL.md` and stage `params` instead):
    * Continue for work in the product directory.
    * Tell the implementer when a change is likely to affect a shared package.
    * Decline work in another product or work primarily on shared packages, with one explanatory comment and no branch.
@@ -201,6 +201,8 @@ Tell me which labels, teams, and access I still have to create or grant.
 
 ## Related pages
 
+* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` with parameters and overlays, or eject it for inline stages
 * [Factory Skills](/factories/factory-skills/) - Where a shared skill lives and how workers read it
 * [Isolating Direct backend tasks with Git worktrees](/factories/self-hosting/direct-monorepo-worktrees/) - Share one monorepo checkout across self-hosted runs
 * [Runners for Warp Factories](/factories/runners/) - Images, setup commands, and the setup time limit
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Read the open specification behind Warp's factory definition format

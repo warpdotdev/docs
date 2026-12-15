@@ -11,7 +11,7 @@ next: false
 
 Route assigned work from one Jira project to a factory in Warp Factories. The foreman responds in the agent session and posts the pull request link on the work item. A person reviews and merges the changes.
 
-Use the [Factory Blueprints](/factories/blueprints/) workflow created during [factory setup](/factories/quickstart/). Configure clarification, implementation, review, and handoff in its stages before adding Jira intake.
+New factories created during [factory setup](/factories/quickstart/) extend Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides clarification, implementation, independent review, and handoff out of the box. Tune it with stage `params`, worker overlays, or skills before adding Jira intake, or edit inline stages if you use a custom [Factory Blueprints](/factories/blueprints/) workflow.
 
 This guide applies to Jira Cloud. Jira Server and Data Center are not supported.
 
@@ -152,4 +152,6 @@ reply. Check that no other factory or automation matches the test session.
 ## Related pages
 
 * [Connect Jira to your factory](/factories/integrations/jira/) - Permissions, what happens during a run, and which account the Jira tools use
+* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` with parameters and worker overlays
 * [Factory Automations](/factories/automations/) - How matching works and how to edit filters
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Read the open specification behind Warp's factory definition format

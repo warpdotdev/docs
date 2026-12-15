@@ -9,7 +9,7 @@ import { VARS } from '@data/vars';
 
 Hand approved issues to your existing factory in Warp Factories. Resolve requirements and acceptance criteria first; work that still needs investigation or product decisions belongs in triage or planning.
 
-The foreman coordinates implementation and independent review in this [recipe](/factories/use-cases/), requesting research or a specification when needed. People still approve specifications and decide whether to merge. Your code host's branch protection and required reviews enforce the merge permissions.
+The foreman coordinates implementation and independent review in this [recipe](/factories/use-cases/), requesting research or a specification when needed. New factories extend Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides triage, planning, implementation, and independent review out of the box. People still approve specifications and decide whether to merge. Your code host's branch protection and required reviews enforce the merge permissions.
 
 ## Prerequisites
 
@@ -42,7 +42,7 @@ The foreman coordinates implementation and independent review in this [recipe](/
 
    The [`sdlc-issue-to-pr` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) uses the `workers/` layout: shared guidance in `skills/repository-conventions/` and implementation-only instructions in `workers/implementer/skills/testing-standards/`. Adapt those instructions to your existing layout.
 
-4. In `factory.yaml`, configure blueprint entry transitions for approved implementation and unresolved decisions. Add a planning-approval gate when needed. Connect implementation to independent review, and return findings to the same implementation conversation and PR. Pass the issue, acceptance criteria, and existing PR between stages.
+4. In `factory.yaml`, verify your blueprint routing. If your factory extends [`warp/core@^1`](/factories/shared-components/), implementation, independent review, revision loops, and planning gates are already wired. Customize them with `params`, `gateOverrides`, and skills rather than rewriting stages. If you use an inline blueprint (or after [ejecting](/factories/shared-components/#ejecting-to-local-files) or replacing `extends`, because inline `stages` cannot coexist with `extends` in the same `blueprint` block), configure entry transitions for approved implementation and unresolved decisions, add a planning-approval gate when needed, connect implementation to independent review, and return findings to the same implementation conversation and PR. Pass the issue, acceptance criteria, and existing PR between stages.
 
    Send intake to your foreman with `worker: foreman`. The blueprint selects the entry stage; the automation supplies the issue context and filters.
 
@@ -206,6 +206,8 @@ The implementation worker adds validation and regression tests, runs the service
 ## Related pages
 
 * [Factory use cases](/factories/use-cases/) - Compare implementation with narrower factory recipes
+* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` with parameters, gate overrides, and worker overlays
 * [How Warp Factories work](/factories/how-factories-work/) - Understand stage skipping, revision, and human handoff
 * [Configuring factory workers](/factories/factory-agents/configuration/) - Configure foreman, implementation, and review roles
 * [Factory Skills](/factories/factory-skills/) - Add repository-specific implementation procedures
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Read the open specification behind Warp's factory definition format

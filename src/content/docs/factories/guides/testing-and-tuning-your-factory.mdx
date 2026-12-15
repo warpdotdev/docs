@@ -10,7 +10,7 @@ import { VARS } from '@data/vars';
 
 Test your factory on small changes from your backlog before expanding its workload. Record output quality and cost as a baseline, change one setting, then compare a fresh trial from the same starting commit.
 
-The example adds a "Copy link" button to an existing app. If you do not have an app to test, use [the committed-spec exercise](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/product-change-implementation#exercise-edit-a-committed-spec) to document helper tests in a disposable fork. That draft exercise still needs setup and runtime verification. Configure approval and review in [Factory Blueprints](/factories/blueprints/) before sending a request.
+The example adds a "Copy link" button to an existing app. If you do not have an app to test, use [the committed-spec exercise](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/product-change-implementation#exercise-edit-a-committed-spec) to document helper tests in a disposable fork. That draft exercise still needs setup and runtime verification. New factories start from Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/), which includes planning, implementation, independent review, and a plan-review gate out of the box.
 
 ## Prerequisites
 
@@ -92,7 +92,11 @@ Use the table below to choose an adjustment based on a gap you found in the outp
 | A UI result is described but not demonstrated | Require a capture of the changed interaction, not only the final screen | Verification stage |
 | A PR omits how to recover if the change fails | Require rollback cost and unresolved recovery decisions in the risk assessment | Implementation handoff |
 
-1. Edit the configuration that controls the result you want to change. For stage procedures, transitions, or gates, edit the blueprint in `factory.yaml`. For shared procedures, edit the attached skill. For a worker's model or instructions shared across stages, open that worker on **Workers** and edit its "Model" setting or **Prompt**. In a GitHub-backed factory, edit the existing file under [`workers/` or `agents/`](/factories/factory-as-code/#directory-structure). Keep its directory and filename.
+1. Edit the configuration that controls the result you want to change:
+   * **Shared blueprint (`warp/core@^1`)** - Adjust stage instructions with `params`, adjust checkpoints with `gateOverrides`, or customize a worker's model, harness, or instructions with a local worker overlay (`extends: warp/core/<name>@^1`) mapped through `workers` or `staffing` in `factory.yaml`. See [Using shared factory components](/factories/shared-components/).
+   * **Inline blueprint** - Edit stage procedures, transitions, or gates directly in `factory.yaml`. For a Warp-managed factory extending `warp/core@^1`, [eject the blueprint or stage](/factories/shared-components/#ejecting-to-local-files) first to edit its stages directly.
+   * **Shared procedures** - Edit the attached skill under `skills/`.
+   * **Local worker settings** - Open the worker on **Workers** and edit its "Model" setting or **Prompt**. In a GitHub-backed factory, edit the existing file under [`workers/` or `agents/`](/factories/factory-as-code/#directory-structure), keeping its directory and filename.
 2. Apply a definition-file change by saving **Factory definition** for a Warp-managed factory, or merging the definition pull request into its production branch for a GitHub-backed factory. Confirm validation passes. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
 
    Change one worker's model, not `workerDefaults.model` (or legacy `agentDefaults.model`), which also affects workers inheriting that default. For model comparisons, use a [benchmark](/factories/benchmarks/) before changing production; a completed run's page can supply a benchmark task.
@@ -164,6 +168,8 @@ missing tool or permission rather than claiming an unrun check passed.
 
 ## Related pages
 
+* [Using shared factory components](/factories/shared-components/) - Tune `warp/core@^1` with parameters, gate overrides, and worker overlays
 * [Configuring factory workers](/factories/factory-agents/configuration/) - Change one worker's instructions or model
 * [Measure and improve a factory](/factories/measure-and-improve/) - Move from manual checks to sampled evaluation
 * [Benchmarks](/factories/benchmarks/) - Compare configurations on fixed tasks
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Read the open specification behind Warp's factory definition format

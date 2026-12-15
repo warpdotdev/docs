@@ -46,7 +46,7 @@ Warp Factories can independently review pull requests written by people or agent
 
    If the author supplies a [merge-risk assessment](/factories/use-cases/end-to-end-sdlc-automation/#assess-risk-before-handoff), require that the reviewer check the assessment's claims against the current diff and evidence. Use the assessment to focus investigation, not as proof that the change is correct.
 
-4. In `factory.yaml`, [define a stage](/factories/blueprints/stages/) named `review` with the review worker as `worker`. Set its `inputs` to the PR and current head SHA. In its `prompt`, require the review-policy skill, current-head validation, and a report returned to the coordinator, without editing, approving, or merging. Declare findings and check results as `outputs`.
+4. In `factory.yaml`, [define a stage](/factories/blueprints/stages/) named `review` with the review worker as `worker`. If your factory uses `blueprint.extends: warp/core@^1`, inline `stages` cannot coexist with `extends` in the same `blueprint` block. First [eject](/factories/shared-components/#ejecting-to-local-files) the blueprint (Warp-managed), replace `extends` with an inline blueprint, or embed `warp/core@^1` under another stage in a custom outer blueprint. Set `review`'s `inputs` to the PR and current head SHA. In its `prompt`, require the review-policy skill, current-head validation, and a report returned to the coordinator, without editing, approving, or merging. Declare findings and check results as `outputs`.
 
    Set `review.to` to a foreman stage that publishes those outputs as PR comments, not an approval or rejection. Set that publication stage's `to` to `end`. Neither stage transitions to implementation.
 
@@ -200,6 +200,8 @@ After the author pushes a fix, a configured re-review event requests another che
 ## Related pages
 
 * [Factory use cases](/factories/use-cases/) - Compare review with triage, implementation, and verification recipes
+* [Using shared factory components](/factories/shared-components/) - Extend, embed, or eject `warp/core@^1` when adding custom stages
 * [Factory Automations](/factories/automations/) - Configure pull request events and filters
 * [Configuring factory workers](/factories/factory-agents/configuration/) - Configure the review role and choose a separate model or harness
 * [GitHub integration](/factories/integrations/github/) - Review supported pull request events and permissions
+* [Open Factory Spec Blueprints guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/blueprints.md) - Read the open specification for blueprint stages, transitions, and gates

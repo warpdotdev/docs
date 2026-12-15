@@ -48,7 +48,9 @@ For this workflow, add a plan-review gate and route implementation only from app
    * **Standalone PR review** - Decide whether PR-ready and re-review automations should add another review to this workflow. If not, scope them to exclude SDLC-owned PRs without disabling revision or completion handlers.
 
    For the GitHub [review recipe](/factories/use-cases/code-review/), create SDLC PRs as drafts and apply `skip-factory-review` before marking them ready if you want only the SDLC review pass. Record that sequence in the implementation procedures. See [automation matching rules](/factories/automations/#how-matching-works) for handling overlaps.
-3. In `factory.yaml`, configure the [stages](/factories/blueprints/stages/) and [transitions](/factories/blueprints/routes/) for the outputs above. Add a [gate](/factories/blueprints/gates/) to planning that asks for approval of the current specification. Send requested changes back to planning, actionable review findings back to implementation, and accepted work to human handoff. Keep the existing branch and PR in implementation's inputs, including revisions. Put these decisions in the blueprint, not a second workflow in the foreman prompt.
+3. Configure the blueprint in `factory.yaml`:
+   * **Shared blueprint (`warp/core@^1`)** - Triage, planning with a spec-approval gate, implementation, security checks, and review are already wired. Customize stage instructions with `params`, adjust gates with `gateOverrides`, and map worker customizations with `workers` or `staffing`. See [Using shared factory components](/factories/shared-components/).
+   * **Inline blueprint** - If you need custom stages or transitions (such as a dedicated verification stage), [eject](/factories/shared-components/#ejecting-to-local-files) a Warp-managed shared blueprint, or replace `extends` with an inline blueprint (or embed `warp/core@^1` inside a custom outer stage) in a GitHub-backed factory, because inline `stages` cannot coexist with `extends` in the same `blueprint` block. Configure the [stages](/factories/blueprints/stages/) and [transitions](/factories/blueprints/routes/) for the outputs above, add a [gate](/factories/blueprints/gates/) to planning that asks for approval of the current specification, send requested changes back to planning, actionable review findings back to implementation, and accepted work to human handoff. Keep the existing branch and PR in implementation's inputs, including revisions. Put these decisions in the blueprint, not a second workflow in the foreman prompt.
 
 4. In the definition, update existing [skills](/factories/factory-skills/) where procedures are missing:
 
@@ -191,6 +193,8 @@ If work needs to pass between separate factories, define the receiving factory, 
 ## Related pages
 
 * [Factory use cases](/factories/use-cases/) - Test individual stages before connecting them
+* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` with parameters, gate overrides, and worker overlays
 * [How Warp Factories work](/factories/how-factories-work/) - Review the default lifecycle and human decision points
 * [Factory Workers](/factories/factory-agents/)
 * [Measure and improve a factory](/factories/measure-and-improve/) - Evaluate outcomes after the workflow is working
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Read the open specification behind Warp's factory definition format

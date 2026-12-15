@@ -73,7 +73,7 @@ A recording demonstrates only the path it shows. Use automated checks for cases 
 
    Screenshots and recordings may show the sample data and account details to reviewers. See [factory skills](/factories/factory-skills/) for the file format.
 
-7. In `factory.yaml`, add a blueprint stage named `verify` assigned to your verification worker. Declare the PR, requested commit, and visible criteria as `inputs`. In its `prompt`, require the worker to check out that commit, confirm its SHA, use the startup skill, and exercise the real changed flow with Computer Use. Declare the tested SHA, commands and results, observations for each criterion, and shareable evidence links from that worker's own run as `outputs`.
+7. In `factory.yaml`, add a blueprint stage named `verify` assigned to your verification worker. If your factory uses `blueprint.extends: warp/core@^1`, you can enable visual verification within implementation through `params.implement.visual_verification`. To add a standalone `verify` stage triggered by a PR label as shown here, first [eject](/factories/shared-components/#ejecting-to-local-files) the blueprint (Warp-managed), replace `extends` with an inline blueprint, or embed `warp/core@^1` under another stage in a custom outer blueprint, because inline `stages` cannot coexist with `extends` in the same `blueprint` block. Declare the PR, requested commit, and visible criteria as `inputs`. In its `prompt`, require the worker to check out that commit, confirm its SHA, use the startup skill, and exercise the real changed flow with Computer Use. Declare the tested SHA, commands and results, observations for each criterion, and shareable evidence links from that worker's own run as `outputs`.
 
    Set `to` to a foreman publication stage. Require that stage to compare the tested SHA with the PR's current head, mark changed-head evidence stale, and post the observations, failures, unverified criteria, and links in a PR comment. Set publication's `to` to `end`, not implementation.
 
@@ -153,7 +153,9 @@ The successful path does not turn the unverified criterion into a pass. If the P
 ## Related pages
 
 * [Factory use cases](/factories/use-cases/) - Compare verification with implementation and review recipes
+* [Using shared factory components](/factories/shared-components/) - Configure `visual_verification` in `warp/core@^1` or embed and eject it for custom stages
 * [Computer Use for agents](/agents/capabilities/computer-use/) - Review availability and security considerations
 * [Testing and recordings](/agents/capabilities/computer-use/testing-and-recordings/) - Capture end-to-end UI evidence
 * [Screenshots and videos in pull requests](/agents/capabilities/computer-use/artifacts-in-prs/) - Understand evidence-sharing modes
 * [Previewing URLs](/factories/preview-urls/) - Open and share a running sandbox server in your browser
+* [Open Factory Spec Blueprints guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/blueprints.md) - Read the open specification for blueprint stages, transitions, and gates

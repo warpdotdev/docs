@@ -10,7 +10,7 @@ next: false
 
 Use Warp Factories to coordinate work across repositories and deliver linked pull requests for a person to merge in a documented order. Cross-repository changes are not atomic: each repository has its own branch and pull request.
 
-Start with the [Factory Blueprints](/factories/blueprints/) workflow from [factory setup](/factories/quickstart/) and add the related repositories. Use [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart) for repository and runner settings, not as a replacement for that workflow. Replace the illustrative `acme/api-service` and `acme/webapp` repositories with yours.
+Start from Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/) created during [factory setup](/factories/quickstart/) and add the related repositories. Keep repository roles and compatibility rules in a shared skill and stage `params`. If you customize inline stage prompts or outputs as shown below, transition to an editable inline blueprint first because inline `stages` cannot coexist with `extends` in the same `blueprint` block: [eject](/factories/shared-components/#ejecting-to-local-files) in a Warp-managed factory, or replace `extends` or embed `warp/core@^1` in `factory.yaml`. Use [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart) for repository and runner settings, not as a replacement for that workflow. Replace the illustrative `acme/api-service` and `acme/webapp` repositories with yours.
 
 ## How a change spans repositories
 
@@ -84,7 +84,7 @@ List every repository a coordinated change can touch. This selects the checkouts
 
 ## Coordinate a change across repositories
 
-In `factory.yaml`, configure the [blueprint stages](/factories/blueprints/stages/) below. Pass the ordered repository list and linked PRs between stages, and return review findings to implementation. Keep shared compatibility policy in a skill.
+If your factory extends `warp/core@^1`, place the repository roles and compatibility rules in a shared skill and pass repository checks through stage `params`. If you use an inline blueprint in `factory.yaml`, configure the [blueprint stages](/factories/blueprints/stages/) below, pass the ordered repository list and linked PRs between stages, and return review findings to implementation.
 
 1. Define repository roles and compatibility rules in a shared skill. Require the planning stage to use it:
    * Identify the provider and its consumers.
@@ -193,6 +193,8 @@ label in each repository, and registering the definition.
 
 ## Related pages
 
+* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` with parameters and overlays, or eject it for inline stages
 * [Setting up a factory for microservices](/factories/guides/microservices-factory/) - The runtime context and contract checks behind each pull request
 * [Factory definition as code](/factories/factory-as-code/#repositories) - The `repositories` and `codeForges` fields
 * [Connect GitHub to your factory](/factories/integrations/github/) - Installation scope, permissions, and label routing
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Read the open specification behind Warp's factory definition format

@@ -43,7 +43,7 @@ This [recipe](/factories/use-cases/) sends intake to your foreman, which delegat
    See [factory skills](/factories/factory-skills/) for the file format.
 
    The [`sdlc-issue-to-pr` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) has triage instructions you can adapt to your issue source. Reuse your assigned worker or [create one](/factories/factory-agents/creating-custom-agents/) rather than replacing the factory's blueprint with the example.
-4. In `factory.yaml`, [define a stage](/factories/blueprints/stages/) named `triage`. Assign its `worker`, declare the source issue as `inputs`, and require its `prompt` to use the triage skill without implementing. Declare evidence, classification, priority, and next action as `outputs`. Set `to` to a foreman handoff stage, whose `to` is `end`.
+4. In `factory.yaml`, [define a stage](/factories/blueprints/stages/) named `triage`. If your factory uses `blueprint.extends: warp/core@^1`, inline `stages` cannot coexist with `extends` in the same `blueprint` block. First [eject](/factories/shared-components/#ejecting-to-local-files) the blueprint (Warp-managed), replace `extends` with an inline blueprint, or embed `warp/core@^1` under another stage in a custom outer blueprint. Assign the `triage` stage's `worker`, declare the source issue as `inputs`, and require its `prompt` to use the triage skill without implementing. Declare evidence, classification, priority, and next action as `outputs`. Set `to` to a foreman handoff stage, whose `to` is `end`.
 
    Target `triage` with the automation's [`stage`](/factories/automations/#target-a-blueprint-stage) field, preserving every trigger filter. Keep the stopping rule in the stage procedure as well as the copyable intake below.
 
@@ -225,6 +225,8 @@ To take accepted issues through implementation in the same factory, follow the [
 ## Related pages
 
 * [Factory use cases](/factories/use-cases/) - Compare this recipe with other factory workflows
+* [Using shared factory components](/factories/shared-components/) - Extend, embed, or eject `warp/core@^1` when adding custom stages
 * [Factory Automations](/factories/automations/) - Configure triggers and filters
 * [Factory Workers](/factories/factory-agents/) - Assign workers to triage stages
 * [GitHub integration](/factories/integrations/github/) - Review issue triggers, permissions, and outputs
+* [Open Factory Spec Blueprints guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/blueprints.md) - Read the open specification for blueprint stages, transitions, and gates
