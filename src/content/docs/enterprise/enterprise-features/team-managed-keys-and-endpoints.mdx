@@ -47,7 +47,7 @@ Choose team-managed keys and endpoints to route through provider APIs (OpenAI, A
 ### First-party keys and custom endpoints
 
 * **First-party keys (BYOK)** - The admin adds an API key for a provider Warp supports (OpenAI, Anthropic, or Google). Members select the normal Warp model for that provider, and Warp uses the team key unless a permitted personal key takes precedence in a local run. See [member key precedence](#member-key-precedence).
-* **Custom endpoints (BYOE)** - The admin adds one or more custom inference endpoints, each with a name, API schema (OpenAI Chat Completions, OpenAI Responses, or Anthropic Messages), base URL, API key, and one or more models (a model slug sent to the endpoint and an optional display alias). Team endpoint models appear in every member's model picker labeled with the endpoint name, and in compatible third-party harness model pickers labeled `(Custom)`.
+* **Custom endpoints (BYOE)** - An admin configures an endpoint's name, API schema, base URL, API key, and available models. Each model has an identifier, called a model slug, that Warp sends to the endpoint. An optional display alias gives members a readable name for the model. Models appear in members' model pickers with the endpoint name; compatible third-party harness model pickers label them `(Custom)`.
 
 ### Third-party harness compatibility
 
