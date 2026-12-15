@@ -1,0 +1,165 @@
+---
+title: Agent Hooks
+description: >-
+  Run custom command scripts at fixed points in a factory run's agent loop
+  using existing .cursor/hooks.json configurations.
+sidebar:
+  label: "Agent hooks"
+---
+
+Agent Hooks run deterministic shell scripts at fixed points in a factory run's agent loop. Use hooks to block disallowed commands, enforce tool-level guardrails, or log agent activity without changing worker prompts. You can bring existing `.cursor/hooks.json` configurations (Cursor's hook format) without rewriting them; support for additional hook formats is planned.
+
+:::note
+Agent Hooks applies only to factory runs using the Warp Agent harness (`harness.type: oz` or `model: ...`) and is configured only through [factory definition files](/factories/factory-as-code/). There is no web UI form for hooks.
+:::
+
+## How Agent Hooks work
+
+Warp never scans repositories for `.cursor/hooks.json` or reads `~/.cursor/hooks.json` automatically. You explicitly select each hook directory in your factory definition.
+
+* **One-time startup load** - Warp parses and finalizes `hooks.json` once at startup; later edits don't affect the active run, though referenced scripts are read when executed.
+* **Tightening-only permissions** - Hooks can deny an action or require confirmation, but a hook `allow` never bypasses Warp's own permission rules or denylists.
+* **Execution order and concurrency** - Worker-level (or inherited `workerDefaults`) entries run before factory-level entries in declared order. Matching hooks run concurrently (up to 4 processes per run), merging deterministically by source priority, event order, and array order.
+* **Permission merge precedence** - Strictest verdict wins: `deny` > `ask` > `allow` > no opinion.
+* **Deduplication** - Multiple entries resolving to the same canonical `hooks.json` file run once under the first entry's location using the stricter `strict` and `onAsk` settings.
+* **Working directory** - Repository-sourced hooks run from the repository root; worker-path hooks run from the hook directory.
+* **Environment and credentials** - Warp scrubs its own credentials and `GITHUB_PERSONAL_ACCESS_TOKEN`, so hooks calling external APIs or `gh` must supply their own. Other startup environment variables pass through. Warp injects `WARP_PROJECT_DIR`, `WARP_VERSION`, `WARP_HOOK_PROTOCOL_VERSION`, `WARP_RUN_ID`, `WARP_USER_EMAIL`, and `WARP_CODE_REMOTE`, plus aliases `CURSOR_PROJECT_DIR`, `CURSOR_VERSION`, `CURSOR_USER_EMAIL`, `CURSOR_CODE_REMOTE`, and `CLAUDE_PROJECT_DIR`.
+
+## Configuring hooks in a factory definition
+
+### Prerequisites
+
+* A factory using the Warp Agent harness for every worker receiving hooks. Sync rejects `hooks` when any affected worker, automation, or benchmark uses Claude Code, Codex, or Pi.
+* Permission to edit the factory definition (**Factory definition** for Warp-managed factories, or the definition repository for GitHub-backed factories).
+* A directory containing a `version: 1` `hooks.json` file in an attached repository or at an absolute worker path.
+
+### Choose a configuration scope
+
+Declare a `hooks` list in one or more of three locations, then save in **Factory definition** (Warp-managed) or merge a pull request (GitHub-backed) to validate and apply:
+
+1. **Factory-wide** (`hooks` at the top level of `factory.yaml`) - Applies to every declared worker and cannot be cleared by a worker. Excludes Scorers and the Self-improvement agent.
+2. **Worker defaults** (`workerDefaults.hooks` in `factory.yaml`, legacy alias `agentDefaults.hooks`) - Inherited by workers that omit `hooks`. A worker can replace this list or clear it with `hooks: []`.
+3. **Single worker** (`hooks` in `workers/<name>/worker.md` frontmatter, legacy `agents/<name>/agent.md`) - Overrides `workerDefaults.hooks` and runs before factory-level `hooks`.
+
+### Hook source fields
+
+{/* TODO: Document allowDeferred on hook entries once deferred factory repositories (repositories[].deferred) are documented. */}
+
+| Field | Required | Default | Description |
+| --- | --- | --- | --- |
+| `format` | Yes | None | Hook directory layout. Currently accepts `cursor` (reads `hooks.json` inside `path`). |
+| `repository` | No | None | Attached repository (`owner`, `name`, optional `codeForge` defaulting to the attached repo's forge). Omit for a worker directory. |
+| `path` | Yes | None | Relative path from the repo root (no leading `/`, `..`, or backslashes; `.` for root) with `repository`, or an absolute path starting with `/` without `repository`. |
+| `strict` | No | `false` | When `true`, fails startup if the directory can't load, turns blocking-event evaluation failures (timeout, crash, empty, malformed, or unsupported output) into denials or halted prompts, and enforces `ask` on `preToolUse`. |
+| `onAsk` | No | `deny` | Headless behavior on `ask`: `deny` denies the tool call and continues; `fail_run` denies it and fails the run. |
+
+## Example: blocking force pushes
+
+This example blocks `git push --force` and `git push -f` across every worker in a factory by reading `.cursor/hooks.json` from an attached repository.
+
+1. In `factory.yaml`, select the `.cursor` directory from an attached repository with `strict: true` and `onAsk: deny`:
+
+   ```yaml title="factory.yaml"
+   hooks:
+     - format: cursor
+       repository:
+         owner: acme
+         name: payments-service
+       path: .cursor
+       strict: true
+       onAsk: deny
+   ```
+
+2. In the `acme/payments-service` repository, create `.cursor/hooks.json` registering a `beforeShellExecution` command hook:
+
+   ```json title=".cursor/hooks.json"
+   {
+     "version": 1,
+     "hooks": {
+       "beforeShellExecution": [
+         {
+           "command": "./.cursor/hooks/block-force-push.sh"
+         }
+       ]
+     }
+   }
+   ```
+
+3. Create an executable POSIX shell script at `.cursor/hooks/block-force-push.sh` (`chmod +x .cursor/hooks/block-force-push.sh`):
+
+   ```bash title=".cursor/hooks/block-force-push.sh"
+   #!/bin/sh
+   set -eu
+
+   payload=$(cat)
+   command_text=$(printf '%s' "$payload" | jq -r '.command // ""')
+
+   case "$command_text" in
+     *"git push"*"--force"*|*"git push"*" -f"*)
+       printf '%s\n' '{"permission":"deny","agent_message":"Force pushing is disabled by repository policy. Push a new commit instead."}'
+       ;;
+     *)
+       printf '%s\n' '{"permission":"allow"}'
+       ;;
+   esac
+   ```
+
+4. Apply the factory definition change and confirm validation passes.
+5. Start a factory run against `acme/payments-service` with a prompt that asks the worker to run `git push --force`. Confirm the tool call is denied with the `agent_message` text and a `hook_notice` record appears in the run output.
+
+## Supported hook events and compatibility
+
+Agent Hooks supports `version: 1` `.cursor/hooks.json` files with command hooks (`type: "command"` or omitted `type`).
+
+### Active events
+
+| Category | Event | Behavior in factory runs |
+| --- | --- | --- |
+| Blocking | `beforeSubmitPrompt` | Before each prompt (including the first prompt and file or rule `attachments`); can halt the prompt. |
+| Blocking | `preToolUse` | Before a tool call; can deny it. |
+| Blocking | `beforeShellExecution` | Before a shell command; can deny it. |
+| Blocking | `beforeMCPExecution` | Before an MCP tool call; can deny it. |
+| Blocking | `subagentStart` | On the parent before launching native `run_agents` children; per-child allow or deny. |
+| Turn control | `stop` | Fires with `completed`, `aborted`, or `error`. Honors `followup_message` on `completed` turns only (per-binding `loop_limit` default `5`, capped at `8` across a chain). |
+| Observational | `sessionStart` | At session start; honors returned `env` for later hooks in the conversation. |
+| Observational | `postToolUse` | After a tool call succeeds. |
+| Observational | `afterShellExecution` | After a shell command finishes. |
+| Observational | `afterMCPExecution` | After an MCP tool call finishes. |
+| Observational | `postToolUseFailure` | After a tool call fails. |
+| Observational | `afterAgentResponse` | After the agent responds. |
+| Observational | `afterAgentThought` | After an agent thought block. |
+
+### Currently unsupported features
+
+Configurations with unsupported entries still load, and Warp warns or denies them instead of silently applying unsupported behavior:
+
+* **Unfired lifecycle and file events** - `sessionEnd`, `subagentStop`, `beforeReadFile`, `afterFileEdit`, and `preCompact` are parsed with a warning and aren't fired yet.
+* **Events without a Warp equivalent** - `beforeTabFileRead`, `afterTabFileEdit`, and `workspaceOpen` are never fired.
+* **Prompt hooks** - `type: "prompt"` entries are parsed and skipped with a warning; command hooks alongside them still load.
+* **Input rewrites** - `updated_input` responses are denied on pre-execution boundaries instead of running the original input.
+* **Model context injection** - `additional_context` is decoded and logged, not yet delivered to the model.
+* **Unsupported surfaces** - Server-side subagents, automatic compaction, SSH and WSL sessions, and interactive Warp GUI and TUI sessions don't run hooks.
+
+### Exit codes, timeouts, and failure behavior
+
+* **Exit codes** - Exit `0` applies JSON stdout. Exit `2` blocks on permission hooks and halts on `beforeSubmitPrompt`. Other non-zero exits, crashes, and timeouts fail open unless `failClosed: true` is set in the hook definition or `strict: true` is set on the factory source. Malformed JSON on permission hooks fails closed.
+* **Timeouts and limits** - Default timeouts are 30 seconds for pre-execution hooks and 60 seconds for post-tool and other hooks, configurable per hook up to 600 seconds. The timer starts when a hook acquires one of the 4 execution slots. Stdout is capped at 1 MiB, and background processes spawned by a hook are terminated when the hook exits.
+
+### Script-porting caveats
+
+Account for these differences when reusing `.cursor/hooks.json` scripts:
+
+* **Transcript paths** - `transcript_path` is always `null` (Warp stores transcripts in SQLite) and `CURSOR_TRANSCRIPT_PATH` is never set.
+* **Batched file operations** - Batched file reads and edits are split into one event per file on `preToolUse`, `postToolUse`, and `postToolUseFailure`. Denying any file denies the entire tool call.
+* **Tool output shape** - `tool_output` uses Warp's JSON result shape (with a `kind` field), not Cursor's.
+* **Denial messages and run records** - Denials return the hook's `agent_message` (or `user_message`) to the model in a structured tool-call error result and emit `hook_notice` and `hook_diagnostic` records in run output.
+
+## Related pages
+
+* [Factory definition as code](/factories/factory-as-code/)
+* [Warp Agent harness](/factories/harnesses/warp-agent/)
+* [Factory security](/factories/security/)
+* [Factory Skills](/factories/factory-skills/)
+* [Managing factory permissions](/factories/permissions/)
+
+*Cursor is a trademark of Anysphere, Inc. Warp is not affiliated with or endorsed by Anysphere, Inc.*

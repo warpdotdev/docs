@@ -471,6 +471,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 						},
 						{ slug: 'factories/permissions', label: 'Permissions' },
 						{ slug: 'factories/mcp', label: 'MCP servers' },
+						{ slug: 'factories/agent-hooks', label: 'Agent hooks' },
 					],
 				},
 				{
