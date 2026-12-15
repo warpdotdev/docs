@@ -512,7 +512,7 @@ mcpServers:
 
 {/* TODO: Document allowDeferred on hook entries once deferred factory repositories (repositories[].deferred) are documented. */}
 
-* `format` - Required. Hook directory layout. Currently accepts `cursor`, which reads `hooks.json` inside `path`.
+* `format` - Required. Hook directory format. Currently accepts `cursor` (reads `hooks.json` inside `path`); additional formats are planned. See [Supported hook formats](/factories/agent-hooks/#supported-hook-formats).
 * `repository` - Optional. Attached repository (`owner`, `name`, and optional `codeForge`) containing the hook directory. Omit for an existing directory on the worker.
 * `path` - Required. Directory relative to the repository root (no leading `/`, no `..`, no backslashes; `.` for root) when `repository` is set, or an absolute directory on the worker starting with `/` when `repository` is omitted.
 * `strict` - Optional boolean (default `false`). When `true`, fails the run before start if the directory can't load, turns evaluation failures on blocking events into denials or halted prompts, and enforces `ask` on `preToolUse`.
