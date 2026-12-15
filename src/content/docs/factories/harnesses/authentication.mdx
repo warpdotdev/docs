@@ -8,7 +8,9 @@ sidebar:
 ---
 import { VARS } from '@data/vars';
 
-Authenticate [Claude Code](#connecting-claude-code-credentials), [Codex](#connecting-codex-credentials), or [Pi](#connecting-pi-credentials) with a provider credential stored as a Warp-managed secret. For a factory agent, select a compatible team-owned auth secret in [Configuring factory workers](/factories/factory-agents/configuration/#configuring-a-third-party-harness). The Warp Agent does not need a third-party harness auth secret.
+For direct provider access, authenticate [Claude Code](#connecting-claude-code-credentials), [Codex](#connecting-codex-credentials), or [Pi](#connecting-pi-credentials) with a provider credential stored as a Warp-managed secret. The Warp Agent does not need a third-party harness auth secret.
+
+If your team routes a third-party harness through a compatible [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#third-party-harness-compatibility) configured in the Admin Panel, select one of that endpoint's models directly. Warp uses the endpoint's stored API key and does not require a separate harness auth secret.
 
 Auth secrets can be scoped to a **team** or to your **personal** account. A factory agent can only select team-scoped secrets. Personal secrets remain available for your own ad hoc cloud runs; creating a factory is not required for those runs.
 
@@ -16,7 +18,7 @@ The procedures below configure managed-secret authentication, not local CLI sign
 
 ## Factory authentication
 
-Create the provider credential using the sections below, then select the team-owned secret in the factory agent's "Auth" field. Follow [Configuring factory workers](/factories/factory-agents/configuration/#configuring-a-third-party-harness) for dashboard and definition-file setup. See [Managing factory secrets](/factories/secrets/) for shared-secret ownership and access.
+For direct provider access, follow the instructions for your harness to create and store a provider credential. In the factory agent's "Auth" field, select the team-owned secret. For a team-managed custom endpoint, select an endpoint model instead of creating a separate secret. Follow [Configuring factory workers](/factories/factory-agents/configuration/#configuring-a-third-party-harness) for dashboard and definition-file setup. See [Managing factory secrets](/factories/secrets/) for shared-secret ownership and access.
 
 The Warp app, legacy web app, and CLI procedures below also support standalone cloud runs. Select personal scope only when the run acts as you rather than as a factory agent.
 
@@ -104,7 +106,7 @@ Add `--description "..."` to record rotation notes or owner info. Replace `--tea
 
 ## Connecting Pi credentials
 
-Pi pairs a provider model with a compatible team-owned secret or the provider's configured team default. For credential setup and the self-hosted worker alternative, follow [Configuring the Pi harness](/factories/harnesses/pi/).
+For native catalog models, Pi uses a compatible team-owned secret or the provider's configured team default. For team custom endpoint models, Pi uses the endpoint's stored key. Follow [Configuring the Pi harness](/factories/harnesses/pi/) for setup and the self-hosted worker alternative.
 
 ## Managing harness auth secrets
 
