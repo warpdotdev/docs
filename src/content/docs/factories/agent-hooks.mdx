@@ -19,7 +19,7 @@ Warp never scans repositories for `.cursor/hooks.json` or reads `~/.cursor/hooks
 
 * **One-time startup load** - Warp parses and finalizes `hooks.json` once at startup; later edits don't affect the active run, though referenced scripts are read when executed.
 * **Tightening-only permissions** - Hooks can deny an action or require confirmation, but a hook `allow` never bypasses Warp's own permission rules or denylists.
-* **Execution order and concurrency** - Worker-level (or inherited `workerDefaults`) entries run before factory-level entries in declared order. Matching hooks run concurrently (up to 4 processes per run), merging deterministically by source priority, event order, and array order.
+* **Concurrency and merge priority** - Matching hooks run concurrently (up to 4 processes per run), so don't depend on one hook finishing before another starts. Worker-level (or inherited `workerDefaults`) entries precede factory-level entries in deterministic merge and deduplication priority, followed by event order and array order.
 * **Permission merge precedence** - Strictest verdict wins: `deny` > `ask` > `allow` > no opinion.
 * **Deduplication** - Multiple entries resolving to the same canonical `hooks.json` file run once under the first entry's location using the stricter `strict` and `onAsk` settings.
 * **Working directory** - Repository-sourced hooks run from the repository root; worker-path hooks run from the hook directory.
@@ -39,7 +39,7 @@ Declare a `hooks` list in one or more of three locations, then save in **Factory
 
 1. **Factory-wide** (`hooks` at the top level of `factory.yaml`) - Applies to every declared worker and cannot be cleared by a worker. Excludes Scorers and the Self-improvement agent.
 2. **Worker defaults** (`workerDefaults.hooks` in `factory.yaml`, legacy alias `agentDefaults.hooks`) - Inherited by workers that omit `hooks`. A worker can replace this list or clear it with `hooks: []`.
-3. **Single worker** (`hooks` in `workers/<name>/worker.md` frontmatter, legacy `agents/<name>/agent.md`) - Overrides `workerDefaults.hooks` and runs before factory-level `hooks`.
+3. **Single worker** (`hooks` in `workers/<name>/worker.md` frontmatter, legacy `agents/<name>/agent.md`) - Overrides `workerDefaults.hooks` and takes merge and deduplication priority over factory-level `hooks`.
 
 ### Hook source fields
 
@@ -55,7 +55,7 @@ Declare a `hooks` list in one or more of three locations, then save in **Factory
 
 ## Example: blocking force pushes
 
-This example blocks `git push --force` and `git push -f` across every worker in a factory by reading `.cursor/hooks.json` from an attached repository.
+This example blocks `git push --force` and `git push -f` across every worker in a factory by reading `.cursor/hooks.json` from an attached repository. Each affected worker needs `jq` on its `PATH`.
 
 1. In `factory.yaml`, select the `.cursor` directory from an attached repository with `strict: true` and `onAsk: deny`:
 
@@ -104,8 +104,10 @@ This example blocks `git push --force` and `git push -f` across every worker in 
    esac
    ```
 
-4. Apply the factory definition change and confirm validation passes.
-5. Start a factory run against `acme/payments-service` with a prompt that asks the worker to run `git push --force`. Confirm the tool call is denied with the `agent_message` text and a `hook_notice` record appears in the run output.
+   This substring matcher is illustrative, not complete shell or Git enforcement (it misses `git -C . push --force` and `git push origin +main`, and blocks harmless commands containing the literal text). Use branch protection to enforce a no-force-push policy.
+
+4. Commit and push `.cursor/hooks.json` and the executable script to the `acme/payments-service` revision factory runs check out, then apply `factory.yaml` and confirm validation passes.
+5. Start a run against `acme/payments-service` prompting the worker to run `git push --force --dry-run` while explicitly forbidding any real push. Confirm the tool call is denied with `agent_message` and emits a `hook_notice` record.
 
 ## Supported hook events and compatibility
 
@@ -152,7 +154,7 @@ Account for these differences when reusing `.cursor/hooks.json` scripts:
 * **Transcript paths** - `transcript_path` is always `null` (Warp stores transcripts in SQLite) and `CURSOR_TRANSCRIPT_PATH` is never set.
 * **Batched file operations** - Batched file reads and edits are split into one event per file on `preToolUse`, `postToolUse`, and `postToolUseFailure`. Denying any file denies the entire tool call.
 * **Tool output shape** - `tool_output` uses Warp's JSON result shape (with a `kind` field), not Cursor's.
-* **Denial messages and run records** - Denials return the hook's `agent_message` (or `user_message`) to the model in a structured tool-call error result and emit `hook_notice` and `hook_diagnostic` records in run output.
+* **Denial messages and run records** - Denials return the hook's `agent_message` (or `user_message`) to the model in a structured tool-call error result. Denials emit `hook_notice` records; source-loading problems and unsupported effects can emit `hook_diagnostic` records.
 
 ## Related pages
 

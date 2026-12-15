@@ -782,7 +782,7 @@ All frontmatter keys are optional.
 | `networkPolicy` | Combines with the factory's [`networkPolicy`](#networkpolicy); denials at either scope take precedence over user-configured allowances. |
 | `model`, `harness` | Override the corresponding [`workerDefaults`](#workerdefaults). Set at most one. |
 | `runner`, `environmentId`, `secrets`, `mcpServers`, `workerHost`, `computerUseModel` | Override the corresponding [`workerDefaults`](#workerdefaults), subject to each field's inheritance rules. |
-| `hooks` | Overrides [`workerDefaults.hooks`](#agentdefaultshooks) (use `hooks: []` to clear) and runs before factory-level [`hooks`](#hooks). Requires the Warp Agent harness. See [Agent Hooks](/factories/agent-hooks/). |
+| `hooks` | Overrides [`workerDefaults.hooks`](#agentdefaultshooks) (use `hooks: []` to clear) and takes merge and deduplication priority over factory-level [`hooks`](#hooks) (matching hooks run concurrently). Requires the Warp Agent harness. See [Agent Hooks](/factories/agent-hooks/). |
 | `idleTimeoutMinutes` | Keeps a completed session available for follow-up for 1 through 60 minutes. Omit it or use `null` to inherit. Without an inherited or run-level value, Warp uses 10 minutes, or 60 minutes for an orchestrated child run. |
 
 A worker's `harness` overrides only the fields you specify, inheriting the rest from [`workerDefaults.harness`](#workerdefaultsharness) or, when using `extends`, the shared worker's `harness`. Changing `type` replaces the inherited harness configuration. Set `auth` to `null` to clear inherited authentication.
