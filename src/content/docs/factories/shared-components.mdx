@@ -14,7 +14,7 @@ Shared factory components are reusable blueprints and workers hosted by Warp and
 * **Published workflows** - Start from Warp's maintained blueprints and workers rather than writing every stage prompt and transition by hand.
 * **Structured customization** - Tune stage and worker instructions through named parameters, replace individual workers, or override gates without copying the full definition.
 * **Versioned updates** - Track compatible releases automatically with semantic version ranges, or pin an exact version when you want manual control.
-* **Eject at any time with no lock-in** - Keep running the last applied version if an update conflicts with your customizations. For full control, [eject](#ejecting-to-local-files) a Warp-managed component to edit it directly and stop receiving Warp updates.
+* **Eject with no lock-in** - Keep running the last applied version if an update conflicts, or [eject](#ejecting-to-local-files) a Warp-managed component to edit it directly.
 
 ## The core workflow
 
@@ -59,7 +59,7 @@ Once published, a production version cannot be changed. Updates are published as
 
 Use `extends` at the root `blueprint` key in `factory.yaml` or within a stage (`blueprint.stages.<stage>.extends`) to reuse a shared blueprint. Up to two `extends` steps are supported below the factory. Omit `worker`, `start`, and `stages` from that same configuration block and customize the inherited workflow with the fields below.
 
-To edit the inherited stages and transitions directly, [eject](#ejecting-to-local-files) the blueprint or stage. Ejecting is available for Warp-managed factory definitions and stops Warp updates for that component.
+To edit inherited stages and transitions directly in a Warp-managed definition, [eject](#ejecting-to-local-files) the blueprint or stage.
 
 To embed `warp/core@^1` inside a stage and customize it with overlays, edit `factory.yaml`:
 
@@ -115,7 +115,7 @@ Other frontmatter fields override the base worker's defaults. A `harness` block 
 Set worker parameters in frontmatter `params`, not the Markdown body. Text overrides replace default instructions. To add guidance without replacing instructions, use `additional_instructions`. To use your local worker in an extended blueprint, map it with `workers` or `staffing`.
 :::
 
-Hosted workers do not install skill files. Definitions that extend `warp/core@^1` must provide its required skills (`pre-work-checks`, `code-quality`, `code-review`, and `ui-verification`) under `skills/`, either as local skill directories or via a `skills/*.yaml` skill reference file (see [`core-blueprint-minimal`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-minimal)). You can also add integration skills, such as GitHub, Slack, or Linear, to your factory definition. When a code-hosting skill is missing, hosted core workers use built-in guidance for that service.
+Hosted workers do not install skill files. Definitions that extend `warp/core@^1` must provide `pre-work-checks`, `code-quality`, `code-review`, and `ui-verification` under `skills/` as local directories or a `skills/*.yaml` reference (see [`core-blueprint-minimal`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-minimal)). You can also add integration skills such as GitHub, Slack, or Linear; when a code-hosting skill is missing, hosted core workers use built-in guidance.
 
 ## Managing updates and ejecting
 
@@ -134,7 +134,7 @@ In the factory dashboard, the "Warp Factory update blocked" dialog shows the cur
 
 ### Ejecting to local files
 
-You are never locked into a shared component. At any point, eject a shared component to edit its full configuration, including stages, transitions, or worker prompts. The component stops receiving Warp updates. For factory definitions managed by Warp, eject components in the factory dashboard:
+Eject a shared component to edit its stages, transitions, or worker prompts directly. For Warp-managed definitions, eject components in the factory dashboard:
 
 * **Blueprint or hosted stage** - On the **Blueprint** page, open the blueprint or stage menu and click **Eject**, then confirm. Ejecting a blueprint detaches the blueprint and makes its stages local while leaving hosted workers connected. Ejecting a stage detaches only that stage.
 * **Worker** - On the **Workers** page, open the worker with the **Warp default** badge, click **Eject**, and confirm. Only that worker stops receiving updates.
