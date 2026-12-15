@@ -332,7 +332,7 @@ The enabled code hosts: `GITHUB`, `GITLAB`, and `AZURE_DEVOPS`. Omit the key to 
 **Required.**
 The factory's repositories. The list can be empty. Each entry requires `owner` and `name`; optional `codeForge` selects `GITHUB`, `GITLAB`, or `AZURE_DEVOPS`. With multiple [`codeForges`](#codeforges), every repository requires `codeForge`.
 
-Optional `deferred` defaults to `false`. Set `deferred: true` to attach a repository to the factory without cloning it at run startup. A deferred repository is still prepared eagerly when a worker or automation lists it in `requiredRepos` (or its alias `required_repos`), or when a task specifies it as an additional repository. Otherwise, the run receives the deferred repository inventory and can check out needed repositories on demand.
+Optional `deferred` defaults to `false`. For runs using the factory-managed workspace, setting `deferred: true` attaches a repository to the factory without cloning it at run startup. A deferred repository is still prepared eagerly when a worker or automation lists it in `requiredRepos` (or its alias `required_repos`), or when a task specifies it as an additional repository. Otherwise, the run receives the deferred repository inventory and can check out needed repositories on demand. Runs that select an explicit existing environment (`environmentId`) retain that environment's own repository preparation instead of applying this plan.
 
 An on-demand checkout creates a Git working tree only. It doesn't run environment setup commands, load repository skills, discover file-based MCP servers, initialize build caches, or register the repository with codebase indexing.
 
@@ -742,7 +742,7 @@ All frontmatter keys are optional.
 | `networkPolicy` | Combines with the factory's [`networkPolicy`](#networkpolicy); denials at either scope take precedence over user-configured allowances. |
 | `model`, `harness` | Override the corresponding [`workerDefaults`](#workerdefaults). Set at most one. |
 | `runner`, `environmentId`, `secrets`, `mcpServers`, `workerHost`, `computerUseModel` | Override the corresponding [`workerDefaults`](#workerdefaults), subject to each field's inheritance rules. |
-| `requiredRepos` or `required_repos` | Repositories already attached to the factory that must be cloned eagerly for every run of this worker, even if marked `deferred: true` in [`repositories`](#repositories). Each entry takes `owner`, `name`, and optional `codeForge` (required only when the same `owner` and `name` are attached on more than one code forge). Set only one of `requiredRepos` or `required_repos`. |
+| `requiredRepos` or `required_repos` | Repositories already attached to the factory that must be cloned eagerly for runs of this worker using the factory-managed workspace, even if marked `deferred: true` in [`repositories`](#repositories). An explicit `environmentId` override retains its own repository preparation instead. Each entry takes `owner`, `name`, and optional `codeForge` (required only when the same `owner` and `name` are attached on more than one code forge). Set only one of `requiredRepos` or `required_repos`. |
 | `idleTimeoutMinutes` | Keeps a completed session available for follow-up for 1 through 60 minutes. Omit it or use `null` to inherit. Without an inherited or run-level value, Warp uses 10 minutes, or 60 minutes for an orchestrated child run. |
 
 A worker's `harness` object is a sparse override of [`workerDefaults.harness`](#workerdefaultsharness). Set `auth` to `null` to clear inherited authentication. Worker-level `mcpServers` entries use the same transport keys as the factory-level [`mcpServers`](#mcpservers) map.
@@ -859,7 +859,7 @@ triggers:
 **Optional.**
 An automation can declare `displayName`, plus `model` or `harness`, `runner`, `environmentId`, `secrets`, `mcpServers`, `workerHost`, `computerUseModel`, `idleTimeoutMinutes`, and `requiredRepos` (or `required_repos`). Use `null` to clear `displayName`. Execution settings override the target agent for runs from this automation.
 
-The `harness` object uses the same sparse override as an agent. Automation-level `mcpServers` use the [factory-level transport syntax](#mcpservers). Omit `idleTimeoutMinutes`, or set it to `null`, to inherit the target agent's value. Automation-level `requiredRepos` (set only one of `requiredRepos` or `required_repos`) eagerly prepares those attached repositories in addition to the target worker's own required repositories.
+The `harness` object uses the same sparse override as an agent. Automation-level `mcpServers` use the [factory-level transport syntax](#mcpservers). Omit `idleTimeoutMinutes`, or set it to `null`, to inherit the target agent's value. On runs using the factory-managed workspace, automation-level `requiredRepos` (set only one of `requiredRepos` or `required_repos`) eagerly prepares those attached repositories in addition to the target worker's own required repositories; an explicit `environmentId` override retains its own repository preparation instead.
 
 ## `runners/<name>.yaml`
 
