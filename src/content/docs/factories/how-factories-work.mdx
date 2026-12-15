@@ -24,7 +24,7 @@ Not every work item needs every stage. The coordinating worker takes the first t
 
 ### Stages
 
-The diagram below shows a typical issue-to-PR workflow. Your blueprint chooses which stages run and when work returns for revision.
+New factories start from Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/). The diagram below shows a typical issue-to-PR workflow. Your blueprint chooses which stages run and when work returns for revision.
 
 ```mermaid
 flowchart LR
@@ -86,6 +86,7 @@ A factory's workers, automations, runners, scorers, skills, and webhooks are con
 ## Related pages
 
 * [Factory Blueprints](/factories/blueprints/) - Choose stages, transitions, and gates
+* [Using shared factory components](/factories/shared-components/) - Extend `warp/core@^1` and customize its parameters and workers
 * [Sizing a factory](/factories/#sizing-a-factory) - Which repositories belong in one factory
 * [Factory Workers](/factories/factory-agents/) - What each default worker does and how to configure it
 * [Connect your factory](/factories/connect-your-factory/) - Every way work can enter a factory

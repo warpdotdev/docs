@@ -147,6 +147,17 @@ Ejecting stops automatic updates from Warp for the ejected component. Eject is a
 
 When authoring definitions with a coding agent, [Factory MCP](/factories/factory-mcp/) provides `list_warp_shared_factory_objects` to browse available component names and versions, and `get_warp_shared_factory_object_definition` to read a component's authored definition, parameters, and release notes. Running `validate_factory_files` validates Warp-hosted references against the newest versions their constraints admit.
 
+## Examples
+
+Copyable definitions in [`warpdotdev/warp-factory-examples`](https://github.com/warpdotdev/warp-factory-examples):
+
+* [`core-blueprint-minimal`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-minimal) - Extend `warp/core@^1` directly with zero local `workers/` files
+* [`core-blueprint-params`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-params) - Tune stage `params` and paired foreman and task-worker policies via local worker overlays
+* [`embedded-core-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/embedded-core-blueprint) - Embed `warp/core@^1` inside a custom outer stage with `staffing`, `workers`, `params`, and `gateOverrides`
+* [`custom-blueprint-shared-workers`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/custom-blueprint-shared-workers) - Pair a custom inline blueprint with hosted `warp/core/*@^1` worker overlays
+* [`warp-default-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/warp-default-blueprint) - Full default setup extending `warp/core@^1` with skills, automations, scorers, and model overlays
+* [`multi-harness`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/multi-harness) - Extend `warp/core@^1` and staff `implement` on Claude Code and `review` on Codex
+
 ## Related pages
 
 * [Factory Blueprints](/factories/blueprints/) - Understand blueprint stages, transitions, and gates

@@ -74,7 +74,7 @@ webhooks/
 
 `self-improvement/agent.md` keeps the filename `agent.md` even in `workers/` trees.
 
-See the [example factory definition](#example-factory-definition) or examples such as [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) and [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart) for copyable `workers/` setups.
+See the [example factory definition](#example-factory-definition) or examples such as [`core-blueprint-minimal`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-minimal), [`warp-default-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/warp-default-blueprint), and [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) for copyable setups.
 
 ### Worker and agent field names
 
@@ -189,9 +189,41 @@ workerDefaults:
 
 {/* VERIFY: Confirm public Blueprint availability and successful application of a complete definition before publication; parser validation does not check team-dependent resources. */}
 
-Declares the workflow's stages, workers, transitions, and gates. See [Factory Blueprints](/factories/blueprints/) for the model, [Running an issue-to-PR blueprint](https://docs.warp.dev/guides/agent-workflows/running-an-issue-to-pr-blueprint/) for the complete exercise, and the [Open Factory Spec blueprints guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/blueprints.md) for the vendor-neutral specification.
+Declares the workflow's stages, workers, transitions, and gates. Start by extending Warp's maintained [`warp/core@^1` blueprint](/factories/shared-components/) unless you need a custom inline stage graph. See [Factory Blueprints](/factories/blueprints/) for the model, [Running an issue-to-PR blueprint](https://docs.warp.dev/guides/agent-workflows/running-an-issue-to-pr-blueprint/) for a complete exercise, and the [Open Factory Spec blueprints guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/blueprints.md) for the vendor-neutral specification.
 
-The blueprint derives worker delegation from stage assignments.
+#### Extending a shared blueprint
+
+A root `blueprint` or a nested stage (`blueprint.stages.<stage>`) can extend a Warp-hosted shared blueprint with `extends` (up to two `extends` steps below the factory). When `extends` is set, inline `worker`, `start`, and `stages` are disallowed; customize the imported workflow with overlay fields instead.
+
+```yaml title="factory.yaml"
+schemaVersion: v1alpha1
+name: payments-factory
+repositories:
+  - owner: acme
+    name: payments-service
+workerDefaults:
+  model: auto
+blueprint:
+  extends: warp/core@^1
+```
+
+| Field | Description |
+| --- | --- |
+| `extends` | Hosted blueprint reference in `warp/<name>@<constraint>` format (for example, `warp/core@^1`, `warp/core@~1.0`, `warp/core@1.0.0`, or `warp/core@latest`). |
+| `params` | Mapping of flat stage names to stage prompt parameters. Choices accept a string or `{ text: "..." }`; slots accept `{ text: "..." }` or `{ text: "" }`. |
+| `staffing` | Mapping of flat stage names (or `foreman` for the imported root scope) to local worker names or hosted worker references. |
+| `workers` | Mapping of hosted worker names (`warp/<roster>/<name>`, without `@<constraint>`) to local worker directory names that replace them across the extended blueprint. |
+| `gateOverrides` | Nested mapping of flat stage names to gate names (`gateOverrides.<stage>.<gate>`). Set an existing gate to `null` to remove it, or pass `{ when, prompt, outputs }` to patch or add a gate. |
+
+Referencing the same hosted worker at conflicting version constraints in one definition fails validation. When a local worker in `workers` extends the hosted worker it replaces, its constraint must admit the version selected by the base blueprint.
+
+To edit the inherited stages and transitions directly, [eject the blueprint or stage](/factories/shared-components/#ejecting-to-local-files). Ejecting is available for Warp-managed factory definitions and stops Warp updates for that component.
+
+See [Using shared factory components](/factories/shared-components/) and working examples ([`core-blueprint-minimal`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-minimal), [`core-blueprint-params`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-params), [`embedded-core-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/embedded-core-blueprint), and [`warp-default-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/warp-default-blueprint)) for full configurations.
+
+#### Defining an inline blueprint
+
+When your workflow needs a custom stage graph instead of `extends`, declare `worker`, `start`, and `stages` inline. The blueprint derives worker delegation from stage assignments.
 
 | Field | Description |
 | --- | --- |
@@ -241,24 +273,6 @@ blueprint:
 ```
 
 Retain the other required `factory.yaml` fields when adding the fragment, then [validate the complete definition](#validate-a-definition). A parser pass checks structure and references, not whether the prose covers every outcome or the run has the required access.
-
-#### Extending a shared blueprint
-
-A root `blueprint` or a nested stage (`blueprint.stages.<stage>`) can extend a Warp-hosted shared blueprint with `extends` (up to two `extends` steps below the factory). When `extends` is set, inline `worker`, `start`, and `stages` are disallowed; customize the imported workflow with overlay fields instead.
-
-| Field | Description |
-| --- | --- |
-| `extends` | Hosted blueprint reference in `warp/<name>@<constraint>` format (for example, `warp/core@^1`, `warp/core@~1.0`, `warp/core@1.0.0`, or `warp/core@latest`). |
-| `params` | Mapping of flat stage names to stage prompt parameters. Choices accept a string or `{ text: "..." }`; slots accept `{ text: "..." }` or `{ text: "" }`. |
-| `staffing` | Mapping of flat stage names (or `foreman` for the imported root scope) to local worker names or hosted worker references. |
-| `workers` | Mapping of hosted worker names (`warp/<roster>/<name>`, without `@<constraint>`) to local worker directory names that replace them across the extended blueprint. |
-| `gateOverrides` | Nested mapping of flat stage names to gate names (`gateOverrides.<stage>.<gate>`). Set an existing gate to `null` to remove it, or pass `{ when, prompt, outputs }` to patch or add a gate. |
-
-Referencing the same hosted worker at conflicting version constraints in one definition fails validation. When a local worker in `workers` extends the hosted worker it replaces, its constraint must admit the version selected by the base blueprint.
-
-To edit the inherited stages and transitions directly, [eject the blueprint or stage](/factories/shared-components/#ejecting-to-local-files). Ejecting is available for Warp-managed factory definitions and stops Warp updates for that component.
-
-See [Using shared factory components](/factories/shared-components/) for examples, version constraints, and update behavior.
 
 ### `alias`
 
