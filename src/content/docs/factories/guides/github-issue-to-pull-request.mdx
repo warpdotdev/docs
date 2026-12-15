@@ -11,7 +11,7 @@ next: false
 
 Start work in Warp Factories when a GitHub issue receives a readiness label or is assigned to the factory. The foreman checks the requirements and posts the pull request link on the issue. A person reviews and merges the changes.
 
-New factories created during [factory setup](/factories/quickstart/) extend Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides clarification, implementation, independent review, and handoff out of the box. Tune it with stage `params`, worker overlays, or skills before writing custom stages in [Factory Blueprints](/factories/blueprints/). The [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart) example supplies a label-based trigger, not a replacement for your blueprint.
+New factories created during [factory setup](/factories/quickstart/) extend Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides clarification, implementation, adversarial self-review, and handoff out of the box. Assign `review` to a separate worker with `staffing` if you want independent review, and tune it with stage `params`, worker overlays, or skills before writing custom stages in [Factory Blueprints](/factories/blueprints/). The [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart) example supplies a label-based trigger, not a replacement for your blueprint.
 
 ## Prerequisites
 

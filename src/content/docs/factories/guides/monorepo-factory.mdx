@@ -67,7 +67,11 @@ Define scope, checks, and owner review in [Factory Blueprints](/factories/bluepr
    * Pull request conventions and escalation rules.
 
    See [factory skills](/factories/factory-skills/) for placement.
-4. In an inline blueprint's `scope` stage, require a scope check before implementation (if your factory extends `warp/core@^1`, keep these rules in `skills/monorepo-ownership/SKILL.md` and stage `params` instead):
+4. Configure the scope check before implementation:
+   * **Shared blueprint (`warp/core@^1`)** - `warp/core@^1` has no `scope` stage and does not allow direct stage overrides. Reference `monorepo-ownership` in `params.triage.additional_skills`, and put the scope-check rules below in `params.triage.additional_instructions` (or `params.triage.additional_procedure`).
+   * **Inline or ejected blueprint** - Require the scope check directly in the `scope` stage prompt.
+
+   In either setup, require the scope check to:
    * Continue for work in the product directory.
    * Tell the implementer when a change is likely to affect a shared package.
    * Decline work in another product or work primarily on shared packages, with one explanatory comment and no branch.
@@ -107,7 +111,7 @@ A matching label starts a run even when the issue describes out-of-scope work. T
 
 ## Check shared dependencies and involve their owners
 
-1. In the blueprint's implementation stage, define the assigned worker's editing scope:
+1. Define the implementation worker's editing scope. If your factory extends `warp/core@^1`, reference `monorepo-ownership` in `params.implement.additional_skills`, put these scope and escalation rules in `params.implement.additional_instructions`, and pass the affected-package commands in step 2 through `params.implement.verification_instructions`. For an inline or ejected blueprint, put them in the implementation stage prompt:
    * Keep changes inside the product directory.
    * Allow only the smallest additive shared-package edit needed for the product change.
    * Return larger shared-package changes to the foreman as out of scope.
@@ -130,10 +134,10 @@ A matching label starts a run even when the issue describes out-of-scope work. T
    :::note
    GitHub does not automatically request code-owner reviews on draft pull requests. Instruct the worker to request them explicitly.
    :::
-4. In the review stage, require the shared-impact check before other review:
+4. Require the shared-impact check before other review. If your factory extends `warp/core@^1`, reference `monorepo-ownership` in `params.review.additional_skills`, add these checks to `params.review.additional_instructions` (or `params.review.review_criteria`), and assign `review` to a separate worker with `staffing` if you want independent review. For an inline or ejected blueprint, add them to the review stage prompt:
    * Confirm every changed path outside the product appears in "Shared packages".
    * Treat a missing draft status, review request, successful expanded install, or dependent-package check results as a blocking finding when shared packages change.
-5. Declare product scope and expected shared edits as `scope` outputs and implementation inputs. Pass the PR and affected-package results to review. Return corrections to the same implementation conversation and PR, then independently review the new head. Hand off shared edits as drafts for the owning team's decision.
+5. For an inline or ejected blueprint, declare product scope and expected shared edits as `scope` outputs and implementation inputs, pass the PR and affected-package results to review, return corrections to the same implementation conversation and PR, and independently review the new head. In either setup, hand off shared edits as drafts for the owning team's decision.
 6. Apply and validate the factory definition:
    * **Warp-managed factory:** Save the edits in the factory dashboard.
    * **GitHub-backed factory:** Merge the edits into the production branch.

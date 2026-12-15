@@ -11,7 +11,7 @@ next: false
 
 Route requests from one Slack channel to a factory in Warp Factories and return pull request links in the original thread. A person reviews and merges the changes.
 
-New factories created during [factory setup](/factories/quickstart/) extend Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides clarification, implementation, independent review, and handoff out of the box. Tune it with stage `params`, worker overlays, or skills before adding Slack intake, or edit inline stages if you use a custom [Factory Blueprints](/factories/blueprints/) workflow. For emoji-reaction triggers, see [factory automations for Slack](/factories/integrations/slack/#configure-factory-automations-for-slack).
+New factories created during [factory setup](/factories/quickstart/) extend Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides clarification, implementation, adversarial self-review, and handoff out of the box. Assign `review` to a separate worker with `staffing` if you want independent review, and tune it with stage `params`, worker overlays, or skills before adding Slack intake, or edit inline stages if you use a custom [Factory Blueprints](/factories/blueprints/) workflow. For emoji-reaction triggers, see [factory automations for Slack](/factories/integrations/slack/#configure-factory-automations-for-slack).
 
 ## Prerequisites
 
