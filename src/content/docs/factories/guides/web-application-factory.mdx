@@ -10,7 +10,7 @@ next: false
 
 Use Warp Factories to coordinate frontend and backend changes that ship together. Workers run the app's checks and verify user-facing changes in a browser.
 
-Start from Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/) ([`core-blueprint-minimal`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-minimal) or [`core-blueprint-params`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-params)) before customizing inline stages in [Factory Blueprints](/factories/blueprints/). Adapt the verifier's resources from [`ui-verification`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/ui-verification), keeping your workflow in the blueprint.
+Start from Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/) ([`core-blueprint-minimal`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-minimal) or [`core-blueprint-params`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-params)) when shared skills (`skills/app-layout/SKILL.md`), stage parameters (`implement.verification_instructions`, `visual_verification`), and worker `staffing` cover your app. If you need custom stage prompts, outputs, or a dedicated `verify` stage as shown below, transition to an editable inline blueprint before modifying the stage graph. Adapt the verifier's resources from [`ui-verification`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/ui-verification).
 
 ## How a web application factory is organized
 
@@ -91,16 +91,20 @@ One implement worker can serve both areas when it knows where each lives and how
      Verification (the commands you ran and their results).
    ```
 
-2. In the blueprint's planning stage, require the assigned worker to:
+2. If your factory uses `blueprint.extends: warp/core@^1`, you can stop after step 1 and pass test commands through `params.implement.verification_instructions` and browser checks through `visual_verification`. Because inline `stages` cannot coexist with `extends` in the same `blueprint` block, switch to an editable stage graph before completing steps 2–4 below or adding a custom `verify` stage:
+   * **Warp-managed definition** - [Eject the blueprint](/factories/shared-components/#ejecting-to-local-files) from the **Blueprint** page in the factory dashboard. Ejecting makes the stages local and stops automatic Warp updates for that blueprint.
+   * **GitHub-backed definition** - Replace `blueprint.extends` in `factory.yaml` with an inline `blueprint` (`worker`, `start`, and `stages`), or embed `warp/core@^1` inside a custom outer stage graph as in [`embedded-core-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/embedded-core-blueprint).
+
+3. In the inline blueprint's planning stage, require the assigned worker to:
    * Summarize the request as one deliverable and identify the affected areas: frontend, backend, or both.
    * Pass that scope to the implement worker, specifying backend changes first when the frontend depends on them.
    * Decline requests outside the app without creating a branch.
-3. In the implementation stage, require the assigned worker to:
+4. In the implementation stage, require the assigned worker to:
    * Run checks for every area it changes and include the commands and results in the pull request description.
    * Keep frontend and backend changes in one pull request when they share a repository.
    * Retry dependency installation if setup logs a warning; report a blocker if installation still fails.
-4. Declare affected areas and scope as planning outputs and implementation inputs. Pass the PR, commit, and check results to independent review. Return findings to implementation; send user-facing changes through verification before handoff.
-5. If frontend and backend work need different setup, use [run metadata](/factories/factory-agents/creating-custom-agents/#select-a-setup-profile-for-each-task) to select a setup profile per task rather than adding another implement worker.
+5. Declare affected areas and scope as planning outputs and implementation inputs. Pass the PR, commit, and check results to independent review. Return findings to implementation; send user-facing changes through verification before handoff.
+6. If frontend and backend work need different setup, use [run metadata](/factories/factory-agents/creating-custom-agents/#select-a-setup-profile-for-each-task) to select a setup profile per task rather than adding another implement worker.
 
 ## Set up the app and tests for verification
 

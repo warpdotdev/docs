@@ -207,6 +207,8 @@ blueprint:
   extends: warp/core@^1
 ```
 
+Hosted `warp/core` workers do not install skill files. Any definition that extends `warp/core@^1` must also provide `pre-work-checks`, `code-quality`, `code-review`, and `ui-verification` under `skills/` (either as local skill folders or via a `skills/*.yaml` skill reference file, as shown in [`core-blueprint-minimal`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-minimal)).
+
 | Field | Description |
 | --- | --- |
 | `extends` | Hosted blueprint reference in `warp/<name>@<constraint>` format (for example, `warp/core@^1`, `warp/core@~1.0`, `warp/core@1.0.0`, or `warp/core@latest`). |

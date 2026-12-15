@@ -115,7 +115,7 @@ Other frontmatter fields override the base worker's defaults. A `harness` block 
 Set worker parameters in frontmatter `params`, not the Markdown body. Text overrides replace default instructions. To add guidance without replacing instructions, use `additional_instructions`. To use your local worker in an extended blueprint, map it with `workers` or `staffing`.
 :::
 
-Hosted workers do not install skill files. You can add integration skills, such as GitHub, Slack, or Linear, to your factory definition. When a code-hosting skill is missing, hosted core workers use built-in guidance for that service.
+Hosted workers do not install skill files. Definitions that extend `warp/core@^1` must provide its required skills (`pre-work-checks`, `code-quality`, `code-review`, and `ui-verification`) under `skills/`, either as local skill directories or via a `skills/*.yaml` skill reference file (see [`core-blueprint-minimal`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-minimal)). You can also add integration skills, such as GitHub, Slack, or Linear, to your factory definition. When a code-hosting skill is missing, hosted core workers use built-in guidance for that service.
 
 ## Managing updates and ejecting
 
