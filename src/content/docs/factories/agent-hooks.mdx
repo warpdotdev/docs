@@ -49,7 +49,7 @@ Declare a `hooks` list in one or more of three locations, then save in **Factory
 
 | Field | Required | Default | Description |
 | --- | --- | --- | --- |
-| `format` | Yes | None | Hook directory format. Currently accepts `cursor`; additional formats are planned. |
+| `format` | Yes | None | Hook directory format. |
 | `repository` | No | None | Attached repository (`owner`, `name`, optional `codeForge` defaulting to the attached repo's forge). Omit for a worker directory. |
 | `path` | Yes | None | Relative path from the repo root (no leading `/`, `..`, or backslashes; `.` for root) with `repository`, or an absolute path starting with `/` without `repository`. |
 | `strict` | No | `false` | When `true`, fails startup if the directory can't load, turns blocking-event evaluation failures (timeout, crash, empty, malformed, or unsupported output) into denials or halted prompts, and enforces `ask` on `preToolUse`. |
@@ -152,7 +152,7 @@ Files with unsupported entries still load; Warp warns or denies them instead of 
 ### Exit codes, compatibility variables, and porting caveats
 
 * **Exit codes** - Exit `0` applies JSON stdout. Exit `2` blocks on permission hooks and halts on `beforeSubmitPrompt`. Other non-zero exits, crashes, and timeouts fail open unless `failClosed: true` (hook definition) or `strict: true` (factory source). Malformed JSON on permission hooks fails closed.
-* **Compatibility environment variables** - Alongside `WARP_*` identity variables, Warp injects `CURSOR_PROJECT_DIR`, `CURSOR_VERSION`, `CURSOR_USER_EMAIL`, `CURSOR_CODE_REMOTE`, and `CLAUDE_PROJECT_DIR`.
+* **Compatibility environment variables** - Alongside `WARP_*` identity variables, Warp injects `CURSOR_PROJECT_DIR`, `CURSOR_VERSION`, `CURSOR_USER_EMAIL`, `CURSOR_CODE_REMOTE`, and `CLAUDE_PROJECT_DIR` (matching Cursor's project-directory alias for Claude-compatible scripts).
 * **Transcript paths** - `transcript_path` is always `null` (Warp stores transcripts in SQLite) and `CURSOR_TRANSCRIPT_PATH` is never set.
 * **Batched file operations** - Batched file reads and edits are split into one event per file on `preToolUse`, `postToolUse`, and `postToolUseFailure`. Denying any file denies the entire tool call.
 * **Tool output shape** - `tool_output` uses Warp's JSON result shape (with a `kind` field), not Cursor's.
