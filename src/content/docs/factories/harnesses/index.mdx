@@ -27,6 +27,15 @@ You can also select a harness for a standalone cloud run without creating a fact
 * **Observability** - Inspect factory runs in the [factory dashboard](/factories/factory-dashboard/), or standalone runs in the [{VARS.DASHBOARD}](/platform/managing-cloud-agents/).
 * **Computer Use** - Agents on each harness can test graphical apps and capture screenshots or recordings with [Computer Use](/agents/capabilities/computer-use/), which is enabled by default. See [Computer Use with third-party harnesses](/agents/capabilities/computer-use/#computer-use-with-third-party-harnesses) for requirements.
 
+## Harness transport (ACP)
+
+Warp drives Claude Code, Codex, and Pi over the Agent Client Protocol (ACP) by default on Linux and macOS runners. ACP provides native message streaming and file attachments in initial prompts and follow-ups instead of driving an interactive terminal session.
+
+* **Claude Code and Codex** - Use ACP on Linux and macOS runners, and a terminal (PTY) on Windows runners. If no ACP adapter is available in a sandbox (for example, on a self-hosted worker without mirrored `-acp-sidecar` images or a Direct worker without `claude-agent-acp` and `codex-acp` on `PATH`), the run falls back to a PTY automatically. Once a conversation runs over a PTY, its follow-ups stay on a PTY.
+* **Pi** - Runs over ACP only and requires a Linux or macOS runner.
+
+For self-hosted workers pulling from a private registry, mirror the `-acp-sidecar` images listed in [Images to mirror](/factories/self-hosting/private-container-registry/#images-to-mirror). To diagnose unexpected terminal fallbacks, see [Claude Code or Codex runs use a PTY instead of ACP](/factories/self-hosting/troubleshooting/#claude-code-or-codex-runs-use-a-pty-instead-of-acp).
+
 ## Plan requirements
 
 For Warp Factories, the Scale and Enterprise plans include third-party harnesses. Existing paid-plan access depends on your plan and team settings. If a harness requires an upgrade, use the Warp Agent or review [Warp Factories plans](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding). A team admin can also disable a harness for the team.
