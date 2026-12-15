@@ -10,17 +10,13 @@ import { VARS } from '@data/vars';
 
 The factory dashboard is the web app for operating a single factory. Open the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, then select a factory to track its work, inspect its runs and pull requests, and manage its workers, automations, and settings.
 
-:::note
-"Factory dashboard" names the whole surface. **Metrics** is the named metrics page inside it.
-:::
-
 ## Getting oriented
 
 Select a factory in the sidebar to open its pages. **Metrics**, **Runs**, **MCPs and apps**, **Secrets**, and **Integrations** sit above the factory list and cover your whole team, not a single factory. **Home** sits there too, but it's a personal page that brings together your factory runs and items waiting on you across the factories you have access to.
 
 To send work to a factory's foreman, click **New Chat** in the sidebar. In the dropdown below the prompt input, choose your factory, enter a request, then click the send arrow.
 
-A factory opens on its **Metrics** page, covered next. Use **Factory definition** to edit a definition hosted by Warp; edit a definition hosted by GitHub in its repository instead. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
+Use **Factory definition** to edit a definition hosted by Warp; edit a definition hosted by GitHub in its repository instead. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
 
 To create credentials or grant workers access, see [managing secrets for factory workers](/factories/secrets/).
 
@@ -50,7 +46,7 @@ Use the **User** and **Automation** filters on **Spend**, **Efficiency**, **Prod
 
 ## Inspect runs
 
-A run is a single agent execution. In a factory, the configured agent is called a worker. A request can span several runs as different workers pick it up, and related runs group under their parent in the list. In the sidebar, click **Runs** to see the runs you have access to across your team.
+A run is a single worker execution. A request can span several runs as different workers pick it up, and related runs group under their parent in the list. In the sidebar, click **Runs** to see the runs you have access to across your team.
 
 Open a run to see its timeline, cost, and child runs. From there you can view the worker's full session, stop or score the run, or turn it into a benchmark task.
 
@@ -68,7 +64,15 @@ Select **Blueprint** in the factory dashboard's sidebar to view your [Factory Bl
 
 Edit the diagram to change the blueprint, or edit it in the [definition files](#edit-definitions-in-the-factory-definition-tab). Definitions hosted by GitHub are read-only in the app; propose those changes in the repository instead. To change a worker's model, harness, or tools, edit its [worker configuration](/factories/factory-agents/configuration/).
 
-A blueprint graph describes the workflow; inspect the run conversation, PR diff, and check results to verify what actually happened. Existing work keeps the blueprint selected when its run started.
+Existing work keeps the blueprint selected when its run started.
+
+### Shared blueprint and worker updates
+
+When a factory extends Warp-hosted [shared factory components](/factories/shared-components/), the **Blueprint** page shows the "Hosted Blueprint and worker updates" card with release notes for newly applied versions. If a new release conflicts with your local customizations, Warp keeps your factory on its last applied version and opens the "Warp Factory update blocked" dialog, where you can keep the current version or launch an automated repair run.
+
+For full control, eject a shared blueprint, stage, or worker. If your factory definition is managed by Warp, click **Eject** in the blueprint or stage menu, or on the worker's detail page, then confirm. You can then edit that component directly, but it no longer receives Warp updates.
+
+Ejecting isn't currently supported for factory definitions managed in GitHub, GitLab, or Azure DevOps.
 
 <span id="manage-agents-and-automations" />
 
