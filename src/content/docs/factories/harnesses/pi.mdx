@@ -12,7 +12,7 @@ Pi is a coding agent that supports multiple model providers. Use it as a factory
 
 ## Models and credentials
 
-Choose a model from Pi's catalog in the agent's "Model" dropdown. Pi uses `provider/model` identifiers; available models depend on the selected credential or configured provider team defaults.
+Choose a model from Pi's catalog or from a [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#third-party-harness-compatibility) in the agent's "Model" dropdown. Native Pi models use `provider/model` identifiers and depend on the selected credential or configured provider team defaults. Team custom endpoints support all three endpoint schemas (**Anthropic Messages**, **OpenAI Responses**, and **OpenAI Chat Completions**), appear labeled `(Custom)`, and use the endpoint's stored API key without a separate provider auth secret.
 
 On Warp-hosted runs, Pi uses the selected model provider's configured team default unless you select a different team-owned provider secret. Pi accepts compatible Anthropic and OpenAI API key secrets, as well as LLM provider API key secrets for other providers in its catalog. A personal key stored on your device is not a factory credential.
 
@@ -32,7 +32,7 @@ For a Warp-managed factory:
 
 The saved settings show Pi, the selected model, and its authentication. Start a new task for this agent and inspect its run in the [factory dashboard](/factories/factory-dashboard/) to confirm that the intended harness and model were used and that the provider accepted the credential.
 
-For a GitHub-backed factory, edit the agent's definition files instead. Set `harness.type` to `pi`, use a `provider/model` identifier in `harness.model`, and select the credential with `harness.auth.source: managedSecret` and `harness.auth.secretName`. See [`workerDefaults.harness`](/factories/factory-as-code/#agentdefaultsharness) (or legacy `agentDefaults.harness`) for factory defaults and per-worker overrides.
+For a GitHub-backed factory, edit the agent's definition files instead. Set `harness.type` to `pi`. For a native catalog model, set `harness.model` to a `provider/model` identifier and select the credential with `harness.auth.source: managedSecret` and `harness.auth.secretName`. For a team custom endpoint model, set `harness.model` to `<endpoint-name>:<model-slug>` or `custom:<model-slug>` and omit `harness.auth`. See [`workerDefaults.harness`](/factories/factory-as-code/#agentdefaultsharness) (or legacy `agentDefaults.harness`) for factory defaults and per-worker overrides.
 
 ## Using authentication from a self-hosted worker
 
