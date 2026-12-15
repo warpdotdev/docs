@@ -42,7 +42,7 @@ mcpServers:
     warpId: SENTRY_MCP_SERVER_ID
 ```
 
-Replace `SENTRY_MCP_SERVER_ID` with the ID of an accessible MCP installation. Factory-wide `mcpServers` grants these servers to every agent. To scope servers to selected agents, use [`agentDefaults.mcpServers`](/factories/factory-as-code/#agentdefaultsmcpservers) or `mcpServers` in an agent's frontmatter.
+Replace `SENTRY_MCP_SERVER_ID` with the ID of an accessible MCP installation. Factory-wide `mcpServers` grants these servers to every worker. To scope servers to selected workers, use [`workerDefaults.mcpServers`](/factories/factory-as-code/#agentdefaultsmcpservers) (or legacy `agentDefaults.mcpServers`) or `mcpServers` in a worker's frontmatter.
 
 Standalone CLI and API configurations use `mcp_servers` and `warp_id`, not the factory definition's `mcpServers` and `warpId`. With the {VARS.WARP_AGENT_CLI}, pass `--mcp` to `oz agent run` or `oz agent run-cloud`, or load an agent config with `-f` / `--file`. See [MCP servers in the CLI reference](https://docs.warp.dev/agents/cli/oz-cli/mcp-servers/).
 

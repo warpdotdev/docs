@@ -60,7 +60,7 @@ Self-hosted execution keeps checkout, commands, and the workspace on your infras
 2. **Warp assigns the task** - When a trigger targets your self-hosted runner, the control plane sends the task, its resolved configuration, and scoped runtime credentials over that connection.
 3. **The agent runs on your backend** - The self-hosted runner clones repositories, runs setup, injects allowed [secrets](/platform/secrets/), and executes in a Docker container, a Kubernetes Job, or directly on the host, depending on the [managed backend](/factories/self-hosting/#managed-architecture) you chose. Code, build artifacts, and workspaces stay on your machines.
 4. **Run data returns to Warp** - Status, transcripts, artifacts, attachments, and telemetry flow back for the run record. Content the agent puts into prompts or results can include code context; see [execution security](/factories/self-hosting/security-and-networking/).
-5. **Warp routes inference** - With the Warp Agent, model calls go from your self-hosted runner through Warp using the [configured inference provider](/factories/infrastructure-and-security/#inference-options-for-factory-runs). Claude Code and Codex call their providers directly from your infrastructure.
+5. **Warp routes inference** - With the Warp Agent, model calls go from your self-hosted runner through Warp using the [configured inference provider](/factories/security/#inference-options-for-factory-runs). Claude Code and Codex call their providers directly from your infrastructure.
 6. **Your team monitors the run** - Runs on self-hosted runners appear in the {VARS.DASHBOARD} and support [Agent Session Sharing](/agents/local-agents/session-sharing/), the same as Warp-hosted runs.
 
 ### Self-hosted sequence view
@@ -100,7 +100,7 @@ Every run moves a few distinct classes of data, and each class has its own bound
 * **Execution secrets** - Secrets you inject locally aren't sent to Warp. [Managed secrets](/platform/secrets/) are stored encrypted and fetched just-in-time by the execution environment with a run-scoped token, and each delivery is audit-logged. Agents can also obtain short-lived cloud credentials at runtime through [workload identity federation](/platform/integrations/cloud-providers/) instead of holding long-lived secrets. [Secret redaction](/support-and-community/privacy-and-security/secret-redaction/) at output boundaries is a backstop, not a substitute for narrow scopes and rotation.
 * **Inference credentials** - With the Warp Agent, team-managed keys, and Bring Your Own LLM, provider credentials are used only at the Warp–provider boundary and never enter the sandbox. Claude Code and Codex use your provider credentials inside the execution environment, delivered as managed secrets or injected locally.
 * **MCP credentials** - URL-backed MCP servers, including OAuth-connected servers, use Warp's proxy. Command-based servers connect from the execution environment. Credentials for proxied servers stay with Warp; command-based connections use local or managed secrets in the execution environment.
-* **Repository identity** - User-triggered cloud agent runs use the triggering user's personal GitHub token. Agent API key runs with [Team GitHub authorization](/platform/team-access-billing-and-identity/#team-github-authorization) and runs started by the GitHub integration act as the Warp Factories GitHub App. Factory runs act with the creating user's authorization or as the agent itself, depending on the configured [credential strategy](/factories/factory-as-code/#credentialstrategy). Branch protection and repository permissions apply as usual.
+* **Repository identity** - User-triggered cloud agent runs use the triggering user's personal GitHub token. Agent API key runs with [Team GitHub authorization](/platform/access-and-identity/#team-github-authorization) and runs started by the GitHub integration act as the Warp Factories GitHub App. Factory runs act with the creating user's authorization or as the agent itself, depending on the configured [credential strategy](/factories/factory-as-code/#credentialstrategy). Branch protection and repository permissions apply as usual.
 
 ### With self-hosted execution
 
@@ -112,9 +112,9 @@ Moving compute doesn't automatically move run-data storage. For factory configur
 
 ## Related pages
 
-* [Deployment patterns](/factories/deployment-patterns/) - Choose Warp-hosted or managed self-hosted execution for a factory
+* [Factory infrastructure](/factories/infrastructure/) - Choose Warp-hosted or managed self-hosted execution for a factory
 * [Managed self-hosting](/factories/self-hosting/) - Configure a self-hosted runner for factory execution
 * [Security and networking](/factories/self-hosting/security-and-networking/) - The data model and outbound network requirements for self-hosted runners
 * [Security overview](/enterprise/security-and-compliance/security-overview/) - Warp's data handling, encryption, and compliance posture
 * [How Warp Factories work](/factories/how-factories-work/) - The work-item lifecycle in depth
-* [Factory infrastructure and security](/factories/infrastructure-and-security/) - The same boundaries applied to factories
+* [Factory security](/factories/security/) - The same boundaries applied to factories

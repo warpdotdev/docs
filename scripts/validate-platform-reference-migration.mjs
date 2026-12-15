@@ -8,7 +8,7 @@ import { DOCS_ORIGIN } from '../src/lib/site.js';
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(repo, process.argv[2] ?? '.vercel/output/static');
 const fixture = JSON.parse(readFileSync(join(repo, 'scripts/fixtures/platform-reference-migration.json'), 'utf8'));
-const { redirects } = JSON.parse(readFileSync(join(repo, 'vercel.json'), 'utf8'));
+const { redirects, trailingSlash } = JSON.parse(readFileSync(join(repo, 'vercel.json'), 'utf8'));
 const moved = fixture.pages.filter(({ oldPath, newPath }) => oldPath !== newPath);
 const bridges = fixture.pages.filter(({ oldPath, newPath }) => oldPath === newPath);
 const failures = [];
@@ -159,7 +159,18 @@ check('incoming aliases', () => {
 	]));
 	assert.ok(!redirects.some(({ destination }) => oldTargets.has(destination)), 'incoming alias still chains through a moved page');
 });
-check('bare Platform entry', () => expectRedirect('/platform', '/platform/'));
+check('bare Platform entry', () => {
+	// With `trailingSlash: true`, Vercel itself answers /platform with a 308 to /platform/,
+	// so an explicit rule is redundant (and a self-redirect would loop). Accept either form.
+	if (trailingSlash === true) {
+		const matches = redirects.filter((rule) => staticMatches(rule, '/platform'));
+		assert.ok(matches.every(({ destination }) => destination === '/platform/'), 'bare /platform must canonicalize to /platform/');
+		assert.equal(redirects.filter((rule) => staticMatches(rule, '/platform/')).length, 0, 'redirect chain at /platform/');
+		assert.ok(content('/platform/').body, 'missing /platform/ page');
+		return;
+	}
+	expectRedirect('/platform', '/platform/');
+});
 check('restored cloud-overview teaching', () => {
 	const cloudOverview = content('/platform/').body;
 	for (const explanation of ['A trigger supplies the request and its context', 'A harness runs the coding agent', 'An environment groups repositories']) {
@@ -180,13 +191,13 @@ check('self-hosting security discovery', () => {
 	const securityLink = document.querySelector(`.sidebar-pane a[href="${route}"]`);
 	assert.ok(securityLink, 'missing security sidebar entry');
 	assert.equal(securityLink.closest('details')?.querySelector(':scope > summary')?.textContent.trim(),
-		'Infrastructure', 'security must be directly under Infrastructure');
-	for (const parent of ['/factories/self-hosting/', '/factories/infrastructure-and-security/']) {
+		'Hosting', 'self-hosted security must be directly under shared Hosting, not managed-only setup');
+	for (const parent of ['/factories/self-hosting/', '/factories/security/']) {
 		assert.ok(content(parent).body.querySelector(`a[href="${route}#network-requirements"]`),
 			`missing direct network requirements link from ${parent}`);
 	}
 	assert.ok(body.querySelector('a[href="/platform/unmanaged-execution/"]'), 'lost standalone unmanaged guidance');
-	assert.ok(body.querySelector('a[href="/factories/infrastructure-and-security/#networking-for-byo-inference-endpoints"]'),
+	assert.ok(body.querySelector('a[href="/factories/security/#networking-for-byo-inference-endpoints"]'),
 		'lost incoming BYO inference networking guidance');
 	assert.match(body.textContent, /doesn['’]t let Warp['’]s servers connect to your inference gateway/,
 		'worker egress must not imply inference gateway ingress');
@@ -207,7 +218,8 @@ check('reviewed titles and harness discovery', () => {
 	const { document } = content('/factories/self-hosting/security-and-networking/');
 	const harnessGroup = [...document.querySelectorAll('.sidebar-pane details')]
 		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Harnesses');
-	assert.ok(harnessGroup?.hasAttribute('open'), 'Harnesses should be expanded by default');
+	assert.ok(harnessGroup, 'missing Harnesses group');
+	assert.ok(!harnessGroup.hasAttribute('open'), 'nested Harnesses should be collapsed on unrelated pages');
 	assert.equal(content('/platform/overview/').document.querySelector('meta[name="description"]')?.getAttribute('content'),
 		"Start with Warp Factories, or use the Automation Platform's shared execution, configuration, and APIs for standalone cloud agents.");
 	const overview = content('/platform/overview/').body;

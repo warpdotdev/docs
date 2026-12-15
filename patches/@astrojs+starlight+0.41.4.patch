@@ -1,0 +1,131 @@
+diff --git a/node_modules/@astrojs/starlight/integrations/rehype-heading-links.ts b/node_modules/@astrojs/starlight/integrations/rehype-heading-links.ts
+index 15d99ce..5df99a9 100644
+--- a/node_modules/@astrojs/starlight/integrations/rehype-heading-links.ts
++++ b/node_modules/@astrojs/starlight/integrations/rehype-heading-links.ts
+@@ -37,9 +37,11 @@ export default function rehypeAutolinkHeadings({
+ 				interpolation: { escapeValue: false },
+ 			});
+ 
+-			// Wrap the heading in a div and append the anchor link.
++			// Wrap the heading in a generic (non-`div`) element and append the anchor link.
++			// Warp patch: `div` wrappers are removed by Readability's `_cleanConditionally("div")`, and the
++			// sr-only label text leaks into extractor output, so use a custom element and an `aria-label`.
+ 			parent.children[index] = h(
+-				'div',
++				'sl-heading',
+ 				{ class: `sl-heading-wrapper level-${node.tagName}` },
+ 				// Heading
+ 				node,
+@@ -47,11 +49,12 @@ export default function rehypeAutolinkHeadings({
+ 				{
+ 					type: 'element',
+ 					tagName: 'a',
+-					properties: { class: 'sl-anchor-link', href: '#' + String(node.properties.id) },
+-					children: [
+-						AnchorLinkIcon,
+-						h('span', { class: 'sr-only', 'data-pagefind-ignore': true }, accessibleLabel),
+-					],
++					properties: {
++						class: 'sl-anchor-link',
++						href: '#' + String(node.properties.id),
++						ariaLabel: accessibleLabel,
++					},
++					children: [AnchorLinkIcon],
+ 				}
+ 			);
+ 
+diff --git a/node_modules/@astrojs/starlight/style/anchor-links.css b/node_modules/@astrojs/starlight/style/anchor-links.css
+index 193d3f7..f8e9824 100644
+--- a/node_modules/@astrojs/starlight/style/anchor-links.css
++++ b/node_modules/@astrojs/starlight/style/anchor-links.css
+@@ -35,6 +35,8 @@ how we do it.
+    WRAPPER
+    ====================================================== */
+ 	.sl-markdown-content .sl-heading-wrapper {
++		/* Warp patch: the wrapper is a custom element (inline by default), so make it a block like the old div. */
++		display: block;
+ 		/* The size of the SVG icon. */
+ 		--sl-anchor-icon-size: 0.8275em;
+ 		/* The horizontal space between the SVG icon and the end of the heading text. */
+diff --git a/node_modules/@astrojs/starlight/user-components/Tabs.astro b/node_modules/@astrojs/starlight/user-components/Tabs.astro
+index 66f1b2e..08b8650 100644
+--- a/node_modules/@astrojs/starlight/user-components/Tabs.astro
++++ b/node_modules/@astrojs/starlight/user-components/Tabs.astro
+@@ -60,10 +60,10 @@ if (isSynced) {
+ 			if (tabIndexToRestore < 1 || !newTab || !newPanel) return;
+ 			tabs[0]?.setAttribute('aria-selected', 'false');
+ 			tabs[0]?.setAttribute('tabindex', '-1');
+-			panels?.[0]?.setAttribute('hidden', 'true');
++			panels?.[0]?.setAttribute('data-sl-tab-inactive', '');
+ 			newTab.removeAttribute('tabindex');
+ 			newTab.setAttribute('aria-selected', 'true');
+-			newPanel.removeAttribute('hidden');
++			newPanel.removeAttribute('data-sl-tab-inactive');
+ 		}
+ 	}
+ 	customElements.define('starlight-tabs-restore', StarlightTabsRestore);
+@@ -139,6 +139,11 @@ if (isSynced) {
+ 		.tablist-wrapper ~ :global([role='tabpanel']) {
+ 			margin-top: 1rem;
+ 		}
++
++		/* Before the custom element upgrades (or without JS), hide panels marked inactive at build time. */
++		starlight-tabs:not(:defined) > :global([role='tabpanel'][data-sl-tab-inactive]) {
++			display: none;
++		}
+ 	}
+ </style>
+ 
+@@ -160,6 +165,14 @@ if (isSynced) {
+ 			this.panels = [...this.querySelectorAll<HTMLElement>(':scope > [role="tabpanel"]')];
+ 			this.#syncKey = this.dataset.syncKey;
+ 
++			// Panels ship without `hidden` so their text stays in the static HTML. Now that JS is
++			// running, hide every panel whose tab is not selected and show the selected one.
++			this.panels.forEach((panel, i) => {
++				const isSelected = this.tabs[i]?.getAttribute('aria-selected') === 'true';
++				panel.hidden = !isSelected;
++				panel.toggleAttribute('data-sl-tab-inactive', !isSelected);
++			});
++
+ 			if (this.#syncKey) {
+ 				const syncedTabs = StarlightTabs.#syncedTabs.get(this.#syncKey) ?? [];
+ 				syncedTabs.push(this);
+@@ -215,11 +228,15 @@ if (isSynced) {
+ 			});
+ 			this.panels.forEach((oldPanel) => {
+ 				oldPanel.hidden = true;
++				oldPanel.setAttribute('data-sl-tab-inactive', '');
+ 			});
+ 
+ 			// Show new panel and mark new tab as selected.
+ 			const newPanel = this.panels[index];
+-			if (newPanel) newPanel.hidden = false;
++			if (newPanel) {
++				newPanel.hidden = false;
++				newPanel.removeAttribute('data-sl-tab-inactive');
++			}
+ 			// Restore active tab to the default tab order.
+ 			newTab.removeAttribute('tabindex');
+ 			newTab.setAttribute('aria-selected', 'true');
+diff --git a/node_modules/@astrojs/starlight/user-components/rehype-tabs.ts b/node_modules/@astrojs/starlight/user-components/rehype-tabs.ts
+index 3419485..3ce4e19 100644
+--- a/node_modules/@astrojs/starlight/user-components/rehype-tabs.ts
++++ b/node_modules/@astrojs/starlight/user-components/rehype-tabs.ts
+@@ -86,12 +86,14 @@ const tabsProcessor = rehype()
+ 					node.properties.tabindex = 0;
+ 				}
+ 
+-				// Hide all panels except the first
++				// Mark all panels except the first as inactive. A data attribute (not
++				// `hidden`) keeps inactive panels in the static HTML for text extractors;
++				// CSS hides them until `<starlight-tabs>` upgrades and sets `hidden`.
+ 				// TODO: make initially visible tab configurable
+ 				if (isFirst) {
+ 					isFirst = false;
+ 				} else {
+-					node.properties.hidden = true;
++					node.properties.dataSlTabInactive = '';
+ 				}
+ 
+ 				// Skip over the tab panel’s children.

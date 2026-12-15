@@ -30,9 +30,7 @@ Any uncommitted changes appear in the panel (or compare the changes on your bran
 To review agent-generated diffs, leave inline comments, batch your feedback, and have the agent apply all requested changes, see [Interactive Code Review](/agents/local-agents/interactive-code-review/).
 :::
 
-:::tip
 If the agent's changes are headed to a GitHub pull request, include a shared session or cloud run link in the PR so reviewers can inspect the prompt, plan, commands, logs, and validation behind the diff. See [Attach agent session context to GitHub PRs](/guides/agent-workflows/how-to-attach-agent-session-context-to-github-prs/).
-:::
 
 ## Opening the Code Review panel
 
@@ -58,7 +56,7 @@ In terminal mode, when you're in a Git repository with changes, the Git diff chi
 
 #### 2. Agent conversation: review changes button
 
-When an Agent makes code edits in an [Agent Conversation](/agents/local-agents/interacting-with-agents/), a `Review changes` button appears at the bottom of the conversation. Click the button to open the code review panel.
+When an agent makes code edits in an [Agent Conversation](/agents/local-agents/interacting-with-agents/), a **Review changes** button appears at the bottom of the conversation. Click the button to open the Code Review panel.
 
 <figure style={{ maxWidth: "563px" }}>
 ![Review changes at bottom of Agent Conversation.](../../../assets/terminal/Blocklist-with-review-changes.png)
@@ -81,7 +79,7 @@ During an Agent conversation, you can view all changed files in the toolbelt chi
 
 #### 4. Warp tab bar
 
-In any Git-tracked repository, you can open the Code Review panel by clicking the `Code review` button in the top-right corner of Warp, next to your avatar.
+In any Git-tracked repository, you can open the Code Review panel by clicking the **Code review** button in the top-right corner of Warp, next to your avatar.
 
 #### Viewing all edited files
 
@@ -92,22 +90,20 @@ Inside the Code Review panel, you can open the file sidebar to browse all change
 <figcaption>The Code Review panel file sidebar.</figcaption>
 </figure>
 
-:::note
 By default, the Code Review panel opens as a pane on the right, but you can drag it to reposition wherever you prefer.
-:::
 
 ## Reviewing diffs
 
 By default, the Code Review panel shows all **uncommitted changes** on your current branch, excluding changes to files ignored by `.gitignore`.
 
-Warp offers two ways to review changes:
+Warp offers three ways to review changes:
 
 1. **Uncommitted changes**: view all edits you've made locally on the current branch.
 2. **Changes vs. main**: compare your branch against `main` or `master` to see what would be included in a pull request to that branch, for instance.
    1. Warp automatically detects the target branch and updates the comparison accordingly.
 3. **Changes vs. another branch**: compare your work against any arbitrary branch for stacked PRs, feature comparisons, or alternate base branches.
 
-You can manually switch between the two views either in the Code Review panel or via the Git diff chip in the terminal input:
+You can switch between these views in the Code Review panel or from the Git diff chip in the terminal input:
 
 <figure style={{ maxWidth: "375px" }}>
 ![Changing diff view in the Code Review Panel.](../../../assets/terminal/diff-dropdown-to-change-base-from-the-code-review-pane.png)
@@ -157,12 +153,12 @@ In addition to reviewing and editing diffs directly in the Code Review pane, you
 <figcaption>The Code Review panel header.</figcaption>
 </figure>
 
-* Clicking the **expand button** (right-most button on the header) opens the file in a new editor tab, allowing you to see the full file beyond just the changed lines.
+* Clicking the **expand button** (right-most button on the header) opens the file in a new editor tab so you can inspect the full file beyond the changed lines.
   * This is useful when you need additional context around a diff, want to make broader edits, or prefer working in the full editor rather than inline.
 * Once opened, the file behaves like any other editor tab: you can scroll, edit, search, and save.
 * Any changes made in the editor automatically sync back into the Code Review pane, so the diff view always stays current.
 
-**Note**: from this code review file header, you can also attach a file diff as context into Warp's agent, or discard all the changes on a single file.
+**Note**: From this code review file header, you can also attach a file diff as context for the agent, or discard all changes on a single file.
 
 #### Directly editing code diffs
 
@@ -185,7 +181,7 @@ For more on supported agents, see [Third-party CLI agents](/agents/cli-agents/ov
 
 ### Discarding all changes
 
-The Code Review panel also lets you discard every uncommitted change on your branch in one action. Clicking Discard all removes all local modifications shown in the panel and restores each file to its state on the base branch. This is useful when you want to reset your working directory, abandon a set of edits, or start a new iteration from a clean slate.
+The Code Review panel also lets you discard every uncommitted change on your branch in one action. Clicking **Discard all** removes all local modifications shown in the panel and restores each file to its state on the base branch. This is useful when you want to reset your working directory, abandon a set of edits, or start a new iteration from a clean slate.
 
 <figure style={{ maxWidth: "563px" }}>
 ![Code Review panel header with Uncommitted changes dropdown, attach button, and Discard all button](../../../assets/terminal/discard-all-changes.png)
@@ -194,6 +190,4 @@ The Code Review panel also lets you discard every uncommitted change on your bra
 
 Discarding changes will ask you to confirm, but still make sure you've saved or backed up anything you want to keep before using it.
 
-:::note
 Warp natively supports Git worktrees for Code Review and other features. See [Git worktrees](/code/git-worktrees/) for details.
-:::

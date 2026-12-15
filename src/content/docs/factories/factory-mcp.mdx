@@ -9,7 +9,7 @@ sidebar:
 import AgentOnly from '@components/AgentOnly.astro';
 import { VARS } from '@data/vars';
 
-Factory MCP is a hosted Model Context Protocol (MCP) server that connects coding agents to your team's factories. An agent can send work to a factory, pull down a task to continue locally, and return the result.
+Factory MCP is a hosted Model Context Protocol (MCP) server that connects coding agents to your team's factories. An agent can send work to a factory, pull down a task to continue locally, and return the result. The MCP tools call a factory [work item](/factories/how-factories-work/) a task.
 
 Use Factory MCP when a coding agent needs to work with a factory. To give the factory's own agents access to external tools, such as Sentry or a database, use [MCP servers for agents](/factories/mcp/) instead.
 
@@ -101,6 +101,14 @@ Factory MCP has no read-only or per-factory scopes: a connected client acts with
 
 To create a task, your agent calls `send_task` with the target factory, a title, and a note. The note is what the foreman starts from, so a good one states the goal, the relevant context and constraints, and any work already done. The foreman takes it from there and reports progress on the task's conversation.
 
+Factory MCP is request and response over MCP tools. Your client calls a
+tool, then reads the result. It is not a live duplex channel that pushes
+every foreman message into your coding agent as it happens. To stay
+current, call `get_conversation` or `get_task` when you need an update,
+use `message_foreman` for questions and progress, and set a
+[notification route](#get-notified-when-a-task-needs-you) when you want
+Slack or tracker alerts instead of polling.
+
 If the new task builds on local changes, push the branch or open a pull request first and reference it in the note, so the factory can see that work.
 
 ## Pick up a task and work on it locally
@@ -129,8 +137,11 @@ The onboarding tools from `list_teams` through `create_factory` require browser 
 | Tool | What it does |
 | --- | --- |
 | `list_factories` | Lists the factories you can access. |
+| `list_inbox` | Lists unresolved inbox assignments. Defaults to `scope=mine` for a signed-in user; service accounts use `scope=team` within their authorized team scope. Supports factory and recipient filters and pagination. It does not send notifications. |
+| `list_warp_shared_factory_objects` | Lists Warp-hosted [shared factory component](/factories/shared-components/) names and available versions, with optional `kind` and `name` filters. |
+| `get_warp_shared_factory_object_definition` | Returns the authored definition, structured prompt parameters, resolved version, and release notes for one Warp-hosted shared blueprint or worker. |
 | `get_factory_file_schema` | Returns the JSON Schema documents for factory definition files, as a catalog or one document at a time. |
-| `validate_factory_files` | Validates a complete factory definition tree without saving or applying it. |
+| `validate_factory_files` | Validates a complete factory definition tree without saving or applying it, checking Warp-hosted references against the newest versions their constraints admit. |
 | `list_teams` | Lists current memberships and first-time joinable team choices. |
 | `create_team` | Creates the authenticated user's first team with a confirmed name. |
 | `join_team` | Joins a team selected from the first-time discovery choices. |
@@ -140,6 +151,8 @@ The onboarding tools from `list_teams` through `create_factory` require browser 
 | `start_connection` | Starts or checks setup for GitHub, GitLab, Slack, Linear, or Jira. |
 | `get_connection_status` | Checks whether a browser authorization flow completed. |
 | `create_factory` | Creates a factory with the selected repositories, integrations, and optional factory agents. |
+| `start_factory_learning` | Starts an optional foreman run to customize a new or existing factory from its definition, integrations, and repository conventions. The agent must explain the work and usage and ask for your approval before starting. |
+| `attach_integration` | Attaches Slack, Linear, or Jira to an existing factory while preserving its other integrations. First use `start_connection` until it reports `already_connected`. For Slack, read the returned note for any remaining administrator setup; attachment alone does not prove intake is ready. |
 | `list_tasks` | Lists the tasks in one factory, with filters such as creator, stage, and date. |
 | `search_task` | Searches task titles across all factories you can access. |
 | `get_task` | Reads a task's status, run history, and outputs. Accepts a task ID or a reference such as a URL, issue, pull request, or branch. With `start_working=true`, also returns local setup guidance. |
@@ -151,7 +164,8 @@ The onboarding tools from `list_teams` through `create_factory` require browser 
 
 ## Related pages
 
+* [Using shared factory components](/factories/shared-components/) - Extend Warp-hosted blueprints and workers
 * [Factory definition as code](/factories/factory-as-code/) - Every file and key in a factory definition, the JSON Schema behind them, and how to validate a change
-* [Factory workers](/factories/factory-agents/) - Understand the foreman and other factory workers
+* [Factory Workers](/factories/factory-agents/) - Understand the foreman and other factory workers
 * [How Warp Factories work](/factories/how-factories-work/) - The task lifecycle and the agents that move work through it
 * [Warp Factories quickstart](/factories/quickstart/) - Create a factory and send it its first work item

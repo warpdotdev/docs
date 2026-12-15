@@ -1,10 +1,10 @@
 ---
-title: Adding gates to a Blueprint
+title: Adding gates to a blueprint
 description: >-
-  Require human involvement when a condition holds during or after a stage's work in a Warp Factories Blueprint.
+  Require human involvement when a condition holds during or after a stage's work in Factory Blueprints.
 ---
 
-A gate pauses a Blueprint stage so a person can answer a question before work continues. You define the question, the answers needed, and when the worker must ask. For example, a planning stage can draft a plan, ask you to approve it or request changes, and wait for your answer before implementation starts.
+A gate pauses a stage in [Factory Blueprints](/factories/blueprints/) so a person can answer a question before work continues. You define the question, the answers needed, and when the worker must ask. For example, a planning stage can draft a plan, ask you to approve it or request changes, and wait for your answer before implementation starts.
 
 {/* VERIFY: Observe end-of-stage and conditional gates in an applied definition, including unanswered questions, requested changes, renewed approval, and no implementation before approval. */}
 
@@ -58,8 +58,12 @@ For a leaf stage, the worker doing the work checks its gates and relays question
 
 After [validating and applying](/factories/factory-as-code/#validate-a-definition) the definition, answer gate questions in the original conversation with the foreman. See [workflow decisions and repository permissions](/factories/blueprints/#gates-ask-for-answers-not-automatic-approval) for the boundary between gates and access controls.
 
+## Override gates in a shared blueprint
+
+When your factory extends [`warp/core@^1`](/factories/shared-components/), use `gateOverrides` under `blueprint` (or under an extended stage) to remove an existing gate with `null` or add a conditional gate with `{ when, prompt, outputs }` without ejecting the blueprint. See [`embedded-core-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/embedded-core-blueprint) for a complete example that removes `spec.approval` and adds `implement.migration-review`.
+
 ## Related pages
 
-* [Configuring Blueprint transitions](/factories/blueprints/routes/) - Choose what each answer does next
-* [Defining Blueprint stages](/factories/blueprints/stages/) - Put a question beside the work it pauses
-* [Blueprints](/factories/blueprints/) - Separate workflow decisions from permissions
+* [Configuring blueprint transitions](/factories/blueprints/routes/) - Choose what each answer does next
+* [Defining blueprint stages](/factories/blueprints/stages/) - Put a question beside the work it pauses
+* [Factory Blueprints](/factories/blueprints/) - Separate workflow decisions from permissions

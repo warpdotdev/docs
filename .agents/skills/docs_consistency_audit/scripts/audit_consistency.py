@@ -99,6 +99,22 @@ EXACT_VALUE_TYPES = {
 }
 PUBLIC_REPOSITORIES = {"warpdotdev/docs", "warpdotdev/warp"}
 REPORTABLE_VERDICTS = {"contradiction", "stale", "duplicate-canonical", "gap"}
+AUTO_FIX_VERDICTS = {"contradiction", "stale"}
+HUMAN_REVIEW_TERMS = {
+    "security", "privacy", "billing", "retention", "training",
+    "telemetry", "permission", "permissions", "redaction", "data", "compliance",
+}
+AUTO_FIX_AUTHORITY_CLASSES = {
+    "public-source-derived",
+    "generated-visible-help",
+    "public-cli-source",
+    "released-openapi",
+    "generated-reference",
+    "terminology-glossary",
+    "content-variables",
+    "canonical-doc",
+}
+FIX_BRANCH_PREFIX = "factory/docs-consistency-fixes-"
 FINDING_STATES = {"new", "existing", "changed", "resolved"}
 VERDICTS = {
     "contradiction",
@@ -238,6 +254,70 @@ def repo_ref(repo: Path) -> dict[str, str]:
         "commit": git_value(repo, "rev-parse", "HEAD"),
         "branch": git_value(repo, "rev-parse", "--abbrev-ref", "HEAD"),
     }
+
+
+def default_remote_branch(repo: Path) -> str:
+    symbolic = subprocess.run(
+        ["git", "-C", str(repo), "symbolic-ref", "refs/remotes/origin/HEAD"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    prefix = "refs/remotes/origin/"
+    if symbolic.returncode == 0:
+        ref = symbolic.stdout.strip()
+        if ref.startswith(prefix) and len(ref) > len(prefix):
+            return ref[len(prefix):]
+    remote_head = subprocess.run(
+        ["git", "-C", str(repo), "ls-remote", "--symref", "origin", "HEAD"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if remote_head.returncode == 0:
+        for line in remote_head.stdout.splitlines():
+            match = re.match(r"^ref:\s+refs/heads/(\S+)\s+HEAD$", line.strip())
+            if match:
+                return match.group(1)
+    raise AuditError(f"Cannot determine remote default branch for {repo}")
+
+
+def sync_repo_to_default(repo: Path) -> dict[str, Any]:
+    if not (repo / ".git").exists():
+        raise AuditError(f"Required Git repository is missing: {repo}")
+    dirty = git_value(repo, "status", "--porcelain")
+    if dirty:
+        raise AuditError(
+            f"Repository has uncommitted changes and cannot be safely synced: {repo}"
+        )
+    default_branch = default_remote_branch(repo)
+    branch = git_value(repo, "rev-parse", "--abbrev-ref", "HEAD")
+    if branch != default_branch:
+        raise AuditError(
+            f"Repository {repo} is on branch {branch!r}, expected default branch {default_branch!r}"
+        )
+    previous_commit = git_value(repo, "rev-parse", "HEAD")
+    remote_ref = f"refs/remotes/origin/{default_branch}"
+    git_value(repo, "fetch", "origin", f"+{default_branch}:{remote_ref}")
+    git_value(repo, "merge", "--ff-only", remote_ref)
+    commit = git_value(repo, "rev-parse", "HEAD")
+    remote_commit = git_value(repo, "rev-parse", remote_ref)
+    if commit != remote_commit:
+        raise AuditError(
+            f"Repository {repo} at {commit} does not match origin/{default_branch} ({remote_commit})"
+        )
+    info: dict[str, Any] = {
+        "path": str(repo),
+        "commit": commit,
+        "branch": branch,
+        "default_branch": default_branch,
+        "remote_commit": remote_commit,
+        "synced": commit != previous_commit,
+        "up_to_date": True,
+    }
+    if commit != previous_commit:
+        info["previous_commit"] = previous_commit
+    return info
 
 
 def stable_heading_anchor(heading: str) -> str:
@@ -431,7 +511,23 @@ def inventory_command(args: argparse.Namespace) -> int:
     selected = []
     backlog = []
     selected_characters = 0
-    for page in inventory["changed_pages"]:
+    changed_set = set(inventory["changed_pages"])
+    raw_prior_backlog = (
+        previous.get("backlog_pages")
+        if isinstance(previous.get("backlog_pages"), list)
+        else previous.get("extraction_plan", {}).get("backlog_pages", [])
+    )
+    prior_backlog = [
+        page
+        for page in raw_prior_backlog
+        if page in changed_set
+    ]
+    prior_backlog_set = set(prior_backlog)
+    ordered_changed = [
+        *prior_backlog,
+        *(page for page in inventory["changed_pages"] if page not in prior_backlog_set),
+    ]
+    for page in ordered_changed:
         characters = inventory["pages"][page]["character_count"]
         page_limit_hit = args.max_pages and len(selected) >= args.max_pages
         character_limit_hit = (
@@ -444,6 +540,7 @@ def inventory_command(args: argparse.Namespace) -> int:
         else:
             selected.append(page)
             selected_characters += characters
+    all_pages = sorted(inventory["pages"].keys())
     inventory["extraction_plan"] = {
         "selected_pages": selected,
         "backlog_pages": backlog,
@@ -451,6 +548,8 @@ def inventory_command(args: argparse.Namespace) -> int:
         "coverage": "partial" if backlog else "complete",
         "max_pages": args.max_pages,
         "max_characters": args.max_characters,
+        "deterministic_full_corpus_pages": all_pages,
+        "deterministic_full_corpus_count": len(all_pages),
     }
     inventory["source_repositories"] = {"docs": repo_ref(docs_repo)}
     write_json(Path(args.output), inventory)
@@ -622,6 +721,10 @@ def claim_identity_payload(claim: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def canonical_key(value: Any) -> str:
+    return re.sub(r"\s+", "-", str(value).strip().lower())
+
+
 def normalize_claim(claim: dict[str, Any]) -> dict[str, Any]:
     required = {
         "source", "topic", "entity", "predicate", "value", "qualifiers",
@@ -632,9 +735,9 @@ def normalize_claim(claim: dict[str, Any]) -> dict[str, Any]:
         raise AuditError(f"Claim is missing fields: {', '.join(sorted(missing))}")
     normalized = copy.deepcopy(claim)
     normalized["source"]["visibility"] = source_visibility(normalized["source"])
-    normalized["topic"] = re.sub(r"\s+", "-", str(claim["topic"]).strip().lower())
-    normalized["entity"] = re.sub(r"\s+", "-", str(claim["entity"]).strip().lower())
-    normalized["predicate"] = re.sub(r"\s+", "-", str(claim["predicate"]).strip().lower())
+    normalized["topic"] = canonical_key(claim["topic"])
+    normalized["entity"] = canonical_key(claim["entity"])
+    normalized["predicate"] = canonical_key(claim["predicate"])
     normalized["value"] = normalize_typed_value(claim["value"])
     normalized["qualifiers"] = normalize_qualifiers(claim["qualifiers"])
     normalized["claim_id"] = sha256_json(claim_identity_payload(normalized))
@@ -969,23 +1072,33 @@ def authority_record(
     path: str,
     source_commit: str,
     evidence_hash: str,
+    quote: str | None = None,
+    line_start: int | None = None,
+    line_end: int | None = None,
 ) -> dict[str, Any]:
-    record = {
-        "topic": topic,
-        "entity": entity,
-        "predicate": predicate,
+    source_ref: dict[str, Any] = {
+        "repository": repository,
+        "path": path,
+        "commit": source_commit,
+    }
+    if line_start is not None:
+        source_ref["line_start"] = int(line_start)
+    if line_end is not None:
+        source_ref["line_end"] = int(line_end)
+    record: dict[str, Any] = {
+        "topic": canonical_key(topic),
+        "entity": canonical_key(entity),
+        "predicate": canonical_key(predicate),
         "value": normalize_typed_value(value),
         "qualifiers": normalize_qualifiers(qualifiers),
         "source_class": source_class,
         "visibility": visibility,
         "release_scope": release_scope,
-        "source_ref": {
-            "repository": repository,
-            "path": path,
-            "commit": source_commit,
-        },
+        "source_ref": source_ref,
         "evidence_hash": evidence_hash,
     }
+    if quote is not None:
+        record["quote"] = quote
     record["authority_id"] = sha256_json(record)
     return record
 
@@ -1067,13 +1180,18 @@ def matching_authorities(
     records: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
     left = candidate["left"]
+    left_key = (
+        canonical_key(left["topic"]),
+        canonical_key(left["entity"]),
+        canonical_key(left["predicate"]),
+    )
     matches = []
     for record in records:
         if (
-            record["topic"],
-            record["entity"],
-            record["predicate"],
-        ) != (left["topic"], left["entity"], left["predicate"]):
+            canonical_key(record["topic"]),
+            canonical_key(record["entity"]),
+            canonical_key(record["predicate"]),
+        ) != left_key:
             continue
         if any(
             qualifier_compatibility(record["qualifiers"], claim["qualifiers"])[0]
@@ -1081,6 +1199,472 @@ def matching_authorities(
         ):
             matches.append(record)
     return matches
+
+
+def _normalize_shortcut_combo(text: str) -> str:
+    tokens = [t.strip().lower() for t in re.split(r"[+\-]", text.strip()) if t.strip()]
+    aliases = {
+        "cmd": "cmd", "⌘": "cmd",
+        "ctrl": "ctrl", "control": "ctrl",
+        "opt": "alt", "option": "alt", "⌥": "alt",
+        "shift": "shift", "⇧": "shift",
+    }
+    normalized = [aliases.get(t, t) for t in tokens]
+    if not normalized:
+        return ""
+    key = normalized[-1]
+    mods = sorted(set(normalized[:-1]))
+    return "-".join([*mods, key])
+
+
+def _authority_as_public_claim(record: dict[str, Any]) -> dict[str, Any]:
+    ref = record["source_ref"]
+    quote = record.get("quote")
+    line_start = ref.get("line_start")
+    line_end = ref.get("line_end")
+    if not quote or line_start is None or line_end is None:
+        raise AuditError(
+            f"Public authority record for {record['entity']} is missing exact source quote or line range"
+        )
+    return normalize_claim({
+        "category": record["topic"],
+        "topic": record["topic"],
+        "entity": record["entity"],
+        "predicate": record["predicate"],
+        "value": copy.deepcopy(record["value"]),
+        "qualifiers": copy.deepcopy(record["qualifiers"]),
+        "polarity": "affirmative",
+        "quote": quote,
+        "source_class": record["source_class"],
+        "source": {
+            "repository": ref["repository"],
+            "path": ref["path"],
+            "route": f"source://{ref['repository']}/{ref['path']}",
+            "heading": record["topic"],
+            "heading_anchor": stable_heading_anchor(record["topic"]),
+            "line_start": int(line_start),
+            "line_end": int(line_end),
+            "content_sha256": record["evidence_hash"],
+            "visibility": record["visibility"],
+        },
+    })
+
+
+def deterministic_source_vs_docs_candidates(
+    docs_root: Path,
+    pages: list[str],
+    authority_records: list[dict[str, Any]],
+    authority_rules: dict[str, Any],
+    repository_roots: dict[str, Path],
+) -> list[dict[str, Any]]:
+    """Compare full-corpus public docs directly against public source authorities without LLM calls."""
+    public_records = [
+        r for r in authority_records
+        if r.get("visibility") == "public"
+        and r.get("quote")
+        and r.get("source_ref", {}).get("line_start") is not None
+        and r.get("source_ref", {}).get("line_end") is not None
+    ]
+    settings_by_path: dict[str, dict[str, Any]] = {}
+    settings_by_leaf: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for rec in public_records:
+        if rec["topic"] == "settings-default" and rec["value"]["type"] == "boolean":
+            settings_by_path[rec["entity"]] = rec
+            leaf = rec["entity"].rsplit(".", 1)[-1]
+            settings_by_leaf[leaf].append(rec)
+
+    hyphenated_slash_cmds: dict[str, dict[str, Any]] = {}
+    for rec in public_records:
+        if rec["topic"] == "slash-command" and "-" in rec["entity"]:
+            spaced = rec["entity"].replace("-", " ")
+            hyphenated_slash_cmds[spaced] = rec
+
+    win_lin_shortcuts: dict[str, dict[str, Any]] = {}
+    for rec in public_records:
+        if rec["topic"] == "keyboard-shortcut":
+            oses = set(rec.get("qualifiers", {}).get("operating_systems", []))
+            if oses & {"windows", "linux"}:
+                win_lin_shortcuts[rec["entity"]] = rec
+
+    candidates: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    def _emit_pair(auth_rec: dict[str, Any], docs_claim: dict[str, Any]) -> None:
+        left = _authority_as_public_claim(auth_rec)
+        right = normalize_claim(docs_claim)
+        validate_claim_quote(left, repository_roots)
+        validate_claim_quote(right, repository_roots)
+        cid = candidate_identity(left, right)
+        if cid in seen_ids:
+            return
+        seen_ids.add(cid)
+        candidates.append({
+            "candidate_id": cid,
+            "block_key": block_key(left),
+            "left": left,
+            "right": right,
+            "qualifiers_compatible": True,
+            "qualifier_conflicts": [],
+            "universal_specific": False,
+            "exact_typed_mismatch": True,
+            "authority": left["source_class"],
+            "authority_records": [auth_rec],
+            "deterministic_source_check": True,
+        })
+
+    setting_default_re = re.compile(
+        r"`([a-z0-9_]+(?:\.[a-z0-9_]+)*)`[^`\n]{0,120}?\b(?:default(?:s\s+to)?|is)\s*:?\s*`?(true|false)`?\b",
+        re.IGNORECASE,
+    )
+    shortcut_win_lin_re = re.compile(
+        r"`((?:Ctrl|Alt|Shift)(?:\+[A-Za-z0-9]+)+)`\s*\(\s*Windows\s*/\s*Linux\s*\)",
+        re.IGNORECASE,
+    )
+
+    for rel_path in pages:
+        file_path = docs_root / rel_path
+        if not file_path.is_file():
+            continue
+        text = file_path.read_text(encoding="utf-8", errors="replace")
+        content_sha = sha256_text(text)
+        lines = text.splitlines()
+        in_code = False
+        current_heading = ""
+        current_anchor = ""
+        route = "/" + rel_path.removeprefix("src/content/docs/").removesuffix(".mdx").removesuffix(".md").removesuffix("/index") + "/"
+
+        for line_no, line in enumerate(lines, 1):
+            stripped = line.strip()
+            if stripped.startswith("```") or stripped.startswith("~~~"):
+                in_code = not in_code
+                continue
+            if in_code:
+                continue
+            h_match = re.match(r"^#{1,6}\s+(.+?)\s*$", stripped)
+            if h_match:
+                current_heading = re.sub(r"\s+\{#.*?\}\s*$", "", h_match.group(1))
+                current_anchor = stable_heading_anchor(current_heading)
+                continue
+
+            if settings_by_path:
+                for m in setting_default_re.finditer(line):
+                    key = m.group(1).lower()
+                    doc_bool = m.group(2).lower() == "true"
+                    auth_rec = settings_by_path.get(key)
+                    if auth_rec is None and len(settings_by_leaf.get(key, [])) == 1:
+                        auth_rec = settings_by_leaf[key][0]
+                    if auth_rec is not None and auth_rec["value"]["normalized"] != doc_bool:
+                        _emit_pair(auth_rec, {
+                            "category": "settings-default",
+                            "topic": "settings-default",
+                            "entity": auth_rec["entity"],
+                            "predicate": "default-value",
+                            "value": {"type": "boolean", "normalized": doc_bool},
+                            "qualifiers": {"release_statuses": ["ga"]},
+                            "polarity": "affirmative",
+                            "quote": stripped,
+                            "source_class": "docs-prose",
+                            "source": {
+                                "repository": "warpdotdev/docs",
+                                "path": rel_path,
+                                "route": route,
+                                "heading": current_heading,
+                                "heading_anchor": current_anchor,
+                                "line_start": line_no,
+                                "line_end": line_no,
+                                "content_sha256": content_sha,
+                                "visibility": "public",
+                            },
+                        })
+
+            if hyphenated_slash_cmds and "`/" in line:
+                for spaced_cmd, auth_rec in hyphenated_slash_cmds.items():
+                    if f"`{spaced_cmd}`" in line:
+                        _emit_pair(auth_rec, {
+                            "category": "slash-command",
+                            "topic": "slash-command",
+                            "entity": auth_rec["entity"],
+                            "predicate": "defined",
+                            "value": {"type": "free-text", "normalized": spaced_cmd},
+                            "qualifiers": {"release_statuses": ["ga"]},
+                            "polarity": "affirmative",
+                            "quote": stripped,
+                            "source_class": "docs-prose",
+                            "source": {
+                                "repository": "warpdotdev/docs",
+                                "path": rel_path,
+                                "route": route,
+                                "heading": current_heading,
+                                "heading_anchor": current_anchor,
+                                "line_start": line_no,
+                                "line_end": line_no,
+                                "content_sha256": content_sha,
+                                "visibility": "public",
+                            },
+                        })
+
+            if win_lin_shortcuts:
+                sc_match = shortcut_win_lin_re.search(line)
+                if sc_match:
+                    doc_combo = _normalize_shortcut_combo(sc_match.group(1))
+                    lower_line = line.lower()
+                    for cmd_name, auth_rec in win_lin_shortcuts.items():
+                        cmd_token = cmd_name.lstrip("/")
+                        hint_matched = (
+                            cmd_name in lower_line
+                            or (cmd_token == "conversations" and "conversation selector" in lower_line)
+                        )
+                        if not hint_matched:
+                            continue
+                        auth_combo = _normalize_shortcut_combo(str(auth_rec["value"]["normalized"]))
+                        if doc_combo and auth_combo and doc_combo != auth_combo:
+                            _emit_pair(auth_rec, {
+                                "category": "keyboard-shortcut",
+                                "topic": "keyboard-shortcut",
+                                "entity": auth_rec["entity"],
+                                "predicate": "default-shortcut",
+                                "value": {"type": "free-text", "normalized": sc_match.group(1)},
+                                "qualifiers": {"operating_systems": ["windows", "linux"]},
+                                "polarity": "affirmative",
+                                "quote": stripped,
+                                "source_class": "docs-prose",
+                                "source": {
+                                    "repository": "warpdotdev/docs",
+                                    "path": rel_path,
+                                    "route": route,
+                                    "heading": current_heading,
+                                    "heading_anchor": current_anchor,
+                                    "line_start": line_no,
+                                    "line_end": line_no,
+                                    "content_sha256": content_sha,
+                                    "visibility": "public",
+                                },
+                            })
+
+    return candidates
+
+
+def parse_settings_defaults(warp_repo: Path) -> list[dict[str, Any]]:
+    """Extract public settings toml_path and default values from app/src/settings/*.rs."""
+    settings_dir = warp_repo / "app/src/settings"
+    if not settings_dir.exists():
+        return []
+    results: list[dict[str, Any]] = []
+    seen_paths: set[str] = set()
+    for rs_file in sorted(settings_dir.glob("*.rs")):
+        text = rs_file.read_text(encoding="utf-8", errors="replace")
+        rel_path = rs_file.relative_to(warp_repo).as_posix()
+        file_hash = sha256_text(text)
+        # Match blocks inside define_settings_group! or maybe_define_setting! containing toml_path
+        for m in re.finditer(r"\{([^{}]*toml_path\s*:\s*\"([^\"]+)\"[^{}]*)\}", text, re.DOTALL):
+            block = m.group(1)
+            toml_path = m.group(2).strip()
+            if not toml_path or toml_path in seen_paths:
+                continue
+            if re.search(r"\bprivate\s*:\s*true\b", block):
+                continue
+            default_match = re.search(r"\bdefault\s*:\s*([^,\n]+)", block)
+            if not default_match:
+                continue
+            toml_match = re.search(r'toml_path\s*:\s*"([^"]+)"', block)
+            span_start = m.start(1) + min(default_match.start(), toml_match.start() if toml_match else default_match.start())
+            span_end = m.start(1) + max(default_match.end(), toml_match.end() if toml_match else default_match.end())
+            line_start = text[:span_start].count("\n") + 1
+            line_end = text[:span_end].count("\n") + 1
+            excerpt = text[span_start:span_end]
+            raw_default = default_match.group(1).strip()
+            if raw_default == "true":
+                val_type, norm = "boolean", True
+            elif raw_default == "false":
+                val_type, norm = "boolean", False
+            elif raw_default.startswith('"') and raw_default.endswith('"'):
+                val_type, norm = "free-text", raw_default.strip('"')
+            elif re.fullmatch(r"-?\d+", raw_default):
+                val_type, norm = "integer", int(raw_default)
+            else:
+                val_type, norm = "free-text", raw_default
+            seen_paths.add(toml_path)
+            results.append({
+                "toml_path": toml_path,
+                "value": {"type": val_type, "normalized": norm},
+                "path": rel_path,
+                "evidence_hash": file_hash,
+                "quote": excerpt,
+                "line_start": line_start,
+                "line_end": line_end,
+            })
+    return results
+
+
+def parse_static_slash_commands(warp_repo: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Extract static slash command names and default keybindings from warp client source."""
+    base_dir = warp_repo / "app/src/search/slash_command_menu/static_commands"
+    commands_file = base_dir / "commands.rs"
+    bindings_file = base_dir / "bindings.rs"
+    slash_commands: list[dict[str, Any]] = []
+    shortcuts: list[dict[str, Any]] = []
+
+    if commands_file.exists():
+        text = commands_file.read_text(encoding="utf-8", errors="replace")
+        file_hash = sha256_text(text)
+        rel_path = commands_file.relative_to(warp_repo).as_posix()
+        const_names = {
+            m.group(1): m.group(2)
+            for m in re.finditer(r'pub\s+const\s+([A-Z0-9_]+)\s*:\s*&str\s*=\s*"(/[^"]+)"', text)
+        }
+        seen_cmds: set[str] = set()
+        for m in re.finditer(r"StaticCommand\s*\{([^}]*)\}", text, re.DOTALL):
+            body = m.group(1)
+            name_m = re.search(r'name\s*:\s*(?:"(/[^"]+)"|([A-Z0-9_]+))', body)
+            if not name_m:
+                continue
+            cmd_name = name_m.group(1) or const_names.get(name_m.group(2), "")
+            if not cmd_name or cmd_name in seen_cmds:
+                continue
+            seen_cmds.add(cmd_name)
+            abs_start = m.start(1) + name_m.start()
+            abs_end = m.start(1) + name_m.end()
+            slash_commands.append({
+                "name": cmd_name,
+                "path": rel_path,
+                "evidence_hash": file_hash,
+                "quote": name_m.group(0),
+                "line_start": text[:abs_start].count("\n") + 1,
+                "line_end": text[:abs_end].count("\n") + 1,
+            })
+
+    if bindings_file.exists():
+        text = bindings_file.read_text(encoding="utf-8", errors="replace")
+        file_hash = sha256_text(text)
+        rel_path = bindings_file.relative_to(warp_repo).as_posix()
+        per_platform_re = re.compile(
+            r'"(/[^"]+)"\s*=>\s*DefaultSlashCommandBinding::PerPlatform\(\s*PerPlatformKeystroke\s*\{\s*'
+            r'mac\s*:\s*"([^"]+)"\s*,\s*linux_and_windows\s*:\s*"([^"]+)"',
+            re.DOTALL,
+        )
+        for m in per_platform_re.finditer(text):
+            cmd_name, mac_key, win_lin_key = m.group(1), m.group(2), m.group(3)
+            line_start = text[:m.start()].count("\n") + 1
+            line_end = text[:m.end()].count("\n") + 1
+            excerpt = m.group(0)
+            shortcuts.append({
+                "command": cmd_name,
+                "keystroke": mac_key,
+                "operating_systems": ["macos"],
+                "path": rel_path,
+                "evidence_hash": file_hash,
+                "quote": excerpt,
+                "line_start": line_start,
+                "line_end": line_end,
+            })
+            shortcuts.append({
+                "command": cmd_name,
+                "keystroke": win_lin_key,
+                "operating_systems": ["windows", "linux"],
+                "path": rel_path,
+                "evidence_hash": file_hash,
+                "quote": excerpt,
+                "line_start": line_start,
+                "line_end": line_end,
+            })
+        single_re = re.compile(r'"(/[^"]+)"\s*=>\s*DefaultSlashCommandBinding::Single\(\s*"([^"]+)"\s*\)')
+        for m in single_re.finditer(text):
+            shortcuts.append({
+                "command": m.group(1),
+                "keystroke": m.group(2),
+                "operating_systems": ["macos", "windows", "linux"],
+                "path": rel_path,
+                "evidence_hash": file_hash,
+                "quote": m.group(0),
+                "line_start": text[:m.start()].count("\n") + 1,
+                "line_end": text[:m.end()].count("\n") + 1,
+            })
+
+    return slash_commands, shortcuts
+
+
+def parse_openapi_query_parameters(openapi_text: str) -> list[dict[str, Any]]:
+    """Extract (method, path, param_name) for query parameters from an OpenAPI YAML document."""
+    results: list[dict[str, Any]] = []
+    seen: set[tuple[str, str, str]] = set()
+    in_paths = False
+    current_path: str | None = None
+    current_method: str | None = None
+    in_parameters = False
+    param_indent = 0
+    current_param_name: str | None = None
+    current_param_in: str | None = None
+    parameter_start: int | None = None
+    parameter_end: int | None = None
+    lines = openapi_text.splitlines()
+
+    def flush_param() -> None:
+        nonlocal current_param_name, current_param_in, parameter_start, parameter_end
+        if current_path and current_method and current_param_name and current_param_in == "query":
+            key = (current_method.upper(), current_path, current_param_name)
+            if key not in seen:
+                seen.add(key)
+                results.append({
+                    "method": current_method.upper(),
+                    "path": current_path,
+                    "name": current_param_name,
+                    "quote": "\n".join(lines[parameter_start - 1:parameter_end]),
+                    "line_start": parameter_start,
+                    "line_end": parameter_end,
+                })
+        current_param_name = None
+        current_param_in = None
+        parameter_start = None
+        parameter_end = None
+
+    for line_no, raw_line in enumerate(lines, 1):
+        if not raw_line.strip() or raw_line.lstrip().startswith("#"):
+            continue
+        indent = len(raw_line) - len(raw_line.lstrip(" "))
+        stripped = raw_line.strip()
+        if indent == 0:
+            flush_param()
+            in_paths = stripped == "paths:"
+            current_path = None
+            current_method = None
+            in_parameters = False
+            continue
+        if not in_paths:
+            continue
+        if indent == 2 and stripped.startswith("/") and stripped.endswith(":"):
+            flush_param()
+            current_path = stripped[:-1].strip("'\"")
+            current_method = None
+            in_parameters = False
+            continue
+        if indent == 4 and stripped[:-1].lower() in {"get", "post", "put", "patch", "delete"} and stripped.endswith(":"):
+            flush_param()
+            current_method = stripped[:-1].lower()
+            in_parameters = False
+            continue
+        if indent == 6 and stripped == "parameters:":
+            flush_param()
+            in_parameters = True
+            param_indent = indent
+            continue
+        if in_parameters and indent <= param_indent:
+            flush_param()
+            in_parameters = False
+            continue
+        if in_parameters:
+            if stripped.startswith("- "):
+                flush_param()
+                stripped = stripped[2:].strip()
+            if stripped.startswith("name:"):
+                current_param_name = stripped.split(":", 1)[1].strip().strip("'\"")
+                parameter_start = parameter_start or line_no
+                parameter_end = line_no
+            elif stripped.startswith("in:"):
+                current_param_in = stripped.split(":", 1)[1].strip().strip("'\"")
+                parameter_start = parameter_start or line_no
+                parameter_end = line_no
+    flush_param()
+    return results
 
 
 def authority_adapters(
@@ -1206,6 +1790,81 @@ def authority_adapters(
                     else refs["warp"]["commit"]
                 ),
             ))
+    settings_defaults = parse_settings_defaults(warp_repo)
+    for item in settings_defaults:
+        authority_records.append(authority_record(
+            topic="settings-default",
+            entity=item["toml_path"],
+            predicate="default-value",
+            value=item["value"],
+            qualifiers={"release_statuses": ["ga"]},
+            source_class="public-source-derived",
+            visibility="public",
+            release_scope="public-ga",
+            repository="warpdotdev/warp",
+            path=item["path"],
+            source_commit=refs["warp"]["commit"],
+            evidence_hash=item["evidence_hash"],
+            quote=item["quote"],
+            line_start=item["line_start"],
+            line_end=item["line_end"],
+        ))
+    static_slash_commands, slash_shortcuts = parse_static_slash_commands(warp_repo)
+    for item in static_slash_commands:
+        authority_records.append(authority_record(
+            topic="slash-command",
+            entity=item["name"],
+            predicate="defined",
+            value={"type": "boolean", "normalized": True},
+            qualifiers={"release_statuses": ["ga"]},
+            source_class="public-source-derived",
+            visibility="public",
+            release_scope="public-ga",
+            repository="warpdotdev/warp",
+            path=item["path"],
+            source_commit=refs["warp"]["commit"],
+            evidence_hash=item["evidence_hash"],
+            quote=item["quote"],
+            line_start=item["line_start"],
+            line_end=item["line_end"],
+        ))
+    for item in slash_shortcuts:
+        authority_records.append(authority_record(
+            topic="keyboard-shortcut",
+            entity=item["command"],
+            predicate="default-shortcut",
+            value={"type": "free-text", "normalized": item["keystroke"]},
+            qualifiers={"operating_systems": item["operating_systems"]},
+            source_class="public-source-derived",
+            visibility="public",
+            release_scope="public-ga",
+            repository="warpdotdev/warp",
+            path=item["path"],
+            source_commit=refs["warp"]["commit"],
+            evidence_hash=item["evidence_hash"],
+            quote=item["quote"],
+            line_start=item["line_start"],
+            line_end=item["line_end"],
+        ))
+    openapi_query_params = parse_openapi_query_parameters(public_text)
+    for item in openapi_query_params:
+        authority_records.append(authority_record(
+            topic="api-parameter",
+            entity=f"{item['method']} {item['path']}:{item['name']}",
+            predicate="query-parameter",
+            value={"type": "parameter", "normalized": item["name"]},
+            qualifiers={"release_statuses": ["ga"]},
+            source_class="released-openapi",
+            visibility="public",
+            release_scope="released-public-openapi",
+            repository="warpdotdev/docs",
+            path="developers/agent-api-openapi.yaml",
+            source_commit=refs["docs"]["commit"],
+            evidence_hash=api["released_sha256"],
+            quote=item["quote"],
+            line_start=item["line_start"],
+            line_end=item["line_end"],
+        ))
     validate_authority_contract({"authority_records": authority_records})
     return {
         "schema_version": SCHEMA_VERSION,
@@ -1422,6 +2081,11 @@ def verified_finding_from_candidate(
         raise AuditError("scope_quotes must be a non-empty list")
     if not isinstance(verification["context_complete"], bool):
         raise AuditError("context_complete must be boolean")
+    if (
+        "requires_human_review" in verification
+        and not isinstance(verification["requires_human_review"], bool)
+    ):
+        raise AuditError("requires_human_review must be boolean")
     for evidence in verification["scope_quotes"]:
         validate_scope_quote(evidence, repository_roots)
     supported_paths = {
@@ -1474,6 +2138,8 @@ def verified_finding_from_candidate(
         "audit_run_id": run_id,
         "source_commit": source_commit,
     }
+    if "requires_human_review" in decision:
+        finding["requires_human_review"] = decision["requires_human_review"]
     ensure_no_private_reference(
         finding,
         candidate.get("authority_records", []),
@@ -1656,12 +2322,7 @@ def validate_extraction_document(
 def run_pipeline(args: argparse.Namespace) -> int:
     run_id = args.run_id or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     claims_document = load_json(Path(args.claims))
-    roots: dict[str, Path] = {}
-    for value in args.repository_root:
-        name, separator, path = value.partition("=")
-        if not separator:
-            raise AuditError("--repository-root values must use NAME=PATH")
-        roots[name] = Path(path).resolve()
+    roots = parse_repository_roots(args.repository_root)
     docs_root = roots.get("warpdotdev/docs")
     redirect_path = (
         Path(args.redirects)
@@ -1691,10 +2352,17 @@ def run_pipeline(args: argparse.Namespace) -> int:
         }
     missing_selected = selected_pages - processed_pages
     if missing_selected:
-        raise AuditError(
-            "Selected pages lack validated extraction results: "
-            + ", ".join(sorted(missing_selected))
-        )
+        if getattr(args, "defer_unprocessed", False):
+            if selected_pages and not (selected_pages & processed_pages):
+                raise AuditError(
+                    "Cannot defer unprocessed pages when no selected pages were extracted"
+                )
+            backlog_pages |= missing_selected
+        else:
+            raise AuditError(
+                "Selected pages lack validated extraction results: "
+                + ", ".join(sorted(missing_selected))
+            )
     previous_manifest = (
         load_json(state_dir / "manifest.json", {})
         if state_dir.exists()
@@ -1724,12 +2392,61 @@ def run_pipeline(args: argparse.Namespace) -> int:
         if args.authorities
         else []
     )
+    api_source_claims = []
+    for record in authority_records:
+        if record["topic"] != "api-parameter" or record["visibility"] != "public":
+            continue
+        source_claim = normalize_claim(apply_redirect_identity(
+            _authority_as_public_claim(record), redirects,
+        ))
+        validate_claim_quote(source_claim, roots)
+        api_source_claims.append(source_claim)
     candidates = generate_candidates(normalized_claims, rules)
+    candidate_ids = {candidate["candidate_id"] for candidate in candidates}
+    api_docs_by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for doc_claim in normalized_claims:
+        if (
+            doc_claim["topic"] == "api-parameter"
+            and doc_claim["source"]["path"] not in backlog_pages
+        ):
+            api_docs_by_key[block_key(doc_claim)].append(doc_claim)
+    for source_claim in api_source_claims:
+        for doc_claim in api_docs_by_key[block_key(source_claim)]:
+            if source_claim["claim_id"] == doc_claim["claim_id"]:
+                continue
+            for candidate in generate_candidates([source_claim, doc_claim], rules):
+                if (
+                    not candidate["exact_typed_mismatch"]
+                    or candidate["candidate_id"] in candidate_ids
+                ):
+                    continue
+                validate_claim_quote(doc_claim, roots)
+                candidate["deterministic_source_check"] = True
+                candidates.append(candidate)
+                candidate_ids.add(candidate["candidate_id"])
     for candidate in candidates:
         candidate["authority_records"] = matching_authorities(
             candidate,
             authority_records,
         )
+    if docs_root and authority_records:
+        full_corpus_pages = (
+            plan.get("deterministic_full_corpus_pages")
+            or sorted(inventory.get("pages", {}).keys())
+        )
+        if full_corpus_pages:
+            det_candidates = deterministic_source_vs_docs_candidates(
+                docs_root,
+                full_corpus_pages,
+                authority_records,
+                rules,
+                roots,
+            )
+            existing_cids = {c["candidate_id"] for c in candidates}
+            for cand in det_candidates:
+                if cand["candidate_id"] not in existing_cids:
+                    candidates.append(cand)
+                    existing_cids.add(cand["candidate_id"])
     public_candidates = [public_candidate_dto(candidate) for candidate in candidates]
     if args.candidate_output:
         write_json(Path(args.candidate_output), {
@@ -2133,7 +2850,7 @@ def benchmark_command(args: argparse.Namespace) -> int:
         },
         "thresholds": {
             "all_24_accounted_for": (
-                len(falconer) == 24
+                len(falconer) >= 24
                 and all(item["passed"] for item in falconer)
             ),
             "high_confidence_precision_at_least_0_90": None,
@@ -2330,7 +3047,300 @@ def slack_link(url: str, label: str) -> str:
     return f"<{url}|{slack_text(label)}>"
 
 
-def finding_message(finding: dict[str, Any]) -> str:
+def is_human_review_finding(finding: dict[str, Any]) -> bool:
+    return bool(finding.get("requires_human_review")) or any(
+        term in re.split(r"[\s_-]+", str(finding.get(key, "")).lower())
+        for key in ("category", "topic")
+        for term in HUMAN_REVIEW_TERMS
+    )
+
+
+AMBIGUOUS_CANONICAL_SOURCES = {"", "human-review", "ambiguous", "unresolved", "none", "unknown"}
+
+
+def canonical_source_matches_claim(canonical_source: Any, claim: dict[str, Any]) -> bool:
+    source = claim.get("source") or {}
+    claim_repo = str(source.get("repository") or "").strip()
+    claim_path = str(source.get("path") or "").strip()
+    claim_route = str(source.get("route") or "").strip()
+    claim_class = str(claim.get("source_class") or "").strip()
+    claim_id = str(claim.get("claim_id") or "").strip()
+
+    if isinstance(canonical_source, dict):
+        field_map = {
+            "claim_id": claim_id,
+            "path": claim_path,
+            "route": claim_route,
+            "source_class": claim_class,
+            "repository": claim_repo,
+        }
+        present = {
+            key: str(canonical_source[key]).strip()
+            for key in field_map
+            if canonical_source.get(key) is not None and str(canonical_source[key]).strip()
+        }
+        identifying_keys = set(present) - {"repository"}
+        if not identifying_keys:
+            return False
+        return all(
+            present[key] == field_map[key] and field_map[key] != ""
+            for key in present
+        )
+
+    if isinstance(canonical_source, str):
+        value = canonical_source.strip()
+        if value.lower() in AMBIGUOUS_CANONICAL_SOURCES:
+            return False
+        candidates = {claim_class}
+        if claim_id:
+            candidates.add(claim_id)
+        if claim_path:
+            candidates.add(claim_path)
+            if claim_repo:
+                candidates.add(f"{claim_repo}:{claim_path}")
+                candidates.add(f"{claim_repo}/{claim_path}")
+        if claim_route:
+            candidates.add(claim_route)
+        return value in candidates
+
+    return False
+
+
+def plan_auto_fixes(
+    findings: dict[str, dict[str, Any]] | Iterable[dict[str, Any]],
+    authority_rules: dict[str, Any],
+    open_prs: Iterable[dict[str, Any]],
+    business_date: str,
+    existing_branches: Iterable[str],
+    max_findings: int = 10,
+    max_files: int = 10,
+) -> dict[str, Any]:
+    if max_findings < 1 or max_files < 1:
+        raise AuditError("max_findings and max_files must be at least 1")
+    dt.date.fromisoformat(business_date)
+
+    finding_list = list(findings.values()) if isinstance(findings, dict) else list(findings)
+    normalized_branches = {
+        branch[len("refs/heads/"):] if branch.startswith("refs/heads/") else branch
+        for branch in existing_branches
+        if isinstance(branch, str) and branch
+    }
+    filtered_open_prs = [
+        pr for pr in open_prs
+        if isinstance(pr, dict) and pr.get("headRefName") != STATE_BRANCH
+    ]
+    open_fix_prs: list[tuple[str, set[str]]] = []
+    for pr in filtered_open_prs:
+        head_ref = str(pr.get("headRefName", ""))
+        if not head_ref.startswith(FIX_BRANCH_PREFIX):
+            continue
+        pr_files: set[str] = set()
+        for entry in pr.get("files") or []:
+            if isinstance(entry, dict) and entry.get("path"):
+                pr_files.add(str(entry["path"]))
+            elif isinstance(entry, str) and entry:
+                pr_files.add(entry)
+        open_fix_prs.append((str(pr.get("url", "")), pr_files))
+
+    eligible: list[tuple[tuple[int, int, str], dict[str, Any]]] = []
+    skipped_ineligible: list[dict[str, Any]] = []
+    skipped_open_pr: list[dict[str, Any]] = []
+
+    categories = authority_rules.get("categories", {})
+
+    for finding in sorted(finding_list, key=lambda item: str(item.get("finding_id", ""))):
+        if finding.get("status") != "active":
+            continue
+        finding_id = str(finding.get("finding_id", ""))
+        try:
+            ensure_no_private_reference(finding)
+        except AuditError:
+            skipped_ineligible.append({"finding_id": finding_id, "reason": "private_reference"})
+            continue
+
+        if finding.get("confidence") != "high":
+            skipped_ineligible.append({"finding_id": finding_id, "reason": "confidence_not_high"})
+            continue
+        if finding.get("verdict") not in AUTO_FIX_VERDICTS:
+            skipped_ineligible.append({"finding_id": finding_id, "reason": "verdict_not_fixable"})
+            continue
+        if is_human_review_finding(finding):
+            skipped_ineligible.append({"finding_id": finding_id, "reason": "human_review_category"})
+            continue
+
+        category = str(finding.get("category") or finding.get("topic") or "")
+        category_rule = categories.get(category, {})
+        if category_rule.get("automated_resolution") is False:
+            skipped_ineligible.append({"finding_id": finding_id, "reason": "automated_resolution_disabled"})
+            continue
+
+        claims = finding.get("claims") or []
+        if len(claims) < 2:
+            skipped_ineligible.append({"finding_id": finding_id, "reason": "no_clear_public_authority"})
+            continue
+
+        ranked_claims = [
+            (authority_rank({**claim, "category": category}, authority_rules)[0], claim)
+            for claim in claims
+        ]
+        best_rank = min(rank for rank, _ in ranked_claims)
+        authoritative_claims = [claim for rank, claim in ranked_claims if rank == best_rank]
+        non_authoritative_claims = [claim for rank, claim in ranked_claims if rank > best_rank]
+        raw_canonical_source = finding.get("canonical_source")
+        matching_authoritative_claims = [
+            claim for claim in authoritative_claims
+            if claim.get("source_class") in AUTO_FIX_AUTHORITY_CLASSES
+            and source_visibility(claim.get("source", {})) == "public"
+            and canonical_source_matches_claim(raw_canonical_source, claim)
+        ]
+
+        has_public_authority = (
+            bool(non_authoritative_claims)
+            and bool(matching_authoritative_claims)
+            and not (len(authoritative_claims) > 1 and category_rule.get("authority_tie") == "human-review")
+        )
+        if not has_public_authority:
+            skipped_ineligible.append({"finding_id": finding_id, "reason": "no_clear_public_authority"})
+            continue
+
+        target_files = sorted({
+            str(claim.get("source", {}).get("path", ""))
+            for claim in non_authoritative_claims
+            if claim.get("source", {}).get("repository") == "warpdotdev/docs"
+            and str(claim.get("source", {}).get("path", "")).startswith("src/content/docs/")
+        })
+        if not target_files:
+            skipped_ineligible.append({"finding_id": finding_id, "reason": "no_editable_docs_target"})
+            continue
+
+        matching_body_pr = next(
+            (
+                str(pr.get("url", ""))
+                for pr in filtered_open_prs
+                if finding_id and finding_id in str(pr.get("body") or "")
+            ),
+            None,
+        )
+        if matching_body_pr is not None:
+            skipped_open_pr.append({
+                "finding_id": finding_id,
+                "title": finding.get("title", ""),
+                "reason": "finding_id_in_open_pr",
+                "pr_url": matching_body_pr,
+            })
+            continue
+
+        target_file_set = set(target_files)
+        overlapping_fix_pr = next(
+            (
+                (pr_url, sorted(target_file_set & pr_files))
+                for pr_url, pr_files in open_fix_prs
+                if target_file_set & pr_files
+            ),
+            None,
+        )
+        if overlapping_fix_pr is not None:
+            pr_url, overlapping_files = overlapping_fix_pr
+            skipped_open_pr.append({
+                "finding_id": finding_id,
+                "title": finding.get("title", ""),
+                "reason": "target_file_in_open_fix_pr",
+                "pr_url": pr_url,
+                "overlapping_files": overlapping_files,
+            })
+            continue
+
+        lifecycle = str(finding.get("lifecycle", "existing"))
+        effective_lifecycle = "reopened" if (finding.get("reopened") and lifecycle == "changed") else lifecycle
+        sort_key = (
+            {"high": 0, "medium": 1, "low": 2}.get(str(finding.get("severity", "")), 3),
+            {"new": 0, "reopened": 1, "changed": 2, "existing": 3}.get(effective_lifecycle, 4),
+            finding_id,
+        )
+        plan_entry = {
+            "finding_id": finding_id,
+            "title": finding.get("title", ""),
+            "category": category,
+            "severity": finding.get("severity", ""),
+            "confidence": finding.get("confidence", ""),
+            "lifecycle": effective_lifecycle,
+            "verdict": finding.get("verdict", ""),
+            "canonical_source": (
+                raw_canonical_source.strip()
+                if isinstance(raw_canonical_source, str)
+                else copy.deepcopy(raw_canonical_source)
+            ),
+            "authority_reason": finding.get("authority_reason", ""),
+            "suggested_resolution": finding.get("suggested_resolution", ""),
+            "target_files": target_files,
+            "authoritative_source_classes": sorted({
+                str(claim.get("source_class", ""))
+                for claim in matching_authoritative_claims
+            }),
+        }
+        eligible.append((sort_key, plan_entry))
+
+    selected_findings: list[dict[str, Any]] = []
+    selected_files: set[str] = set()
+    deferred_by_cap: list[dict[str, Any]] = []
+    for _, entry in sorted(eligible, key=lambda item: item[0]):
+        entry_files = set(entry["target_files"])
+        if len(selected_findings) < max_findings and len(selected_files | entry_files) <= max_files:
+            selected_findings.append(entry)
+            selected_files |= entry_files
+        else:
+            deferred_by_cap.append(entry)
+
+    base_branch = f"{FIX_BRANCH_PREFIX}{business_date}"
+    branch_name = base_branch
+    suffix = 2
+    while branch_name in normalized_branches:
+        branch_name = f"{base_branch}-{suffix}"
+        suffix += 1
+
+    plan = {
+        "schema_version": SCHEMA_VERSION,
+        "business_date": business_date,
+        "branch_name": branch_name,
+        "max_findings": max_findings,
+        "max_files": max_files,
+        "selected_findings": selected_findings,
+        "target_files": sorted(selected_files),
+        "skipped_open_pr": skipped_open_pr,
+        "skipped_ineligible": skipped_ineligible,
+        "deferred_by_cap": deferred_by_cap,
+    }
+    ensure_no_private_reference(plan)
+    return plan
+
+
+def plan_fixes_command(args: argparse.Namespace) -> int:
+    findings_doc = load_json(Path(args.state_dir) / "findings.json")
+    authority_rules = load_json(Path(args.authority_rules))
+    open_prs = load_json(Path(args.open_prs)) if args.open_prs else []
+    existing_branches = load_json(Path(args.existing_branches)) if args.existing_branches else []
+    business_date = (
+        args.business_date
+        or dt.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+    )
+    plan = plan_auto_fixes(
+        findings=findings_doc.get("findings", {}),
+        authority_rules=authority_rules,
+        open_prs=open_prs,
+        business_date=business_date,
+        existing_branches=existing_branches,
+        max_findings=args.max_findings,
+        max_files=args.max_files,
+    )
+    write_json(Path(args.output), plan)
+    print(canonical_json(plan))
+    return 0
+
+
+def finding_message(
+    finding: dict[str, Any],
+    fixed_finding_ids: set[str] | None = None,
+) -> str:
     lifecycle = finding.get("lifecycle", "changed")
     if finding.get("reopened") and lifecycle == "changed":
         lifecycle = "reopened"
@@ -2361,14 +3371,9 @@ def finding_message(finding: dict[str, Any]) -> str:
         line += "\n  Pages: " + " · ".join(public_pages[:3])
     if lifecycle == "resolved":
         action = "Resolved in this comparison; no documentation edit requested."
-    elif finding.get("requires_human_review") or any(
-        term in re.split(r"[\s_-]+", finding.get(key, "").lower())
-        for key in ("category", "topic")
-        for term in (
-            "security", "privacy", "billing", "retention", "training",
-            "telemetry", "permission", "permissions", "redaction", "data",
-        )
-    ):
+    elif fixed_finding_ids and finding.get("finding_id") in fixed_finding_ids:
+        action = "Draft fix opened in the linked PR."
+    elif is_human_review_finding(finding):
         action = "Human policy review required before editing these claims."
     else:
         action = finding.get("suggested_resolution") or "Review the conflicting claims before editing."
@@ -2379,11 +3384,41 @@ def render_notification(
     artifact: dict[str, Any],
     run_url: str | None = None,
     state_pr_url: str | None = None,
+    fix_pr_url: str | None = None,
+    fix_summary: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     ensure_no_private_reference(artifact)
+    if fix_summary is not None:
+        ensure_no_private_reference(fix_summary)
     coverage = artifact.get("coverage")
     if coverage not in {"complete", "partial", "blocked"}:
         raise AuditError("Notification requires complete, partial, or blocked coverage")
+    fix_status = "none"
+    fixed_finding_ids: set[str] = set()
+    fixed_titles: list[str] = []
+    skipped_open_pr_count = 0
+    deferred_by_cap_count = 0
+    failed_validation_count = 0
+    fix_error: str | None = None
+    if fix_summary is not None:
+        fix_status = str(fix_summary.get("status", "none"))
+        if fix_status not in {"opened", "none", "failed"}:
+            raise AuditError("fix_summary status must be opened, none, or failed")
+        if not fix_pr_url and fix_summary.get("pr_url"):
+            fix_pr_url = str(fix_summary["pr_url"])
+        fixed_finding_ids = {str(item) for item in (fix_summary.get("fixed_finding_ids") or [])}
+        fixed_titles = [str(item) for item in (fix_summary.get("fixed_titles") or [])]
+        skipped_open_pr_count = int(fix_summary.get("skipped_open_pr_count") or 0)
+        deferred_by_cap_count = int(fix_summary.get("deferred_by_cap_count") or 0)
+        failed_validation_count = int(fix_summary.get("failed_validation_count") or 0)
+        if fix_summary.get("error"):
+            fix_error = str(fix_summary["error"])
+    elif fix_pr_url:
+        fix_status = "opened"
+    if fix_pr_url:
+        slack_link(fix_pr_url, "Draft fix PR")
+    fix_failed = fix_status == "failed" or (fix_status != "opened" and failed_validation_count > 0)
+
     changes = artifact.get("lifecycle_changes", [])
     actionable = [
         finding for finding in changes
@@ -2402,7 +3437,7 @@ def render_notification(
         actionable = []
     elif coverage == "partial":
         actionable = [item for item in actionable if item.get("lifecycle") != "resolved"]
-    should_post = blocked or bool(actionable)
+    should_post = blocked or bool(actionable) or fix_status == "opened" or fix_failed
     summary = artifact.get("summary", {})
     context = artifact.get("report_context", {})
     titles = sorted(
@@ -2419,7 +3454,7 @@ def render_notification(
     }[coverage]
     lines = [
         f"*Docs consistency audit — {outcome}*",
-        "Checks public documentation for conflicting or stale claims. It does not edit docs.",
+        "Checks public documentation for conflicting or stale claims and opens draft fix PRs for eligible authority-backed findings.",
         "",
     ]
     pages, total = context.get("pages_extracted"), context.get("total_pages")
@@ -2471,16 +3506,101 @@ def render_notification(
                 f"{context.get('carried_forward', 'an unknown number of')} active findings "
                 "were carried forward without rechecking."
             )
-        lines.extend(finding_message(item) for item in titles)
+        lines.extend(finding_message(item, fixed_finding_ids) for item in titles)
         if len(actionable) > len(titles):
             count = len(actionable) - len(titles)
             remainder = "change is" if count == 1 else "changes are"
             lines.append(f"{count} more {remainder} in the audit history.")
-        lines.append(
-            "*Next action:* Review the changes above."
-            if any(item.get("lifecycle") != "resolved" for item in actionable)
-            else "*Next action:* No edits requested for these resolved findings."
+        if fix_status == "opened" and fix_pr_url:
+            fixed_count = len(fixed_finding_ids) or len(fixed_titles)
+            count_label = f"{fixed_count} {'finding' if fixed_count == 1 else 'findings'}" if fixed_count else "eligible findings"
+            fix_line = f"*Draft fix PR:* {slack_link(fix_pr_url, 'Draft fix PR')} ({count_label})."
+            notes = []
+            if skipped_open_pr_count:
+                notes.append(f"{skipped_open_pr_count} skipped (covered by open PR)")
+            if deferred_by_cap_count:
+                notes.append(f"{deferred_by_cap_count} deferred by per-run cap")
+            if failed_validation_count:
+                notes.append(f"{failed_validation_count} dropped after validation failure")
+            if notes:
+                fix_line += " " + "; ".join(notes) + "."
+            lines.append(fix_line)
+            for title in fixed_titles[:3]:
+                lines.append(f"• {slack_text(title, 160)}")
+        elif fix_failed:
+            if failed_validation_count > 0 and fix_error:
+                fix_word = "fix" if failed_validation_count == 1 else "fixes"
+                lines.append(
+                    f"*Auto-fix:* Draft fix PR creation failed ({slack_text(fix_error, 160)}; "
+                    f"{failed_validation_count} {fix_word} failed validation); saved audit state was preserved."
+                )
+            elif failed_validation_count > 0:
+                fix_word = "fix" if failed_validation_count == 1 else "fixes"
+                lines.append(
+                    f"*Auto-fix:* {failed_validation_count} selected {fix_word} failed validation; "
+                    "no draft fix PR was opened and saved audit state was preserved."
+                )
+            else:
+                error_suffix = f" ({slack_text(fix_error, 160)})" if fix_error else ""
+                lines.append(
+                    f"*Auto-fix:* Draft fix PR creation failed{error_suffix}; saved audit state was preserved."
+                )
+        active_human_review = sorted(
+            [
+                item for item in (artifact.get("active_findings") or [])
+                if item.get("status", "active") == "active"
+                and is_human_review_finding(item)
+                and item.get("finding_id") not in fixed_finding_ids
+            ],
+            key=lambda item: (
+                {"high": 0, "medium": 1, "low": 2}.get(str(item.get("severity", "")), 3),
+                str(item.get("title", "")),
+                str(item.get("finding_id", "")),
+            ),
         )
+        if active_human_review and (fix_status == "opened" or fix_failed):
+            hr_count = len(active_human_review)
+            hr_word = "finding" if hr_count == 1 else "findings"
+            carried_count = sum(
+                1 for item in active_human_review
+                if item.get("carried_forward_due_to_incomplete_run")
+            )
+            if carried_count == hr_count:
+                lines.append(
+                    f"*Remaining human-review findings:* {hr_count} active {hr_word} "
+                    "in saved history (carried forward; not rechecked in this run)."
+                )
+            elif carried_count > 0:
+                lines.append(
+                    f"*Remaining human-review findings:* {hr_count} active {hr_word} "
+                    f"({carried_count} carried forward in saved history; not rechecked in this run)."
+                )
+            else:
+                lines.append(
+                    f"*Remaining human-review findings:* {hr_count} active {hr_word} requiring manual policy review."
+                )
+            for item in active_human_review[:3]:
+                cat = slack_text(str(item.get("category") or item.get("topic") or "policy"))
+                sev = slack_text(str(item.get("severity", "unknown")))
+                title = slack_text(str(item.get("title", "Untitled finding")), 140)
+                carried_tag = (
+                    " · saved history, not rechecked"
+                    if item.get("carried_forward_due_to_incomplete_run")
+                    else ""
+                )
+                lines.append(f"• {sev} severity · {cat}{carried_tag}: {title}")
+            if hr_count > 3:
+                extra = hr_count - 3
+                extra_word = "finding is" if extra == 1 else "findings are"
+                lines.append(f"{extra} more human-review {extra_word} in saved history.")
+        if any(item.get("lifecycle") != "resolved" for item in actionable):
+            lines.append("*Next action:* Review the changes above.")
+        elif fix_status == "opened" and fix_pr_url:
+            lines.append("*Next action:* Review the draft fix PR above.")
+        elif fix_failed:
+            lines.append("*Next action:* Inspect the run details for the auto-fix failure; saved audit state was preserved.")
+        else:
+            lines.append("*Next action:* No edits requested for these resolved findings.")
     if (
         coverage != "complete"
         and context.get("prior_state_available")
@@ -2489,6 +3609,8 @@ def render_notification(
     ):
         lines.append("Saved history records no completed full audit.")
     links = []
+    if fix_status == "opened" and fix_pr_url:
+        links.append(slack_link(fix_pr_url, "Draft fix PR"))
     if run_url:
         links.append(slack_link(run_url, "Run details"))
     if state_pr_url:
@@ -2496,7 +3618,7 @@ def render_notification(
     if links:
         lines.extend(["", " · ".join(links)])
     if state_pr_url:
-        lines.append("The linked PR stores audit state; it contains no documentation fixes.")
+        lines.append("Saved findings and audit history stores audit state; it contains no documentation fixes.")
     return {
         "should_post": should_post,
         "reason": (
@@ -2504,6 +3626,10 @@ def render_notification(
             if blocked
             else "actionable lifecycle changes"
             if actionable
+            else "draft fix PR opened"
+            if fix_status == "opened"
+            else "auto-fix failed"
+            if fix_failed
             else "no actionable lifecycle changes"
         ),
         "message": "\n".join(lines) if should_post else None,
@@ -2512,11 +3638,274 @@ def render_notification(
 
 
 def notification_command(args: argparse.Namespace) -> int:
+    fix_summary = load_json(Path(args.fix_summary)) if getattr(args, "fix_summary", None) else None
     result = render_notification(
-        load_json(Path(args.artifact)), args.run_url, args.state_pr_url,
+        load_json(Path(args.artifact)),
+        args.run_url,
+        args.state_pr_url,
+        fix_pr_url=getattr(args, "fix_pr_url", None),
+        fix_summary=fix_summary,
     )
     write_json(Path(args.output), result)
     print(canonical_json(result))
+    return 0
+
+
+def sync_read_only_repo(repo_path: Path) -> dict[str, Any]:
+    """Fetch origin and fast-forward or detach-checkout a clean read-only authority repo."""
+    if not (repo_path / ".git").exists():
+        raise AuditError(f"Authority repository is missing git metadata: {repo_path.name}")
+    dirty = subprocess.run(
+        ["git", "-C", str(repo_path), "status", "--porcelain"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if dirty.returncode != 0:
+        raise AuditError(f"Cannot inspect authority repository status: {repo_path.name}")
+    if dirty.stdout.strip():
+        raise AuditError(f"Authority repository has uncommitted changes and cannot be synced: {repo_path.name}")
+    fetch = subprocess.run(
+        ["git", "-C", str(repo_path), "fetch", "origin"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if fetch.returncode != 0:
+        raise AuditError(f"Failed to fetch origin for {repo_path.name}: {fetch.stderr.strip()}")
+    sym = subprocess.run(
+        ["git", "-C", str(repo_path), "symbolic-ref", "--short", "refs/remotes/origin/HEAD"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if sym.returncode == 0 and sym.stdout.strip().startswith("origin/"):
+        default_branch = sym.stdout.strip().removeprefix("origin/")
+    else:
+        default_branch = "main"
+        for candidate in ("main", "master"):
+            probe = subprocess.run(
+                ["git", "-C", str(repo_path), "rev-parse", "--verify", f"origin/{candidate}"],
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+            if probe.returncode == 0:
+                default_branch = candidate
+                break
+    current_branch = subprocess.run(
+        ["git", "-C", str(repo_path), "symbolic-ref", "--short", "HEAD"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if current_branch.returncode == 0 and current_branch.stdout.strip() == default_branch:
+        update = subprocess.run(
+            ["git", "-C", str(repo_path), "merge", "--ff-only", f"origin/{default_branch}"],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    else:
+        update = subprocess.run(
+            ["git", "-C", str(repo_path), "checkout", "--detach", f"origin/{default_branch}"],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    if update.returncode != 0:
+        raise AuditError(
+            f"Failed to fast-forward {repo_path.name} to origin/{default_branch}: {update.stderr.strip()}"
+        )
+    commit = git_value(repo_path, "rev-parse", "HEAD")
+    remote_commit = git_value(repo_path, "rev-parse", f"origin/{default_branch}")
+    if commit != remote_commit:
+        raise AuditError(
+            f"Authority repository {repo_path.name} does not match origin/{default_branch}"
+        )
+    return {
+        "synced": True,
+        "default_branch": default_branch,
+        "commit": commit,
+    }
+
+
+def parse_repository_roots(values: Iterable[str]) -> dict[str, Path]:
+    roots: dict[str, Path] = {}
+    for value in values:
+        name, separator, path = value.partition("=")
+        if not separator:
+            raise AuditError("--repository-root values must use NAME=PATH")
+        roots[name] = Path(path).resolve()
+    return roots
+
+
+def extract_batch_command(args: argparse.Namespace) -> int:
+    docs_repo = Path(args.docs_repo).resolve()
+    inventory = load_json(Path(args.inventory))
+    selected_pages = inventory.get("extraction_plan", {}).get("selected_pages", [])
+    existing_processed: set[str] = set()
+    if args.claims and Path(args.claims).exists():
+        existing_doc = load_json(Path(args.claims))
+        if isinstance(existing_doc, dict):
+            existing_processed = set(existing_doc.get("processed_pages", []))
+    remaining = [page for page in selected_pages if page not in existing_processed]
+    pages_meta = inventory.get("pages", {})
+    zero_candidate_pages = [
+        page for page in remaining
+        if not pages_meta.get(page, {}).get("candidate_sections")
+    ]
+    extractable = [
+        page for page in remaining
+        if pages_meta.get(page, {}).get("candidate_sections")
+    ]
+    batch_pages: list[dict[str, Any]] = []
+    batch_characters = 0
+    for page in extractable:
+        meta = pages_meta[page]
+        page_chars = sum(
+            section.get("character_count", 0)
+            for section in meta.get("candidate_sections", [])
+        )
+        page_limit_hit = args.batch_pages and len(batch_pages) >= args.batch_pages
+        char_limit_hit = (
+            args.batch_characters
+            and batch_pages
+            and batch_characters + page_chars > args.batch_characters
+        )
+        if page_limit_hit or char_limit_hit:
+            break
+        file_path = docs_repo / page
+        if not file_path.exists():
+            raise AuditError(f"Selected page is missing from docs checkout: {page}")
+        lines = file_path.read_text().splitlines()
+        sections = []
+        for section in meta.get("candidate_sections", []):
+            start = max(1, int(section["line_start"]))
+            end = min(len(lines), int(section["line_end"]))
+            sections.append({
+                "heading": section["heading"],
+                "anchor": section["anchor"],
+                "line_start": start,
+                "line_end": end,
+                "numbered_lines": [
+                    f"{line_no}|{lines[line_no - 1]}"
+                    for line_no in range(start, end + 1)
+                ],
+            })
+        batch_pages.append({
+            "path": page,
+            "route": meta["route"],
+            "title": meta["title"],
+            "role": meta["role"],
+            "source_sha256": meta["source_sha256"],
+            "character_count": meta["character_count"],
+            "candidate_sections": sections,
+        })
+        batch_characters += page_chars
+    packet = {
+        "schema_version": SCHEMA_VERSION,
+        "selected_total": len(selected_pages),
+        "processed_count": len(existing_processed & set(selected_pages)),
+        "remaining_extractable_count": len(extractable),
+        "zero_candidate_pages": zero_candidate_pages,
+        "batch_pages": batch_pages,
+        "batch_characters": batch_characters,
+    }
+    write_json(Path(args.output), packet)
+    print(canonical_json({
+        "batch_pages": len(batch_pages),
+        "batch_characters": batch_characters,
+        "zero_candidate_pages": len(zero_candidate_pages),
+        "remaining_after_batch": len(extractable) - len(batch_pages),
+    }))
+    return 0
+
+
+def merge_claims_command(args: argparse.Namespace) -> int:
+    if not args.batch and not args.include_zero_candidate_pages:
+        raise AuditError("Provide --batch or --include-zero-candidate-pages")
+    roots = parse_repository_roots(args.repository_root)
+    docs_root = roots.get("warpdotdev/docs")
+    redirect_path = (
+        Path(args.redirects)
+        if args.redirects
+        else docs_root / "vercel.json"
+        if docs_root
+        else None
+    )
+    redirects = load_verified_redirects(redirect_path)
+    incoming_claims: list[dict[str, Any]] = []
+    incoming_processed: set[str] = set()
+    incoming_adjudications: list[dict[str, Any]] = []
+    if args.batch:
+        batch_doc = load_json(Path(args.batch))
+        validated = validate_extraction_document(batch_doc, roots, redirects)
+        incoming_claims = validated["claims"]
+        incoming_processed = set(validated["processed_pages"]) | {
+            item["source"]["path"] for item in incoming_claims
+        }
+        incoming_adjudications = validated["adjudicated_findings"]
+    inventory = load_json(Path(args.inventory)) if args.inventory else {}
+    if args.include_zero_candidate_pages:
+        if not inventory:
+            raise AuditError("--include-zero-candidate-pages requires --inventory")
+        pages_meta = inventory.get("pages", {})
+        for page in inventory.get("extraction_plan", {}).get("selected_pages", []):
+            if not pages_meta.get(page, {}).get("candidate_sections"):
+                incoming_processed.add(page)
+    base_doc = (
+        load_json(Path(args.base))
+        if args.base and Path(args.base).exists()
+        else {"claims": [], "processed_pages": [], "adjudicated_findings": []}
+    )
+    if not isinstance(base_doc, dict):
+        raise AuditError("Base claims file must be a JSON object")
+    kept_claims = [
+        item for item in base_doc.get("claims", [])
+        if item.get("source", {}).get("path") not in incoming_processed
+    ]
+    merged_claims = kept_claims + incoming_claims
+    merged_processed = sorted(set(base_doc.get("processed_pages", [])) | incoming_processed)
+    adjudications_by_id: dict[str, dict[str, Any]] = {}
+    for item in base_doc.get("adjudicated_findings", []):
+        candidate_id = item.get("candidate_id")
+        if candidate_id:
+            adjudications_by_id[candidate_id] = item
+    for item in incoming_adjudications:
+        candidate_id = item.get("candidate_id")
+        if candidate_id:
+            adjudications_by_id[candidate_id] = item
+    merged = {
+        "schema_version": SCHEMA_VERSION,
+        "claims": merged_claims,
+        "processed_pages": merged_processed,
+        "adjudicated_findings": [
+            adjudications_by_id[key] for key in sorted(adjudications_by_id)
+        ],
+    }
+    output_path = Path(args.output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp_name = tempfile.mkstemp(prefix=".claims-merge-", dir=output_path.parent)
+    os.close(fd)
+    temp_path = Path(temp_name)
+    try:
+        write_json(temp_path, merged)
+        os.replace(temp_path, output_path)
+    except Exception:
+        if temp_path.exists():
+            temp_path.unlink()
+        raise
+    summary: dict[str, Any] = {
+        "merged_pages": len(incoming_processed),
+        "merged_claims": len(incoming_claims),
+        "total_processed_pages": len(merged_processed),
+        "total_claims": len(merged_claims),
+    }
+    if inventory:
+        selected = set(inventory.get("extraction_plan", {}).get("selected_pages", []))
+        summary["remaining_selected_pages"] = len(selected - set(merged_processed))
+    print(canonical_json(summary))
     return 0
 
 
@@ -2526,7 +3915,17 @@ def preflight_command(args: argparse.Namespace) -> int:
         "warp": Path(args.warp_repo).resolve(),
         "warp_server": Path(args.warp_server).resolve(),
     }
-    result = {"repositories": {name: repo_ref(path) for name, path in repos.items()}}
+    synced_authorities: dict[str, Any] = {}
+    if getattr(args, "sync_sources", False):
+        repositories = {name: sync_repo_to_default(path) for name, path in repos.items()}
+    else:
+        if getattr(args, "sync_authorities", False):
+            for name in ("warp", "warp_server"):
+                synced_authorities[name] = sync_read_only_repo(repos[name])
+        repositories = {name: repo_ref(path) for name, path in repos.items()}
+    result: dict[str, Any] = {"repositories": repositories}
+    if synced_authorities:
+        result["synced_authorities"] = synced_authorities
     if args.fetch_state_branch:
         remote_ref = f"refs/remotes/origin/{STATE_BRANCH}"
         check = subprocess.run(
@@ -2562,7 +3961,13 @@ def build_parser() -> argparse.ArgumentParser:
     preflight.add_argument("--docs-repo", default="/workspace/docs")
     preflight.add_argument("--warp-repo", default="/workspace/warp")
     preflight.add_argument("--warp-server", default="/workspace/warp-server")
+    preflight.add_argument(
+        "--sync-sources",
+        action="store_true",
+        help="Fetch and fast-forward clean default-branch source checkouts to origin/<default>",
+    )
     preflight.add_argument("--fetch-state-branch", action="store_true")
+    preflight.add_argument("--sync-authorities", action="store_true")
     preflight.add_argument("--output", required=True)
     preflight.set_defaults(func=preflight_command)
 
@@ -2584,8 +3989,24 @@ def build_parser() -> argparse.ArgumentParser:
     notification.add_argument("--artifact", required=True)
     notification.add_argument("--run-url")
     notification.add_argument("--state-pr-url")
+    notification.add_argument("--fix-pr-url")
+    notification.add_argument("--fix-summary")
     notification.add_argument("--output", required=True)
     notification.set_defaults(func=notification_command)
+
+    plan_fixes = subparsers.add_parser(
+        "plan-fixes",
+        help="Select eligible high-confidence authority-backed findings for a batched draft fix PR",
+    )
+    plan_fixes.add_argument("--state-dir", default=str(STATE_PATH))
+    plan_fixes.add_argument("--authority-rules", default=str(DEFAULT_AUTHORITY_RULES))
+    plan_fixes.add_argument("--open-prs")
+    plan_fixes.add_argument("--business-date")
+    plan_fixes.add_argument("--existing-branches")
+    plan_fixes.add_argument("--max-findings", type=int, default=10)
+    plan_fixes.add_argument("--max-files", type=int, default=10)
+    plan_fixes.add_argument("--output", required=True)
+    plan_fixes.set_defaults(func=plan_fixes_command)
     blocked_report = subparsers.add_parser(
         "blocked-report",
         help="Create a public-safe failure artifact without modifying prior audit state",
@@ -2627,6 +4048,35 @@ def build_parser() -> argparse.ArgumentParser:
     prior_finding.add_argument("--state-dir", required=True)
     prior_finding.set_defaults(func=prior_finding_command)
 
+    extract_batch = subparsers.add_parser(
+        "extract-batch",
+        help="Package the next bounded batch of unprocessed selected pages with numbered lines",
+    )
+    extract_batch.add_argument("--inventory", required=True)
+    extract_batch.add_argument("--docs-repo", default="/workspace/docs")
+    extract_batch.add_argument("--claims", help="Cumulative claims file to skip already-processed pages")
+    extract_batch.add_argument("--batch-pages", type=int, default=15)
+    extract_batch.add_argument("--batch-characters", type=int, default=120000)
+    extract_batch.add_argument("--output", required=True)
+    extract_batch.set_defaults(func=extract_batch_command)
+
+    merge_claims = subparsers.add_parser(
+        "merge-claims",
+        help="Validate a batch of extracted claims and merge into the cumulative claims file",
+    )
+    merge_claims.add_argument("--base", help="Existing cumulative claims JSON file")
+    merge_claims.add_argument("--batch", help="Batch extraction JSON file to validate and merge")
+    merge_claims.add_argument("--inventory", help="Inventory JSON for progress and zero-candidate pages")
+    merge_claims.add_argument(
+        "--include-zero-candidate-pages",
+        action="store_true",
+        help="Mark selected pages with zero factual candidate sections as processed",
+    )
+    merge_claims.add_argument("--repository-root", action="append", default=[], metavar="NAME=PATH")
+    merge_claims.add_argument("--redirects")
+    merge_claims.add_argument("--output", required=True)
+    merge_claims.set_defaults(func=merge_claims_command)
+
     run = subparsers.add_parser("run", help="Compare validated claims and update generated state")
     run.add_argument("--claims", required=True)
     run.add_argument("--inventory")
@@ -2647,6 +4097,11 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--model-calls", default=0)
     run.add_argument("--pages", default=0)
     run.add_argument("--characters", default=0)
+    run.add_argument(
+        "--defer-unprocessed",
+        action="store_true",
+        help="Move unprocessed selected pages into backlog_pages and force partial coverage",
+    )
     run.add_argument("--no-state-write", action="store_true")
     run.set_defaults(func=run_pipeline)
 

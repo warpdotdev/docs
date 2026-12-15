@@ -6,7 +6,11 @@ description: >-
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-Get up and running with Warp in about 10 minutes. Install the app, run your first commands using Blocks and the modern text editor, and start an agent conversation to write code, debug issues, or explore your codebase, all from natural language prompts inside the terminal.
+Install the app, run your first commands using Blocks and the modern text editor, and start an agent conversation to write code, debug issues, or explore your codebase, all from natural language prompts inside the terminal.
+
+## How Warp compares to other terminals and editors
+
+Warp is a terminal with built-in agents. You don't need to replace your IDE to use Warp. You can keep your editor and use Warp for commands and agent conversations, or move fully to Warp as the [Cursor migration guide](/getting-started/migrate-to-warp/migrate-to-warp-from-cursor/) describes. To compare terminal features before switching, see [Ghostty vs. Warp](https://www.warp.dev/compare-terminal-tools/ghostty-vs-warp) and [iTerm2 vs. Warp](https://www.warp.dev/compare-terminal-tools/iterm2-vs-warp).
 
 ---
 
@@ -101,7 +105,7 @@ Explain the architecture of this project
 The Warp Agent reads your codebase, understands its structure, and responds with a context-aware explanation. From here you can ask follow-up questions, have the Warp Agent write or refactor code, debug errors, or run commands on your behalf — all within the same conversation.
 
 :::note
-You don't always need to switch modes manually. If you type a natural-language prompt in terminal mode, Warp auto-detects it and offers to send it to an agent.
+You can also enable natural-language auto-detection in **Settings** > **Agents** > **Warp Agent** > **Input** so Warp detects prompts typed in terminal mode without switching modes manually.
 :::
 
 Warp also works with third-party CLI agents like Claude Code and Codex. Learn more about [third-party CLI agents](/agents/cli-agents/overview/).
@@ -110,11 +114,10 @@ To learn more about switching between modes, see [Terminal and Agent modes](/age
 
 ---
 
-## What to explore next
+## Next steps
 
-Now that you have the basics, check out the features that make Warp a full development environment:
+You've run commands and started an agent conversation in Warp.
 
-* **[Customizing Warp](/getting-started/quickstart/customizing-warp/)** — Pick a theme, configure your prompt, choose your AI model, and import keybindings from another terminal.
-* **[Codebase Context](/agents/capabilities/codebase-context/)** — Index your Git repositories so agents understand your code and give context-aware answers across large, multi-repo systems.
-* **[Cloud agents](/platform/)** — Run agents in the background for PR review, issue triage, dependency updates, and other tasks that don't need your immediate attention.
-* **[Keyboard shortcuts](/getting-started/keyboard-shortcuts/)** — The full shortcut reference for power users.
+* [Customizing Warp](/getting-started/quickstart/customizing-warp/) - Pick a theme and configure your prompt
+* [Codebase Context](/agents/capabilities/codebase-context/) - Index your Git repositories for agent conversations
+* [Terminal and Agent modes](/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/) - Choose between shell commands and agent conversations

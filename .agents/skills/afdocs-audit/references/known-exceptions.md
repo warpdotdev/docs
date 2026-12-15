@@ -33,7 +33,7 @@ This file lists checks from the afdocs-audit skill that may flag as warnings or 
 ## llms-txt-links-markdown
 
 **Expected status**: fail
-**Reason**: False positive. The llms.txt file links to `openapi.yaml` and `openapi.json` (the Oz Agent API OpenAPI spec) in its Optional section. The `afdocs` checker classifies YAML/JSON files as "non-markdown" (the same bucket as HTML pages) and looks for `.md` variants that don't exist and shouldn't. Machine-readable spec files have no markdown equivalent by design.
+**Reason**: False positive. The llms.txt file links to `openapi.yaml` and `openapi.json` (the Warp Platform API OpenAPI spec) in its Optional section. The `afdocs` checker classifies YAML/JSON files as "non-markdown" (the same bucket as HTML pages) and looks for `.md` variants that don't exist and shouldn't. Machine-readable spec files have no markdown equivalent by design.
 **Affected links** (2 of 14 in llms.txt):
 - `https://docs.warp.dev/openapi.yaml`
 - `https://docs.warp.dev/openapi.json`
