@@ -229,7 +229,7 @@
         "do-you-support-local-or-private-llms-for-compliance-or-air-gapped-environments": "/enterprise/enterprise-features/bring-your-own-llm/",
         "will-cloud-agents-support-agent-to-agent-protocols-a2a": "/platform/orchestration/",
         "will-cloud-storage-for-agent-definitions-runs-and-conversations-be-secure-and-encrypted": "/enterprise/security-and-compliance/security-overview/",
-        "are-cloud-agents-included-in-the-build-plan-or-is-it-a-separate-add-on": "/platform/team-access-billing-and-identity/#usage-requirements",
+        "are-cloud-agents-included-in-the-build-plan-or-is-it-a-separate-add-on": "/platform/access-and-identity/#usage-requirements",
         "how-do-cloud-agents-handle-api-keys-and-secrets-for-agents": "/platform/secrets/",
         "how-do-agents-handle-branching-merge-conflicts-and-multi-agent-coordination-with-cloud-agents": "/platform/orchestration/#repository-isolation-and-review",
         "why-focus-on-orchestration-primitives-instead-of-immediately-adopting-new-agent-standards": "/platform/orchestration/#common-patterns",
