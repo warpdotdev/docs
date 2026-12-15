@@ -46,6 +46,9 @@ McpOauth -> src/content/docs/agents/capabilities/mcp.mdx
 # Factory MCP (the hosted MCP endpoint agents use to work with a factory) is
 # GA and documented on the Factory MCP page and related factories/* pages.
 FactoryMcp -> src/content/docs/factories/factory-mcp.mdx
+# Deferred factory repositories (repositories[].deferred + requiredRepos/required_repos)
+# are GA and documented in the factory-as-code reference.
+FactoryDeferredRepositories -> src/content/docs/factories/factory-as-code.mdx
 ImageAsContext -> src/content/docs/agents/local-agents/agent-context/images-as-context.mdx
 SelectionAsContext -> src/content/docs/agents/local-agents/agent-context/selection-as-context.mdx
 DiffSetAsContext -> src/content/docs/agents/local-agents/agent-context/selection-as-context.mdx
