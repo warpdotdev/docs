@@ -70,7 +70,7 @@ Then check the causes specific to where the work came from:
 | [Jira](/factories/integrations/jira/#troubleshooting) | The Warp app isn't connected to your workspace, the person starting the session needs a linked account, or project and keyword filters don't match |
 | [Custom webhooks](/factories/webhooks/#troubleshooting) | The delivery was rejected or deduplicated (check the webhook's **Recent deliveries**), no enabled automation selects the webhook, or the payload filter doesn't match |
 
-If a new matching event still doesn't reach the factory, [contact support](https://docs.warp.dev/support-and-community/troubleshooting-and-support/sending-us-feedback/). Include the factory and automation links, the source event link, its timestamp and time zone, and any run link or error message.
+If a new matching event still doesn't reach the factory, [contact support](/support-and-community/troubleshooting-and-support/sending-us-feedback/). Include the factory and automation links, the source event link, its timestamp and time zone, and any run link or error message.
 
 ### One action starts two runs
 
@@ -119,7 +119,9 @@ without opening a change.
    [insufficient usage recovery](/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/#factory-runs).
 3. Confirm the worker's harness can authenticate. Warp-hosted models need a
    funded shared balance. Claude Code, Codex, and Pi need a valid
-   [team-owned auth secret](/factories/harnesses/authentication/). Consumer
+   [team-owned auth secret](/factories/harnesses/authentication/), a compatible
+   [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#harness-compatibility),
+   or worker-environment credentials for Pi on a self-hosted worker. Consumer
    AI subscriptions are not valid factory credentials.
 4. Confirm the GitHub App installation still covers the target repository and
    can push branches and open pull requests. See
@@ -147,7 +149,7 @@ repositories, or the definition sync can't read the connected repository.
    the last valid definition. See
    [validate a definition](/factories/factory-as-code/#validate-a-definition).
 4. Retry the setup or resume action after fixing access. If it still fails,
-   [contact support](https://docs.warp.dev/support-and-community/troubleshooting-and-support/sending-us-feedback/)
+   [contact support](/support-and-community/troubleshooting-and-support/sending-us-feedback/)
    with the factory link, repository names, and the exact error text.
 
 ### You need to continue a finished or failed run
@@ -191,7 +193,7 @@ network policy blocks the registry host.
 
 **Fix:**
 
-1. Fetch diagnostics for the affected worker run through the {VARS.WARP_PLATFORM_API}. Replace `RUN_ID` with its `run_id` from `GET /agent/runs`, not the factory or work item ID. For authentication, see the [API reference](https://docs.warp.dev/api). Your account must have access to the run.
+1. Fetch diagnostics for the affected worker run through the {VARS.WARP_PLATFORM_API}. Replace `RUN_ID` with its `run_id` from `GET /agent/runs`, not the factory or work item ID. For authentication, see the [API reference](/api/). Your account must have access to the run.
 
    ```http
    GET https://app.warp.dev/api/v1/agent/runs/RUN_ID/diagnostics

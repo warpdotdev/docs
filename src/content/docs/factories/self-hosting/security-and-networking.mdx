@@ -59,20 +59,21 @@ Depending on the selected harness and tools, task images include:
 * [`warpdotdev/warp-xvfb-sidecar:latest`](https://hub.docker.com/r/warpdotdev/warp-xvfb-sidecar) (only if [Computer Use](/agents/capabilities/computer-use/) is enabled)
 * [`warpdotdev/warp-claude-cli-sidecar:latest`](https://hub.docker.com/r/warpdotdev/warp-claude-cli-sidecar) and [`warpdotdev/warp-claude-acp-sidecar:latest`](https://hub.docker.com/r/warpdotdev/warp-claude-acp-sidecar) (only if using Claude Code)
 * [`warpdotdev/warp-codex-cli-sidecar:latest`](https://hub.docker.com/r/warpdotdev/warp-codex-cli-sidecar) and [`warpdotdev/warp-codex-acp-sidecar:latest`](https://hub.docker.com/r/warpdotdev/warp-codex-acp-sidecar) (only if using Codex)
+* [`warpdotdev/warp-pi-cli-sidecar:latest`](https://hub.docker.com/r/warpdotdev/warp-pi-cli-sidecar) (only if using Pi)
 * The base image specified by your [environment](/factories/environments/)
 
 The selected environment and setup commands determine additional access:
 
 * **Source control** - Allow `github.com` when the managed environment checks out configured GitHub repositories. Other repository hosts need their own network access.
 * **Package repositories** - Allow the repositories used by your base image and setup commands, including installation of Git when it is absent from the base image.
-* **Model providers** - Claude Code and Codex call their providers directly from the execution environment. Allow the provider destinations required by your [harness](/factories/harnesses/).
+* **Model providers** - Claude Code, Codex, and Pi call their providers or team-managed custom gateways directly from the execution environment. Allow the provider or gateway destinations required by your [harness](/factories/harnesses/).
 * **Application services and tools** - Allow the APIs, command-based MCP servers, and internal services the task uses.
 
 Warp services above use port `443`; your registries, repositories, and internal services can require other ports. Optional metrics collection has separate connectivity requirements; see [Monitoring](/factories/self-hosting/monitoring/).
 
 ### Services reached from Warp
 
-[Team-managed inference endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/) and URL-backed MCP servers used through [Warp's proxy](/factories/mcp/#connect-directly-by-url) must be reachable from Warp's servers, not only from your self-hosted runner. The self-hosted runner's outbound-only connection doesn't let Warp's servers connect to your inference gateway. See [Networking for BYO inference endpoints](/factories/security/#networking-for-byo-inference-endpoints) for gateway allowlisting and deployment-specific private connectivity.
+For the Warp Agent, [team-managed inference endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/) must be reachable from Warp's servers, not only from your self-hosted runner. The self-hosted runner's outbound-only connection doesn't let Warp's servers connect to your inference gateway. For third-party harnesses (Claude Code, Codex, and Pi) using a team-managed custom endpoint, the harness calls the gateway directly from the run's execution environment instead. URL-backed MCP servers used through [Warp's proxy](/factories/mcp/#connect-directly-by-url) also must be reachable from Warp's servers. See [Networking for BYO inference endpoints](/factories/security/#networking-for-byo-inference-endpoints) for gateway allowlisting and deployment-specific private connectivity.
 
 ---
 
@@ -125,7 +126,7 @@ For customer-supplied inference, verify ZDR with your provider for the specific 
 
 Teams that want inference routed and billed through their own accounts can use [team-managed model keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/) or [Bring Your Own LLM (BYOLLM)](/enterprise/enterprise-features/bring-your-own-llm/). Plan requirements and cloud agent support vary by option; see [inference options for factory runs](/factories/security/#inference-options-for-factory-runs).
 
-Claude Code and Codex send inference requests directly to their providers under your provider agreement. Verify retention for the account, model, and configuration used by their [authentication](/factories/harnesses/authentication/), separately from the Warp Agent's inference configuration.
+Claude Code, Codex, and Pi send inference requests directly to their providers or custom gateways under your provider agreement. Verify retention for the account, model, and configuration used by their [authentication](/factories/harnesses/authentication/) or custom endpoint, separately from the Warp Agent's inference configuration.
 
 ---
 

@@ -161,7 +161,7 @@ See the [Self-hosted worker reference](/factories/self-hosting/reference/#kubern
 
 ## Harness transport
 
-Claude Code and Codex runs on a Kubernetes worker use the Agent Client Protocol (ACP), which gives follow-ups native streaming and file attachments. The worker mounts the `warpdotdev/warp-<harness>-acp-sidecar` image for such a run.
+Claude Code and Codex runs on a Kubernetes worker use the Agent Client Protocol (ACP), which gives follow-ups native streaming and file attachments. The worker mounts the `warpdotdev/warp-<harness>-acp-sidecar` image for such a run. Pi also runs over ACP, using `warpdotdev/warp-pi-cli-sidecar:latest`.
 
 If the agent finds no ACP adapter in the sandbox, for example because a mirror maps that repository to the terminal image, it falls back to a terminal (PTY) and reports the transport so the {VARS.WARP_AUTOMATION_PLATFORM} can deliver follow-ups accordingly.
 
