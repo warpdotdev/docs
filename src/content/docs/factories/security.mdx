@@ -87,7 +87,10 @@ For factory runs using the Warp Agent and a team-managed inference endpoint, mod
 
 Your inference gateway must accept connections from Warp's servers, even if your self-hosted runners can already reach it. For example, a TrueFoundry gateway on AWS needs a separate connection path for Warp's inference requests.
 
-For a public HTTPS gateway, confirm the current backend egress addresses with your Warp account team before configuring an IP allowlist in your gateway's ingress rules.
+For a public HTTPS gateway, allowlist both fixed outbound IP addresses in your gateway's inbound connection rules:
+
+* `34.181.225.186`
+* `35.245.132.55`
 
 These addresses identify Warp's servers, not connections from your self-hosted runners. The self-hosted runner's outbound connection to Warp doesn't require inbound ports on its host.
 
