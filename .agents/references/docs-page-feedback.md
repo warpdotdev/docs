@@ -37,7 +37,7 @@ No app database.
 | Event | Safe `data` only |
 | --- | --- |
 | `DocsPageFeedback` | `pagePath`, `vote`, `hasComment` |
-| `Docs404` | `path` |
+| `Docs404` | `path` (public slug only) or `pathClass=unknown` |
 | `DocsSearch` | `resultCount`, `queryLength`, `zeroResults`, `pagePath` |
 | `DocsAgentRetrieve` | Not emitted from `/retrieve` (avoids request URL leak) |
 

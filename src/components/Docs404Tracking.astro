@@ -19,6 +19,16 @@
 		var brokenUrl = window.location.origin + path;
 		var referrer = document.referrer ? new URL(document.referrer).origin : '';
 
+		// Only emit public-looking slug paths to VA. Anything else is bucketed
+		// as unknown so customer IDs/emails in malformed URLs stay out of MCP.
+		function va404Data(pathname) {
+			var p = String(pathname || '/').slice(0, 200);
+			if (/^\/[a-z0-9/_-]*$/i.test(p) && p.indexOf('@') === -1 && p.indexOf('%') === -1) {
+				return { path: p, pathClass: 'public' };
+			}
+			return { pathClass: 'unknown' };
+		}
+
 		// RudderStackAnalytics.astro (loaded via CustomHead.astro in <head>) stubs
 		// window.rudderanalytics as a queue array before this script runs, so
 		// calling .track() queues the event; the real SDK replays the queue once
@@ -31,12 +41,17 @@
 			});
 		}
 
-		// Vercel Web Analytics — redacted path only (self-improve loop / MCP).
-		if (typeof window.va === 'function') {
-			window.va('event', {
-				name: 'Docs404',
-				data: { path: path.slice(0, 200) },
-			});
+		// VA may initialize after this inline script. Queue + short retries.
+		function emitVa404(attempt) {
+			if (typeof window.va === 'function') {
+				window.va('event', { name: 'Docs404', data: va404Data(path) });
+				return;
+			}
+			if (attempt >= 20) return;
+			setTimeout(function () {
+				emitVa404(attempt + 1);
+			}, 50);
 		}
+		emitVa404(0);
 	})();
 </script>
