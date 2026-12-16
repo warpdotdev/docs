@@ -18,7 +18,7 @@ Warp groups its files into three buckets, and the directory each bucket maps to 
 * **Non-portable config** - Local-only configuration that doesn't make sense to roam, such as `settings.toml` and `keybindings.yaml`.
 * **Non-portable state** - Machine-specific state like logs, the local database, and the Codebase Context index.
 
-In addition, a small set of cross-cutting files always live in your home directory on every platform — currently MCP server config and bundled skills. Both Stable and Preview share the same `~/.warp/` directory for these files (Preview does **not** use `~/.warp-preview/` for MCP config or skills, so installing Preview alongside Stable shares the same MCP servers and skills). Other release channels do use a channel-suffixed directory — for example, `~/.warp-oss/` for OSS. These files sit in the home directory so they're easy to reference from shell config, version control, or other tools.
+In addition, a small set of cross-cutting files always live in your home directory on every platform — currently MCP server config and personal skills. Both Stable and Preview share the same `~/.warp/` directory for these files (Preview does **not** use `~/.warp-preview/` for MCP config or skills, so installing Preview alongside Stable shares the same MCP servers and skills). Other release channels do use a channel-suffixed directory — for example, `~/.warp-oss/` for OSS. These files sit in the home directory so they're easy to reference from shell config, version control, or other tools.
 
 ## File locations by platform
 
@@ -52,7 +52,7 @@ The tables below cover the **Stable** channel. For **Preview**, see [Preview cha
     **Cross-platform (always in your home directory)**
 
     * **MCP server config** - `~/.warp/.mcp.json`
-    * **Bundled skills** - `~/.warp/skills/`
+    * **Personal skills** - `~/.warp/skills/`
     * **Agent config** - `~/.agents/`
     * **Warp Agent CLI install** (install-script default) - `~/.warp/tui/` with a `warp` symlink in `~/.local/bin/`
   </TabItem>
@@ -83,7 +83,7 @@ The tables below cover the **Stable** channel. For **Preview**, see [Preview cha
     **Cross-platform (always in your home directory)**
 
     * **MCP server config** - `%USERPROFILE%\.warp\.mcp.json`
-    * **Bundled skills** - `%USERPROFILE%\.warp\skills\`
+    * **Personal skills** - `%USERPROFILE%\.warp\skills\`
     * **Agent config** - `%USERPROFILE%\.agents\`
     * **Warp Agent CLI install** (install-script default) - `%LOCALAPPDATA%\Warp\tui\` with Stable launcher `%LOCALAPPDATA%\Warp\bin\warp.cmd`
   </TabItem>
@@ -113,7 +113,7 @@ The tables below cover the **Stable** channel. For **Preview**, see [Preview cha
     **Cross-platform (always in your home directory)**
 
     * **MCP server config** - `~/.warp/.mcp.json`
-    * **Bundled skills** - `~/.warp/skills/`
+    * **Personal skills** - `~/.warp/skills/`
     * **Agent config** - `~/.agents/`
     * **Warp Agent CLI install** (install-script default) - `~/.warp/tui/` with a `warp` symlink in `~/.local/bin/`
   </TabItem>
@@ -148,7 +148,7 @@ ln -s "$WIN_HOME/AppData/Roaming/warp/Warp/data" ~/.warp-windows-data
 ln -s "$WIN_HOME/AppData/Local/warp/Warp/config" ~/.warp-windows-config
 
 # Cross-platform carve-outs that live under Windows %USERPROFILE%:
-# MCP server config and bundled skills (Windows-side ~/.warp).
+# MCP server config and personal skills (Windows-side ~/.warp).
 ln -s "$WIN_HOME/.warp" ~/.warp
 
 # Agent config (Windows-side ~/.agents).
