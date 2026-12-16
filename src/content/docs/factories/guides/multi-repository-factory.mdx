@@ -10,7 +10,13 @@ next: false
 
 Use Warp Factories to coordinate work across repositories and deliver linked pull requests for a person to merge in a documented order. Cross-repository changes are not atomic: each repository has its own branch and pull request.
 
-Start from Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/) created during [factory setup](/factories/quickstart/) and add the related repositories. Keep repository roles and compatibility rules in a shared skill and stage `params`. If you customize inline stage prompts or outputs as shown below, transition to an editable inline blueprint first because inline `stages` cannot coexist with `extends` in the same `blueprint` block: [eject](/factories/shared-components/#ejecting-to-local-files) in a Warp-managed factory, or replace `extends` or embed `warp/core@^1` in `factory.yaml`. Use [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart) for repository and runner settings, not as a replacement for that workflow. Replace the illustrative `acme/api-service` and `acme/webapp` repositories with yours.
+When you [create a factory from scratch](/factories/quickstart/), it starts with Warp’s [`warp/core@^1` shared blueprint](/factories/shared-components/). To customize instructions without changing its stages, document each repository's role and compatibility rules in a shared skill. Use stage `params` to include that skill, your instructions, and each repository's checks in the workflow.
+
+To define different stages or custom stage outputs, edit the stages directly in `factory.yaml`. If Warp manages your factory definition, first [eject the shared blueprint](/factories/shared-components/#ejecting-to-local-files) so you can edit its stages. The ejected blueprint no longer receives automatic updates from Warp.
+
+If your definition is stored in GitHub, replace `blueprint.extends` with your own stage definitions. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block. To retain the shared workflow within a larger custom workflow, [embed it inside an outer stage](/factories/shared-components/#extending-a-shared-blueprint) instead.
+
+Use the [`single-repo-quickstart` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart) for repository and runner settings. Keep your existing blueprint when adapting those settings. Replace `acme/api-service` and `acme/webapp` with your repositories.
 
 ## How a change spans repositories
 
@@ -84,7 +90,12 @@ List every repository a coordinated change can touch. This selects the checkouts
 
 ## Coordinate a change across repositories
 
-If your factory extends `warp/core@^1`, place the repository roles and compatibility rules in a shared skill and pass repository checks through stage `params`. If you use an inline blueprint in `factory.yaml`, configure the [blueprint stages](/factories/blueprints/stages/) below, pass the ordered repository list and linked PRs between stages, and return review findings to implementation.
+Configure planning, implementation, and review to follow the instructions below. Pass the ordered repository list and linked pull requests between stages. Return review findings to the same implementation conversation for corrections.
+
+Where you configure these instructions depends on your blueprint:
+
+* **Shared blueprint (`warp/core@^1`)** - Use stage `params` in `factory.yaml` to add instructions, reference the shared skill, and supply repository checks. See [Using shared factory components](/factories/shared-components/) for the available parameters.
+* **Stages defined directly in `factory.yaml`** - Put the instructions in each stage's `prompt`. Declare the information passed between stages in their `inputs` and `outputs`, and configure their [transitions](/factories/blueprints/routes/).
 
 1. Define repository roles and compatibility rules in a shared skill. Require the planning stage to use it:
    * Identify the provider and its consumers.
@@ -92,10 +103,10 @@ If your factory extends `warp/core@^1`, place the repository roles and compatibi
    * For a breaking change or a repository outside the factory, comment with what is needed instead and stop.
 
    A single-repository change needs no cross-repository merge order.
-2. In the planning stage's `prompt`, require the worker to announce the plan before implementation:
+2. Require the planning worker to announce the plan before implementation:
    * Comment on the issue with the repositories to change, the merge order, and the reason for that order.
    * Pass the issue, ordered repository list, and compatibility rule to the implement worker.
-3. In the implementation stage's `prompt`, require the worker to:
+3. Require the implementation worker to:
    * Open one pull request per changed repository.
    * Use the same branch name in each repository, such as `factory/118-order-status`.
    * Prefix the titles with `[1/2]` and `[2/2]` to show merge order. Omit the prefix for a single-repository change.
@@ -105,12 +116,14 @@ If your factory extends `warp/core@^1`, place the repository roles and compatibi
    * **Consumer:** Run its checks against the provider's branch and probe current `main`. Regenerate the client from the vendored schema after the probe and rerun positive checks before publishing. For a pair, a probe failure caused by the new contract explains why the consumer merges second. Consumer-only work must pass against the current provider.
 
    Follow the [contract-check sequence](/factories/guides/microservices-factory/#verify-against-contracts-and-dependencies), including restoring the generated client after the probe.
-5. In the review stage's `prompt`, limit review to whether the pull requests agree and are safe to merge in the documented order. Require findings as stage outputs, not comments on the pull requests. The foreman uses them to request revisions or hand off the work.
-6. Apply and validate the factory definition:
-   * **Warp-managed factory:** Save the edits in the factory dashboard.
-   * **GitHub-backed factory:** Merge the edits into the production branch.
+5. Limit the review worker's checks to whether the pull requests agree and support the documented merge order. Require the worker to return findings to the foreman rather than post comments on the pull requests. For stages defined directly in `factory.yaml`, declare findings as review-stage outputs. The foreman uses the findings to request revisions or hand off the work.
 
-   Confirm validation succeeds before testing. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
+   For independent review with `warp/core@^1`, use `staffing` to assign the `review` stage to a separate worker.
+6. Validate and apply the factory definition:
+   * **Warp-managed factory** - Save the edits in the factory dashboard and resolve any validation errors.
+   * **GitHub-backed factory** - Open a pull request for the definition changes. Confirm validation passes before merging into the factory's production branch.
+
+   Confirm the updated definition is applied before testing. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
 
 ## Link the pull requests
 
@@ -193,8 +206,8 @@ label in each repository, and registering the definition.
 
 ## Related pages
 
-* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` with parameters and overlays, or eject it for inline stages
+* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` or eject it to edit stages directly
 * [Setting up a factory for microservices](/factories/guides/microservices-factory/) - The runtime context and contract checks behind each pull request
 * [Factory definition as code](/factories/factory-as-code/#repositories) - The `repositories` and `codeForges` fields
 * [Connect GitHub to your factory](/factories/integrations/github/) - Installation scope, permissions, and label routing
-* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Read the open specification behind Warp's factory definition format
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Look up the specification for factory definitions

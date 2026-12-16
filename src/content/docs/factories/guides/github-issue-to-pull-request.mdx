@@ -11,7 +11,11 @@ next: false
 
 Start work in Warp Factories when a GitHub issue receives a readiness label or is assigned to the factory. The foreman checks the requirements and posts the pull request link on the issue. A person reviews and merges the changes.
 
-New factories created during [factory setup](/factories/quickstart/) extend Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides clarification, implementation, adversarial self-review, and handoff out of the box. Assign `review` to a separate worker with `staffing` if you want independent review, and tune it with stage `params`, worker overlays, or skills before writing custom stages in [Factory Blueprints](/factories/blueprints/). The [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart) example supplies a label-based trigger, not a replacement for your blueprint.
+When you [create a factory from scratch](/factories/quickstart/), it starts with Warp’s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides clarification, implementation, adversarial self-review, and handoff.
+
+Customize the workflow with stage `params`, worker overlays, or skills before adding custom stages in [Factory Blueprints](/factories/blueprints/). For independent review rather than self-review, use `staffing` to assign the `review` stage to a separate worker.
+
+The [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart) example provides a label-based trigger. Keep your existing blueprint when using that trigger.
 
 ## Prerequisites
 
@@ -187,4 +191,4 @@ including confirming that warp is assignable; do not grant extra permissions.
 * [Connect GitHub to your factory](/factories/integrations/github/) - Permissions, supported events, mention routing, and bot-event policy
 * [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` with parameters and worker overlays
 * [Factory Automations](/factories/automations/) - How matching works and how to edit filters
-* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Read the open specification behind Warp's factory definition format
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Look up the specification for factory definitions
