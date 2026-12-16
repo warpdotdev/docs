@@ -138,8 +138,8 @@ The onboarding tools from `list_teams` through `create_factory` require browser 
 | --- | --- |
 | `list_factories` | Lists the factories you can access. |
 | `list_inbox` | Lists unresolved inbox assignments. Defaults to `scope=mine` for a signed-in user; service accounts use `scope=team` within their authorized team scope. Supports factory and recipient filters and pagination. It does not send notifications. |
-| `list_warp_shared_factory_objects` | Lists Warp-hosted [shared factory component](/factories/shared-components/) names and available versions, with optional `kind` and `name` filters. |
-| `get_warp_shared_factory_object_definition` | Returns the authored definition, structured prompt parameters, resolved version, and release notes for one Warp-hosted shared blueprint or worker. |
+| `list_warp_shared_factory_components` | Lists Warp-hosted [shared factory component](/factories/shared-components/) names and available versions, with optional `kind` and `name` filters. |
+| `get_warp_shared_factory_component_definition` | Returns the authored definition, structured prompt parameters, resolved version, and release notes for one Warp-hosted shared blueprint or worker. |
 | `get_factory_file_schema` | Returns the JSON Schema documents for factory definition files, as a catalog or one document at a time. |
 | `validate_factory_files` | Validates a complete factory definition tree without saving or applying it, checking Warp-hosted references against the newest versions their constraints admit. |
 | `list_teams` | Lists current memberships and first-time joinable team choices. |
