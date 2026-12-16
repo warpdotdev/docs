@@ -149,6 +149,14 @@ and the repo `create_pr` / docs PR skill path: documentation-risk section,
 claim verification, usability validation as applicable, and `warpy-factory`
 when the automation contract requires it. Log-only PRs stay metadata-light.
 
+After every content PR open or update, run `.agents/skills/review-docs-pr/SKILL.md`
+on that PR head, then fix **IMPORTANT** and **CRITICAL** findings (and safe
+high-confidence style/link issues) on the same `docs/docs-site-signals`
+branch. Re-check with review-docs-pr or the validation commands that cover
+the changed files, push the improved commits, and note the review outcome in
+the run log. Do not open a second PR for review fixes. Skip this loop on
+log-only runs.
+
 ### 6. Slack
 
 Actionable-only (new/updated PR, threshold crossed, or blocked run). Silence
