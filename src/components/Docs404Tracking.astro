@@ -22,28 +22,29 @@
 		// VA path policy: only emit full path when every segment is a plain
 		// slug AND the first segment is a known public docs section. Otherwise
 		// emit pathClass=unknown with no path string (avoids customer IDs).
-		var PUBLIC_SECTIONS = {
-			agents: 1,
-			api: 1,
-			changelog: 1,
-			code: 1,
-			enterprise: 1,
-			factories: 1,
-			'getting-started': 1,
-			guides: 1,
-			'knowledge-and-collaboration': 1,
-			platform: 1,
-			reference: 1,
-			'support-and-community': 1,
-			terminal: 1,
-		};
+		// Object.create(null) so inherited keys like `constructor` cannot bypass.
+		var PUBLIC_SECTIONS = Object.create(null);
+		PUBLIC_SECTIONS.agents = 1;
+		PUBLIC_SECTIONS.api = 1;
+		PUBLIC_SECTIONS.changelog = 1;
+		PUBLIC_SECTIONS.code = 1;
+		PUBLIC_SECTIONS.enterprise = 1;
+		PUBLIC_SECTIONS.factories = 1;
+		PUBLIC_SECTIONS['getting-started'] = 1;
+		PUBLIC_SECTIONS.guides = 1;
+		PUBLIC_SECTIONS['knowledge-and-collaboration'] = 1;
+		PUBLIC_SECTIONS.platform = 1;
+		PUBLIC_SECTIONS.reference = 1;
+		PUBLIC_SECTIONS['support-and-community'] = 1;
+		PUBLIC_SECTIONS.terminal = 1;
 		function va404Data(pathname) {
 			var p = String(pathname || '/').split('?')[0].split('#')[0].slice(0, 200);
 			if (!p || p === '/') return { path: '/', pathClass: 'public' };
 			if (!/^\/[a-z0-9/_-]+$/i.test(p)) return { pathClass: 'unknown' };
 			var parts = p.split('/').filter(Boolean);
 			if (parts.length === 0 || parts.length > 8) return { pathClass: 'unknown' };
-			if (!PUBLIC_SECTIONS[parts[0].toLowerCase()]) return { pathClass: 'unknown' };
+			var section = parts[0].toLowerCase();
+			if (PUBLIC_SECTIONS[section] !== 1) return { pathClass: 'unknown' };
 			for (var i = 0; i < parts.length; i++) {
 				if (parts[i].length > 64) return { pathClass: 'unknown' };
 				if (/[0-9a-f]{32,}/i.test(parts[i])) return { pathClass: 'unknown' };
