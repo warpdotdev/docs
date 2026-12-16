@@ -20,11 +20,11 @@ A cloud run using Warp-provided inference and Warp-hosted compute can incur all 
 
 | Charge | What is measured | Pricing and details |
 | --- | --- | --- |
-| Inference | Model calls and provider tools, such as web search | Depends on the model's rates and the work performed. See [inference cost factors](#how-usage-is-calculated), [Agent model choice](https://docs.warp.dev/agents/inference/model-choice/), and [Bring Your Own API Key](https://docs.warp.dev/agents/inference/bring-your-own-api-key/) |
+| Inference | Model calls and provider tools, such as web search | Depends on the model's rates and the work performed. See [inference cost factors](#how-usage-is-calculated), [Agent model choice](/agents/inference/model-choice/), and [Bring Your Own API Key](/agents/inference/bring-your-own-api-key/) |
 | Compute | How long a Warp-hosted sandbox runs, including setup and idle time | The sandbox's rate × its metered lifetime. See [compute pricing examples](#hosted-compute-rates) and [when compute metering starts and stops](#compute-metering) |
 | Platform | Billable agent time, not the sandbox's lifetime | Your applicable agent-hour rate × billable time. See [platform eligibility, rates, and metering](#platform-usage) |
 
-For paid self-serve plans billed in dollars, Warp-provided inference uses providers' public API rates. Your provider bills inference routed through your own key or [endpoint](https://docs.warp.dev/agents/inference/custom-inference-endpoint/) separately. This does not remove applicable Warp-hosted compute or platform charges.
+For paid self-serve plans billed in dollars, Warp-provided inference uses providers' public API rates. Your provider bills inference routed through your own key or [endpoint](/agents/inference/custom-inference-endpoint/) separately. This does not remove applicable Warp-hosted compute or platform charges.
 
 Local runs and self-hosted compute do not incur Warp-hosted compute charges. Local platform charges depend on the [product, plan, and inference source](#when-platform-charges-apply). Regular shell commands and non-AI terminal features do not consume agent usage.
 
@@ -66,7 +66,7 @@ These rates are illustrative, not a quote for every plan or runner. To estimate 
 
 Inference cost depends on the model's rates and the work needed to complete your request:
 
-* **Model choice** - Models have different input, output, and cache prices. Use [Agent model choice](https://docs.warp.dev/agents/inference/model-choice/) to compare model options.
+* **Model choice** - Models have different input, output, and cache prices. Use [Agent model choice](/agents/inference/model-choice/) to compare model options.
 * **Input and output** - Tokens are chunks of text a model reads or generates. Your prompt, conversation history, attached context, and generated response contribute to token usage.
 * **Caching** - Cached input can cost less than new input. Cache-read and cache-write tokens are reported separately.
 * **Task complexity** - A task can require several model calls, including calls made while using tools or summarizing a long conversation.
@@ -80,7 +80,7 @@ Token counts and context-window limits are separate from your monetary usage all
 
 [Generate](/agents/local-agents/generate/) and [AI Autofill in Workflows](/knowledge-and-collaboration/warp-drive/workflows/#ai-autofill) also use inference.
 
-Personal BYOK keys apply to [local runs](https://docs.warp.dev/agents/inference/bring-your-own-api-key/#how-byok-works), not factory runs. [Auto models](https://docs.warp.dev/agents/inference/bring-your-own-api-key/#auto-model) use Warp-provided inference. If enabled, [BYOK fallback](https://docs.warp.dev/agents/inference/bring-your-own-api-key/#failover-and-fallback-behavior) can also consume Warp-provided inference.
+Personal BYOK keys apply to [local runs](/agents/inference/bring-your-own-api-key/#how-byok-works), not factory runs. [Auto models](/agents/inference/bring-your-own-api-key/#auto-model) use Warp-provided inference. If enabled, [BYOK fallback](/agents/inference/bring-your-own-api-key/#failover-and-fallback-behavior) can also consume Warp-provided inference.
 
 <span id="factory-inference" />
 
@@ -177,7 +177,7 @@ Use the rules for the product and plan billed for the work. Customer-supplied in
 | Free, Build, or Max | None, whether inference is supplied by Warp or by you |
 | Business or Enterprise | Billable agent time when using customer-supplied inference, including connected ChatGPT subscriptions; no separate platform charge for Warp-provided inference |
 
-Personal keys and endpoints have [organization-size and plan requirements](https://docs.warp.dev/agents/inference/bring-your-own-api-key/). A provider subscription and an API key are different inference configurations.
+Personal keys and endpoints have [organization-size and plan requirements](/agents/inference/bring-your-own-api-key/). A provider subscription and an API key are different inference configurations.
 
 </TabItem>
 <TabItem label="Warp Factories">
@@ -195,7 +195,7 @@ Local runs with Warp-provided inference have no separate platform charge. Runnin
 
 ### Customer-supplied inference
 
-Supported [connected subscriptions](https://docs.warp.dev/agents/inference/chatgpt-subscription/) have their own authentication and eligibility rules, distinct from API keys.
+Supported [connected subscriptions](/agents/inference/chatgpt-subscription/) have their own authentication and eligibility rules, distinct from API keys.
 
 For contract-specific inference funding and fallback, see [Enterprise BYOLLM billing](/support-and-community/plans-and-billing/enterprise-billing/#byollm-billing).
 
