@@ -10,9 +10,9 @@ Connect investigation, planning, implementation, and review with [Factory Bluepr
 
 If issues are not reaching your factory, [connect GitHub](/factories/integrations/github/#connect-github-to-a-factory) before configuring intake below.
 
-Use Warp’s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides triage, planning, implementation, security checks, and adversarial self-review. To customize its existing stages, adapt the [`warp-default-blueprint` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/warp-default-blueprint) and the parameters in [`core-blueprint-params`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-params).
+Use Warp’s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides triage, planning, implementation, security checks, and adversarial self-review. Follow the shared-components instructions to customize its existing stages with parameters and worker overlays.
 
-If you need different stages or transitions, such as a separate macOS build stage, adapt the [`sdlc-issue-to-pr` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr). Define those stages directly in `factory.yaml` using the setup instructions below. Each configured agent, called a worker, can handle more than one stage.
+If you need different stages or transitions, such as a separate macOS build stage, adapt the [`sdlc-issue-to-pr` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr). The [`warp-default-blueprint` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/warp-default-blueprint) also defines its stages directly in `factory.yaml`. Follow the setup instructions below before replacing the shared blueprint. Each configured agent, called a worker, can handle more than one stage.
 
 ## Prerequisites
 
