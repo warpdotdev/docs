@@ -1,4 +1,9 @@
 import { DOCS_ANALYTICS_EVENTS } from './docs-site-analytics.js';
+import {
+	DOCS_VA_EVENTS,
+	buildDocsVaSearchData,
+	trackDocsVaClient,
+} from './docs-vercel-analytics.js';
 
 const DEBOUNCE_MS = 800;
 const MAX_WAIT_MS = 15000;
@@ -187,12 +192,6 @@ export function installDocsSearchTracking() {
 	}
 
 	function emitSearch(query, resultCount) {
-		if (
-			!window.rudderanalytics ||
-			typeof window.rudderanalytics.track !== 'function'
-		) {
-			return;
-		}
 		const props = buildDocsSearchProperties({
 			query,
 			result_count: resultCount,
@@ -201,7 +200,23 @@ export function installDocsSearchTracking() {
 		const key = `${props.query}\0${props.result_count}`;
 		if (key === lastSentKey) return;
 		lastSentKey = key;
-		window.rudderanalytics.track(DOCS_ANALYTICS_EVENTS.SEARCH, props);
+
+		if (
+			window.rudderanalytics &&
+			typeof window.rudderanalytics.track === 'function'
+		) {
+			window.rudderanalytics.track(DOCS_ANALYTICS_EVENTS.SEARCH, props);
+		}
+
+		// Vercel VA for agent loops — no query text.
+		trackDocsVaClient(
+			DOCS_VA_EVENTS.SEARCH,
+			buildDocsVaSearchData({
+				resultCount: props.result_count,
+				queryLength: props.query_length,
+				pagePath: props.page_path,
+			}),
+		);
 	}
 
 	function waitForCompletion(input, query, seq, previousSummary) {
