@@ -10,13 +10,19 @@ next: false
 
 Configure Warp Factories to work on one product in a shared repository. The factory tests affected packages, including dependents of shared code, and requests the shared-package owners' review before a person marks those PRs ready.
 
-Adapt [`monorepo-product`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/monorepo-product). Replace `acme/monorepo`, product directory `apps/web`, shared packages `packages/*`, and commands with your repository's equivalents.
+Use Warp’s [`warp/core@^1` shared blueprint](/factories/shared-components/) to keep its existing stages and customize their instructions for your monorepo. Define your product’s directory, shared packages, owners, and test commands in a shared skill. Use stage `params` to add that skill and your instructions to the workflow.
+
+If you need a separate scope stage or custom stage outputs, define your stages directly in `factory.yaml`. If Warp manages your factory definition, first [eject the shared blueprint](/factories/shared-components/#ejecting-to-local-files) so you can edit its stages. The ejected blueprint no longer receives automatic updates from Warp.
+
+If your definition is stored in GitHub, replace `blueprint.extends` with your own stage definitions. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block. To retain the shared workflow within a larger custom workflow, [embed it inside an outer stage](/factories/shared-components/#extending-a-shared-blueprint) instead.
+
+To adapt the [`monorepo-product` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/monorepo-product), replace `acme/monorepo` with your repository, `apps/web` with your product directory, `packages/*` with your shared-package paths, and the commands with those your repository uses.
 
 ## How a monorepo factory works
 
 The factory checks out the whole repository. Its intake label names the product, and a shared skill defines its directory, shared packages, and owners. These instructions scope the work; they do not restrict repository access. See [factory boundaries](/factories/guides/structuring-your-factory/) for when to use one factory for the whole repository.
 
-Define scope, checks, and owner review in [Factory Blueprints](/factories/blueprints/) using the `scope`, `implement`, and `review` stages:
+Configure scope checks, implementation, and owner review in [Factory Blueprints](/factories/blueprints/):
 
 * **Scoped tasks** - The foreman checks each request's scope before dispatching work. Work outside the product gets one comment naming the directory and its owners, and no branch.
 * **Shared-dependency checks** - Before testing a shared edit, the implementer installs affected dependents and their dependencies. It tests every affected package and lists shared edits in the pull request's "Shared packages" section. The reviewer checks the list and results against the diff.
@@ -39,10 +45,12 @@ Define scope, checks, and owner review in [Factory Blueprints](/factories/bluepr
 
 ## Scope the factory to a product
 
-1. Create a product-specific label, such as `factory-ready:web`.
+1. In GitHub, create a label that identifies both the product and approval to start work, such as `factory-ready:web`.
 
-   For a labeled event, the added label must match a listed value. Combine product and approval in one label. Use only one product label per issue; applying two can start work in two factories.
-2. Configure the intake automation to match only that label. Keep the foreman's `factory:<alias>` routing label out of this trigger's label filter.
+   Apply only one product label to each issue. Applying labels for two products can start work in two factories.
+2. Create or update the factory's intake automation to handle issues receiving that label. In the example below, replace `acme/monorepo` with your repository, `factory-ready:web` with your label, and `apps/web` with your product directory.
+
+   Use the product-specific label, such as `factory-ready:web`, in this trigger's `labels` filter. Do not use the foreman's routing label, `factory:<alias>`. The filter must match the product label being added.
 
    ```markdown title="automations/web-issue-labeled/automation.md"
    ---
@@ -59,22 +67,24 @@ Define scope, checks, and owner review in [Factory Blueprints](/factories/bluepr
    progress as comments on the issue.
    ```
 
-3. Define the product's scope in `skills/monorepo-ownership/SKILL.md` for all workers to read. Include:
-   * Product directory and shared-package glob.
-   * Out-of-scope work.
-   * `CODEOWNERS` location and fallback team.
+3. Create or update `skills/monorepo-ownership/SKILL.md` to document the product's boundaries and repository procedures. Include:
+   * The product directory and the pattern matching its shared-package paths.
+   * Work the factory must decline.
+   * The location of `CODEOWNERS` and the fallback review team.
    * Install and test commands.
-   * Pull request conventions and escalation rules.
+   * Pull request conventions and when to request an owner's decision.
 
-   See [factory skills](/factories/factory-skills/) for placement.
-4. In the blueprint's `scope` stage, require a scope check before implementation:
-   * Continue for work in the product directory.
-   * Tell the implementer when a change is likely to affect a shared package.
-   * Decline work in another product or work primarily on shared packages, with one explanatory comment and no branch.
+   See [Factory Skills](/factories/factory-skills/) for the skill file structure.
+4. Configure the blueprint to check each request's scope before implementation. Require the check to:
+   * Accept work in the product directory.
+   * Tell the implementation worker when a change is likely to affect a shared package.
+   * Decline work in another product or work primarily on shared packages. Post one comment explaining why, and do not create a branch.
 
-:::note
-A matching label starts a run even when the issue describes out-of-scope work. The trigger checks the label, not the issue's content. The foreman checks the scope and declines the request.
-:::
+   Where you configure the check depends on your blueprint:
+   * **Shared blueprint (`warp/core@^1`)** - Use its existing `triage` stage. In `factory.yaml`, add `monorepo-ownership` to `params.triage.additional_skills`. Put the scope-check instructions in `params.triage.additional_instructions`.
+   * **Stages defined directly in `factory.yaml`** - Put the scope-check instructions in the `scope` stage's `prompt` and require that stage to read `monorepo-ownership`.
+
+A matching label starts a run even when the request is outside the product's scope. The automation checks the label, not the issue's contents. The blueprint's scope check determines whether implementation proceeds.
 
 ## Scope the initial install
 
@@ -107,38 +117,51 @@ A matching label starts a run even when the issue describes out-of-scope work. T
 
 ## Check shared dependencies and involve their owners
 
-1. In the blueprint's implementation stage, define the assigned worker's editing scope:
+1. Limit what the implementation worker can change:
    * Keep changes inside the product directory.
    * Allow only the smallest additive shared-package edit needed for the product change.
    * Return larger shared-package changes to the foreman as out of scope.
    * Open product-only pull requests ready for review.
-2. Require the affected-package test command from the skill. It must select changed packages and their dependents. Include the command and results in the pull request:
+
+   Configure these instructions in `factory.yaml`:
+   * **Shared blueprint (`warp/core@^1`)** - Add `monorepo-ownership` to `params.implement.additional_skills`. Put the rules above in `params.implement.additional_instructions`.
+   * **Stages defined directly in `factory.yaml`** - Require the implementation stage's `prompt` to read `monorepo-ownership` and follow the rules above.
+
+2. Require the implementation worker to run the skill's tests and typechecks for changed packages and their dependents. Before comparing changes, require the worker to fetch the default branch. If it isn't `main`, replace `origin/main` in these commands with the correct branch.
 
    ```bash
    pnpm --filter "...[origin/main]" test
    pnpm --filter "...[origin/main]" run typecheck
    ```
 
-   Fetch the default branch before comparing. If it isn't `main`, change the ref.
+   For `warp/core@^1`, put these commands in `params.implement.verification_instructions`. Require the worker to include the commands and results in the pull request.
 
-3. Require the skill's escalation rule for pull requests that change shared packages:
+3. For changes to shared packages, require the implementation worker to follow these instructions from `monorepo-ownership`:
    * Open the pull request as a draft.
-   * Request review from the owning team or fallback team.
+   * Explicitly request review from the owning team or fallback team. GitHub does not automatically request code-owner reviews on draft pull requests.
    * Explain each shared edit in a "Shared packages" section.
    * Record the successful expanded install and passing tests and typechecks for the shared package and its dependents.
 
-   :::note
-   GitHub does not automatically request code-owner reviews on draft pull requests. Instruct the worker to request them explicitly.
-   :::
-4. In the review stage, require the shared-impact check before other review:
-   * Confirm every changed path outside the product appears in "Shared packages".
-   * Treat a missing draft status, review request, successful expanded install, or dependent-package check results as a blocking finding when shared packages change.
-5. Declare product scope and expected shared edits as `scope` outputs and implementation inputs. Pass the PR and affected-package results to review. Return corrections to the same implementation conversation and PR, then independently review the new head. Hand off shared edits as drafts for the owning team's decision.
-6. Apply and validate the factory definition:
-   * **Warp-managed factory:** Save the edits in the factory dashboard.
-   * **GitHub-backed factory:** Merge the edits into the production branch.
+4. Require the review worker to check the impact on shared packages before reviewing other changes:
+   * Confirm that every changed path outside the product directory appears in the pull request's "Shared packages" section.
+   * For shared-package changes, report a blocking finding if the pull request is not a draft, an owner-review request is missing, or the expanded install, tests, or typechecks lack passing results.
 
-   Confirm validation succeeds before testing. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
+   Configure these instructions in `factory.yaml`:
+   * **Shared blueprint (`warp/core@^1`)** - Add `monorepo-ownership` to `params.review.additional_skills`. Put the checks above in `params.review.additional_instructions`. Use `staffing` to assign the `review` stage to a separate worker for independent review.
+   * **Stages defined directly in `factory.yaml`** - Require the review stage's `prompt` to read `monorepo-ownership` and perform the checks above.
+
+5. If your stages are defined directly in `factory.yaml`, configure their inputs, outputs, and transitions:
+   * Pass product scope and expected shared-package edits from `scope` to implementation.
+   * Pass the pull request and affected-package check results to review.
+   * Return review findings to the same implementation conversation and pull request for correction.
+   * Send the revised pull request back for independent review of its latest commit.
+
+   With either blueprint configuration, hand off pull requests that change shared packages as drafts. Leave the decision to mark them ready to the owning team.
+6. Validate and apply the factory definition:
+   * **Warp-managed factory** - Save the edits in the factory dashboard and resolve any validation errors.
+   * **GitHub-backed factory** - Open a pull request for the definition changes. Confirm validation passes before merging into the factory's production branch.
+
+   Confirm the updated definition is applied before testing. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
 
 ## Test the factory
 
@@ -201,6 +224,8 @@ Tell me which labels, teams, and access I still have to create or grant.
 
 ## Related pages
 
+* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` with parameters and overlays, or eject it for inline stages
 * [Factory Skills](/factories/factory-skills/) - Where a shared skill lives and how workers read it
 * [Isolating Direct backend tasks with Git worktrees](/factories/self-hosting/direct-monorepo-worktrees/) - Share one monorepo checkout across self-hosted runs
 * [Runners for Warp Factories](/factories/runners/) - Images, setup commands, and the setup time limit
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Look up the specification for factory definitions
