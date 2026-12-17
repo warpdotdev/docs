@@ -13,6 +13,7 @@ const sections = sidebarTopics.map((topic) => ({
 ---
 
 <div class="hub-prototype not-content" data-hub-prototype={variant}>
+	{variant !== 'products' && (
 	<aside class="review-strip" aria-label="Prototype review controls" data-pagefind-ignore>
 		<div class="review-label">Landing-page study <span>· Not a published design</span></div>
 		<nav aria-label="Compare landing-page prototypes">
@@ -24,6 +25,7 @@ const sections = sidebarTopics.map((topic) => ({
 		</nav>
 		<p>Links open the existing docs with their current navigation. Use your browser’s Back button to return.</p>
 	</aside>
+	)}
 
 	<p class="hub-intro">Find the documentation for what you’re building, the terminal you use, or the agent you work with.</p>
 
@@ -116,6 +118,8 @@ const sections = sidebarTopics.map((topic) => ({
 		</div>
 	</section>
 
+	{variant !== 'products' && (
+	<>
 	<details class="all-sections">
 		<summary>All current docs sections</summary>
 		<nav aria-label="All current documentation sections">
@@ -130,6 +134,8 @@ const sections = sidebarTopics.map((topic) => ({
 		<p>Try finding instructions for creating your first factory, Terminal themes, Warp Agent capabilities, CLI installation, a standalone schedule, and billing. Note your first choice, any backtracking, and whether the destination matches its label.</p>
 		<a href="/">Compare with the current homepage</a>
 	</details>
+	</>
+	)}
 </div>
 
 <style>

@@ -39,7 +39,13 @@ for (const variant of hubVariants) {
 	assert.ok(document.querySelector('.hub-tools'), 'Neutral prototype header must render');
 	assert.equal(document.querySelector('.warp-topic-nav'), null, 'No selected product navigation');
 	assert.equal(document.querySelectorAll('[data-hub-prototype] h3').length, 3);
-	assert.equal(document.querySelectorAll('[aria-label="Compare landing-page prototypes"] a[aria-current="page"]').length, 1);
+	if (variant.id === 'products') {
+		assert.equal(document.querySelector('.review-strip'), null, 'Selected A has no study controls');
+		assert.equal(document.querySelectorAll('[data-hub-prototype] details').length, 0, 'Selected A has no bottom review dropdowns');
+	} else {
+		assert.equal(document.querySelectorAll('[aria-label="Compare landing-page prototypes"] a[aria-current="page"]').length, 1);
+		assert.equal(document.querySelectorAll('[data-hub-prototype] details').length, 2, 'Reference layouts keep their review controls');
+	}
 	const links = [...document.querySelectorAll('[data-hub-destination], [data-hub-resource]')]
 		.map((link) => link.getAttribute('href')).sort();
 	assert.equal(links.length, 21, 'Keep the destination set bounded');
