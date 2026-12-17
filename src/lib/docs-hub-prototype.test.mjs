@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { hubPrototypesEnabled, hubVariants, isHubPrototypePath } from './docs-hub-prototype.mjs';
+import { hubPrototypesEnabled, hubVariants, isHubPrototypePath, isProductDirectoryPath } from './docs-hub-prototype.mjs';
 
 test('review routes are absent from normal production builds', () => {
 	for (const flag of [undefined, '', '0', 'true', 'false']) {
@@ -30,7 +30,16 @@ test('the review namespace does not match public docs', () => {
 	}
 });
 
-test('three stable, distinct prototype routes are available', () => {
-	assert.deepEqual(hubVariants.map(({ id }) => id), ['products', 'tasks', 'directory']);
+test('both A treatments and the original reference routes are available', () => {
+	assert.deepEqual(hubVariants.map(({ id }) => id), ['products', 'products-windows', 'tasks', 'directory']);
 	assert.equal(new Set(hubVariants.map(({ id }) => id)).size, hubVariants.length);
+});
+
+test('the independent landing presentation applies only to A treatments', () => {
+	for (const path of ['/prototypes/docs-hub/products/', '/prototypes/docs-hub/products-windows']) {
+		assert.equal(isProductDirectoryPath(path), true);
+	}
+	for (const path of ['/', '/agents/', '/prototypes/docs-hub/tasks/', '/prototypes/docs-hub/products.md']) {
+		assert.equal(isProductDirectoryPath(path), false);
+	}
 });

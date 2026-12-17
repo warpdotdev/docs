@@ -1,6 +1,7 @@
 ---
-import { hubProducts, hubResources, productDirectoryProducts } from '../data/docs-hub-prototype';
-import { HUB_PROTOTYPE_PREFIX, hubVariants } from '../lib/docs-hub-prototype.mjs';
+import { hubProducts, hubResources } from '../data/docs-hub-prototype';
+import { HUB_PROTOTYPE_PREFIX, hubVariants, isProductDirectoryVariant } from '../lib/docs-hub-prototype.mjs';
+import DocsHubDirectory from './DocsHubDirectory.astro';
 import { sidebarTopics } from '../sidebar';
 
 interface Props { variant: string }
@@ -12,6 +13,9 @@ const sections = sidebarTopics.map((topic) => ({
 }));
 ---
 
+{isProductDirectoryVariant(variant) ? (
+	<DocsHubDirectory variant={variant} />
+) : (
 <div class="hub-prototype not-content" data-hub-prototype={variant}>
 	{variant !== 'products' && (
 	<aside class="review-strip" aria-label="Prototype review controls" data-pagefind-ignore>
@@ -28,27 +32,6 @@ const sections = sidebarTopics.map((topic) => ({
 	)}
 
 	<p class="hub-intro">Find the documentation for what you’re building, the terminal you use, or the agent you work with.</p>
-
-	{variant === 'products' && (
-		<section aria-label="Explore Warp">
-			<div class="section-heading"><h2>Explore Warp</h2><span>Choose your starting point</span></div>
-			<div class="product-grid">
-				{productDirectoryProducts.map((product, index) => (
-					<article class="product-card" data-product={product.id}>
-						<div class={`product-symbol symbol-${product.id}`} aria-hidden="true">{['⠿', '>_', '✳'][index]}</div>
-						<h3>{product.name}</h3>
-						<p>{product.summary}</p>
-						<ul class="doc-links">
-							<li><a href={product.href} data-hub-destination>{product.entryLabel}<span aria-hidden="true"> →</span></a></li>
-							{product.links.map((link) => (
-								<li><a href={link.href} data-hub-destination>{link.label}<span aria-hidden="true"> →</span></a></li>
-							))}
-						</ul>
-					</article>
-				))}
-			</div>
-		</section>
-	)}
 
 	{variant === 'tasks' && (
 		<>
@@ -137,6 +120,7 @@ const sections = sidebarTopics.map((topic) => ({
 	</>
 	)}
 </div>
+)}
 
 <style>
 	.hub-prototype { --hub-gap: 1.5rem; padding-bottom: 3rem; }
@@ -201,9 +185,9 @@ const sections = sidebarTopics.map((topic) => ({
 </style>
 
 <style is:global>
-	html:has([data-hub-prototype]) .main-pane .sl-container { max-width: 72rem; }
-	html:has([data-hub-prototype]) main { padding-top: 2rem; }
-	html:has([data-hub-prototype]) main > .content-panel:first-of-type { padding-bottom: 0; border: 0; }
-	html:has([data-hub-prototype]) h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.04em; }
-	html:has([data-hub-prototype]) main footer { display: none; }
+	html:has(.hub-prototype) .main-pane .sl-container { max-width: 72rem; }
+	html:has(.hub-prototype) main { padding-top: 2rem; }
+	html:has(.hub-prototype) main > .content-panel:first-of-type { padding-bottom: 0; border: 0; }
+	html:has(.hub-prototype) h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.04em; }
+	html:has(.hub-prototype) main footer { display: none; }
 </style>

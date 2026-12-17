@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { parseHTML } from 'linkedom';
-import { HUB_PROTOTYPE_PREFIX, hubVariants } from '../src/lib/docs-hub-prototype.mjs';
+import { HUB_PROTOTYPE_PREFIX, hubVariants, hubVisualTreatments, isProductDirectoryVariant } from '../src/lib/docs-hub-prototype.mjs';
 
 const output = new URL('../.vercel/output/static/', import.meta.url);
 const disabled = process.argv.includes('--disabled');
@@ -24,6 +24,7 @@ const revisedProductLinks = [
 ];
 
 for (const variant of hubVariants) {
+	const isDirectory = isProductDirectoryVariant(variant.id);
 	const page = new URL(`.${HUB_PROTOTYPE_PREFIX}${variant.id}/index.html`, output);
 	if (disabled) {
 		await assert.rejects(access(page), { code: 'ENOENT' });
@@ -39,8 +40,23 @@ for (const variant of hubVariants) {
 	assert.ok(document.querySelector('.hub-tools'), 'Neutral prototype header must render');
 	assert.equal(document.querySelector('.warp-topic-nav'), null, 'No selected product navigation');
 	assert.equal(document.querySelectorAll('[data-hub-prototype] h3').length, 3);
-	if (variant.id === 'products') {
-		assert.equal(document.querySelector('.review-strip'), null, 'Selected A has no study controls');
+	if (isDirectory) {
+		assert.equal(document.querySelector('.review-strip'), null, 'Selected A uses only visual comparison controls');
+		const toggles = [...document.querySelectorAll('[aria-label="Visual treatment"] a')];
+		assert.deepEqual(toggles.map((link) => link.getAttribute('href')), hubVisualTreatments.map((item) => `${HUB_PROTOTYPE_PREFIX}${item.variant}/`));
+		assert.equal(toggles.filter((link) => link.getAttribute('aria-current') === 'page').length, 1);
+		assert.equal(toggles.find((link) => link.getAttribute('aria-current') === 'page').getAttribute('href'), `${HUB_PROTOTYPE_PREFIX}${variant.id}/`);
+		assert.equal(document.querySelectorAll('.directory-intro').length, 1);
+		assert.equal(document.querySelectorAll('[data-primary-entry]').length, 3);
+		assert.equal(document.querySelectorAll('.product-visual [role="img"][aria-label]').length, 3);
+		assert.equal(document.querySelectorAll('.product-visual figcaption').length, 3);
+		assert.equal(document.querySelector('#copy-dropdown-wrapper'), null, 'Hub has no inherited article copy menu');
+		if (variant.id === 'products-windows') {
+			assert.equal(document.querySelectorAll('.window-stage').length, 3);
+			assert.ok([...document.querySelectorAll('.product-visual figcaption')].every((caption) => caption.textContent.includes('Illustrative')));
+		} else {
+			assert.equal(document.querySelectorAll('.product-visual svg[role="img"]').length, 3);
+		}
 		assert.equal(document.querySelectorAll('[data-hub-prototype] details').length, 0, 'Selected A has no bottom review dropdowns');
 	} else {
 		assert.equal(document.querySelectorAll('[aria-label="Compare landing-page prototypes"] a[aria-current="page"]').length, 1);
@@ -51,8 +67,8 @@ for (const variant of hubVariants) {
 	assert.equal(links.length, 21, 'Keep the destination set bounded');
 	assert.equal(new Set(links).size, links.length, 'No duplicate destination padding');
 	const products = [...document.querySelectorAll('[data-hub-prototype] article[data-product]')];
-	assert.deepEqual(products.map((product) => product.querySelector('p').textContent), variant.id === 'products' ? revisedSummaries : originalSummaries);
-	if (variant.id === 'products') {
+	assert.deepEqual(products.map((product) => product.querySelector('p').textContent), isDirectory ? revisedSummaries : originalSummaries);
+	if (isDirectory) {
 		assert.deepEqual(products.map((product) => [...product.querySelectorAll('[data-hub-destination]')].map((link) => link.getAttribute('href'))), revisedProductLinks, 'A must use the approved link order, with CLI last');
 	} else {
 		originalLinks ??= links;
@@ -82,5 +98,5 @@ const { document: home } = parseHTML(await readFile(new URL('index.html', output
 assert.equal(home.querySelector('[data-hub-prototype]'), null, 'The public homepage stays unchanged');
 assert.ok(home.querySelector('.warp-topic-nav'), 'Existing docs navigation stays available');
 console.log(disabled
-	? 'Normal build excludes all three review routes; public homepage remains unchanged.'
-	: `Revised A and original B/C validated; ${destinations.size} linked destinations resolve; discovery indexes exclude prototypes.`);
+	? `Normal build excludes all ${hubVariants.length} review routes; public homepage remains unchanged.`
+	: `Both visual treatments of A and original B/C validated; ${destinations.size} linked destinations resolve; discovery indexes exclude prototypes.`);
