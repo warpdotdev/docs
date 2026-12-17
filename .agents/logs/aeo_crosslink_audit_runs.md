@@ -8,6 +8,16 @@ This log tracks every run of the `aeo_crosslink_audit` skill — both runs that 
 
 ---
 
+## 2026-12-14 — PR opened
+
+- **Run**: https://platform.staging.warp.dev/rBn42naTYeqJPuRZ7i7KOR/runs/01a27511-57d0-753b-8165-ca274cfbc9fd
+- **Source signals**: Peec available (native MCP, resolved Warp project; bounded 2026-11-14–2026-12-14 prompts, queries, actions, and URL citations), GSC unavailable (GSC_SERVICE_ACCOUNT_CREDENTIALS_JSON missing); Peec and existing-docs fallback completed
+- **PR**: https://github.com/warpdotdev/docs/pull/1223
+- **Links proposed / added**: 5 proposed, 5 added
+- **Pages touched**: src/content/docs/agents/capabilities/computer-use/browser-use.mdx, src/content/docs/agents/capabilities/computer-use/testing-and-recordings.mdx, src/content/docs/factories/harnesses/index.mdx, src/content/docs/factories/runners.mdx, src/content/docs/factories/factory-home.mdx
+- **Themes**: Computer Use browser/recording retrieval → preview URLs and Finding and sharing artifacts; agent harnesses → factory dashboard; self-hosted runner registry auth → private container registry; Factory Home Waiting on you → blueprint gates
+- **No-change reason**: N/A
+
 ## 2026-12-07 — PR opened
 
 - **Run**: https://platform.staging.warp.dev/rBn42naTYeqJPuRZ7i7KOR/runs/01a25104-d416-7646-bdf9-7a8c714d946c

@@ -6,7 +6,7 @@ description: >-
 ---
 import VideoEmbed from '@components/VideoEmbed.astro';
 
-Team admins can configure shared provider API keys and OpenAI-compatible endpoints for local and [cloud Warp Agent runs](/platform/). Team members select the configured models without handling the credentials themselves.
+Team admins can configure shared provider API keys and custom inference endpoints for local and [cloud agent runs](/platform/). Team members select the configured models without handling the credentials themselves.
 
 Unlike [personal BYOK](/agents/inference/bring-your-own-api-key/) and [personal endpoints](/agents/inference/custom-inference-endpoint/), team-managed configuration is stored securely by Warp and is available to cloud agents.
 
@@ -16,16 +16,14 @@ Unlike [personal BYOK](/agents/inference/bring-your-own-api-key/) and [personal 
 
 | Product | Plans that include team-managed keys and endpoints |
 | --- | --- |
-| Warp Terminal | Business and Enterprise |
+| Warp Agent | Business and Enterprise |
 | Warp Factories | Scale and Enterprise |
-
-For Warp Factories, these credentials configure inference for the Warp Agent, not a third-party harness. See [harness authentication](/factories/harnesses/authentication/) for those credentials.
 
 ## Key features
 
 * **Admin-configured, shared across the team** - An admin sets provider keys and custom endpoints once in the Admin Panel, and they appear automatically in every member's model picker.
-* **Local and cloud runs** - Use your team's providers with the Warp Agent in either location.
-* **First-party keys and custom endpoints** - Configure API keys for OpenAI, Anthropic, and Google, and add one or more OpenAI-compatible custom endpoints (for example, OpenRouter or LiteLLM).
+* **Local and cloud runs** - Use your team's providers with the Warp Agent locally or in the cloud. Custom endpoints also support [compatible third-party harnesses](#harness-compatibility) in cloud and factory runs.
+* **First-party keys and custom endpoints** - Configure API keys for OpenAI, Anthropic, and Google, or add custom endpoints such as OpenRouter, LiteLLM, or Fireworks.
 * **Optional personal configuration** - Admins choose whether members may also add their own [API keys](/agents/inference/bring-your-own-api-key/) and [endpoints](/agents/inference/custom-inference-endpoint/). See [member key precedence](#member-key-precedence) for how Warp chooses a key.
 
 ## How team-managed providers differ from self-serve BYOK and BYOLLM
@@ -40,14 +38,31 @@ Warp offers several ways to bring your own AI infrastructure. Use this table to 
 | **[BYOLLM — AWS Bedrock](/enterprise/enterprise-features/byollm-aws-bedrock/)** | Team admin (Admin Panel) | Cloud-native IAM (no stored keys) | Yes | Enterprise agreement |
 | **[BYOLLM — Gemini Enterprise](/enterprise/enterprise-features/byollm-gemini-enterprise/)** | Team admin (Admin Panel) | Cloud-native IAM (no stored keys) | No (interactive sessions only) | Enterprise agreement |
 
-Choose team-managed keys and endpoints to route through provider APIs (OpenAI, Anthropic, Google) or an OpenAI-compatible endpoint using stored keys. Under an Enterprise agreement, [AWS Bedrock BYOLLM](/enterprise/enterprise-features/byollm-aws-bedrock/) instead uses cloud-native IAM routing through your AWS account, including cloud agent support. [Gemini Enterprise BYOLLM](/enterprise/enterprise-features/byollm-gemini-enterprise/) routes through Vertex AI in your Google Cloud project for interactive sessions only.
+Choose team-managed keys and endpoints to route through provider APIs (OpenAI, Anthropic, Google) or a custom inference endpoint using stored keys. Under an Enterprise agreement, [AWS Bedrock BYOLLM](/enterprise/enterprise-features/byollm-aws-bedrock/) instead uses cloud-native IAM routing through your AWS account, including cloud agent support. [Gemini Enterprise BYOLLM](/enterprise/enterprise-features/byollm-gemini-enterprise/) routes through Vertex AI in your Google Cloud project for interactive sessions only.
 
 ## How it works
 
 ### First-party keys and custom endpoints
 
 * **First-party keys (BYOK)** - The admin adds an API key for a provider Warp supports (OpenAI, Anthropic, or Google). Members select the normal Warp model for that provider, and Warp uses the team key unless a permitted personal key takes precedence in a local run. See [member key precedence](#member-key-precedence).
-* **Custom endpoints (BYOE)** - The admin adds one or more OpenAI-compatible Chat Completions endpoints. Each endpoint has a name, a base URL, an API key, and one or more models, where each model has a model name (sent to the endpoint) and an optional alias (shown to members). Team endpoint models appear in every member's model picker as their own entries, labeled with the endpoint name.
+* **Custom endpoints (BYOE)** - An admin configures an endpoint's name, API schema, base URL, API key, and available models. Each model has an identifier, called a model slug, that Warp sends to the endpoint. An optional display alias gives members a readable name for the model.
+
+<span id="third-party-harness-compatibility" />
+
+### Harness compatibility
+
+First-party API keys apply to the Warp Agent only. Custom endpoints support the harnesses and API schemas below. Third-party harness support applies to cloud and factory runs.
+
+When a third-party harness uses a custom endpoint model, Warp uses the endpoint's stored API key instead of a separate [harness auth secret](/factories/harnesses/authentication/). For provider-direct credentials, follow that authentication guide.
+
+| Harness | Supported endpoint schemas |
+| --- | --- |
+| Warp Agent | OpenAI Chat Completions, OpenAI Responses, Anthropic Messages |
+| Claude Code | Anthropic Messages |
+| Codex | OpenAI Responses (ACP runs; native PTY gateways aren't supported) |
+| Pi | Anthropic Messages, OpenAI Responses, OpenAI Chat Completions |
+
+If a selected custom endpoint is disabled, missing, or misconfigured at run startup, the run fails rather than falling back to another provider.
 
 ### Member key precedence
 
@@ -60,7 +75,7 @@ These provider-key precedence rules do not override an enforced [Claude Platform
 
 ### Cloud agents
 
-[Cloud Warp Agent runs](/platform/) can use your team's keys and endpoints when you select a configured provider model or endpoint. Auto uses Warp-provided inference; see [billing behavior](#billing-behavior). Personal keys and endpoints stored on a member's device aren't copied to cloud runs.
+[Cloud agent runs](/platform/) can use your team's keys and endpoints when you select a configured provider model or custom endpoint. Auto uses Warp-provided inference; see [billing behavior](#billing-behavior). Personal keys and endpoints stored on a member's device aren't copied to cloud runs.
 
 ## Configuring team-managed keys and endpoints
 
@@ -69,20 +84,32 @@ These provider-key precedence rules do not override an enforced [Claude Platform
 * You have admin access to your team's [Admin Panel](/enterprise/team-management/admin-panel/).
 * Your organization has a [plan that includes team-managed inference](#plan-eligibility).
 
-### Configure keys and endpoints
+For custom endpoints, check network access before adding the base URL:
 
-Configure team providers from the [Admin Panel](/enterprise/team-management/admin-panel/) **Models** page, where a **First-party API keys** card and a **Custom endpoints** card sit alongside the Direct API and AWS Bedrock cards.
+* **Warp Agent** - The endpoint must be reachable from Warp's servers, even with self-hosted runners. [Private networking](/enterprise/enterprise-features/private-networking/) is an option for supported Enterprise deployments.
+* **Third-party harnesses** - The endpoint must use a public HTTPS URL without query strings or fragments and be reachable from the run's execution environment. Private networking isn't supported for this path.
+
+See [Networking for BYO inference endpoints](/factories/security/#networking-for-byo-inference-endpoints) for connection and allowlisting requirements.
+
+### Configure keys and endpoints
 
 1. Open the [Admin Panel](https://app.warp.dev/admin/) and confirm the team. In an Enterprise workspace, under "Team admin", click the team name, then **Models**. For a self-serve team, open **Models** for that team.
 2. To add a team API key, use the **First-party API keys** card: enter the key for a provider (OpenAI, Anthropic, or Google) and save it. Each provider row shows whether a key is configured without revealing the stored value.
-3. To add a team custom endpoint, use the **Custom endpoints** card: enter a name, a base URL, an API key, and at least one model (a model name plus an optional alias), then save. An endpoint can't be saved without a name, a valid base URL, an API key, and at least one model.
-4. Choose whether members may add their own keys and endpoints. When this is off, Warp won't use any key or endpoint a member adds, even if they've saved one — their saved keys are preserved for when it's turned back on.
+3. To add a team custom endpoint, use the **Custom endpoints** card. Enter a name and select an [API schema compatible with your harness](#harness-compatibility). Enter the base URL and API key.
+4. In the endpoint's model list, enter the model slug accepted by your endpoint. Optionally, add a display alias for members to see in the model picker. For OpenRouter, LiteLLM, and Fireworks, click **Discover models** to search for and add models instead of entering slugs manually.
+
+   For these supported gateways, optionally select **Automatically discover models when model pickers open** to add new models when members open a model picker. Discovery preserves your aliases and disabled models.
+
+5. Save the endpoint after adding at least one model.
+6. Choose whether members may add their own keys and endpoints. When this is off, Warp won't use any key or endpoint a member adds, even if they've saved one. Their saved keys are preserved for when it's turned back on.
 
 The team's enabled models appear in members' model pickers when their team settings refresh.
 
-:::note
-A team endpoint's base URL must be reachable from Warp's hosted services, even with self-hosted runners. See [Networking for BYO inference endpoints](https://docs.warp.dev/factories/security/#networking-for-byo-inference-endpoints) for IP allowlisting, or [connect a private LLM gateway through private networking](/enterprise/enterprise-features/private-networking/).
-:::
+### Applying an endpoint to existing factories
+
+After you save an endpoint, Warp opens the **Override existing factory** dialog if existing factories or workers use a compatible harness and a specific model available on the endpoint. To switch those factories or workers to the endpoint, select them in the dialog. Automatic model selections such as `auto` or `best` aren't included.
+
+The dialog updates only factories whose definitions are hosted by Warp. For GitHub-backed factories, update the [custom endpoint model references in the repository definition files](/factories/factory-as-code/#custom-inference-endpoints-and-byok) instead.
 
 <span id="keep-inference-on-your-teams-providers" />
 
@@ -96,7 +123,7 @@ This doesn't disable member-managed keys and endpoints. Review that separate set
 
 Members select a model from the picker without configuring team credentials:
 
-* **Custom endpoints** - Each enabled team endpoint model appears in the model picker as its own entry, showing the model's name (or alias) and the endpoint name. Members select it like any other model.
+* **Custom endpoints** - Each enabled team endpoint model appears in the model picker as its own entry, showing the model's slug or display alias and the endpoint name. Compatible third-party harness model pickers label endpoint models `(Custom)`. Members select them like any other model.
 * **First-party keys** - Members select the standard model for a provider (for example, a Claude, GPT, or Gemini model), and requests route through the team key, subject to [member key precedence for local runs](#member-key-precedence).
 
 If the admin allows members to add their own keys and endpoints, members can still do so through the standard self-serve [BYOK](/agents/inference/bring-your-own-api-key/) and [custom inference endpoint](/agents/inference/custom-inference-endpoint/) settings.
@@ -105,9 +132,9 @@ If the admin allows members to add their own keys and endpoints, members can sti
 
 * **Provider-billed inference** - Your provider or endpoint bills team-routed inference directly rather than consuming Warp-provided inference usage.
 * **Auto uses Warp-provided inference** - Auto consumes Warp usage. Select a specific model or endpoint to use your team's provider. [Custom routers](/agents/inference/custom-routers/) apply provider keys after choosing a model; local runs follow [member key precedence](#member-key-precedence). Routers cannot target endpoint models.
-* **Other Warp charges remain** - Customer-supplied inference incurs [platform charges](/support-and-community/plans-and-billing/platform-credits/#when-platform-charges-apply) according to the product and plan billed for the run. Cloud runs on Warp-hosted compute also incur [compute charges](/support-and-community/plans-and-billing/credits/#compute-usage).
+* **Other Warp charges remain** - Customer-supplied inference incurs [platform charges](/support-and-community/plans-and-billing/usage-and-billing/#when-platform-charges-apply) according to the product and plan billed for the run. Cloud runs on Warp-hosted compute also incur [compute charges](/support-and-community/plans-and-billing/usage-and-billing/#compute-usage).
 
-External inference bills are not fully represented in Warp's totals. See [usage and billing](/support-and-community/plans-and-billing/credits/#charges-and-estimates) for cost-reporting limitations.
+External inference bills are not fully represented in Warp's totals. See [usage and billing](/support-and-community/plans-and-billing/usage-and-billing/#charges-and-estimates) for cost-reporting limitations.
 
 <span id="how-secrets-are-stored-and-used" />
 
@@ -115,7 +142,9 @@ External inference bills are not fully represented in Warp's totals. See [usage 
 
 Warp encrypts team API keys and endpoint URLs at rest. Members receive model names, endpoint names, aliases, and whether a provider key is configured, not the stored keys or endpoint URLs.
 
-Warp uses the stored credentials to call your provider without delivering them to member devices or cloud agent environments.
+For the Warp Agent, Warp uses the stored credentials from Warp's servers without delivering them to member devices or cloud agent environments.
+
+For third-party harnesses (Claude Code, Codex, and Pi) running against a team custom endpoint, Warp delivers the resolved gateway URL and API key to the authorized cloud run sandbox at startup so the harness can call the gateway directly. Same-user code and the execution host can read that key during the run. See [factory security credential boundaries](/factories/security/#credential-boundaries) for details.
 
 ### Zero Data Retention (ZDR)
 

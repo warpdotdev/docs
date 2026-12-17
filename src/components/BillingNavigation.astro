@@ -1,0 +1,13 @@
+---
+import migration from '../data/billing-migration.json';
+interface Props {
+	page: keyof typeof migration;
+}
+const config = migration[Astro.props.page];
+---
+<script type="application/json" data-billing-navigation set:html={JSON.stringify(config).replace(/</g, '\\u003c')} />
+<script>
+	import { installBillingNavigation } from '../lib/billing-navigation.mjs';
+	const data = document.querySelector('script[data-billing-navigation]');
+	if (data?.textContent) installBillingNavigation(JSON.parse(data.textContent));
+</script>

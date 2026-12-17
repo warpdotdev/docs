@@ -41,6 +41,7 @@ Most native keys accept lists or matcher objects. Exceptions:
 
 * **Linear and Slack name aliases** - Plain lists only; don't combine an alias with its native key.
 * **GitHub `skip_bots`** - A scalar: `all` (default), `self`, or `none`.
+* **Jira `jql`** - A query string, not a list or matcher object. See [Jira queries](#jira-queries).
 * **Microsoft Teams `team_ids` and `channel_ids`** - `in` only, with required scope described below.
 * **Webhook `webhook_ids`** - Exactly one included UID; `payload` uses a [JSON pattern](/factories/automations/#payload-filters-for-webhook-triggers).
 * **Schedules** - Declare `schedule`, not a `schedule_ids` matcher.
@@ -193,14 +194,35 @@ Use `provider: jira` with the [Jira integration](/factories/integrations/jira/).
 
 | Event | Native filter keys | Example `filter` |
 | --- | --- | --- |
-| `issue_created`, `issue_labeled` | `project_keys`, `labels` | `{project_keys: [ENG], labels: [factory-ready]}` |
-| `status_changed` | `project_keys`, `status_ids` | `{project_keys: [ENG], status_ids: ["10001"]}` |
-| `agent_session_created` | `project_keys`, `labels`, `keywords` | `{project_keys: [ENG], labels: [factory-ready]}` |
-| `app_mentioned` | `project_keys`, `labels`, `keywords` | `{project_keys: [ENG], keywords: [investigate]}` |
+| `issue_created`, `issue_labeled` | `project_keys`, `labels`, `jql` | `{project_keys: [ENG], labels: [factory-ready]}` |
+| `status_changed` | `project_keys`, `status_ids`, `jql` | `{project_keys: [ENG], status_ids: ["10001"]}` |
+| `agent_session_created` | `project_keys`, `labels`, `keywords`, `jql` | `{project_keys: [ENG], labels: [factory-ready]}` |
+| `app_mentioned` | `project_keys`, `labels`, `keywords`, `jql` | `{project_keys: [ENG], keywords: [investigate]}` |
 
 `project_keys` uses keys such as `ENG`; `status_ids` uses string IDs, not status names. Labels are case-sensitive names. `issue_labeled` matches newly added included labels and checks excluded labels against the current set. Session and mention labels refer to the issue's current labels. Jira has no authoring aliases.
 
-`app_mentioned` matches comments that mention the installed Warp app, including replies. Its keywords match the comment's text, excluding mention markup, not the issue's title or description. For `agent_session_created`, `keywords` is accepted for compatibility but doesn't restrict matching; use projects and labels to narrow sessions.
+`app_mentioned` matches comments that mention the installed Warp app, including replies. Its keywords match the comment's text, excluding mention markup, not the issue's title or description. For `agent_session_created`, `keywords` is accepted for compatibility but doesn't restrict matching; use projects and labels, or `jql`, to narrow sessions.
+
+### Jira queries
+
+All Jira events accept `jql` to select work items with a Jira Query Language query. It is a non-blank string of up to 10,000 characters after trimming surrounding whitespace.
+
+`jql` replaces project and current-label filters. Don't combine it with non-empty `project_keys` or current-label matchers. Move those conditions, including exclusions, into the query. Event-specific filters still apply:
+
+* **`issue_labeled`** - `labels.in` can select newly added labels alongside `jql`; `labels.not_in` can't be combined with `jql`.
+* **`status_changed`** - `status_ids` can restrict the destination status alongside `jql`.
+* **`app_mentioned`** - `keywords` can restrict the mentioning comment alongside `jql`. The `agent_session_created` keyword exception still applies.
+
+This trigger matches comments mentioning Warp that contain `investigate`, only on work items in `ENG` with the `factory-ready` label and without `blocked`:
+
+```yaml
+triggers:
+  - provider: jira
+    event: app_mentioned
+    filter:
+      jql: 'project = ENG AND labels = "factory-ready" AND labels NOT IN ("blocked")'
+      keywords: [investigate]
+```
 
 ## Microsoft Teams
 

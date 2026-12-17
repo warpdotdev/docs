@@ -3297,7 +3297,7 @@ paths:
         This returns zero or one trial, with `matched_attempt_number` identifying
         the matching attempt. Judge runs and spawned descendant runs do not match.
         This lookup accepts `include` and an omitted `limit` or `limit=1`, but
-        no cursor or other filters. Filtering by scorer is not supported.
+        no cursor or other filters.
       tags:
         - factory-benchmarks
       security:
@@ -3325,6 +3325,24 @@ paths:
             type: array
             items:
               $ref: '#/components/schemas/BenchmarkTrialState'
+        - name: scorer_result
+          in: query
+          description: |
+            Select trials by scorer result, written as `<scorer_uid>:pass`,
+            `<scorer_uid>:fail`, `<scorer_uid>:unscored`, `any:pass`,
+            `any:fail`, or `any:unscored`. Scorer UIDs are listed in the run's
+            `details.scorers`. `any` selects a trial where at least one scorer
+            has the verdict. `unscored` matches trials whose scoring finished
+            without a counted score. Only succeeded trials match. Repeated
+            values for one named scorer or `any` match any of those results;
+            named scorer selectors and `any` must all match. A scorer UID that
+            is not one of the run's scorers is invalid.
+          style: form
+          explode: true
+          schema:
+            type: array
+            items:
+              type: string
         - name: agent_run_id
           in: query
           schema:
@@ -4119,6 +4137,12 @@ paths:
             Exact public user UID filter within the authorized Factory and
             team scope. In `mine` scope this can only match the authenticated
             user.
+          required: false
+          schema:
+            type: string
+        - name: run_id
+          in: query
+          description: Exact producing run ID filter within the authorized Factory and team scope.
           required: false
           schema:
             type: string
@@ -6489,12 +6513,14 @@ paths:
         in the selected team and its workspace. Each outcome is a separate
         event. Results are ordered by occurred_at, newest first.
 
-        All query parameters are optional. Only factory_uid can be repeated.
-        Filters are combined with AND. A request without filters includes events
+        All query parameters are optional. Repeat factory_uid, automation_id,
+        event_type, or app_filter to match any selected value in that category.
+        Categories are combined with AND. A request without filters includes events
         with no recorded item. The maximum time window is 31 days.
 
         For example, to find runs started by GitHub activity on pull request 12:
-        `?event_type=new_run&provider=github&item_type=pull_request&container_id=123&item_ref=12`.
+        use `event_type=new_run` and an `app_filter` JSON object
+        `{"provider":"github","container_ids":["123"],"items":[{"type":"pull_request","refs":["12"]}]}`.
       security:
         - bearerAuth: []
       parameters:
@@ -6512,10 +6538,15 @@ paths:
               minLength: 1
         - name: automation_id
           in: query
-          description: Match the automation ID exactly.
+          description: Match any listed automation ID (at most 100 nonblank values).
+          style: form
+          explode: true
           schema:
-            type: string
-            format: uuid
+            type: array
+            maxItems: 100
+            items:
+              type: string
+              format: uuid
         - name: start_date
           in: query
           description: 'Inclusive lower bound on occurred_at, in RFC3339 with a time zone. Defaults to seven days before end_date.'
@@ -6530,38 +6561,34 @@ paths:
             format: date-time
         - name: event_type
           in: query
-          description: Select a delivery event type. Omit to list all supported types.
+          description: Match any selected delivery event type. Omit to list all supported types.
+          style: form
+          explode: true
           schema:
-            $ref: '#/components/schemas/WebhookDeliveryEventType'
-        - name: provider
-          in: query
-          description: Select one webhook provider.
-          schema:
-            $ref: '#/components/schemas/WebhookDeliveryProvider'
-        - name: item_type
-          in: query
-          description: |
-            Kind of primary item. Omit provider to match this type across providers.
-            GitHub supports pull_request, issue, and commit; GitLab supports merge_request
-            and commit; Azure DevOps supports pull_request and work_item. Linear and Jira
-            support issue. Slack and Teams support thread. Custom webhooks have no item type.
-          schema:
-            $ref: '#/components/schemas/WebhookDeliveryItemType'
-        - name: item_ref
+            type: array
+            maxItems: 100
+            items:
+              $ref: '#/components/schemas/WebhookDeliveryEventType'
+        - name: app_filter
           in: query
           description: |
-            Requires both provider and item_type. For a GitHub issue or pull request,
-            use its number (for example, `12`) and set container_id to the repository ID.
-            For a Linear or Jira issue, use its key (for example, `ENG-123`).
-            No other provider or item type supports item_ref. For GitLab, filter by
-            project ID using container_id; for Azure DevOps, use the repository ID.
+            Repeat with URL-encoded JSON App objects to match any App group.
+            Each object has provider, optional container_ids, and optional items
+            containing type and refs. Containers match with OR, items match with
+            OR, and references match with OR within their item type. Containers
+            and items combine with AND within the App. Empty lists are unrestricted.
+            One object per provider and one item per type. Each value list allows
+            at most 100 nonblank values; total decoded JSON must not exceed 16 KiB.
+            Unknown fields and unsupported provider/type/reference combinations
+            are rejected.
+          style: form
+          explode: true
           schema:
-            type: string
-        - name: container_id
-          in: query
-          description: 'Match the recorded container.id exactly. Requires provider. This is a repository ID for GitHub or Azure DevOps, a project ID for GitLab or Jira, a team ID for Linear, a channel ID for Slack or Teams, or a webhook ID for a custom webhook.'
-          schema:
-            type: string
+            type: array
+            maxItems: 8
+            items:
+              type: string
+              description: JSON-encoded WebhookDeliveryAppFilter.
         - name: limit
           in: query
           description: Maximum events per page.
@@ -9217,159 +9244,161 @@ components:
             stored default; use "warp" to force Warp-hosted execution over a
             self-hosted workspace default.
     AgentResponse:
-      type: object
-      required:
-        - uid
-        - name
-        - available
-        - created_at
-        - updated_at
-        - secrets
-        - skills
-        - memory
-        - default_runner_uid
-      properties:
-        uid:
-          type: string
-          description: Unique identifier for the agent
-        name:
-          type: string
-          description: Name of the agent
-        description:
-          type:
-            - string
-            - 'null'
-          description: Optional description of the agent
-        prompt:
-          type:
-            - string
-            - 'null'
-          description: |
-            Optional base prompt for this agent
-        environment_id:
-          type: string
-          description: |
-            Default cloud environment ID for runs executed by this agent;
-            the precedence order for environment resolution is:
-            1. The environment specified on the run itself
-            2. The agent's default environment
-            3. An empty environment
-        default_runner_uid:
-          type: string
-          description: |
-            Default runner UID for runs executed by this agent; when set,
-            it overrides the selected environment's default runner for
-            runs that do not specify their own `runner_id`. The precedence
-            order for runner resolution is:
-            1. The runner specified on the run itself
-            2. The agent's default runner
-            3. The selected environment's default runner
-            4. The environment's legacy inline compute fields
-            5. System defaults
-        available:
-          type: boolean
-          description: Whether the agent is currently enabled. Defaults to true.
-        created_at:
-          type: string
-          format: date-time
-          description: When the agent was created (RFC3339)
-        updated_at:
-          type: string
-          format: date-time
-          description: When the agent was last updated (RFC3339)
-        secrets:
-          type: array
-          items:
-            $ref: '#/components/schemas/SecretRef'
-          description: |
-            Secrets that this agent may access by default.
-        skills:
-          type: array
-          items:
-            type: string
-          description: |
-            Ordered list of normalized skill specs associated with this agent.
-            Always present; empty when no skills are attached.
-        base_model:
-          type: string
-          description: |
-            Base model for runs executed by this agent; the precedence
-            order for model resolution is:
-            1. The model specified on the run itself
-            2. The agent's base model
-            3. The team's default model
-        inference_providers:
-          allOf:
-            - $ref: '#/components/schemas/InferenceProvidersConfig'
-          description: |
-            The agent's stored inference provider settings. May be overridden
-            by run-level config; if empty, falls back to the workspace's
-            admin-configured defaults.
-        memory:
-          allOf:
-            - $ref: '#/components/schemas/AgentMemoryResponse'
-          description: |
-            Memory settings for this agent.
-            Always present; attached_stores is empty when no team stores are attached.
-        mcp_servers:
-          type: object
-          additionalProperties:
-            $ref: '#/components/schemas/MCPServerConfig'
-          description: |
-            MCP server configurations attached to this agent by default.
-            Run-level MCP config takes precedence over this agent-level default.
-        base_harness:
-          type: string
-          deprecated: true
-          description: |
-            Default harness for runs executed by this agent; the
-            precedence order for harness resolution is:
-            1. The harness specified on the run itself
-            2. The agent's base harness
-            3. Warp
-            Deprecated: use harness instead, which carries the full
-            {type, model_id, reasoning_level} default.
-        harness:
-          allOf:
-            - $ref: '#/components/schemas/Harness'
-          description: |
-            Default harness for runs executed by this agent. Absent when the
-            agent has no harness default. A stored model_id/reasoning_level
-            pair is still returned even if the model has since left the
-            harness's catalog.
-        credential_strategy:
-          allOf:
-            - $ref: '#/components/schemas/AgentCredentialStrategy'
-          description: |
-            Default credential strategy for runs executed by this agent.
-            Absent when the agent has no default. The precedence order for
-            credential strategy resolution is:
-            1. The strategy specified on the run itself
-            2. The agent's default strategy
-            3. The factory's default strategy, for factory-seeded agents
-            4. EXECUTOR
-            The resolved strategy is credential-validated at run creation;
-            an unavailable credential rejects the request before execution.
-        harness_auth_secrets:
-          allOf:
-            - $ref: '#/components/schemas/HarnessAuthSecrets'
-          description: |
-            Per-harness authentication secrets configured on this agent.
-            Each field names a managed secret for the corresponding harness.
-            Secrets can be overridden per run.
-        on_behalf_of_enabled:
-          type: boolean
-          description: |
-            Whether runs created with this agent's API key may use the on_behalf_of
-            field to attribute runs to another team member.
-        worker_host:
-          type: string
-          description: |
-            Default worker host for runs executed by this agent, or empty
-            when unset; the precedence order for worker host resolution is:
-            1. The host specified on the run itself
-            2. The agent's default host
-            3. The workspace default host
+      allOf:
+        - $ref: '#/components/schemas/SharedFactoryComponentSourceReference'
+        - type: object
+          required:
+            - uid
+            - name
+            - available
+            - created_at
+            - updated_at
+            - secrets
+            - skills
+            - memory
+            - default_runner_uid
+          properties:
+            uid:
+              type: string
+              description: Unique identifier for the agent
+            name:
+              type: string
+              description: Name of the agent
+            description:
+              type:
+                - string
+                - 'null'
+              description: Optional description of the agent
+            prompt:
+              type:
+                - string
+                - 'null'
+              description: |
+                Optional base prompt for this agent
+            environment_id:
+              type: string
+              description: |
+                Default cloud environment ID for runs executed by this agent;
+                the precedence order for environment resolution is:
+                1. The environment specified on the run itself
+                2. The agent's default environment
+                3. An empty environment
+            default_runner_uid:
+              type: string
+              description: |
+                Default runner UID for runs executed by this agent; when set,
+                it overrides the selected environment's default runner for
+                runs that do not specify their own `runner_id`. The precedence
+                order for runner resolution is:
+                1. The runner specified on the run itself
+                2. The agent's default runner
+                3. The selected environment's default runner
+                4. The environment's legacy inline compute fields
+                5. System defaults
+            available:
+              type: boolean
+              description: Whether the agent is currently enabled. Defaults to true.
+            created_at:
+              type: string
+              format: date-time
+              description: When the agent was created (RFC3339)
+            updated_at:
+              type: string
+              format: date-time
+              description: When the agent was last updated (RFC3339)
+            secrets:
+              type: array
+              items:
+                $ref: '#/components/schemas/SecretRef'
+              description: |
+                Secrets that this agent may access by default.
+            skills:
+              type: array
+              items:
+                type: string
+              description: |
+                Ordered list of normalized skill specs associated with this agent.
+                Always present; empty when no skills are attached.
+            base_model:
+              type: string
+              description: |
+                Base model for runs executed by this agent; the precedence
+                order for model resolution is:
+                1. The model specified on the run itself
+                2. The agent's base model
+                3. The team's default model
+            inference_providers:
+              allOf:
+                - $ref: '#/components/schemas/InferenceProvidersConfig'
+              description: |
+                The agent's stored inference provider settings. May be overridden
+                by run-level config; if empty, falls back to the workspace's
+                admin-configured defaults.
+            memory:
+              allOf:
+                - $ref: '#/components/schemas/AgentMemoryResponse'
+              description: |
+                Memory settings for this agent.
+                Always present; attached_stores is empty when no team stores are attached.
+            mcp_servers:
+              type: object
+              additionalProperties:
+                $ref: '#/components/schemas/MCPServerConfig'
+              description: |
+                MCP server configurations attached to this agent by default.
+                Run-level MCP config takes precedence over this agent-level default.
+            base_harness:
+              type: string
+              deprecated: true
+              description: |
+                Default harness for runs executed by this agent; the
+                precedence order for harness resolution is:
+                1. The harness specified on the run itself
+                2. The agent's base harness
+                3. Warp
+                Deprecated: use harness instead, which carries the full
+                {type, model_id, reasoning_level} default.
+            harness:
+              allOf:
+                - $ref: '#/components/schemas/Harness'
+              description: |
+                Default harness for runs executed by this agent. Absent when the
+                agent has no harness default. A stored model_id/reasoning_level
+                pair is still returned even if the model has since left the
+                harness's catalog.
+            credential_strategy:
+              allOf:
+                - $ref: '#/components/schemas/AgentCredentialStrategy'
+              description: |
+                Default credential strategy for runs executed by this agent.
+                Absent when the agent has no default. The precedence order for
+                credential strategy resolution is:
+                1. The strategy specified on the run itself
+                2. The agent's default strategy
+                3. The factory's default strategy, for factory-seeded agents
+                4. EXECUTOR
+                The resolved strategy is credential-validated at run creation;
+                an unavailable credential rejects the request before execution.
+            harness_auth_secrets:
+              allOf:
+                - $ref: '#/components/schemas/HarnessAuthSecrets'
+              description: |
+                Per-harness authentication secrets configured on this agent.
+                Each field names a managed secret for the corresponding harness.
+                Secrets can be overridden per run.
+            on_behalf_of_enabled:
+              type: boolean
+              description: |
+                Whether runs created with this agent's API key may use the on_behalf_of
+                field to attribute runs to another team member.
+            worker_host:
+              type: string
+              description: |
+                Default worker host for runs executed by this agent, or empty
+                when unset; the precedence order for worker host resolution is:
+                1. The host specified on the run itself
+                2. The agent's default host
+                3. The workspace default host
     ListAgentIdentitiesResponse:
       type: object
       required:
@@ -10708,7 +10737,13 @@ components:
       properties:
         computer_use_model:
           type: string
-          description: Optional computer-use model override for the entire trial tree. Omitted or empty preserves agent defaults without enabling computer use or changing harnesses.
+          deprecated: true
+          description: |
+            Deprecated. Configure the computer-use model in the Factory definition
+            instead, using factory_branch to test a different definition.
+            This override remains supported for compatibility and applies to the
+            entire trial tree. Omitted or empty preserves agent defaults without
+            enabling computer use or changing harnesses.
         display_name:
           $ref: '#/components/schemas/BenchmarkOptionalName'
         harness:
@@ -10891,10 +10926,8 @@ components:
           description: authorized owning Factory UID.
         factory_version_sha:
           type: string
-          description: |
-            The commit SHA identifying the factory version at the time the benchmark run was launched.
-
-            Note: This currently does not ensure that the factory configuration stays fixed for the duration of the benchmark run.
+          deprecated: true
+          description: Deprecated compatibility field. Always an empty string.
         suite_uid:
           type: string
           description: suite UID verified against the frozen Run context.
@@ -12011,6 +12044,7 @@ components:
         - retried_trial_count
         - retry_count
         - overall_mean
+        - unsuccessful_task_count
       properties:
         configuration_uid:
           type: string
@@ -12018,6 +12052,9 @@ components:
         execution:
           $ref: '#/components/schemas/BenchmarkExecutionProgress'
           description: logical Trial execution counts for this configuration in the selected dataset.
+        unsuccessful_task_count:
+          type: integer
+          description: distinct selected tasks with at least one failed or cancelled logical Trial in this configuration.
         metrics:
           $ref: '#/components/schemas/BenchmarkConfigurationMetrics'
           description: existing retry totals and final-successful-attempt averages.
@@ -12144,6 +12181,7 @@ components:
         - mean
         - expected_task_count
         - scored_task_count
+        - unscored_task_count
         - comparable
       properties:
         scorer_uid:
@@ -12189,6 +12227,9 @@ components:
         scored_task_count:
           type: integer
           description: 'distinct selected tasks with a bound score here, capped at expected_task_count, as in the chart coverage warning.'
+        unscored_task_count:
+          type: integer
+          description: distinct selected tasks with at least one Trial counted in `unscored` here.
         comparable:
           type: boolean
           description: true if some configuration has a scored succeeded Trial for this scorer in the selected dataset.
@@ -12367,148 +12408,150 @@ components:
         page_info:
           $ref: '#/components/schemas/BenchmarkPageInfo'
     Factory:
-      type: object
       description: Public representation of a factory.
-      required:
-        - uid
-        - team_uid
-        - name
-        - description
-        - alias
-        - avatar_url
-        - code_forge
-        - code_forges
-        - repositories
-        - default_environment
-        - default_model
-        - scoring
-        - credential_strategy
-        - integrations
-        - agent_defaults
-        - scorer_defaults
-        - created_at
-        - updated_at
-      properties:
-        uid:
-          type: string
-          description: Public UID of the factory.
-        team_uid:
-          type: string
-          description: Public UID of the team that owns the factory.
-        name:
-          type: string
-          description: Display name of the factory.
-        description:
-          type:
-            - string
-            - 'null'
-          description: Optional description of the factory.
-        alias:
-          type:
-            - string
-            - 'null'
-          description: |
-            Optional display handle for the factory, unique across the team's
-            Warp workspace when set.
-        avatar_url:
-          type:
-            - string
-            - 'null'
-          description: |
-            Short-lived signed URL for displaying the factory's avatar. The URL
-            may change between reads.
-        code_forge:
-          $ref: '#/components/schemas/FactoryCodeForge'
-        code_forges:
-          type: array
-          items:
-            $ref: '#/components/schemas/FactoryCodeForge'
-          description: |
-            Enabled source-control providers for the factory. Empty when the
-            factory has no enabled forge; never contains NONE.
-        repositories:
-          type: array
-          items:
-            $ref: '#/components/schemas/FactoryRepository'
-          description: 'Repositories scoped to the factory, independent of its default environment.'
-        default_environment:
-          type:
-            - string
-            - 'null'
-          description: |
-            Public UID of the factory's default environment. File-managed
-            factories may omit this default.
-        default_model:
-          type:
-            - string
-            - 'null'
-          description: |
-            The default model ID for the factory's runs. File-managed factories
-            may omit this default. Live-managed create and PATCH requests still
-            capture a concrete validated model ID.
-        scoring:
-          $ref: '#/components/schemas/FactoryScoringConfig'
-        self_improvement:
-          allOf:
-            - $ref: '#/components/schemas/FactorySelfImprovementConfig'
-          readOnly: true
-          description: 'Self-improvement settings from the Factory YAML. Omitted when none are declared, in which case `self_improvement_defaults` apply.'
-        self_improvement_defaults:
-          allOf:
-            - $ref: '#/components/schemas/FactorySelfImprovementDefaults'
-          readOnly: true
-          description: Server defaults applied to self-improvement settings the Factory does not declare.
-        credential_strategy:
-          allOf:
-            - $ref: '#/components/schemas/FactoryCredentialStrategy'
-          description: |
-            Default credential strategy for runs executed by the factory's
-            named agents. Always a concrete value; factories default to
-            EXECUTOR unless explicitly set to CREATOR.
-        restrict_followups_to_starter:
-          type: boolean
-          description: |
-            When true, only the Warp user who started a run may send it
-            follow-ups. Senders on Slack, GitHub, Linear and other
-            integrations are matched to Warp users through their linked
-            accounts; follow-ups from agents and the system are unaffected.
-        allow_service_account_followups:
-          type: boolean
-          description: |
-            When true, follow-ups sent with a service account's API key are
-            accepted even though restrict_followups_to_starter is true. Has
-            no effect while restrict_followups_to_starter is false.
-        integrations:
-          type:
-            - array
-            - 'null'
-          items:
-            $ref: '#/components/schemas/FactoryIntegration'
-          description: |
-            Integration providers attached to the factory, independent of the
-            automation triggers configured for it. null means the factory has
-            not declared anything yet; an empty array means no providers are
-            attached.
-        agent_defaults:
-          $ref: '#/components/schemas/FactoryAgentDefaults'
-        scorer_defaults:
-          $ref: '#/components/schemas/FactoryScorerDefaults'
-        creator:
-          allOf:
-            - $ref: '#/components/schemas/FactoryCreator'
-          description: |
-            The user who created the factory. Absent when there is no
-            resolvable creator: the factory predates creator tracking, it was
-            created by a service account, or the creating user's account no
-            longer exists.
-        created_at:
-          type: string
-          format: date-time
-          description: Time the factory was created.
-        updated_at:
-          type: string
-          format: date-time
-          description: Time the factory was last updated.
+      allOf:
+        - $ref: '#/components/schemas/SharedFactoryComponentSourceReference'
+        - type: object
+          required:
+            - uid
+            - team_uid
+            - name
+            - description
+            - alias
+            - avatar_url
+            - code_forge
+            - code_forges
+            - repositories
+            - default_environment
+            - default_model
+            - scoring
+            - credential_strategy
+            - integrations
+            - agent_defaults
+            - scorer_defaults
+            - created_at
+            - updated_at
+          properties:
+            uid:
+              type: string
+              description: Public UID of the factory.
+            team_uid:
+              type: string
+              description: Public UID of the team that owns the factory.
+            name:
+              type: string
+              description: Display name of the factory.
+            description:
+              type:
+                - string
+                - 'null'
+              description: Optional description of the factory.
+            alias:
+              type:
+                - string
+                - 'null'
+              description: |
+                Optional display handle for the factory, unique across the team's
+                Warp workspace when set.
+            avatar_url:
+              type:
+                - string
+                - 'null'
+              description: |
+                Short-lived signed URL for displaying the factory's avatar. The URL
+                may change between reads.
+            code_forge:
+              $ref: '#/components/schemas/FactoryCodeForge'
+            code_forges:
+              type: array
+              items:
+                $ref: '#/components/schemas/FactoryCodeForge'
+              description: |
+                Enabled source-control providers for the factory. Empty when the
+                factory has no enabled forge; never contains NONE.
+            repositories:
+              type: array
+              items:
+                $ref: '#/components/schemas/FactoryRepository'
+              description: 'Repositories scoped to the factory, independent of its default environment.'
+            default_environment:
+              type:
+                - string
+                - 'null'
+              description: |
+                Public UID of the factory's default environment. File-managed
+                factories may omit this default.
+            default_model:
+              type:
+                - string
+                - 'null'
+              description: |
+                The default model ID for the factory's runs. File-managed factories
+                may omit this default. Live-managed create and PATCH requests still
+                capture a concrete validated model ID.
+            scoring:
+              $ref: '#/components/schemas/FactoryScoringConfig'
+            self_improvement:
+              allOf:
+                - $ref: '#/components/schemas/FactorySelfImprovementConfig'
+              readOnly: true
+              description: 'Self-improvement settings from the Factory YAML. Omitted when none are declared, in which case `self_improvement_defaults` apply.'
+            self_improvement_defaults:
+              allOf:
+                - $ref: '#/components/schemas/FactorySelfImprovementDefaults'
+              readOnly: true
+              description: Server defaults applied to self-improvement settings the Factory does not declare.
+            credential_strategy:
+              allOf:
+                - $ref: '#/components/schemas/FactoryCredentialStrategy'
+              description: |
+                Default credential strategy for runs executed by the factory's
+                named agents. Always a concrete value; factories default to
+                EXECUTOR unless explicitly set to CREATOR.
+            restrict_followups_to_starter:
+              type: boolean
+              description: |
+                When true, only the Warp user who started a run may send it
+                follow-ups. Senders on Slack, GitHub, Linear and other
+                integrations are matched to Warp users through their linked
+                accounts; follow-ups from agents and the system are unaffected.
+            allow_service_account_followups:
+              type: boolean
+              description: |
+                When true, follow-ups sent with a service account's API key are
+                accepted even though restrict_followups_to_starter is true. Has
+                no effect while restrict_followups_to_starter is false.
+            integrations:
+              type:
+                - array
+                - 'null'
+              items:
+                $ref: '#/components/schemas/FactoryIntegration'
+              description: |
+                Integration providers attached to the factory, independent of the
+                automation triggers configured for it. null means the factory has
+                not declared anything yet; an empty array means no providers are
+                attached.
+            agent_defaults:
+              $ref: '#/components/schemas/FactoryAgentDefaults'
+            scorer_defaults:
+              $ref: '#/components/schemas/FactoryScorerDefaults'
+            creator:
+              allOf:
+                - $ref: '#/components/schemas/FactoryCreator'
+              description: |
+                The user who created the factory. Absent when there is no
+                resolvable creator: the factory predates creator tracking, it was
+                created by a service account, or the creating user's account no
+                longer exists.
+            created_at:
+              type: string
+              format: date-time
+              description: Time the factory was created.
+            updated_at:
+              type: string
+              format: date-time
+              description: Time the factory was last updated.
     FactoryCreator:
       type: object
       description: 'The user who created a factory, when resolvable.'
@@ -12576,10 +12619,18 @@ components:
     FactoryScorerDefaults:
       type: object
       description: |
-        Sparse execution defaults for scorers. An omitted field inherits the
-        corresponding agent default; an explicit empty collection overrides
-        the agent default with no values.
+        Execution defaults for scorers. Except for models, an omitted field
+        inherits the corresponding agent default; an explicit empty collection
+        overrides the agent default with no values.
       properties:
+        harness:
+          allOf:
+            - $ref: '#/components/schemas/ScorerHarness'
+          description: 'Optional harness defaults for ordinary scorers. Omitted fields inherit worker harness settings, except for the model.'
+        harness_auth_secrets:
+          allOf:
+            - $ref: '#/components/schemas/HarnessAuthSecrets'
+          description: Optional scorer credential defaults. Omit to inherit worker credentials; an empty object clears inherited credentials.
         model_id:
           type: string
           minLength: 1
@@ -12605,6 +12656,13 @@ components:
     FactorySelfImprovementConfig:
       type: object
       properties:
+        harness:
+          allOf:
+            - $ref: '#/components/schemas/Harness'
+          description: 'Independent self-improvement harness. Absent uses Warp''s built-in harness, never the worker default.'
+        harness_auth_secrets:
+          allOf:
+            - $ref: '#/components/schemas/HarnessAuthSecrets'
         default_runner_uid:
           type: string
         secrets:
@@ -12969,12 +13027,12 @@ components:
     FactoryDollarsBreakdown:
       type: object
       description: |
-        US dollars the owning team was billed, split by source component:
-        compute (run execution), platform, and inference (recorded per
-        conversation and counted once per distinct conversation). total is
-        the sum of the three. Each charge contributes its recorded billed
-        amount; charges recorded before billed amounts were tracked fall
-        back to an estimated cost.
+        Warp charges in US dollars for compute (run execution), platform, and
+        inference. Inference charges are counted once per conversation.
+        The total sums these three components and excludes externally billed
+        inference. Warp estimates the cost of externally billed inference using
+        the provider's public API rates. For older Warp charges, Warp also
+        estimates the billed amount when no recorded amount is available.
       required:
         - compute
         - platform
@@ -14486,14 +14544,41 @@ components:
             threshold. A score of exactly 0 is valid, so this is not enforced
             with a "required" binding (which would reject the zero value);
             handlers validate its range explicitly instead.
+    ScorerHarness:
+      type: object
+      description: |
+        Optional scorer harness override. Omitted type inherits the scorer or
+        worker harness; models never inherit from workers. Same-type omissions
+        inherit model and reasoning, while a type change requires a scorer model.
+      properties:
+        type:
+          type: string
+          description: 'Harness identifier, such as oz, claude, codex, or pi.'
+        model_id:
+          type: string
+          description: Model for the effective harness. Mutually exclusive with sibling model_id.
+        reasoning_level:
+          type: string
+          description: Omit to inherit reasoning; an empty string explicitly clears it.
     ScorerAgentConfig:
       type: object
       description: |
         Scorer-specific execution overrides for its hidden judge agent. An
-        omitted or null field inherits the corresponding Factory agent default.
-        A non-empty value replaces that default. Empty secrets and mcp_servers
-        collections explicitly clear the optional Factory defaults.
+        omitted field inherits scorer defaults, then worker defaults, except
+        models stop at scorer defaults. PATCH omission preserves the current
+        override; null resets it. Empty secrets and mcp_servers collections
+        explicitly clear inherited attachments.
       properties:
+        harness:
+          allOf:
+            - $ref: '#/components/schemas/ScorerHarness'
+          nullable: true
+          description: Authored ordinary-scorer harness. Null resets harness and auth overrides.
+        harness_auth_secrets:
+          allOf:
+            - $ref: '#/components/schemas/HarnessAuthSecrets'
+          nullable: true
+          description: Omit to inherit auth; null resets the override; an empty object uses worker-environment credentials.
         model_id:
           type: string
           nullable: true
@@ -14775,93 +14860,95 @@ components:
         - user
         - benchmark_task_correctness
     ScorerResponse:
-      type: object
-      required:
-        - scorer_uid
-        - factory_uid
-        - name
-        - description
-        - scoring_prompt
-        - allowed_classifications
-        - threshold
-        - self_improvement_enabled
-        - scorer_kind
-        - scope_mode
-        - stages
-        - agent_uids
-        - agents
-        - sampling_rate
-        - model_id
-        - agent_config
-        - created_at
-        - updated_at
-      properties:
-        scorer_uid:
-          $ref: '#/components/schemas/ScorerUID'
-        self_improvement_enabled:
-          type: boolean
-          description: Whether self-improvement is enabled for this scorer
-        factory_uid:
-          type: string
-          description: UID of the factory that owns the scorer
-        name:
-          type: string
-          description: Display name for the scorer
-        description:
-          type: string
-          description: Description of the scorer
-        scoring_prompt:
-          type: string
-          description: Instructions used to score matching runs
-        allowed_classifications:
-          type: array
-          items:
-            $ref: '#/components/schemas/ScorerClassification'
-        threshold:
-          type: number
-          format: double
-          description: 'Score a run''s classified label must meet or exceed to pass, from 0 to 1'
-        scorer_kind:
-          $ref: '#/components/schemas/ScorerKind'
-        scope_mode:
-          $ref: '#/components/schemas/ScorerScopeMode'
-          description: Scorer selection policy
-        stages:
-          type: array
-          items:
-            type: string
-          description: Blueprint stage names the scorer applies to; empty unless scope_mode is selected_stages
-        agent_uids:
-          type: array
-          description: Agents attached to the scorer; empty unless scope_mode is selected_agents
-          items:
-            type: string
-        agents:
-          type: array
-          description: Selected agents; empty unless scope_mode is selected_agents
-          items:
-            $ref: '#/components/schemas/ScorerAgentInput'
-        sampling_rate:
-          type: number
-          format: double
-          description: |
-            Percentage of the scorer's eligible runs that periodic scoring scores,
-            to two decimal places. 0 stops automatic scoring.
-        model_id:
-          type: string
-          description: |
-            LLM model dispatched judge runs use to evaluate this scorer's
-            rubric.
-        agent_config:
-          $ref: '#/components/schemas/ScorerAgentConfig'
-        created_at:
-          type: string
-          format: date-time
-          description: When the scorer was created
-        updated_at:
-          type: string
-          format: date-time
-          description: When the scorer was updated
+      allOf:
+        - $ref: '#/components/schemas/SharedFactoryComponentSourceReference'
+        - type: object
+          required:
+            - scorer_uid
+            - factory_uid
+            - name
+            - description
+            - scoring_prompt
+            - allowed_classifications
+            - threshold
+            - self_improvement_enabled
+            - scorer_kind
+            - scope_mode
+            - stages
+            - agent_uids
+            - agents
+            - sampling_rate
+            - model_id
+            - agent_config
+            - created_at
+            - updated_at
+          properties:
+            scorer_uid:
+              $ref: '#/components/schemas/ScorerUID'
+            self_improvement_enabled:
+              type: boolean
+              description: Whether self-improvement is enabled for this scorer
+            factory_uid:
+              type: string
+              description: UID of the factory that owns the scorer
+            name:
+              type: string
+              description: Display name for the scorer
+            description:
+              type: string
+              description: Description of the scorer
+            scoring_prompt:
+              type: string
+              description: Instructions used to score matching runs
+            allowed_classifications:
+              type: array
+              items:
+                $ref: '#/components/schemas/ScorerClassification'
+            threshold:
+              type: number
+              format: double
+              description: 'Score a run''s classified label must meet or exceed to pass, from 0 to 1'
+            scorer_kind:
+              $ref: '#/components/schemas/ScorerKind'
+            scope_mode:
+              $ref: '#/components/schemas/ScorerScopeMode'
+              description: Scorer selection policy
+            stages:
+              type: array
+              items:
+                type: string
+              description: Blueprint stage names the scorer applies to; empty unless scope_mode is selected_stages
+            agent_uids:
+              type: array
+              description: Agents attached to the scorer; empty unless scope_mode is selected_agents
+              items:
+                type: string
+            agents:
+              type: array
+              description: Selected agents; empty unless scope_mode is selected_agents
+              items:
+                $ref: '#/components/schemas/ScorerAgentInput'
+            sampling_rate:
+              type: number
+              format: double
+              description: |
+                Percentage of the scorer's eligible runs that periodic scoring scores,
+                to two decimal places. 0 stops automatic scoring.
+            model_id:
+              type: string
+              description: |
+                LLM model dispatched judge runs use to evaluate this scorer's
+                rubric.
+            agent_config:
+              $ref: '#/components/schemas/ScorerAgentConfig'
+            created_at:
+              type: string
+              format: date-time
+              description: When the scorer was created
+            updated_at:
+              type: string
+              format: date-time
+              description: When the scorer was updated
     ScorerScopeAgent:
       type: object
       required:
@@ -14883,97 +14970,99 @@ components:
           type: string
           description: Unique identifier of the selected agent
     ScorerListItem:
-      type: object
-      required:
-        - scorer_uid
-        - factory_uid
-        - name
-        - description
-        - scoring_prompt
-        - allowed_classifications
-        - threshold
-        - scope_mode
-        - stages
-        - agents
-        - scorer_kind
-        - sampling_rate
-        - created_at
-        - updated_at
-        - result_count
-        - model_id
-        - agent_config
-        - self_improvement_enabled
-      properties:
-        scorer_uid:
-          $ref: '#/components/schemas/ScorerUID'
-        factory_uid:
-          type: string
-          description: Public UID of the factory that owns the scorer
-        name:
-          type: string
-          description: Display name for the scorer
-        description:
-          type: string
-          description: Description of the scorer
-        scoring_prompt:
-          type: string
-          description: Instructions used to score the agent's runs
-        allowed_classifications:
-          type: array
-          items:
-            $ref: '#/components/schemas/ScorerClassification'
-        threshold:
-          type: number
-          format: double
-          description: 'Score a run''s classified label must meet or exceed to pass, from 0 to 1'
-        scope_mode:
-          $ref: '#/components/schemas/ScorerScopeMode'
-          description: Scorer selection policy
-        stages:
-          type: array
-          items:
-            type: string
-          description: Blueprint stage names the scorer applies to; empty unless scope_mode is selected_stages
-        agents:
-          type: array
-          items:
-            $ref: '#/components/schemas/ScorerScopeAgent'
-          description: Named agents in scope; empty unless scope_mode is selected_agents
-        scorer_kind:
-          $ref: '#/components/schemas/ScorerKind'
-        sampling_rate:
-          type: number
-          format: double
-          description: |
-            Percentage of the scorer's eligible runs that periodic scoring scores,
-            to two decimal places. 0 stops automatic scoring.
-        agent_config:
-          $ref: '#/components/schemas/ScorerAgentConfig'
-        created_at:
-          type: string
-          format: date-time
-          description: When the scorer was created
-        updated_at:
-          type: string
-          format: date-time
-          description: When the scorer was last updated
-        result_count:
-          type: integer
-          description: Number of live scores recorded for the scorer
-        last_scored_at:
-          type:
-            - string
-            - 'null'
-          format: date-time
-          description: When the scorer last recorded a score
-        model_id:
-          type: string
-          description: |
-            LLM model dispatched judge runs use to evaluate this scorer's
-            rubric.
-        self_improvement_enabled:
-          type: boolean
-          description: Whether self-improvement is enabled for this scorer
+      allOf:
+        - $ref: '#/components/schemas/SharedFactoryComponentSourceReference'
+        - type: object
+          required:
+            - scorer_uid
+            - factory_uid
+            - name
+            - description
+            - scoring_prompt
+            - allowed_classifications
+            - threshold
+            - scope_mode
+            - stages
+            - agents
+            - scorer_kind
+            - sampling_rate
+            - created_at
+            - updated_at
+            - result_count
+            - model_id
+            - agent_config
+            - self_improvement_enabled
+          properties:
+            scorer_uid:
+              $ref: '#/components/schemas/ScorerUID'
+            factory_uid:
+              type: string
+              description: Public UID of the factory that owns the scorer
+            name:
+              type: string
+              description: Display name for the scorer
+            description:
+              type: string
+              description: Description of the scorer
+            scoring_prompt:
+              type: string
+              description: Instructions used to score the agent's runs
+            allowed_classifications:
+              type: array
+              items:
+                $ref: '#/components/schemas/ScorerClassification'
+            threshold:
+              type: number
+              format: double
+              description: 'Score a run''s classified label must meet or exceed to pass, from 0 to 1'
+            scope_mode:
+              $ref: '#/components/schemas/ScorerScopeMode'
+              description: Scorer selection policy
+            stages:
+              type: array
+              items:
+                type: string
+              description: Blueprint stage names the scorer applies to; empty unless scope_mode is selected_stages
+            agents:
+              type: array
+              items:
+                $ref: '#/components/schemas/ScorerScopeAgent'
+              description: Named agents in scope; empty unless scope_mode is selected_agents
+            scorer_kind:
+              $ref: '#/components/schemas/ScorerKind'
+            sampling_rate:
+              type: number
+              format: double
+              description: |
+                Percentage of the scorer's eligible runs that periodic scoring scores,
+                to two decimal places. 0 stops automatic scoring.
+            agent_config:
+              $ref: '#/components/schemas/ScorerAgentConfig'
+            created_at:
+              type: string
+              format: date-time
+              description: When the scorer was created
+            updated_at:
+              type: string
+              format: date-time
+              description: When the scorer was last updated
+            result_count:
+              type: integer
+              description: Number of live scores recorded for the scorer
+            last_scored_at:
+              type:
+                - string
+                - 'null'
+              format: date-time
+              description: When the scorer last recorded a score
+            model_id:
+              type: string
+              description: |
+                LLM model dispatched judge runs use to evaluate this scorer's
+                rubric.
+            self_improvement_enabled:
+              type: boolean
+              description: Whether self-improvement is enabled for this scorer
     ListScorersResponse:
       type: object
       required:
@@ -15381,6 +15470,9 @@ components:
           items:
             $ref: '#/components/schemas/RunScoreItem'
           description: 'One entry per evaluation that has attempted the run, most recent attempt first'
+    SharedFactoryComponentSourceReference:
+      type: object
+      description: The link from a Factory object to the shared components that it is built from.
     FactoryFileSchemaRegistry:
       type: object
       description: The Factory file schema versions a server can describe.
@@ -15503,8 +15595,7 @@ components:
         Branch namespace and registered source-generation identity derived
         from the run's execution Agent and required root/Branch associations.
         Omitted for production or unavailable provenance; omission does not
-        establish production scope. No historical configuration revision or
-        retention guarantee is provided.
+        establish production scope.
       required:
         - branch
         - branch_uid
@@ -15963,15 +16054,6 @@ components:
         - slack
         - teams
         - webhook
-    WebhookDeliveryItemType:
-      type: string
-      enum:
-        - pull_request
-        - issue
-        - merge_request
-        - work_item
-        - commit
-        - thread
     WebhookDeliveryEventType:
       type: string
       enum:

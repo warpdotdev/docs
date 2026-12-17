@@ -2321,5 +2321,634 @@ class BatchExtractionAndThroughputTests(unittest.TestCase):
             self.assertEqual(artifact["report_context"]["pages_extracted"], 1)
 
 
+class AutoFixPlannerTests(unittest.TestCase):
+    def setUp(self):
+        self.rules = audit.load_json(audit.DEFAULT_AUTHORITY_RULES)
+
+    def make_finding(
+        self,
+        finding_id: str,
+        *,
+        category: str = "settings-default",
+        topic: str | None = None,
+        severity: str = "high",
+        confidence: str = "high",
+        verdict: str = "contradiction",
+        status: str = "active",
+        lifecycle: str = "new",
+        reopened: bool = False,
+        requires_human_review: bool = False,
+        canonical_source: object = None,
+        auth_source_class: str = "public-source-derived",
+        auth_repo: str = "warpdotdev/warp",
+        auth_path: str = "app/src/settings/ai.rs",
+        doc_source_class: str = "docs-prose",
+        doc_repo: str = "warpdotdev/docs",
+        doc_path: str = "src/content/docs/terminal/settings/all-settings.mdx",
+        title: str | None = None,
+    ) -> dict:
+        topic_val = topic or category
+        auth_claim = claim(
+            path=auth_path,
+            topic=topic_val,
+            entity=f"entity-{finding_id}",
+            predicate="default",
+            value=False,
+            value_type="boolean",
+            source_class=auth_source_class,
+        )
+        auth_claim["source"]["repository"] = auth_repo
+        doc_claim = claim(
+            path=doc_path,
+            topic=topic_val,
+            entity=f"entity-{finding_id}",
+            predicate="default",
+            value=True,
+            value_type="boolean",
+            source_class=doc_source_class,
+        )
+        doc_claim["source"]["repository"] = doc_repo
+        return {
+            "finding_id": finding_id,
+            "title": title or f"Finding {finding_id}",
+            "category": category,
+            "topic": topic_val,
+            "severity": severity,
+            "confidence": confidence,
+            "verdict": verdict,
+            "status": status,
+            "lifecycle": lifecycle,
+            "reopened": reopened,
+            "requires_human_review": requires_human_review,
+            "canonical_source": auth_source_class if canonical_source is None else canonical_source,
+            "authority_reason": "Public authority outranks docs prose.",
+            "suggested_resolution": "Update docs to match public authority.",
+            "claims": [auth_claim, doc_claim],
+        }
+
+    def test_eligibility_accepts_authority_backed_categories_and_carried_forward(self):
+        cases = [
+            ("f-settings", "settings-default", "public-source-derived", "warpdotdev/warp", "app/src/settings/ai.rs", "new"),
+            ("f-slash", "slash-command", "public-source-derived", "warpdotdev/warp", "app/src/search/commands.rs", "existing"),
+            ("f-cli", "cli", "generated-visible-help", "warpdotdev/warp", "crates/cli/help.txt", "existing"),
+            ("f-api", "api", "released-openapi", "warpdotdev/docs", "developers/agent-api-openapi.yaml", "changed"),
+            ("f-term", "terminology", "terminology-glossary", "warpdotdev/docs", ".agents/references/terminology.md", "existing"),
+            ("f-behavior", "product-behavior", "public-source-derived", "warpdotdev/warp", "app/src/input.rs", "new"),
+        ]
+        findings = {
+            fid: self.make_finding(
+                fid,
+                category=cat,
+                auth_source_class=src_cls,
+                auth_repo=repo,
+                auth_path=path,
+                lifecycle=lc,
+                doc_path=f"src/content/docs/{fid}.mdx",
+            )
+            for fid, cat, src_cls, repo, path, lc in cases
+        }
+        plan = audit.plan_auto_fixes(
+            findings, self.rules, [], "2026-12-09", [],
+        )
+        self.assertEqual(len(plan["selected_findings"]), len(cases))
+        self.assertEqual({item["finding_id"] for item in plan["selected_findings"]}, {c[0] for c in cases})
+        self.assertEqual(plan["skipped_ineligible"], [])
+        self.assertEqual(plan["branch_name"], "factory/docs-consistency-fixes-2026-12-09")
+
+    def test_exclusions_reject_policy_categories_low_confidence_and_doc_vs_doc(self):
+        findings = {
+            "f-security": self.make_finding("f-security", category="security"),
+            "f-privacy": self.make_finding("f-privacy", category="privacy"),
+            "f-billing": self.make_finding("f-billing", category="billing"),
+            "f-billing-policy": self.make_finding("f-billing-policy", category="billing-policy"),
+            "f-permissions": self.make_finding("f-permissions", category="permissions"),
+            "f-compliance": self.make_finding("f-compliance", category="product-behavior", topic="compliance-scope"),
+            "f-human": self.make_finding("f-human", requires_human_review=True),
+            "f-med": self.make_finding("f-med", confidence="medium"),
+            "f-low": self.make_finding("f-low", confidence="low"),
+            "f-dup": self.make_finding("f-dup", verdict="duplicate-canonical"),
+            "f-gap": self.make_finding("f-gap", verdict="gap"),
+            "f-prose-tie": self.make_finding(
+                "f-prose-tie",
+                category="product-behavior",
+                auth_source_class="docs-prose",
+                auth_repo="warpdotdev/docs",
+                auth_path="src/content/docs/other.mdx",
+                doc_source_class="docs-prose",
+            ),
+            "f-no-canonical": self.make_finding("f-no-canonical", canonical_source="human-review"),
+            "f-resolved": self.make_finding("f-resolved", status="resolved"),
+            "f-private": self.make_finding("f-private", auth_repo="warpdotdev/warp-server", auth_path="billing/config/t.yaml"),
+        }
+        custom_rules = copy.deepcopy(self.rules)
+        custom_rules["categories"]["custom-disabled"] = {
+            "precedence": ["public-source-derived", "docs-prose"],
+            "automated_resolution": False,
+        }
+        findings["f-disabled"] = self.make_finding("f-disabled", category="custom-disabled")
+
+        plan = audit.plan_auto_fixes(findings, custom_rules, [], "2026-12-09", [])
+        self.assertEqual(plan["selected_findings"], [])
+        reasons = {item["finding_id"]: item["reason"] for item in plan["skipped_ineligible"]}
+        for fid in ("f-security", "f-privacy", "f-billing", "f-billing-policy", "f-permissions", "f-compliance", "f-human"):
+            self.assertEqual(reasons[fid], "human_review_category")
+        self.assertEqual(reasons["f-disabled"], "automated_resolution_disabled")
+        self.assertEqual(reasons["f-med"], "confidence_not_high")
+        self.assertEqual(reasons["f-low"], "confidence_not_high")
+        self.assertEqual(reasons["f-dup"], "verdict_not_fixable")
+        self.assertEqual(reasons["f-gap"], "verdict_not_fixable")
+        self.assertEqual(reasons["f-prose-tie"], "no_clear_public_authority")
+        self.assertEqual(reasons["f-no-canonical"], "no_clear_public_authority")
+        self.assertEqual(reasons["f-private"], "private_reference")
+        self.assertNotIn("f-resolved", reasons)
+
+    def test_deduplication_ignores_state_pr_and_skips_covered_findings_and_files(self):
+        findings = {
+            "f-in-body": self.make_finding("f-in-body", doc_path="src/content/docs/a.mdx"),
+            "f-file-overlap": self.make_finding("f-file-overlap", doc_path="src/content/docs/b.mdx"),
+            "f-in-state-only": self.make_finding("f-in-state-only", doc_path="src/content/docs/c.mdx"),
+            "f-other-pr-file": self.make_finding("f-other-pr-file", doc_path="src/content/docs/d.mdx"),
+        }
+        open_prs = [
+            {
+                "headRefName": audit.STATE_BRANCH,
+                "url": "https://github.com/warpdotdev/docs/pull/876",
+                "body": "Contains f-in-state-only in state PR",
+                "files": [{"path": "src/content/docs/c.mdx"}],
+            },
+            {
+                "headRefName": "factory/docs-consistency-fixes-2026-12-07",
+                "url": "https://github.com/warpdotdev/docs/pull/1199",
+                "body": "Fixes f-in-body",
+                "files": [{"path": "src/content/docs/b.mdx"}],
+            },
+            {
+                "headRefName": "docs/unrelated-pr",
+                "url": "https://github.com/warpdotdev/docs/pull/1200",
+                "body": "Unrelated docs PR",
+                "files": [{"path": "src/content/docs/d.mdx"}],
+            },
+        ]
+        plan = audit.plan_auto_fixes(findings, self.rules, open_prs, "2026-12-09", [])
+        self.assertEqual(
+            [item["finding_id"] for item in plan["selected_findings"]],
+            ["f-in-state-only", "f-other-pr-file"],
+        )
+        skipped = {item["finding_id"]: item for item in plan["skipped_open_pr"]}
+        self.assertEqual(skipped["f-in-body"]["reason"], "finding_id_in_open_pr")
+        self.assertEqual(skipped["f-file-overlap"]["reason"], "target_file_in_open_fix_pr")
+        self.assertEqual(skipped["f-file-overlap"]["overlapping_files"], ["src/content/docs/b.mdx"])
+
+    def test_cap_priority_ordering_and_branch_collision_suffix(self):
+        findings = {}
+        # 12 eligible findings across distinct files to test 10-finding cap and priority ordering.
+        specs = [
+            ("f-low-new", "low", "new", False),
+            ("f-med-existing", "medium", "existing", False),
+            ("f-high-existing", "high", "existing", False),
+            ("f-high-changed", "high", "changed", False),
+            ("f-high-reopened", "high", "changed", True),
+            ("f-high-new-b", "high", "new", False),
+            ("f-high-new-a", "high", "new", False),
+            ("f-med-new", "medium", "new", False),
+            ("f-med-reopened", "medium", "changed", True),
+            ("f-med-changed", "medium", "changed", False),
+            ("f-low-changed", "low", "changed", False),
+            ("f-low-existing", "low", "existing", False),
+        ]
+        for idx, (fid, sev, lc, reopened) in enumerate(specs):
+            findings[fid] = self.make_finding(
+                fid,
+                severity=sev,
+                lifecycle=lc,
+                reopened=reopened,
+                doc_path=f"src/content/docs/page-{idx}.mdx",
+            )
+        plan = audit.plan_auto_fixes(
+            findings,
+            self.rules,
+            [],
+            "2026-12-09",
+            [
+                "factory/docs-consistency-fixes-2026-12-09",
+                "refs/heads/factory/docs-consistency-fixes-2026-12-09-2",
+            ],
+            max_findings=10,
+            max_files=10,
+        )
+        selected_ids = [item["finding_id"] for item in plan["selected_findings"]]
+        self.assertEqual(selected_ids, [
+            "f-high-new-a",
+            "f-high-new-b",
+            "f-high-reopened",
+            "f-high-changed",
+            "f-high-existing",
+            "f-med-new",
+            "f-med-reopened",
+            "f-med-changed",
+            "f-med-existing",
+            "f-low-new",
+        ])
+        self.assertEqual(
+            [item["finding_id"] for item in plan["deferred_by_cap"]],
+            ["f-low-changed", "f-low-existing"],
+        )
+        self.assertEqual(plan["branch_name"], "factory/docs-consistency-fixes-2026-12-09-3")
+
+        # Also test max_files cap when fewer than max_findings are selected.
+        plan_file_cap = audit.plan_auto_fixes(
+            findings, self.rules, [], "2026-12-09", [], max_findings=10, max_files=2,
+        )
+        self.assertEqual(len(plan_file_cap["selected_findings"]), 2)
+        self.assertEqual(len(plan_file_cap["target_files"]), 2)
+        self.assertEqual(len(plan_file_cap["deferred_by_cap"]), 10)
+
+    def test_plan_fixes_cli_subcommand(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            state_dir = root / "state"
+            state_dir.mkdir()
+            f1 = self.make_finding("f-cli-1")
+            audit.write_json(state_dir / "findings.json", {"findings": {"f-cli-1": f1}})
+            open_prs_path = root / "open_prs.json"
+            audit.write_json(open_prs_path, [])
+            branches_path = root / "branches.json"
+            audit.write_json(branches_path, ["factory/docs-consistency-fixes-2026-12-09"])
+            output_path = root / "plan.json"
+            rc = audit.main([
+                "plan-fixes",
+                "--state-dir", str(state_dir),
+                "--open-prs", str(open_prs_path),
+                "--business-date", "2026-12-09",
+                "--existing-branches", str(branches_path),
+                "--output", str(output_path),
+            ])
+            self.assertEqual(rc, 0)
+            plan = json.loads(output_path.read_text())
+            self.assertEqual([item["finding_id"] for item in plan["selected_findings"]], ["f-cli-1"])
+            self.assertEqual(plan["branch_name"], "factory/docs-consistency-fixes-2026-12-09-2")
+
+    def test_canonical_source_must_match_participating_authoritative_claim(self):
+        findings = {
+            "f-unrelated": self.make_finding(
+                "f-unrelated", canonical_source="src/content/docs/unrelated.mdx",
+            ),
+            "f-losing-path": self.make_finding(
+                "f-losing-path", canonical_source="src/content/docs/terminal/settings/all-settings.mdx",
+            ),
+            "f-losing-class": self.make_finding(
+                "f-losing-class", canonical_source="docs-prose",
+            ),
+            "f-dict-mismatch": self.make_finding(
+                "f-dict-mismatch",
+                canonical_source={"repository": "warpdotdev/warp", "path": "app/src/settings/other.rs"},
+            ),
+            "f-dict-repo-only": self.make_finding(
+                "f-dict-repo-only",
+                canonical_source={"repository": "warpdotdev/warp"},
+            ),
+            "f-auth-path": self.make_finding(
+                "f-auth-path",
+                canonical_source="app/src/settings/ai.rs",
+                doc_path="src/content/docs/p1.mdx",
+            ),
+            "f-auth-repo-path": self.make_finding(
+                "f-auth-repo-path",
+                canonical_source="warpdotdev/warp:app/src/settings/ai.rs",
+                doc_path="src/content/docs/p2.mdx",
+            ),
+            "f-auth-dict": self.make_finding(
+                "f-auth-dict",
+                canonical_source={"repository": "warpdotdev/warp", "path": "app/src/settings/ai.rs"},
+                doc_path="src/content/docs/p3.mdx",
+            ),
+        }
+        plan = audit.plan_auto_fixes(findings, self.rules, [], "2026-12-09", [])
+        self.assertEqual(
+            sorted(item["finding_id"] for item in plan["selected_findings"]),
+            ["f-auth-dict", "f-auth-path", "f-auth-repo-path"],
+        )
+        reasons = {item["finding_id"]: item["reason"] for item in plan["skipped_ineligible"]}
+        for fid in ("f-unrelated", "f-losing-path", "f-losing-class", "f-dict-mismatch", "f-dict-repo-only"):
+            self.assertEqual(reasons[fid], "no_clear_public_authority")
+
+    def test_requires_human_review_preserved_end_to_end_from_pipeline_to_plan_fixes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs_repo = root / "docs"
+            warp_repo = root / "warp"
+            (docs_repo / "src/content/docs").mkdir(parents=True)
+            (warp_repo / "app/src/settings").mkdir(parents=True)
+            doc_file = docs_repo / "src/content/docs/all-settings.mdx"
+            doc_file.write_text("# Settings\n\n* `ai_auto_detection_enabled` Default: `true`.\n")
+            warp_file = warp_repo / "app/src/settings/ai.rs"
+            warp_file.write_text(
+                'define_settings_group!(AISettings, settings: [\n'
+                '  ai_autodetection_enabled_internal: AIAutoDetectionEnabled {\n'
+                '    type: bool,\n'
+                '    default: false,\n'
+                '    private: false,\n'
+                '    toml_path: "agents.warp_agent.input.ai_auto_detection_enabled",\n'
+                '  },\n'
+                ']);\n'
+            )
+            auth_claim = claim(
+                path="app/src/settings/ai.rs",
+                topic="settings-default",
+                entity="agents.warp_agent.input.ai_auto_detection_enabled",
+                predicate="default-value",
+                value=False,
+                value_type="boolean",
+                quote="default: false,",
+                line_start=4,
+                line_end=4,
+                source_class="public-source-derived",
+            )
+            auth_claim["source"]["repository"] = "warpdotdev/warp"
+            auth_claim["source"]["content_sha256"] = audit.sha256_text(warp_file.read_text())
+            doc_claim = claim(
+                path="src/content/docs/all-settings.mdx",
+                topic="settings-default",
+                entity="agents.warp_agent.input.ai_auto_detection_enabled",
+                predicate="default-value",
+                value=True,
+                value_type="boolean",
+                quote="* `ai_auto_detection_enabled` Default: `true`.",
+                line_start=3,
+                line_end=3,
+                source_class="docs-prose",
+            )
+            doc_claim["source"]["content_sha256"] = audit.sha256_text(doc_file.read_text())
+
+            claims_path = root / "claims.json"
+            cand_path = root / "candidates.json"
+            state_dir = root / "state"
+            audit.write_json(claims_path, {"claims": [auth_claim, doc_claim]})
+            self.assertEqual(audit.main([
+                "run",
+                "--claims", str(claims_path),
+                "--repository-root", f"warpdotdev/docs={docs_repo}",
+                "--repository-root", f"warpdotdev/warp={warp_repo}",
+                "--state-dir", str(state_dir),
+                "--candidate-output", str(cand_path),
+                "--artifact-json", str(root / "prepass.json"),
+                "--artifact-markdown", str(root / "prepass.md"),
+                "--source-commit", "abc123",
+                "--no-state-write",
+            ]), 0)
+            candidate = json.loads(cand_path.read_text())["candidates"][0]
+
+            # Invalid non-boolean requires_human_review is rejected.
+            bad_verification = verification_for(
+                candidate, [candidate["left"], candidate["right"]],
+            )
+            bad_verification["requires_human_review"] = "yes"
+            with self.assertRaises(audit.AuditError):
+                audit.verified_finding_from_candidate(
+                    candidate,
+                    bad_verification,
+                    {"warpdotdev/docs": docs_repo, "warpdotdev/warp": warp_repo},
+                    "run-1",
+                    "abc123",
+                )
+
+            # Valid requires_human_review: True persists into state and blocks plan-fixes.
+            adjudication = verification_for(
+                candidate, [candidate["left"], candidate["right"]],
+            )
+            adjudication["canonical_source"] = "public-source-derived"
+            adjudication["requires_human_review"] = True
+            audit.write_json(claims_path, {
+                "claims": [auth_claim, doc_claim],
+                "adjudicated_findings": [adjudication],
+            })
+            self.assertEqual(audit.main([
+                "run",
+                "--claims", str(claims_path),
+                "--repository-root", f"warpdotdev/docs={docs_repo}",
+                "--repository-root", f"warpdotdev/warp={warp_repo}",
+                "--state-dir", str(state_dir),
+                "--candidate-output", str(cand_path),
+                "--artifact-json", str(root / "art.json"),
+                "--artifact-markdown", str(root / "art.md"),
+                "--source-commit", "abc123",
+            ]), 0)
+            self.assertEqual(audit.validate_state_tree(state_dir), [])
+            plan_path = root / "plan.json"
+            self.assertEqual(audit.main([
+                "plan-fixes",
+                "--state-dir", str(state_dir),
+                "--business-date", "2026-12-09",
+                "--output", str(plan_path),
+            ]), 0)
+            plan = json.loads(plan_path.read_text())
+            self.assertEqual(plan["selected_findings"], [])
+            self.assertEqual(len(plan["skipped_ineligible"]), 1)
+            self.assertEqual(plan["skipped_ineligible"][0]["reason"], "human_review_category")
+
+
+class NotificationAutoFixTests(unittest.TestCase):
+    def _quiet_artifact(self):
+        return {
+            "coverage": "complete",
+            "summary": {"new": 0, "changed": 0, "resolved": 0, "existing": 1, "active": 1},
+            "report_context": {"pages_extracted": 5, "total_pages": 400},
+            "lifecycle_changes": [],
+        }
+
+    def test_opened_fix_pr_posts_even_with_zero_lifecycle_changes(self):
+        fix_summary = {
+            "status": "opened",
+            "pr_url": "https://github.com/warpdotdev/docs/pull/1250",
+            "fixed_finding_ids": ["sha256:" + "1" * 64],
+            "fixed_titles": ["ai_auto_detection_enabled default mismatch"],
+            "skipped_open_pr_count": 1,
+            "deferred_by_cap_count": 2,
+            "failed_validation_count": 0,
+            "error": None,
+        }
+        result = audit.render_notification(
+            self._quiet_artifact(),
+            run_url="https://example.test/run",
+            state_pr_url="https://github.com/warpdotdev/docs/pull/876",
+            fix_pr_url=fix_summary["pr_url"],
+            fix_summary=fix_summary,
+        )
+        self.assertTrue(result["should_post"])
+        self.assertEqual(result["reason"], "draft fix PR opened")
+        msg = result["message"]
+        self.assertIn("<https://github.com/warpdotdev/docs/pull/1250|Draft fix PR>", msg)
+        self.assertIn("<https://github.com/warpdotdev/docs/pull/876|Saved findings and audit history>", msg)
+        self.assertIn("ai_auto_detection_enabled default mismatch", msg)
+        self.assertIn("1 skipped (covered by open PR)", msg)
+        self.assertIn("2 deferred by per-run cap", msg)
+        self.assertIn("contains no documentation fixes", msg)
+
+    def test_fixed_finding_updates_action_line(self):
+        fid = "sha256:" + "b" * 64
+        item = finding(claim(path="one.mdx"), claim(path="two.mdx", value=3000))
+        item.update({
+            "finding_id": fid,
+            "lifecycle": "new",
+            "title": "Settings default conflict",
+            "rationale": "Default mismatch.",
+            "suggested_resolution": "Update docs manually.",
+        })
+        artifact = {
+            "coverage": "complete",
+            "summary": {"new": 1, "changed": 0, "resolved": 0, "existing": 0, "active": 1},
+            "report_context": {"pages_extracted": 2, "total_pages": 400},
+            "lifecycle_changes": [item],
+        }
+        result = audit.render_notification(
+            artifact,
+            fix_pr_url="https://github.com/warpdotdev/docs/pull/1251",
+            fix_summary={"status": "opened", "fixed_finding_ids": [fid], "fixed_titles": ["Settings default conflict"]},
+        )
+        self.assertIn("Action: Draft fix opened in the linked PR.", result["message"])
+        self.assertNotIn("Update docs manually.", result["message"])
+
+    def test_failed_fix_posts_public_safe_error_and_rejects_private_ref(self):
+        result = audit.render_notification(
+            self._quiet_artifact(),
+            state_pr_url="https://github.com/warpdotdev/docs/pull/876",
+            fix_summary={"status": "failed", "error": "git push failed"},
+        )
+        self.assertTrue(result["should_post"])
+        self.assertEqual(result["reason"], "auto-fix failed")
+        self.assertIn("*Auto-fix:* Draft fix PR creation failed (git push failed); saved audit state was preserved.", result["message"])
+
+        with self.assertRaises(audit.AuditError):
+            audit.render_notification(
+                self._quiet_artifact(),
+                fix_summary={"status": "failed", "error": "failed reading /workspace/warp-server/billing/config/x.yaml"},
+            )
+
+    def test_all_fixes_failed_validation_posts_even_when_no_pr_opened(self):
+        result_none = audit.render_notification(
+            self._quiet_artifact(),
+            state_pr_url="https://github.com/warpdotdev/docs/pull/876",
+            fix_summary={"status": "none", "failed_validation_count": 1},
+        )
+        self.assertTrue(result_none["should_post"])
+        self.assertEqual(result_none["reason"], "auto-fix failed")
+        self.assertIn("1 selected fix failed validation", result_none["message"])
+        self.assertIn("no draft fix PR was opened", result_none["message"])
+
+        result_failed = audit.render_notification(
+            self._quiet_artifact(),
+            state_pr_url="https://github.com/warpdotdev/docs/pull/876",
+            fix_summary={
+                "status": "failed",
+                "failed_validation_count": 2,
+                "error": "MDX build failed",
+            },
+        )
+        self.assertTrue(result_failed["should_post"])
+        self.assertEqual(result_failed["reason"], "auto-fix failed")
+        self.assertIn("2 fixes failed validation", result_failed["message"])
+        self.assertIn("MDX build failed", result_failed["message"])
+
+    def test_fix_only_notification_includes_remaining_human_review_findings(self):
+        artifact = {
+            "coverage": "partial",
+            "summary": {"new": 0, "changed": 0, "resolved": 0, "existing": 3, "active": 3},
+            "report_context": {"pages_extracted": 5, "total_pages": 400, "carried_forward": 2},
+            "lifecycle_changes": [],
+            "active_findings": [
+                {
+                    "finding_id": "sha256:" + "1" * 64,
+                    "title": "ai_auto_detection_enabled default mismatch",
+                    "category": "settings-default",
+                    "severity": "medium",
+                    "status": "active",
+                },
+                {
+                    "finding_id": "sha256:" + "2" * 64,
+                    "title": "Zero data retention wording conflict",
+                    "category": "privacy",
+                    "severity": "high",
+                    "status": "active",
+                    "carried_forward_due_to_incomplete_run": True,
+                },
+                {
+                    "finding_id": "sha256:" + "3" * 64,
+                    "title": "Default command allowlist scope",
+                    "category": "permissions",
+                    "severity": "medium",
+                    "status": "active",
+                    "carried_forward_due_to_incomplete_run": True,
+                },
+            ],
+        }
+        fix_summary = {
+            "status": "opened",
+            "pr_url": "https://github.com/warpdotdev/docs/pull/1255",
+            "fixed_finding_ids": ["sha256:" + "1" * 64],
+            "fixed_titles": ["ai_auto_detection_enabled default mismatch"],
+        }
+        result = audit.render_notification(
+            artifact,
+            state_pr_url="https://github.com/warpdotdev/docs/pull/876",
+            fix_pr_url=fix_summary["pr_url"],
+            fix_summary=fix_summary,
+        )
+        self.assertTrue(result["should_post"])
+        msg = result["message"]
+        self.assertIn("*Remaining human-review findings:* 2 active findings in saved history (carried forward; not rechecked in this run).", msg)
+        self.assertIn("high severity · privacy · saved history, not rechecked: Zero data retention wording conflict", msg)
+        self.assertIn("medium severity · permissions · saved history, not rechecked: Default command allowlist scope", msg)
+
+    def test_partial_run_mixed_verified_and_carried_forward_human_review_findings(self):
+        artifact = {
+            "coverage": "partial",
+            "summary": {"new": 1, "changed": 0, "resolved": 0, "existing": 1, "active": 2},
+            "report_context": {"pages_extracted": 5, "total_pages": 400, "carried_forward": 1},
+            "lifecycle_changes": [],
+            "active_findings": [
+                {
+                    "finding_id": "sha256:" + "4" * 64,
+                    "title": "Newly verified security boundary wording",
+                    "category": "security",
+                    "severity": "high",
+                    "status": "active",
+                    "lifecycle": "new",
+                },
+                {
+                    "finding_id": "sha256:" + "5" * 64,
+                    "title": "Carried-forward privacy retention conflict",
+                    "category": "privacy",
+                    "severity": "medium",
+                    "status": "active",
+                    "lifecycle": "existing",
+                    "carried_forward_due_to_incomplete_run": True,
+                },
+            ],
+        }
+        fix_summary = {
+            "status": "opened",
+            "pr_url": "https://github.com/warpdotdev/docs/pull/1256",
+            "fixed_finding_ids": ["sha256:" + "9" * 64],
+            "fixed_titles": ["Settings default fix"],
+        }
+        result = audit.render_notification(
+            artifact,
+            state_pr_url="https://github.com/warpdotdev/docs/pull/876",
+            fix_pr_url=fix_summary["pr_url"],
+            fix_summary=fix_summary,
+        )
+        msg = result["message"]
+        self.assertIn(
+            "*Remaining human-review findings:* 2 active findings (1 carried forward in saved history; not rechecked in this run).",
+            msg,
+        )
+        self.assertIn("• high severity · security: Newly verified security boundary wording", msg)
+        self.assertNotIn("security · saved history, not rechecked", msg)
+        self.assertIn(
+            "• medium severity · privacy · saved history, not rechecked: Carried-forward privacy retention conflict",
+            msg,
+        )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

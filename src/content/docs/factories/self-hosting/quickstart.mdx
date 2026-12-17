@@ -38,7 +38,7 @@ export WARP_API_KEY="YOUR_SELF_HOSTED_WORKER_API_KEY"
 
 ### 2. Start the worker
 
-On the Linux host, run the `oz-agent-worker` container and mount the Docker socket so the worker can spawn task containers. Choose any `--worker-id` meaningful for your team — you'll use this value to route tasks to this worker.
+On the Linux host, run the `oz-agent-worker` container and mount the Docker socket so the worker can spawn task containers. Choose a `--worker-id` meaningful for your team that does not start with lowercase `warp` (such as `warp-`), which is reserved for Warp-hosted compute. You'll use this value to route tasks to the worker.
 
 ```bash
 export DOCKER_SOCKET_GID="$(stat -c '%g' /var/run/docker.sock)"

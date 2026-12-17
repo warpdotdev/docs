@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { copyFile, mkdtemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { copyFile, mkdtemp, mkdir, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -8,7 +8,8 @@ import { build } from 'astro';
 import { parseHTML } from 'linkedom';
 
 test('the public Aside component renders every variant as a named note', async (t) => {
-	const directory = await mkdtemp(path.join(os.tmpdir(), 'docs-callout-component-'));
+	// Astro's style cache must use the same canonical path as Vite's resolver.
+	const directory = await realpath(await mkdtemp(path.join(os.tmpdir(), 'docs-callout-component-')));
 	t.after(() => rm(directory, { recursive: true, force: true }));
 	await mkdir(path.join(directory, 'src/pages'), { recursive: true });
 	// Copy the installed (patched) sources rather than importing .astro files from

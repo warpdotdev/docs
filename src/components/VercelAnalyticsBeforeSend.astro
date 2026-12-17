@@ -1,0 +1,26 @@
+---
+/**
+ * Installs window.webAnalyticsBeforeSend before @vercel/analytics/astro mounts.
+ * Strips query/hash from event URLs. External referrer `r` is set by the SDK
+ * after beforeSend and cannot be scrubbed here.
+ */
+---
+
+<script is:inline>
+	(function () {
+		window.webAnalyticsBeforeSend = function (event) {
+			if (!event || typeof event !== 'object') return event;
+			try {
+				if (typeof event.url === 'string' && event.url) {
+					var u = new URL(event.url, window.location.origin);
+					u.search = '';
+					u.hash = '';
+					event = Object.assign({}, event, { url: u.toString() });
+				}
+			} catch (_e) {
+				/* keep original event if URL parse fails */
+			}
+			return event;
+		};
+	})();
+</script>

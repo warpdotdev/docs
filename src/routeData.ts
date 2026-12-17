@@ -1,6 +1,7 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 import config from 'virtual:starlight/user-config';
 import { getMarkdownPathFromHtmlPath } from './lib/docs-markdown.js';
+import { getGitModifiedDate } from './lib/git-history.js';
 import { socialImageMeta } from './lib/social-image.js';
 
 /**
@@ -17,6 +18,44 @@ import { socialImageMeta } from './lib/social-image.js';
 export const onRequest = defineRouteMiddleware((context) => {
 	const route = context.locals.starlightRoute;
 	const head = route.head;
+	// Freshness describes the authored entry file, not transitive imports such
+	// as shared components or vars. Automatic sidebar dates, metadata, and
+	// sitemap share its git date; explicit sidebar overrides remain separate.
+	const modified = getGitModifiedDate(route.entry.filePath);
+	if (modified) {
+		const sidebarSetting = route.entry.data.lastUpdated ?? config.lastUpdated;
+		route.lastUpdated = sidebarSetting instanceof Date
+			? sidebarSetting
+			: sidebarSetting ? modified : undefined;
+		head.push({
+			tag: 'meta',
+			attrs: { property: 'article:modified_time', content: modified.toISOString() },
+		});
+	} else {
+		route.lastUpdated = undefined;
+	}
+
+	// A cross-topic shortcut can receive Starlight's first match before the
+	// topic plugin filters it out. Select the page in its visible sidebar.
+	type Entry = (typeof route.sidebar)[number];
+	type Link = Extract<Entry, { type: 'link' }>;
+	const flatten = (entries: Entry[]): Link[] =>
+		entries.flatMap((entry) => entry.type === 'group' ? flatten(entry.entries) : [entry]);
+	const links = flatten(route.sidebar);
+	if (!links.some((entry) => entry.isCurrent)) {
+		const index = links.findIndex((entry) => entry.href === context.url.pathname);
+		if (index >= 0) {
+			links[index].isCurrent = true;
+			if (config.pagination) {
+				if (route.entry.data.prev === undefined || route.entry.data.prev === true) {
+					route.pagination.prev = links[index - 1];
+				}
+				if (route.entry.data.next === undefined || route.entry.data.next === true) {
+					route.pagination.next = links[index + 1];
+				}
+			}
+		}
+	}
 
 	head.push({
 		tag: 'link',

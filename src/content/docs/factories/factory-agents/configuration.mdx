@@ -48,6 +48,10 @@ If your factory definition is hosted by Warp, edit worker settings in the factor
 
 5. In the top-right corner, click **Save**.
 
+Workers that extend a Warp-hosted [shared worker](/factories/shared-components/#extending-a-shared-worker) inherit its prompt and settings by default. Tune policies with `params` or override models and harnesses in thin local overlays without losing Warp updates (see [`core-blueprint-params`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-params) and [`multi-harness`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/multi-harness)).
+
+For full control, eject the worker. If your factory definition is managed by Warp, click the **Eject** icon on the worker's detail page, then confirm. You can then edit the full prompt and settings, but that worker no longer receives Warp updates.
+
 <span id="choose-models-and-harnesses-per-agent" />
 
 ## Choose models and harnesses per worker
@@ -112,10 +116,14 @@ If settings don't match, review overrides or [contact support](/support-and-comm
 
 Change a worker's harness to Claude Code or Codex to run it with that provider's own coding tool. For Pi setup, see [Configuring the Pi harness](/factories/harnesses/pi/).
 
+Choose the model source before configuring authentication. A model from the harness's provider catalog uses a compatible team-owned auth secret. A [team-managed custom endpoint model](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#harness-compatibility) uses the endpoint's stored API key instead.
+
 1. In the web app sidebar, click your factory to expand it, then click **Workers**.
 2. Click a worker to open its **Settings** tab.
 3. Click the "Harness" dropdown and select **Claude Code** or **Codex**. The "Auth" field appears for these harnesses.
-4. In the "Auth" field, choose a compatible, team-owned secret. To create one, click **New auth secret** for Claude Code or **New OpenAI API Key** for Codex.
+4. For a team custom endpoint model, skip to step 6 without adding an auth secret. For a provider catalog model, in the "Auth" field, select a compatible team-owned secret if one is available.
+
+5. If you need a new secret, click **New auth secret** for Claude Code or **New OpenAI API Key** for Codex. Follow the [credential setup instructions](/factories/harnesses/authentication/) for your provider.
 
    :::note
    * Claude Code accepts an Anthropic API key, Anthropic Bedrock API key, or Anthropic Bedrock access key.
@@ -124,13 +132,14 @@ Change a worker's harness to Claude Code or Codex to run it with that provider's
    See [connecting Claude Code credentials](/factories/harnesses/authentication/#connecting-claude-code-credentials) and [connecting Codex credentials](/factories/harnesses/authentication/#connecting-codex-credentials) for how to obtain each key.
    :::
 
-5. Click the "Model" dropdown and select a model from that harness's catalog.
-6. In the top-right corner, click **Save**.
+6. Click the "Model" dropdown and select a model from that harness's catalog or an enabled team custom endpoint (labeled `(Custom)`).
+7. In the top-right corner, click **Save**.
 
 If your factory definition is hosted by Warp, edit the harness, auth, and model in the factory web app. If the definition is hosted by GitHub, edit [`workerDefaults.harness` (or legacy `agentDefaults.harness`) or a per-worker `harness` override](/factories/factory-as-code/#agentdefaultsharness) in your repository. For an example, see [`multi-harness`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/multi-harness).
 
 ## Related pages
 
+* [Using shared factory components](/factories/shared-components/) - Extend and customize Warp-hosted workers
 * [Factory Workers](/factories/factory-agents/) - Understand worker and stage responsibilities
 * [Creating custom workers](/factories/factory-agents/creating-custom-agents/)
 * [Factory Skills](/factories/factory-skills/)

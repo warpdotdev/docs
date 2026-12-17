@@ -166,6 +166,16 @@
       ],
       "authority_tie": "human-review",
       "automated_resolution": false
+    },
+    "permissions": {
+      "precedence": [
+        "public-source-derived",
+        "canonical-doc",
+        "docs-prose",
+        "faq"
+      ],
+      "authority_tie": "human-review",
+      "automated_resolution": false
     }
   },
   "aliases": {

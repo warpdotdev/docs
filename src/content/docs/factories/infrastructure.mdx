@@ -10,7 +10,7 @@ import { VARS } from '@data/vars';
 
 Choose an execution model for your factory based on where its code must run and who operates the compute. Warp-hosted execution is the default. Managed self-hosting keeps checkout and command execution in your network while Warp coordinates the work.
 
-Both options use the same [factory definition](/factories/factory-as-code/), [runners](/factories/runners/), and [factory dashboard](/factories/factory-dashboard/). The execution host changes the location of checkout, command execution, and the sandbox filesystem. Review inference, storage, and credential boundaries separately in [Factory security](/factories/security/).
+Both options use the same [factory definition](/factories/factory-as-code/), [runners](/factories/runners/), and [factory dashboard](/factories/factory-dashboard/). The execution host changes the location of checkout, command execution, and the sandbox filesystem. Review inference, storage, and credential boundaries separately in [factory security](/factories/security/).
 
 ## Choose an execution model
 
@@ -46,8 +46,8 @@ For a description of the architecture, see the [cloud agent run lifecycle](/plat
 ### Send work to a factory
 
 * Route integration events, schedules, and webhooks to workers with [factory automations](/factories/automations/).
-* Send work from Slack, Linear, Jira, GitHub, and GitLab through [factory integrations](/factories/connect-your-factory/).
-* Find a factory and dispatch work by UID from your service using [Factory endpoints](/factories/factory-api/).
+* Send work from Slack, Microsoft Teams, Linear, Jira, GitHub, GitLab, and Azure DevOps through [factory integrations](/factories/connect-your-factory/).
+* Find a factory and dispatch work by UID from your service using [factory endpoints](/factories/factory-api/).
 * Coding agents can hand work to a factory through [Factory MCP](/factories/factory-mcp/).
 
 For standalone cloud-agent triggers, see [cloud agents](/platform/).
@@ -82,7 +82,7 @@ The execution host determines how runner compute settings apply. These settings 
 
 ## Metering
 
-Warp meters hosted compute, Warp-provided inference, and [platform usage](/support-and-community/plans-and-billing/platform-credits/). Self-hosting removes Warp-hosted compute charges, and customer-supplied inference is billed directly by your provider. Platform charges still apply in both cases, and Warp's totals don't fully reflect external inference costs.
+For a breakdown of inference, compute, and platform charges, see [Usage and billing](https://docs.warp.dev/support-and-community/plans-and-billing/usage-and-billing/). Self-hosting removes Warp-hosted compute charges, and customer-supplied inference is billed directly by your provider. Platform charges still apply in both cases, and Warp's totals don't fully reflect external inference costs.
 
 ## Related pages
 

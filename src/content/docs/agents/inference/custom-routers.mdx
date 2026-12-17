@@ -4,6 +4,7 @@ description: >-
   Define a custom router that selects a conversation's model using task complexity
   or your routing rules.
 ---
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 Custom routers choose a model for a conversation using complexity mappings or rules you define. Select a router instead of choosing a model directly.
 
@@ -15,6 +16,7 @@ Custom routers choose a model for a conversation using complexity mappings or ru
 * **BYOK support** - With [your own API keys](/agents/inference/bring-your-own-api-key/) configured, inference for models covered by your keys is billed through your provider account instead of Warp.
 * **Settings or file** - Create a router in settings, or author it as a YAML file that Warp loads automatically.
 * **Team-synced routers** - Admins can share a router with an entire team (Enterprise).
+* **Factory routers** - Define factory-owned routers in `routers/<name>.yaml` and reference them as `router:<slug>` in [factory definitions](/factories/factory-as-code/#routersnameyaml).
 
 ## How it works
 
@@ -23,8 +25,6 @@ A custom router appears in the [model picker](/agents/inference/model-choice/#ho
 The router resolves to a concrete model when the conversation needs a selection. Warp normally reuses that choice for later prompts rather than routing every prompt independently.
 
 Complexity-based routers can choose again after an easy prompt, such as a greeting or a short question. Rule-based routers keep their first selection while it remains available to the router. Check the conversation's model indicator to see which model ran.
-
-{/* VERIFY: Confirm custom-router model reuse, complexity-level fallbacks, model-policy enforcement, and the complexity-only easy-prompt exception in a production client. Client/server routing and checked-in production configuration were source-checked; no live-account test was performed. */}
 
 :::note
 Router targets must be concrete models. A router can't target an Auto model or another router.
@@ -61,13 +61,27 @@ Your router now appears in the model picker. Saving also writes a file: use **Op
 
 ## Author a router as a file
 
-Custom routers are stored as YAML files in `~/.warp/custom_model_routers/`, with one router per file. Warp loads every file in that directory and reloads automatically when you add, edit, or remove one, with no restart required. Routers you create in settings are saved here too.
+Custom routers are stored as YAML files in Warp's `custom_model_routers/` directory, with one router per file. Warp loads every file in that directory and reloads automatically when you add, edit, or remove one, with no restart required. Routers you create in settings are saved here too.
+
+<Tabs>
+  <TabItem label="macOS">
+    `~/.warp/custom_model_routers/` (Stable) or `~/.warp-preview/custom_model_routers/` (Preview).
+  </TabItem>
+  <TabItem label="Windows">
+    `%APPDATA%\warp\Warp\data\custom_model_routers\` (Stable) or `%APPDATA%\warp\WarpPreview\data\custom_model_routers\` (Preview).
+  </TabItem>
+  <TabItem label="Linux">
+    `${XDG_DATA_HOME:-$HOME/.local/share}/warp-terminal/custom_model_routers/` (Stable) or `${XDG_DATA_HOME:-$HOME/.local/share}/warp-terminal-preview/custom_model_routers/` (Preview).
+  </TabItem>
+</Tabs>
+
+For all Warp configuration directories, see [File and folder locations](/terminal/settings/file-locations/).
 
 Routing targets use the same `model_id` values listed on the [Model choice](/agents/inference/model-choice/#available-models) page. Every target must be a concrete, Warp-supported model. You can't route to an Auto model, another router, or a model from a [custom inference endpoint](/agents/inference/custom-inference-endpoint/).
 
 A complexity router uses `type: complexity`. `default` is required. Unset levels follow the [complexity fallback rules](#complexity-based-routing).
 
-```yaml title="~/.warp/custom_model_routers/cost-saver.yaml"
+```yaml title="cost-saver.yaml"
 name: Cost saver
 type: complexity
 default: glm-5.3-fireworks
@@ -79,7 +93,7 @@ routing:
 
 A rule-based router uses `type: prompt`. `default` is the required catch-all used when no rule matches, and `routing` is the ordered list of rules. Rules can describe your team's specific workflows, so you can send routine work to cheaper models and reserve a frontier model for the tasks that need it:
 
-```yaml title="~/.warp/custom_model_routers/by-task.yaml"
+```yaml title="by-task.yaml"
 name: By task
 type: prompt
 default: claude-5-5-sonnet-high
@@ -119,11 +133,11 @@ Team-synced routers appear in the model picker for every team member, who can se
 
 ## Usage and model availability
 
-A custom router's inference usage follows the model it selects. See [usage and billing](/support-and-community/plans-and-billing/credits/) for charge components and billing units.
+A custom router's inference usage follows the model it selects. See [usage and billing](/support-and-community/plans-and-billing/usage-and-billing/) for charge components and billing units.
 
 ### Using your own API keys (BYOK)
 
-Custom routers work with [Bring Your Own API Key (BYOK)](/agents/inference/bring-your-own-api-key/). After the router selects a model, Warp applies your API keys as it would when selecting that model directly. Your provider bills inference covered by a matching key; requests without a matching key use Warp-provided inference. [Platform charges](/support-and-community/plans-and-billing/platform-credits/) still apply to eligible runs.
+Custom routers work with [Bring Your Own API Key (BYOK)](/agents/inference/bring-your-own-api-key/). After the router selects a model, Warp applies your API keys as it would when selecting that model directly. Your provider bills inference covered by a matching key; requests without a matching key use Warp-provided inference. [Platform charges](/support-and-community/plans-and-billing/usage-and-billing/#platform-usage) still apply to eligible runs.
 
 Warp's built-in Auto models use Warp-provided inference even when BYOK is configured.
 
@@ -144,3 +158,4 @@ If a router targets an unavailable model, Warp tries its default and then a buil
 * [Custom inference endpoint](/agents/inference/custom-inference-endpoint/) - Route Warp through any OpenAI-compatible endpoint
 * [Team-managed LLM API keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/) - Configure shared provider keys and custom endpoints
 * [Admin Panel for Enterprise workspaces](/enterprise/team-management/admin-panel/#models-settings) - Manage team-wide settings, including team-synced routers
+* [Factory definition as code](/factories/factory-as-code/#routersnameyaml) - Define factory-owned custom model routers in `routers/<name>.yaml`
