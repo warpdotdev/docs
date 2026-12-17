@@ -234,6 +234,8 @@ Warp saves the MCP logs locally on your computer. You can open the files directl
 
 Below are examples for popular Model Context Protocol (MCP) servers.
 
+Before using a `mcp-remote` example, install [Node.js 22](https://nodejs.org/en/download) with npm on the machine that runs the command. If Node.js is already installed, use version `20.18.1` or later. Run `node --version` and `npx --version` there to verify the version and confirm `npx` is available.
+
 * **CLI Server (Command)** — local `npx` or `docker` command based MCP servers.
 * **Streamable HTTP or SSE Server (URL)** — remote or locally hosted MCP endpoints.
 
@@ -276,7 +278,7 @@ Below are examples for popular Model Context Protocol (MCP) servers.
     {
       "Sentry": {
         "command": "npx",
-        "args": ["-y","mcp-remote@0.15.2","https://mcp.sentry.dev/mcp"]
+        "args": ["-y","mcp-remote@0.19.0","https://mcp.sentry.dev/mcp"]
       }
     }
     ```
@@ -328,7 +330,7 @@ Below are examples for popular Model Context Protocol (MCP) servers.
     {
       "Linear": {
         "command": "npx",
-        "args": ["-y","mcp-remote@0.15.2","https://mcp.linear.app/mcp"]
+        "args": ["-y","mcp-remote@0.19.0","https://mcp.linear.app/mcp"]
       }
     }
     ```
@@ -357,7 +359,7 @@ Below are examples for popular Model Context Protocol (MCP) servers.
     {
         "package-search": {
           "command": "npx",
-          "args": ["mcp-remote@0.15.2", "https://mcp.trychroma.com/package-search/v1", "--header", "x-chroma-token: ${X_CHROMA_TOKEN}"],
+          "args": ["-y", "mcp-remote@0.19.0", "https://mcp.trychroma.com/package-search/v1", "--header", "x-chroma-token: ${X_CHROMA_TOKEN}"],
           "env": {
             "X_CHROMA_TOKEN": "<YOUR_CHROMA_API_KEY>"
           }
@@ -452,7 +454,7 @@ Below are examples for popular Model Context Protocol (MCP) servers.
     {
       "Atlassian": {
         "command": "npx",
-        "args": ["-y", "mcp-remote@0.15.2", "https://mcp.atlassian.com/v1/sse"]
+        "args": ["-y", "mcp-remote@0.19.0", "https://mcp.atlassian.com/v1/sse"]
       }
     }
     ```
@@ -468,7 +470,7 @@ Below are examples for popular Model Context Protocol (MCP) servers.
     {
       "Notion": {
         "command": "npx",
-        "args": ["-y", "mcp-remote@0.15.2", "https://mcp.notion.com/mcp"]
+        "args": ["-y", "mcp-remote@0.19.0", "https://mcp.notion.com/mcp"]
       }
     }
     ```
