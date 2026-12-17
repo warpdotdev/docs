@@ -78,9 +78,9 @@ Existing work keeps the blueprint selected when its run started.
 
 When a factory extends Warp-hosted [shared factory components](/factories/shared-components/), the **Blueprint** page shows the "Hosted Blueprint and worker updates" card with release notes for newly applied versions. If a new release conflicts with your local customizations, Warp keeps your factory on its last applied version and opens the "Warp Factory update blocked" dialog, where you can keep the current version or launch an automated repair run.
 
-For full control, eject a shared blueprint, stage, or worker. If your factory definition is managed by Warp, click **Eject** in the blueprint or stage menu, or on the worker's detail page, then confirm. You can then edit that component directly, but it no longer receives Warp updates.
+For full control over a Warp-hosted component on a Warp-managed definition, click **Eject** in the blueprint or stage menu, or on the worker's detail page, then confirm. You can then edit that component directly, and it no longer receives Warp updates.
 
-Ejecting isn't currently supported for factory definitions managed in GitHub, GitLab, or Azure DevOps.
+Update holds and **Eject** apply only to Warp-hosted components (and **Eject** is not supported for factory definitions managed in GitHub, GitLab, or Azure DevOps). For [customer-hosted shared components](/factories/shared-components/customer-hosted/), pushes to a tracked branch trigger automatic rollouts, and per-factory customizations use local overrides.
 
 <span id="manage-agents-and-automations" />
 
@@ -154,6 +154,8 @@ To update the factory, push your changes to a separate branch, then review and m
 * **Deletion** - Deletes the factory. This cannot be undone.
 
 For a file-managed factory, `runners/*.yaml` in the repository is the source of truth. Anything managed in an external repository is read-only in Settings.
+
+When a factory inherits settings from a [customer-hosted shared `settings` block](/factories/shared-components/customer-hosted/), Settings shows whether each inherited section is using the shared default or a local override. On Warp-managed definitions, you can reset customized settings back to their shared defaults before saving.
 
 ## Related pages
 
