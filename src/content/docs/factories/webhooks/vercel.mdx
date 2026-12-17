@@ -32,7 +32,7 @@ The webhook is enabled and verifies the `x-vercel-signature` header on every del
 
 ### Finishing later
 
-Click **Finish later** to close the pane and leave the webhook disabled. Warp stored a placeholder in the webhook's managed secret when it created the webhook. When you have the secret from Vercel, replace the placeholder from the {VARS.WARP_AGENT_CLI}; the command prompts for the value:
+Click **Finish later** to close the pane and leave the webhook disabled. Warp stored a placeholder in the webhook's managed secret when it created the webhook. When you have the secret from Vercel, [rotate the managed secret](/factories/secrets/#rotating-a-secret) in the {VARS.FACTORY_WEB_APP}, or update it from the legacy {VARS.WARP_AGENT_CLI} (the command prompts for the value):
 
 ```bash
 oz secret update --team --value VERCEL_DEPLOYS_WEBHOOK_SECRET
@@ -55,7 +55,7 @@ A GitHub-backed factory has no dashboard editing, and a change applies only when
    ```
 
    Once the change applies, the webhook appears on the **Webhooks** tab inside **Automations** with its ingress URL.
-3. Create the webhook in Vercel with that URL, as in steps 4 and 5 above, then replace the placeholder with the secret Vercel shows:
+3. Create the webhook in Vercel with that URL, as in steps 4 and 5 above. Replace the placeholder with the secret Vercel shows by [rotating the managed secret](/factories/secrets/#rotating-a-secret) in the {VARS.FACTORY_WEB_APP}, or with the legacy {VARS.WARP_AGENT_CLI}:
 
    ```bash
    oz secret update --team --value VERCEL_WEBHOOK_SECRET
@@ -73,6 +73,6 @@ The secret Warp verifies with doesn't match the one Vercel signs with: the place
 ## Related pages
 
 * [Triggering automations with custom webhooks](/factories/webhooks/) - Authentication modes, delivery rules, payload filters, and managing webhooks
-* [Definitions as code](/factories/factory-as-code/#webhooksnameyaml) - Every key in `webhooks/<name>.yaml`
+* [Factory definition as code](/factories/factory-as-code/#webhooksnameyaml) - Every key in `webhooks/<name>.yaml`
 * [Factory secrets](/factories/secrets/) - Create and rotate the team secrets that webhooks reference
 * [Vercel webhooks](https://vercel.com/docs/webhooks) - Vercel's reference for webhook events and payloads

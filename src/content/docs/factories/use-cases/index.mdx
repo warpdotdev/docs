@@ -10,7 +10,9 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 Warp Factories can automate development work like investigating bugs, preparing changes for review, and checking that an application behaves as expected. These recipes show how to configure a workflow in your existing factory, verify its results, and decide where human input is required.
 
-Each recipe adds a path to your factory's [Blueprint](/factories/blueprints/): stages name the work and assigned [workers](/factories/factory-agents/), the agents configured for your factory. Transitions decide what happens next. Automations supply intake, skills hold reusable procedures, and repository controls enforce merging. The examples use [definitions as code](/factories/factory-as-code/); you can also edit a Warp-managed factory.
+When you [create a factory from scratch](/factories/quickstart/), it starts with Warp’s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides triage, planning, implementation, security checks, and adversarial self-review.
+
+Use [Factory Blueprints](/factories/blueprints/) to configure what each stage does, which [worker](/factories/factory-agents/) runs it, and what happens next. The examples use [version-controlled definitions](/factories/factory-as-code/) that follow the [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec). You can also edit a Warp-managed factory.
 
 ## Choose a use case
 
@@ -51,13 +53,19 @@ Each recipe adds a path to your factory's [Blueprint](/factories/blueprints/): s
 
 Choose one task your team can evaluate on its own, like triaging incoming issues or reviewing pull requests. Define what the factory should return and where it should stop for human input.
 
+If the shared blueprint's stages meet your needs, customize their instructions with `params`, adjust human checkpoints with `gateOverrides`, and use worker overlays to change worker settings or shared instructions. For independent review rather than self-review, use `staffing` to assign the `review` stage to a separate worker.
+
+To add a separate triage, review, verification, or investigation workflow, define its stages directly in `factory.yaml`. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block. Follow the chosen recipe to eject, replace, or embed the shared blueprint before adding stages. Ejecting stops automatic updates from Warp for that component. See [Using shared factory components](/factories/shared-components/) for these options.
+
 Before you add an automation, choose the event that should start work and check whether it's handled by an existing automation. Update that automation where appropriate, or use nonoverlapping filters when separate automations serve different purposes. See [automation matching rules](/factories/automations/#how-matching-works).
 
-Follow the chosen recipe to configure its Blueprint stages, assigned workers, access, and repository-specific skills. Test it on a sample issue or pull request, and review whether the output meets your expectations and respects the stopping point. Once that workflow works reliably, expand its scope or connect it to another stage.
+Configure the workers, access, and repository-specific skills the recipe requires. Automations select which requests start work, and skills hold reusable procedures. Repository permissions and branch protection control merging. Test the workflow on a sample issue or pull request. Check that the output meets your expectations and work stops where you intended before expanding its scope or connecting another stage.
 
 ## Related pages
 
 * [Warp Factories quickstart](/factories/quickstart/) - Create a factory and send its first work item
-* [Factory workers](/factories/factory-agents/) - Choose resources and general instructions for stage work
-* [Factory automations](/factories/automations/) - Route provider events to workers with filters
-* [Factory definition syntax](/factories/factory-as-code/) - Look up configuration keys and validate definitions
+* [Using shared factory components](/factories/shared-components/) - Extend `warp/core@^1` and customize it with parameters and overlays
+* [Factory Workers](/factories/factory-agents/) - Choose resources and general instructions for stage work
+* [Factory Automations](/factories/automations/) - Route provider events to workers with filters
+* [Factory definition as code](/factories/factory-as-code/) - Look up configuration keys and validate definitions
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Look up the specification for factory definitions

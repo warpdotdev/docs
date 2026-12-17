@@ -28,13 +28,13 @@
       "affected_surfaces": [
         "src/content/docs/platform/triggers/scheduled-agents.mdx",
         "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
-        "src/content/docs/platform/team-access-billing-and-identity.mdx",
+        "src/content/docs/platform/access-and-identity.mdx",
         "src/content/docs/support-and-community/plans-and-billing/pricing-faqs.mdx"
       ],
       "surface_dispositions": {
         "src/content/docs/platform/triggers/scheduled-agents.mdx": "blocked",
         "src/content/docs/agents/cli/oz-cli/api-keys.mdx": "blocked",
-        "src/content/docs/platform/team-access-billing-and-identity.mdx": "blocked",
+        "src/content/docs/platform/access-and-identity.mdx": "blocked",
         "src/content/docs/support-and-community/plans-and-billing/pricing-faqs.mdx": "blocked"
       },
       "owner": "Billing and Product",
@@ -43,7 +43,7 @@
       "inconsistent_surfaces": [
         "src/content/docs/platform/triggers/scheduled-agents.mdx",
         "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
-        "src/content/docs/platform/team-access-billing-and-identity.mdx",
+        "src/content/docs/platform/access-and-identity.mdx",
         "src/content/docs/support-and-community/plans-and-billing/pricing-faqs.mdx"
       ]
     },
@@ -55,12 +55,12 @@
       "authoritative_sources": [],
       "affected_surfaces": [
         "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
-        "src/content/docs/platform/team-access-billing-and-identity.mdx",
+        "src/content/docs/platform/access-and-identity.mdx",
         "src/content/docs/support-and-community/plans-and-billing/pricing-faqs.mdx"
       ],
       "surface_dispositions": {
         "src/content/docs/agents/cli/oz-cli/api-keys.mdx": "blocked",
-        "src/content/docs/platform/team-access-billing-and-identity.mdx": "blocked",
+        "src/content/docs/platform/access-and-identity.mdx": "blocked",
         "src/content/docs/support-and-community/plans-and-billing/pricing-faqs.mdx": "blocked"
       },
       "owner": "Billing and Product",
@@ -68,7 +68,7 @@
       "recheck_condition": "Billing and Product approve the applicable balance categories and any guaranteed precedence.",
       "inconsistent_surfaces": [
         "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
-        "src/content/docs/platform/team-access-billing-and-identity.mdx",
+        "src/content/docs/platform/access-and-identity.mdx",
         "src/content/docs/support-and-community/plans-and-billing/pricing-faqs.mdx"
       ]
     },
@@ -78,12 +78,12 @@
       "status": "owner_confirmation",
       "occurrence_queries": ["user-triggered cloud run", "first bucket", "credit waterfall"],
       "authoritative_sources": [],
-      "affected_surfaces": ["src/content/docs/platform/team-access-billing-and-identity.mdx"],
-      "surface_dispositions": {"src/content/docs/platform/team-access-billing-and-identity.mdx": "blocked"},
+      "affected_surfaces": ["src/content/docs/platform/access-and-identity.mdx"],
+      "surface_dispositions": {"src/content/docs/platform/access-and-identity.mdx": "blocked"},
       "owner": "Billing and Product",
       "unresolved_question": "What are the customer-visible charge semantics for a user-triggered cloud run on each plan, using only balance labels users can inspect?",
       "recheck_condition": "Billing and Product approve one customer-facing explanation of charges and inspection.",
-      "inconsistent_surfaces": ["src/content/docs/platform/team-access-billing-and-identity.mdx"]
+      "inconsistent_surfaces": ["src/content/docs/platform/access-and-identity.mdx"]
     },
     {
       "id": "team-deletion-addon-credits",
@@ -95,16 +95,14 @@
         "../warp-server/test/integration/delete_team_test.go"
       ],
       "affected_surfaces": [
-        "src/content/docs/support-and-community/plans-and-billing/add-on-credits.mdx",
+        "src/content/docs/support-and-community/plans-and-billing/purchasing-usage.mdx",
         "src/content/docs/support-and-community/plans-and-billing/pricing-faqs.mdx",
-        "src/content/docs/knowledge-and-collaboration/teams.mdx",
-        "src/content/docs/enterprise/team-management/teams.mdx"
+        "src/content/docs/knowledge-and-collaboration/teams.mdx"
       ],
       "surface_dispositions": {
-        "src/content/docs/support-and-community/plans-and-billing/add-on-credits.mdx": "fixed",
+        "src/content/docs/support-and-community/plans-and-billing/purchasing-usage.mdx": "fixed",
         "src/content/docs/support-and-community/plans-and-billing/pricing-faqs.mdx": "fixed",
-        "src/content/docs/knowledge-and-collaboration/teams.mdx": "fixed",
-        "src/content/docs/enterprise/team-management/teams.mdx": "fixed"
+        "src/content/docs/knowledge-and-collaboration/teams.mdx": "fixed"
       },
       "recheck_condition": "Team deletion validation or Add-on Credits lifecycle behavior changes.",
       "deterministic_rules": [
@@ -114,8 +112,7 @@
           "patterns": ["Any remaining add-on credits tied to the team are no longer usable"],
           "paths": [
             "src/content/docs/support-and-community/plans-and-billing/pricing-faqs.mdx",
-            "src/content/docs/knowledge-and-collaboration/teams.mdx",
-            "src/content/docs/enterprise/team-management/teams.mdx"
+            "src/content/docs/knowledge-and-collaboration/teams.mdx"
           ]
         }
       ]
@@ -125,13 +122,13 @@
       "claim": "Add-on Credits is the product name; auto-reload names the automatic purchase action.",
       "status": "fix",
       "occurrence_queries": ["reload credits", "Add-on Credits", "auto-reload"],
-      "authoritative_sources": ["src/content/docs/support-and-community/plans-and-billing/add-on-credits.mdx"],
+      "authoritative_sources": ["src/content/docs/support-and-community/plans-and-billing/purchasing-usage.mdx"],
       "affected_surfaces": [
-        "src/content/docs/support-and-community/plans-and-billing/add-on-credits.mdx",
+        "src/content/docs/support-and-community/plans-and-billing/purchasing-usage.mdx",
         "src/content/docs/support-and-community/plans-and-billing/pricing-faqs.mdx"
       ],
       "surface_dispositions": {
-        "src/content/docs/support-and-community/plans-and-billing/add-on-credits.mdx": "fixed",
+        "src/content/docs/support-and-community/plans-and-billing/purchasing-usage.mdx": "fixed",
         "src/content/docs/support-and-community/plans-and-billing/pricing-faqs.mdx": "fixed"
       },
       "recheck_condition": "Billing product terminology changes.",
@@ -141,7 +138,7 @@
           "type": "forbidden_regex",
           "patterns": ["(?<!auto-)\\breload credits\\b"],
           "paths": [
-            "src/content/docs/support-and-community/plans-and-billing/add-on-credits.mdx",
+            "src/content/docs/support-and-community/plans-and-billing/purchasing-usage.mdx",
             "src/content/docs/support-and-community/plans-and-billing/pricing-faqs.mdx"
           ]
         }
@@ -568,18 +565,18 @@
       "status": "owner_confirmation",
       "occurrence_queries": ["Concurrency limits", "credit allocation details", "still being finalized"],
       "authoritative_sources": [],
-      "affected_surfaces": ["src/content/docs/platform/team-access-billing-and-identity.mdx"],
-      "surface_dispositions": {"src/content/docs/platform/team-access-billing-and-identity.mdx": "blocked"},
+      "affected_surfaces": ["src/content/docs/platform/access-and-identity.mdx"],
+      "surface_dispositions": {"src/content/docs/platform/access-and-identity.mdx": "blocked"},
       "owner": "Product and Billing",
       "unresolved_question": "The stale FAQ placeholder was removed during article consolidation. What current public concurrency and credit-allocation guidance belongs on the access and billing owner, or should it remain omitted? Removing the placeholder does not resolve this owner-confirmation finding.",
       "recheck_condition": "Product and Billing approve replacement guidance or approve removing the placeholder.",
-      "inconsistent_surfaces": ["src/content/docs/platform/team-access-billing-and-identity.mdx"],
+      "inconsistent_surfaces": ["src/content/docs/platform/access-and-identity.mdx"],
       "deterministic_rules": [
         {
           "id": "no-finalizing-concurrency-placeholder",
           "type": "forbidden_regex",
           "patterns": ["Concurrency limits\\s+and\\s+credit allocation details\\s+are\\s+still being finalized"],
-          "paths": ["src/content/docs/platform/team-access-billing-and-identity.mdx"]
+          "paths": ["src/content/docs/platform/access-and-identity.mdx"]
         }
       ]
     },

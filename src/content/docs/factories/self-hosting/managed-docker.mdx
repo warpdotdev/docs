@@ -102,7 +102,7 @@ You can run multiple workers with the same `--worker-id` for redundancy — the 
 
 ## Docker backend configuration
 
-The worker can take configuration either via CLI flags or via a YAML [config file](/factories/self-hosting/reference/#config-file). CLI flags take precedence over config file values.
+The worker accepts CLI flags and a YAML config file. See the [config file reference](/factories/self-hosting/reference/#config-file) for precedence rules, including numeric overrides and volume mounts.
 
 **Common CLI flags for a rootful Linux worker container:**
 
@@ -140,7 +140,6 @@ docker run \
 
 ```yaml
 worker_id: "prod-runner-1"
-log_level: "debug"
 max_concurrent_tasks: 4
 idle_on_complete: "10m"
 backend:
@@ -153,7 +152,17 @@ backend:
       - name: GITHUB_TOKEN  # inherits from host environment
 ```
 
-Pass it with `--config-file config.yaml`. See the [Self-hosted worker reference](/factories/self-hosting/reference/) for the full flag and config schema.
+Pass it with `--config-file config.yaml --log-level debug` to match the CLI example above. Log verbosity has no YAML key. See the [Self-hosted worker reference](/factories/self-hosting/reference/) for the full flag and config schema.
+
+---
+
+## Harness transport
+
+Claude Code and Codex runs on a Docker worker use the Agent Client Protocol (ACP), which gives follow-ups native streaming and file attachments. The worker mounts the `warpdotdev/warp-<harness>-acp-sidecar` image for such a run. Mounting the assigned ACP image does not require a worker upgrade.
+
+If the agent finds no ACP adapter in the sandbox, for example because a mirror maps that repository to the terminal image, it falls back to a terminal (PTY) and reports the transport so the {VARS.WARP_AUTOMATION_PLATFORM} can deliver follow-ups accordingly.
+
+For mirrored registries, see [Images to mirror](/factories/self-hosting/private-container-registry/#images-to-mirror).
 
 ---
 

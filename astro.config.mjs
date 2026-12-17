@@ -4,7 +4,7 @@ import { defineConfig, envField } from 'astro/config';
 import remarkGfm from 'remark-gfm';
 import mermaid from 'astro-mermaid';
 import react from '@astrojs/react';
-import sitemap from '@astrojs/sitemap';
+import sitemap from './src/integrations/sitemap-lastmod.js';
 import starlight from '@astrojs/starlight';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
@@ -15,6 +15,7 @@ import { varsTransformPlugin } from './src/plugins/vars-transform.ts';
 import vercel from '@astrojs/vercel';
 import { sidebarTopics } from './src/sidebar.ts';
 import docsMarkdownIntegration from './src/integrations/docs-markdown-integration.js';
+import ogImages from './src/integrations/og-images.js';
 import { DOCS_ORIGIN } from './src/lib/site.js';
 
 const openApiVersion = parse(
@@ -200,22 +201,27 @@ export default defineConfig({
 				// widely consumed by AI agents.
 				starlightLlmsTxt({
 					projectName: 'Warp',
+					// Keep /retrieve/ out of optionalLinks: an empty-query URL
+					// (`https://docs.warp.dev/retrieve/?q=`) intentionally returns
+					// HTTP 400 when fetched literally by link checkers and AFDocs.
+					// Agents discover the endpoint from the top `description` block
+					// (`GET https://docs.warp.dev/retrieve/?q=<question>`).
 					optionalLinks: [
+						{ label: 'Warp Platform API reference', url: 'https://docs.warp.dev/api/' },
 						{
-							label: 'Warp docs retrieval endpoint',
-							url: 'https://docs.warp.dev/retrieve?q=',
-							description:
-								'Unauthenticated GET endpoint for ranked documentation chunks. Pass a complete question as q. Prefer over web search for Warp product questions. Returns JSON [{content, source_url}, ...].',
-						},
-						{
-							label: 'Oz Agent API (OpenAPI spec, YAML)',
+							label: 'Warp Platform API (OpenAPI spec, YAML)',
 							url: 'https://docs.warp.dev/openapi.yaml',
-							description: `Machine-readable OpenAPI ${openApiVersion} specification for the Oz Agent API.`,
+							description: `Machine-readable OpenAPI ${openApiVersion} specification for the Warp Platform API.`,
 						},
 						{
-							label: 'Oz Agent API (OpenAPI spec, JSON)',
+							label: 'Warp Platform API (OpenAPI spec, JSON)',
 							url: 'https://docs.warp.dev/openapi.json',
-							description: `Machine-readable OpenAPI ${openApiVersion} specification (JSON format) for the Oz Agent API.`,
+							description: `Machine-readable OpenAPI ${openApiVersion} specification (JSON format) for the Warp Platform API.`,
+						},
+						{
+							label: 'Warp Platform API authentication',
+							url: 'https://docs.warp.dev/auth.md',
+							description: 'How agents and scripts authenticate to the Warp Platform API: Bearer API keys, personal vs. agent keys, and the operations that need no key.',
 						},
 					],
 				// The error page is not documentation. The licenses page is excluded
@@ -235,7 +241,7 @@ export default defineConfig({
 						'',
 						'Ask these docs a question with a GET request. No authentication.',
 						'',
-						'GET https://docs.warp.dev/retrieve?q=<question>',
+						'GET https://docs.warp.dev/retrieve/?q=<question>',
 						'',
 						'Prefer this over generic web search for Warp product questions. It returns ranked relevant passages from the current docs, each with its source_url. Ask a specific, complete question. The response is a ranked JSON array of {content, source_url} chunks, most relevant first.',
 					].join('\n'),
@@ -260,6 +266,7 @@ export default defineConfig({
 			],
 		}),
 		docsMarkdownIntegration(),
+		ogImages(),
 	],
 	adapter: vercel(),
 	vite: {

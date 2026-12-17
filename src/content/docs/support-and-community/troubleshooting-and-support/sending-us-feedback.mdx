@@ -43,9 +43,7 @@ See the [Slash Commands reference](/agents/capabilities/slash-commands/) for the
 
 Retrieve Warp's logs by following the instructions for your platform below. Locate the log file and attach it to your GitHub issue or email.
 
-:::note
 Warp's logs and crash reports _**do not**_ contain any console input or output. See more on how we handle [Crash Reports and Telemetry](/support-and-community/privacy-and-security/privacy/#what-telemetry-data-does-warp-collect-and-why).
-:::
 
 <Tabs>
   <TabItem label="macOS">
@@ -67,7 +65,6 @@ Warp's logs and crash reports _**do not**_ contain any console input or output. 
     zip -j ~/Desktop/warp_preview-logs.zip ~/Library/Logs/warp_preview.log*
     ```
 
-    :::caution
     If your issue is graphical (e.g. no display of windows) or a crash, run Warp with the following command to capture more log information:
 
     ```bash
@@ -77,7 +74,6 @@ Warp's logs and crash reports _**do not**_ contain any console input or output. 
     # Run if Warp Preview on macOS is installed
     RUST_LOG=wgpu_core=info,wgpu_hal=info /Applications/WarpPreview.app/Contents/MacOS/preview
     ```
-    :::
   </TabItem>
   <TabItem label="Windows">
     The Warp log files are located at `$env:LOCALAPPDATA\warp\Warp\data\logs\`.
@@ -98,7 +94,6 @@ Warp's logs and crash reports _**do not**_ contain any console input or output. 
     Compress-Archive -Path "$env:LOCALAPPDATA\warp\WarpPreview\data\logs\warp_preview.log*" -DestinationPath "$([Environment]::GetFolderPath('Desktop'))\warp_preview-logs.zip"
     ```
 
-    :::caution
     If your issue is graphical (e.g. no display of windows) or a crash, run Warp with the following command to capture more log information:
 
     ```powershell
@@ -114,7 +109,6 @@ Warp's logs and crash reports _**do not**_ contain any console input or output. 
     # Run if Warp Preview on Windows is installed for all users
     $env:RUST_LOG="wgpu_core=info,wgpu_hal=info"; & "$env:PROGRAMFILES\WarpPreview\preview.exe"
     ```
-    :::
   </TabItem>
   <TabItem label="Linux">
     The Warp log files are located at `~/.local/state/warp-terminal/`.
@@ -135,7 +129,6 @@ Warp's logs and crash reports _**do not**_ contain any console input or output. 
     (cd ~/.local/state/warp-terminal-preview && tar -czf ~/warp_preview-logs.tar.gz warp_preview.log*)
     ```
 
-    :::caution
     If your issue is graphical (e.g. no display of windows) or a crash, run Warp with the following command to capture more log information:
 
     ```bash
@@ -145,7 +138,6 @@ Warp's logs and crash reports _**do not**_ contain any console input or output. 
     # Run if Warp Preview on Linux is installed
     RUST_LOG=wgpu_core=info,wgpu_hal=info MESA_DEBUG=1 EGL_LOG_LEVEL=debug warp-terminal-preview
     ```
-    :::
   </TabItem>
 </Tabs>
 
@@ -159,9 +151,7 @@ files=$(find ~/Library/Logs/DiagnosticReports -name "*.ips" -exec grep -l "dev\.
 
 Attach the resulting `warp-crash-logs.zip` to your [bug report](/support-and-community/troubleshooting-and-support/sending-us-feedback/#sending-warp-feedback).
 
-:::note
 This command searches crash report files for Warp's bundle identifier, so it works across all Warp channels (Stable, Preview).
-:::
 
 ## Collecting debug info on Windows
 
@@ -190,7 +180,7 @@ Collect a sample using the steps for your platform and attach it to a new [GitHu
     1. Reproduce the high CPU usage or unresponsiveness in Warp.
     2. While the issue is occurring, open **Activity Monitor**, select the **Warp** process, and click **Sample Process**.
 
-    <figure>
+    <figure style={{ maxWidth: "736px" }}>
     ![Sampling the Warp process in Activity Monitor](../../../../assets/support-and-community/activity-monitor-sample-process.png)
     <figcaption>Sampling a Warp process in Activity Monitor.</figcaption>
     </figure>
@@ -226,13 +216,11 @@ Collect a sample using the steps for your platform and attach it to a new [GitHu
     curl --proto '=https' --tlsv1.2 -LsSf https://github.com/mstange/samply/releases/download/samply-v0.13.1/samply-installer.sh | sh
     ```
 
-    :::caution
     `samply` requires access to Linux perf events. If you get a permission error, run:
 
     ```bash
     echo '-1' | sudo tee /proc/sys/kernel/perf_event_paranoid
     ```
-    :::
 
     1. Start recording the Warp process:
 
@@ -243,7 +231,6 @@ Collect a sample using the steps for your platform and attach it to a new [GitHu
     2. Reproduce the issue that causes high CPU usage or unresponsiveness.
     3. Press `Ctrl+C` to stop recording. `samply` opens the profile in the Firefox Profiler in your browser. Click the upload icon in the top-right corner to generate a shareable link, then paste it into your GitHub issue.
 
-    :::note
     If you prefer not to install `samply`, you can use the built-in `perf` tool instead:
 
     ```bash
@@ -251,7 +238,6 @@ Collect a sample using the steps for your platform and attach it to a new [GitHu
     ```
 
     Attach the resulting `perf.data` file from your current directory to your GitHub issue.
-    :::
   </TabItem>
 </Tabs>
 
@@ -271,4 +257,6 @@ The [`/copy-debugging-id`](/agents/capabilities/slash-commands/) slash command c
 
 The copied text is a small JSON payload with the conversation ID, plus the request ID when the command is run on a specific agent response — for example, `{"conversation_id":"abc123"}`. If the conversation hasn't reached Warp's servers yet, the command reports that no debugging ID is available; send a prompt first, then run it again.
 
+<figure style={{ maxWidth: "736px" }}>
 ![Agent Mode error message with Send Feedback button and debug information containing request and conversation IDs](../../../../assets/support-and-community/send-feedback-debugging-information.png)
+</figure>

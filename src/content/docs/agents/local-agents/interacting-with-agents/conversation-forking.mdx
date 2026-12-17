@@ -6,7 +6,7 @@ description: >-
 ---
 import VideoEmbed from '@components/VideoEmbed.astro';
 
-Warp allows you to **fork conversations** to create a new thread that inherits all of the context, messages, and history from an existing conversation. This is useful when you want to branch off in a new direction without affecting the original conversation.
+Warp lets you **fork conversations** to create a new thread that inherits all of the context, messages, and history from an existing conversation. This is useful when you want to branch off in a new direction without affecting the original conversation.
 
 <VideoEmbed url="https://www.loom.com/share/15164f2abc19437ebefb47a8c6b52eb8?t=54" title="Forking a conversation from a previous point video" />
 
@@ -29,28 +29,36 @@ Open the menu using the Command Palette (`⌘+Y` on macOS / `Ctrl+Shift+Y` on Wi
 
 Select **Fork current conversation** to fork your current conversation, or fork a specific conversation from open conversations.
 
+<figure style={{ maxWidth: "563px" }}>
 ![Command Palette showing the Fork current conversation option highlighted](../../../../../assets/agent-platform/conversation-forking-palette.png)
+</figure>
 
 In addition, when you hover over any open conversation in the Command Palette, you'll see a **fork button**. This lets you fork not only active conversations, but also inactive and historical ones.
 
+<figure style={{ maxWidth: "563px" }}>
 ![Command Palette listing open conversations with a fork button visible on hover](../../../../../assets/agent-platform/conversation-forking-open-conversations.png)
+</figure>
 
 You can also access this conversation view from the conversation chip in the current conversation.
 
+<figure style={{ maxWidth: "563px" }}>
 ![Conversation chip in the input area showing the Manage conversations shortcut](../../../../../assets/agent-platform/conversation-forking-chip.png)
+</figure>
 
 #### 2. From the footer of the most recent AI response block
 
 In any conversation in the block list, click the **fork button** in the footer of the most recent AI block. A new conversation opens in a separate pane with the full context of the original.
 
+<figure style={{ maxWidth: "563px" }}>
 ![Fork conversation button in the footer of the most recent agent response block](../../../../../assets/agent-platform/conversation-forking-footer.png)
+</figure>
 
 #### 3. Using the `/fork` slash command
 
 Type `/fork` in the input to fork the current conversation. You can optionally include a prompt after the command, and Warp will send that prompt in the newly forked conversation.
 
-* Press `Enter` to open the fork in a new pane (default)
-* Press `⌘+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux) to open the fork in the current pane
+* Press `Enter` to open the fork in a new split pane
+* Press `⌘+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux) to open the fork in a new tab
 
 _Example_: `/fork Can you try a different approach?` Forks the selected conversation and immediately sends `Can you try a different approach?` in the forked conversation.
 
@@ -58,10 +66,12 @@ _Example_: `/fork Can you try a different approach?` Forks the selected conversa
 
 Type `/fork-and-compact` to fork the current conversation and automatically compact the forked version. This combines forking with [context window management](/agents/local-agents/interacting-with-agents/#context-window-management), giving you a fresh start with a summarized context.
 
-* Press `Enter` to open the fork in a new pane (default)
-* Press `⌘+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux) to open the fork in the current pane
+* Press `Enter` to open the fork in a new split pane
+* Press `⌘+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux) to open the fork in a new tab
 
+<figure style={{ maxWidth: "563px" }}>
 ![Using the /fork-and-compact slash command to fork and summarize a conversation](../../../../../assets/agent-platform/conversation-fork-and-compact.png)
+</figure>
 
 #### 5. Using the `/fork-from` slash command
 
@@ -85,18 +95,13 @@ To fork from a specific point, **right-click** on any agent response block or cl
 * **Managing your context window** - If a conversation has grown too long, fork from an earlier point to continue with only the relevant context.
 * **Preventing context pollution** - When a conversation has accumulated errors or gone off track, fork from before those issues occurred to start fresh.
 
-### Settings
+### Fork layout behavior
 
-You can configure the default layout for forked conversations in **Settings** > **Features** > **Open forked conversation layout**:
-
-* **Split Pane** (default): Opens the forked conversation in a new pane alongside your current view.
-* **New Tab**: Opens the forked conversation in a new tab.
-
-This setting controls the default behavior when forking via the Command Palette, AI block footer button, or slash commands (when pressing `Enter`).
+Forking opens the new conversation in a **new split pane** alongside your current view when you press `Enter` on a slash command, use the Command Palette, or click the AI block footer button. When using `/fork`, `/fork-and-compact`, or `/fork-from`, press `⌘+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux) to open the forked conversation in a **new tab** instead.
 
 ### Using forked conversations
 
-* Once forked, you can continue prompting as if you were still in the original conversation. The original conversation remains unchanged, allowing you to reference or continue both in parallel.
+* Once forked, you can continue prompting as if you were still in the original conversation. The original conversation remains unchanged, so you can reference or continue both in parallel.
 * For example, after forking you can ask _"Could you explain more?"_ and Warp responds using the inherited context.
 
 **Forking is especially useful when:**

@@ -107,7 +107,7 @@ Without a payload filter, an automation starts a run for every delivery from its
 }
 ```
 
-Use an operator object where an array isn't enough: `in` (the same as a bare array), `not_in`, and `exists`. Nest objects to reach nested fields. For the full matching rules, limits, and how filters behave on missing keys and arrays, see [payload filters for webhook triggers](/factories/automations/#payload-filters-for-webhook-triggers).
+Use an operator object where an array isn't enough: `in` (the same as a bare array), `not_in`, `exists`, or `contains` for case-sensitive substring matching. Nest objects to reach nested fields. For the full matching rules, limits, and how filters behave on missing keys and arrays, see [payload filters for webhook triggers](/factories/automations/#payload-filters-for-webhook-triggers).
 
 ## What the run receives
 
@@ -124,7 +124,7 @@ Open a webhook on the **Webhooks** tab inside **Automations** to inspect and cha
 * **Rotate secret** - Generates a new secret, or takes the provider's new signing secret for a provider signature webhook, and shows it once. The old secret stops working immediately, with no overlap window. For a zero-downtime rollover, create a second webhook, move the sender to it, then delete the first.
 * **Delete** - Senders get `404` immediately. Automations with a trigger that selects the deleted webhook stay visible but stop firing; point the trigger at another webhook or remove it.
 
-On a Warp-managed factory, the dashboard writes each webhook to a definition file, so two actions work differently: rename isn't supported, and instead of **Rotate secret** you give the managed secret the webhook references a new value, with `oz secret update --team --value SECRET_NAME` on the {VARS.WARP_AGENT_CLI}. The webhook picks up the new value the next time its definition applies, such as when you toggle **Enabled** off and on.
+On a Warp-managed factory, the dashboard writes each webhook to a definition file, so two actions work differently: rename isn't supported, and instead of **Rotate secret** you [rotate the managed secret](/factories/secrets/#rotating-a-secret) the webhook references in the {VARS.FACTORY_WEB_APP} (or with `oz secret update --team --value SECRET_NAME` on the legacy {VARS.WARP_AGENT_CLI}). The webhook picks up the new value the next time its definition applies, such as when you toggle **Enabled** off and on.
 
 On a GitHub-backed factory, a managed secret's new value takes effect the next time a change to the production branch applies.
 
@@ -181,6 +181,6 @@ find the failing code path, and open a pull request with a fix and a test.
 * [Setting up a Vercel webhook](/factories/webhooks/vercel/) - The two-step setup for providers that issue their signing secret only after they have a URL
 * [Automations](/factories/automations/) - How triggers and filters decide which events start work, including the payload filter grammar
 * [Connect your factory](/factories/connect-your-factory/) - Every way work reaches a factory, alongside custom webhooks
-* [Definitions as code](/factories/factory-as-code/) - The full schema for `webhooks/<name>.yaml` and webhook triggers
+* [Factory definition as code](/factories/factory-as-code/) - The full schema for `webhooks/<name>.yaml` and webhook triggers
 * [Factory secrets](/factories/secrets/) - Create and rotate the managed secrets that file-defined webhooks reference
 * [Factory dashboard](/factories/factory-dashboard/) - Where the **Automations** page and its **Webhooks** tab live

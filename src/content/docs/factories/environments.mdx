@@ -8,7 +8,7 @@ description: >-
 
 Warp Factories manages repositories and workspace setup by default. You don't need to create a separate environment to start a factory. Select repositories in the [factory definition](/factories/factory-as-code/), and configure compute, the image, and setup commands through [runners](/factories/runners/).
 
-An environment groups a container image, repositories, and setup commands for a cloud agent run. Reuse an existing environment when your factory agents need its toolchain and workspace configuration. Set `agentDefaults.environmentId` in the [factory definition](/factories/factory-as-code/#agentdefaultsenvironmentid) to select it.
+An environment groups a container image, repositories, and setup commands for a cloud agent run. Reuse an existing environment when your factory agents need its toolchain and workspace configuration. Set `workerDefaults.environmentId` (or legacy `agentDefaults.environmentId`) in the [factory definition](/factories/factory-as-code/#agentdefaultsenvironmentid) to select it.
 
 Environments also work with standalone cloud agents, without a factory. See [Configuring cloud agent environments](/factories/environments/configuring-environments/) to create or manage one.
 
@@ -57,4 +57,4 @@ Linux container runs use a non-root user by default. See [configuring container 
 * [Troubleshooting cloud agent environments](/factories/environments/troubleshooting-environments/) - Fix setup, authorization, permissions, and image failures
 * [Runners](/factories/runners/) - Configure the compute that hosts environments
 * [Scheduled agents](/platform/triggers/scheduled-agents/) - Run cloud agents on a recurring cadence in a shared environment
-* [Deployment patterns](/factories/deployment-patterns/) - Choose between Warp-hosted and self-hosted execution
+* [Factory infrastructure](/factories/infrastructure/) - Choose between Warp-hosted and self-hosted execution

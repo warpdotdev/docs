@@ -24,9 +24,7 @@ You can create and configure agent profiles in the Warp app. For detailed instru
 
 Agent profiles are automatically synced to each host where you have Warp installed, so you can use them remotely as well.
 
-:::note
 **Tip:** For CLI usage, create a dedicated profile. The CLI will fail if the agent tries to execute a prohibited action, so make sure your profile allows the directories, commands, and MCP servers you plan to use.
-:::
 
 :::caution
 The default profile for CLI usage is broadly permissive and gives the agent the ability to read and write files, apply code diffs, execute commands with a default denylist, and use MCP actions. Its profile MCP allowlist starts empty. Select run-scoped servers with `--mcp`, use a profile that allowlists installed servers, or configure an eligible file-based or global server. See [MCP servers](/agents/cli/oz-cli/mcp-servers/) for details.
@@ -55,6 +53,4 @@ $ oz agent profile list
 $ oz agent run --profile CWhozDJPdPCsjJ1pSG0HCN --prompt "update my CI pipeline to use nextest"
 ```
 
-:::note
 The `--profile` flag is available on `oz agent run` only. Cloud runs (`oz agent run-cloud`) do not use agent profiles.
-:::
