@@ -5,8 +5,23 @@ import { HUB_PROTOTYPE_PREFIX, hubVariants } from '../src/lib/docs-hub-prototype
 
 const output = new URL('../.vercel/output/static/', import.meta.url);
 const disabled = process.argv.includes('--disabled');
-let expectedLinks;
+let originalLinks;
 const destinations = new Set();
+const originalSummaries = [
+	'Infrastructure for building, running, and improving your software-development workflows.',
+	'The desktop terminal for running commands, editing code, and working with coding agents.',
+	"Warp's built-in coding agent. Explore its capabilities or use it in another terminal with the CLI.",
+];
+const revisedSummaries = [
+	'Open, flexible infrastructure for building your own software factory. Define development workflows as code, connect your tools, and measure the results.',
+	'A modern terminal for working alongside coding agents, with built-in command input and code review.',
+	'Warp’s built-in agent for writing code, investigating bugs, and working directly with your terminal tools.',
+];
+const revisedProductLinks = [
+	['/factories/', '/factories/quickstart/', '/factories/factory-as-code/', '/platform/overview/', '/platform/triggers/scheduled-agents/'],
+	['/quickstart/', '/getting-started/quickstart/installation-and-setup/', '/terminal/editor/', '/terminal/appearance/themes/', '/code/overview/'],
+	['/agents/', '/agents/capabilities/', '/agents/capabilities/full-terminal-use/', '/agents/capabilities/agent-profiles-permissions/', '/agents/cli/'],
+];
 
 for (const variant of hubVariants) {
 	const page = new URL(`.${HUB_PROTOTYPE_PREFIX}${variant.id}/index.html`, output);
@@ -27,10 +42,18 @@ for (const variant of hubVariants) {
 	assert.equal(document.querySelectorAll('[aria-label="Compare landing-page prototypes"] a[aria-current="page"]').length, 1);
 	const links = [...document.querySelectorAll('[data-hub-destination], [data-hub-resource]')]
 		.map((link) => link.getAttribute('href')).sort();
-	assert.equal(links.length, 21, 'Keep the comparison destination set bounded');
+	assert.equal(links.length, 21, 'Keep the destination set bounded');
 	assert.equal(new Set(links).size, links.length, 'No duplicate destination padding');
-	expectedLinks ??= links;
-	assert.deepEqual(links, expectedLinks, `${variant.id} must offer the same destinations`);
+	const products = [...document.querySelectorAll('[data-hub-prototype] article[data-product]')];
+	assert.deepEqual(products.map((product) => product.querySelector('p').textContent), variant.id === 'products' ? revisedSummaries : originalSummaries);
+	if (variant.id === 'products') {
+		assert.deepEqual(products.map((product) => [...product.querySelectorAll('[data-hub-destination]')].map((link) => link.getAttribute('href'))), revisedProductLinks, 'A must use the approved link order, with CLI last');
+	} else {
+		originalLinks ??= links;
+		assert.deepEqual(links, originalLinks, 'B and C preserve their original destinations');
+		assert.ok(links.includes('/agents/cli/quickstart/'), 'Original CLI installation link is retained');
+		assert.ok(links.includes('/terminal/windows/tabs/'), 'Original Terminal tabs link is retained');
+	}
 	for (const link of document.querySelectorAll('[data-hub-prototype] a')) {
 		const href = link.getAttribute('href');
 		assert.ok(href?.startsWith('/'), `Expected local, real destination: ${href}`);
@@ -54,4 +77,4 @@ assert.equal(home.querySelector('[data-hub-prototype]'), null, 'The public homep
 assert.ok(home.querySelector('.warp-topic-nav'), 'Existing docs navigation stays available');
 console.log(disabled
 	? 'Normal build excludes all three review routes; public homepage remains unchanged.'
-	: `Three comparable review pages validated; ${destinations.size} linked destinations resolve; discovery indexes exclude prototypes.`);
+	: `Revised A and original B/C validated; ${destinations.size} linked destinations resolve; discovery indexes exclude prototypes.`);

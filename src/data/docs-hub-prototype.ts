@@ -39,6 +39,43 @@ export const hubProducts = [
 	},
 ] as const;
 
+export const productDirectoryProducts = [
+	{
+		...hubProducts[0],
+		summary: 'Open, flexible infrastructure for building your own software factory. Define development workflows as code, connect your tools, and measure the results.',
+		entryLabel: 'Explore Warp Factories',
+		links: [
+			{ label: 'Create your first factory', href: '/factories/quickstart/', group: 'Getting started' },
+			{ label: 'Define a factory as code', href: '/factories/factory-as-code/', group: 'Configuration' },
+			{ label: `Explore the ${VARS.WARP_AUTOMATION_PLATFORM}`, href: '/platform/overview/', group: 'Cloud workflows' },
+			{ label: 'Manage standalone cloud-agent schedules', href: '/platform/triggers/scheduled-agents/', group: 'Cloud workflows' },
+		],
+	},
+	{
+		...hubProducts[1],
+		summary: 'A modern terminal for working alongside coding agents, with built-in command input and code review.',
+		href: '/quickstart/',
+		entryLabel: `Get started with ${VARS.WARP_TERMINAL}`,
+		links: [
+			{ label: `Install ${VARS.WARP_TERMINAL}`, href: '/getting-started/quickstart/installation-and-setup/', group: 'Getting started' },
+			{ label: 'Edit commands', href: '/terminal/editor/', group: 'Terminal features' },
+			{ label: 'Customize your terminal theme', href: '/terminal/appearance/themes/', group: 'Customization' },
+			{ label: 'Edit and review code', href: '/code/overview/', group: 'Code' },
+		],
+	},
+	{
+		...hubProducts[2],
+		summary: 'Warp’s built-in agent for writing code, investigating bugs, and working directly with your terminal tools.',
+		entryLabel: 'Explore the Warp Agent',
+		links: [
+			{ label: 'Explore agent capabilities', href: '/agents/capabilities/', group: 'Capabilities' },
+			{ label: 'Work with interactive terminal apps', href: '/agents/capabilities/full-terminal-use/', group: 'Capabilities' },
+			{ label: 'Control agent permissions', href: '/agents/capabilities/agent-profiles-permissions/', group: 'Configuration' },
+			{ label: `Use the ${VARS.WARP_CLI}`, href: '/agents/cli/', group: 'Agent CLI' },
+		],
+	},
+] as const;
+
 export const hubResources = [
 	{ label: 'Guides', href: '/guides/', description: 'Follow a complete workflow' },
 	{ label: 'API reference', href: '/api/', description: 'Look up endpoints and schemas' },

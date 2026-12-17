@@ -1,5 +1,5 @@
 ---
-import { hubProducts, hubResources } from '../data/docs-hub-prototype';
+import { hubProducts, hubResources, productDirectoryProducts } from '../data/docs-hub-prototype';
 import { HUB_PROTOTYPE_PREFIX, hubVariants } from '../lib/docs-hub-prototype.mjs';
 import { sidebarTopics } from '../sidebar';
 
@@ -31,12 +31,13 @@ const sections = sidebarTopics.map((topic) => ({
 		<section aria-label="Explore Warp">
 			<div class="section-heading"><h2>Explore Warp</h2><span>Choose your starting point</span></div>
 			<div class="product-grid">
-				{hubProducts.map((product, index) => (
+				{productDirectoryProducts.map((product, index) => (
 					<article class="product-card" data-product={product.id}>
 						<div class={`product-symbol symbol-${product.id}`} aria-hidden="true">{['⠿', '>_', '✳'][index]}</div>
-						<h3><a href={product.href} data-hub-destination>{product.name}<span aria-hidden="true"> ↗</span></a></h3>
+						<h3>{product.name}</h3>
 						<p>{product.summary}</p>
 						<ul class="doc-links">
+							<li><a href={product.href} data-hub-destination>{product.entryLabel}<span aria-hidden="true"> →</span></a></li>
 							{product.links.map((link) => (
 								<li><a href={link.href} data-hub-destination>{link.label}<span aria-hidden="true"> →</span></a></li>
 							))}
@@ -125,8 +126,8 @@ const sections = sidebarTopics.map((topic) => ({
 	<details class="review-notes" data-pagefind-ignore>
 		<summary>Review this direction</summary>
 		<p>{selected.question}</p>
-		<p>All three variants use the same product descriptions and destination links. The proposed grouping places cloud workflows under Warp Factories and CLI under Warp Agent. Existing destination pages and tabs have not been reorganized.</p>
-		<p>Try finding factory setup, Terminal themes, CLI installation, a standalone schedule, and billing. Note your first choice, any backtracking, and whether the destination matches its label.</p>
+		<p>Direction A is the selected approach and includes revised descriptions and entry links. Directions B and C preserve the original content for reference, so they are no longer a controlled comparison with A. Existing destination pages and tabs have not been reorganized.</p>
+		<p>Try finding instructions for creating your first factory, Terminal themes, Warp Agent capabilities, CLI installation, a standalone schedule, and billing. Note your first choice, any backtracking, and whether the destination matches its label.</p>
 		<a href="/">Compare with the current homepage</a>
 	</details>
 </div>
