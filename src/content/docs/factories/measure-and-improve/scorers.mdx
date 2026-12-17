@@ -39,6 +39,8 @@ Configure these fields:
 * **Pass threshold** - The score a run needs to pass.
 * **Sample rate** - The percentage of eligible completed runs to evaluate. For example, a 10% sample rate evaluates about one in ten runs.
 
+For file-defined Scorers, choose a shared judge harness and model under [`scorerDefaults`](/factories/factory-as-code/#scorerdefaults) in `factory.yaml`, or override them in the existing `scorers/<name>/scorer.md` file. Use either `model` for the Warp Agent or `harness` for a harness configuration, not both in the same block. The judge's model is separate from the worker model being evaluated.
+
 {/* VISUAL: The Scorer create/edit form (judge instructions, judge model, classifications, pass threshold, sample rate). */}
 
 With a sample rate above 0%, the Scorer automatically evaluates sampled runs after they complete and records a classification, score, and reasoning.

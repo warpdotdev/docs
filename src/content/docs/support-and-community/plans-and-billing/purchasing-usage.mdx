@@ -19,7 +19,7 @@ Subscription payments, taxes, and external inference-provider bills are not one 
 
 ## Buying usage
 
-On eligible plans, any active team member can make a one-time purchase within the team's monthly spend limit. Admins manage auto-reload, the limit, and the saved payment method. If the purchase control is unavailable, ask an admin.
+On eligible plans, any active team member can make a one-time purchase within the team's monthly spend limit. Admins manage auto-reload, the limit, and the saved payment method. In the Admin Panel billing controls, manual one-time purchases are disabled while [auto-reload](#enabling-auto-reload) is enabled. If the purchase control is unavailable, ask an admin.
 
 ### Purchases for Warp Agent plans
 
@@ -43,7 +43,7 @@ Purchased usage is added to the team's shared balance, covers applicable inferen
 
 ## Enabling auto-reload
 
-Auto-reload purchases your selected amount of usage when the applicable included allowance is exhausted and the purchased balance runs low. It is off by default. The Free-plan purchase card supports one-time purchases only.
+Auto-reload purchases your selected amount of usage when the applicable included allowance is exhausted and the purchased balance runs low. It is off by default. The Free-plan purchase card supports one-time purchases only. In the Admin Panel billing controls, enabling auto-reload disables manual one-time purchases, and non-admins see a managed auto-reload notice instead of the purchase picker.
 
 Any member's usage can trigger repeated reloads, including scheduled and agent API key runs that draw from the shared balance. Reloads use the same prices as one-time purchases. A reload is blocked if it would exceed the team's monthly purchase limit.
 
