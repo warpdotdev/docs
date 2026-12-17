@@ -37,6 +37,14 @@ Choose a date range (**Last 7 days**, **Last 30 days**, **Last 90 days**, or **C
 
 Use the **User** and **Automation** filters on **Spend**, **Efficiency**, **Productivity**, and **Scorers**. See [Read metrics on the Metrics page](/factories/measure-and-improve/#read-metrics-on-the-dashboard-page) for metric definitions, attribution rules, and code-host requirements.
 
+### Estimated inference costs
+
+Warp estimates customer-paid inference costs by applying the model provider's public API rates to recorded token usage. Estimates are available for supported bring-your-own-inference setups, including your own API keys (BYOK), AWS Bedrock, and [Claude linked billing](/agents/inference/claude-platform-linked-billing/), as well as supported third-party harnesses.
+
+Your provider bills you directly, so your actual charges may differ from the estimate. Estimates don't represent additional charges from Warp. Warp doesn't yet estimate inference costs for custom endpoints (BYOE), and unavailable external costs aren't zero.
+
+Estimated inference costs apply to runs starting on December 17, 2026 and do not apply retroactively to earlier runs.
+
 <span id="find-what-needs-you-in-inbox" />
 <span id="find-what-needs-you-on-home" />
 
@@ -48,7 +56,7 @@ Use the **User** and **Automation** filters on **Spend**, **Efficiency**, **Prod
 
 A run is a single worker execution. A request can span several runs as different workers pick it up, and related runs group under their parent in the list. In the sidebar, click **Runs** to see the runs you have access to across your team.
 
-Open a run to see its timeline, cost, and child runs. From there you can view the worker's full session, stop or score the run, or turn it into a benchmark task.
+Open a run to see its timeline, cost, and child runs. For supported customer-paid inference, run costs include [estimated inference costs](#estimated-inference-costs). From there you can view the worker's full session, stop or score the run, or turn it into a benchmark task.
 
 To retrieve a report or share a plan, screenshot, or recording, see [Finding and sharing artifacts](/factories/artifacts/). Alternatively, you can use [preview URLs](/factories/preview-urls/) to open a running sandbox server in your browser. A work item's results can come from several workers, not only the foreman's conversation.
 
