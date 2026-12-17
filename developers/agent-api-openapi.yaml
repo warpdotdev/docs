@@ -1844,6 +1844,12 @@ paths:
           schema:
             type: boolean
             default: false
+        - name: include_prompt
+          in: query
+          description: Include the stored prompt and any submitted prompt in the response. Pass false to omit prompt text on status polls.
+          schema:
+            type: boolean
+            default: true
       responses:
         '200':
           description: Run details
@@ -7128,13 +7134,15 @@ components:
             status:
               type: string
               description: |
-                Current state of the pull request as last reported by the code
-                host's webhooks. `unknown` means Warp has no live provider
-                record for this pull request (for example, the repository's
-                code host integration is not connected to the run's team).
+                Last observed status of the pull request. `queued` means GitHub
+                reports that the pull request is in its merge queue. `unknown`
+                means Warp has no live provider record for this pull request
+                (for example, the repository's code host integration is not
+                connected to the run's team).
               enum:
                 - open
                 - draft
+                - queued
                 - merged
                 - closed
                 - unknown
@@ -10432,6 +10440,11 @@ components:
           type: string
         ref:
           type: string
+          description: |
+            For GitHub, an exact case-sensitive branch name or a full 40-character
+            commit SHA in the named repository's default branch history. A branch
+            resolves to one commit at each new launch. Tags and explicit ref
+            namespaces are not supported. Omit the ref to keep checkout defaults.
     BenchmarkSuiteTask:
       type: object
       required:
