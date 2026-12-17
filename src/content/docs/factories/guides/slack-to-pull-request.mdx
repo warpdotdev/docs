@@ -11,7 +11,13 @@ next: false
 
 Route requests from one Slack channel to a factory in Warp Factories and return pull request links in the original thread. A person reviews and merges the changes.
 
-Use the [Factory Blueprints](/factories/blueprints/) workflow created during [factory setup](/factories/quickstart/). Configure clarification, implementation, review, and handoff in its stages before adding Slack intake. For emoji-reaction triggers, see [factory automations for Slack](/factories/integrations/slack/#configure-factory-automations-for-slack).
+When you [create a factory from scratch](/factories/quickstart/), it starts with Warp’s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides clarification, implementation, adversarial self-review, and handoff.
+
+Before configuring Slack requests, add your repository's test commands and review requirements to the workflow. For the shared blueprint, use stage `params` to add instructions and reference skills. Use worker overlays to customize worker settings or shared instructions. See [Using shared factory components](/factories/shared-components/) for the configuration.
+
+For independent review rather than self-review, use `staffing` to assign the `review` stage to a separate worker. If your stages are defined directly in `factory.yaml`, edit their instructions in [Factory Blueprints](/factories/blueprints/).
+
+For emoji-reaction triggers, see [factory automations for Slack](/factories/integrations/slack/#configure-factory-automations-for-slack).
 
 ## Prerequisites
 
@@ -23,15 +29,17 @@ Use the [Factory Blueprints](/factories/blueprints/) workflow created during [fa
 
 ## Configure the mention trigger
 
-Use the `slack` / `app_mention` event to start work from mentions. Filter it to one channel so mentions elsewhere do not start this automation.
+Configure the automation to start work when someone mentions the factory's Slack app in one designated channel. In the definition file, use `provider: slack`, `event: app_mention`, and a `channels` filter.
 
-Put the thread response requirements below in the handoff procedure. Keep delegation and approval decisions in the [blueprint](/factories/blueprints/), not in a competing automation prompt.
+In the [blueprint](/factories/blueprints/), require the foreman to confirm the request and ask for missing requirements in the original thread. Require the handoff to return the pull request link and verification results there. Keep worker assignments and approval requirements in the blueprint rather than defining a separate workflow in the automation prompt.
 
-1. In the factory dashboard, open **Automations** and find the existing Slack mention automation. Connecting Slack during setup creates one. Reuse it to avoid duplicate runs.
+1. In the factory dashboard, open **Automations** and find the Slack mention automation created during setup. Edit that automation rather than add another for the same requests.
    * **Warp-managed factory** - Edit the automation in the dashboard.
    * **GitHub-backed factory** - Edit its definition file. The dashboard view is read-only.
 
-2. Set the trigger's `channels` filter to the exact name of your intake channel. Replace `YOUR_CHANNEL` in the following example. Invite the app to the channel before applying the definition so Warp can resolve its name.
+   Check other automations for overlapping triggers. A mention can also match a **Message posted in channel** trigger. Narrow the filters so the same message does not start both automations.
+
+2. Confirm the factory's Slack app has joined the channel so Warp can resolve the channel's name. In the trigger's `channels` filter, replace `YOUR_CHANNEL` with the exact channel name.
 
    ```markdown title="automations/slack-intake/automation.md"
    ---
@@ -41,28 +49,28 @@ Put the thread response requirements below in the handoff procedure. Keep delega
        filter:
          channels: [YOUR_CHANNEL]
    ---
-   Someone @-mentioned the factory in the intake channel. Treat the message and
+   Someone @-mentioned the factory's Slack app in the configured channel. Treat the message and
    its thread as a work request for this factory's repository. Reply in the same
-   thread with one sentence that restates the deliverable, drive it to a pull
-   request, and post the PR link back in that thread. If the request is too
-   vague to restate, ask one clarifying question in the thread and stop.
-   Follow the configured blueprint. Require tests and a
-   verification summary on its pull request. A person reviews and merges;
-   do not merge.
+   thread with one sentence that restates the deliverable. If the request is too
+   vague to restate, ask one clarifying question in the thread and pause
+   implementation until the requester answers.
+   Follow the configured blueprint to produce a pull request with tests and a
+   verification summary. Post the PR link and verification results in the
+   original thread. A person reviews and merges. Do not merge.
    ```
 
-   This example omits `worker`, so requests go to the foreman. To narrow matching further, add `users` for Slack usernames or email addresses, or `keywords` for case-insensitive substrings of the message. See [Slack events and filters](/factories/automation-triggers/#slack).
+   This example omits `worker`, so requests go to the foreman. To restrict who can start work, add a `users` filter with Slack usernames or email addresses. To require specific text, add a `keywords` filter, which matches case-insensitive substrings. See [Slack events and filters](/factories/automation-triggers/#slack).
 
-3. Apply the definition change.
+3. Validate and apply the definition change.
    * **Warp-managed factory** - Save the edits in the factory dashboard.
-   * **GitHub-backed factory** - Open a pull request, confirm the `warp/factory-config` check passes, then merge it into the factory's production branch.
+   * **GitHub-backed factory** - Open a pull request for the definition changes. Confirm the `warp/factory-config` check passes before merging into the factory's production branch.
 
-   A channel name must resolve to exactly one channel the app can see. Resolution errors appear when the definition is applied, not during validation.
+   Resolve any errors and confirm the updated definition is applied before testing. Each channel name must resolve to exactly one channel the app can access. Warp checks channel names when applying the definition, not during validation.
 
 ## Delegate from Slack
 
-1. Write a request with the behavior to add, change, or fix, verifiable acceptance criteria, and any constraints the worker cannot infer.
-2. Send the request in the intake channel, mentioning the factory's app by its [foreman name](/factories/factory-agents/#foreman-name). The message and thread provide the task context.
+1. Write a request that names the behavior to add, change, or fix. Include verifiable acceptance criteria and constraints, such as files the worker must not change.
+2. In the configured Slack channel, mention the factory's app by its [foreman name](/factories/factory-agents/#foreman-name) and send the request. The message and thread provide the task context.
 
 For a factory whose foreman name is `Intake`, use a request like this:
 
@@ -71,22 +79,22 @@ For a factory whose foreman name is `Intake`, use a request like this:
 and a test that covers it.
 ```
 
-Add files, context, or corrections in the same thread. Replies continue its existing work item without another mention. To require mentions on replies, set `slack.autoRespondToThreadReplies: false` in the Slack [integration entry](/factories/factory-as-code/#integrations).
+Add files, context, or corrections in the same thread. By default, replies continue that thread's existing work item without another mention. To require mentions on replies, set `slack.autoRespondToThreadReplies: false` in the Slack [integration entry](/factories/factory-as-code/#integrations).
 
 ## What comes back
 
 Check for:
 
 * **Acknowledgement** - The app adds an eyes reaction to the message, and a work item appears on the factory's [Runs page](/factories/factory-dashboard/#inspect-runs).
-* **Scope confirmation** - The foreman restates the requested change in the thread. Reply there if it misunderstood.
+* **Scope confirmation** - The foreman restates the requested change in the thread. Reply there to correct any misunderstanding.
 * **Pull request** - The implementation worker opens a pull request with tests and a verification summary.
-* **Handoff** - The foreman posts the pull request link in the thread, then stops. A person reviews and merges.
+* **Handoff** - The foreman posts the pull request link and verification results in the original thread. A person reviews and merges.
 
 Questions from the foreman also appear under **Waiting on you** on the [Home page](/factories/factory-home/) in the factory web app. To see the factory's work items by stage, open the app's **Home** tab in Slack.
 
 ## Unmatched and vague requests
 
-A mention outside the channel filter starts no run through this automation. Direct messages use a separate event, `message_dm`. Other matching automations can still handle those messages. Check the factory's Runs page to distinguish an unmatched event from a failed run.
+A mention outside the configured channel does not start a run through this automation. Direct messages use a separate event, `message_dm`. Other matching automations can still handle those messages. In the factory dashboard, open **Runs** to check whether a run started and failed or no run started.
 
 The instructions above ask the foreman to clarify vague requests, such as "make the API faster", before implementation. Answer in the thread to continue the same work item.
 
@@ -104,19 +112,30 @@ The instructions above ask the foreman to clarify vague requests, such as "make 
 
 ```text title="Prompt"
 Read https://docs.warp.dev/factories/guides/slack-to-pull-request.md.
-Set up Slack intake for my factory: one slack/app_mention
+Set up Slack requests for my factory: one slack/app_mention
 automation filtered to the channel #CHANNEL, routed to the foreman, for my
 repository OWNER/REPO. If the factory already has a Slack mention automation,
-update its channel filter instead of adding a second one. Validate the
-definition before applying it, then list what I still have to do by hand:
+update its channel filter instead of adding a second one. Check other
+automations for overlapping triggers. Preserve unrelated triggers and filters.
+First check the required access and list any manual steps I must complete:
 connect Slack to the factory, invite the app to #CHANNEL, and have each
-requester link their Slack account. Configure scope confirmation, clarification,
+requester link their Slack account. Confirm channel access before applying
+the definition.
+
+Configure scope confirmation, clarification,
 implementation, independent review, and handoff in the existing blueprint.
-Pass the thread and acceptance criteria between stages, keep revisions on the
-same PR, and return the PR link and verification results in the thread. Require tests
-and human review; never merge. Finish with test steps for a matching mention,
-an out-of-channel mention, and a reply continuing the first work item.
-Check that no other automation matches the test mention.
+For warp/core@^1, use stage parameters and skills to customize instructions,
+and use staffing to assign review to a separate worker. If stages are
+defined directly in factory.yaml, edit their prompts.
+Pass the thread and acceptance criteria between stages. Keep revisions on
+the same PR. Return the PR link and verification results in the original
+thread. Require tests and human review. Never merge.
+
+Validate the definition before applying it. Confirm the changes are applied,
+then give me test steps for a matching mention, an out-of-channel mention,
+a message that could match both mention and channel-message triggers, and
+a reply continuing the first work item. State which automation should handle
+each message and verify that the overlap test starts only one intended run.
 ```
 
 ## Guide navigation
@@ -128,4 +147,6 @@ Check that no other automation matches the test mention.
 ## Related pages
 
 * [Connect Slack to your factory](/factories/integrations/slack/) - Permissions, direct messages, reaction triggers, and the app's Home tab
+* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` with parameters and worker overlays
 * [Factory Automations](/factories/automations/) - How matching works and how to edit filters
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Look up the specification for factory definitions
