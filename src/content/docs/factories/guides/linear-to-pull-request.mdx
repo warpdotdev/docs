@@ -11,7 +11,9 @@ next: false
 
 Configure a factory in Warp Factories to accept delegated issues from one Linear team and attach the resulting pull requests to those issues. A person reviews and merges the code changes.
 
-Use the [Factory Blueprints](/factories/blueprints/) workflow created during [factory setup](/factories/quickstart/). Configure clarification, implementation, review, and handoff in its stages before adding Linear intake.
+When you [create a factory from scratch](/factories/quickstart/), it starts with Warp’s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides clarification, implementation, adversarial self-review, and handoff.
+
+Before adding Linear intake, customize the workflow with stage `params`, worker overlays, or skills. For independent review rather than self-review, use `staffing` to assign the `review` stage to a separate worker. If you use a custom inline blueprint, edit its stages in [Factory Blueprints](/factories/blueprints/).
 
 ## Prerequisites
 
@@ -146,4 +148,6 @@ Check that no other automation matches the test delegation.
 ## Related pages
 
 * [Connect Linear to your factory](/factories/integrations/linear/) - Permissions, other Linear events, and replying to a waiting run
+* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` with parameters and worker overlays
 * [Factory Automations](/factories/automations/) - How matching works and how to edit filters
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Look up the specification for factory definitions

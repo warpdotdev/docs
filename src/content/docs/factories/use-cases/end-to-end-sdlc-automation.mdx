@@ -6,11 +6,13 @@ description: >-
 ---
 import { VARS } from '@data/vars';
 
-Connect investigation, planning, implementation, and review with [Factory Blueprints](/factories/blueprints/) in Warp Factories. You choose the software development lifecycle (SDLC) workflow; people approve specifications and merge pull requests.
+Connect investigation, planning, implementation, and review with [Factory Blueprints](/factories/blueprints/) in Warp Factories. You configure the software development lifecycle (SDLC) workflow. People approve specifications and merge pull requests.
 
 If issues are not reaching your factory, [connect GitHub](/factories/integrations/github/#connect-github-to-a-factory) before configuring intake below.
 
-Start from Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/) ([`warp-default-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/warp-default-blueprint) and [`core-blueprint-params`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-params)) to get triage, planning, implementation, security checks, and review out of the box. If you need a custom inline stage graph (such as a dedicated macOS build branch), adapt [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr). Each configured agent, called a worker, can handle more than one stage.
+Use Warp’s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides triage, planning, implementation, security checks, and adversarial self-review. Follow the shared-components instructions to customize its existing stages with parameters and worker overlays.
+
+If you need different stages or transitions, such as a separate macOS build stage, adapt the [`sdlc-issue-to-pr` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr). The [`warp-default-blueprint` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/warp-default-blueprint) also defines its stages directly in `factory.yaml`. Follow the setup instructions below before replacing the shared blueprint. Each configured agent, called a worker, can handle more than one stage.
 
 ## Prerequisites
 
@@ -36,11 +38,11 @@ The foreman follows the blueprint's transitions. A well-defined fix can go direc
 | UI verification, when configured | Exercise the rendered change | Results for a recorded commit and shareable visual evidence |
 | Merge | Human | Approval and merge under repository policy |
 
-For this workflow, add a plan-review gate and route implementation only from approval of the current specification. Implementation continues on the specification's branch and PR. Without a specification, the implementation stage opens a new PR.
+When work needs a specification, require approval of its current revision before implementation. Keep the shared blueprint's plan-review gate, or add one to your custom planning stage. Implementation continues on the specification's branch and pull request. Without a specification, the implementation stage opens a new pull request.
 
 ## Set up the SDLC workflow
 
-1. Choose the GitHub repositories where your factory will handle issues, and the label maintainers will apply to start the SDLC workflow. The example uses `factory-intake` in `acme/payments-service`. The label selects work for the factory; it doesn't approve a specification.
+1. Choose the GitHub repositories where your factory will handle issues, and the label maintainers will apply to start the SDLC workflow. The example uses `factory-intake` in `acme/payments-service`. The label selects work for the factory. It doesn't approve a specification.
 2. In the factory dashboard, inspect **Automations** for existing handlers:
 
    * **Intake** - Update a matching automation or narrow overlapping filters before adding another. For a separate intake automation, exclude `factory-intake` from overlapping issue triggers, preserving their other filters.
@@ -48,16 +50,41 @@ For this workflow, add a plan-review gate and route implementation only from app
    * **Standalone PR review** - Decide whether PR-ready and re-review automations should add another review to this workflow. If not, scope them to exclude SDLC-owned PRs without disabling revision or completion handlers.
 
    For the GitHub [review recipe](/factories/use-cases/code-review/), create SDLC PRs as drafts and apply `skip-factory-review` before marking them ready if you want only the SDLC review pass. Record that sequence in the implementation procedures. See [automation matching rules](/factories/automations/#how-matching-works) for handling overlaps.
-3. In `factory.yaml`, configure the [stages](/factories/blueprints/stages/) and [transitions](/factories/blueprints/routes/) for the outputs above. Add a [gate](/factories/blueprints/gates/) to planning that asks for approval of the current specification. Send requested changes back to planning, actionable review findings back to implementation, and accepted work to human handoff. Keep the existing branch and PR in implementation's inputs, including revisions. Put these decisions in the blueprint, not a second workflow in the foreman prompt.
+3. Configure the blueprint in `factory.yaml`:
+
+   To keep the shared blueprint's stages, customize `warp/core@^1`:
+   * Use stage `params` to add your repository's instructions and reference skills.
+   * Use `gateOverrides` to adjust human checkpoints. Keep approval of the current specification before implementation.
+   * Use `workers` to map customized worker definitions to the blueprint, or `staffing` to assign workers to particular stages.
+   * For the independent review required by this workflow, use `staffing` to assign the `review` stage to a separate worker.
+
+   See [Using shared factory components](/factories/shared-components/) for the fields and supported parameters.
+
+   If your factory extends `warp/core@^1` and you need different stages or transitions, first prepare the blueprint for direct editing:
+   * **Warp-managed definition** - [Eject the shared blueprint](/factories/shared-components/#ejecting-to-local-files) so you can edit its stages. The ejected blueprint no longer receives automatic updates from Warp.
+   * **GitHub-backed definition** - Replace `blueprint.extends` with your own stage definitions. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block.
+
+   To retain the shared workflow within a larger custom workflow, [embed it inside an outer stage](/factories/shared-components/#extending-a-shared-blueprint) instead.
+
+   For stages defined directly in `factory.yaml`, configure the [stages](/factories/blueprints/stages/) and [transitions](/factories/blueprints/routes/) for the outputs above:
+   * Add a planning [gate](/factories/blueprints/gates/) that asks for approval of the current specification.
+   * Return requested specification changes to planning.
+   * Return actionable review findings to the same implementation conversation.
+   * Send accepted work to the foreman for human review and a merge decision.
+   * Include the existing branch and pull request in implementation's inputs, including for revisions.
+
+   Keep stage instructions, transitions, and approval gates in the blueprint rather than defining a separate workflow in the foreman prompt.
 
 4. In the definition, update existing [skills](/factories/factory-skills/) where procedures are missing:
 
    * **Shared guidance** - Put test commands and repository conventions under `skills/`.
-   * **Role procedures** - Put instructions for asking maintainers and reporting failed checks under `workers/<name>/skills/` in a `workers/` tree or `agents/<name>/skills/` in an `agents/` tree. Use the existing worker's directory name for `<name>`, keeping the same root. Require workers to return questions through the foreman and continue their existing conversation when answers arrive.
+   * **Role procedures** - Put instructions for asking maintainers and reporting failed checks under `workers/<name>/skills/` or `agents/<name>/skills/`, matching the existing directory structure. Replace `<name>` with the worker's directory name. Require workers to ask questions through the foreman and continue their existing conversation when answers arrive.
 
-   In the implementation stage's `prompt` and `outputs`, require a [merge-risk assessment](#assess-risk-before-handoff) for the delivered head. Have the foreman include the assessment with the PR link and verification results at handoff.
+   Require the implementation worker to return a [merge-risk assessment](#assess-risk-before-handoff) for the final pull request commit. For `warp/core@^1`, add this requirement through `params.implement.additional_instructions`. For stages defined directly in `factory.yaml`, include it in the implementation stage's `prompt` and `outputs`. Require the foreman to include the assessment with the pull request link and verification results at handoff.
 
-5. For visual acceptance criteria, configure a verification worker on the Warp Agent harness with Warp-hosted execution. Add a verification stage that receives the PR head and criteria and returns observations and shareable media links from its own run. Require the foreman to post those links with the tested commit on the PR. If the head changes, mark the evidence stale. Report unavailable verification or sharing as a blocker, not a pass. Follow the [Computer Use verification recipe](/factories/use-cases/computer-use-verification/) for app setup, sample data, and test accounts.
+5. For visual acceptance criteria, configure a verification worker on the Warp Agent harness with Warp-hosted execution. Add a verification stage using the custom-stage configuration from step 3.
+
+   Require the stage to receive the pull request commit and acceptance criteria and return observations and shareable media links from the verification worker's own run. Require the foreman to post those links with the tested commit on the pull request. If the latest commit changes, require the foreman to mark the evidence as stale. Report unavailable verification or sharing as a blocker, not a pass. Follow the [Computer Use verification recipe](/factories/use-cases/computer-use-verification/) for app setup, sample data, and test accounts.
 6. Configure the intake automation to send selected issues to your foreman. Set its `worker` field to the foreman's configured name. The example below uses `worker: foreman`. Replace the repository and label with your choices from step 1.
 
    ```markdown title="automations/sdlc-intake/automation.md"
@@ -83,7 +110,11 @@ For this workflow, add a plan-review gate and route implementation only from app
 
    For events sent by bots, see the [GitHub bot-event policy](/factories/integrations/github/#events-from-bots-dont-start-work).
 
-7. Apply the definition changes before testing. For a Warp-managed factory, save your edits in the factory dashboard. For a GitHub-backed factory, merge them into the configured production branch. Confirm validation succeeds and the changes are applied. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
+7. Validate and apply the definition changes:
+   * **Warp-managed factory** - Save your edits in the factory dashboard and resolve any validation errors.
+   * **GitHub-backed factory** - Open a pull request for the definition changes. Confirm validation passes before merging into the factory's production branch.
+
+   Confirm the updated definition is applied before testing. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
 
 ## Set it up with a prompt
 
@@ -95,11 +126,11 @@ Read https://docs.warp.dev/factories/use-cases/end-to-end-sdlc-automation.md
 and connect triage, planning, implementation, and review in my factory for
 OWNER/REPO, started when a maintainer applies the INTAKE_LABEL label. Use
 https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr
-for procedures and the skill layout. Configure them in the existing blueprint;
-do not replace it with the example's role prompts. Retain this page's intake
+for procedures and the skill layout. Configure them in the existing blueprint.
+Do not replace it with the example's role prompts. Retain this page's intake
 and issue-mention approval workflow.
-Keep my existing workers/ or agents/ root and worker filenames. Put
-worker-scoped skills beside the worker file, without mixing roots.
+Keep my existing workers/ or agents/ directory structure and worker filenames.
+Put worker-scoped skills in the matching worker's skills directory.
 
 - Inspect my existing automations for intake, review-submitted, and
   merged-PR handlers. Update or narrow overlapping ones instead of adding
@@ -107,15 +138,27 @@ worker-scoped skills beside the worker file, without mixing roots.
 - Put test commands and repository conventions in shared skills, and the
   rules for asking maintainers and reporting failed checks in each
   worker's skills.
-- Put stage procedures, worker assignments, transitions, and gates in the
+- If the factory uses warp/core@^1, customize existing stages with params,
+  adjust human checkpoints with gateOverrides, and map worker definitions
+  with workers or staffing. Assign review to a separate worker for independent
+  review. Keep specification approval before implementation.
+- If different stages or transitions are needed, explain the configuration
+  change first. For a Warp-managed definition, explain ejecting and the loss
+  of automatic blueprint updates. For a GitHub-backed definition, explain
+  replacing blueprint.extends. Offer embedding the shared workflow if I
+  need to keep it.
+- Keep stage procedures, worker assignments, transitions, and gates in the
   blueprint. Investigate unclear scope before implementation. Require
   explicit approval of the current specification, return requested plan
   changes to planning, and return review findings to implementation on
   the same branch and PR. Relay questions through the foreman.
 - Keep the issue updated, report failed or unverified checks, and never
   approve or merge. Do not replace blueprint transitions with an intake prompt.
-- In implementation's prompt and outputs, require a merge-risk assessment
+- Require the implementation worker to return a merge-risk assessment
   of alignment, impact, verification, rollback cost, and error detection.
+  For warp/core@^1, add this requirement through stage parameters.
+  For stages defined directly in factory.yaml, include it in implementation's
+  prompt and outputs.
   Mitigate gaps within the approved scope, or report them for a person to
   decide. Include remaining risks and evidence for the delivered head in
   the handoff. An assessment does not authorize approval or merging.
@@ -191,6 +234,8 @@ If work needs to pass between separate factories, define the receiving factory, 
 ## Related pages
 
 * [Factory use cases](/factories/use-cases/) - Test individual stages before connecting them
+* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` with parameters, gate overrides, and worker overlays
 * [How Warp Factories work](/factories/how-factories-work/) - Review the default lifecycle and human decision points
 * [Factory Workers](/factories/factory-agents/)
 * [Measure and improve a factory](/factories/measure-and-improve/) - Evaluate outcomes after the workflow is working
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Look up the specification for factory definitions
