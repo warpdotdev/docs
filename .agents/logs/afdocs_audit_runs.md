@@ -1,5 +1,21 @@
 # AFDocs audit run log
 
+## 2026-12-18 — valid
+- **Spec**: v0.6.0 — unweighted compatibility estimate; warnings count as half-passes
+- **Score**: 96/100 (A) — native CLI supplied no score (`legacy_cli_score: null`).
+- **Reliability**: complete sampled scan at 08:04:00 UTC; 50 of 437 discovered pages sampled (434 sitemap doc pages). Zero unexpected fetch errors, rate limiting, or discovery warnings; `bot-protection-interference` passed across 536 requests; `content-negotiation` passed 50/50 (100%); `markdown-url-support` passed 50/50 (100%); `llms-txt-links-resolve` passed 18/18 (100%). Complete sample, not an exhaustive site scan.
+- **Checks**: 28 total — 25 pass, 1 fail, 0 warn, 2 skip
+- **Failing check ids**: llms-txt-links-markdown
+- **Allowlisted**: 0 whole fail/warn checks (`llms-txt-links-markdown` reports 15/18 Markdown/text links and 3 non-Markdown links: `/openapi.yaml` and `/openapi.json` match `references/known-exceptions.md`, while `/api/` is a 3rd non-Markdown link not listed under `llms-txt-links-markdown`). Both skipped checks (`section-header-quality`, `auth-alternative-access`) match `references/known-exceptions.md`.
+- **Oz run**: https://platform.staging.warp.dev/rBn42naTYeqJPuRZ7i7KOR/runs/01a2882a-42b5-7f1c-8895-bb45c3a64898
+- **Comparison**: No regression against the most recent complete comparable baseline (`2026-12-11 — valid` on `chore/afdocs-audit-log`: 92/100, `v0.6.0`, `unweighted compatibility estimate; warnings count as half-passes`, failing check `llms-txt-links-markdown`). Score increased by 4 points (0 warnings in this sample; large pages such as `/factories/factory-as-code/`, `/changelog/2026/`, and `/open-source-licenses/` were not drawn in this 50-page sample), and no newly failing check ID appeared.
+- **Remaining findings and dispositions**:
+  - `llms-txt-links-markdown` (fail, 15/18 Markdown): `/api/` (`https://docs.warp.dev/api/`, HTTP 200 HTML; `/api.md` returns 404) is intentionally configured in `optionalLinks` in `astro.config.mjs` and asserted by `scripts/validate-llms-txt.mjs`; `src/pages/api.astro` is a standalone Scalar interactive API reference outside the Starlight Markdown pipeline, with `/openapi.yaml`, `/openapi.json`, and `/auth.md` linked beside it. Deferred (owner action: decide whether to accept `/api/` as an intentional HTML-only optional link in `llms.txt` or separately authorize a Markdown companion endpoint).
+- **Interaction effects**: None reported (`[]`). Diagnostic effects do not add a score penalty.
+- **Fixes**: None added this run; no genuine, safely repo-fixable code or docs defect was found, so `afdocs-fix` was not invoked. [Standing draft fixes PR #1161](https://github.com/warpdotdev/docs/pull/1161) on `afdocs-fixes` remains open pending review/merge (its target page `/support-and-community/privacy-and-security/secret-redaction/` was not in this week's 50-page sample, so `markdown-content-parity` passing 50/50 here does not imply PR #1161 is deployed or obsolete).
+- **Validation**: Repo-local audit exited 0; report JSON parsed, all 28 statuses reconciled, and `/tmp/afdocs-report.json` retained as a run artifact. Read-only inspection performed for `astro.config.mjs`, `src/pages/api.astro`, `scripts/validate-llms-txt.mjs`, and live `/llms.txt`, `/api/`, and `/api.md`. No source/public-doc edits, so ordered repository build/typecheck/tests were not run. Trunk is not installed; no lint/format claimed.
+- **Notes**: Node.js 24.0.0, npm 11.3.0, GitHub access, and Slack MCP verified. Merged `origin/main` into `chore/afdocs-audit-log` in an isolated log worktree without rebase/reset, staging only this log file. No public-doc, CDN/WAF, schedule, merge, or deployment changes. No Slack post needed (no regression, blocker, partial scan, or new urgent unresolved owner action).
+
 ## 2026-12-11 — valid
 - **Spec**: v0.6.0 — unweighted compatibility estimate; warnings count as half-passes
 - **Score**: 92/100 (A-) — native CLI supplied no score (`legacy_cli_score: null`).
