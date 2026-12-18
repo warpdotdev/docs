@@ -25,10 +25,7 @@ const current = hubVisualTreatments.find((item) => item.variant === variant)!;
 	</aside>
 
 	<header class="directory-hero" id="_top" tabindex="-1">
-		<div class="hero-eyebrow"><span aria-hidden="true">↗</span> Developer documentation</div>
 		<h1>Warp <span>documentation.</span></h1>
-		<p class="directory-intro">Find the documentation for what you’re building, the terminal you use, or the agent you work with.</p>
-		<div class="hero-rule" aria-hidden="true"><span></span><span></span><span></span></div>
 	</header>
 
 	<section class="offerings" aria-label="Explore Warp">
@@ -93,13 +90,8 @@ const current = hubVisualTreatments.find((item) => item.variant === variant)!;
 	.visual-experiment nav a[aria-current] { color: var(--hub-ink); background: var(--hub-surface); border-color: var(--hub-line); box-shadow: 0 1px 3px rgb(0 0 0 / 0.08); }
 	.directory-hero { position: relative; padding: 3.5rem 0 2.75rem; isolation: isolate; }
 	.directory-hero::before { content: ''; position: absolute; inset: 0 -1rem; background: radial-gradient(ellipse at 75% 20%, color-mix(in srgb, var(--sl-color-accent-low), transparent 45%), transparent 58%); z-index: -1; pointer-events: none; opacity: 0.65; }
-	.hero-eyebrow { display: flex; align-items: center; gap: 0.5rem; color: var(--sl-color-gray-3); font-size: 0.6875rem; letter-spacing: 0.11em; text-transform: uppercase; font-weight: 500; }
-	.directory-hero h1 { max-width: 100%; margin: 0.875rem 0 1.25rem; font-size: clamp(2.5rem, 5.5vw, 4.75rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.065em; text-wrap: balance; }
+	.directory-hero h1 { max-width: 100%; margin: 0; font-size: clamp(2.5rem, 5.5vw, 4.75rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.065em; text-wrap: balance; }
 	.directory-hero h1 span { color: var(--sl-color-text-accent); }
-	.directory-intro { max-width: 39rem; color: var(--hub-muted); font-size: 1.0625rem; line-height: 1.75; text-wrap: pretty; }
-	.hero-rule { display: flex; gap: 4px; margin-top: 1.75rem; }
-	.hero-rule span { height: 3px; width: 22px; border-radius: 4px; background: var(--sl-color-gray-5); }
-	.hero-rule span:first-child { width: 40px; background: var(--sl-color-text-accent); }
 	.offering-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.25rem; align-items: stretch; }
 	.offering-card { min-width: 0; border: 1px solid var(--hub-line); border-radius: 18px; background: var(--hub-surface); box-shadow: 0 1px 2px rgb(0 0 0 / 0.035), 0 16px 32px -24px rgb(0 0 0 / 0.24), inset 0 1px 0 rgb(255 255 255 / 0.1); overflow: hidden; transition: box-shadow 180ms ease, transform 180ms ease; }
 	.offering-card { display: grid; grid-template-rows: subgrid; grid-row: span 5; }
@@ -149,7 +141,6 @@ const current = hubVisualTreatments.find((item) => item.variant === variant)!;
 		.visual-experiment nav { width: 100%; }
 		.visual-experiment nav a { flex: 1; padding-inline: 0.5rem; text-align: center; font-size: 0.6875rem; }
 		.directory-hero h1 { font-size: clamp(2.25rem, 9.5vw, 3rem); }
-		.directory-intro { font-size: 0.9375rem; }
 		.quiet-resources { gap: 1.5rem 1rem; }
 	}
 	@media (prefers-reduced-motion: reduce) { .offering-card { transition: none; } }

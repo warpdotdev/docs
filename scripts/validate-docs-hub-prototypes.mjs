@@ -46,7 +46,10 @@ for (const variant of hubVariants) {
 		assert.deepEqual(toggles.map((link) => link.getAttribute('href')), hubVisualTreatments.map((item) => `${HUB_PROTOTYPE_PREFIX}${item.variant}/`));
 		assert.equal(toggles.filter((link) => link.getAttribute('aria-current') === 'page').length, 1);
 		assert.equal(toggles.find((link) => link.getAttribute('aria-current') === 'page').getAttribute('href'), `${HUB_PROTOTYPE_PREFIX}${variant.id}/`);
-		assert.equal(document.querySelectorAll('.directory-intro').length, 1);
+		assert.equal(document.querySelectorAll('.directory-hero p').length, 0, 'Both treatments omit the visible subtitle');
+		assert.equal(document.querySelector('.hero-rule'), null, 'No decorative carousel-like indicator');
+		assert.equal(document.querySelector('.hero-eyebrow'), null, 'No redundant documentation eyebrow');
+		assert.equal(document.querySelector('meta[name="description"]').content, 'Choose documentation for Warp Factories, Warp Terminal, or the Warp Agent. Review-only landing-page prototype.', 'Keep the metadata description');
 		assert.equal(document.querySelectorAll('[data-primary-entry]').length, 3);
 		assert.equal(document.querySelectorAll('.product-visual [role="img"][aria-label]').length, 3);
 		assert.equal(document.querySelectorAll('.product-visual figcaption').length, 3);
