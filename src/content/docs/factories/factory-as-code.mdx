@@ -602,7 +602,7 @@ integrations:
 ```
 
 * **`linear.app.clientId`** - The OAuth client ID from your Linear application. Each factory requires its own unique client ID.
-* **`linear.app.secretName`** - Name of a team [integration app credential](/factories/secrets/#creating-an-integration-app-credential) holding the Linear client secret and webhook signing secret. Each factory requires its own secret, and `linear.app` can't be declared inside a shared `settings/` block.
+* **`linear.app.secretName`** - Name of a team [Linear integration app credential](/factories/secrets/#linear) holding the Linear client secret and webhook signing secret. Each factory requires its own secret, and `linear.app` can't be declared inside a shared `settings/` block.
 
 [Custom Jira apps](/factories/integrations/jira/#set-up-a-custom-jira-app) are configured in Warp rather than in `factory.yaml`. Declare `{ type: jira }` under `integrations`, configure Jira automations under `automations/`, and complete the Forge app setup in **Settings** > **Integrations** > **Jira**.
 
