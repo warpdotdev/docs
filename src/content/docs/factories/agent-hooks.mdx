@@ -1,5 +1,5 @@
 ---
-title: Agent Hooks
+title: Configuring agent hooks
 description: >-
   Run deterministic shell scripts at fixed points in a factory run's agent loop
   using your existing hook configurations.
@@ -8,13 +8,13 @@ sidebar:
 ---
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-Agent Hooks run deterministic shell scripts at fixed points in a factory run's agent loop to block disallowed commands, enforce tool guardrails, or log activity without changing worker prompts.
+Agent hooks run deterministic shell scripts at fixed points in a factory run's agent loop to block disallowed commands, enforce tool guardrails, or log activity without changing worker prompts.
 
 :::note
-Agent Hooks applies only to factory runs using the Warp Agent harness (`harness.type: oz` or `model: ...`) and is configured only through [factory definition files](/factories/factory-as-code/). There is no web UI form for hooks.
+Agent hooks apply only to factory runs using the Warp Agent harness (`harness.type: oz` or `model: ...`) and are configured only through [factory definition files](/factories/factory-as-code/). There is no web UI form for hooks.
 :::
 
-## How Agent Hooks work
+## How agent hooks work
 
 Warp never scans repositories or home directories for hook files automatically. You explicitly select each hook directory in your factory definition.
 
