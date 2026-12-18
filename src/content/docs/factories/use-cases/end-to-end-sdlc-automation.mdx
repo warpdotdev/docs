@@ -10,7 +10,7 @@ Connect investigation, planning, implementation, and review with [Factory Bluepr
 
 If issues are not reaching your factory, [connect GitHub](/factories/integrations/github/#connect-github-to-a-factory) before configuring intake below.
 
-Use Warp’s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides triage, planning, implementation, security checks, and adversarial self-review. Follow the shared-components instructions to customize its existing stages with parameters and worker overlays.
+Use Warp’s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides triage, planning, implementation, security checks, and adversarial self-review. Follow the Factory Components instructions to customize its existing stages with parameters and worker overlays.
 
 If you need different stages or transitions, such as a separate macOS build stage, adapt the [`sdlc-issue-to-pr` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr). The [`warp-default-blueprint` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/warp-default-blueprint) also defines its stages directly in `factory.yaml`. Follow the setup instructions below before replacing the shared blueprint. Each configured agent, called a worker, can handle more than one stage.
 
@@ -58,7 +58,7 @@ When work needs a specification, require approval of its current revision before
    * Use `workers` to map customized worker definitions to the blueprint, or `staffing` to assign workers to particular stages.
    * For the independent review required by this workflow, use `staffing` to assign the `review` stage to a separate worker.
 
-   See [Using shared factory components](/factories/shared-components/) for the fields and supported parameters.
+   See [Using Factory Components](/factories/shared-components/) for the fields and supported parameters.
 
    If your factory extends `warp/core@^1` and you need different stages or transitions, first prepare the blueprint for direct editing:
    * **Warp-managed definition** - [Eject the shared blueprint](/factories/shared-components/#ejecting-to-local-files) so you can edit its stages. The ejected blueprint no longer receives automatic updates from Warp.
@@ -234,7 +234,7 @@ If work needs to pass between separate factories, define the receiving factory, 
 ## Related pages
 
 * [Factory use cases](/factories/use-cases/) - Test individual stages before connecting them
-* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` with parameters, gate overrides, and worker overlays
+* [Using Factory Components](/factories/shared-components/) - Customize `warp/core@^1` with parameters, gate overrides, and worker overlays
 * [How Warp Factories work](/factories/how-factories-work/) - Review the default lifecycle and human decision points
 * [Factory Workers](/factories/factory-agents/)
 * [Measure and improve a factory](/factories/measure-and-improve/) - Evaluate outcomes after the workflow is working

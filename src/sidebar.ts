@@ -440,7 +440,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 								{ slug: 'factories/factory-agents/creating-custom-agents', label: 'Custom workers' },
 							],
 						},
-						{ slug: 'factories/shared-components', label: 'Shared components' },
+						{ slug: 'factories/shared-components', label: 'Factory Components' },
 						{
 							label: 'Harnesses',
 							collapsed: true,
