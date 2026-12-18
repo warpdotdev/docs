@@ -20,7 +20,7 @@ Factory runs cannot use personal API keys or endpoint configurations stored on y
 How you check provider ZDR coverage depends on whose provider account serves inference:
 
 * **Warp-managed inference** - Avoid [models that require provider retention](/agents/inference/model-choice/#models-requiring-provider-retention). Check every worker's model and any separate feature model settings or overrides, not only the foreman's model.
-* **Your provider account** - Verify ZDR with your provider for your specific account, model, and configuration. This check applies to team-managed keys and endpoints, BYOLLM, and direct Claude Code or Codex calls. Warp's agreements don't establish ZDR for those requests, even if you avoid the listed models. If your endpoint routes to other providers, verify their retention policies too.
+* **Your provider account** - Verify ZDR with your provider for your specific account, model, and configuration. This check applies to team-managed keys and endpoints, BYOLLM, and direct Claude Code, Codex, or Pi calls. Warp's agreements don't establish ZDR for those requests, even if you avoid the listed models. If your endpoint routes to other providers, verify their retention policies too.
 
 Some factory features use models other than the worker's selected model. Avoiding models that require retention does not by itself confirm ZDR coverage for every AI request. If your organization requires that coverage, contact Warp before sending sensitive work to your factory.
 

@@ -493,7 +493,7 @@ GET /factory-setup/default-blueprints/{variant} -> internal
 POST /factory/{uid}/scorers/{scorer_uid}/backfill/preview -> internal
 # Prototype queries are x-internal upstream and absent from the released
 # export at warp-server e5b793f750. No public API instructions.
-GET /metrics-prototype -> internal
+# GET /metrics-prototype was removed in warp-server (replaced by GET /factory-metrics) and pruned 2026-12-18.
 GET /metrics-prototype/automation-options -> internal
 GET /metrics-prototype/{metric} -> internal
 # Personal factory task inbox (router/handlers/public_api/factory_inbox.go).
@@ -795,6 +795,28 @@ POST /projects/{project_uid}/members -> internal
 DELETE /projects/{project_uid}/members/{user_uid} -> internal
 PATCH /projects/{project_uid}/preferences -> internal
 GET /projects/{project_uid}/usage -> internal
+# Unreleased public_api routes absent from developers/agent-api-openapi.yaml at
+# warp-server abfca1b36d (2026-12-18). Recheck public publication and GA individually.
+POST /agent/runs/{runId}/benchmark-tasks -> internal
+GET /factory-metrics -> internal
+POST /factory/{uid}/definition-changes/refresh -> internal
+POST /factory/{uid}/definition-changes/refresh/continue -> internal
+POST /factory/{uid}/projects/{project_uid}/join -> internal
+POST /factory/{uid}/pull-request-metadata -> internal
+PATCH /factory/{uid}/routers/*slug -> internal
+POST /factory/{uid}/self-improvement/benchmarks -> internal
+GET /factory/{uid}/shared-factory-components/definition -> internal
+GET /inference-providers/{owner_type}/{owner_uid} -> internal
+POST /inference-providers/{owner_type}/{owner_uid} -> internal
+DELETE /inference-providers/{owner_type}/{owner_uid}/{uid} -> internal
+GET /inference-providers/{owner_type}/{owner_uid}/{uid} -> internal
+PUT /inference-providers/{owner_type}/{owner_uid}/{uid} -> internal
+POST /notifications/{notification_uid}/respond -> internal
+POST /projects/{project_uid}/coordinator-run/stop -> internal
+POST /projects/{project_uid}/join -> internal
+GET /projects/{project_uid}/trace -> internal
+GET /shared-factory-components/warp -> internal
+GET /shared-factory-components/warp/definition -> internal
 
 # Conversation steering and history routes marked `x-internal: true` upstream
 # (agent_conversation_steering.go, conversation_replay_history.go, agent_webhooks.go,
@@ -1171,9 +1193,10 @@ FactorySkillReferences
 # Third-party computer-use MCP injection is dogfood at warp 4540015ee5.
 # Retain the added-flag delta and recheck GA plus stable inclusion.
 ComputerUseMcp
-# Session agent messages capability is dogfood at warp e3cc805ec.
-# Retain the added-flag delta and recheck GA plus stable inclusion.
+# GA internal client-server capability negotiation flags (supports_session_agent_messages,
+# supports_session_lifecycle_events in app/src/server/server_api/ai.rs); no user-facing surface.
 SessionAgentMessages
+SessionLifecycleEvents
 # Preview process-liveness sampling, not a customer configuration surface
 # (execute/shell_command.rs); retain its status-change delta until GA.
 LrcActivitySignal
