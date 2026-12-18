@@ -107,7 +107,8 @@ You can delete your Warp account and data in the following ways:
 Deletion jobs run every 24 hours, so if you deleted your account and want to sign up again with the same email, you won't be able to do so until that deletion job completes.
 :::
 
-### Exhaustive telemetry table
+
+### Exhaustive Telemetry Table
 
 | Event Name | Description |
 |---|---|
@@ -213,7 +214,7 @@ Deletion jobs run every 24 hours, so if you deleted your account and want to sig
 | `AgentMode.SyncCodebaseContext.BuildTree.Success` | Successfully built merkle tree for codebase context |
 | `AgentMode.SyncCodebaseContext.Failed` | Failed to sync codebase context |
 | `AgentMode.SyncCodebaseContext.Success` | Successfully synced codebase context |
-| `AgentMode.ToggleAutoDetectionSetting` | Toggled the setting that enables or disables natural language auto-detection in the input. |
+| `AgentMode.ToggleAutoDetectionSetting` | Toggled the setting that enables or disables natural language auto-detection in the input.  |
 | `AgentNotification.Shown` | An agent notification was shown to the user (toast or mailbox) |
 | `AgentTip Clicked` | User clicked a link or action in an Agent Tip |
 | `AgentTip Shown` | Selected an Agent Tip to show in the Agent Mode status bar |
@@ -295,8 +296,10 @@ Deletion jobs run every 24 hours, so if you deleted your account and want to sig
 | `CLI.Execute.Federate.IssueGcpToken` | Issued a GCP federated identity token from the Warp CLI |
 | `CLI.Execute.Federate.IssueToken` | Issued a federated identity token from the Warp CLI |
 | `CLI.Execute.HarnessSupport.FinishTask` | Reported task completion via harness-support from the Warp CLI |
+| `CLI.Execute.HarnessSupport.MediaArtifactLinks` | Fetched media artifact links via harness-support from the Warp CLI |
 | `CLI.Execute.HarnessSupport.NotifyUser` | Sent a user notification via harness-support from the Warp CLI |
 | `CLI.Execute.HarnessSupport.Ping` | Pinged harness-support from the Warp CLI |
+| `CLI.Execute.HarnessSupport.PrMediaMarkdown` | Rendered pull request media markdown via harness-support from the Warp CLI |
 | `CLI.Execute.HarnessSupport.ReportArtifact` | Reported an artifact via harness-support from the Warp CLI |
 | `CLI.Execute.HarnessSupport.ReportShutdown` | Reported agent shutdown via harness-support from the Warp CLI |
 | `CLI.Execute.HarnessSupport.WaitForEvents` | Registered an event wait via harness-support from the Warp CLI |
@@ -354,7 +357,6 @@ Deletion jobs run every 24 hours, so if you deleted your account and want to sig
 | `CLIAgentRichInput.Closed` | CLI agent Rich Input was closed |
 | `CLIAgentRichInput.Opened` | User opened CLI agent Rich Input |
 | `CLIAgentRichInput.Submitted` | User submitted a prompt via CLI agent Rich Input |
-| `Changed invite view option` | Toggled between link and invite for invite |
 | `ChatGPTPlanModal.Dismissed` | The user dismissed the "You're using your ChatGPT plan" modal |
 | `ChatGPTPlanModal.ManageUsageClicked` | The user opened ChatGPT usage settings from the "You're using your ChatGPT plan" modal |
 | `ChatGPTPlanModal.Shown` | The "You're using your ChatGPT plan" modal was shown to the user |
@@ -643,7 +645,6 @@ Deletion jobs run every 24 hours, so if you deleted your account and want to sig
 | `Team Created` | Created a Warp Drive team |
 | `Team Joined` | Joined a Warp Drive team |
 | `Team Left` | Left a Warp Drive team |
-| `Team Link Copied` | Copied a Warp Drive team link |
 | `Terminal Lifecycle Recovery` | A terminal lifecycle transition required conservative handling or recovery |
 | `Thin Strokes Setting Changed` | Changed thin strokes setting in settings -> Appearance |
 | `Tier Limit Hit` | User hit the tier limit for a feature |

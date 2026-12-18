@@ -7,8 +7,8 @@
  *   `docs_404` (stg_website_events → Metabase). Agents and SE can query
  *   downvoted paths the same way as broken URLs.
  * - Secondary: Vercel Web Analytics custom event `DocsPageFeedback` when
- *   `@vercel/analytics` is loaded (`window.va`). Good for the Vercel
- *   dashboard; Pro/Enterprise required for custom events.
+ *   `@vercel/analytics` is loaded (`window.va`). Used by docs self-improve
+ *   loops via Vercel MCP (redacted: pagePath, vote, hasComment only).
  *
  * Do not rename the RudderStack event or drop `page_path` / `vote` without
  * updating `.agents/references/docs-page-feedback.md` and any monitor that

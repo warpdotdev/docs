@@ -30,7 +30,7 @@ Once a source is connected, use the corresponding action to start work:
 | [Jira](/factories/integrations/jira/) | Work items assigned to Warp | [Assigning or mentioning **Warp** on a work item](/factories/integrations/jira/#connect-jira-and-add-an-automation) | The Jira agent session |
 | [Custom webhooks](/factories/webhooks/) | Any system that can POST JSON: CI, monitoring, alerting, and internal tools | [Posting JSON to the webhook's URL from the external system](/factories/webhooks/#configure-the-sender) | The factory work item |
 | [Factory endpoints](/factories/factory-api/) | Custom integrations and scripts that dispatch by factory UID | [Calling `POST /factory/{uid}/runs` with a prompt](/factories/factory-api/#dispatch-a-run-to-a-factory) | The factory work item |
-| [Factory MCP](/factories/factory-mcp/) | Exchanging work with a local coding agent, in both directions | [Calling `send_task` from a connected coding agent](/factories/factory-mcp/#send-new-work-to-a-factory) | The factory work item |
+| [Factory MCP](/factories/factory-mcp/) | Exchanging work with a local coding agent, in both directions | [Calling `send_factory_run` from a connected coding agent](/factories/factory-mcp/#send-new-work-to-a-factory) | The factory work item |
 | Direct runs and schedules | One-off or recurring work | [Clicking **New** on the factory's Runs page, or adding a schedule trigger](#direct-runs-and-schedules) | The factory work item |
 
 ## Connect a source
@@ -68,7 +68,7 @@ When you create a factory through the setup wizard, Warp adds default automation
 
 * **GitHub** - Starts work from mentions and assignments, when the factory's label is applied to an issue or pull request, and when a review is submitted on a labeled pull request. It also follows up when labeled pull requests close or merge, completing a linked tracker issue when it can. See the [GitHub integration guide](/factories/integrations/github/).
 * **GitLab** - Starts work when someone mentions the factory's bot in a merge request comment. See the [GitLab integration guide](/factories/integrations/gitlab/).
-* [Azure DevOps](/factories/integrations/azure-devops/) - Starts work when someone mentions the factory identity in a pull request or work item, or assigns it a work item.
+* **Azure DevOps** - Starts work when someone mentions the factory identity in a pull request or work item, or assigns it a work item. See the [Azure DevOps integration guide](/factories/integrations/azure-devops/).
 * **Jira** - Starts work when someone assigns or mentions Warp on a work item in one of the Jira projects you selected. See the [Jira integration guide](/factories/integrations/jira/).
 * **Linear** - Starts work when a new agent session arrives from one of the Linear teams you selected. See the [Linear integration guide](/factories/integrations/linear/).
 * **Slack** - Starts work from mentions and messages, as described in the [Slack integration guide](/factories/integrations/slack/).
@@ -110,3 +110,9 @@ Run the weekly dependency audit. List outdated and vulnerable dependencies,
 apply safe minor and patch upgrades on a branch, run the tests, and open a
 PR with the changes and a summary of anything that needs a human decision.
 ```
+
+## Related pages
+
+* [Factory Automations](/factories/automations/) - Configure triggers and filters
+* [Factory Workers](/factories/factory-agents/) - Choose who handles each stage
+* [Permissions for factory integrations](/factories/integrations/permissions/) - Review provider grants and setup access

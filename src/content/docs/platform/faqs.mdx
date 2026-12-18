@@ -67,7 +67,7 @@ See [Selecting a model for a run](/factories/api-and-sdk/#agent-configuration).
 
 ### Can I authenticate cloud agents with my own ChatGPT or Claude Pro / Max plan?
 
-A [connected ChatGPT subscription](/agents/inference/chatgpt-subscription/#use-your-chatgpt-subscription) doesn't fund cloud runs. Managed-secret setup uses funded Anthropic or Bedrock credentials for Claude Code and funded OpenAI API access for Codex, not local subscription sign-in. Worker-supplied self-hosted credentials follow a separate setup path.
+A [connected ChatGPT subscription](/agents/inference/chatgpt-subscription/#use-your-chatgpt-subscription) doesn't fund cloud runs. Managed-secret setup uses funded Anthropic or Bedrock credentials for Claude Code, funded OpenAI API access for Codex, or a provider API key for Pi, not local subscription sign-in. Compatible [team-managed custom endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#harness-compatibility) and worker-supplied self-hosted credentials follow separate setup paths.
 
 See [Harness authentication](/factories/harnesses/authentication/).
 
@@ -89,7 +89,7 @@ See [Security and encryption](/enterprise/security-and-compliance/security-overv
 
 Access and funding depend on the plan and run identity. Runs use eligible included or purchased usage for applicable inference, hosted-compute, and platform charges; check the billed user's or team's requirements.
 
-See [Cloud access and usage billing](/platform/team-access-billing-and-identity/#usage-requirements).
+See [Cloud access and usage billing](/platform/access-and-identity/#usage-requirements).
 
 ### How do cloud agents handle API keys and secrets for agents?
 
@@ -187,7 +187,7 @@ See [Source-control integrations](/platform/integrations/).
 
 ### Do LLM requests still go through Warp with self-hosting?
 
-It depends on the harness and inference configuration. The Warp Agent routes requests through Warp; Claude Code and Codex call their providers directly. Self-hosted execution doesn't, by itself, choose the inference route.
+It depends on the harness and inference configuration. The Warp Agent routes requests through Warp; Claude Code, Codex, and Pi call their providers or custom gateways directly. Self-hosted execution doesn't, by itself, choose the inference route.
 
 See [Inference routing with self-hosting](/factories/self-hosting/security-and-networking/#llm-inference-and-byollm).
 

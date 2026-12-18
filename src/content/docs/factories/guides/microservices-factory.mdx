@@ -10,7 +10,13 @@ next: false
 
 Use Warp Factories to coordinate changes to services that share a contract and an owner. Workers check the contract files in each repository, open one PR per changed service, and report the order in which a person must merge them. They do not test a live deployment.
 
-Adapt the complete [Factory Blueprints](/factories/blueprints/) workflow in [`related-services`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/related-services). The examples below use a Go API and a Node web app sharing `openapi.yaml`; replace their names, paths, and commands with yours.
+Use Warp’s [`warp/core@^1` shared blueprint](/factories/shared-components/) if you want to keep its existing stages and customize their instructions. Put your services’ build commands, tests, and compatibility rules in shared skills, and use stage `params` to include them in the workflow.
+
+To use the separate scope, implementation, review, correction, and handoff stages described below, define those stages directly in `factory.yaml`. If Warp manages your factory definition, first [eject the shared blueprint](/factories/shared-components/#ejecting-to-local-files) so you can edit its stages. The ejected blueprint no longer receives automatic updates from Warp.
+
+If your definition is stored in GitHub, replace `blueprint.extends` with your own stage definitions. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block. To retain the shared workflow within a larger custom workflow, [embed it inside an outer stage](/factories/shared-components/#extending-a-shared-blueprint) instead.
+
+Adapt the complete [Factory Blueprints](/factories/blueprints/) workflow in the [`related-services` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/related-services). The examples below use a Go API and a Node web app sharing `openapi.yaml`. Replace their names, paths, and commands with yours.
 
 ## How a microservices factory is organized
 
@@ -117,7 +123,7 @@ See [coordinating changes across multiple repositories](/factories/guides/multi-
 
 ## Verify against contracts and dependencies
 
-In `factory.yaml`, pass the ordered repositories and compatibility decision from `scope` to `implement`, then pass contract diffs and check results to `review`. Configure the [blueprint stages](/factories/blueprints/stages/) as follows.
+In `factory.yaml`, configure the [blueprint stages](/factories/blueprints/stages/) directly. Pass the ordered repositories and compatibility decision from `scope` to `implement`. Then pass contract diffs and check results to `review`.
 
 Keep the example's single advisory contract review. Unambiguous findings go through `correct` on the existing PRs, then to `handoff` without a second review. At handoff, require the foreman to name the reviewed SHA and current head for each PR and identify corrected heads that were not independently re-reviewed.
 
@@ -210,6 +216,8 @@ check where one is missing, and registering the definition.
 
 ## Related pages
 
+* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` with parameters and overlays, or eject it for inline stages
 * [Coordinating changes across multiple repositories](/factories/guides/multi-repository-factory/) - Linked pull requests and the merge order a person controls
 * [MCP servers for factory agents](/factories/mcp/) - Give workers logs, error tracking, and other service context
 * [Runners for Warp Factories](/factories/runners/) - Images, setup commands, and what a Warp-hosted sandbox can run
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Look up the specification for factory definitions

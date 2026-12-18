@@ -22,7 +22,7 @@ Pick where the parent will run. Every orchestration starts with a single parent 
 
 Cloud parents that spawn cloud children need access to one or more [environments](/factories/environments/) the children can run in. To keep child execution on your own infrastructure, route those children to a [self-hosted worker](/factories/self-hosting/).
 
-When a factory foreman starts a configured agent, it can [change the runner, environment, and other settings for that dispatch](https://docs.warp.dev/factories/factory-agents/creating-custom-agents/#change-settings-for-one-dispatch). To use different setup profiles with one configured factory agent, [send each profile in run metadata](https://docs.warp.dev/factories/factory-agents/creating-custom-agents/#select-a-setup-profile-for-each-task).
+When a factory foreman starts a configured agent, it can [change the runner, environment, and other settings for that dispatch](/factories/factory-agents/creating-custom-agents/#change-settings-for-one-dispatch). To use different setup profiles with one configured factory agent, [send each profile in run metadata](/factories/factory-agents/creating-custom-agents/#select-a-setup-profile-for-each-task).
 
 ## Starting an orchestrated run from Warp
 
@@ -48,7 +48,7 @@ You can also reach the same approval flow from `/plan`. When you ask the agent t
 
 A local parent - a Warp Agent conversation in the Warp app - can spawn cloud children by specifying an environment for each child. The parent asks for the environment if it isn't already clear from context. You can select any environment from your account or team.
 
-Cloud children inherit the parent's authentication; the same credit and credentials rules from the [Cloud agents overview](/platform/) apply.
+Cloud children inherit the parent's authentication; the same usage and credentials rules from the [Cloud agents overview](/platform/) apply.
 
 ## Adding metadata to cloud children
 

@@ -19,7 +19,9 @@ For example, your issue-to-PR workflow can send a well-defined bug directly to i
 * **Transition** - Connects stages and selects what happens next. Review findings can return to implementation; accepted work can move to handoff. See [Configuring blueprint transitions](/factories/blueprints/routes/).
 * **Gate** - Pauses a stage for a person's answer. A plan-review gate can require approval before implementation, with different transitions for approval and requested changes. See [Adding gates to a blueprint](/factories/blueprints/gates/).
 
-The blueprint lives in `factory.yaml`. Each stage names a worker from the factory's worker definitions. A stage named `planning` might use the `spec` worker; another stage might use that same worker for a different procedure.
+The blueprint lives in `factory.yaml`. Start by extending Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/) and customize it with parameters, worker replacements, and gate overrides before authoring stages by hand. See [`core-blueprint-minimal`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-minimal), [`core-blueprint-params`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-params), and [`embedded-core-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/embedded-core-blueprint) for working definitions.
+
+For Warp-managed definitions, you can [eject a shared blueprint or stage](/factories/shared-components/#ejecting-to-local-files) to edit its stages directly. Ejecting stops Warp updates for that blueprint or stage. When you author inline stages, each stage names a worker from the factory's worker definitions. A stage named `planning` might use the `spec` worker; another stage might use that same worker for a different procedure.
 
 ## Blueprints and worker definitions
 
@@ -74,6 +76,7 @@ For a single ad-hoc coding request, a standalone agent can be enough. You do not
 
 ## Related pages
 
+* [Using shared factory components](/factories/shared-components/) - Extend Warp-hosted blueprints and workers
 * [Running an issue-to-PR blueprint](https://docs.warp.dev/guides/agent-workflows/running-an-issue-to-pr-blueprint/) - Configure a workflow and review its result
 * [Factory definition as code](/factories/factory-as-code/#blueprint) - Look up the configuration fields
 * [Open Factory Spec Blueprints guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/blueprints.md) - Read the vendor-neutral specification for blueprint stages, transitions, and gates

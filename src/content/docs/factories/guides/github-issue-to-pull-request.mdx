@@ -11,13 +11,17 @@ next: false
 
 Start work in Warp Factories when a GitHub issue receives a readiness label or is assigned to the factory. The foreman checks the requirements and posts the pull request link on the issue. A person reviews and merges the changes.
 
-Use the [Factory Blueprints](/factories/blueprints/) workflow created during [factory setup](/factories/quickstart/). Configure its stages to clarify scope, implement, review, and hand off the PR with checks and an issue-closing reference. The [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart) example supplies a label-based trigger, not a replacement for your blueprint.
+When you [create a factory from scratch](/factories/quickstart/), it starts with Warp’s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides clarification, implementation, adversarial self-review, and handoff.
+
+Customize the workflow with stage `params`, worker overlays, or skills before adding custom stages in [Factory Blueprints](/factories/blueprints/). For independent review rather than self-review, use `staffing` to assign the `review` stage to a separate worker.
+
+The [`single-repo-quickstart`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/single-repo-quickstart) example provides a label-based trigger. Keep your existing blueprint when using that trigger.
 
 ## Prerequisites
 
 * A [factory](/factories/quickstart/) [connected to GitHub](/factories/integrations/github/), with the target repository included in both the factory and GitHub App installation. The connection must permit branch pushes and pull requests.
 * Membership in the factory's Warp team and a GitHub account linked to Warp for each requester.
-* Available shared team usage for factory runs. Add usage if needed. See [funding factory runs](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs).
+* Available shared team usage for factory runs. Add usage if needed. See [funding factory runs](/support-and-community/plans-and-billing/factory-billing/#funding-factory-runs).
 * Permission to edit the [factory definition](/factories/factory-as-code/#where-the-definition-lives).
 
 ## Choose the intake signal
@@ -185,4 +189,6 @@ including confirming that warp is assignable; do not grant extra permissions.
 ## Related pages
 
 * [Connect GitHub to your factory](/factories/integrations/github/) - Permissions, supported events, mention routing, and bot-event policy
+* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` with parameters and worker overlays
 * [Factory Automations](/factories/automations/) - How matching works and how to edit filters
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Look up the specification for factory definitions

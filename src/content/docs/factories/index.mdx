@@ -65,7 +65,7 @@ Setup gives the foreman the same handle as the factory, so `payments` is the fac
 
 Factory workers run the stages of the software development lifecycle. [Factory Blueprints](/factories/blueprints/) define those stages, what happens in each stage, who does the work, and when a person needs to make a decision.
 
-The default blueprint covers triage, planning, implementation, and review. To change a review loop or approval requirement, edit the blueprint. Configure worker resources and shared behavior in the worker definitions.
+The default blueprint extends Warp's maintained [`warp/core@^1` shared component](/factories/shared-components/), covering research, triage, planning, implementation, security checks, and review. Start from `warp/core@^1` and tune it with parameters or overlays before writing custom stages. Configure worker resources and shared behavior in the worker definitions.
 
 <figure style={{ maxWidth: "563px" }}>
 ![A circular diagram of the software factory loop: triage, spec, implement, review, verify, ship, and monitor, with human review checkpoints for the spec, code, and product.](../../../assets/factories/factories-concept-loop.png)
@@ -90,10 +90,10 @@ Every worker run in a factory is an ordinary [cloud agent run](/platform/) on th
 
 Factory cloud workers do not use a personal ChatGPT, Claude.ai, or Codex
 *subscription* sign-in. Fund inference with Warp-hosted models,
-team-managed keys, or
+team-managed keys and endpoints, or
 [third-party harness auth secrets](/factories/harnesses/authentication/).
 See
-[inference for factory workers](/factories/managing-plans-and-billing/#inference-for-factory-workers).
+[inference for factory workers](/support-and-community/plans-and-billing/factory-billing/#inference-for-factory-workers).
 
 While a sandbox is alive,
 [preview URLs](/factories/preview-urls/) expose services running in that
@@ -129,6 +129,7 @@ example Jira project keys or Linear teams).
 * [Warp Factories quickstart](/factories/quickstart/) - Create a factory and send its first work item
 * <a href={VARS.LEARN_URL}>Warp Learn</a> - Free course with videos and lessons on setup, configuration, and optimization
 * [How Warp Factories work](/factories/how-factories-work/) - The work-item lifecycle, stage by stage
+* [Using shared factory components](/factories/shared-components/) - Start from `warp/core@^1` and customize it with parameters and overlays
 * [Factory Workers](/factories/factory-agents/) - Understand default worker roles
 * [Configuring factory workers](/factories/factory-agents/configuration/) - Choose models, harnesses, and instructions
 * [Multi-agent orchestration](/platform/orchestration/) - Fan out ad-hoc parent and child agents outside a standing factory

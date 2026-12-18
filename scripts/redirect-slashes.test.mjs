@@ -118,6 +118,32 @@ test('vercel.json enables trailing slashes', () => {
 	assert.equal(config.trailingSlash, true);
 });
 
+test('old billing URLs redirect to their new guides without fragment overrides or client-side stubs', () => {
+	const base = '/support-and-community/plans-and-billing/';
+	for (const [oldPath, target] of [
+		[base + 'credits', base + 'usage-and-billing/'],
+		[base + 'add-on-credits', base + 'purchasing-usage/'],
+		[base + 'plans-pricing-refunds', base + 'plans-and-funding/'],
+		['/factories/managing-plans-and-billing', base + 'factory-billing/'],
+		['/enterprise/support-and-resources/billing', base + 'enterprise-billing/'],
+	]) {
+		assert.ok(!pages.has(oldPath + '/'));
+		for (const source of slashForms(oldPath)) {
+			const result = follow(source);
+			assert.equal(result.final, target);
+			assert.ok(result.hops <= 2);
+		}
+		assert.deepEqual(follow(oldPath + '.md'), {
+			final: target.slice(0, -1) + '.md', hops: 1, external: false,
+		});
+		for (const source of [oldPath + '(/?)', oldPath + '.md']) {
+			const rule = redirects.find(rule => rule.source === source);
+			assert.equal(rule?.statusCode, 308);
+			assert.ok(!rule.destination.includes('#'), 'incoming fragments must survive the server redirect');
+		}
+	}
+});
+
 test('no-slash page URLs 308 once to the slash form and slash forms are served', () => {
 	assert.ok(pages.size > 100, `only ${pages.size} pages found`);
 	const failures = [];
