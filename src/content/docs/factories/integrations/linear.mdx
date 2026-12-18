@@ -75,8 +75,9 @@ For factories synced from an external repository, credentials and app bindings a
 1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open your factory and go to **Settings** > **Integrations** > **Linear**. Click **Set up custom app** to view the Redirect URI, Webhook URL, and required webhook events.
 2. Create the OAuth application in Linear under **Settings** > **API** > **OAuth applications** using that Redirect URI, Webhook URL, and the webhook events listed above.
 3. Have a team admin create an **Integration app credential** secret in **Secrets**, select **Linear**, and enter the "Client secret" and "Webhook signing secret". See [Creating an integration app credential](/factories/secrets/#creating-an-integration-app-credential).
-4. In your repository's `factory.yaml`, add a `linear.app` entry with both `clientId` and `secretName` (not in a shared `settings/` block), then commit and sync the factory. See [`integrations` in `factory.yaml`](/factories/factory-as-code/#integrations).
+4. In your repository, add `linear.app` with both `clientId` and `secretName` to `factory.yaml` (not in a shared `settings/` block). External sync configures credentials only and doesn't seed a default automation, so also create or verify an enabled automation under `automations/` with `provider: linear` and `event: agent_session_created` targeting your worker. Commit and sync the factory. See [`integrations` in `factory.yaml`](/factories/factory-as-code/#integrations).
 5. Return to **Settings** > **Integrations** > **Linear**. Click **Check Linear app status** if the synced configuration hasn't appeared yet, then click **Install in Linear**.
+6. Mention the custom app on a Linear issue and confirm the matching run appears in your factory dashboard.
 
 To rotate credentials on an externally managed factory, update the team secret or change `secretName` in `factory.yaml` and sync. To switch back to the shared Warp app, remove `app` from the `linear` entry in `factory.yaml` and sync; to disconnect Linear entirely, remove the `linear` entry and sync, then delete the OAuth application in Linear.
 

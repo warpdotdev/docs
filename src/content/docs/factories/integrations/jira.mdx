@@ -36,7 +36,7 @@ Before a custom Jira app completes its first verified install, `@Warp` routing a
 * New `@Warp` agent sessions exclude the factory, while existing `@Warp` sessions stay on `@Warp`.
 * Mentioning `@Warp` on a work item mapped to a custom-app run returns a pointer to `@<AppName>`.
 * If the custom Forge app is uninstalled or its token expires, Warp doesn't fall back to `@Warp`; **Settings** > **Integrations** > **Jira** shows recovery steps until you reinstall or disconnect the custom app.
-* Disconnecting the custom app in Warp restores `@Warp` routing and attribution without removing the shared Jira connection or existing automations.
+* Disconnecting the custom app in Warp restores `@Warp` routing eligibility and write attribution without removing the shared Jira connection or existing automations. Any automation that still sets `custom_app_only: true` continues to ignore `@Warp` events until you update its filter.
 
 ## Connect Jira and add an automation
 
@@ -105,7 +105,7 @@ Warp verifies the installation automatically and updates the status to **Connect
 ### Customize icons and disconnect
 
 * **Customize icons** - After the custom app is connected, click **Configure** in **Settings** > **Integrations** > **Jira** to download the factory icon. Upload it via **Change avatar** in **Atlassian Developer Console Settings**, then run the generated Forge CLI command to bundle and redeploy the Rovo agent avatar.
-* **Disconnect** - Click **Disconnect custom Jira app** in **Settings** > **Integrations** > **Jira** to remove the custom app binding and return to `@Warp`. Uninstall the custom app separately on your Jira site and in Atlassian Developer Console.
+* **Disconnect** - Click **Disconnect custom Jira app** in **Settings** > **Integrations** > **Jira** to restore `@Warp` routing eligibility and write attribution. On each Jira automation that should handle shared-app sessions or mentions, remove `custom_app_only` or set `custom_app_only: false` (preserving your other filters), sync the factory, and test with an `@Warp` mention or assignment. Uninstall the custom app separately on your Jira site and in Atlassian Developer Console.
 
 ## Filter which sessions start runs
 
