@@ -461,6 +461,9 @@ Docs match the screen; the fix belongs in the app.
 - **Factory Automations** — The feature for starting factory work from connected-tool events and schedules.
   *Usage note:* Capitalize the full feature name; lowercase individual "automation"/"automations." Write "Use Factory Automations" but "edit your factory's automations." Use **Automations** as the contextual docs sidebar label. The resource definition below and the Automation Platform name are unchanged.
 
+- **shared factory components** — Reusable blueprints and workers hosted by Warp that a factory can extend, customize with parameters and overlays, and update automatically.
+  *Usage note:* Use **shared factory components** for the feature, and lowercase "shared blueprint"/"hosted blueprint" and "shared worker"/"hosted worker" for individual resources. Never use "catalog" to name this feature in public documentation. Use **Shared components** as the contextual docs sidebar label.
+
 - **`warp-factory`** — The conventional key for the Factory MCP server in an MCP client's configuration, as in `claude mcp add ... warp-factory` or a `"warp-factory": { "url": ... }` entry.
   *Usage note:* A name the reader chooses in their own client, not a Warp-owned identifier, and unrelated to a factory's name or a foreman's handle. Always code-formatted. Do not write it as `@warp-factory`, and do not introduce it as if it names a factory. Note that the same string also appears in the `warp-factory-examples` repository name and in an example IAM role — those are unrelated.
 

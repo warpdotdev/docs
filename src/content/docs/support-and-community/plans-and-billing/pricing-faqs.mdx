@@ -46,7 +46,7 @@ Free uses pay-as-you-go Warp-provided inference; check Billing and usage for any
 
 ### Can I use a Free plan if I'm a developer at a large company or organization?
 
-Yes. The Free plan is available to developers at any company size. Personal BYOK has separate organization-size requirements, so Free-plan access does not by itself establish eligibility for every inference configuration. See [BYOK eligibility](https://docs.warp.dev/agents/inference/bring-your-own-api-key/).
+Yes. The Free plan is available to developers at any company size. Personal BYOK has separate organization-size requirements, so Free-plan access does not by itself establish eligibility for every inference configuration. See [BYOK eligibility](/agents/inference/bring-your-own-api-key/).
 
 ### Are there any Warp discounts for students, non-profits, or open-source teams?
 
@@ -92,7 +92,7 @@ Platform usage is a charge component based on billable agent time, not another i
 
 ### What if I need more AI usage than my plan includes?
 
-You can [purchase usage or enable auto-reload where available](/support-and-community/plans-and-billing/purchasing-usage/), [choose a plan with a larger allowance](/support-and-community/plans-and-billing/plans-and-funding/), or [bring your own inference](https://docs.warp.dev/agents/inference/bring-your-own-api-key/). Personal inference has plan and organization-size requirements. Your provider bills that inference separately; applicable Warp platform and hosted-compute charges remain.
+You can [purchase usage or enable auto-reload where available](/support-and-community/plans-and-billing/purchasing-usage/), [choose a plan with a larger allowance](/support-and-community/plans-and-billing/plans-and-funding/), or [bring your own inference](/agents/inference/bring-your-own-api-key/). Personal inference has plan and organization-size requirements. Your provider bills that inference separately; applicable Warp platform and hosted-compute charges remain.
 
 ### How are cloud agent runs on team plans billed when no individual user triggered them?
 
@@ -134,19 +134,21 @@ Purchased usage stays with the team that bought it. Leaving or being removed end
 
 ### Can I bring my own API key?
 
-Yes, on eligible configurations. Personal BYOK supports OpenAI, Anthropic, and Google keys for local Warp Agent runs, including Free subject to organization-size requirements. Your provider bills routed requests; they do not consume Warp-provided inference usage. Factories use team-managed keys or harness credentials instead. See [BYOK setup and eligibility](https://docs.warp.dev/agents/inference/bring-your-own-api-key/).
+Yes, on eligible configurations. Personal BYOK supports OpenAI, Anthropic, and Google keys for local Warp Agent runs, including Free subject to organization-size requirements. Your provider bills routed requests; they do not consume Warp-provided inference usage. Factories use team-managed keys or harness credentials instead. See [BYOK setup and eligibility](/agents/inference/bring-your-own-api-key/).
 
 <span id="what-is-the-new-custom-inference-endpoint-feature" />
 
 ### Does Warp support custom inference endpoints?
 
-Yes. A custom inference endpoint connects supported Warp Agent requests to an OpenAI-compatible provider or gateway, such as OpenRouter or LiteLLM. Your endpoint provider bills inference separately. Personal endpoints and factory team-managed endpoints have different eligibility and setup; see [Custom inference endpoint](https://docs.warp.dev/agents/inference/custom-inference-endpoint/) and [team-managed configuration](/enterprise/enterprise-features/team-managed-keys-and-endpoints/).
+Yes. A custom inference endpoint connects supported Warp Agent requests to an OpenAI-compatible provider or gateway, such as OpenRouter or LiteLLM. Your endpoint provider bills inference separately. Personal endpoints and factory team-managed endpoints have different eligibility and setup; see [Custom inference endpoint](/agents/inference/custom-inference-endpoint/) and [team-managed configuration](/enterprise/enterprise-features/team-managed-keys-and-endpoints/).
 
 ### Does Warp support other model routers or "Bring Your Own LLM"?
 
-Enterprise BYOLLM routes inference through your organization's cloud provider. [AWS Bedrock](/enterprise/enterprise-features/byollm-aws-bedrock/) and [Gemini Enterprise](/enterprise/enterprise-features/byollm-gemini-enterprise/) have different model and cloud-run support; check the provider guide before configuring a workflow. For an OpenAI-compatible gateway, use [custom inference endpoints](https://docs.warp.dev/agents/inference/custom-inference-endpoint/). Other custom router requirements need [sales](https://www.warp.dev/contact-sales) review rather than an assumption of support.
+Enterprise BYOLLM routes inference through your organization's cloud provider. [AWS Bedrock](/enterprise/enterprise-features/byollm-aws-bedrock/) and [Gemini Enterprise](/enterprise/enterprise-features/byollm-gemini-enterprise/) have different model and cloud-run support; check the provider guide before configuring a workflow. For an OpenAI-compatible gateway, use [custom inference endpoints](/agents/inference/custom-inference-endpoint/). Other custom router requirements need [sales](https://www.warp.dev/contact-sales) review rather than an assumption of support.
 
-### What features are available during multi-harness orchestration beta?
+<span id="what-features-are-available-during-multi-harness-orchestration-beta" />
+
+### Which plans include third-party harnesses and multi-harness orchestration?
 
 Third-party factory harnesses such as Claude Code, Codex, and Pi require Scale or Enterprise for Warp Factories. Standalone cloud eligibility is separate. See [harness availability and authentication](/factories/harnesses/). [Agent Memory](/agents/agent-memory/) has its own preview availability and access requirements; harness access does not establish memory access.
 
@@ -166,7 +168,7 @@ Provider retention depends on the model, provider account, and inference configu
 
 ### How can I enable Zero Data Retention in Warp?
 
-Review your model and inference source using the [Warp Agent privacy procedure](https://docs.warp.dev/agents/inference/model-choice/#reviewing-inference-and-privacy-in-terminal) or [factory ZDR guidance](/factories/zero-data-retention/). **Help improve Warp** controls analytics and content collection, not provider retention or saved run data. See the [separate privacy controls](/support-and-community/privacy-and-security/privacy/#provider-retention-analytics-and-storage) before changing settings.
+Review your model and inference source using the [Warp Agent privacy procedure](/agents/inference/model-choice/#reviewing-inference-and-privacy-in-terminal) or [factory ZDR guidance](/factories/zero-data-retention/). **Help improve Warp** controls analytics and content collection, not provider retention or saved run data. See the [separate privacy controls](/support-and-community/privacy-and-security/privacy/#provider-retention-analytics-and-storage) before changing settings.
 
 <span id="may-2026-pricing-changes" />
 

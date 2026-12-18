@@ -67,7 +67,7 @@ IntegrationCommand -> src/content/docs/agents/cli/oz-cli/integration-setup.md
 CommandPaletteFileSearch -> src/content/docs/terminal/command-palette.md
 Ligatures -> src/content/docs/terminal/appearance/text-fonts-cursor.md
 UIZoom -> src/content/docs/terminal/appearance/size-opacity-blurring.md
-UsageBasedPricing -> src/content/docs/support-and-community/plans-and-billing/credits.md
+UsageBasedPricing -> src/content/docs/support-and-community/plans-and-billing/usage-and-billing.mdx
 # The APIKeyAuthentication flag was removed after the public API key auth feature
 # stabilized (GA / flag cleanup). API key auth remains documented at
 # agents/cli/oz-cli/api-keys.mdx via APIKeyManagement / TeamApiKeys, so no separate
@@ -195,6 +195,7 @@ OzIdentityFederation -> src/content/docs/agents/cli/oz-cli/federate.mdx
 
 # Third-party harness support
 AgentHarness -> src/content/docs/factories/harnesses/index.mdx
+AcpHarness -> src/content/docs/factories/harnesses/index.mdx
 
 # Image context for cloud agents
 AmbientAgentsImageUpload -> src/content/docs/agents/local-agents/agent-context/images-as-context.mdx
@@ -342,8 +343,9 @@ oz runner create -> src/content/docs/factories/runners.mdx
 oz runner update -> src/content/docs/factories/runners.mdx
 oz runner delete -> src/content/docs/factories/runners.mdx
 
-# Internal/hidden command — not a user-facing surface, so no public docs.
+# Internal/hidden commands — not user-facing surfaces, so no public docs.
 oz harness-support -> internal
+oz agent run-cloud-standby -> internal
 
 ## API endpoints -> doc pages
 
@@ -494,7 +496,7 @@ GET /factory-setup/default-blueprints/{variant} -> internal
 POST /factory/{uid}/scorers/{scorer_uid}/backfill/preview -> internal
 # Prototype queries are x-internal upstream and absent from the released
 # export at warp-server e5b793f750. No public API instructions.
-GET /metrics-prototype -> internal
+# GET /metrics-prototype was removed in warp-server (replaced by GET /factory-metrics) and pruned 2026-12-18.
 GET /metrics-prototype/automation-options -> internal
 GET /metrics-prototype/{metric} -> internal
 # Personal factory task inbox (router/handlers/public_api/factory_inbox.go).
@@ -757,17 +759,11 @@ GET /factory/{uid}/agents/{agent_uid}/models -> internal
 GET /factory/{uid}/apply -> internal
 GET /factory/{uid}/pr-test -> internal
 POST /factory/{uid}/routers -> internal
-PATCH /factory/{uid}/routers/{slug} -> internal
 GET /factory/{uid}/source/branches -> internal
 # x-internal upstream and absent from the released export on 2026-11-24.
 # Recheck each operation's public publication and GA availability.
 POST /factory/validate -> internal
 POST /factory/{uid}/git-token -> internal
-# Shared factory object endpoints are x-internal upstream, absent from the
-# released export, and gated by a server flag off in production at
-# warp-server c5bcdce8ef on 2026-11-26. Recheck publication and rollout.
-GET /shared-factory-objects/warp -> internal
-GET /shared-factory-objects/warp/definition -> internal
 # External source folder browsing used during factory setup (listSourceFolders,
 # router/handlers/public_api/source_folders.go). Marked x-internal: true upstream
 # and absent from the released OpenAPI spec at warp-server 2063bdef58.
@@ -802,6 +798,28 @@ POST /projects/{project_uid}/members -> internal
 DELETE /projects/{project_uid}/members/{user_uid} -> internal
 PATCH /projects/{project_uid}/preferences -> internal
 GET /projects/{project_uid}/usage -> internal
+# Unreleased public_api routes absent from developers/agent-api-openapi.yaml at
+# warp-server abfca1b36d (2026-12-18). Recheck public publication and GA individually.
+POST /agent/runs/{runId}/benchmark-tasks -> internal
+GET /factory-metrics -> internal
+POST /factory/{uid}/definition-changes/refresh -> internal
+POST /factory/{uid}/definition-changes/refresh/continue -> internal
+POST /factory/{uid}/projects/{project_uid}/join -> internal
+POST /factory/{uid}/pull-request-metadata -> internal
+PATCH /factory/{uid}/routers/*slug -> internal
+POST /factory/{uid}/self-improvement/benchmarks -> internal
+GET /factory/{uid}/shared-factory-components/definition -> internal
+GET /inference-providers/{owner_type}/{owner_uid} -> internal
+POST /inference-providers/{owner_type}/{owner_uid} -> internal
+DELETE /inference-providers/{owner_type}/{owner_uid}/{uid} -> internal
+GET /inference-providers/{owner_type}/{owner_uid}/{uid} -> internal
+PUT /inference-providers/{owner_type}/{owner_uid}/{uid} -> internal
+POST /notifications/{notification_uid}/respond -> internal
+POST /projects/{project_uid}/coordinator-run/stop -> internal
+POST /projects/{project_uid}/join -> internal
+GET /projects/{project_uid}/trace -> internal
+GET /shared-factory-components/warp -> internal
+GET /shared-factory-components/warp/definition -> internal
 
 # Conversation steering and history routes marked `x-internal: true` upstream
 # (agent_conversation_steering.go, conversation_replay_history.go, agent_webhooks.go,
@@ -992,6 +1010,20 @@ terminal/warpify/ssh-legacy
 # Custom Starlight 404 page (template: splash). Starlight renders it through its
 # own prerendered /404 route, so it is intentionally not in the sidebar.
 404
+# Standalone SDK demo page linked from developer-tools.mdx and api-and-sdk/quickstart.mdx.
+factories/api-and-sdk/demo-sentry-monitoring-with-sdk
+# Legacy Launch Configurations page replaced by Tab Configs; linked from tab-configs.mdx.
+terminal/sessions/launch-configurations
+# Terminal section-index landing pages whose child pages are listed directly under
+# collapsed groups in src/sidebar.ts.
+terminal/appearance
+terminal/blocks
+terminal/command-completions
+terminal/entry
+terminal/more-features
+terminal/sessions
+terminal/warpify
+terminal/windows
 # The Jira integration page left draft status and is now listed in src/sidebar.ts,
 # so its allowlist entry was pruned.
 # Per-error pages in the factory API error-code catalog, generated and kept
@@ -1164,9 +1196,10 @@ FactorySkillReferences
 # Third-party computer-use MCP injection is dogfood at warp 4540015ee5.
 # Retain the added-flag delta and recheck GA plus stable inclusion.
 ComputerUseMcp
-# Session agent messages capability is dogfood at warp e3cc805ec.
-# Retain the added-flag delta and recheck GA plus stable inclusion.
+# GA internal client-server capability negotiation flags (supports_session_agent_messages,
+# supports_session_lifecycle_events in app/src/server/server_api/ai.rs); no user-facing surface.
 SessionAgentMessages
+SessionLifecycleEvents
 # Preview process-liveness sampling, not a customer configuration surface
 # (execute/shell_command.rs); retain its status-change delta until GA.
 LrcActivitySignal

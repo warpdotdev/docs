@@ -329,7 +329,7 @@ The priority is fixed and not admin-configurable. A Gemini Enterprise route is o
 
 ### Failover behavior
 
-If a Gemini Enterprise request fails (for example, due to IAM misconfiguration or Vertex AI quota limits), Warp attempts to fall back to the next available host your admin has enabled. If a fallback uses a Direct API model, that request consumes Warp credits. If no fallback is available, Warp displays a clear error message.
+If a Gemini Enterprise request fails (for example, due to IAM misconfiguration or Vertex AI quota limits), Warp attempts to fall back to the next available host your admin has enabled. If a fallback uses a Direct API model, that request consumes Warp-provided inference usage. If no fallback is available, Warp displays a clear error message.
 
 ### Auto model selection
 
@@ -343,7 +343,7 @@ When a request routes through Gemini Enterprise:
 * **Platform** - Local agent runs using Gemini Enterprise incur [platform usage](/support-and-community/plans-and-billing/usage-and-billing/#platform-usage).
 * **Fallbacks** - A request that falls back to a Direct API model consumes Warp-provided inference usage at the normal rate.
 
-Rates and credit pools follow your [Enterprise contract](/support-and-community/plans-and-billing/pricing-faqs/#enterprise-billing).
+Rates and credit pools follow your [Enterprise contract](/support-and-community/plans-and-billing/enterprise-billing/).
 
 ## Security and data handling
 

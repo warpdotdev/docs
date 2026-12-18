@@ -277,23 +277,22 @@ export async function handleRetrieveGet(request, options = {}) {
 				/* ignore parse errors for analytics only */
 			}
 		}
+		const retrieveProps = buildAgentRetrieveProperties({
+			query_length: queryResult.query.length,
+			status: upstreamResponse.status,
+			ok: upstreamResponse.ok,
+			chunk_count: chunkCount,
+			user_agent: request.headers.get('user-agent') || '',
+		});
+		// RudderStack only here. Do NOT call Vercel analytics/server with the
+		// Request — the SDK can attach request URL (including ?q=) and cookies.
 		const analyticsPromise = Promise.resolve(
-			trackDocsEventFromEnv(
-				DOCS_ANALYTICS_EVENTS.AGENT_RETRIEVE,
-				buildAgentRetrieveProperties({
-					query_length: queryResult.query.length,
-					status: upstreamResponse.status,
-					ok: upstreamResponse.ok,
-					chunk_count: chunkCount,
-					user_agent: request.headers.get('user-agent') || '',
-				}),
-				{
-					// Never reuse the Kapa upstream fetchImpl — tests mock that.
-					fetchImpl: options.analyticsFetchImpl ?? globalThis.fetch,
-					writeKey: options.analyticsWriteKey,
-					dataPlaneUrl: options.analyticsDataPlaneUrl,
-				},
-			),
+			trackDocsEventFromEnv(DOCS_ANALYTICS_EVENTS.AGENT_RETRIEVE, retrieveProps, {
+				// Never reuse the Kapa upstream fetchImpl — tests mock that.
+				fetchImpl: options.analyticsFetchImpl ?? globalThis.fetch,
+				writeKey: options.analyticsWriteKey,
+				dataPlaneUrl: options.analyticsDataPlaneUrl,
+			}),
 		).catch(() => false);
 
 		if (typeof options.waitUntil === 'function') {

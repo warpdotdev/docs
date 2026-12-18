@@ -36,6 +36,8 @@ The new worker appears on the factory's **Workers** page. Worker names can't be 
 
 For a GitHub-backed factory, preserve the definition's [existing root](/factories/factory-as-code/#directory-structure): add `workers/<name>/worker.md` for a `workers/` tree or `agents/<name>/agent.md` for an `agents/` tree. Replace `<name>` with the worker's directory name. To edit an existing worker, keep its filename. Use the [worker configuration keys](/factories/factory-as-code/#workersnameworkermd), then apply the change through a pull request.
 
+When you only need custom parameters, a different model, or another harness on top of Warp's maintained worker behavior, set `extends: warp/core/task-worker@^1` (or `warp/core/foreman@^1` or `warp/core/researcher@^1`) in frontmatter instead of writing a prompt from scratch. See [Extending a shared worker](/factories/shared-components/#extending-a-shared-worker), [`custom-blueprint-shared-workers`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/custom-blueprint-shared-workers), and [`multi-harness`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/multi-harness).
+
 ## Add skills
 
 Custom workers can use the factory-wide skills already in the definition. Add [factory skills](/factories/factory-skills/) for procedures that set doesn't cover:

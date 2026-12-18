@@ -440,6 +440,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 								{ slug: 'factories/factory-agents/creating-custom-agents', label: 'Custom workers' },
 							],
 						},
+						{ slug: 'factories/shared-components', label: 'Shared components' },
 						{
 							label: 'Harnesses',
 							collapsed: true,
@@ -471,6 +472,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 						},
 						{ slug: 'factories/permissions', label: 'Permissions' },
 						{ slug: 'factories/mcp', label: 'MCP servers' },
+						{ slug: 'factories/agent-hooks', label: 'Agent hooks' },
 					],
 				},
 				{

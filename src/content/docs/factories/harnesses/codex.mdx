@@ -8,7 +8,7 @@ sidebar:
 ---
 import { VARS } from '@data/vars';
 
-Codex is OpenAI's coding agent. Use it as a factory worker's harness for tasks such as codebase migrations or batch test generation. Select its harness, model, and team-owned auth secret in [Configuring factory workers](/factories/factory-agents/configuration/#configuring-a-third-party-harness).
+Codex is OpenAI's coding agent. Use it as a factory worker's harness for tasks such as codebase migrations or batch test generation. Select its harness, model, and authentication (a team-owned auth secret or a compatible [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#harness-compatibility)) in [Configuring factory workers](/factories/factory-agents/configuration/#configuring-a-third-party-harness).
 
 Codex also runs as a standalone cloud agent without a factory. To run the CLI locally in Warp, follow [Codex CLI in Warp](/agents/cli-agents/codex/); local authentication is separate from the cloud setup below.
 
@@ -17,6 +17,7 @@ Codex also runs as a standalone cloud agent without a factory. To run the CLI lo
 * **Cloud orchestration** - Launch Codex from any {VARS.WARP_AUTOMATION_PLATFORM} trigger: the Warp app, the {VARS.WEB_APP}, the {VARS.WARP_AGENT_CLI}, the REST API, [schedules](/platform/triggers/scheduled-agents/), [Slack](/platform/integrations/slack/) mentions, [Linear](/platform/integrations/linear/) issues, or [GitHub Actions](/platform/integrations/github-actions/).
 * **Codex model picker** - Choose an available model and reasoning level for the task.
 * **Parent and child roles** - A Warp Agent parent can dispatch Codex children in [ad hoc orchestration](/platform/orchestration/). A factory foreman using Codex can dispatch named factory agents; those agents keep their configured harnesses and resources.
+* **ACP transport** - Runs over the Agent Client Protocol (ACP) by default on Linux and macOS runners for native streaming and follow-up attachments, falling back to a terminal (PTY) on Windows runners or sandboxes without an ACP adapter. See [Harness transport (ACP)](/factories/harnesses/#harness-transport-acp).
 
 ## Available models
 
@@ -29,6 +30,8 @@ For cloud authentication with a managed secret, Codex accepts an OpenAI API key:
 * **OpenAI API key** - Authenticates the cloud harness for OpenAI API usage. A local Codex subscription sign-in is not this managed-secret credential.
 
 OpenAI bills the API account for inference with this credential. Warp charges for [hosted compute](/support-and-community/plans-and-billing/usage-and-billing/#compute-usage) and [platform usage](/support-and-community/plans-and-billing/usage-and-billing/#platform-usage) according to your plan or contract. See [harness billing](/factories/harnesses/#billing) for cost-reporting limitations.
+
+You can also route Codex ACP cloud and factory runs through a [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#harness-compatibility) that uses the OpenAI Responses schema (native PTY gateways aren't supported). When you select an endpoint model, Warp uses the endpoint's stored API key instead of a separate OpenAI API key secret.
 
 Factory agents select team-scoped secrets. Standalone ad hoc runs can use personal or team-scoped secrets. See [Connecting Codex credentials](/factories/harnesses/authentication/#connecting-codex-credentials).
 
@@ -49,4 +52,6 @@ For a factory worker, follow [Configuring factory workers](/factories/factory-ag
 * [Multi-agent orchestration](/platform/orchestration/) - Coordinate a Warp Agent parent with Codex children across local and cloud runs
 * [Managing cloud agents](/platform/managing-cloud-agents/) - Inspect Codex cloud runs in the Agent Management Panel and the Runs page
 * [Claude Code harness](/factories/harnesses/claude-code/)
+* [Configuring the Pi harness](/factories/harnesses/pi/)
+* [Team-managed LLM API keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/) - Route Codex ACP runs through an OpenAI Responses custom endpoint
 * [Codex CLI in Warp](/agents/cli-agents/codex/) - Codex in your local Warp terminal

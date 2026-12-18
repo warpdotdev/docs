@@ -8,7 +8,7 @@ sidebar:
 ---
 import { VARS } from '@data/vars';
 
-Claude Code is Anthropic's coding agent. Use it as a factory worker's harness to work on tasks such as code review, bug investigation, or feature implementation. Select its harness, model, and team-owned auth secret in [Configuring factory workers](/factories/factory-agents/configuration/#configuring-a-third-party-harness).
+Claude Code is Anthropic's coding agent. Use it as a factory worker's harness to work on tasks such as code review, bug investigation, or feature implementation. Select its harness, model, and authentication (a team-owned auth secret or a compatible [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#harness-compatibility)) in [Configuring factory workers](/factories/factory-agents/configuration/#configuring-a-third-party-harness).
 
 Claude Code also runs as a standalone cloud agent without a factory. To run the CLI locally in Warp, follow [Claude Code in Warp](/agents/cli-agents/claude-code/); local authentication is separate from the cloud setup below.
 
@@ -17,6 +17,7 @@ Claude Code also runs as a standalone cloud agent without a factory. To run the 
 * **Cloud orchestration** - Launch Claude Code from any {VARS.WARP_AUTOMATION_PLATFORM} trigger: the Warp app, the {VARS.WEB_APP}, the {VARS.WARP_AGENT_CLI}, the REST API, [schedules](/platform/triggers/scheduled-agents/), [Slack](/platform/integrations/slack/) mentions, [Linear](/platform/integrations/linear/) issues, or [GitHub Actions](/platform/integrations/github-actions/).
 * **Claude model picker** - Choose from the Claude Code models available in the model picker.
 * **Parent and child roles** - A Warp Agent parent can dispatch Claude Code children in [ad hoc orchestration](/platform/orchestration/). A factory foreman using Claude Code can dispatch named factory agents; those agents keep their configured harnesses and resources.
+* **ACP transport** - Runs over the Agent Client Protocol (ACP) by default on Linux and macOS runners for native streaming and follow-up attachments, falling back to a terminal (PTY) on Windows runners or sandboxes without an ACP adapter. See [Harness transport (ACP)](/factories/harnesses/#harness-transport-acp).
 
 ## Background command execution
 
@@ -38,6 +39,8 @@ For cloud authentication with a managed secret, Claude Code accepts these creden
 
 Direct API credentials use Anthropic; Bedrock credentials route inference through Amazon Bedrock. Your inference provider bills the corresponding account. Warp charges for [hosted compute](/support-and-community/plans-and-billing/usage-and-billing/#compute-usage) and [platform usage](/support-and-community/plans-and-billing/usage-and-billing/#platform-usage) according to your plan or contract. See [harness billing](/factories/harnesses/#billing) for cost-reporting limitations.
 
+You can also route Claude Code cloud and factory runs through a [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#harness-compatibility) that uses the Anthropic Messages schema. When you select an endpoint model, Warp uses the endpoint's stored API key and doesn't require a separate harness auth secret.
+
 Factory agents select team-scoped secrets. Standalone ad hoc runs can use personal or team-scoped secrets. For setup steps and credential scope, see [Connecting Claude Code credentials](/factories/harnesses/authentication/#connecting-claude-code-credentials).
 
 ## Starting a Claude Code run
@@ -57,4 +60,6 @@ For a factory worker, follow [Configuring factory workers](/factories/factory-ag
 * [Multi-agent orchestration](/platform/orchestration/) - Coordinate a Warp Agent parent with Claude Code children across local and cloud runs
 * [Managing cloud agents](/platform/managing-cloud-agents/) - Inspect Claude Code cloud runs in the Agent Management Panel and the Runs page
 * [Codex harness](/factories/harnesses/codex/)
+* [Configuring the Pi harness](/factories/harnesses/pi/)
+* [Team-managed LLM API keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/) - Route Claude Code through an Anthropic Messages custom endpoint
 * [Claude Code in Warp](/agents/cli-agents/claude-code/) - Claude Code in your local Warp terminal
