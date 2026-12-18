@@ -51,6 +51,7 @@ for (const variant of hubVariants) {
 		assert.equal(document.querySelector('.hero-eyebrow'), null, 'No redundant documentation eyebrow');
 		assert.equal(document.querySelector('meta[name="description"]').content, 'Choose documentation for Warp Factories, Warp Terminal, or the Warp Agent. Review-only landing-page prototype.', 'Keep the metadata description');
 		assert.equal(document.querySelectorAll('[data-primary-entry]').length, 3);
+		assert.deepEqual([...document.querySelectorAll('[data-primary-entry] > span:first-child')].map((label) => label.textContent), ['Explore Warp Factories', 'Explore Warp Terminal', 'Explore the Warp Agent'], 'Use consistent primary-entry verbs in both treatments');
 		assert.equal(document.querySelectorAll('.product-visual [role="img"][aria-label]').length, 3);
 		assert.equal(document.querySelectorAll('.product-visual figcaption').length, 3);
 		assert.equal(document.querySelector('#copy-dropdown-wrapper'), null, 'Hub has no inherited article copy menu');

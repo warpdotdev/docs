@@ -55,7 +55,7 @@ export const productDirectoryProducts = [
 		...hubProducts[1],
 		summary: 'A modern terminal for working alongside coding agents, with built-in command input and code review.',
 		href: '/quickstart/',
-		entryLabel: `Get started with ${VARS.WARP_TERMINAL}`,
+		entryLabel: `Explore ${VARS.WARP_TERMINAL}`,
 		links: [
 			{ label: `Install ${VARS.WARP_TERMINAL}`, href: '/getting-started/quickstart/installation-and-setup/', group: 'Getting started' },
 			{ label: 'Edit commands', href: '/terminal/editor/', group: 'Terminal features' },
