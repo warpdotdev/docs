@@ -1,13 +1,13 @@
 ---
 title: Cloud providers
 description: >-
-  Configure AWS and GCP federation for standalone cloud agents using short-lived OIDC credentials.
+  Configure AWS and GCP federation for cloud agents using short-lived OIDC credentials.
 sidebar:
   label: "AWS, GCP, and other cloud providers"
 ---
 import { VARS } from '@data/vars';
 
-Standalone cloud agents access AWS, GCP, and other cloud providers using short-lived OpenID Connect (OIDC) credentials instead of long-lived keys. Configure an environment in the {VARS.WEB_APP}.
+Cloud agents access AWS, GCP, and other cloud providers using short-lived OpenID Connect (OIDC) credentials instead of long-lived keys. Configure an environment in the {VARS.WEB_APP}.
 
 ---
 
@@ -120,14 +120,14 @@ To allow multiple specific principals, use a list of subjects:
 
 ### Step 3: Enable AWS federation in your cloud agent environment
 
-For standalone runs, configure the cloud agent environment to use your new AWS role.
+Configure the cloud agent environment to use your new AWS role.
 
 1. Open the <a href={VARS.WEB_APP_URL}>{VARS.WEB_APP}</a>.
 2. Create or edit an environment. See [Environments](/platform/oz-web-app/#environments) for instructions.
 3. Expand the **AWS** section and enter the AWS role ARN from Step 2.
 4. Save the environment.
 
-Standalone environment AWS federation is configured in the {VARS.WEB_APP}, not the CLI.
+Configure AWS federation in the {VARS.WEB_APP}, not the CLI.
 
 Agents running in this environment will now automatically assume the configured role when using
 the `aws` CLI or a compatible SDK.
@@ -200,14 +200,14 @@ for the full syntax supported.
 
 ### Step 3: Enable Workload Identity Federation in your cloud agent environment
 
-For standalone runs, configure the cloud agent environment to use your Workload Identity Federation provider.
+Configure the cloud agent environment to use your Workload Identity Federation provider.
 
 1. Open the <a href={VARS.WEB_APP_URL}>{VARS.WEB_APP}</a>.
 2. Create or edit an environment. See [Environments](/platform/oz-web-app/#environments) for instructions.
 3. Expand the **GCP** section and enter the project number, pool ID, and provider ID from Step 1.
 4. Save the environment.
 
-Standalone environment Workload Identity Federation is configured in the {VARS.WEB_APP}, not the CLI.
+Configure Workload Identity Federation in the {VARS.WEB_APP}, not the CLI.
 
 Agents running in this environment will now automatically configure
 [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials)
@@ -378,4 +378,4 @@ The following OIDC token references an agent running as a specific Warp user:
 
 ## Related pages
 
-* [Configuring cloud agent environments](https://docs.warp.dev/factories/environments/configuring-environments/) - Manage standalone environments
+* [Configuring cloud agent environments](/factories/environments/configuring-environments/)

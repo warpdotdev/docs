@@ -39,8 +39,10 @@ Review Linear's OAuth consent screen before approving workspace access to inspec
 
 You connect Linear either while creating a factory, at the **Connect your issue trackers** step, or afterward from the factory's **Settings**. Either way you do the same two things:
 
-1. [Authorize Warp for your Linear workspace](#install-linear-for-your-workspace) if it isn't already connected.
-2. In the factory's **Settings** > **Integrations**, connect **Linear**, select the Linear teams this factory handles, then click **Enable**. During factory creation, select those teams before finishing setup.
+1. **[Authorize Warp for your Linear workspace](#install-linear-for-your-workspace).** This is Linear's own OAuth flow, and it's only needed once per workspace.
+2. **Choose which Linear teams trigger this factory.**
+
+In the factory's **Settings** > **Integrations**, connect **Linear**, select the teams, then click **Enable**. During factory creation, select those teams before finishing setup.
 
 Warp then adds a default automation that routes new [agent sessions](#route-agent-sessions) from those teams to your factory. Issue and comment activity doesn't start work until you [add triggers](#configure-linear-triggers) for it.
 
@@ -48,7 +50,7 @@ Warp then adds a default automation that routes new [agent sessions](#route-agen
 
 If Warp can't identify the session creator, Linear shows an authentication prompt instead of starting work. Complete that prompt with your own Warp account, then retry the request.
 
-When someone mentions, assigns, or delegates the Warp app on an issue, Linear starts an agent session. The default automation created when you connected Linear routes new sessions from your selected teams to the factory, so assigning an issue or tagging the factory in a comment is enough to start work. If a session doesn't match any automation, the [standalone Linear integration](https://docs.warp.dev/platform/integrations/linear/) handles it with its default behavior.
+When someone mentions, assigns, or delegates the Warp app on an issue, Linear starts an agent session. The default automation created when you connected Linear routes new sessions from your selected teams to the factory, so assigning an issue or tagging the factory in a comment is enough to start work. If a session doesn't match any automation, the [Linear integration](/platform/integrations/linear/) handles it with its default behavior.
 
 Test routing on an issue in a selected team: mention Warp with "Summarize this issue without changing it." Confirm the run appears under the factory's matching automation and the summary returns in the Linear session.
 
@@ -145,7 +147,7 @@ Removing the shared connection affects every factory using it, not only the fact
 2. Click **Remove Linear**, review the scope in the confirmation, then click **Delete**.
 3. Confirm Warp reports that the Linear integration was removed and the connection no longer shows "Connected".
 
-This removes Warp's workspace connection. It doesn't uninstall the app in Linear or disconnect personal accounts. To revoke the provider grant too, a Linear admin removes Warp's access in Linear; see the [shared Linear uninstallation instructions](https://docs.warp.dev/platform/integrations/linear/#uninstallation-instructions). No factory can route new work through a removed connection. Reconnecting requires authorization and a routing test; don't assume removal resets factory definitions.
+This removes Warp's workspace connection. It doesn't uninstall the app in Linear or disconnect personal accounts. To revoke the provider grant too, a Linear admin removes Warp's access in Linear; see the [shared Linear uninstallation instructions](/platform/integrations/linear/#uninstallation-instructions). No factory can route new work through a removed connection. Reconnecting requires authorization and a routing test; don't assume removal resets factory definitions.
 
 ## Troubleshooting
 
@@ -160,4 +162,4 @@ This removes Warp's workspace connection. It doesn't uninstall the app in Linear
 
 * [Permissions for factory integrations](/factories/integrations/permissions/) - Compare grants and review status across providers
 * [Connect your factory](/factories/connect-your-factory/) - Add other sources of factory work
-* [Standalone Linear integration](https://docs.warp.dev/platform/integrations/linear/) - Configure Linear-triggered runs outside a factory
+* [Linear integration](/platform/integrations/linear/) - Configure Linear-triggered cloud agent runs
