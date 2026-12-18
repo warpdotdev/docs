@@ -1,22 +1,22 @@
 ---
 title: Using shared factory components
 description: >-
-  Reuse Warp-hosted or Enterprise customer-hosted blueprints, workers, and
-  settings across factories with structured overrides and updates.
+  Reuse Warp-hosted blueprints and workers or host your own shared factory
+  components in a Git repository on Enterprise.
 sidebar:
   label: "Overview & Warp-hosted"
 ---
 
-Shared factory components let you reuse factory configuration across multiple factories instead of copying files by hand. Warp supports two hosting models:
+Shared factory components let you reuse factory configuration across multiple factories instead of copying files by hand. Shared components can be hosted by Warp or in your own Git repositories:
 
 * **Warp-hosted components** - Blueprints and workers maintained by Warp in [`warpdotdev/factory-components`](https://github.com/warpdotdev/factory-components), available on Start, Scale, and Enterprise plans.
-* **Customer-hosted components** - Reusable blueprints, workers, settings, runners, automations, scorers, routers, and skills hosted in your own GitHub, GitLab, or Azure DevOps repositories, available on the **Enterprise** plan. See [Using customer-hosted shared factory components](/factories/shared-components/customer-hosted/).
+* **Your own shared components** - Reusable blueprints, workers, settings, runners, automations, scorers, routers, and skills hosted in your own GitHub, GitLab, or Azure DevOps repositories, available on the **Enterprise** plan. See [Hosting your own shared factory components](/factories/shared-components/hosting-your-own/).
 
-## Warp-hosted vs. customer-hosted components
+## Warp-hosted vs. hosting your own
 
-Choose Warp-hosted components to start from Warp's maintained workflows, or customer-hosted components to share your organization's own standards across factories.
+Choose Warp-hosted components to start from Warp's maintained workflows, or host your own shared components to standardize your organization's configuration across factories.
 
-| Dimension | Warp-hosted | Customer-hosted |
+| Dimension | Warp-hosted | Hosting your own |
 | --- | --- | --- |
 | **Hosting location** | [`warpdotdev/factory-components`](https://github.com/warpdotdev/factory-components) | Your GitHub, GitLab, or Azure DevOps repository |
 | **Plan availability** | Start, Scale, and Enterprise | Enterprise only |
@@ -158,7 +158,7 @@ Eject a Warp-hosted shared component to edit its stages, transitions, or worker 
 * **Worker** - On the **Workers** page, open the worker with the **Warp default** badge, click **Eject**, and confirm. Only that worker stops receiving updates.
 
 :::note
-Ejecting applies to Warp-hosted components in Warp-managed factory definitions only. It is not supported for externally managed GitHub, GitLab, or Azure DevOps factories or for customer-hosted shared components.
+Ejecting applies to Warp-hosted components in Warp-managed factory definitions only. It is not supported for externally managed GitHub, GitLab, or Azure DevOps factories or for shared components hosted in your own repositories.
 :::
 
 ### Browsing and validating with Factory MCP
@@ -178,7 +178,7 @@ Copyable definitions in [`warpdotdev/warp-factory-examples`](https://github.com/
 
 ## Related pages
 
-* [Using customer-hosted shared factory components](/factories/shared-components/customer-hosted/) - Host and import reusable factory components from your own Git repositories
+* [Hosting your own shared factory components](/factories/shared-components/hosting-your-own/) - Publish and import reusable factory components from your own Git repositories
 * [Factory Blueprints](/factories/blueprints/) - Understand blueprint stages, transitions, and gates
 * [Factory Workers](/factories/factory-agents/) - Learn how workers run stages and retain context
 * [Factory definition as code](/factories/factory-as-code/) - Look up the `blueprint` and worker frontmatter schema

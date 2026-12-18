@@ -445,7 +445,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							collapsed: true,
 							items: [
 								{ slug: 'factories/shared-components', label: 'Overview & Warp-hosted' },
-								{ slug: 'factories/shared-components/customer-hosted', label: 'Customer-hosted components' },
+								{ slug: 'factories/shared-components/hosting-your-own', label: 'Hosting your own' },
 							],
 						},
 						{

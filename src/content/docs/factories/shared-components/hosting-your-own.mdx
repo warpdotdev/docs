@@ -1,17 +1,17 @@
 ---
-title: Using customer-hosted shared factory components
+title: Hosting your own shared factory components
 description: >-
   Host reusable blueprints, workers, settings, runners, automations, scorers,
   routers, and skills in your own Git repository and import them across
   factories.
 sidebar:
-  label: "Customer-hosted components"
+  label: "Hosting your own"
 ---
 
-Customer-hosted shared factory components let Enterprise teams publish reusable factory configuration in their own GitHub, GitLab, or Azure DevOps repositories and import it into multiple factories. Update a component once in its shared-source repository and roll changes out automatically to factories tracking that branch, or pin a tag or commit SHA for manual control.
+Enterprise teams can host their own shared factory components in GitHub, GitLab, or Azure DevOps repositories and import them into multiple factories. Update a component once in its shared-source repository and roll changes out automatically to factories tracking that branch, or pin a tag or commit SHA for manual control.
 
 :::note
-Customer-hosted shared factory components require an **Enterprise** plan for Warp Factories. To extend Warp's maintained blueprints and workers on Start, Scale, or Enterprise, see [Using shared factory components](/factories/shared-components/).
+Hosting your own shared factory components requires an **Enterprise** plan for Warp Factories. To extend Warp's maintained blueprints and workers on Start, Scale, or Enterprise, see [Using shared factory components](/factories/shared-components/).
 :::
 
 ## Prerequisites
@@ -165,14 +165,14 @@ Ejecting in the factory dashboard applies only to Warp-hosted components. Add a 
 
 ## Inspecting applied components with Factory MCP
 
-When working with a coding agent, use [Factory MCP](/factories/factory-mcp/) to inspect the customer-hosted components applied to a factory's production configuration:
+When working with a coding agent, use [Factory MCP](/factories/factory-mcp/) to inspect the shared components from your own repositories applied to a factory's production configuration:
 
 1. Call `list_applied_shared_factory_components` with `factory_uid` to list each applied object's `kind`, `name`, and `shared_component_sources` (including provenance and `definition_id`). If `next_offset` is returned, pass it as `offset` to fetch the next page.
 2. Call `get_shared_factory_component_definition` with `factory_uid` and a returned `definition_id` to read the shared component's base definition. The returned definition excludes local factory overrides.
 
 ## Related pages
 
-* [Using shared factory components](/factories/shared-components/) - Compare Warp-hosted and customer-hosted components, and extend Warp's maintained workflows
+* [Using shared factory components](/factories/shared-components/) - Compare Warp-hosted components with hosting your own, and extend Warp's maintained workflows
 * [Factory definition as code](/factories/factory-as-code/) - Look up the `imports/<alias>.yaml` schema, cross-source references, and `<slot>`/`<choice>` parameters
 * [Factory MCP](/factories/factory-mcp/) - Inspect applied shared components and validate definition files from a coding agent
 * [Factory dashboard](/factories/factory-dashboard/) - Check inherited settings status and reset local overrides on Warp-managed definitions
