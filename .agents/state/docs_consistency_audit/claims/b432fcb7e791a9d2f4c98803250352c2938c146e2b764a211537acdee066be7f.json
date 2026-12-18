@@ -1,6 +1,301 @@
 {
-  "claims": [],
-  "page_sha256": "0d06e17409701009c08f262718b2f4d62788876cdbc52fa2c0752d420e43c462",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:35270ad96953ee49e697d35696f0e229eb4497d0c833fbfe0a7f33427ea05a98",
+      "claim_id": "sha256:c37551747a48eb44f31b06a8787257711943162e5e4cf255135f20c4e4108d60",
+      "entity": "slack-automation-conversation-picker",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "joined-conversations-only",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The **Conversations** picker only shows conversations the factory's app has joined. If a channel is missing, invite the app to it; for direct messages, send the app a DM first. Then refresh the automation editor.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/slack.mdx",
+        "content_sha256": "2fe3d2f7584a09253906083787455d6efb106fa39ace6d2e3b391d340f4a7e24",
+        "heading": "Configure factory automations for Slack",
+        "heading_anchor": "configure-factory-automations-for-slack",
+        "line_end": 108,
+        "line_start": 108,
+        "path": "src/content/docs/factories/integrations/slack.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/slack/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e449ca90b2f4f1ce32071d88077acff2af18abb376ab18f8fdf0784d1c388ec0",
+      "claim_id": "sha256:eaca0bc16637a0d63927eaf7aabe021f77fbe0b73248d0e640efa25a3581ed3c",
+      "entity": "slack-overlapping-mention-channel-triggers",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-start-two-runs",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A single Slack message can match more than one automation. For example, if one automation triggers on **App mentioned** and another triggers on **Message posted in channel** in the same channel, a channel message that mentions the app starts two separate runs, one for each automation. To avoid duplicate runs, don't point both triggers at the same channel.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/slack.mdx",
+        "content_sha256": "2fe3d2f7584a09253906083787455d6efb106fa39ace6d2e3b391d340f4a7e24",
+        "heading": "Configure factory automations for Slack",
+        "heading_anchor": "configure-factory-automations-for-slack",
+        "line_end": 110,
+        "line_start": 110,
+        "path": "src/content/docs/factories/integrations/slack.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/slack/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:68ba32c9be8cda2421d5002175926e0c65e77f5eddb87de1f71b2c43106652e1",
+      "claim_id": "sha256:e5e4373ef92634fbb15a1f4e0d2ed8746d4f9b1a8535bda32b1b0cd46ec36c52",
+      "entity": "factory-slack-tools",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "require-slack-origin-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When Slack is connected to a factory, Warp automatically gives its agents Slack tools during factory runs. The tools let an agent read channels and threads that the app can access, reply in a thread, and post a new top-level message to a channel. The run doesn't need to start from Slack.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/slack.mdx",
+        "content_sha256": "2fe3d2f7584a09253906083787455d6efb106fa39ace6d2e3b391d340f4a7e24",
+        "heading": "Use integration-provided tools",
+        "heading_anchor": "use-integration-provided-tools",
+        "line_end": 114,
+        "line_start": 114,
+        "path": "src/content/docs/factories/integrations/slack.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/slack/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:03f264f786f9b3e1b81a15625c91d3adadc826569abcb0b83abb9661c8209bd1",
+      "claim_id": "sha256:0d5cc5a1d7cfa13c1e6d6c21a88005d6f07405845c4c41361c1e4e033570a5c5",
+      "entity": "factory-integration-provided-tools",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "separate-from-user-configured-mcp",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp also automatically makes tools from a connected Linear or Jira issue tracker available to the factory's agents. These are Warp-managed, integration-provided capabilities, separate from the [MCP servers you configure for cloud agents](/factories/mcp/). They may not appear alongside user-configured MCP servers in the factory's MCP list.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/slack.mdx",
+        "content_sha256": "2fe3d2f7584a09253906083787455d6efb106fa39ace6d2e3b391d340f4a7e24",
+        "heading": "Use integration-provided tools",
+        "heading_anchor": "use-integration-provided-tools",
+        "line_end": 116,
+        "line_start": 116,
+        "path": "src/content/docs/factories/integrations/slack.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/slack/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b881a0e795aa6d144dc30e647b5c28cdea6eb6f715b9874e9df533e9d4930f69",
+      "claim_id": "sha256:4c6758fb62115988dc20d0ba10730bdab07cb41dee4c4c569e2ccab9465dbafb",
+      "entity": "factory-slack-output",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "separate-slack-mcp-install-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You don't need to install a separate Slack MCP server to post factory output to Slack. The connected Slack app's authorization still controls which channels the tools can access, so invite the app to the destination channel first.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/slack.mdx",
+        "content_sha256": "2fe3d2f7584a09253906083787455d6efb106fa39ace6d2e3b391d340f4a7e24",
+        "heading": "Use integration-provided tools",
+        "heading_anchor": "use-integration-provided-tools",
+        "line_end": 118,
+        "line_start": 118,
+        "path": "src/content/docs/factories/integrations/slack.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/slack/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d2893b9b625472a3805b40b029eae4f4bcf7db76fcc25b0b1616724b84f7f3e8",
+      "claim_id": "sha256:341aa3f44870909ae1eaf24bbfb96a10a06e82b49637a7b17f7221f4b7adc3ae",
+      "entity": "slack-thread-followup",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "existing-work-item-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A plain reply in a thread continues work only if that thread already has a factory work item; to start new work in a channel, mention the app instead. Slack activity that matches an automation starts work the same way, without a mention, using the event details and the automation's assigned agent.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/slack.mdx",
+        "content_sha256": "2fe3d2f7584a09253906083787455d6efb106fa39ace6d2e3b391d340f4a7e24",
+        "heading": "Start and continue work from Slack",
+        "heading_anchor": "start-and-continue-work-from-slack",
+        "line_end": 148,
+        "line_start": 148,
+        "path": "src/content/docs/factories/integrations/slack.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/slack/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4a54c6c9373e46aa0010dffc6c8867d92e8e70d2c1d11d0de566d510cdebb34e",
+      "claim_id": "sha256:3b4c5d67ab9ef3641f184b47b993ef6b17781feef7a13667299a30116347d1f0",
+      "entity": "slack-mentions-and-filters",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "message-level-access-boundary",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The factory uses message content and supported attachments for its work, and your Slack profile email to map you to your Warp account. Its [bot scopes](#factory-app-bot-scopes) also authorize reading history in conversations the app has joined, including through [integration-provided tools](#use-integration-provided-tools); mentions and automation filters aren't a message-level access boundary. Data is handled per the [Warp Privacy Policy](https://www.warp.dev/privacy).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/slack.mdx",
+        "content_sha256": "2fe3d2f7584a09253906083787455d6efb106fa39ace6d2e3b391d340f4a7e24",
+        "heading": "Privacy",
+        "heading_anchor": "privacy",
+        "line_end": 185,
+        "line_start": 185,
+        "path": "src/content/docs/factories/integrations/slack.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/slack/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "2fe3d2f7584a09253906083787455d6efb106fa39ace6d2e3b391d340f4a7e24",
   "path": "src/content/docs/factories/integrations/slack.mdx",
   "schema_version": 1
 }

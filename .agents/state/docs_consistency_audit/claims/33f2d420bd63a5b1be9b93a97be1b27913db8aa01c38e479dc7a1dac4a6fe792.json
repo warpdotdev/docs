@@ -1,6 +1,303 @@
 {
-  "claims": [],
-  "page_sha256": "fa15ebf014afb9378f01d1c417f5c9286c5a5ece56022791ae0ce90358b69189",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:c218f59e43ec274ba31a53b159f074e758ba50599fd6b1988a39a0ac9142318b",
+      "claim_id": "sha256:c7503bf397f2c712c825d070023dd87921426f687b60f61c227c6f6fb352a1c3",
+      "entity": "shared-component-ejection",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "receives-warp-updates",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-managed-definition"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If you need a separate scope stage or custom stage outputs, define your stages directly in `factory.yaml`. If Warp manages your factory definition, first [eject the shared blueprint](/factories/shared-components/#ejecting-to-local-files) so you can edit its stages. The ejected blueprint no longer receives automatic updates from Warp.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/monorepo-factory.mdx",
+        "content_sha256": "ff767cbd676f3fd943b3dba0ab51da464b4b4a1b51d018010c9c01ac3dd2d30c",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/guides/monorepo-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/monorepo-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:16563de883d7b1b3827e37faf251c58bca0f31deeb2c2b1bd14051ee4b6c0a1a",
+      "claim_id": "sha256:335d9047d353ab5b0beae0cdaf9c107b63df4161f291e418e21d848b3c72db7e",
+      "entity": "shared-blueprint",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "extends-and-inline-stages-compatible",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If your definition is stored in GitHub, replace `blueprint.extends` with your own stage definitions. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block. To retain the shared workflow within a larger custom workflow, [embed it inside an outer stage](/factories/shared-components/#extending-a-shared-blueprint) instead.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/monorepo-factory.mdx",
+        "content_sha256": "ff767cbd676f3fd943b3dba0ab51da464b4b4a1b51d018010c9c01ac3dd2d30c",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/guides/monorepo-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/monorepo-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9186ded93a48cac7a37875826586922500c735dd33b334e8f9113926a63c5c3a",
+      "claim_id": "sha256:df8c3b99e5211c742a1f8eda0eeb150936a970f3d9cbb3b510004ae29d11fdfd",
+      "entity": "monorepo-scope-instructions",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "restrict-repository-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The factory checks out the whole repository. Its intake label names the product, and a shared skill defines its directory, shared packages, and owners. These instructions scope the work; they do not restrict repository access. See [factory boundaries](/factories/guides/structuring-your-factory/) for when to use one factory for the whole repository.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/monorepo-factory.mdx",
+        "content_sha256": "ff767cbd676f3fd943b3dba0ab51da464b4b4a1b51d018010c9c01ac3dd2d30c",
+        "heading": "How a monorepo factory works",
+        "heading_anchor": "how-a-monorepo-factory-works",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/factories/guides/monorepo-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/monorepo-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cd2cb88da749d847807e2bf00ab01d94c3a1e17b00bca14df7eac5d799d36f6c",
+      "claim_id": "sha256:778b7a1b1467c05b2f5ea86dbedefd90bb4a0d4d3e7286f04aca9e8723f4d509",
+      "entity": "multiple-product-intake-labels",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-start-two-factories",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Apply only one product label to each issue. Applying labels for two products can start work in two factories.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/monorepo-factory.mdx",
+        "content_sha256": "ff767cbd676f3fd943b3dba0ab51da464b4b4a1b51d018010c9c01ac3dd2d30c",
+        "heading": "Scope the factory to a product",
+        "heading_anchor": "scope-the-factory-to-a-product",
+        "line_end": 50,
+        "line_start": 50,
+        "path": "src/content/docs/factories/guides/monorepo-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/monorepo-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a91f11c62da6d962014d800ee01158a192adc8a01420ed54476bbcee5d15f479",
+      "claim_id": "sha256:8aaaa01fee7600d46ec9f024e903d7afa60b81b578acbe800504f67e6f6e33af",
+      "entity": "github-product-label-intake",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "validates-issue-content-before-starting-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A matching label starts a run even when the request is outside the product's scope. The automation checks the label, not the issue's contents. The blueprint's scope check determines whether implementation proceeds.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/monorepo-factory.mdx",
+        "content_sha256": "ff767cbd676f3fd943b3dba0ab51da464b4b4a1b51d018010c9c01ac3dd2d30c",
+        "heading": "Scope the factory to a product",
+        "heading_anchor": "scope-the-factory-to-a-product",
+        "line_end": 87,
+        "line_start": 87,
+        "path": "src/content/docs/factories/guides/monorepo-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/monorepo-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:13e8a1dc34ff7b924970aa525c8ee774e4bb73ab0d3a2c23f55cfaa3f2e1c17e",
+      "claim_id": "sha256:32ee4d21abc2606498885c338a5923dff533ac38522b6bd31d39d7ee71ef24c6",
+      "entity": "runner-setup-command",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "nonzero-exit-fails-setup",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "2. Preserve the `|| echo \"Warning: ...\" >&2` ending on each setup command. A nonzero exit status stops setup before the worker starts. In the shared skill, require the implementer to retry failed installs before testing and report a blocker if installation still fails.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/monorepo-factory.mdx",
+        "content_sha256": "ff767cbd676f3fd943b3dba0ab51da464b4b4a1b51d018010c9c01ac3dd2d30c",
+        "heading": "Scope the initial install",
+        "heading_anchor": "scope-the-initial-install",
+        "line_end": 111,
+        "line_start": 111,
+        "path": "src/content/docs/factories/guides/monorepo-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/monorepo-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:088d65a057c4181b42eb035df676f5d2c57c05b3b18dbc4dfcef3c061b77df13",
+      "claim_id": "sha256:0b260fea7d550a979cbd118ed37678bbbf5fb919a07c9e28c7b6d7de8337a5cd",
+      "entity": "github-draft-pr",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-requests-codeowner-review",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   * Explicitly request review from the owning team or fallback team. GitHub does not automatically request code-owner reviews on draft pull requests.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/monorepo-factory.mdx",
+        "content_sha256": "ff767cbd676f3fd943b3dba0ab51da464b4b4a1b51d018010c9c01ac3dd2d30c",
+        "heading": "Check shared dependencies and involve their owners",
+        "heading_anchor": "check-shared-dependencies-and-involve-their-owners",
+        "line_end": 141,
+        "line_start": 141,
+        "path": "src/content/docs/factories/guides/monorepo-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/monorepo-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "ff767cbd676f3fd943b3dba0ab51da464b4b4a1b51d018010c9c01ac3dd2d30c",
   "path": "src/content/docs/factories/guides/monorepo-factory.mdx",
   "schema_version": 1
 }

@@ -1,6 +1,53 @@
 {
-  "claims": [],
-  "page_sha256": "de0984d3363c5a59ad016522ac75d0672388c8d2d7f375d3dffe02d0e5581d81",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:ba9dc16d20efa5544edcb5d6efdb625e8e336c72e53fad1b0c1aba8bbe2888f2",
+      "claim_id": "sha256:b1f17dbbd157599086e11b13cba9c74220f1b523cdd8cd2cde12ece3363300fd",
+      "entity": "new-factory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-blueprint",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "6. Review the default [`warp/core@^1` workflow](/factories/shared-components/) in [Factory Blueprints](/factories/blueprints/). Configure models and tools in [worker settings](/factories/factory-agents/configuration/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/quickstart.mdx",
+        "content_sha256": "c2b8ffe764143300b6e9448b3f6828a985cdadf50a40dfbc03f0dd7f8d7d50db",
+        "heading": "Set up your factory",
+        "heading_anchor": "set-up-your-factory",
+        "line_end": 60,
+        "line_start": 60,
+        "path": "src/content/docs/factories/quickstart.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/quickstart/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp/core@^1"
+        ],
+        "raw": [
+          "warp/core@^1"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "c2b8ffe764143300b6e9448b3f6828a985cdadf50a40dfbc03f0dd7f8d7d50db",
   "path": "src/content/docs/factories/quickstart.mdx",
   "schema_version": 1
 }

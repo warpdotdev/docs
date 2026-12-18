@@ -1,5 +1,132 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:7fa6e96f2effa2a534d2dd0cbb364a9f71e7315fc0577001e16867caa3b2ebc6",
+      "claim_id": "sha256:86954dbe775d04a62edac652de94757398832cadf93d6723281d5b4debd8af6b",
+      "entity": "integration-permission-inventory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "guarantees-effective-grant",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Each integration page distinguishes required scopes, declared app permissions, and configuration-specific inventories. An installation's approved version, resource selection, and provider policies determine its effective access.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/permissions.mdx",
+        "content_sha256": "bc78d3c4555566888073799f8ffc482c899185c13cf618abf3c7e2dd39cff28a",
+        "heading": "Permissions by integration",
+        "heading_anchor": "permissions-by-integration",
+        "line_end": 12,
+        "line_start": 12,
+        "path": "src/content/docs/factories/integrations/permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ce89ced3c22e08af79c644e09aba5ac26f87bfe69369b6c5269fb3e3965c81b3",
+      "claim_id": "sha256:05a769efff772e5cee052112780eb2e575e9792a2753bc39ea3d48f106b55bd6",
+      "entity": "automation-filters",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "limit-worker-resource-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "**Automation filters** decide when work starts. A branch, keyword, project, or channel filter isn't a substitute for narrowing the provider's authorization. A connected integration can also supply tools to runs that started elsewhere.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/permissions.mdx",
+        "content_sha256": "bc78d3c4555566888073799f8ffc482c899185c13cf618abf3c7e2dd39cff28a",
+        "heading": "Grants, actions, and event filters",
+        "heading_anchor": "grants-actions-and-event-filters",
+        "line_end": 30,
+        "line_start": 30,
+        "path": "src/content/docs/factories/integrations/permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2fa3d29565367d9b551829c7ce4ab9389c60f2c3d067aed01b089d65604ad5d7",
+      "claim_id": "sha256:e6e329fe32019de779bb1c08b8d96d407ee91289dfab2f63b5e4648f15073ecd",
+      "entity": "disabling-automation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "revokes-provider-grant",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "To withdraw access, use the provider's app or token controls linked from each integration page. Disabling an automation stops that trigger, not the underlying grant. Review separately configured [MCP servers](/factories/mcp/) and [secrets](/factories/secrets/) too; they can supply other credentials.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/permissions.mdx",
+        "content_sha256": "bc78d3c4555566888073799f8ffc482c899185c13cf618abf3c7e2dd39cff28a",
+        "heading": "Access review before installation",
+        "heading_anchor": "access-review-before-installation",
+        "line_end": 38,
+        "line_start": 38,
+        "path": "src/content/docs/factories/integrations/permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "bc78d3c4555566888073799f8ffc482c899185c13cf618abf3c7e2dd39cff28a",
   "path": "src/content/docs/factories/integrations/permissions.mdx",
   "schema_version": 1

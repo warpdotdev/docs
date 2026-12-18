@@ -1,6 +1,263 @@
 {
-  "claims": [],
-  "page_sha256": "6948ece1a66fdea8fc73d8098808912426891c6fd39ae0f5c7d7fd27f1671487",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:75b40360a634eacacda0c0d6d7cfcd2aa20bf44e9a5d2faab7362ea19c539504",
+      "claim_id": "sha256:446e156bfaeb8cf241443c3f9df0c5b01b955f1709d61ebd13f37c0e0a9126df",
+      "entity": "new-factory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-blueprint",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When you [create a factory from scratch](/factories/quickstart/), it starts with Warp\u2019s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides planning, implementation, adversarial self-review, and a plan-review gate. For the independent review required by this test, use `staffing` to assign the `review` stage to a separate worker.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+        "content_sha256": "33a368973483ce282e940211b17111aa94ad5bbb5e3fd1807f3f10500cc5be0d",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/testing-and-tuning-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp/core@^1"
+        ],
+        "raw": [
+          "warp/core@^1"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bb86fc7d34c7ae5c749e5b8279fb396520ec44359ca7d81e8d20e4242e10b930",
+      "claim_id": "sha256:1e61b408875d7bfbffd45f6dd0c0c019f541f1ba0b97a8899aecc622a7099ada",
+      "entity": "shared-core-review",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "independent-worker-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When you [create a factory from scratch](/factories/quickstart/), it starts with Warp\u2019s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides planning, implementation, adversarial self-review, and a plan-review gate. For the independent review required by this test, use `staffing` to assign the `review` stage to a separate worker.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+        "content_sha256": "33a368973483ce282e940211b17111aa94ad5bbb5e3fd1807f3f10500cc5be0d",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/testing-and-tuning-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:02abf6986275675fedfcf77e66a0e58a3e5149c7ee0318658e32e4208ead1203",
+      "claim_id": "sha256:234a5fab3b456786dfd943a47c34bd2ea725066d39c25d9c946710c8b1e3c2b9",
+      "entity": "factory-metrics",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "invoice-totals",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Use Cost per merged PR for production work with merged pull requests, not these unmerged tests. These metrics are not invoice totals. See [factory metrics](/factories/measure-and-improve/#read-metrics-on-the-dashboard-page).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+        "content_sha256": "33a368973483ce282e940211b17111aa94ad5bbb5e3fd1807f3f10500cc5be0d",
+        "heading": "Check cost and quality",
+        "heading_anchor": "check-cost-and-quality",
+        "line_end": 84,
+        "line_start": 84,
+        "path": "src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/testing-and-tuning-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c5b37ccc0ec3173a7b28ee64d8373c31f3c39cea1e2744242bfab3b3e67ca49a",
+      "claim_id": "sha256:7c437e2380523b6c945d0aef178e497a1048fe2aedd68e6ceb2bb0cc7d2d1baa",
+      "entity": "factory-scorer",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "evaluates-completed-runs",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A [Scorer](/factories/measure-and-improve/scorers/) classifies completed runs against criteria you write, such as whether the worker ran tests before opening the PR. To try a Scorer, open a completed run's page. Compare its reasoning with your review before using it on a sample of runs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+        "content_sha256": "33a368973483ce282e940211b17111aa94ad5bbb5e3fd1807f3f10500cc5be0d",
+        "heading": "Check cost and quality",
+        "heading_anchor": "check-cost-and-quality",
+        "line_end": 87,
+        "line_start": 87,
+        "path": "src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/testing-and-tuning-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f5f9ce1ace40f7dfacd6fa4c3f759808b077e3f1d2a329ba1a7f05a7e440765f",
+      "claim_id": "sha256:e6e325e12c792830f07ec7295865b3792c08ad55b22f67c23fac50bd759a4850",
+      "entity": "factory-blueprint",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "existing-work-updated",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Existing work keeps its selected blueprint after a definition change. Closing a pull request or reapplying a trigger label does not reset that work. Check the new branch's starting commit and diff before comparing trials.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+        "content_sha256": "33a368973483ce282e940211b17111aa94ad5bbb5e3fd1807f3f10500cc5be0d",
+        "heading": "Tune one setting",
+        "heading_anchor": "tune-one-setting",
+        "line_end": 122,
+        "line_start": 122,
+        "path": "src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/testing-and-tuning-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f5f9ce1ace40f7dfacd6fa4c3f759808b077e3f1d2a329ba1a7f05a7e440765f",
+      "claim_id": "sha256:c38586ba4d60bb9bf90db8b864b9ed1ee96c12ea12aae0e49051c68ae07b400c",
+      "entity": "factory-work-item",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "closing-pr-resets-work",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Existing work keeps its selected blueprint after a definition change. Closing a pull request or reapplying a trigger label does not reset that work. Check the new branch's starting commit and diff before comparing trials.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+        "content_sha256": "33a368973483ce282e940211b17111aa94ad5bbb5e3fd1807f3f10500cc5be0d",
+        "heading": "Tune one setting",
+        "heading_anchor": "tune-one-setting",
+        "line_end": 122,
+        "line_start": 122,
+        "path": "src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/testing-and-tuning-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "33a368973483ce282e940211b17111aa94ad5bbb5e3fd1807f3f10500cc5be0d",
   "path": "src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
   "schema_version": 1
 }

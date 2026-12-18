@@ -2,7 +2,7 @@
   "claims": [
     {
       "claim_content_fingerprint": "sha256:12723c0dc7d29fa753dd750c5bdc5c709acdae29798b8be03d9b061e6f7193cf",
-      "claim_id": "sha256:2a8cece200565aa8329a12a34e34f4bff83f463f36c271a5abac43c513df7ccf",
+      "claim_id": "sha256:ffeb5af3b6f4e0a900226aca5edde7322640e1c9344350ba29272599cb01b6bf",
       "entity": "computer-use-browser",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -23,9 +23,9 @@
       },
       "quote": "Computer Use environments ship with a bundled Chromium browser",
       "source": {
-        "canonical_identity": "route:/agents/capabilities/computer-use/browser-use",
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
         "canonical_route": "/agents/capabilities/computer-use/browser-use",
-        "content_sha256": "84ac06e7d11481bb8d841c4e36585db638f5a02d322f42ef636bf9eb450cfb9d",
+        "content_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
         "heading": "The bundled browser",
         "heading_anchor": "the-bundled-browser",
         "line_end": 14,
@@ -49,7 +49,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:8a6b26a11f2410d787ac73550a82e4d4f156ebe352a602cc038cac4320b47c50",
-      "claim_id": "sha256:8e889a81143d4d8cf7426fd09d848adbbb4d9612284493575d519e19ea5de251",
+      "claim_id": "sha256:77c3cad3ce7df1336bf3a913f0c44804e4149f5ab920528ec47609321eab1005",
       "entity": "computer-use-browser",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -70,9 +70,9 @@
       },
       "quote": "runs on any environment base image",
       "source": {
-        "canonical_identity": "route:/agents/capabilities/computer-use/browser-use",
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
         "canonical_route": "/agents/capabilities/computer-use/browser-use",
-        "content_sha256": "84ac06e7d11481bb8d841c4e36585db638f5a02d322f42ef636bf9eb450cfb9d",
+        "content_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
         "heading": "The bundled browser",
         "heading_anchor": "the-bundled-browser",
         "line_end": 14,
@@ -92,7 +92,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:138d41e42f09fc2e494cf0e7395509795b75257a65ff5ca88fbe8ff8efbbcb0f",
-      "claim_id": "sha256:c77a0090ef2937b6a35a01833b319e2f215c3760735a55d6b32f230f85e74781",
+      "claim_id": "sha256:f0d24e6ab4cd2773bc5f40dc7a224987a6fed0678212a6d9d50c998f97453e15",
       "entity": "computer-use-browser",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -113,9 +113,9 @@
       },
       "quote": "The browser is on the agent's `PATH` as `chromium`",
       "source": {
-        "canonical_identity": "route:/agents/capabilities/computer-use/browser-use",
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
         "canonical_route": "/agents/capabilities/computer-use/browser-use",
-        "content_sha256": "84ac06e7d11481bb8d841c4e36585db638f5a02d322f42ef636bf9eb450cfb9d",
+        "content_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
         "heading": "The bundled browser",
         "heading_anchor": "the-bundled-browser",
         "line_end": 16,
@@ -135,7 +135,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:0f92328b292f0d227a63c815ef9d690f39817cb67200e6a4ecc5cc0e35d0bb68",
-      "claim_id": "sha256:91868c25a70b03658dcda3614498264696bfd0b586f7f591f1193bcf94e1ad74",
+      "claim_id": "sha256:6671016302df491e48772eb484d8eabf050b4c2cf0c165835c875b5cebebf374",
       "entity": "computer-use-browser",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -156,9 +156,9 @@
       },
       "quote": "the `CHROMIUM_BIN` and `BROWSER` environment variables point to it.",
       "source": {
-        "canonical_identity": "route:/agents/capabilities/computer-use/browser-use",
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
         "canonical_route": "/agents/capabilities/computer-use/browser-use",
-        "content_sha256": "84ac06e7d11481bb8d841c4e36585db638f5a02d322f42ef636bf9eb450cfb9d",
+        "content_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
         "heading": "The bundled browser",
         "heading_anchor": "the-bundled-browser",
         "line_end": 16,
@@ -184,7 +184,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:e7e9bd48e5c6de61840e7111cb0df0a89e7fac3c4b4130fc008fa5d459a6a8d8",
-      "claim_id": "sha256:d020ee4119f77cd8d32ebae936fe19409f8d5e26eedda574c795cb3458ca7708",
+      "claim_id": "sha256:7c534a6c3c6352a835d149119d5dc9961d3a1cbdb962a54c9cbec8a71c076009",
       "entity": "computer-use-browser",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -205,9 +205,9 @@
       },
       "quote": "If your environment's base image already provides a browser, the agent uses that instead of the bundled one.",
       "source": {
-        "canonical_identity": "route:/agents/capabilities/computer-use/browser-use",
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
         "canonical_route": "/agents/capabilities/computer-use/browser-use",
-        "content_sha256": "84ac06e7d11481bb8d841c4e36585db638f5a02d322f42ef636bf9eb450cfb9d",
+        "content_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
         "heading": "The bundled browser",
         "heading_anchor": "the-bundled-browser",
         "line_end": 17,
@@ -227,7 +227,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:e1bacd0f2299f694e11bdaa2a2b7092bfd1adcb5b5407203781678d244cba6f3",
-      "claim_id": "sha256:e785e79067cf6ad0d9d55a4a4be791b2b713fa702dbb23775531d569e335a1bc",
+      "claim_id": "sha256:283ec24d31f1b78c9b7a846eb52515d992d8d7bcf2eb15fa139f66ed2484b2f8",
       "entity": "computer-use-browser",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -248,9 +248,9 @@
       },
       "quote": "Computer Use environments also bundle the Playwright CLI (`playwright-cli`)",
       "source": {
-        "canonical_identity": "route:/agents/capabilities/computer-use/browser-use",
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
         "canonical_route": "/agents/capabilities/computer-use/browser-use",
-        "content_sha256": "84ac06e7d11481bb8d841c4e36585db638f5a02d322f42ef636bf9eb450cfb9d",
+        "content_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
         "heading": "Two ways to drive the browser",
         "heading_anchor": "two-ways-to-drive-the-browser",
         "line_end": 24,
@@ -270,7 +270,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:ac7af7cac58007e2cca14f29d21e9f5d426135941c045ab0f7830af4f13ba352",
-      "claim_id": "sha256:89d846a0fe80cd20c7022f024bd0eb5c2ce8a114c6a654ac12d42761e0603906",
+      "claim_id": "sha256:b90d379e49281bca3bb8079402c5984ac0c42cafe9e271bf4e8fd35ec8b2f0a6",
       "entity": "computer-use-browser",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -291,9 +291,9 @@
       },
       "quote": "The bundled Playwright CLI drives the bundled Chromium rather than downloading its own browser build",
       "source": {
-        "canonical_identity": "route:/agents/capabilities/computer-use/browser-use",
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
         "canonical_route": "/agents/capabilities/computer-use/browser-use",
-        "content_sha256": "84ac06e7d11481bb8d841c4e36585db638f5a02d322f42ef636bf9eb450cfb9d",
+        "content_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
         "heading": "Two ways to drive the browser",
         "heading_anchor": "two-ways-to-drive-the-browser",
         "line_end": 28,
@@ -313,7 +313,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:f8064e0e58d6f7899b59a09858fabd9abca31e820c84ef70d83e5ed65fe56102",
-      "claim_id": "sha256:22b6392da913e5c3f5c5051c214be6f02f66af86ca0c5261fbc034b6c427ac59",
+      "claim_id": "sha256:ca79ccc2e12b30248c72cdacad3555342db87e403becfbd193e49e13342a9ec2",
       "entity": "computer-use-browser",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -334,9 +334,9 @@
       },
       "quote": "the agent can attach the Playwright CLI to a browser it launched manually with a Chrome DevTools Protocol (CDP) endpoint:",
       "source": {
-        "canonical_identity": "route:/agents/capabilities/computer-use/browser-use",
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
         "canonical_route": "/agents/capabilities/computer-use/browser-use",
-        "content_sha256": "84ac06e7d11481bb8d841c4e36585db638f5a02d322f42ef636bf9eb450cfb9d",
+        "content_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
         "heading": "Attaching to a running browser",
         "heading_anchor": "attaching-to-a-running-browser",
         "line_end": 32,
@@ -355,7 +355,7 @@
       }
     }
   ],
-  "page_sha256": "84ac06e7d11481bb8d841c4e36585db638f5a02d322f42ef636bf9eb450cfb9d",
+  "page_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
   "path": "src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
   "schema_version": 1
 }

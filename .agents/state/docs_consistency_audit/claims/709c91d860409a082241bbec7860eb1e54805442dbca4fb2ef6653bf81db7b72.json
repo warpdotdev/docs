@@ -1,6 +1,223 @@
 {
-  "claims": [],
-  "page_sha256": "db1c64e264bf2527061df021f4ed1764506fa124186a8ca5eb2161409551f7f3",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:390362a02c940339e72cabad56276d97ab055f8ce39370e1a221663ea5bf352b",
+      "claim_id": "sha256:5e3db8571422bbe5d279241b62c1d91fb7d050890650b33b60231b70ee8c141d",
+      "entity": "warp-agent-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-third-party-auth-secret",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For a factory, select the Warp Agent and a model in [Configuring factory workers](/factories/factory-agents/configuration/). It does not need a separate third-party harness auth secret. The same runtime powers [Agent Mode](/agents/) locally, but cloud runs use the resources configured for the run rather than your laptop's session.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/warp-agent.mdx",
+        "content_sha256": "bd482238630eb093cc67a6dfe7ecfa45442b70d2369b2f5386e91c2121d5bc4f",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 13,
+        "line_start": 13,
+        "path": "src/content/docs/factories/harnesses/warp-agent.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/warp-agent/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fc138addd52fec303bf4a0d661cd12f3b073269e5548dfc80f52eb40467edc59",
+      "claim_id": "sha256:d50bc3d67ff35ec62d4f0ee498ff255fd69dcfdc9a1a5a4a9d5f060744509e10",
+      "entity": "factory-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "team-admin-can-disable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Team admins can disable any harness for their workspace. Users on that team can only start runs with the harnesses that remain enabled.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/warp-agent.mdx",
+        "content_sha256": "bd482238630eb093cc67a6dfe7ecfa45442b70d2369b2f5386e91c2121d5bc4f",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 29,
+        "line_start": 29,
+        "path": "src/content/docs/factories/harnesses/warp-agent.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/warp-agent/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f06dd19c1d8964b04cf334bafe68577ad270b1472341a38c36f0d59daa378aaf",
+      "claim_id": "sha256:59cea021f7df3781d651631152e9b9c0a9e1b9c9994590a3130d214d3294a375",
+      "entity": "shared-environment-definition",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "implies-shared-running-filesystem",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For ad hoc orchestration, distinguish children launched into separate cloud environments from children running inside the parent's environment. Sharing an environment definition does not mean sharing a running filesystem. See [Multi-agent orchestration](/platform/orchestration/#where-parent-and-child-agents-can-run) for the execution modes.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/warp-agent.mdx",
+        "content_sha256": "bd482238630eb093cc67a6dfe7ecfa45442b70d2369b2f5386e91c2121d5bc4f",
+        "heading": "Cross-harness orchestration",
+        "heading_anchor": "cross-harness-orchestration",
+        "line_end": 43,
+        "line_start": 43,
+        "path": "src/content/docs/factories/harnesses/warp-agent.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/warp-agent/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:593b3a5c99c2edad7c0e06fbd5eee27e2b00a7fd82c9f672516f987da70e78ce",
+      "claim_id": "sha256:fd5b51cdd01e7ed7bcb0937f171e229c388b2063ba6085325f580d19dda13ff5",
+      "entity": "factory-named-agent",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "inherits-parent-resources",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "explicit-overrides"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory named-agent dispatch is a separate configuration path: a foreman using the Warp Agent, Claude Code, or Codex can dispatch configured factory agents. Each named agent uses its own configuration, including environment and harness, unless overridden. Do not assume every child inherits the parent's secrets, MCP servers, or integrations. See [Configuring factory workers](/factories/factory-agents/configuration/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/warp-agent.mdx",
+        "content_sha256": "bd482238630eb093cc67a6dfe7ecfa45442b70d2369b2f5386e91c2121d5bc4f",
+        "heading": "Cross-harness orchestration",
+        "heading_anchor": "cross-harness-orchestration",
+        "line_end": 45,
+        "line_start": 45,
+        "path": "src/content/docs/factories/harnesses/warp-agent.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/warp-agent/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:edf858e312dcd17c39153f5fce7badc08abff99eed1d6b9095e29404f608a671",
+      "claim_id": "sha256:7846a64e33eb6ad7db2fcf0cfb3a78d029d3d2be72e8155e8769ebe39fc67cab",
+      "entity": "standalone-cloud-run",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-harness",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For a standalone cloud run, the Warp Agent is the default when no harness is specified:\n\n* **Warp app** - Start a cloud agent run from the input. In the \"Agent harness\" dropdown, choose **Warp Agent**.\n* **{VARS.WEB_APP}** - On a new run or new schedule pane, leave the \"Harness\" field set to **Warp Agent**.\n* **{VARS.WARP_AGENT_CLI}** - Run `oz agent run-cloud --prompt \"...\"` with no `--harness` flag, or pass `--harness oz` explicitly.\n* **API and SDK** - Omit the `harness` field on the agent config, or set `harness.type` to `oz`. See the [API reference](/factories/api-and-sdk/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/warp-agent.mdx",
+        "content_sha256": "bd482238630eb093cc67a6dfe7ecfa45442b70d2369b2f5386e91c2121d5bc4f",
+        "heading": "Starting a Warp Agent run",
+        "heading_anchor": "starting-a-warp-agent-run",
+        "line_end": 63,
+        "line_start": 58,
+        "path": "src/content/docs/factories/harnesses/warp-agent.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/warp-agent/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "oz"
+        ],
+        "raw": [
+          "oz"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "bd482238630eb093cc67a6dfe7ecfa45442b70d2369b2f5386e91c2121d5bc4f",
   "path": "src/content/docs/factories/harnesses/warp-agent.mdx",
   "schema_version": 1
 }

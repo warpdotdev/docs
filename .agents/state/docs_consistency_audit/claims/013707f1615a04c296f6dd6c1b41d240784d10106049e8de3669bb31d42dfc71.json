@@ -1,6 +1,701 @@
 {
-  "claims": [],
-  "page_sha256": "892c8979dfedcf8a3f4252c4f01a2a9a1ee4b9a1d25aa73f6fb385d61ce20201",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:1b6d0ea448e6642531f7aaa281a050729504a61ea8369e37c09213b4a1c2e34c",
+      "claim_id": "sha256:4703a599afcec794e7f44d6d0c73ad06b534d38934aefdb403f802617265a9b5",
+      "entity": "factory-home",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "personal-feed",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Select a factory in the sidebar to open its pages. **Metrics**, **Runs**, **MCPs and apps**, **Secrets**, and **Integrations** sit above the factory list and cover your whole team, not a single factory. **Home** sits there too, but it's a personal page that brings together your factory runs and items waiting on you across the factories you have access to.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+        "heading": "Getting oriented",
+        "heading_anchor": "getting-oriented",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:be1b53cfc05c344eed0246e5ce722fbafd839fae1742dac856cdb66854df7f8b",
+      "claim_id": "sha256:3bb92a2f74f76ce83702807aa1bc3dc2494fbba9ee746d48b814c3fe5cb66266",
+      "entity": "factory-dashboard",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "landing-page",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "**Metrics** is a factory's landing page. It shows the same view as the team-wide **Metrics** page in the sidebar, locked to the selected factory and adding the **Scorers** tab.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+        "heading": "Read metrics on the Metrics page",
+        "heading_anchor": "read-metrics-on-the-metrics-page",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "metrics"
+        ],
+        "raw": [
+          "metrics"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c626562526eddbf0c171729d160725a74c3246374ece3d398438f038fe299990",
+      "claim_id": "sha256:3a23fa3fbe7f6db60ee59502a681ab3e0df67df8e68930b47f5fcab4255584d2",
+      "entity": "factory-metrics-scorers",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "team-wide-available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Scorers** - Overall pass rate, runs evaluated, lowest and improving Scorers, pass-rate trends, and per-Scorer cards (available in a factory's **Metrics** page only).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+        "heading": "Read metrics on the Metrics page",
+        "heading_anchor": "read-metrics-on-the-metrics-page",
+        "line_end": 34,
+        "line_start": 34,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9ca35aed37855563dd2b362efb65454b567b92df8a9fb434c91d60eaf8ace51d",
+      "claim_id": "sha256:c47279a8ce677f21584c5bfe8941319d723a5c843ad265303b1929e48154e9ab",
+      "entity": "external-inference-cost-estimates",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-configurations",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp estimates customer-paid inference costs by applying the model provider's public API rates to recorded token usage. Estimates are available for supported bring-your-own-inference setups, including your own API keys (BYOK), AWS Bedrock, and [Claude linked billing](/agents/inference/claude-platform-linked-billing/), as well as supported third-party harnesses.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+        "heading": "Estimated inference costs",
+        "heading_anchor": "estimated-inference-costs",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": [
+          "byok",
+          "aws-bedrock",
+          "claude-linked-billing",
+          "supported-third-party-harnesses"
+        ],
+        "raw": [
+          "byok",
+          "aws-bedrock",
+          "claude-linked-billing",
+          "supported-third-party-harnesses"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e0ac60628255423908d647a4fa16ee1da6236529ed6f13bdeea758e460496738",
+      "claim_id": "sha256:7d2c726c6b94de128c466ca6db53e0098f2546ed5504f051088f92f182ade89d",
+      "entity": "external-inference-cost-estimates",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "includes-custom-endpoints",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Your provider bills you directly, so your actual charges may differ from the estimate. Estimates don't represent additional charges from Warp. Warp doesn't yet estimate inference costs for custom endpoints (BYOE), and unavailable external costs aren't zero.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+        "heading": "Estimated inference costs",
+        "heading_anchor": "estimated-inference-costs",
+        "line_end": 44,
+        "line_start": 44,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6fa9c62ce92755c9667d3d967f1e1be1353fb7ffc6b50868f8c6fa4af2faf44b",
+      "claim_id": "sha256:ace35cbbd211fb67a16545c5e391611279b9e6d7f5f4ccba739fe5fc4e93590b",
+      "entity": "external-inference-cost-estimates",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "start-date",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Estimated inference costs apply to runs starting on December 17, 2026 and do not apply retroactively to earlier runs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+        "heading": "Estimated inference costs",
+        "heading_anchor": "estimated-inference-costs",
+        "line_end": 46,
+        "line_start": 46,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": "2026-12-17",
+        "raw": "2026-12-17",
+        "type": "date"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7ebaff8652559683b3417ae4ca4e26d14c0ffefb9a440de9366e254fceabaaf1",
+      "claim_id": "sha256:c0f962ea444a9600e659d6cad4b1883a26dbb97959ca88fdc794941a471be573",
+      "entity": "factory-run-page",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "includes-chat-input",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Run pages don't include a chat input. **View worker** opens the worker's [shared agent session](/platform/viewing-cloud-agent-runs/), the conversation where you can inspect commands, outputs, and follow-up messages. You can send instructions while the sandbox is active; after it shuts down, the link opens the transcript.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+        "heading": "Inspect runs",
+        "heading_anchor": "inspect-runs",
+        "line_end": 64,
+        "line_start": 64,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:97c318b7e344e4bff766d096b65e61d4b5ded519da1cf549c75e7e84d3799004",
+      "claim_id": "sha256:5cc0aeb86a0ef9c1b2342d59c34713cfee76d1413643cbfa9d667b5e9d3c751e",
+      "entity": "factory-blueprint",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "existing-work-updated",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Existing work keeps the blueprint selected when its run started.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+        "heading": "View and edit a blueprint",
+        "heading_anchor": "view-and-edit-a-blueprint",
+        "line_end": 75,
+        "line_start": 75,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e7c178a0f3ba19e17462294d09a619c451d9fe0dca1cf1c4217a248631faa9e4",
+      "claim_id": "sha256:d2ec2528d4f12140f4d8a5295ba7c0a6cfeb58026261c6ef54a30792ee45d016",
+      "entity": "warp-hosted-component-update",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "on-conflict",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-hosted-shared-components"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When a factory extends Warp-hosted [shared factory components](/factories/shared-components/), the **Blueprint** page shows the \"Hosted Blueprint and worker updates\" card with release notes for newly applied versions. If a new release conflicts with your local customizations, Warp keeps your factory on its last applied version and opens the \"Warp Factory update blocked\" dialog, where you can keep the current version or launch an automated repair run.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+        "heading": "Shared blueprint and worker updates",
+        "heading_anchor": "shared-blueprint-and-worker-updates",
+        "line_end": 79,
+        "line_start": 79,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "Keep last applied version and offer automated repair.",
+        "raw": "Keep last applied version and offer automated repair.",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cbe1bd1308ec713748c015f010e54906a56db33a21b6329e674a59d50e8e74d1",
+      "claim_id": "sha256:5b47c997599d8c570090a314d2f3dc63e77cad6c613bf9851c72ef7a33afc179",
+      "entity": "shared-component-ejection",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "receives-warp-updates",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-managed-definition"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For full control, eject a shared blueprint, stage, or worker. If your factory definition is managed by Warp, click **Eject** in the blueprint or stage menu, or on the worker's detail page, then confirm. You can then edit that component directly, but it no longer receives Warp updates.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+        "heading": "Shared blueprint and worker updates",
+        "heading_anchor": "shared-blueprint-and-worker-updates",
+        "line_end": 81,
+        "line_start": 81,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1c9c286f799fdbbc19a19df0bba255561fb6ddfc06671ff6c260a92052a11a6b",
+      "claim_id": "sha256:c19840b309e519e099771c599c9b103a954ea826241dee9593c91038422eb282",
+      "entity": "shared-component-ejection",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "azure-devops-managed-definition",
+          "github-managed-definition",
+          "gitlab-managed-definition"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Ejecting isn't currently supported for factory definitions managed in GitHub, GitLab, or Azure DevOps.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+        "heading": "Shared blueprint and worker updates",
+        "heading_anchor": "shared-blueprint-and-worker-updates",
+        "line_end": 83,
+        "line_start": 83,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bd1641ddacc7b6755e38ded38538707ed6f258072845838b4e26ab80d302b7d9",
+      "claim_id": "sha256:d389c20357da1088abd9e11012cfb13738219df9817e81e8e079478e4070e939",
+      "entity": "automation-editor",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "changes-execution-settings",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The automation editor doesn't change execution settings. Worker-targeted automations can use [execution overrides in the definition files](/factories/factory-as-code/#execution-overrides); stage-targeted automations use the stage worker's settings instead. When the factory's definition lives in an external repository, Workers, Automations, and Scorers are read-only; make changes there through pull requests.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+        "heading": "Manage workers and automations",
+        "heading_anchor": "manage-workers-and-automations",
+        "line_end": 91,
+        "line_start": 91,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e62b4d33ba80dfac9da1483d7332fd92369752396fd6f2f6dcc9d1fa61862ba9",
+      "claim_id": "sha256:925c1c4ddecb3d9ef845dc2edc5e0937645a5bee724c427343582176552ca461",
+      "entity": "live-managed-factory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "definition-files-available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Live-managed** - The factory is managed through the API, so there are no definition files to browse.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+        "heading": "Edit definitions in the Factory definition tab",
+        "heading_anchor": "edit-definitions-in-the-factory-definition-tab",
+        "line_end": 99,
+        "line_start": 99,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:94116dd62adb325e435b6bec594c9d3886aabd8bc7b027d7460258489c39563b",
+      "claim_id": "sha256:bcec6276657e727e02122d60142ec2e686cd448fe5726bd34dd86da8e4e5883f",
+      "entity": "warp-hosted-definition-clone",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supports-api-key-authentication",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "2. Install the [{VARS.WARP_CLI}](/agents/cli/quickstart/#1-install-the-warp-agent-cli). Run `warp` and sign in through the browser, not with a Warp API key.\n3. Run the authentication setup from the **Clone repository** dialog in bash or zsh once per machine. It replaces credential helpers for that host with a helper that obtains short-lived credentials from the signed-in CLI.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+        "heading": "Clone a Warp-hosted definition",
+        "heading_anchor": "clone-a-warp-hosted-definition",
+        "line_end": 109,
+        "line_start": 108,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:14ac756c59bcb619cce86c061e762cf34b536d325a4a07fb9d8fffa784594d7e",
+      "claim_id": "sha256:de907bd1104392246817fe41699153d74a5b7e5dc3e491b33e7e8cdc9302550e",
+      "entity": "warp-hosted-production-branch",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "direct-git-push-allowed",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "To update the factory, push your changes to a separate branch, then review and merge them into the production branch through the factory dashboard. The production branch is protected from direct Git pushes, and changes on other branches don\u2019t affect the running factory.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+        "heading": "Push and review a branch",
+        "heading_anchor": "push-and-review-a-branch",
+        "line_end": 114,
+        "line_start": 114,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4507604b2e6f1ed4c7390dc2b9a9410a2ce21bf53cca12689ab5a5eb5d202dea",
+      "claim_id": "sha256:42c007c250e76992075c5d81853fd4032798f2a1594d4ad11ee136997e258933",
+      "entity": "factory-alias",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "editable-after-creation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Identity** - The factory's name, avatar, and\n  [\"Foreman name\"](/factories/factory-as-code/#alias), the handle your team\n  @-mentions. You can rename the factory's display name. The foreman alias is\n  fixed after creation; use a new factory if you need a different handle.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+        "heading": "Change factory settings",
+        "heading_anchor": "change-factory-settings",
+        "line_end": 148,
+        "line_start": 145,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
   "path": "src/content/docs/factories/factory-dashboard.mdx",
   "schema_version": 1
 }

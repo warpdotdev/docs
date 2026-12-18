@@ -1,6 +1,357 @@
 {
-  "claims": [],
-  "page_sha256": "b064c0e59c90e3bd174ec413fefbcd559f72c8612c14267a4383bf105c1a341d",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:1b28c408b487c46777cfb969d79b8c91afd9eaa2caed748ed6c59f23f2629c0b",
+      "claim_id": "sha256:5a566a9bc46247cecf9c6b20b8903e8dbdc521ad9e855b5bfe4ee78a5e604ef6",
+      "entity": "cross-repository-changes",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "atomic",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Use Warp Factories to coordinate work across repositories and deliver linked pull requests for a person to merge in a documented order. Cross-repository changes are not atomic: each repository has its own branch and pull request.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "content_sha256": "65b5ab10b4f0040e2f326d5570394fd90bf1eef5378fb4639674b4423d1228a4",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 11,
+        "line_start": 11,
+        "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/multi-repository-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:afea6e30d64a3b5e2656c2517261f6c6815b0322c0877b736cfda3254c02109a",
+      "claim_id": "sha256:b9873db45ed036cfe515a26e3117bb7f50294b0b29cba45b17e8be0bdcc9eb80",
+      "entity": "new-factory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-blueprint",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When you [create a factory from scratch](/factories/quickstart/), it starts with Warp\u2019s [`warp/core@^1` shared blueprint](/factories/shared-components/). To customize instructions without changing its stages, document each repository's role and compatibility rules in a shared skill. Use stage `params` to include that skill, your instructions, and each repository's checks in the workflow.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "content_sha256": "65b5ab10b4f0040e2f326d5570394fd90bf1eef5378fb4639674b4423d1228a4",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 13,
+        "line_start": 13,
+        "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/multi-repository-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp/core@^1"
+        ],
+        "raw": [
+          "warp/core@^1"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:84cd878a2abde7bbd338897bc960f64bca73fe626c4b1d181a0f2b7880b2c5c3",
+      "claim_id": "sha256:04d385a631cdb6ebf84e64c726ecd95129417489655a76baf7ea1d81d957220f",
+      "entity": "shared-component-ejection",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "receives-warp-updates",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-managed-definition"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "To define different stages or custom stage outputs, edit the stages directly in `factory.yaml`. If Warp manages your factory definition, first [eject the shared blueprint](/factories/shared-components/#ejecting-to-local-files) so you can edit its stages. The ejected blueprint no longer receives automatic updates from Warp.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "content_sha256": "65b5ab10b4f0040e2f326d5570394fd90bf1eef5378fb4639674b4423d1228a4",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/multi-repository-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:16563de883d7b1b3827e37faf251c58bca0f31deeb2c2b1bd14051ee4b6c0a1a",
+      "claim_id": "sha256:b486ef9208d29b27c823c25a4b907ba46f3e288d700b61c7bc24db2804105f25",
+      "entity": "shared-blueprint",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "extends-and-inline-stages-compatible",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If your definition is stored in GitHub, replace `blueprint.extends` with your own stage definitions. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block. To retain the shared workflow within a larger custom workflow, [embed it inside an outer stage](/factories/shared-components/#extending-a-shared-blueprint) instead.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "content_sha256": "65b5ab10b4f0040e2f326d5570394fd90bf1eef5378fb4639674b4423d1228a4",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/multi-repository-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d2f6b09825f844ce1afb16d73d316cccc06f060793294999eb9076662f505f47",
+      "claim_id": "sha256:848a0336af319eaec4a38ed09fbb31111eec52b6c427c8d1fc1ea59240e37ed4",
+      "entity": "factory-repositories",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "all-listed-repos-eagerly-cloned",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The factory's [`repositories`](/factories/factory-as-code/#repositories) list selects the checkouts for every run.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "content_sha256": "65b5ab10b4f0040e2f326d5570394fd90bf1eef5378fb4639674b4423d1228a4",
+        "heading": "How a change spans repositories",
+        "heading_anchor": "how-a-change-spans-repositories",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/multi-repository-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:50f8f1443b6f023b3188215723411bea64f02e0992ac3679173f2592eab45987",
+      "claim_id": "sha256:3f7a3681f2b4738bdd10fcc5261c75aabb7683eef7d688fef706e8255f40d3aa",
+      "entity": "factory-repositories",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "list-alone-grants-push-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "List every repository a coordinated change can touch. This selects the checkouts; code-host permissions control whether the worker can push.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "content_sha256": "65b5ab10b4f0040e2f326d5570394fd90bf1eef5378fb4639674b4423d1228a4",
+        "heading": "Connect the repositories",
+        "heading_anchor": "connect-the-repositories",
+        "line_end": 44,
+        "line_start": 44,
+        "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/multi-repository-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a5ae6b4d7aa9e1a56cbba2e4cc0bd61a76843b99fcdff2783a911923f60d66c1",
+      "claim_id": "sha256:da387d73f331f02246d9a20e7bc9d88ab4afeb67a8faa1d7337ff0725a3a4a32",
+      "entity": "factory-repositories",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "all-listed-repos-eagerly-cloned",
+      "qualifiers": {
+        "actors": [
+          "worker-without-deferred-repository-in-requiredrepos"
+        ],
+        "architectures": [],
+        "environments": [
+          "factory-managed-workspace"
+        ],
+        "exceptions": [
+          "explicit-environmentid-override"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Runs using the factory-managed workspace check out the factory's non-deferred repositories under `/workspace` (an explicit `environmentId` override retains its own repository preparation). To attach secondary repositories without cloning them on every run, set `deferred: true` on those entries in `factory.yaml` and list them in `requiredRepos` only on workers or automations that need them eagerly. See [`repositories`](/factories/factory-as-code/#repositories).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "content_sha256": "65b5ab10b4f0040e2f326d5570394fd90bf1eef5378fb4639674b4423d1228a4",
+        "heading": "Connect the repositories",
+        "heading_anchor": "connect-the-repositories",
+        "line_end": 68,
+        "line_start": 68,
+        "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/multi-repository-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d7ec84124221d2a92ad3eb68fdc616eeb44264ec383a31c7acb009e70698a1af",
+      "claim_id": "sha256:ee765e9c4d3aa494cdfa3b26db239d49c8dbe2512de3b66689ed77da845ebcda",
+      "entity": "multi-repository-guide-example",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-merges",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "documented-guide-example"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The factory never merges. A person merges in the order the foreman posted, and the repositories' own branch protection enforces who can do that.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "content_sha256": "65b5ab10b4f0040e2f326d5570394fd90bf1eef5378fb4639674b4423d1228a4",
+        "heading": "Control the merge order",
+        "heading_anchor": "control-the-merge-order",
+        "line_end": 139,
+        "line_start": 139,
+        "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/multi-repository-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "65b5ab10b4f0040e2f326d5570394fd90bf1eef5378fb4639674b4423d1228a4",
   "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
   "schema_version": 1
 }

@@ -1,6 +1,265 @@
 {
-  "claims": [],
-  "page_sha256": "13cf0cc6414e72360f4057b6c8e15b632977cad4c5a83b364727c2a62e7cec16",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:b30878144f7b13b1b87410151935b1ef9b7908a9cca0edd6cb9f44b97281ff8c",
+      "claim_id": "sha256:272942ac354515b4fbe8363c29d7bbb2a067f8d3ef0f66cb499285e5a2afc05a",
+      "entity": "shared-component-ejection",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "receives-warp-updates",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-managed-definition"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "To use the separate scope, implementation, review, correction, and handoff stages described below, define those stages directly in `factory.yaml`. If Warp manages your factory definition, first [eject the shared blueprint](/factories/shared-components/#ejecting-to-local-files) so you can edit its stages. The ejected blueprint no longer receives automatic updates from Warp.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/microservices-factory.mdx",
+        "content_sha256": "366cfc4ae559533ba2475188ee1d8728291d2a4a4c1b725e51be6f4b0f7ca150",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/guides/microservices-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/microservices-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:16563de883d7b1b3827e37faf251c58bca0f31deeb2c2b1bd14051ee4b6c0a1a",
+      "claim_id": "sha256:4746ffff9be273bf4b3db7ca64245fa22b3c87a93563deba4315ac892d08208e",
+      "entity": "shared-blueprint",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "extends-and-inline-stages-compatible",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If your definition is stored in GitHub, replace `blueprint.extends` with your own stage definitions. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block. To retain the shared workflow within a larger custom workflow, [embed it inside an outer stage](/factories/shared-components/#extending-a-shared-blueprint) instead.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/microservices-factory.mdx",
+        "content_sha256": "366cfc4ae559533ba2475188ee1d8728291d2a4a4c1b725e51be6f4b0f7ca150",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/guides/microservices-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/microservices-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a9f083b73777143399db790513461eda6775bfc69fec3d99330a18cbe24604d9",
+      "claim_id": "sha256:32f7a7bc9e32dfb601daa88022a5dce9c76963f173e8732ae93664693f2787a0",
+      "entity": "warp-hosted-runner",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "docker-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "linux"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If a test needs a dependency such as a database, start it in the sandbox with the repository's documented command. Warp-hosted Linux runners support Docker containers.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/microservices-factory.mdx",
+        "content_sha256": "366cfc4ae559533ba2475188ee1d8728291d2a4a4c1b725e51be6f4b0f7ca150",
+        "heading": "How a microservices factory is organized",
+        "heading_anchor": "how-a-microservices-factory-is-organized",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/factories/guides/microservices-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/microservices-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8e59c6165510bfc3223545bf1c54febc70d067c02a5507604cd789b1d16f3ba9",
+      "claim_id": "sha256:ce69bb3c80b22a44f814596f47cf9fe5742b4ec1fe3ec0ecd647e3e016e8737b",
+      "entity": "runner-setup-command",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "working-directory",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "2. Add one dependency prefetch command per repository to the runner's `setupCommands`. Each command starts in `/workspace`, so change to the repository's directory before fetching dependencies.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/microservices-factory.mdx",
+        "content_sha256": "366cfc4ae559533ba2475188ee1d8728291d2a4a4c1b725e51be6f4b0f7ca150",
+        "heading": "Provide runtime context",
+        "heading_anchor": "provide-runtime-context",
+        "line_end": 89,
+        "line_start": 89,
+        "path": "src/content/docs/factories/guides/microservices-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/microservices-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "/workspace",
+        "raw": "/workspace",
+        "type": "path"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7a083c4a29927fe9882f6a35fc283850ef16d8d6305033f226284565238ef5fe",
+      "claim_id": "sha256:2b4fe8dab1b08e2e672b5ba23f25fefea1ec09cb5c165903dabdc7bec8564de2",
+      "entity": "runner-setup-command",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "nonzero-exit-fails-setup",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   A nonzero exit status from a setup command fails the sandbox. Each prefetch command logs a warning on failure so the implement worker can run the bootstrap command in every repository it changes.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/microservices-factory.mdx",
+        "content_sha256": "366cfc4ae559533ba2475188ee1d8728291d2a4a4c1b725e51be6f4b0f7ca150",
+        "heading": "Provide runtime context",
+        "heading_anchor": "provide-runtime-context",
+        "line_end": 108,
+        "line_start": 108,
+        "path": "src/content/docs/factories/guides/microservices-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/microservices-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b12dac75ac168a2677b4ab21b5dde3b6a59df89d07888e65da267f656e6e757c",
+      "claim_id": "sha256:2f4211ff869f4c0b5409ab54ec5a8f1052762ad9f653234217b351b3c22b7e81",
+      "entity": "related-services-example",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "second-independent-review",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "documented-guide-example"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Keep the example's single advisory contract review. Unambiguous findings go through `correct` on the existing PRs, then to `handoff` without a second review. At handoff, require the foreman to name the reviewed SHA and current head for each PR and identify corrected heads that were not independently re-reviewed.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/microservices-factory.mdx",
+        "content_sha256": "366cfc4ae559533ba2475188ee1d8728291d2a4a4c1b725e51be6f4b0f7ca150",
+        "heading": "Verify against contracts and dependencies",
+        "heading_anchor": "verify-against-contracts-and-dependencies",
+        "line_end": 128,
+        "line_start": 128,
+        "path": "src/content/docs/factories/guides/microservices-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/microservices-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "366cfc4ae559533ba2475188ee1d8728291d2a4a4c1b725e51be6f4b0f7ca150",
   "path": "src/content/docs/factories/guides/microservices-factory.mdx",
   "schema_version": 1
 }

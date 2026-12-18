@@ -1,6 +1,719 @@
 {
-  "claims": [],
-  "page_sha256": "8caafe75cde488f85a2faf951125a10c8cc77b6c1a17d2612513cf557cafd4a2",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:9d122283ed5f7a5ac43d903c289767111fd73dc174d0a69b06a0ff1d1b3ed126",
+      "claim_id": "sha256:ee20e181b6a225e216784422ecd268410e02ff36fb9e85eda5ab77eb1e473e18",
+      "entity": "factory-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-types",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A harness is the agent runtime that works on a task. Choose the [Warp Agent](/factories/harnesses/warp-agent/), [Claude Code](/factories/harnesses/claude-code/), [Codex](/factories/harnesses/codex/), or [Pi](/factories/harnesses/pi/) for each factory agent. For example, use Claude Code for an implement agent and the Warp Agent for a review agent.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/index.mdx",
+        "content_sha256": "8a4c4203c0377911c434044ed755c99dbe4c95680ef529ed1741e27dfd257fce",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 12,
+        "line_start": 12,
+        "path": "src/content/docs/factories/harnesses/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "oz",
+          "claude",
+          "codex",
+          "pi"
+        ],
+        "raw": [
+          "oz",
+          "claude",
+          "codex",
+          "pi"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:183be605eef8dfedc5423f653d783713e96a465084897a53c88864aa0705e901",
+      "claim_id": "sha256:3f349694de7e8e96e98f4049c9b2575c3ac5ece3d628ba42a1c6e55da6e5681d",
+      "entity": "third-party-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-factory",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can also select a harness for a standalone cloud run without creating a factory. The walkthrough shows these standalone cloud-agent surfaces.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/index.mdx",
+        "content_sha256": "8a4c4203c0377911c434044ed755c99dbe4c95680ef529ed1741e27dfd257fce",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/factories/harnesses/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bab170095895188e5cd72cffe9a7eca41c494dc028f51220a5ec3e7837ba2f1a",
+      "claim_id": "sha256:576d2072532a3fd6402c9e6aebb40bb5eb1c4fa4d7d86c770e4a1ba00cdf45c7",
+      "entity": "computer-use",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "enabled-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "cloud"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Computer Use** - Agents on each harness can test graphical apps and capture screenshots or recordings with [Computer Use](/agents/capabilities/computer-use/), which is enabled by default. See [Computer Use with third-party harnesses](/agents/capabilities/computer-use/#computer-use-with-third-party-harnesses) for requirements.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/index.mdx",
+        "content_sha256": "8a4c4203c0377911c434044ed755c99dbe4c95680ef529ed1741e27dfd257fce",
+        "heading": "Shared cloud-run capabilities",
+        "heading_anchor": "shared-cloud-run-capabilities",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/factories/harnesses/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6eec1302d2273ccd1c8234c315bee1e4e9dbf8aef7ca8d845620e3a35bd3ba2f",
+      "claim_id": "sha256:4a080fdd0738ee289a3a23c5e74836236186eb0389cbeb2708b0ccfac7458531",
+      "entity": "claude-code-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-transport",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "sandbox-without-acp-adapter"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "linux",
+          "macos"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp drives Claude Code, Codex, and Pi over the Agent Client Protocol (ACP) by default on Linux and macOS runners. ACP provides native message streaming and file attachments in initial prompts and follow-ups instead of driving an interactive terminal session.\n\n* **Claude Code and Codex** - Use ACP on Linux and macOS runners, and a terminal (PTY) on Windows runners. If no ACP adapter is available in a sandbox (for example, on a self-hosted worker without mirrored `-acp-sidecar` images or a Direct worker without `claude-agent-acp` and `codex-acp` on `PATH`), the run falls back to a PTY automatically. Once a conversation runs over a PTY, its follow-ups stay on a PTY.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/index.mdx",
+        "content_sha256": "8a4c4203c0377911c434044ed755c99dbe4c95680ef529ed1741e27dfd257fce",
+        "heading": "Harness transport (ACP)",
+        "heading_anchor": "harness-transport-acp",
+        "line_end": 34,
+        "line_start": 32,
+        "path": "src/content/docs/factories/harnesses/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "acp"
+        ],
+        "raw": [
+          "acp"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:45c2d2b6302ed427fae06d0de2a15ac875f6e854c23830fbd5a23437e5957ce7",
+      "claim_id": "sha256:60b2c6d1d51c97e9036279f56e2d355a4fce4b0b5cec3fb6d48cd1dbf1a39b7a",
+      "entity": "codex-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-transport",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "windows"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Claude Code and Codex** - Use ACP on Linux and macOS runners, and a terminal (PTY) on Windows runners. If no ACP adapter is available in a sandbox (for example, on a self-hosted worker without mirrored `-acp-sidecar` images or a Direct worker without `claude-agent-acp` and `codex-acp` on `PATH`), the run falls back to a PTY automatically. Once a conversation runs over a PTY, its follow-ups stay on a PTY.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/index.mdx",
+        "content_sha256": "8a4c4203c0377911c434044ed755c99dbe4c95680ef529ed1741e27dfd257fce",
+        "heading": "Harness transport (ACP)",
+        "heading_anchor": "harness-transport-acp",
+        "line_end": 34,
+        "line_start": 34,
+        "path": "src/content/docs/factories/harnesses/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "pty"
+        ],
+        "raw": [
+          "pty"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:816fcfbb3e5fa0b27c7e45bd64ecbbbfacf84ddb3e84832c53bbb4365d0f89e3",
+      "claim_id": "sha256:cbd33c93dcd74100d057065bf719f91d3427051f87f26d28203ca7f995e0a40f",
+      "entity": "pty-harness-conversation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "followups-retain-transport",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Claude Code and Codex** - Use ACP on Linux and macOS runners, and a terminal (PTY) on Windows runners. If no ACP adapter is available in a sandbox (for example, on a self-hosted worker without mirrored `-acp-sidecar` images or a Direct worker without `claude-agent-acp` and `codex-acp` on `PATH`), the run falls back to a PTY automatically. Once a conversation runs over a PTY, its follow-ups stay on a PTY.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/index.mdx",
+        "content_sha256": "8a4c4203c0377911c434044ed755c99dbe4c95680ef529ed1741e27dfd257fce",
+        "heading": "Harness transport (ACP)",
+        "heading_anchor": "harness-transport-acp",
+        "line_end": 34,
+        "line_start": 34,
+        "path": "src/content/docs/factories/harnesses/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:77f0923f7ac4ae138d0838b75a98c5f34bb32da411d77757d70ea900ec9abf80",
+      "claim_id": "sha256:4bf48f3d187aa90d9673bc96037be75c5bec982de4753b90a62550974df0776b",
+      "entity": "pi-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-transport",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "linux",
+          "macos"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Pi** - Runs over ACP only and requires a Linux or macOS runner.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/index.mdx",
+        "content_sha256": "8a4c4203c0377911c434044ed755c99dbe4c95680ef529ed1741e27dfd257fce",
+        "heading": "Harness transport (ACP)",
+        "heading_anchor": "harness-transport-acp",
+        "line_end": 35,
+        "line_start": 35,
+        "path": "src/content/docs/factories/harnesses/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "acp"
+        ],
+        "raw": [
+          "acp"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2e522d64c5ebf5c84b8c3bfbf17fe2dc1ceffadfa6261c7dead058bbbeea0df2",
+      "claim_id": "sha256:d27aca2b92ad837d53381fd9838ce7cc72e509bf15b8a6bf8a151c1a82e0d14f",
+      "entity": "factory-third-party-harnesses",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "included-plans",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "existing-paid-plan-access"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For Warp Factories, the Scale and Enterprise plans include third-party harnesses. Existing paid-plan access depends on your plan and team settings. If a harness requires an upgrade, use the Warp Agent or review [Warp Factories plans](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding). A team admin can also disable a harness for the team.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/index.mdx",
+        "content_sha256": "8a4c4203c0377911c434044ed755c99dbe4c95680ef529ed1741e27dfd257fce",
+        "heading": "Plan requirements",
+        "heading_anchor": "plan-requirements",
+        "line_end": 41,
+        "line_start": 41,
+        "path": "src/content/docs/factories/harnesses/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": [
+          "scale",
+          "ENTERPRISE"
+        ],
+        "raw": [
+          "scale",
+          "enterprise"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b36c8470348b98c37cd053ecd1df30c07122ae86de6615603c8b47b6efe49ce8",
+      "claim_id": "sha256:75cc32cf51e3148d506ad281e6b811e707bbe2ec16a4e69e5bfb3f4368ed5bd3",
+      "entity": "third-party-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "team-admin-can-disable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For Warp Factories, the Scale and Enterprise plans include third-party harnesses. Existing paid-plan access depends on your plan and team settings. If a harness requires an upgrade, use the Warp Agent or review [Warp Factories plans](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding). A team admin can also disable a harness for the team.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/index.mdx",
+        "content_sha256": "8a4c4203c0377911c434044ed755c99dbe4c95680ef529ed1741e27dfd257fce",
+        "heading": "Plan requirements",
+        "heading_anchor": "plan-requirements",
+        "line_end": 41,
+        "line_start": 41,
+        "path": "src/content/docs/factories/harnesses/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e0ea1f81da7681697c9177b2829e5199737c703faa15f1cfc891016a7c6553c5",
+      "claim_id": "sha256:51234b09a9d686a85fa5726e709491bf9c5c6aaa93bb777e7411aea59c89335a",
+      "entity": "third-party-harness-provider-credentials",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "inference-billed-to",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "With the [provider credentials described here](/factories/harnesses/authentication/), your inference provider bills your account. Warp charges for [Warp-hosted compute](/support-and-community/plans-and-billing/usage-and-billing/#compute-usage) and [platform usage](/support-and-community/plans-and-billing/usage-and-billing/#platform-usage) according to your plan or contract. External inference bills are not fully represented in Warp's [cost summaries](/support-and-community/plans-and-billing/usage-and-billing/#charges-and-estimates).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/index.mdx",
+        "content_sha256": "8a4c4203c0377911c434044ed755c99dbe4c95680ef529ed1741e27dfd257fce",
+        "heading": "Billing",
+        "heading_anchor": "billing",
+        "line_end": 45,
+        "line_start": 45,
+        "path": "src/content/docs/factories/harnesses/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "billing",
+      "value": {
+        "normalized": [
+          "provider-account"
+        ],
+        "raw": [
+          "provider-account"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3cdf8195bbaacb3a9d4603b0f9025a323214582456c0e85d0e7e3682c632c92c",
+      "claim_id": "sha256:62a19e3858da7b8ce33801682e0a646eb03f4688db132ee8ac4315257eeae711",
+      "entity": "factory-harness-auth",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "subscription-sign-in-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A ChatGPT, Claude.ai, or local Codex *subscription* sign-in is not a\nfactory harness credential. Factory workers need a funded API key or\nteam-managed endpoint, or a Warp-hosted model on the shared factory balance.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/index.mdx",
+        "content_sha256": "8a4c4203c0377911c434044ed755c99dbe4c95680ef529ed1741e27dfd257fce",
+        "heading": "Billing",
+        "heading_anchor": "billing",
+        "line_end": 49,
+        "line_start": 47,
+        "path": "src/content/docs/factories/harnesses/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d0b9f6e931c09a481677274e6b831ef535f3533da6d06bbc100a5cf99215e309",
+      "claim_id": "sha256:4a5aacdba57d6bbb2ba7721fcd7518c3e0d7bf3acd191059f8d5a95761e66119",
+      "entity": "factory-agent-config",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "harness-field-type",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Set the agent config's `harness.type` to one of the [harness identifiers](#harness-identifiers). The API takes a harness object, not a bare harness string. See the [API reference](/factories/api-and-sdk/) for the schema and authentication fields.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/index.mdx",
+        "content_sha256": "8a4c4203c0377911c434044ed755c99dbe4c95680ef529ed1741e27dfd257fce",
+        "heading": "API and SDK",
+        "heading_anchor": "api-and-sdk",
+        "line_end": 75,
+        "line_start": 75,
+        "path": "src/content/docs/factories/harnesses/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "api",
+      "value": {
+        "normalized": [
+          "object"
+        ],
+        "raw": [
+          "object"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8f2648fa72761ce4bc7cb53b41b7ac59cd3c42339e6c398d6c4670944ba496c2",
+      "claim_id": "sha256:cf91a6cc00c850a51c2126bfdbdd7df2726432857f3670c2549d3907a5b4f41f",
+      "entity": "factory-agent-config",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "harness-identifiers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **API and SDK** - A factory agent config's `harness.type` accepts `oz`, `claude`, `codex`, or `pi`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/index.mdx",
+        "content_sha256": "8a4c4203c0377911c434044ed755c99dbe4c95680ef529ed1741e27dfd257fce",
+        "heading": "Harness identifiers",
+        "heading_anchor": "harness-identifiers",
+        "line_end": 81,
+        "line_start": 81,
+        "path": "src/content/docs/factories/harnesses/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "api",
+      "value": {
+        "normalized": [
+          "oz",
+          "claude",
+          "codex",
+          "pi"
+        ],
+        "raw": [
+          "oz",
+          "claude",
+          "codex",
+          "pi"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:60c40b2d23e9413061f48c630cc6c10bc563a191ca70b0955c35abecc495154a",
+      "claim_id": "sha256:ea5000d85f3e18fbf3fed47eba8ab82ed94bdb22c08deda2b0581a6972191a90",
+      "entity": "run-cloud-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "accepted-identifiers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **CLI** - For standalone runs in the {VARS.WARP_AGENT_CLI}, `oz agent run-cloud --harness` accepts `oz`, `claude`, and `codex`, plus `claude-code` as an alias for `claude`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/index.mdx",
+        "content_sha256": "8a4c4203c0377911c434044ed755c99dbe4c95680ef529ed1741e27dfd257fce",
+        "heading": "Harness identifiers",
+        "heading_anchor": "harness-identifiers",
+        "line_end": 82,
+        "line_start": 82,
+        "path": "src/content/docs/factories/harnesses/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "cli",
+      "value": {
+        "normalized": [
+          "oz",
+          "claude",
+          "codex",
+          "claude-code"
+        ],
+        "raw": [
+          "oz",
+          "claude",
+          "codex",
+          "claude-code"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b830f6703771acd677551278bda6f74c9c635179081a9c8ea5a61422c983e36e",
+      "claim_id": "sha256:eb1e799d71989d1daf804b5960a1e28fb632754944fbe245213266641fcf1e49",
+      "entity": "factory-definition-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "accepted-identifiers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Factory definition files** - Use `oz`, `claude`, `codex`, or `pi` in [`harness.type`](/factories/factory-as-code/#agentdefaultsharness). `claude-code` is also accepted as a Claude Code alias.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/index.mdx",
+        "content_sha256": "8a4c4203c0377911c434044ed755c99dbe4c95680ef529ed1741e27dfd257fce",
+        "heading": "Harness identifiers",
+        "heading_anchor": "harness-identifiers",
+        "line_end": 83,
+        "line_start": 83,
+        "path": "src/content/docs/factories/harnesses/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "oz",
+          "claude",
+          "codex",
+          "pi",
+          "claude-code"
+        ],
+        "raw": [
+          "oz",
+          "claude",
+          "codex",
+          "pi",
+          "claude-code"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "8a4c4203c0377911c434044ed755c99dbe4c95680ef529ed1741e27dfd257fce",
   "path": "src/content/docs/factories/harnesses/index.mdx",
   "schema_version": 1
 }

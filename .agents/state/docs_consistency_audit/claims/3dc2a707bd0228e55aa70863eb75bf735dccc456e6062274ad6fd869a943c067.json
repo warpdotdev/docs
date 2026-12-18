@@ -1,5 +1,174 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:6b8ae6cbcdd5f90516fc3333271e779224e69124eeb5a984f7d2578ad22f9cf2",
+      "claim_id": "sha256:9f17a207caaea3743679c82683385115ae84a3f5086d47da521a1686ae003933",
+      "entity": "aws-ecr-image-credential",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "short-lived-token-per-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "An \"AWS ECR credential\" lets a Warp-hosted [Linux runner](/factories/runners/#operating-systems) pull private Amazon ECR images. Warp stores the role ARN and requests a short-lived token per run. Create the credential in the web app, not the legacy CLI.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/secrets/aws-ecr.mdx",
+        "content_sha256": "c60e4815adc0aa7b354eb85a39d135ed6f25902aa64fff89100583d6465c255a",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 11,
+        "line_start": 11,
+        "path": "src/content/docs/factories/secrets/aws-ecr.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/secrets/aws-ecr/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:57e4ad0b317f284d71df6574a5663c45b3ea858e9ea2df3674120a2bfccbbe63",
+      "claim_id": "sha256:a1dd38b8c1f963f53000070b565a8ac0381541091aaa79e2e9731d2c4c32d3ca",
+      "entity": "aws-ecr-image-credential",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "legacy-cli-creation-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "An \"AWS ECR credential\" lets a Warp-hosted [Linux runner](/factories/runners/#operating-systems) pull private Amazon ECR images. Warp stores the role ARN and requests a short-lived token per run. Create the credential in the web app, not the legacy CLI.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/secrets/aws-ecr.mdx",
+        "content_sha256": "c60e4815adc0aa7b354eb85a39d135ed6f25902aa64fff89100583d6465c255a",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 11,
+        "line_start": 11,
+        "path": "src/content/docs/factories/secrets/aws-ecr.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/secrets/aws-ecr/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:eb5a0d7ad37174a255ab22514e0d66480e250cfa458e114278f9589e62507e28",
+      "claim_id": "sha256:b6232a8f312e3ab3ec2b92a07ef98b55d8fd6187a1f01af86fdc4f3926888a2e",
+      "entity": "ecr-credential-creation-check",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "proves-repository-pull-permission",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp derives the registry host from the role's account ID and region. Creation checks role assumption and token retrieval, not repository-specific pull permissions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/secrets/aws-ecr.mdx",
+        "content_sha256": "c60e4815adc0aa7b354eb85a39d135ed6f25902aa64fff89100583d6465c255a",
+        "heading": "Creating the ECR credential",
+        "heading_anchor": "creating-the-ecr-credential",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/factories/secrets/aws-ecr.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/secrets/aws-ecr/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:393ecf0f46ec05b36a7331b02843b8606ef90a818610ad88c0c5e4ce175118c7",
+      "claim_id": "sha256:66bfd3b5f68a3243960b854526e31019dc55f4ce0db89db8e133365150a45358",
+      "entity": "private-image-credential",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "injected-into-agent-environment",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Start a new run using the runner to confirm it can pull the private image. The credential authenticates image pulls and isn't injected into the agent environment. Self-hosted workers use [backend-specific registry authentication](/factories/self-hosting/private-container-registry/) instead.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/secrets/aws-ecr.mdx",
+        "content_sha256": "c60e4815adc0aa7b354eb85a39d135ed6f25902aa64fff89100583d6465c255a",
+        "heading": "Attaching the credential to a runner",
+        "heading_anchor": "attaching-the-credential-to-a-runner",
+        "line_end": 40,
+        "line_start": 40,
+        "path": "src/content/docs/factories/secrets/aws-ecr.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/secrets/aws-ecr/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "c60e4815adc0aa7b354eb85a39d135ed6f25902aa64fff89100583d6465c255a",
   "path": "src/content/docs/factories/secrets/aws-ecr.mdx",
   "schema_version": 1

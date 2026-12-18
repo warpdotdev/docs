@@ -1,6 +1,393 @@
 {
-  "claims": [],
-  "page_sha256": "36f4e523f106143a6c5c0774af4d4194bdfb0a30858cc5992dc71cfdff2d82f9",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:0d7a8f739acc3b00c52273dd092b9af5c52d762a8b7163c0c694a90c90004a3f",
+      "claim_id": "sha256:948455bde610479f37c7f2d50937104762be3a6f4729ddc3ee77903ecc4a070d",
+      "entity": "new-factory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-blueprint",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When you [create a factory from scratch](/factories/quickstart/), it starts with Warp\u2019s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides clarification, implementation, adversarial self-review, and handoff.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "content_sha256": "4599268a770c86277fd06c0891ecce44e5d768f68ae6421ab2d11277844a3321",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/slack-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp/core@^1"
+        ],
+        "raw": [
+          "warp/core@^1"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d3ecdda0bc18d1a36c75ffe3305095d54648c5c484bd5333133527ad43e91cfe",
+      "claim_id": "sha256:2ff5a13f67be8472a63789ffe480acdddf23448747dcaad4dd6232be5764e9e2",
+      "entity": "factory-automation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-worker",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   This example omits `worker`, so requests go to the foreman. To restrict who can start work, add a `users` filter with Slack usernames or email addresses. To require specific text, add a `keywords` filter, which matches case-insensitive substrings. See [Slack events and filters](/factories/automation-triggers/#slack).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "content_sha256": "4599268a770c86277fd06c0891ecce44e5d768f68ae6421ab2d11277844a3321",
+        "heading": "Configure the mention trigger",
+        "heading_anchor": "configure-the-mention-trigger",
+        "line_end": 62,
+        "line_start": 62,
+        "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/slack-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "foreman"
+        ],
+        "raw": [
+          "foreman"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8e978d7e59ecdc6d973c263f91740163c8fffc1692f987053766233ebec6b62b",
+      "claim_id": "sha256:67bd1763014a2fefdd205c5f6fe690250284a05ad3cc5016e955cbda28f958af",
+      "entity": "slack-keywords-filter",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "case-sensitive",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   This example omits `worker`, so requests go to the foreman. To restrict who can start work, add a `users` filter with Slack usernames or email addresses. To require specific text, add a `keywords` filter, which matches case-insensitive substrings. See [Slack events and filters](/factories/automation-triggers/#slack).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "content_sha256": "4599268a770c86277fd06c0891ecce44e5d768f68ae6421ab2d11277844a3321",
+        "heading": "Configure the mention trigger",
+        "heading_anchor": "configure-the-mention-trigger",
+        "line_end": 62,
+        "line_start": 62,
+        "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/slack-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:dc57ce14c4dcb02628aff61c182ed72826dfac324818ad50fa1c07feb14b3cde",
+      "claim_id": "sha256:6051cc703f05b2ab10dc66eb7288a8774431731d6b8cb262f3769821f095ab25",
+      "entity": "slack-trigger-channel-name",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "checked-during-validation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Resolve any errors and confirm the updated definition is applied before testing. Each channel name must resolve to exactly one channel the app can access. Warp checks channel names when applying the definition, not during validation.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "content_sha256": "4599268a770c86277fd06c0891ecce44e5d768f68ae6421ab2d11277844a3321",
+        "heading": "Configure the mention trigger",
+        "heading_anchor": "configure-the-mention-trigger",
+        "line_end": 68,
+        "line_start": 68,
+        "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/slack-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b9732e8ff249dab219a43dc6ab59caa2f3805530bade0e1226e139ad4d412f3f",
+      "claim_id": "sha256:510ad079321182b01a18dd3a21f43a02fccf27d6d9dc2fe210ab866dc95f29ef",
+      "entity": "slack-trigger-channel-name",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "checked-during-apply",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Resolve any errors and confirm the updated definition is applied before testing. Each channel name must resolve to exactly one channel the app can access. Warp checks channel names when applying the definition, not during validation.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "content_sha256": "4599268a770c86277fd06c0891ecce44e5d768f68ae6421ab2d11277844a3321",
+        "heading": "Configure the mention trigger",
+        "heading_anchor": "configure-the-mention-trigger",
+        "line_end": 68,
+        "line_start": 68,
+        "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/slack-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b1b4bfa434f660233a5401f58d7662745489c573978c0677a3eba2838c988bb7",
+      "claim_id": "sha256:b9915f889a51a41ab3dd9d181d6c59bb1162e9d1b938f4552ba6694db36d05db",
+      "entity": "slack-thread-followup",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "mention-required-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Add files, context, or corrections in the same thread. By default, replies continue that thread's existing work item without another mention. To require mentions on replies, set `slack.autoRespondToThreadReplies: false` in the Slack [integration entry](/factories/factory-as-code/#integrations).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "content_sha256": "4599268a770c86277fd06c0891ecce44e5d768f68ae6421ab2d11277844a3321",
+        "heading": "Delegate from Slack",
+        "heading_anchor": "delegate-from-slack",
+        "line_end": 82,
+        "line_start": 82,
+        "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/slack-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9f7807571af956b065ccf58da1bf114d401adc944987398866da96c63abd4b5e",
+      "claim_id": "sha256:736aa5ef1c0bce73276c22f38d728cba53afd1c172810cc7b56ac9cc345279fb",
+      "entity": "slack-thread-followup",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "continue-existing-work",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Add files, context, or corrections in the same thread. By default, replies continue that thread's existing work item without another mention. To require mentions on replies, set `slack.autoRespondToThreadReplies: false` in the Slack [integration entry](/factories/factory-as-code/#integrations).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "content_sha256": "4599268a770c86277fd06c0891ecce44e5d768f68ae6421ab2d11277844a3321",
+        "heading": "Delegate from Slack",
+        "heading_anchor": "delegate-from-slack",
+        "line_end": 82,
+        "line_start": 82,
+        "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/slack-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bd216b5dbfff00ba8e3a95422bb2dbb081dcd12073150b1ca77747287c3698c7",
+      "claim_id": "sha256:760b06d22f7fe525c14ce749fb9e4566a50c936595ced922e807da019bd42901",
+      "entity": "slack-unmatched-event",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-replayed",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **The app does not react to a mention** - The app needs channel access and a matching automation. Confirm it is in the channel, the automation is enabled, and the channel filter matches the exact name. After fixing the cause, mention the factory again. The original event is not replayed. See [an event that should start work doesn't](/factories/troubleshooting/#an-event-that-should-start-work-doesnt).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "content_sha256": "4599268a770c86277fd06c0891ecce44e5d768f68ae6421ab2d11277844a3321",
+        "heading": "Troubleshooting",
+        "heading_anchor": "troubleshooting",
+        "line_end": 103,
+        "line_start": 103,
+        "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/slack-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a17c512bfa90a181bcdab2383a4f0a30b0232e3e06de46d901ccd00d9c5d18e7",
+      "claim_id": "sha256:e9b018429b41cd0f404a9502277f5f0aedd193c068e63df0e208b3a70f1d40ea",
+      "entity": "factory-slack-requester",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "team-membership-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **The app asks you to connect an account** - Your Slack account must be linked to a Warp account with membership in the factory's team. Follow the prompt while signed in to that Warp account, then send the mention again.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "content_sha256": "4599268a770c86277fd06c0891ecce44e5d768f68ae6421ab2d11277844a3321",
+        "heading": "Troubleshooting",
+        "heading_anchor": "troubleshooting",
+        "line_end": 104,
+        "line_start": 104,
+        "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/slack-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "4599268a770c86277fd06c0891ecce44e5d768f68ae6421ab2d11277844a3321",
   "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
   "schema_version": 1
 }

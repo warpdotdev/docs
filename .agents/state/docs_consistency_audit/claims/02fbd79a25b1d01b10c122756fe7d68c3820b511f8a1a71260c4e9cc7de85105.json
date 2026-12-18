@@ -1,6 +1,321 @@
 {
-  "claims": [],
-  "page_sha256": "166c93073f501947de22647a932f8ddc25f4cc86971fd0f5394c0bb126b7094d",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:271ac8293a37f8d3e5b6128f8059e0bcf8fa0a4153a15a2d1317eb1fa47fc161",
+      "claim_id": "sha256:a7ec6b70d2fbfb5c4ec7cbfadac1af45a980af4ef6b5a216e9b991b1db946afb",
+      "entity": "pi-native-model",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "identifier-format",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Choose a model from Pi's catalog or from a [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#harness-compatibility) in the agent's \"Model\" dropdown. Native Pi models use `provider/model` identifiers. Team endpoint models appear labeled `(Custom)` and use the endpoint's stored API key without a separate provider auth secret.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/pi.mdx",
+        "content_sha256": "0df44a98bee40e7f88deff75f56800fa2fd79b1dfea52f61e0c10ead916967ff",
+        "heading": "Models and credentials",
+        "heading_anchor": "models-and-credentials",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/harnesses/pi.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/pi/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "provider/model",
+        "raw": "provider/model",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ff816626e9e62dfb66a31a361e7ef1da04e95596a94af286b46f1dce1e950da3",
+      "claim_id": "sha256:e48d98d18d8a1428072184423689f80aab49574d92ea95b40945fa0cad6d65b8",
+      "entity": "third-party-harness-custom-endpoint",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-separate-harness-auth-secret",
+      "qualifiers": {
+        "actors": [
+          "pi"
+        ],
+        "architectures": [],
+        "environments": [
+          "compatible-team-managed-custom-endpoint"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Choose a model from Pi's catalog or from a [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#harness-compatibility) in the agent's \"Model\" dropdown. Native Pi models use `provider/model` identifiers. Team endpoint models appear labeled `(Custom)` and use the endpoint's stored API key without a separate provider auth secret.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/pi.mdx",
+        "content_sha256": "0df44a98bee40e7f88deff75f56800fa2fd79b1dfea52f61e0c10ead916967ff",
+        "heading": "Models and credentials",
+        "heading_anchor": "models-and-credentials",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/harnesses/pi.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/pi/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f6af57d31a85ad4671b19eb8e47f5175f8eb13656cfc2560a2abd5abf5ac15f2",
+      "claim_id": "sha256:2cb0e7587ca958c54f9a8e31e05c39f3534986c1c9b8ab7cf55cba54ca99ee0b",
+      "entity": "pi-native-model",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "uses-team-default-credential",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-hosted"
+        ],
+        "exceptions": [
+          "explicit-team-owned-provider-secret"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For native catalog models on Warp-hosted runs, Pi uses the selected model provider's configured team default unless you select a different team-owned provider secret. Pi accepts compatible Anthropic and OpenAI API key secrets, as well as LLM provider API key secrets for other providers in its catalog. A personal key stored on your device is not a factory credential.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/pi.mdx",
+        "content_sha256": "0df44a98bee40e7f88deff75f56800fa2fd79b1dfea52f61e0c10ead916967ff",
+        "heading": "Models and credentials",
+        "heading_anchor": "models-and-credentials",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/harnesses/pi.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/pi/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:47347eb1205ae786516e46b0337fee7804855c2b6a2b8dd21b11a26c090ac377",
+      "claim_id": "sha256:5439ea22241ae93de8b216a43a513c6a986287b2f4db4fb5056ab45211486b19",
+      "entity": "factory-harness-auth",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "personal-device-key-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For native catalog models on Warp-hosted runs, Pi uses the selected model provider's configured team default unless you select a different team-owned provider secret. Pi accepts compatible Anthropic and OpenAI API key secrets, as well as LLM provider API key secrets for other providers in its catalog. A personal key stored on your device is not a factory credential.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/pi.mdx",
+        "content_sha256": "0df44a98bee40e7f88deff75f56800fa2fd79b1dfea52f61e0c10ead916967ff",
+        "heading": "Models and credentials",
+        "heading_anchor": "models-and-credentials",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/harnesses/pi.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/pi/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fcc1d92055f1a17b97a5faea61bbba5d2b6ac5b72886897b570ac079f7ea1972",
+      "claim_id": "sha256:9e629af2fe95c9205f075cea3d9ce7cc84f06c8accb85e4e9e3ececf6e593a67",
+      "entity": "third-party-harness-provider-credentials",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "inference-billed-to",
+      "qualifiers": {
+        "actors": [
+          "pi"
+        ],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Your provider bills inference. Warp's [platform and hosted-compute charges](/factories/harnesses/#billing) still apply. Selecting Pi does not make every local Pi extension or feature available in a factory run.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/pi.mdx",
+        "content_sha256": "0df44a98bee40e7f88deff75f56800fa2fd79b1dfea52f61e0c10ead916967ff",
+        "heading": "Models and credentials",
+        "heading_anchor": "models-and-credentials",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/factories/harnesses/pi.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/pi/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": [
+          "provider-account"
+        ],
+        "raw": [
+          "provider-account"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8cba4f26f7b74602a58d15d445bf86e8daceb5203f2c2ec07e995aa263cbe5ff",
+      "claim_id": "sha256:57455de4207e3e142eac7030f418c7a82603c507a80a8b6501f3064d9a171b75",
+      "entity": "pi-custom-endpoint-model",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "identifier-format",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For a GitHub-backed factory, edit the agent's definition files instead. Set `harness.type` to `pi`. For a native catalog model, set `harness.model` to a `provider/model` identifier and select the credential with `harness.auth.source: managedSecret` and `harness.auth.secretName`. For a team custom endpoint model, set `harness.model` to `<endpoint-name>:<model-slug>` or `custom:<model-slug>` and omit `harness.auth`. See [`workerDefaults.harness`](/factories/factory-as-code/#agentdefaultsharness) (or legacy `agentDefaults.harness`) for factory defaults and per-worker overrides.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/pi.mdx",
+        "content_sha256": "0df44a98bee40e7f88deff75f56800fa2fd79b1dfea52f61e0c10ead916967ff",
+        "heading": "Configuring a factory agent",
+        "heading_anchor": "configuring-a-factory-agent",
+        "line_end": 37,
+        "line_start": 37,
+        "path": "src/content/docs/factories/harnesses/pi.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/pi/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "<endpoint-name>:<model-slug>",
+          "custom:<model-slug>"
+        ],
+        "raw": [
+          "<endpoint-name>:<model-slug>",
+          "custom:<model-slug>"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:334d64e81a071af5b017aef7258fb873570e0e5ab9e8edbfd0a435a65006fa6f",
+      "claim_id": "sha256:b7292cfe2e9f8f1f8b3daa9c71b7285537bbe9e5fe7aa938e9174e07fea2c679",
+      "entity": "pi-worker-environment-auth",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "self-hosted-host-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Start a new task for the agent to confirm the worker can authenticate to that provider. This option is available only with a self-hosted host; see [self-hosting](/factories/self-hosting/) for worker setup.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/pi.mdx",
+        "content_sha256": "0df44a98bee40e7f88deff75f56800fa2fd79b1dfea52f61e0c10ead916967ff",
+        "heading": "Using authentication from a self-hosted worker",
+        "heading_anchor": "using-authentication-from-a-self-hosted-worker",
+        "line_end": 47,
+        "line_start": 47,
+        "path": "src/content/docs/factories/harnesses/pi.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/pi/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "0df44a98bee40e7f88deff75f56800fa2fd79b1dfea52f61e0c10ead916967ff",
   "path": "src/content/docs/factories/harnesses/pi.mdx",
   "schema_version": 1
 }

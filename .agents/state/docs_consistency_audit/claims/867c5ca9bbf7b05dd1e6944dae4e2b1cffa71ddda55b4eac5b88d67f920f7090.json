@@ -1,6 +1,53 @@
 {
-  "claims": [],
-  "page_sha256": "f427f32134ed513d9d72db0f96e16e97af924cec82db73c802a8dccbfef19460",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:af26c37cc136184cbdd91612305e6283728e7b6d99d69447775c74b4530de0e6",
+      "claim_id": "sha256:ff945403e6af302cba9fd0443ae28c2f9c0f0105c50427e64dd0df6b34804b93",
+      "entity": "new-factory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-blueprint",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Start with the [factory quickstart](/factories/quickstart/) to create a factory using Warp's [`warp/core@^1` shared blueprint](/factories/shared-components/). Customize its instructions with parameters and worker overlays before defining your own stages in [Factory Blueprints](/factories/blueprints/). Adapt the workflow to your codebase using the guides below.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/index.mdx",
+        "content_sha256": "cba969b68658d3f30a31b77136d0a5cdfac69184b1c451c948e1a5d288906e2f",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 11,
+        "line_start": 11,
+        "path": "src/content/docs/factories/guides/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp/core@^1"
+        ],
+        "raw": [
+          "warp/core@^1"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "cba969b68658d3f30a31b77136d0a5cdfac69184b1c451c948e1a5d288906e2f",
   "path": "src/content/docs/factories/guides/index.mdx",
   "schema_version": 1
 }

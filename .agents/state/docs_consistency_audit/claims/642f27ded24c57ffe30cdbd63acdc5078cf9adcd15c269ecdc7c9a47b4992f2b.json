@@ -1,6 +1,311 @@
 {
-  "claims": [],
-  "page_sha256": "5ca1b8e966cab7e956c2ce1df605cad01765fcb0819008f596edadb32cfdf237",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:2a5742d8cee026cab632bca5b2fa49c1794e0e068ef83038dd8fcc92e5ced081",
+      "claim_id": "sha256:90b816ea5e9f21e5cb6105d7e16b64fc6539bcc21bc0999f0629d2628cbf9e55",
+      "entity": "self-improvement-scheduled-check",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-unreviewed-failure-threshold",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Turn on **Self-improvement** for each Scorer whose failures you want investigated automatically. A failure is a score below the Scorer's pass threshold. By default, the scheduled check starts a Self-improvement run after an agent has 25 distinct unreviewed failures, or when its oldest unreviewed failure is seven days old. It groups the failures for each agent into a follow-up run that proposes a fix.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/measure-and-improve/self-improvement.mdx",
+        "content_sha256": "63d135625e673864709e6562d156be2ae0627cd83ea4d496344fc7d352eee5ca",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 12,
+        "line_start": 12,
+        "path": "src/content/docs/factories/measure-and-improve/self-improvement.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/measure-and-improve/self-improvement/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 25,
+        "raw": 25,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d124eb2b94de00d0365bb73da17b8a494a7f5286c3ba7e0a72f86a767a4eaee1",
+      "claim_id": "sha256:4806e625e9c3f7aada544fdd7a283221804331fcf5e2b7a1e64197019972bbdb",
+      "entity": "self-improvement-scheduled-check",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "oldest-failure-age-trigger",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Turn on **Self-improvement** for each Scorer whose failures you want investigated automatically. A failure is a score below the Scorer's pass threshold. By default, the scheduled check starts a Self-improvement run after an agent has 25 distinct unreviewed failures, or when its oldest unreviewed failure is seven days old. It groups the failures for each agent into a follow-up run that proposes a fix.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/measure-and-improve/self-improvement.mdx",
+        "content_sha256": "63d135625e673864709e6562d156be2ae0627cd83ea4d496344fc7d352eee5ca",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 12,
+        "line_start": 12,
+        "path": "src/content/docs/factories/measure-and-improve/self-improvement.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/measure-and-improve/self-improvement/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 604800,
+        "raw": "7 days",
+        "type": "duration"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bc5f5e3d853783d0821a1a14af1bef4bd02a108635d3f3872a1e133a63b59124",
+      "claim_id": "sha256:cb8f8e178d3971c9067f071d095659f728b3d4ba4ef80f60cf9d36f8a4d7b21c",
+      "entity": "self-improvement-failed-run-threshold",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "valid-range",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For a GitHub-backed factory, set `selfImprovement.failedRunThreshold` in `factory.yaml` to change the scheduled threshold to any value from 1 through 50. The `reviewerType` values are `admins` (the default, team admins and owners), `team` (any team member), `none`, and `custom` (members listed in `reviewerEmails`). Warp randomly requests one eligible reviewer unless you use `none`. See [`selfImprovement` in the factory definition reference](/factories/factory-as-code/#selfimprovement).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/measure-and-improve/self-improvement.mdx",
+        "content_sha256": "63d135625e673864709e6562d156be2ae0627cd83ea4d496344fc7d352eee5ca",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/factories/measure-and-improve/self-improvement.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/measure-and-improve/self-improvement/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": {
+          "maximum": null,
+          "minimum": null
+        },
+        "raw": {
+          "max": 50,
+          "min": 1
+        },
+        "type": "range"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c7a7094617d5c6d6377875715f7e8a764c5017e7f18f6793b211b13f1aeffd6e",
+      "claim_id": "sha256:ab02897ebbf58aa2a0e20730b558c68d970918b91986c39ec28613d9eb633295",
+      "entity": "self-improvement-reviewer-type",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For a GitHub-backed factory, set `selfImprovement.failedRunThreshold` in `factory.yaml` to change the scheduled threshold to any value from 1 through 50. The `reviewerType` values are `admins` (the default, team admins and owners), `team` (any team member), `none`, and `custom` (members listed in `reviewerEmails`). Warp randomly requests one eligible reviewer unless you use `none`. See [`selfImprovement` in the factory definition reference](/factories/factory-as-code/#selfimprovement).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/measure-and-improve/self-improvement.mdx",
+        "content_sha256": "63d135625e673864709e6562d156be2ae0627cd83ea4d496344fc7d352eee5ca",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/factories/measure-and-improve/self-improvement.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/measure-and-improve/self-improvement/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "admins"
+        ],
+        "raw": [
+          "admins"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:33dbce171bba1142835782eab9e2178d0e86883be31bb8e03a608558a90263e6",
+      "claim_id": "sha256:c640b1e1a4b67761c30190163b87030481c70b8e64cab330d6ffe71821dc358d",
+      "entity": "self-improvement-run-now",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "minimum-unreviewed-failures",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "To run the check without waiting for the scheduled threshold, click **Run now** on the factory dashboard's **Self-improvement** page. An ad hoc run can include an agent with one unreviewed failure. You cannot choose which agents or failures it processes.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/measure-and-improve/self-improvement.mdx",
+        "content_sha256": "63d135625e673864709e6562d156be2ae0627cd83ea4d496344fc7d352eee5ca",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/factories/measure-and-improve/self-improvement.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/measure-and-improve/self-improvement/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 1,
+        "raw": 1,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:60eca578407d8ec8d5f5e88e2bfd4dea40bfef4272b8a651e1bb8e97d12c06e5",
+      "claim_id": "sha256:59d3bc2b39c052c7f4887ba9edf66e7839c04b8d0ed0e156456cc95904e236da",
+      "entity": "self-improvement-run-now",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "manual-agent-or-failure-selection",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "To run the check without waiting for the scheduled threshold, click **Run now** on the factory dashboard's **Self-improvement** page. An ad hoc run can include an agent with one unreviewed failure. You cannot choose which agents or failures it processes.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/measure-and-improve/self-improvement.mdx",
+        "content_sha256": "63d135625e673864709e6562d156be2ae0627cd83ea4d496344fc7d352eee5ca",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/factories/measure-and-improve/self-improvement.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/measure-and-improve/self-improvement/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:106eea54893ca93418fc197f5985f3a465575850bb2bd1bd84bdc7bcd6c0402f",
+      "claim_id": "sha256:80d160297300d30227998ca6209986c5af17db6ea72a6fc7576b3f8744a17a87",
+      "entity": "self-improvement-proposal",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-adopted",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A follow-up run can propose changes to application code. It can also improve the factory itself: when you manage your factory with [definition files](/factories/factory-as-code/), its prompts, skills, and configuration are version-controlled files, so a follow-up run can open a pull request against the factory definition the same way it would against application code. Nothing is adopted without your review.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/measure-and-improve/self-improvement.mdx",
+        "content_sha256": "63d135625e673864709e6562d156be2ae0627cd83ea4d496344fc7d352eee5ca",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/measure-and-improve/self-improvement.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/measure-and-improve/self-improvement/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "63d135625e673864709e6562d156be2ae0627cd83ea4d496344fc7d352eee5ca",
   "path": "src/content/docs/factories/measure-and-improve/self-improvement.mdx",
   "schema_version": 1
 }

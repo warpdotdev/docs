@@ -1,6 +1,437 @@
 {
-  "claims": [],
-  "page_sha256": "6064c8fcfbd29006f4a2dcdfb6a6f59636da8d410c980b853a4ff7f899ed6b14",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:ba26305446f57b87487c8a855e1096794925ea0c91e763d0d6a7ee2e1da39a99",
+      "claim_id": "sha256:ec3223a04253f6d0bc2148dab661fdc9566a4af6fe647ede595ddf5f3ea07bae",
+      "entity": "warp-agent-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-third-party-auth-secret",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For direct provider access, authenticate [Claude Code](#connecting-claude-code-credentials), [Codex](#connecting-codex-credentials), or [Pi](#connecting-pi-credentials) with a provider credential stored as a Warp-managed secret. The Warp Agent does not need a third-party harness auth secret.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/authentication.mdx",
+        "content_sha256": "e7b9cb730de2e20fd873c7b0675eee9fdda91d9829cd34bb8b718ddae0c1028a",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 11,
+        "line_start": 11,
+        "path": "src/content/docs/factories/harnesses/authentication.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/authentication/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3e262cfccbd9d33d9d7a281ef235cbbddbd61d7c0ca43cae6475520f9f2420d6",
+      "claim_id": "sha256:586125c420a7f9be5ad408df5218be1f34411e679ed6dfafa307782de8bca320",
+      "entity": "third-party-harness-custom-endpoint",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-separate-harness-auth-secret",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "compatible-team-managed-custom-endpoint"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If your team routes a third-party harness through a compatible [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#third-party-harness-compatibility) configured in the Admin Panel, select one of that endpoint's models directly. Warp uses the endpoint's stored API key and does not require a separate harness auth secret.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/authentication.mdx",
+        "content_sha256": "e7b9cb730de2e20fd873c7b0675eee9fdda91d9829cd34bb8b718ddae0c1028a",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 13,
+        "line_start": 13,
+        "path": "src/content/docs/factories/harnesses/authentication.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/authentication/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7d7e74221fcde373a0556d511362e8eda3fe88653e47ca7ce323205d65ea3c50",
+      "claim_id": "sha256:14340fbca9dc78e22ecefb6f0bf52d108e206a832e8f4abc37ee4f4985b48d06",
+      "entity": "factory-harness-auth-secrets",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "personal-secrets-selectable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Auth secrets can be scoped to a **team** or to your **personal** account. A factory agent can only select team-scoped secrets. Personal secrets remain available for your own ad hoc cloud runs; creating a factory is not required for those runs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/authentication.mdx",
+        "content_sha256": "e7b9cb730de2e20fd873c7b0675eee9fdda91d9829cd34bb8b718ddae0c1028a",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/harnesses/authentication.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/authentication/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c6d93bf119010a362ce7187c6399151ac68209e8a3aa379137da5997992aab90",
+      "claim_id": "sha256:21fde5e975a44214a7b8c93ac181a32cd9d22ea219739c585759cee9eb7c8d07",
+      "entity": "standalone-harness-auth-secrets",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "personal-secrets-selectable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Auth secrets can be scoped to a **team** or to your **personal** account. A factory agent can only select team-scoped secrets. Personal secrets remain available for your own ad hoc cloud runs; creating a factory is not required for those runs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/authentication.mdx",
+        "content_sha256": "e7b9cb730de2e20fd873c7b0675eee9fdda91d9829cd34bb8b718ddae0c1028a",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/harnesses/authentication.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/authentication/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:afc86b06ec1b4bb910f51b6278e6ac918fc645b92726d0412926ab8ef06a5bd5",
+      "claim_id": "sha256:802b7c78f6e34a0272deed82b5c8b4be4bea74e7d9c195a8b436454df1f5b6fb",
+      "entity": "claude-bedrock-credentials",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "inference-provider",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If your team consumes Anthropic models through Amazon Bedrock, use an **Anthropic Bedrock API key** or **Anthropic Bedrock access key** credential instead. Bedrock credentials route inference through AWS rather than directly to Anthropic. See [Claude Code's IAM configuration guidance](https://code.claude.com/docs/en/amazon-bedrock#iam-configuration).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/authentication.mdx",
+        "content_sha256": "e7b9cb730de2e20fd873c7b0675eee9fdda91d9829cd34bb8b718ddae0c1028a",
+        "heading": "Create an Anthropic API key",
+        "heading_anchor": "create-an-anthropic-api-key",
+        "line_end": 35,
+        "line_start": 35,
+        "path": "src/content/docs/factories/harnesses/authentication.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/authentication/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "aws-bedrock"
+        ],
+        "raw": [
+          "aws-bedrock"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6f30053a5047beeb7e4c08ffa70cae4c682bcfcd0e664680507c93a637185c7e",
+      "claim_id": "sha256:a8481e07f1e54f081e84b3f21233f7b0ab69f1303be175dff5756e85716836bf",
+      "entity": "codex-cloud-managed-secret-auth",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "chatgpt-subscription-sign-in-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For this cloud managed-secret setup, use an OpenAI API key with funded API\naccess. A ChatGPT subscription sign-in used by local Codex is a different\nauthentication path and does not authenticate factory Codex workers.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/authentication.mdx",
+        "content_sha256": "e7b9cb730de2e20fd873c7b0675eee9fdda91d9829cd34bb8b718ddae0c1028a",
+        "heading": "Connecting Codex credentials",
+        "heading_anchor": "connecting-codex-credentials",
+        "line_end": 77,
+        "line_start": 75,
+        "path": "src/content/docs/factories/harnesses/authentication.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/authentication/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:dd020be5a28cf2cdbdc56e21e3d1435201dec3efdef69ec29af852a6fd138f89",
+      "claim_id": "sha256:af08cbd61cbfb2eac8d95a3a49ac9c46e8dc5465285d1dfbc011d42d10a08222",
+      "entity": "codex-cloud-managed-secret-auth",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "inference-billed-to",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "2. Confirm the API account has funding. Runs with this credential are billed to the API account, not a ChatGPT subscription.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/authentication.mdx",
+        "content_sha256": "e7b9cb730de2e20fd873c7b0675eee9fdda91d9829cd34bb8b718ddae0c1028a",
+        "heading": "Create an OpenAI API key",
+        "heading_anchor": "create-an-openai-api-key",
+        "line_end": 82,
+        "line_start": 82,
+        "path": "src/content/docs/factories/harnesses/authentication.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/authentication/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": [
+          "openai-api-account"
+        ],
+        "raw": [
+          "openai-api-account"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f6cbd2dac0d83f8c7dc018702cb82a1c88fcfc2ddbbda84663244f760c170997",
+      "claim_id": "sha256:3e59ffc1c9924adf3574d4cd3551d31bd69ac21cd6e9b5333643b6b8f3c08830",
+      "entity": "deleted-harness-auth-secret",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "authenticates-referencing-runs",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Before deleting an auth secret, update every factory agent, schedule, or integration that references it. Runs using the deleted credential can no longer authenticate.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/authentication.mdx",
+        "content_sha256": "e7b9cb730de2e20fd873c7b0675eee9fdda91d9829cd34bb8b718ddae0c1028a",
+        "heading": "Delete a secret (irreversible)",
+        "heading_anchor": "delete-a-secret-irreversible",
+        "line_end": 130,
+        "line_start": 130,
+        "path": "src/content/docs/factories/harnesses/authentication.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/authentication/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4f0f429d676811c0da6269a4bfecd75d2a423018395f9f1de98cebf94271f8da",
+      "claim_id": "sha256:85953f26c4956c42eca07049ec110d9bd3a357438dbd85fd6d6ac600c45ef2fc",
+      "entity": "factory-harness-auth-secrets",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-typed-compatible-secret",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The dropdown only lists compatible credentials: Anthropic types for Claude Code, OpenAI for Codex, or a provider API key for Pi. Pi also requires a model from the key's provider. Factory agents require team scope. If you stored the credential as a raw value or in personal scope for a factory, create a compatible team-scoped secret using the typed flow above.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/authentication.mdx",
+        "content_sha256": "e7b9cb730de2e20fd873c7b0675eee9fdda91d9829cd34bb8b718ddae0c1028a",
+        "heading": "Troubleshooting",
+        "heading_anchor": "troubleshooting",
+        "line_end": 139,
+        "line_start": 139,
+        "path": "src/content/docs/factories/harnesses/authentication.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/authentication/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4241b2dfc3e02735edcd8b8024d695fd6ecdc260d1be7d26081c13de2f03c366",
+      "claim_id": "sha256:1523589a1d9239792a73f09f9b955069f25d16c7ae0eb07bcdee642500f27547",
+      "entity": "third-party-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "team-admin-can-disable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Your team admin has disabled the harness for your workspace. Contact your admin or pick a different harness for the run.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/authentication.mdx",
+        "content_sha256": "e7b9cb730de2e20fd873c7b0675eee9fdda91d9829cd34bb8b718ddae0c1028a",
+        "heading": "Troubleshooting",
+        "heading_anchor": "troubleshooting",
+        "line_end": 142,
+        "line_start": 142,
+        "path": "src/content/docs/factories/harnesses/authentication.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/authentication/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "e7b9cb730de2e20fd873c7b0675eee9fdda91d9829cd34bb8b718ddae0c1028a",
   "path": "src/content/docs/factories/harnesses/authentication.mdx",
   "schema_version": 1
 }

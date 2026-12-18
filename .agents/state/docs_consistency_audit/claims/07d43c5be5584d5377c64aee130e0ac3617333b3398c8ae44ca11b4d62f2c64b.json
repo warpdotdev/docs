@@ -1,5 +1,608 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:f775bbb7e2c18e4938502b1d71c76d89ea5a62538bc3c3451073175a31f92911",
+      "claim_id": "sha256:1400147b35a23b28e520775163c13ec50235dab334c9be5d34ce98c8d5c146bc",
+      "entity": "factory-integration-provided-tools",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "separate-mcp-install-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When Slack, Linear, or Jira is declared and connected for a factory, Warp makes tools from that integration available to the factory's agents. These tools use the connected integration's authorization and don't require a separate MCP installation.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/mcp.mdx",
+        "content_sha256": "18d77dd47cdf26f67f53ba4cf877cfca519a93efa0c4c1c06fb8e8ccd8bcac23",
+        "heading": "Warp-managed integration tools in factories",
+        "heading_anchor": "warp-managed-integration-tools-in-factories",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/factories/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7a4cfbef9c33e0c322ba9aa7a849756dcdb49073c5307cc7a7e633b742f6d95d",
+      "claim_id": "sha256:c5da3d5640dff38c51c33e7a6f886f2f936c7e55440b0bd43d558924743493a4",
+      "entity": "github-mcp",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "separate-mcpservers-entry-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For GitHub API operations, use [GitHub MCP](/factories/integrations/github/#github-mcp). It uses the factory's GitHub connection and is controlled by `github.mcpEnabled` or the Integrations toggle, not a separate `mcpServers` entry.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/mcp.mdx",
+        "content_sha256": "18d77dd47cdf26f67f53ba4cf877cfca519a93efa0c4c1c06fb8e8ccd8bcac23",
+        "heading": "Warp-managed integration tools in factories",
+        "heading_anchor": "warp-managed-integration-tools-in-factories",
+        "line_end": 29,
+        "line_start": 29,
+        "path": "src/content/docs/factories/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:73e299d25b6191bb6bdd8289cefe579faeb09a52ca90ea8abda3dbbd975095ba",
+      "claim_id": "sha256:243005b5fb89bf516f4ce6d103dd0700a1e41848ed846e1efc6a1255e3dc9bec",
+      "entity": "factory-slack-tools",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "require-slack-origin-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Integration-provided tools are separate from the MCP servers you configure with `mcp_servers` or `mcpServers`. They may not appear alongside user-configured servers in the factory's MCP list, even though the agent can use them during a run. For example, a scheduled factory run can use the Slack tools to post a report to a channel without Slack triggering the run.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/mcp.mdx",
+        "content_sha256": "18d77dd47cdf26f67f53ba4cf877cfca519a93efa0c4c1c06fb8e8ccd8bcac23",
+        "heading": "Warp-managed integration tools in factories",
+        "heading_anchor": "warp-managed-integration-tools-in-factories",
+        "line_end": 31,
+        "line_start": 31,
+        "path": "src/content/docs/factories/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:04fe721e7163ffd401c27a05d5768a9793e13e2df097dfe6ef6b37a00426fcde",
+      "claim_id": "sha256:a120c5c1a6e79a256e3ec598cab0368c5e2f7182e4778545310ea12da319f0fd",
+      "entity": "factory-wide-mcpservers",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "grants-to-all-workers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Replace `SENTRY_MCP_SERVER_ID` with the ID of an accessible MCP installation. Factory-wide `mcpServers` grants these servers to every worker. To scope servers to selected workers, use [`workerDefaults.mcpServers`](/factories/factory-as-code/#agentdefaultsmcpservers) (or legacy `agentDefaults.mcpServers`) or `mcpServers` in a worker's frontmatter.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/mcp.mdx",
+        "content_sha256": "18d77dd47cdf26f67f53ba4cf877cfca519a93efa0c4c1c06fb8e8ccd8bcac23",
+        "heading": "How MCP configuration works",
+        "heading_anchor": "how-mcp-configuration-works",
+        "line_end": 45,
+        "line_start": 45,
+        "path": "src/content/docs/factories/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e3c922461c8d153b1b61eebf30f02d07d75c1537c72393dfb5e9c4b094685d85",
+      "claim_id": "sha256:aea421a551cf34dd008d3525861a838be2d6c11d5df0c5e76e6a767dabe3b538",
+      "entity": "standalone-mcp-config",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "uses-snake-case-fields",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Standalone CLI and API configurations use `mcp_servers` and `warp_id`, not the factory definition's `mcpServers` and `warpId`. With the {VARS.WARP_AGENT_CLI}, pass `--mcp` to `oz agent run` or `oz agent run-cloud`, or load an agent config with `-f` / `--file`. See [MCP servers in the CLI reference](https://docs.warp.dev/agents/cli/oz-cli/mcp-servers/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/mcp.mdx",
+        "content_sha256": "18d77dd47cdf26f67f53ba4cf877cfca519a93efa0c4c1c06fb8e8ccd8bcac23",
+        "heading": "How MCP configuration works",
+        "heading_anchor": "how-mcp-configuration-works",
+        "line_end": 47,
+        "line_start": 47,
+        "path": "src/content/docs/factories/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ee7713a1c74e08f79e0b99750f41511037123dd73a6448d7359080921acfc8c9",
+      "claim_id": "sha256:2b5506c408d23f8f2ac8fce9ed2262c317d75d05c3de43f37639f0ec83f9de8a",
+      "entity": "mcp-config",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "server-count-limit",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can define any number of MCP servers in a single config.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/mcp.mdx",
+        "content_sha256": "18d77dd47cdf26f67f53ba4cf877cfca519a93efa0c4c1c06fb8e8ccd8bcac23",
+        "heading": "Supported fields",
+        "heading_anchor": "supported-fields",
+        "line_end": 68,
+        "line_start": 68,
+        "path": "src/content/docs/factories/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "any number",
+        "raw": "any number",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f7fd633d5eaa1bf76e83e1ad385971beaacfdf6ff8f33c0b4ca09022c296ae4b",
+      "claim_id": "sha256:76a2655dd64df64b44db3f8ca482f2454636e1a1b58806601c73067e2b30189c",
+      "entity": "direct-url-mcp",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "warp-hosted-requires-public-url",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-hosted"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Use `url` to connect the agent worker to an existing streamable HTTP or SSE MCP endpoint. A Warp-hosted worker requires a publicly reachable URL, while a self-hosted worker can reach a private endpoint available from its network. For credentials sent with `headers`, use HTTPS to protect them in transit.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/mcp.mdx",
+        "content_sha256": "18d77dd47cdf26f67f53ba4cf877cfca519a93efa0c4c1c06fb8e8ccd8bcac23",
+        "heading": "Connect directly by URL",
+        "heading_anchor": "connect-directly-by-url",
+        "line_end": 94,
+        "line_start": 94,
+        "path": "src/content/docs/factories/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2a1574aab7e86104473958a9fbbfbc39363d9c6530d943ceba5bddf6d68690cc",
+      "claim_id": "sha256:3fcc196a7d928616fd0b1e723f551b8a81af90aea14f2bb04f7a5c45c837fc9d",
+      "entity": "team-managed-url-mcp",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-connection-mode",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Team-managed URL servers use **Warp-managed** by default: Warp connects to the external endpoint and resolves its credentials. To use a worker-side connection, open **MCPs and apps** in the [factory dashboard](/factories/factory-dashboard/), click **New**, then click **Custom MCP**. Enter the configuration and choose **Direct** under \"Connection mode\" when that option is available.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/mcp.mdx",
+        "content_sha256": "18d77dd47cdf26f67f53ba4cf877cfca519a93efa0c4c1c06fb8e8ccd8bcac23",
+        "heading": "Connect directly by URL",
+        "heading_anchor": "connect-directly-by-url",
+        "line_end": 96,
+        "line_start": 96,
+        "path": "src/content/docs/factories/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp-managed"
+        ],
+        "raw": [
+          "warp-managed"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:801733dc38dcf951491d257f1aa3920b1347b96795301975672cda7f061d57f9",
+      "claim_id": "sha256:737403e3ff0cce6aadd6bb81ac930b80f158b7cbd22a5ffe2362ff0c5d7bf950",
+      "entity": "direct-mcp-secret-resolution",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "location",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Store `INTERNAL_MCP_TOKEN` as a [managed secret](/factories/secrets/). Direct URL and stdio connections resolve secret placeholders in the agent runtime; Warp-managed URL connections resolve them in Warp before connecting. For standalone secret setup, see [Agent Secrets](https://docs.warp.dev/platform/secrets/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/mcp.mdx",
+        "content_sha256": "18d77dd47cdf26f67f53ba4cf877cfca519a93efa0c4c1c06fb8e8ccd8bcac23",
+        "heading": "Connect directly by URL",
+        "heading_anchor": "connect-directly-by-url",
+        "line_end": 109,
+        "line_start": 109,
+        "path": "src/content/docs/factories/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "agent-runtime"
+        ],
+        "raw": [
+          "agent-runtime"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:67c8e611cc2f48d9bc4dcfcf2f8c0b397b216e0022efb48af5682a198061b354",
+      "claim_id": "sha256:68f76ce6a1704e54fde92bb50208257df5838ae5e38b165941a62c066d1b7998",
+      "entity": "warp-managed-mcp-secret-resolution",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "location",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Store `INTERNAL_MCP_TOKEN` as a [managed secret](/factories/secrets/). Direct URL and stdio connections resolve secret placeholders in the agent runtime; Warp-managed URL connections resolve them in Warp before connecting. For standalone secret setup, see [Agent Secrets](https://docs.warp.dev/platform/secrets/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/mcp.mdx",
+        "content_sha256": "18d77dd47cdf26f67f53ba4cf877cfca519a93efa0c4c1c06fb8e8ccd8bcac23",
+        "heading": "Connect directly by URL",
+        "heading_anchor": "connect-directly-by-url",
+        "line_end": 109,
+        "line_start": 109,
+        "path": "src/content/docs/factories/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "warp"
+        ],
+        "raw": [
+          "warp"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b9ff3523ea17f888c592ced09062c380b91710144a70242cdf209583ffa1e93f",
+      "claim_id": "sha256:0b1834cc1778239c4f30a0dd59a3fb9665aeb32745026d136434a33ecb4e0227",
+      "entity": "omitting-run-mcpservers",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "removes-factory-provided-servers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* Omitting run-level `mcp_servers` does not remove servers supplied by the agent or factory configuration. Factory runs can also receive [Warp-managed integration tools](#warp-managed-integration-tools-in-factories), separately from user-configured MCP servers.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/mcp.mdx",
+        "content_sha256": "18d77dd47cdf26f67f53ba4cf877cfca519a93efa0c4c1c06fb8e8ccd8bcac23",
+        "heading": "Requirements and defaults",
+        "heading_anchor": "requirements-and-defaults",
+        "line_end": 153,
+        "line_start": 153,
+        "path": "src/content/docs/factories/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a3b446e25f276e8017e2110ce8e04725ffb4df6dce8c2418035d76457a12e875",
+      "claim_id": "sha256:101d13939dfae4b11e0fd5b106f7dffbaa904e934dc33679c9585b1e3af89810",
+      "entity": "standalone-integration-mcp-ids",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "general-service-aliases",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* Integration IDs (`linear`, `slack`, or `jira`) are not general aliases for a service in an ordinary standalone CLI run. Use a configured MCP installation or URL for those runs. Factory runs use their declared and connected integrations; standalone Jira-triggered workflows have [separate integration setup](/platform/integrations/jira/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/mcp.mdx",
+        "content_sha256": "18d77dd47cdf26f67f53ba4cf877cfca519a93efa0c4c1c06fb8e8ccd8bcac23",
+        "heading": "Requirements and defaults",
+        "heading_anchor": "requirements-and-defaults",
+        "line_end": 156,
+        "line_start": 156,
+        "path": "src/content/docs/factories/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:33664f00d7a39ac9ba7511b4e59ef19e5bcfd0d0af3fc6dc7f714cdcb815837c",
+      "claim_id": "sha256:4a759e0093e52ba7560574f09bd17c276d3efbf41dec1bf73f106be8b6f20f2b",
+      "entity": "cloud-mcp-oauth",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "interactive-login-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Cloud agents support OAuth-protected MCP servers through a **managed MCP installation** \u2014 a cloud run can't complete an interactive browser login, so authorization happens ahead of time instead.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/mcp.mdx",
+        "content_sha256": "18d77dd47cdf26f67f53ba4cf877cfca519a93efa0c4c1c06fb8e8ccd8bcac23",
+        "heading": "OAuth authentication",
+        "heading_anchor": "oauth-authentication",
+        "line_end": 160,
+        "line_start": 160,
+        "path": "src/content/docs/factories/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4ec11cadeac2af6f5231357de5a9d2ce1319a9c3381c94b00ac4adcd4179086c",
+      "claim_id": "sha256:6630672a9d89bab4e427cfdaf2f1ef7ee9a5c4d1f7d09360d9db674e05f8231f",
+      "entity": "managed-mcp-oauth",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "opens-browser-during-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Cloud runs use the stored authorization without opening a browser. The legacy [{VARS.WEB_APP} Integrations page](https://docs.warp.dev/platform/oz-web-app/#integrations) also provides managed MCP setup for standalone workflows.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/mcp.mdx",
+        "content_sha256": "18d77dd47cdf26f67f53ba4cf877cfca519a93efa0c4c1c06fb8e8ccd8bcac23",
+        "heading": "OAuth authentication",
+        "heading_anchor": "oauth-authentication",
+        "line_end": 168,
+        "line_start": 168,
+        "path": "src/content/docs/factories/mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "18d77dd47cdf26f67f53ba4cf877cfca519a93efa0c4c1c06fb8e8ccd8bcac23",
   "path": "src/content/docs/factories/mcp.mdx",
   "schema_version": 1
