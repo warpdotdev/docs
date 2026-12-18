@@ -187,7 +187,7 @@ workerDefaults:
 | <span id="schemaversion" />`schemaVersion` | Yes | None | `v1alpha1`. Existing definitions using the compatible alias `v1alpha2` remain supported, with or without a blueprint. |
 | <span id="name" />`name` | Yes | None | The factory's name. |
 | <span id="description" />`description` | No | Not specified | What the factory is for. |
-| `extends` | No | None | One or more shared `settings` blocks (`<alias>/<name>` or a list of references) imported from your own shared-source repositories. Requires an Enterprise plan; see [Hosting your own shared factory components](/factories/shared-components/hosting-your-own/). |
+| `extends` | No | None | One or more shared `settings` blocks (`<alias>/<name>` or a list of references) imported from your own shared-source repositories. See [Hosting your own shared factory components](/factories/shared-components/hosting-your-own/). |
 
 ### `blueprint`
 
@@ -1381,7 +1381,7 @@ include:
 
 ## `imports/<alias>.yaml`
 
-**Optional resource. Enterprise plan.**
+**Optional resource.**
 Selects shared components from your own Git repository containing `warp-factory-component-exports.yaml`. The file name without `.yaml` becomes the `<alias>` used to reference imported components as `<alias>/<name>` (`warp` and `team` are reserved). See [Hosting your own shared factory components](/factories/shared-components/hosting-your-own/) for repository layout, rollouts, and override workflows.
 
 ```yaml title="imports/platform.yaml"
