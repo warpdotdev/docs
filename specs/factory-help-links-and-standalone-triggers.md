@@ -8,6 +8,8 @@ The requester approved preserving the navigation consolidation already merged in
 - Retain both standalone schedule pages, their purposes, and their compatibility anchors. Update new overview links to `/platform/integrations/`.
 - Treat the original inventory below as the historical baseline. Verify outcomes against current `main`; links already corrected there don't need to be changed again.
 
+Factory AWS/GCP setup remains deferred under the partial-delivery rule: this change does not establish its production release. Publish and check the Jira, Linear, and schedule destinations before changing dependent product help links. Real provider authorization and scheduled firing remain untested.
+
 ## Summary
 
 Correct links that send a factory user to standalone Oz setup. Complete the missing procedures before product help links depend on them. Keep supported standalone trigger, schedule, integration, CLI, and API workflows available. This work changes documentation and help destinations, not integration behavior.
@@ -15,7 +17,7 @@ Correct links that send a factory user to standalone Oz setup. Complete the miss
 - Work item and authoritative audit: [docs#1019](https://github.com/warpdotdev/docs/issues/1019).
 - Origin and interview record: [requester thread](https://warpdev.slack.com/archives/C09BVK0PL3Y/p1794417742638899).
 - Starting example: [warp-server#21630](https://github.com/warpdotdev/warp-server/pull/21630) already fixed the workspace Jira **Docs** button. Do not duplicate it.
-- Spec status: **Awaiting approval.** Scope confirmation is not approval to implement.
+- Spec status: **Original scope approved** at `69cc5c8f` ([approval record](https://github.com/warpdotdev/docs/pull/1020#issuecomment-6810810391)), with the navigation amendment above. HYC approved docs commit `cab74dce` on December 3; that approval does not establish review of subsequent revisions.
 - Spec baseline: docs `aa38334328a4a54b67d1058e1e615335ac20002f`.
 - Audit source revisions: docs `bb1d0e5daaca849adebaadfaea37863ffce549a4`; warp-server `557cde19a04a5a0d8bf6e5ddf10c27a46136a53d`; warp `2b2ed236f087b47b463f1cd55598485dd7965338`.
 - Source inspection does not establish the customer's deployed version or account access.
@@ -28,7 +30,7 @@ Correct links that send a factory user to standalone Oz setup. Complete the miss
 4. Cloud-provider help from a factory opens factory environment instructions. Those instructions reuse the shared AWS/GCP federation prerequisites and trust policies.
 5. A reader can configure recurring work for a factory without following an Oz standalone schedule procedure. A reader who wants an Oz standalone schedule can still use its current web, CLI, and API documentation.
 6. Existing shared billing, security, identity, session viewing, API, GitHub installation, and Slack workspace-app instructions remain accessible. Do not replace links only because their paths contain `/platform/` or their names contain Oz.
-7. Retain all three `/platform/triggers/` pages and their purposes. Do not redirect, remove, or repurpose a supported page.
+7. Preserve the combined `/platform/integrations/` overview and existing `/platform/triggers/` redirect from #1138. Retain both standalone schedule pages and their purposes.
 8. Record each audit finding as changed, intentionally retained, or incomplete. An incomplete finding names the missing verification and dependent links that remain unchanged.
 
 ## Technical design
@@ -91,7 +93,7 @@ Extend existing `components/integration-setup/__tests__/integration-education.te
 
 | Page | Decision | Required change and retained purpose |
 | --- | --- | --- |
-| `/platform/triggers/` | Keep and update | Make standalone schedules, CLI/API entry points, CI, and standalone integrations explicit. Link factory intake to factory automations. Mark custom webhooks as a factory feature, not an equivalent standalone integration. |
+| `/platform/triggers/` | Preserve consolidation from #1138 | Keep the existing redirect to `/platform/integrations/`, which owns the combined overview. Do not restore a duplicate page. Retain the two schedule pages below. |
 | `/platform/triggers/scheduled-agents/` | Keep and update | Preserve the standalone CLI schedule reference and its supported create/list/get/update/pause/unpause/delete workflows. Add an early factory recurring-automation alternative. Keep `#scheduling-a-skill` and links to run identity. |
 | `/platform/triggers/scheduled-agents-quickstart/` | Keep and update | Preserve the standalone Oz web schedule workflow. Add the factory alternative. Verify its exact current controls and example skill before changing procedural claims. Keep `#run-identity-and-pull-request-authorship`. Do not turn this page into a factory quickstart. |
 | `/platform/integrations/` and `/platform/integrations/quickstart/` | Keep and narrowly update | State which task is standalone and direct factory configuration to the factory connection hub. Retain supported standalone setup and CLI instructions. |
@@ -102,7 +104,7 @@ Support evidence in the audit includes `warp/crates/warp_cli/src/schedule.rs:51-
 
 ### Inbound links and navigation
 
-- Keep the three trigger pages in `src/sidebar.ts:696-705`. Do not move or hide them. `src/sidebar.ts`, not an inline `astro.config.mjs` list, owns this navigation.
+- Preserve current navigation for the combined triggers-and-integrations overview and both standalone schedule pages in `src/sidebar.ts`. Do not restore the deleted overview entry.
 - Change the factory connection-hub and environment links listed above.
 - Keep the explicitly standalone link in `factories/automations.mdx:130`.
 - Keep the standalone schedule continuation in `factories/api-and-sdk/quickstart.mdx:99`; clarify its standalone label without changing that page's API-run task.
@@ -148,7 +150,7 @@ If a workflow cannot be verified:
 - The requester confirmed: “yes please fix any of these wrong links, missing setup instructions, etc”.
 - The orchestrator relayed this as affirmative answers to the three interview recommendations: include missing procedures, use shared AWS/GCP canonical content with factory sections, and allow verified partial delivery with incomplete tracking.
 - Keep the existing supported standalone workflows and shared references. The issue already established this constraint; it was not reopened as a retirement question.
-- No instruction waived the spec or its approval. This record does not claim final spec approval.
+- Original spec approval is recorded in the Summary. The requester separately approved the navigation amendment above; focused review of the updated docs and conflict resolution remains pending.
 
 ## Assumptions
 
@@ -173,7 +175,7 @@ If a workflow cannot be verified:
 - **V1 — Inventory closure:** For every wrong-link and setup-gap row in issue #1019, the implementation PR/issue states source, old destination, final destination, and changed/retained/incomplete outcome. Compare the final diff to the matrices above. Incomplete rows name the blocker and unchanged dependent links.
 - **V2 — Complete task paths:** Walk each new Jira, Linear, recurring-automation, AWS, and GCP procedure from its prerequisites through its success check. Cite live-product confirmation or the relevant source and availability evidence for each changed technical claim. Run `python3 .agents/skills/doc_quality_policy/server_rollout.py check jira linear schedule federation` from docs; inspect each result for relevance. A successful helper result alone does not prove UI access or release.
 - **V3 — Links and anchors:** Run `python3 .agents/skills/check_for_broken_links/check_links.py --internal-only`. After the build, inspect each changed target's generated HTML in `.vercel/output/static/` and assert its fragment ID exists. Include product-link targets, which the docs-source scan cannot discover. Report unrelated baseline failures separately; no changed target may remain broken.
-- **V4 — Standalone compatibility:** Run `npm run test:article-retirements` and `npm run test:platform-reference-migration`. Confirm the three trigger pages remain in navigation, the historic schedule redirect remains, and `#scheduling-a-skill` and `#run-identity-and-pull-request-authorship` still resolve. Compare the retained inbound groups above to the diff; no retained workflow is removed.
+- **V4 — Standalone compatibility:** Run `npm run test:article-retirements` and `npm run test:platform-reference-migration`. Confirm the combined overview and both schedule pages remain in navigation, the overview and historic schedule redirects remain, and `#scheduling-a-skill` and `#run-identity-and-pull-request-authorship` still resolve. Compare the retained inbound groups above to the diff; no retained workflow is removed.
 - **V5 — Docs repository checks:** Run `python3 .agents/skills/style_lint/style_lint.py --changed`, then `npm run typecheck`, `npm run test:heading-vars`, `npm run build`, `npm run test:heading-tocs`, and `npm run test:homepage-json-ld` in that order. Apply the selected drafting skills and current compression/PR-contract checks to public content. Record exact commands, results, and baseline failures.
 - **V6 — Publication gate:** Before shipping dependent product changes, request each published target and open its exact fragment in a browser. Confirm the requested task heading renders. A 200 response without the right section is insufficient.
 
