@@ -196,10 +196,10 @@ Use `provider: jira` with the [Jira integration](/factories/integrations/jira/).
 | --- | --- | --- |
 | `issue_created`, `issue_labeled` | `project_keys`, `labels`, `jql` | `{project_keys: [ENG], labels: [factory-ready]}` |
 | `status_changed` | `project_keys`, `status_ids`, `jql` | `{project_keys: [ENG], status_ids: ["10001"]}` |
-| `agent_session_created` | `project_keys`, `labels`, `keywords`, `jql` | `{project_keys: [ENG], labels: [factory-ready]}` |
-| `app_mentioned` | `project_keys`, `labels`, `keywords`, `jql` | `{project_keys: [ENG], keywords: [investigate]}` |
+| `agent_session_created` | `project_keys`, `labels`, `keywords`, `jql`, `custom_app_only` | `{project_keys: [ENG], labels: [factory-ready]}` |
+| `app_mentioned` | `project_keys`, `labels`, `keywords`, `jql`, `custom_app_only` | `{project_keys: [ENG], keywords: [investigate]}` |
 
-`project_keys` uses keys such as `ENG`; `status_ids` uses string IDs, not status names. Labels are case-sensitive names. `issue_labeled` matches newly added included labels and checks excluded labels against the current set. Session and mention labels refer to the issue's current labels. Jira has no authoring aliases.
+`project_keys` uses keys such as `ENG`; `status_ids` uses string IDs, not status names. Labels are case-sensitive names. `issue_labeled` matches newly added included labels and checks excluded labels against the current set. Session and mention labels refer to the issue's current labels. Set `custom_app_only: true` on `agent_session_created` or `app_mentioned` to match only events from the factory's [custom Jira app](/factories/integrations/jira/#set-up-a-custom-jira-app). Jira has no authoring aliases.
 
 `app_mentioned` matches comments that mention the installed Warp app, including replies. Its keywords match the comment's text, excluding mention markup, not the issue's title or description. For `agent_session_created`, `keywords` is accepted for compatibility but doesn't restrict matching; use projects and labels, or `jql`, to narrow sessions.
 
