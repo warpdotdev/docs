@@ -590,7 +590,7 @@ integrations:
       autoRespondToThreadReplies: false
 ```
 
-To bind a [custom Linear OAuth app](/factories/integrations/linear/#set-up-a-custom-linear-app) to a factory, add `linear.app` with both `clientId` and `secretName`:
+To connect a [custom Linear OAuth app](/factories/integrations/linear/#set-up-a-custom-linear-app) to a factory, add `linear.app` with both `clientId` and `secretName`:
 
 ```yaml
 integrations:
@@ -602,9 +602,9 @@ integrations:
 ```
 
 * **`linear.app.clientId`** - The OAuth client ID from your Linear application. Each factory requires its own unique client ID.
-* **`linear.app.secretName`** - Name of a team **Integration app credential** secret holding the Linear client secret and webhook signing secret. Each factory requires its own secret, and `linear.app` can't be declared inside a shared `settings/` block.
+* **`linear.app.secretName`** - Name of a team [integration app credential](/factories/secrets/#creating-an-integration-app-credential) holding the Linear client secret and webhook signing secret. Each factory requires its own secret, and `linear.app` can't be declared inside a shared `settings/` block.
 
-[Custom Jira apps](/factories/integrations/jira/#set-up-a-custom-jira-app) are bound outside `factory.yaml`. Declare `{ type: jira }` under `integrations`, configure Jira automations under `automations/`, and complete the Forge app setup in **Settings** > **Integrations** > **Jira**.
+[Custom Jira apps](/factories/integrations/jira/#set-up-a-custom-jira-app) are configured in Warp rather than in `factory.yaml`. Declare `{ type: jira }` under `integrations`, configure Jira automations under `automations/`, and complete the Forge app setup in **Settings** > **Integrations** > **Jira**.
 
 For issue discovery and routing, use automation filters such as `team_ids` and `project_keys`.
 

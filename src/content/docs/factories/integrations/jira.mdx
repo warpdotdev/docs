@@ -18,27 +18,9 @@ Connect Jira Cloud to your factory so your team can start factory work without l
 
 For a new shared Jira connection, involve your Warp team owner or admin on self-serve, or workspace owner or admin on Enterprise, to coordinate setup. Once the site is connected, an Editor can attach it to the factory. [Personal Jira account linking](/platform/integrations/jira/#connecting-your-jira-account-to-warp) is a separate step for each person who starts work.
 
-## Shared Warp app vs. custom Jira app
-
-Every factory using Jira relies on the workspace's shared Warp Jira Marketplace app. You can also attach one custom Atlassian Forge app per factory to give that factory its own Jira identity.
-
-| Aspect | Shared Warp app | Custom Jira app |
-| --- | --- | --- |
-| Ownership and maintenance | Warp owns and maintains the Marketplace app for your workspace. | Your team creates and owns one manifest-only Forge app per factory via the Forge CLI (`@forge/cli` 13.3 or later). Warp never receives your Forge developer credentials. |
-| Shared-app dependency | Standalone; no additional Forge app required. | Requires the shared Warp Jira app to stay installed and connected on the same Jira Cloud site. The shared app continues to own site access, project grants, personal account linking, JQL evaluation, and Jira product events (`issue_created`, `issue_labeled`, `status_changed`, and `app_mentioned` delivery). |
-| Interaction pattern | Mention `@Warp` or assign a work item to **Warp**. | Mention `@<AppName>` (up to 30 characters; `Warp` is reserved) or select it in "Assignee". Only that factory handles sessions and mentions for its custom app. |
-| Write attribution | Writes are attributed to the shared Warp app, gated by the linked human's Jira permissions. | After cutover, Jira writes are authored by the custom app's system user, still gated by the linked human's Jira permissions. |
-
-### Cutover and disconnect behavior
-
-Before a custom Jira app completes its first verified install, `@Warp` routing and default write attribution continue unchanged. After the first verified install:
-
-* New `@Warp` agent sessions exclude the factory, while existing `@Warp` sessions stay on `@Warp`.
-* Mentioning `@Warp` on a work item mapped to a custom-app run returns a pointer to `@<AppName>`.
-* If the custom Forge app is uninstalled or its token expires, Warp doesn't fall back to `@Warp`; **Settings** > **Integrations** > **Jira** shows recovery steps until you reinstall or disconnect the custom app.
-* Disconnecting the custom app in Warp restores `@Warp` routing eligibility and write attribution without removing the shared Jira connection or existing automations. Any automation that still sets `custom_app_only: true` continues to ignore `@Warp` events until you update its filter.
-
 ## Connect Jira and add an automation
+
+Most teams use the shared Warp app from the Atlassian Marketplace. If you want a factory to appear under its own name and avatar in Jira, [set up a custom Jira app](#set-up-a-custom-jira-app) after connecting the shared app.
 
 1. **Open Jira setup.** Choose **Jira** while creating a factory. To connect it later, open the top-level **Integrations** page in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, find **Jira**, and click **Connect**.
 2. **Install Warp for Jira and connect the site.** A Jira site admin installs the app on the Jira Cloud site. In Jira, open **Apps** > **Manage apps** > **Warp** > **Configure**, then click **Connect to Warp**. Once connected, Jira is available to every factory in the workspace. See the [Jira installation steps](/platform/integrations/jira/#setup) for the full app flow.
@@ -80,16 +62,25 @@ This automation sends Jira sessions from work items in the `ENG` project with th
 
 ## Set up a custom Jira app
 
-Only Jira site admins can create and install a custom Jira app. Before starting, confirm the shared Warp Jira app is installed and connected on the target Jira Cloud site.
+If you want teammates to mention or assign a factory by its own name in Jira instead of `@Warp`, you can attach one custom Atlassian Forge app to that factory.
 
-Unlike Linear, custom Jira app bindings are stored outside `factory.yaml`, so there is no custom app credential block in `factory.yaml`. A factory [Editor](/factories/permissions/) can set up or disconnect the custom Jira app in **Settings** > **Integrations** > **Jira** for both Warp-managed and externally managed factories.
+| Difference | Shared Warp app (recommended) | Custom Jira app |
+| --- | --- | --- |
+| Ownership and maintenance | Warp owns and maintains the Marketplace app for your workspace. | Your team creates and maintains one Forge app per factory using the Forge CLI (`@forge/cli` 13.3 or later). Warp never receives your Forge developer credentials. |
+| Shared app requirement | Works on its own with no extra app required. | Requires the shared Warp app to stay installed and connected on the same Jira Cloud site. The shared app continues to handle site access, project access, personal account linking, JQL filtering, and Jira work-item events (`issue_created`, `issue_labeled`, `status_changed`, and `app_mentioned` delivery). |
+| How teammates use it | Mention `@Warp` or assign a work item to **Warp**. | Mention `@<AppName>` (up to 30 characters; `Warp` is reserved) or select it in "Assignee". Only that factory handles sessions and mentions for its custom app. |
+| Who posts updates in Jira | Comments and updates appear from the shared Warp app, using the linked teammate's Jira permissions. | Comments and updates appear from your custom app, still using the linked teammate's Jira permissions. |
+
+Only Jira site admins can create and install a custom Jira app. Before starting, confirm the shared Warp app is installed and connected on the target Jira Cloud site.
+
+Unlike Linear, custom Jira apps are configured in Warp rather than in `factory.yaml`. A factory [Editor](/factories/permissions/) can set up or disconnect a custom Jira app in **Settings** > **Integrations** > **Jira** for both Warp-managed and externally managed factories.
 
 ### Additional step for externally managed factories
 
-Before running the setup steps below on an externally managed factory:
+Before running the setup steps below on a factory managed in an external Git repository:
 
 1. Declare `{ type: jira }` under `integrations` in `factory.yaml`.
-2. Add your Jira automations under `automations/` (Warp doesn't seed automations into external repositories). To restrict an `agent_session_created` or `app_mentioned` trigger to the custom app, set `filter.custom_app_only: true`.
+2. Add your Jira automations under `automations/` (Warp doesn't create default automations automatically in external repositories). To restrict an `agent_session_created` or `app_mentioned` trigger to the custom app, set `filter.custom_app_only: true`.
 3. Commit and sync the factory, then complete the setup steps below.
 
 ### Register, deploy, and install the custom app
@@ -97,15 +88,17 @@ Before running the setup steps below on an externally managed factory:
 1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open your factory and go to **Settings** > **Integrations** > **Jira**. On a Warp-managed factory where Jira isn't attached yet, click **Connect**, select **Custom app**, and continue. If Jira is already connected (or on an externally managed factory), click **Set up custom app**.
 2. Enter a "Jira agent name" (30 characters or fewer; `Warp` is reserved) and click **Set up custom Jira app**.
 3. Install `@forge/cli` 13.3 or later, run `forge login`, and run the registration script (`warp-jira-register.sh`) shown in Warp. To register manually instead, save the provided bootstrap `manifest.yml` and run `forge register`.
-4. Copy the Forge App ID (`ari:cloud:ecosystem::app/<uuid>`), enter it in "Forge App ID", and click **Save and continue**. On Warp-managed factories, Warp seeds default `jira-agent-sessions` and `jira-app-mentions` automations with `filter: { custom_app_only: true }` if missing.
+4. Copy the Forge App ID (`ari:cloud:ecosystem::app/<uuid>`), enter it in "Forge App ID", and click **Save and continue**. On Warp-managed factories, Warp adds default `jira-agent-sessions` and `jira-app-mentions` automations with `filter: { custom_app_only: true }` if missing.
 5. Run the deployment script (`warp-jira-deploy.sh`) shown in Warp, or save the final `manifest.yml` in a new directory and run `forge deploy -e production --approve SYSTEM_USER_CHANGE_RULE` followed by `forge install -e production`. When prompted, select Jira and enter the required site URL.
 
 Warp verifies the installation automatically and updates the status to **Connected**. The custom Forge app requests `read:jira-work`, `write:jira-work`, `read:jira-user`, and `read:app-system-token`.
 
+Once installed, teammates mention or assign your custom app instead of `@Warp` for this factory. Existing `@Warp` sessions continue on `@Warp`, and mentioning `@Warp` on a work item handled by the custom app replies with a reminder to use `@<AppName>` instead. If the custom app is uninstalled in Jira or loses access, Warp doesn't switch back to `@Warp` automatically; **Settings** > **Integrations** > **Jira** shows recovery steps until you reinstall or disconnect it.
+
 ### Customize icons and disconnect
 
 * **Customize icons** - After the custom app is connected, click **Configure** in **Settings** > **Integrations** > **Jira** to download the factory icon. Upload it via **Change avatar** in **Atlassian Developer Console Settings**, then run the generated Forge CLI command to bundle and redeploy the Rovo agent avatar.
-* **Disconnect** - Click **Disconnect custom Jira app** in **Settings** > **Integrations** > **Jira** to restore `@Warp` routing eligibility and write attribution. On each Jira automation that should handle shared-app sessions or mentions, remove `custom_app_only` or set `custom_app_only: false` (preserving your other filters), sync the factory, and test with an `@Warp` mention or assignment. Uninstall the custom app separately on your Jira site and in Atlassian Developer Console.
+* **Disconnect** - Click **Disconnect custom Jira app** in **Settings** > **Integrations** > **Jira** to stop using the custom app and let `@Warp` route to this factory again. Existing automations and the shared Jira connection stay in place, and any automation that still sets `custom_app_only: true` continues to ignore `@Warp` events. Remove `custom_app_only` or set `custom_app_only: false` on automations that should handle `@Warp` requests (keeping your other filters), sync the factory, and test with an `@Warp` mention or assignment. Uninstall the custom app separately on your Jira site and in Atlassian Developer Console.
 
 ## Filter which sessions start runs
 
