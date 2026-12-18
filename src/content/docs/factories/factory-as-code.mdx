@@ -529,7 +529,7 @@ mcpServers:
 ### `hooks`
 
 **Optional.**
-[Agent Hooks](/factories/agent-hooks/) directories applied to every declared worker. Top-level `hooks` cannot be cleared by a worker and don't apply to Scorers or the Self-improvement agent. Requires the Warp Agent harness (`harness.type: oz` or `model: ...`) on every worker that receives hooks; sync rejects `hooks` when any affected worker, automation, or benchmark uses another harness.
+[Agent hooks](/factories/agent-hooks/) directories applied to every declared worker. Top-level `hooks` cannot be cleared by a worker and don't apply to Scorers or the Self-improvement agent. Requires the Warp Agent harness (`harness.type: oz` or `model: ...`) on every worker that receives hooks; sync rejects `hooks` when any affected worker, automation, or benchmark uses another harness.
 
 {/* TODO: Document allowDeferred on hook entries once deferred factory repositories (repositories[].deferred) are documented. */}
 
@@ -841,7 +841,7 @@ All frontmatter keys are optional.
 | `model`, `harness` | Override the corresponding [`workerDefaults`](#workerdefaults). Set at most one. |
 | `runner`, `environmentId`, `secrets`, `mcpServers`, `workerHost`, `computerUseModel` | Override the corresponding [`workerDefaults`](#workerdefaults), subject to each field's inheritance rules. |
 | `assignmentCommands` | List of shell-command strings for each assignment. Inherits [`workerDefaults.assignmentCommands`](#workerdefaultsassignmentcommands) when omitted. A declared list replaces the defaults; `[]` clears them. |
-| `hooks` | Overrides [`workerDefaults.hooks`](#agentdefaultshooks) (use `hooks: []` to clear) and takes merge and deduplication priority over factory-level [`hooks`](#hooks) (matching hooks run concurrently). Requires the Warp Agent harness. See [Agent Hooks](/factories/agent-hooks/). |
+| `hooks` | Overrides [`workerDefaults.hooks`](#agentdefaultshooks) (use `hooks: []` to clear) and takes merge and deduplication priority over factory-level [`hooks`](#hooks) (matching hooks run concurrently). Requires the Warp Agent harness. See [Configuring agent hooks](/factories/agent-hooks/). |
 | `requiredRepos` or `required_repos` | Repositories already attached to the factory that must be cloned eagerly for runs of this worker using the factory-managed workspace, even if marked `deferred: true` in [`repositories`](#repositories). An explicit `environmentId` override retains its own repository preparation instead. Each entry takes `owner`, `name`, and optional `codeForge` (required only when the same `owner` and `name` are attached on more than one code forge). Set only one of `requiredRepos` or `required_repos`. |
 | `idleTimeoutMinutes` | Keeps a completed session available for follow-up for 1 through 60 minutes. Omit it or use `null` to inherit. Without an inherited or run-level value, Warp uses 10 minutes, or 60 minutes for an orchestrated child run. |
 
