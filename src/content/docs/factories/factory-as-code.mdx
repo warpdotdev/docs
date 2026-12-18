@@ -1401,7 +1401,7 @@ workers:
 | `bundles` | No | Non-empty list of unique bundle names defined in `warp-factory-component-exports.yaml`. |
 | `blueprints`, `workers`, `settings`, `runners`, `automations`, `scorers`, `routers`, `skills` | No | Per-kind selector objects, each requiring non-empty `include` and accepting optional `exclude`. |
 
-`ref` accepts a 40-character lowercase hexadecimal commit SHA, a branch name, or a tag name (a branch wins over a tag with the same name; 64-character SHAs are unsupported). Omitting `ref` tracks the default branch.
+`ref` accepts a 40-character lowercase hexadecimal commit SHA, a branch name, or a tag name (64-character SHAs are unsupported). If a new ref matches both a branch and a tag, disambiguate it with `heads/<name>` or `tags/<name>`; already-applied refs retain their established branch or tag kind. Omitting `ref` tracks the default branch.
 
 Customer-hosted `settings`, `runners`, `automations`, `scorers`, and `routers` also support `extends: <alias>/<name>` (plus direct-import overrides at `@<alias>/<name>` paths). Inheritance supports up to two `extends` steps below the factory, or three steps when a local `@<alias>/<name>` override directly extends `<alias>/<name>`.
 

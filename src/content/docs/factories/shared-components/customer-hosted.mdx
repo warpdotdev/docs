@@ -87,11 +87,10 @@ source: github.com:acme/factory-components@main
 path: platform
 bundles:
   - standard-review
+  - org-baseline
 workers:
   include: [foreman, reviewer]
   exclude: [experimental-worker]
-settings:
-  include: [org-defaults]
 ```
 
 Import file fields:
@@ -105,7 +104,7 @@ Selected `workers`, `runners`, `automations`, `scorers`, `routers`, and `skills`
 
 ### Git ref resolution
 
-* **Branch or tag name** - Resolves to the matching branch or tag. When a branch and a tag share the same name, the branch takes precedence.
+* **Branch or tag name** - Resolves to the matching branch or tag. If a new ref matches both a branch and a tag, validation rejects the ambiguous name; disambiguate it with `heads/<name>` or `tags/<name>`. Already-applied refs retain their established branch or tag kind.
 * **Commit SHA** - Pin a 40-character lowercase hexadecimal commit SHA. 64-character SHAs are not supported.
 * **Omitted `ref`** - Tracks the latest commit on the repository's default branch.
 
@@ -158,7 +157,7 @@ For full schema details, cross-source references, and `<slot>`/`<choice>` syntax
 ## Rollouts and version pinning
 
 * **Track a branch** - When `source` names a branch or omits `ref` (tracking the default branch), pushes to that branch in GitHub, GitLab, or Azure DevOps trigger automatic rollouts to every factory following that shared source.
-* **Pin a revision** - When `source` pins a tag or a 40-character commit SHA, the factory stays on that revision until you change `imports/<alias>.yaml`.
+* **Pin a tag or commit SHA** - Tags do not trigger branch-push rollouts, though a moved tag can resolve to a new commit on a later factory sync. For an immutable revision pin, use a full 40-character lowercase commit SHA.
 
 :::caution
 Ejecting in the factory dashboard applies only to Warp-hosted components. Add a local `@<alias>/<name>` or `factory.yaml` override to customize one factory, or edit the shared-source repository to update all consuming factories.

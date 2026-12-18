@@ -155,7 +155,7 @@ To update the factory, push your changes to a separate branch, then review and m
 
 For a file-managed factory, `runners/*.yaml` in the repository is the source of truth. Anything managed in an external repository is read-only in Settings.
 
-When a factory inherits settings from a [customer-hosted shared `settings` block](/factories/shared-components/customer-hosted/), Settings shows whether each inherited section is using the shared default or a local override. On Warp-managed definitions, you can reset customized settings back to their shared defaults before saving.
+On Warp-managed definitions that inherit settings from a [customer-hosted shared `settings` block](/factories/shared-components/customer-hosted/), Settings shows whether each inherited section uses the shared default or a local override, and lets you reset customized settings back to their shared defaults before saving. For definitions managed in an external Git repository, inspect `factory.yaml` directly to view or edit local overrides.
 
 ## Related pages
 
