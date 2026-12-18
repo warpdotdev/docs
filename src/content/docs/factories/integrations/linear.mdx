@@ -77,7 +77,7 @@ For factories managed in an external Git repository, you store the app's secrets
 5. Return to **Settings** > **Integrations** > **Linear**. Click **Check Linear app status** if the synced configuration hasn't appeared yet, then click **Install in Linear**.
 6. Mention the custom app on a Linear issue and confirm the matching run appears in your factory dashboard.
 
-To rotate credentials on an externally managed factory, follow [rotating an integration app credential](/factories/secrets/#creating-an-integration-app-credential). To switch back to the shared Warp app, remove `app` from the `linear` entry in `factory.yaml` and sync. To disconnect Linear entirely, remove the `linear` entry and sync, then delete the OAuth application in Linear.
+To rotate credentials on an externally managed factory, follow the [Linear rotation steps](/factories/secrets/#linear). To switch back to the shared Warp app, remove `app` from the `linear` entry in `factory.yaml` and sync. To disconnect Linear entirely, remove the `linear` entry and sync, then delete the OAuth application in Linear.
 
 ## Route agent sessions
 
