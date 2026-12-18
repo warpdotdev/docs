@@ -18,7 +18,7 @@ Agent hooks apply only to factory runs using the Warp Agent harness (`harness.ty
 
 Warp never scans repositories or home directories for hook files automatically. You explicitly select each hook directory in your factory definition.
 
-* **One-time startup load** - Warp parses and finalizes hook definitions once at startup; later config edits don't affect the active run, though referenced scripts are read on execution.
+* **One-time startup load** - Warp parses and finalizes hook definitions once at startup; later config edits don't affect the active run, though referenced scripts are read on execution. Hooks with `allowDeferred: true` load once when their deferred repository is checked out.
 * **Tightening-only permissions** - Hooks can deny an action or require confirmation, but a hook `allow` never bypasses Warp's own permission rules or denylists.
 * **Concurrency and merge priority** - Matching hooks run concurrently (up to 4 processes per run), so don't depend on one hook finishing before another starts. Worker-level (or inherited `workerDefaults`) entries precede factory-level entries in deterministic merge and deduplication priority, followed by event order and array order.
 * **Permission merge precedence** - Strictest verdict wins: `deny` > `ask` > `allow` > no opinion.
@@ -45,15 +45,14 @@ Declare a `hooks` list in one or more of three locations, then save in **Factory
 
 ### Hook source fields
 
-{/* TODO: Document allowDeferred on hook entries once deferred factory repositories (repositories[].deferred) are documented. */}
-
 | Field | Required | Default | Description |
 | --- | --- | --- | --- |
 | `format` | Yes | None | Hook directory format. |
-| `repository` | No | None | Attached repository (`owner`, `name`, optional `codeForge` defaulting to the attached repo's forge). Omit for a worker directory. |
+| `repository` | No | None | Attached repository (`owner`, `name`, optional `codeForge` defaulting to the attached repo's forge). Deferred repositories require `allowDeferred: true`. Omit for a worker directory. |
 | `path` | Yes | None | Relative path from the repo root (no leading `/`, `..`, or backslashes; `.` for root) with `repository`, or an absolute path starting with `/` without `repository`. |
 | `strict` | No | `false` | When `true`, fails startup if the directory can't load, turns blocking-event evaluation failures (timeout, crash, empty, malformed, or unsupported output) into denials or halted prompts, and enforces `ask` on `preToolUse`. |
 | `onAsk` | No | `deny` | Headless behavior on `ask`: `deny` denies the tool call and continues; `fail_run` denies it and fails the run. |
+| `allowDeferred` | No | `false` | When `true`, allows `repository` to name a [deferred factory repository](/factories/factory-as-code/#repositories) whose hooks load only if and when the repository is checked out. Valid only with `repository`. |
 
 ## Supported hook formats
 
