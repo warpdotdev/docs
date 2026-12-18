@@ -531,25 +531,25 @@ Post at most one top-level Slack message for:
 Unchanged findings, low-confidence candidates, successful no-change runs with no fix PR,
 and the inactive schedule guard do not post. The durable state and run log are their record.
 
-The message starts with the outcome: audit completed, partial audit, or could not check
-docs. It explains that this audit checks public documentation for conflicting or stale
-claims and opens draft fix PRs for eligible authority-backed findings. For completed and
-partial audits, include counts for new, changed, resolved, and unchanged active findings,
-plus up to three highest-severity changes with a brief conflict explanation, public page
-links, and the action or human review needed. Distinguish resolved findings and findings
-already covered by the draft fix PR from work still needed.
+Keep the message concise and scannable. Start with the outcome (`audit completed`,
+`partial audit`, or `could not check docs`) without a boilerplate description or run UUID.
+For completed and partial audits, show one summary line with non-zero change counts,
+active total, and pages scanned (plus cached count when non-zero), followed by up to
+three highest-severity changes with bold titles, compact tags (omitting default high
+confidence), a word-boundary-truncated rationale, public page links, and a short action.
+Distinguish resolved findings and findings already covered by the draft fix PR from work
+still needed.
 
-For blocked runs, explain the failed stage, blocker, known page coverage, and next
-action. State that no new results are available; label prior findings as saved history,
-not reverified results. Missing failure or coverage details are unknown, not evidence
-of zero findings or a successful check. Partial runs also name carried-forward findings
-that were not rechecked. Do not describe extracted pages as fully audited pages.
+For blocked runs, state the failed stage, known page coverage, blocker, saved-history
+status (without presenting prior findings as reverified or replacing unknown counts with
+zero), and next action. Partial runs note carried-forward findings that were not
+rechecked and never resolve prior findings. Do not describe scanned pages as fully
+audited pages.
 
-Link to the draft fix PR (when opened), run details, and saved findings and audit history.
-Keep the draft fix PR distinct from the standing state PR, explaining that the standing
-draft PR contains audit state, not documentation fixes; do not ask readers to merge it.
-Resolve the environment-correct run URL at runtime. Never hard-code a Warp host or put
-the run UUID in the headline. Do not include full quotes or private source details.
+Link to the draft fix PR (when opened), run details, and the standing state PR labeled as
+`Audit history (state only, no docs fixes)` so it stays clearly distinct from a draft fix
+PR without asking readers to merge it. Resolve the environment-correct run URL at
+runtime. Never hard-code a Warp host, full quotes, or private source details.
 
 Generate the one decision and payload:
 
