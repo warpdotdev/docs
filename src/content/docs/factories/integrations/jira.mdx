@@ -80,7 +80,7 @@ Unlike Linear, custom Jira apps are configured in Warp rather than in `factory.y
 Before running the setup steps below on a factory managed in an external Git repository:
 
 1. Declare `{ type: jira }` under `integrations` in `factory.yaml`.
-2. Add your Jira automations under `automations/` (Warp doesn't create default automations automatically in external repositories). To restrict an `agent_session_created` or `app_mentioned` trigger to the custom app, set `filter.custom_app_only: true`.
+2. Add your Jira automations under `automations/` (Warp doesn't create default automations automatically in external repositories).
 3. Commit and sync the factory, then complete the setup steps below.
 
 ### Register, deploy, and install the custom app
@@ -88,7 +88,7 @@ Before running the setup steps below on a factory managed in an external Git rep
 1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open your factory and go to **Settings** > **Integrations** > **Jira**. On a Warp-managed factory where Jira isn't attached yet, click **Connect**, select **Custom app**, and continue. If Jira is already connected (or on an externally managed factory), click **Set up custom app**.
 2. Enter a "Jira agent name" (30 characters or fewer; `Warp` is reserved) and click **Set up custom Jira app**.
 3. Install `@forge/cli` 13.3 or later, run `forge login`, and run the registration script (`warp-jira-register.sh`) shown in Warp. To register manually instead, save the provided bootstrap `manifest.yml` and run `forge register`.
-4. Copy the Forge App ID (`ari:cloud:ecosystem::app/<uuid>`), enter it in "Forge App ID", and click **Save and continue**. On Warp-managed factories, Warp adds default `jira-agent-sessions` and `jira-app-mentions` automations with `filter: { custom_app_only: true }` if missing.
+4. Copy the Forge App ID (`ari:cloud:ecosystem::app/<uuid>`), enter it in "Forge App ID", and click **Save and continue**. On Warp-managed factories, Warp adds default `jira-agent-sessions` and `jira-app-mentions` automations if missing.
 5. Run the deployment script (`warp-jira-deploy.sh`) shown in Warp, or save the final `manifest.yml` in a new directory and run `forge deploy -e production --approve SYSTEM_USER_CHANGE_RULE` followed by `forge install -e production`. When prompted, select Jira and enter the required site URL.
 
 Warp verifies the installation automatically and updates the status to **Connected**. The custom Forge app requests `read:jira-work`, `write:jira-work`, `read:jira-user`, and `read:app-system-token`.
@@ -98,7 +98,7 @@ Once installed, teammates mention or assign your custom app instead of `@Warp` f
 ### Customize icons and disconnect
 
 * **Customize icons** - After the custom app is connected, click **Configure** in **Settings** > **Integrations** > **Jira** to download the factory icon. Upload it via **Change avatar** in **Atlassian Developer Console Settings**, then run the generated Forge CLI command to bundle and redeploy the Rovo agent avatar.
-* **Disconnect** - Click **Disconnect custom Jira app** in **Settings** > **Integrations** > **Jira** to stop using the custom app and let `@Warp` route to this factory again. Existing automations and the shared Jira connection stay in place, and any automation that still sets `custom_app_only: true` continues to ignore `@Warp` events. Remove `custom_app_only` or set `custom_app_only: false` on automations that should handle `@Warp` requests (keeping your other filters), sync the factory, and test with an `@Warp` mention or assignment. Uninstall the custom app separately on your Jira site and in Atlassian Developer Console.
+* **Disconnect** - Click **Disconnect custom Jira app** in **Settings** > **Integrations** > **Jira** to stop using the custom app and let `@Warp` route to this factory again. Existing automations and the shared Jira connection stay in place. Uninstall the custom app separately on your Jira site and in Atlassian Developer Console.
 
 ## Filter which sessions start runs
 
@@ -109,7 +109,6 @@ Use the trigger's `filter` to narrow what matches:
 * **`project_keys`** - Match work items in these Jira projects.
 * **`labels`** - Match the work item's current labels by case-sensitive name.
 * **`keywords`** - On `app_mentioned`, match case-insensitive substrings in the comment text, excluding mention markup. On `agent_session_created`, this field is accepted but doesn't restrict matching.
-* **`custom_app_only`** - Optional boolean on `agent_session_created` and `app_mentioned`. Set to `true` to match only events from the factory's [custom Jira app](#set-up-a-custom-jira-app).
 
 For example, `app_mentioned` with `project_keys: [ENG]` and `keywords: [investigate, fix]` matches a comment mentioning Warp in `ENG` when its text contains either substring.
 
