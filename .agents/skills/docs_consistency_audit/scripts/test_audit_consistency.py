@@ -1291,12 +1291,11 @@ class NotificationTests(unittest.TestCase):
         })
         message = result["message"]
         for expected in (
-            "conflicting or stale claims", "redirect checker detected a loop",
-            "0/390 pages extracted", "No new results", "2 previously active",
-            "did not verify their current status", "Next action",
-            "no completed full audit", "<https://example.test/run|Run details>",
-            "<https://example.test/pr|Saved findings and audit history>",
-            "no documentation fixes",
+            "could not check docs", "redirect checker detected a loop",
+            "0/390 pages scanned", "No new results", "2 previously active findings",
+            "not rechecked", "Next action",
+            "No completed full audit yet", "<https://example.test/run|Run details>",
+            "<https://example.test/pr|Audit history (state only, no docs fixes)>",
         ):
             self.assertIn(expected, message)
         self.assertNotIn("do-not-put-this-in-the-headline", message)
@@ -1319,23 +1318,26 @@ class NotificationTests(unittest.TestCase):
     def test_complete_message_has_conflict_pages_and_action(self):
         message = self.render(self.artifact())["message"]
         for expected in (
-            "audit completed", "New · medium severity", "overview and reference",
+            "audit completed", "1 new · 3 active total | 8/390 pages scanned",
+            "(new · medium)", "overview and reference",
             "<https://docs.warp.dev/one.mdx|/one.mdx>", "Confirm the limit",
-            "2 unchanged active",
         ):
             self.assertIn(expected, message)
+        self.assertNotIn("0 changed", message)
+        self.assertNotIn("0 resolved", message)
+        self.assertNotIn("high confidence", message)
 
     def test_partial_message_does_not_imply_complete_verification(self):
         message = self.render(self.artifact("partial"))["message"]
         self.assertIn("partial audit", message)
-        self.assertIn("8/390 pages extracted", message)
-        self.assertIn("2 active findings were carried forward without rechecking", message)
+        self.assertIn("8/390 pages scanned", message)
+        self.assertIn("2 older findings carried forward without rechecking; none resolved.", message)
         self.assertNotIn("audit completed", message)
 
     def test_resolved_finding_does_not_request_an_edit(self):
         message = self.render(self.artifact(lifecycle="resolved", reopened=True))["message"]
-        self.assertIn("Resolved · medium severity", message)
-        self.assertIn("No edits requested", message)
+        self.assertIn("(resolved · medium)", message)
+        self.assertIn("Resolved — no edit needed", message)
         self.assertNotIn("Confirm the limit", message)
 
     def test_partial_or_blocked_never_announces_resolution(self):
@@ -1348,14 +1350,27 @@ class NotificationTests(unittest.TestCase):
 
     def test_policy_findings_require_human_review(self):
         message = self.render(self.artifact(requires_human_review=True))["message"]
-        self.assertIn("Human policy review required", message)
+        self.assertIn("Needs human policy review", message)
         self.assertNotIn("Confirm the limit", message)
         message = self.render(self.artifact(category="privacy"))["message"]
-        self.assertIn("Human policy review required", message)
+        self.assertIn("Needs human policy review", message)
 
     def test_reopened_findings_are_named(self):
         message = self.render(self.artifact(lifecycle="changed", reopened=True))["message"]
-        self.assertIn("Reopened ·", message)
+        self.assertIn("(reopened ·", message)
+
+    def test_slack_text_truncates_cleanly_at_sentence_or_word_boundary(self):
+        truncated = audit.slack_text(
+            "Alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi",
+            limit=40,
+        )
+        self.assertLessEqual(len(truncated), 40)
+        self.assertEqual(truncated, "Alpha beta gamma delta epsilon zeta…")
+        sentence_cut = audit.slack_text(
+            "First complete sentence ends here. The second sentence would be cut off.",
+            limit=45,
+        )
+        self.assertEqual(sentence_cut, "First complete sentence ends here.")
 
     def test_changes_are_severity_ordered_and_limited_to_three(self):
         artifact = self.artifact()
@@ -1368,7 +1383,7 @@ class NotificationTests(unittest.TestCase):
         self.assertLess(message.index("Finding 1"), message.index("Finding 3"))
         self.assertLess(message.index("Finding 3"), message.index("Finding 2"))
         self.assertNotIn("Finding 0", message)
-        self.assertIn("1 more change is", message)
+        self.assertIn("+1 more in audit history.", message)
 
     def test_low_confidence_and_existing_findings_remain_silent(self):
         for changes in ({"confidence": "low"}, {"lifecycle": "existing"}):
@@ -1410,7 +1425,7 @@ class BlockedReportTests(unittest.TestCase):
             artifact = json.loads(output.read_text())
             message = audit.render_notification(artifact)["message"]
             self.assertIn("Saved audit history could not be loaded safely", message)
-            self.assertIn("Page coverage was not recorded", message)
+            self.assertIn("page coverage unknown", message)
             self.assertNotIn("0/0", message)
 
     def test_blocked_report_reads_but_does_not_modify_prior_state(self):
@@ -2778,11 +2793,10 @@ class NotificationAutoFixTests(unittest.TestCase):
         self.assertEqual(result["reason"], "draft fix PR opened")
         msg = result["message"]
         self.assertIn("<https://github.com/warpdotdev/docs/pull/1250|Draft fix PR>", msg)
-        self.assertIn("<https://github.com/warpdotdev/docs/pull/876|Saved findings and audit history>", msg)
+        self.assertIn("<https://github.com/warpdotdev/docs/pull/876|Audit history (state only, no docs fixes)>", msg)
         self.assertIn("ai_auto_detection_enabled default mismatch", msg)
-        self.assertIn("1 skipped (covered by open PR)", msg)
-        self.assertIn("2 deferred by per-run cap", msg)
-        self.assertIn("contains no documentation fixes", msg)
+        self.assertIn("1 skipped, open PR", msg)
+        self.assertIn("2 deferred to next run", msg)
 
     def test_fixed_finding_updates_action_line(self):
         fid = "sha256:" + "b" * 64
@@ -2805,7 +2819,7 @@ class NotificationAutoFixTests(unittest.TestCase):
             fix_pr_url="https://github.com/warpdotdev/docs/pull/1251",
             fix_summary={"status": "opened", "fixed_finding_ids": [fid], "fixed_titles": ["Settings default conflict"]},
         )
-        self.assertIn("Action: Draft fix opened in the linked PR.", result["message"])
+        self.assertIn("Draft fix PR opened", result["message"])
         self.assertNotIn("Update docs manually.", result["message"])
 
     def test_failed_fix_posts_public_safe_error_and_rejects_private_ref(self):
@@ -2816,7 +2830,7 @@ class NotificationAutoFixTests(unittest.TestCase):
         )
         self.assertTrue(result["should_post"])
         self.assertEqual(result["reason"], "auto-fix failed")
-        self.assertIn("*Auto-fix:* Draft fix PR creation failed (git push failed); saved audit state was preserved.", result["message"])
+        self.assertIn("*Auto-fix failed:* Draft fix PR creation failed (git push failed). Audit state preserved.", result["message"])
 
         with self.assertRaises(audit.AuditError):
             audit.render_notification(
@@ -2833,7 +2847,7 @@ class NotificationAutoFixTests(unittest.TestCase):
         self.assertTrue(result_none["should_post"])
         self.assertEqual(result_none["reason"], "auto-fix failed")
         self.assertIn("1 selected fix failed validation", result_none["message"])
-        self.assertIn("no draft fix PR was opened", result_none["message"])
+        self.assertIn("no draft fix PR opened", result_none["message"])
 
         result_failed = audit.render_notification(
             self._quiet_artifact(),
@@ -2895,9 +2909,9 @@ class NotificationAutoFixTests(unittest.TestCase):
         )
         self.assertTrue(result["should_post"])
         msg = result["message"]
-        self.assertIn("*Remaining human-review findings:* 2 active findings in saved history (carried forward; not rechecked in this run).", msg)
-        self.assertIn("high severity · privacy · saved history, not rechecked: Zero data retention wording conflict", msg)
-        self.assertIn("medium severity · permissions · saved history, not rechecked: Default command allowlist scope", msg)
+        self.assertIn("*Needs human review (2, carried forward — not rechecked):*", msg)
+        self.assertIn("• *Zero data retention wording conflict* (high · privacy · not rechecked)", msg)
+        self.assertIn("• *Default command allowlist scope* (medium · permissions · not rechecked)", msg)
 
     def test_partial_run_mixed_verified_and_carried_forward_human_review_findings(self):
         artifact = {
@@ -2939,13 +2953,13 @@ class NotificationAutoFixTests(unittest.TestCase):
         )
         msg = result["message"]
         self.assertIn(
-            "*Remaining human-review findings:* 2 active findings (1 carried forward in saved history; not rechecked in this run).",
+            "*Needs human review (2, 1 carried forward — not rechecked):*",
             msg,
         )
-        self.assertIn("• high severity · security: Newly verified security boundary wording", msg)
-        self.assertNotIn("security · saved history, not rechecked", msg)
+        self.assertIn("• *Newly verified security boundary wording* (high · security)", msg)
+        self.assertNotIn("security · not rechecked", msg)
         self.assertIn(
-            "• medium severity · privacy · saved history, not rechecked: Carried-forward privacy retention conflict",
+            "• *Carried-forward privacy retention conflict* (medium · privacy · not rechecked)",
             msg,
         )
 
