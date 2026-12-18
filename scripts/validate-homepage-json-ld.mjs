@@ -37,17 +37,18 @@ assert.ok(
 	organizations[0].sameAs.every((url) => !url.startsWith('https://go.warp.dev/')),
 	'sameAs lists identity profiles only, not signup links',
 );
-// knowsAbout terms must be visible on the homepage, not only in markup.
-const knowsAbout = organizations[0].knowsAbout;
-assert.ok(Array.isArray(knowsAbout) && knowsAbout.length > 0, 'Organization needs knowsAbout product terms');
-const { document: homepageDocument } = parseHTML(homepageHtml);
-const visibleText = (homepageDocument.querySelector('main')?.textContent ?? '').replace(/\s+/g, ' ').toLowerCase();
-for (const term of knowsAbout) {
-	assert.ok(visibleText.includes(term.toLowerCase()), `knowsAbout term "${term}" must appear in the homepage text`);
-}
 assert.equal(websites[0]['@id'], WEBSITE_ID);
 assert.equal(websites[0].url, DOCS_ORIGIN);
 assert.match(websites[0].description, /^Documentation for Warp\b/);
 assert.deepEqual(websites[0].publisher, { '@id': ORGANIZATION_ID });
+
+const { document } = parseHTML(homepageHtml);
+const homepageText = document.querySelector('main').textContent.replace(/\s+/g, ' ').toLowerCase();
+const topics = ['software factory', 'terminal', 'coding agents', 'cloud agents', 'Warp Factories', 'Warp Agent CLI'];
+assert.deepEqual(websites[0].keywords, topics);
+assert.deepEqual(organizations[0].knowsAbout, topics);
+for (const topic of topics) {
+	assert.ok(homepageText.includes(topic.toLowerCase()), `Homepage must visibly discuss "${topic}"`);
+}
 
 console.log('Homepage JSON-LD validation passed.');

@@ -37,6 +37,10 @@ await installEdgeMiddleware(
 	new URL('../src/lib/retrieve-routing.js', import.meta.url),
 );
 await installEdgeMiddleware(
+	'markdown-not-found',
+	new URL('../src/lib/markdown-not-found.js', import.meta.url),
+);
+await installEdgeMiddleware(
 	'markdown-negotiation',
 	new URL('../src/lib/markdown-negotiation.js', import.meta.url),
 	[
@@ -93,4 +97,18 @@ config.routes.unshift(
 		continue: true,
 	})),
 );
+// Do not infer missing URLs from a page manifest: static assets, redirects,
+// and on-demand endpoints must resolve before negotiating the error response.
+const notFoundIndex = config.routes.findIndex(
+	(route) => route.dest === '/404.html' && route.status === 404,
+);
+if (notFoundIndex === -1 || !config.routes.slice(0, notFoundIndex).some((route) => route.handle === 'filesystem')) {
+	throw new Error('Expected a final HTML 404 fallback after the filesystem phase');
+}
+config.routes.splice(notFoundIndex, 0, {
+	src: '^/.*$',
+	methods: ['GET', 'HEAD'],
+	middlewarePath: 'markdown-not-found',
+	continue: true,
+});
 await writeFile(configPath, JSON.stringify(config, null, 2));

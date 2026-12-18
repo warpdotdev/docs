@@ -6,7 +6,7 @@ description: >-
 ---
 With Warp Factories, you can ask your existing factory to investigate a production failure before deciding how to respond. The investigation gathers logs and traces the affected code so you can assess whether the evidence supports a code fix.
 
-With this [recipe](/factories/use-cases/), [Factory Blueprints](/factories/blueprints/) send the event to an investigation stage and return an evidence report through foreman handoff, then end. You decide whether to request a code fix or take production action.
+In this [recipe](/factories/use-cases/), [Factory Blueprints](/factories/blueprints/) send the event to an investigation worker. The worker returns an evidence report to the foreman, which shares it in the existing conversation. The workflow then stops. You decide whether to request a code fix or take production action.
 
 Your workers need read-only production credentials, including any credentials inherited from shared factory settings. The prompt's stopping instructions aren't an access control. Your existing approval and repository controls still govern rollback, data repair, traffic changes, deployment, and merging.
 
@@ -59,12 +59,32 @@ The example uses Sentry [issue webhooks](https://docs.sentry.io/integrations/int
    secretName: SENTRY_WEBHOOK_SECRET
    ```
 
-6. Apply any webhook changes before adding the automation. For a Warp-managed factory, confirm the dashboard saved and applied the webhook. For a GitHub-backed factory, merge the definition into its configured production branch and confirm validation succeeds. Once the webhook appears, copy its UID and ingress URL from the webhook details. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
-7. In `factory.yaml`, add a blueprint stage named `investigate` assigned to your diagnostic worker. Declare the event and affected service as `inputs`. Require its `prompt` to use the incident runbook with read-only tools and reproduce only in an isolated non-production environment. Declare impact, evidence links, suspected code changes, hypotheses, missing information, and the recommended next action as `outputs`.
+6. Validate and apply the webhook changes before adding the automation:
+   * **Warp-managed factory** - Save the edits in the factory dashboard and resolve any validation errors.
+   * **GitHub-backed factory** - Open a pull request for the definition changes. Confirm validation passes before merging into the factory's production branch.
 
-   Set `to` to a foreman handoff stage that returns the report in the existing conversation. Set handoff's `to` to `end`, not implementation. Missing evidence goes to the incident owner, not an inferred root cause.
+   Confirm the webhook is applied. In its details, copy the UID that identifies it in the automation and the ingress URL where Sentry will send events. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
 
-   Configure a disabled automation targeting `investigate` with the [`stage`](/factories/automations/#target-a-blueprint-stage) field. Replace `WEBHOOK_UID` with the UID from step 6 and `payments-production` with the project slug from step 1.
+7. Prepare the blueprint for a separate investigation workflow. Its stages must be defined directly in `factory.yaml`.
+
+   If your factory uses `blueprint.extends: warp/core@^1`, prepare it before adding stages:
+   * **Warp-managed definition** - [Eject the shared blueprint](/factories/shared-components/#ejecting-to-local-files) so you can edit its stages. The ejected blueprint no longer receives automatic updates from Warp.
+   * **GitHub-backed definition** - Replace `blueprint.extends` with your own stage definitions. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block.
+
+   To retain the shared workflow within a larger custom workflow, [embed it inside an outer stage](/factories/shared-components/#extending-a-shared-blueprint) instead.
+
+8. In `factory.yaml`, define `investigate` and a foreman handoff stage.
+
+   Configure the investigation stage:
+   * Set `worker` to your diagnostic worker.
+   * Declare the event and affected service as `inputs`.
+   * In `prompt`, require the incident runbook and read-only diagnostic tools. Allow reproduction only in an isolated non-production environment.
+   * Declare impact, evidence links, suspected code changes, hypotheses, missing information, and the recommended next action as `outputs`.
+   * Set `to` to the foreman handoff stage.
+
+   Assign the foreman to the handoff stage and require it to return the report in the existing conversation. Require it to ask the incident owner about missing evidence rather than infer a root cause. Set the stage's `to` to `end`, not implementation.
+
+9. Create or update the investigation automation with `enabled: false`. In its [`stage`](/factories/automations/#target-a-blueprint-stage) field, enter `investigate`. Replace `WEBHOOK_UID` with the UID from step 6 and `payments-production` with the project slug from step 1.
 
    ```markdown title="automations/production-errors/automation.md"
    ---
@@ -131,6 +151,8 @@ The incident owner reviews the report and decides whether to roll back through t
 ## Related pages
 
 * [Factory use cases](/factories/use-cases/) - Compare incident response with other recipes
+* [Using shared factory components](/factories/shared-components/) - Keep the shared workflow or define and edit your own stages
 * [Custom webhooks](/factories/webhooks/) - Configure authentication, payload filters, and delivery testing
-* [Factory infrastructure and security](/factories/infrastructure-and-security/) - Scope execution, secrets, and credential boundaries
+* [Factory security](/factories/security/) - Scope execution, secrets, and credential boundaries
 * [Issue implementation](/factories/use-cases/issue-implementation/) - Turn an established incident fix into a reviewed pull request
+* [Open Factory Spec Blueprints guide](https://github.com/warpdotdev/open-factory-spec/blob/main/docs/blueprints.md) - Read the open specification for blueprint stages, transitions, and gates

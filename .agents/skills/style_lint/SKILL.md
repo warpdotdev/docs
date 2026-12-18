@@ -51,6 +51,9 @@ python3 .agents/skills/style_lint/style_lint.py --all --fix --create-pr
 - **Image alt text**: `<img>` or `<figure>` without alt text or with generic alt text ("screenshot", "image")
 - **Screenshot widths**: Likely UI/product screenshots must use `<figure style={{ maxWidth: "..." }}>` with a standard width (`300px`, `350px`, `375px`, or `563px`)
 - **Callout syntax**: Leftover GitBook `{% hint %}` tags that should be migrated to Starlight `:::note` / `:::caution` / `:::danger` asides
+- **Malformed admonitions** (`admonition-malformed`, report-only): Starlight `:::` callout fences with mismatched body/closing indentation (e.g. inside list items) or unclosed fences outside fenced code blocks
+- **Platform tab shortcut mismatches** (`platform-tab-shortcut-mismatch`, report-only): macOS-only key symbols (`⌘`, `⌥`) or modifiers (`Cmd+`, `Option+`) inside Windows or Linux `<TabItem>` blocks, ignoring explicit platform-contrast prose
+- **Shell config directory targets** (`shell-config-directory-target`, report-only): Shell commands (`nano`, `vim`, `vi`, `code`, `cat`, `source`, `.`) targeting `~/.config/fish` instead of `~/.config/fish/config.fish`
 - **List format**: Bulleted feature/capability lists use the bold term + dash pattern, except agent names and non-clickable UI field labels; see `AGENTS.md` (report only, never auto-fixed)
 
 ### Terminology checks
@@ -61,7 +64,7 @@ python3 .agents/skills/style_lint/style_lint.py --all --fix --create-pr
 - **Deprecated terminology**: "whitelist" (→ "allowlist"), "blacklist"/"blocklist" (→ "denylist")
 - **External product names**: "Github" (→ "GitHub"), "github actions" (→ "GitHub Actions"), "MacOS" (→ "macOS"), "A.I." (→ "AI")
 - **Unrecognized terms** (warning): Bolded terms that look like product names but aren't in `terminology.md`. Flags candidates for glossary addition — not errors, just suggestions.
-- **Warp Factories naming**: A bare capitalized "Factory" used as a proper noun. "Warp Factories" is the platform name and is written in full; an individual "factory" is lowercase. Sentence-, heading-, bullet-, quote-, and cell-initial capitals are positional and stay, as do frontmatter titles and labels, the shipped feature name "Factory MCP", and verbatim UI strings such as "Factory name" and "Add your Factory to your team". Use `.agents/rules/warp-positioning.md` for positioning. Regression cases live in `test_factory_proper_noun.py`.
+- **Warp Factories naming**: A bare capitalized "Factory" used as a proper noun. "Warp Factories" is the platform name and is written in full; an individual "factory" is lowercase. Approved full names are Factory Blueprints, Factory Workers, Factory Skills, Factory Automations, and Factory MCP. Positional capitals, frontmatter, and verbatim UI strings such as "Factory name" remain valid. Heading checks protect approved feature names, including Benchmarks, Scorers, Self-improvement, and Metrics. Feature-versus-resource distinctions need editorial review; do not globally capitalize skills, automations, benchmarks, or artifacts. Use `.agents/rules/warp-positioning.md` for positioning. Regression cases live in `test_factory_proper_noun.py` and `test_factory_capitalization.py`.
 - **Hardcoded product name strings**: Product name strings that have a corresponding key in `src/data/vars.ts` but appear as literal text rather than variable syntax. Reports instances of known strings like "Oz CLI", "Oz web app", "oz.warp.dev", "Oz dashboard", "Oz run" (any value currently in `src/data/vars.ts`) in body prose and frontmatter. These are flagged as `⚠️ [IMPORTANT]` in PR context and reported (not auto-fixed) — they should use `{VARS.KEY}` in prose and `{{TOKEN}}` in frontmatter.
 
 ### Tone checks (report-only, never auto-fixed)
@@ -99,6 +102,7 @@ touching the corresponding check:
 ```bash
 python3 .agents/skills/style_lint/test_platform_determiner.py
 python3 .agents/skills/style_lint/test_factory_proper_noun.py
+python3 .agents/skills/style_lint/test_factory_capitalization.py
 python3 .agents/skills/style_lint/test_factory_positioning.py
 python3 .agents/skills/style_lint/test_hardcoded_var_exemptions.py
 python3 .agents/skills/style_lint/test_header_case_sentence_boundary.py
@@ -107,6 +111,7 @@ python3 .agents/skills/style_lint/test_proper_feature_names_third_party.py
 python3 .agents/skills/style_lint/test_tone_checks.py
 python3 .agents/skills/style_lint/test_context_aware_terminology.py
 python3 .agents/skills/style_lint/test_warp_agent_phrasing.py
+python3 -m unittest discover -s .agents/skills/style_lint -p 'test_*.py'
 ```
 
 ## Dependencies

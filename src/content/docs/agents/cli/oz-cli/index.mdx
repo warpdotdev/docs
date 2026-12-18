@@ -256,7 +256,10 @@ oz agent run-cloud \
 
 * `--environment <ENVIRONMENT_ID>` (`-e`) — select the environment to run in.
 * `--no-environment` — run without an environment (not recommended).
+* `--runner <RUNNER_ID>` — select a [runner](/factories/runners/) by UID, overriding the environment's default runner.
 * `--open` — view the agent's session in Warp once it's available.
+* `--conversation <CONVERSATION_ID>` — continue an existing cloud conversation by ID.
+* `--team[=<UID>]` / `--personal` — scope the run to a team or your personal account.
 * `--name <NAME>` (`-n`) — label the run for grouping and traceability (see [Naming runs](/agents/cli/oz-cli/#naming-runs) below).
 * `--title <TITLE>` — set the title shown for the run and its conversation (see [Titling runs](/agents/cli/oz-cli/#titling-runs) below).
 * `--parent-run-id <RUN_ID>` — start the run as an orchestration child of an existing run (see [Starting a run as an orchestration child](/agents/cli/oz-cli/#starting-a-run-as-an-orchestration-child) below).

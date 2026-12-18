@@ -76,7 +76,7 @@ For the full user flow, see [Agent questions](/agents/local-agents/interacting-w
 
 ### Command allowlist
 
-The Agent lets you define an allowlist of commands that run automatically without confirmation. It’s empty by default, but users often add read-only commands such as:
+The Agent lets you define an allowlist of commands that run automatically without confirmation. Active profiles (`agents.execution_profiles`) start with an empty allowlist by default (the legacy `agents.profiles.agent_mode_command_execution_allowlist` setting retains 6 read-only defaults for older configurations). Users often add read-only commands such as:
 
 * `which .*` - Find executable locations
 * `ls(\s.*)?` - List directory contents

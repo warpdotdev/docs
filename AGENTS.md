@@ -181,6 +181,19 @@ Avoid words that are ambiguous between singular and plural.
 - **Tense**: Use present tense to describe how things work ("Warp indexes your codebase"). Use imperative for instructions ("Configure your environment").
 - **Person**: Use second person ("you") for instructions. Avoid first person plural ("we") in procedural content. First person is acceptable in conceptual or narrative text when referring to Warp as a company ("We designed the Automation Platform to...").
 
+#### Semicolons
+Prefer separate sentences. Use a semicolon only when both clauses are complete sentences and their connection is immediately clear, such as a direct, parallel contrast. Sharing a topic is not enough. If readers must infer a change in scope, a sequence, or a cause, state that relationship explicitly. Do not use a semicolon to compress separate instructions (see [Separate instructions and clarify their order](#separate-instructions-and-clarify-their-order)).
+
+- Acceptable: "The local test passed; the CI test failed." Both clauses report contrasting results for the same check. Separate sentences are also acceptable.
+- Avoid: "A plan change does not restart the original expiration; new purchases use the current plan's price."
+  - Prefer: "A plan change does not restart the original expiration. New purchases use the current plan's price."
+  - The first statement concerns existing usage and its expiration. The second switches to pricing for new purchases, so give it a separate sentence.
+- Avoid: "Where a purchase premium applies, it increases the amount you pay for usage; it does not change the metered inference or compute rate."
+  - Prefer: "Where a purchase premium applies, it increases the amount you pay for usage. It does not change the metered inference or compute rate."
+  - The billing distinction needs a clear pause. Related clauses do not require a semicolon when separate sentences are easier to read.
+
+The billing before-and-after examples reflect requester feedback on PR #1182. They illustrate clarity preferences, not grammatical errors or a blanket ban on semicolons.
+
 ### Inclusive language
 - Use gender-neutral pronouns ("they/them") for unknown users
 - Avoid ableist language ("simple," "easy," "just" — these dismiss the reader's experience)
@@ -605,7 +618,7 @@ When readers can combine procedures from this page and related pages, read and c
 - Do NOT include step-by-step procedures — link to a procedural or quickstart page instead
 - Show real-world scenarios, not just abstract descriptions
 
-**Existing examples**: `factories/deployment-patterns.mdx`, `platform/index.mdx`
+**Existing examples**: `factories/infrastructure.mdx`, `platform/index.mdx`
 
 **Template**: `.agents/templates/conceptual.md`
 
@@ -1005,7 +1018,15 @@ The platform is not something you address — it runs and coordinates agents, an
 
 Sentence-initial capitals are positional, not proper nouns — a heading or sidebar label may begin "Factory agents" for the same reason it would begin "Cloud agents." The rule governs mid-sentence prose. `style_lint` enforces it with the `factory-proper-noun` check.
 
-**Exceptions, quoted as they ship:** **Factory Blueprints**, **Factory MCP**, and **Factory Workers** are public feature names (use lowercase "blueprint"/"blueprints" or "worker"/"workers" for individual items once context is clear; the MCP server registers as `warp-factory`). Verbatim UI strings — "Factory name," "Foreman name," "Factory integrations," "Add your Factory to your team," "Factory running!", and the **Factory definition** sidebar label — retain their displayed spelling. Non-clickable labels remain quoted rather than bold.
+**Approved feature names:** **Factory Blueprints**, **Factory Workers**, **Factory Skills**, **Factory Automations**, and **Factory MCP** retain their capitalization in prose and headings. Use lowercase "blueprint," "worker," "skill," and "automation" for individual resources, including plurals: "Use Factory Automations" but "edit your factory's automations." The general **Skills** feature keeps its name outside factory-specific contexts. The MCP server registers as `warp-factory`.
+
+Keep contextual sidebar labels short: **Blueprints**, **Workers**, **Skills**, and **Automations**. These labels do not rename the features. Headings and labels use sentence case; their leading capital does not make a generic resource a proper noun.
+
+Capitalize **Benchmarks** for the feature, but lowercase "a benchmark" and "benchmark suite"; do not introduce "Factory Benchmarks." Retain **Scorer**/**Scorers** for the feature and configured instances ("create a Scorer"), with lowercase generic counts and file listings ("two scorers"). Capitalize **Self-improvement** for the feature or named view, and **Artifacts** for exact named categories; lowercase generic concepts and artifacts.
+
+**Metrics** names the metrics page in the production desktop web app. Lowercase "factory dashboard" describes the broader management surface, not that page. Do not replace generic "dashboard" references with "Metrics" or change `/dashboard` routes. Match the actual displayed label in surface-specific instructions.
+
+Verbatim UI strings — "Factory name," "Foreman name," "Factory integrations," "Add your Factory to your team," "Factory running!", and the **Factory definition** sidebar label — retain their displayed spelling. Non-clickable labels remain quoted rather than bold. Generic resources and roles, such as runners, environments, secrets, webhooks, foreman, and agents, remain lowercase.
 
 See `.agents/references/terminology.md` → "Warp Factories terminology" for the full glossary.
 

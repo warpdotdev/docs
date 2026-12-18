@@ -33,7 +33,7 @@ Use these checks when the `oz-agent-worker` daemon won't start or connect, tasks
 1. Run `kubectl describe pod -n NAMESPACE WORKER_POD`. Replace `NAMESPACE` with the chart namespace and `WORKER_POD` with the worker pod name. For `CreateContainerConfigError`, verify the Secret and key configured by `warp.apiKeySecret`.
 2. Check the worker logs for Kubernetes API or preflight diagnostics: `kubectl logs -n NAMESPACE WORKER_POD`.
 3. Confirm the worker's namespace has these permissions: `create`, `get`, `list`, `watch`, `delete` on `jobs`; `get`, `list`, `watch` on `pods`; `get` on `pods/log`; `list` on `events`.
-4. Confirm the task namespace allows pods with a root init container, unless you enabled native image volumes with `kubernetesBackend.useImageVolumes=true`.
+4. Confirm the task namespace allows root init containers when native image volumes are unavailable or disabled (`kubernetesBackend.useImageVolumes` defaults to `null`, auto-detecting support at startup and falling back to root init containers), when a task uses a read-write sidecar, or when you configure `kubernetesBackend.taskVolume`. Native image volumes avoid root init containers only for read-only sidecar mounts.
 5. If your cluster restricts image sources, set `kubernetesBackend.preflightImage` to an allowlisted image. The default is `busybox:1.36`.
 6. To pull the preflight image from a private registry, configure `imagePullSecrets` in `kubernetesBackend.podTemplate`.
 
@@ -68,13 +68,14 @@ See [Security and networking](/factories/self-hosting/security-and-networking/#n
 
 ## Tasks not being picked up
 
-**Cause:** The worker isn't running, the `--host` value doesn't match the worker's `--worker-id`, or the worker and task belong to different teams.
+**Cause:** The worker isn't running, the `--host` value doesn't match the worker's `--worker-id`, the worker ID starts with the reserved `warp` prefix, or the worker and task belong to different teams.
 
 **Fix:**
 
 1. Confirm the worker is running and connected. Check the worker logs for `Successfully connected to server`.
 2. Verify the `--host` (or `worker_host`) value you passed matches your `--worker-id` exactly. Case-sensitive.
-3. Ensure the worker's team matches the team creating the task.
+3. Confirm the worker ID does not start with lowercase `warp` (such as `warp-`). Hosts starting with `warp` route to Warp-hosted infrastructure instead of a self-hosted worker, and current `oz-agent-worker` releases refuse to start with them. Rename the worker ID without the `warp` prefix and update `--host` or `workerHost` to match.
+4. Ensure the worker's team matches the team creating the task.
 
 ---
 
@@ -167,7 +168,7 @@ Exit code `143` generally indicates `SIGTERM`; it does not by itself prove an ou
 
 * **`ErrImagePull`, `ImagePullBackOff`, or `InvalidImageName`** - See [Image pull failures](#image-pull-failures). Preflight doesn't pull task images.
 * **`CreateContainerConfigError` or `FailedMount`** - The Pod's events name the missing Secret, ConfigMap, service account, key, or volume. Check that it exists in the task namespace.
-* **Init container failure** - Check each init container's status and logs. The init container that loads the Warp sidecar runs as root unless you enable native image volumes. Custom init containers must finish before the task starts.
+* **Init container failure** - Check each init container's status and logs. Sidecar init containers run as root when native image volumes are unavailable or disabled, or for read-write sidecars, and `kubernetesBackend.taskVolume` adds a root `prepare-workspace` init container. Custom init containers must finish before the task starts.
 * **Network failure** - Test DNS, TLS, and the destination from the task Pod, not the worker Pod. A working worker connection to Warp says nothing about the task's network policies, service mesh, proxy, or egress.
 * **Missing task credentials** - Provide repository, registry, and application credentials through your Secret integration and `pod_template`. The worker API key authenticates the worker to Warp and isn't available to tasks.
 

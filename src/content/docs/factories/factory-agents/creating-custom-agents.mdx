@@ -10,7 +10,7 @@ A custom worker is an agent configured for your factory. Create one when work ne
 
 ## Prerequisites
 
-* [Editor access to this factory, or team or workspace admin access](/factories/infrastructure-and-security/#factory-roles-and-permissions).
+* [Editor access to this factory, or team or workspace admin access](/factories/security/#factory-roles-and-permissions).
 * An existing factory. Follow the [Warp Factories quickstart](/factories/quickstart/) to create one.
 
 <span id="create-an-agent-in-the-web-app" />
@@ -34,14 +34,16 @@ The new worker appears on the factory's **Workers** page. Worker names can't be 
 
 ## Define a worker in code
 
-For a GitHub-backed factory, preserve the definition's [existing root](/factories/factory-as-code/#directory-structure): add `workers/<name>/worker.md` for a `workers/` tree or `agents/<name>/agent.md` for an `agents/` tree. Replace `<name>` with the worker's directory name. To edit an existing worker, keep its filename. Use the [worker configuration keys](/factories/factory-as-code/#agentsnameagentmd), then apply the change through a pull request.
+For a GitHub-backed factory, preserve the definition's [existing root](/factories/factory-as-code/#directory-structure): add `workers/<name>/worker.md` for a `workers/` tree or `agents/<name>/agent.md` for an `agents/` tree. Replace `<name>` with the worker's directory name. To edit an existing worker, keep its filename. Use the [worker configuration keys](/factories/factory-as-code/#workersnameworkermd), then apply the change through a pull request.
+
+When you only need custom parameters, a different model, or another harness on top of Warp's maintained worker behavior, set `extends: warp/core/task-worker@^1` (or `warp/core/foreman@^1` or `warp/core/researcher@^1`) in frontmatter instead of writing a prompt from scratch. See [Extending a shared worker](/factories/shared-components/#extending-a-shared-worker), [`custom-blueprint-shared-workers`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/custom-blueprint-shared-workers), and [`multi-harness`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/multi-harness).
 
 ## Add skills
 
-Custom workers have no built-in skills. Add [factory skills](/factories/factory-skills/) where needed:
+Custom workers can use the factory-wide skills already in the definition. Add [factory skills](/factories/factory-skills/) for procedures that set doesn't cover:
 
 * **One worker** - `skills/` beside its existing `worker.md` or `agent.md`
-* **All workers** - `skills/`
+* **All workers** - `skills/` at the factory definition root
 
 <span id="choose-a-configured-factory-agent" />
 
@@ -220,8 +222,8 @@ Each person with access to a run can read its metadata. Do not put credentials i
 
 ## Related pages
 
-* [Factory workers](/factories/factory-agents/) - Understand default workers and stage responsibilities
+* [Factory Workers](/factories/factory-agents/) - Understand default workers and stage responsibilities
 * [Configuring factory workers](/factories/factory-agents/configuration/) - Edit instructions, models, harnesses, and tools
-* [Factory skills](/factories/factory-skills/)
-* [Factory automations](/factories/automations/)
+* [Factory Skills](/factories/factory-skills/)
+* [Factory Automations](/factories/automations/)
 * [Factory definition as code](/factories/factory-as-code/)

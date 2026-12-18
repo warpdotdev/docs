@@ -34,6 +34,14 @@ try {
 }
 
 const problems = [];
+const llmsIndex = await readFile(path.join(outputDir, 'llms.txt'), 'utf8');
+const apiReferenceUrl = 'https://docs.warp.dev/api/';
+if (!llmsIndex.includes(`[Warp Platform API reference](${apiReferenceUrl})`)) {
+	problems.push('llms.txt: missing Warp Platform API reference link');
+}
+if (!sitemapUrls.has(apiReferenceUrl)) {
+	problems.push(`llms.txt: ${apiReferenceUrl} is not in the sitemap`);
+}
 let checked = 0;
 for (const name of llmsFiles) {
 	const text = await readFile(path.join(outputDir, name), 'utf8');

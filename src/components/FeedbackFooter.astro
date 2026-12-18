@@ -7,6 +7,7 @@ import Pagination from 'virtual:starlight/components/Pagination';
 import config from 'virtual:starlight/user-config';
 import DocsFeedbackLinks from './DocsFeedbackLinks.astro';
 import MermaidControls from './MermaidControls.astro';
+import PageHelpfulness from './PageHelpfulness.astro';
 
 // `starlightRoute.editUrl` is typed as `URL | undefined`; DocsFeedbackLinks
 // expects a plain string so it can pass the same value through untouched
@@ -17,10 +18,12 @@ const pageUrl = Astro.url.href;
 
 <MermaidControls />
 <footer class="sl-flex">
+  <PageHelpfulness pageUrl={pageUrl} />
   <DocsFeedbackLinks editUrl={editUrl?.toString()} pageUrl={pageUrl} />
   <Pagination />
   {/* Company links for readers, crawlers, and agents verifying the publisher. */}
   <nav class="company-links" aria-label="Warp company pages">
+    <a href="https://www.warp.dev/about">About Warp</a>
     <a href="https://www.warp.dev/pricing">Pricing</a>
     <a href="https://www.warp.dev/contact">Contact</a>
     <a href="https://www.warp.dev/legal/privacy-policy">Privacy policy</a>

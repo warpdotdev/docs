@@ -55,8 +55,9 @@ async function check(fixture, accept) {
 		assert.equal(actual.final, fixture.final, 'final destination');
 		assert.equal(actual.hops, fixture.hops, 'redirect count');
 		assert.equal(actual.status, fixture.status ?? 200, 'final status');
-		const htmlOnly = fixture.status || fixture.final.startsWith('/api') || fixture.final.endsWith('.html');
-		assert.equal(actual.type, fixture.type ?? (htmlOnly ? 'text/html' : accept), 'content type');
+		const htmlOnly = fixture.final.startsWith('/api') || fixture.final.endsWith('.html');
+		const expectedType = fixture.status === 404 ? accept : (htmlOnly ? 'text/html' : accept);
+		assert.equal(actual.type, fixture.type ?? expectedType, 'content type');
 		if (!htmlOnly && !fixture.type) {
 			assert.ok(actual.vary?.toLowerCase().split(',').map((value) => value.trim()).includes('accept'), 'Vary: Accept');
 		}

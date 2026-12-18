@@ -26,7 +26,7 @@ Three categories of agent run data can be routed to your own storage, each confi
 
 A category you don't map keeps using Warp-hosted storage. For example, you can route artifacts to your bucket while transcripts stay with Warp.
 
-Only team admins can connect, remap, or disconnect storage. See [Access, billing, and identity](/platform/team-access-billing-and-identity/) for more on team roles.
+Only team admins can connect, remap, or disconnect storage. See [Access, billing, and identity](/platform/access-and-identity/) for more on team roles.
 
 :::caution
 Data is not migrated when changing storage mappings. It stays in its original location, but will no longer be accessible through Warp APIs.
@@ -42,7 +42,7 @@ to your storage over the course of a run, such as by updating the conversation
 transcript after each turn. It also reads from the bucket to provide run data,
 including conversation history and the display of Computer Use screenshots.
 Warp periodically accesses persisted data for background maintenance such as
-to run [scorers](/factories/measure-and-improve/scorers/).
+to run [Scorers](/factories/measure-and-improve/scorers/).
 
 Warp never caches bucket contents. It uses presigned URLs wherever possible so that data flows directly from your bucket to the client, without
 transiting Warp's backend.
@@ -263,7 +263,7 @@ Storage mappings can be changed at any time from **Manage connected storage**, u
 * **Disconnect a bucket** - Remove the connection from the manage-storage drawer. A bucket must be unmapped from every category before it can be disconnected.
 
 :::caution
-Neither remapping nor disconnecting migrates or deletes existing data. If you disconnect storage, objects already written there remain in your cloud storage account — Warp simply stops referencing them.
+Neither remapping nor disconnecting migrates or deletes existing data. If you disconnect storage, objects already written there remain in your cloud storage account, and Warp stops referencing them.
 :::
 
 ## Troubleshooting

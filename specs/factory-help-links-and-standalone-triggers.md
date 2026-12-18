@@ -1,5 +1,13 @@
 # Factory help links and standalone trigger documentation
 
+## Navigation amendment (December 17, 2026)
+
+The requester approved preserving the navigation consolidation already merged in #1138 when resolving this PR's conflicts. This supersedes the original requirements below to retain the `/platform/triggers/` overview and its navigation entry.
+
+- Keep `/platform/integrations/` as the combined triggers and integrations overview. Do not restore `platform/triggers/index.mdx` or replace the existing redirect.
+- Retain both standalone schedule pages, their purposes, and their compatibility anchors. Update new overview links to `/platform/integrations/`.
+- Treat the original inventory below as the historical baseline. Verify outcomes against current `main`; links already corrected there don't need to be changed again.
+
 ## Summary
 
 Correct links that send a factory user to standalone Oz setup. Complete the missing procedures before product help links depend on them. Keep supported standalone trigger, schedule, integration, CLI, and API workflows available. This work changes documentation and help destinations, not integration behavior.

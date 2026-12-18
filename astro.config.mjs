@@ -4,7 +4,7 @@ import { defineConfig, envField } from 'astro/config';
 import remarkGfm from 'remark-gfm';
 import mermaid from 'astro-mermaid';
 import react from '@astrojs/react';
-import sitemap from '@astrojs/sitemap';
+import sitemap from './src/integrations/sitemap-lastmod.js';
 import starlight from '@astrojs/starlight';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
@@ -207,6 +207,7 @@ export default defineConfig({
 					// Agents discover the endpoint from the top `description` block
 					// (`GET https://docs.warp.dev/retrieve/?q=<question>`).
 					optionalLinks: [
+						{ label: 'Warp Platform API reference', url: 'https://docs.warp.dev/api/' },
 						{
 							label: 'Warp Platform API (OpenAPI spec, YAML)',
 							url: 'https://docs.warp.dev/openapi.yaml',

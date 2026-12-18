@@ -273,7 +273,7 @@ Warp's agents automatically select the best model for your task while respecting
 
 If a BYOLLM request fails (e.g., due to role assumption errors, insufficient permissions, or provider quota limits), Warp attempts to fall back to the next available model your admin has enabled.
 
-For example, if Claude Opus 4.7 on Bedrock fails but your admin also enabled it via direct API, Warp falls back to the direct API to avoid disruption. If a fallback uses a direct API model, that request consumes Warp credits.
+For example, if Claude Opus 4.7 on Bedrock fails but your admin also enabled it via direct API, Warp falls back to the direct API to avoid disruption. If a fallback uses a direct API model, that request consumes Warp-provided inference usage.
 
 If no fallback is available (e.g., the admin disabled all non-Bedrock models), Warp displays a clear error message.
 
@@ -288,9 +288,9 @@ When Direct API models remain enabled and BYOLLM is configured, Auto picks the b
 When a request routes through BYOLLM:
 
 * **Inference** - AWS bills your account.
-* **Platform and compute** - [Platform charges](/support-and-community/plans-and-billing/platform-credits/) apply to local BYOLLM and cloud runs. Only Warp-hosted compute incurs compute charges.
+* **Platform and compute** - [Platform charges](/support-and-community/plans-and-billing/usage-and-billing/#platform-usage) apply to local BYOLLM and cloud runs. Only Warp-hosted compute incurs compute charges.
 
-Rates follow your [Enterprise contract](/enterprise/support-and-resources/billing/).
+Rates follow your [Enterprise contract](/support-and-community/plans-and-billing/enterprise-billing/).
 
 ## Security and data handling
 

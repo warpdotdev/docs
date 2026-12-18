@@ -10,6 +10,8 @@ import { VARS } from '@data/vars';
 
 Warp lets you choose from a curated set of large language models to power your agents, or let Warp auto-select the best model for each task. Models from OpenAI, Anthropic, Google, and open source providers are available, with configurable reasoning levels and per-profile defaults. You can also define [custom routers](/agents/inference/custom-routers/) that pick a model for each task using your own logic.
 
+To understand how model selection affects inference costs, see [Usage and billing](https://docs.warp.dev/support-and-community/plans-and-billing/usage-and-billing/#how-usage-is-calculated).
+
 ## Available models
 
 Warp lets you choose from a curated set of large language models (LLMs) to power your Agentic Development Environment.
@@ -35,6 +37,7 @@ The `low`, `medium`, `high`, `xhigh`, and `max` suffixes select increasing reaso
 
 | Model | Supported `model_id` values |
 | --- | --- |
+| GPT-6.3 Astra | `gpt-6-3-astra-low`, `gpt-6-3-astra-medium`, `gpt-6-3-astra-high`, `gpt-6-3-astra-xhigh`, `gpt-6-3-astra-max` |
 | GPT-6.2 Astra | `gpt-6-2-astra-low`, `gpt-6-2-astra-medium`, `gpt-6-2-astra-high`, `gpt-6-2-astra-xhigh`, `gpt-6-2-astra-max` |
 | GPT-6.2 Sol | `gpt-6-2-sol-low`, `gpt-6-2-sol-medium`, `gpt-6-2-sol-high`, `gpt-6-2-sol-xhigh`, `gpt-6-2-sol-max` |
 | GPT-6 Astra | `gpt-6-astra-low`, `gpt-6-astra-medium`, `gpt-6-astra-high`, `gpt-6-astra-xhigh`, `gpt-6-astra-max` |
