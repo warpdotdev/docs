@@ -1,0 +1,190 @@
+---
+interface Props { product: string; treatment: string }
+const { product, treatment } = Astro.props;
+const id = `hub-art-${product}`;
+const descriptions: Record<string, string> = {
+	factories: 'Illustration of connected workflow stages on layered tiles.',
+	terminal: 'Illustration of a terminal window with editable commands and organized output.',
+	agent: 'Illustration of a conversation beside a code change.',
+};
+const windowDescriptions: Record<string, string> = {
+	factories: 'Illustrative factory workflow with planning, implementation, and review. Not a product screenshot.',
+	terminal: 'Illustrative terminal showing an example Git command and file changes. Not a product screenshot.',
+	agent: 'Illustrative agent conversation and a loading-state code change. Not a product screenshot.',
+};
+---
+
+<figure class:list={['product-visual', `visual-${product}`, treatment === 'windows' && 'window-visual']}>
+	{treatment === 'illustrated' ? (
+		<svg viewBox="0 0 360 206" role="img" aria-label={descriptions[product]}>
+			<defs>
+				<linearGradient id={`${id}-plate`} x1="0" y1="0" x2="1" y2="1">
+					<stop offset="0" stop-color="var(--art-highlight)" />
+					<stop offset="1" stop-color="var(--art-plate)" />
+				</linearGradient>
+				<filter id={`${id}-shadow`} x="-50%" y="-50%" width="210%" height="230%">
+					<feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#122641" flood-opacity="0.13" />
+				</filter>
+				<pattern id={`${id}-dots`} width="16" height="16" patternUnits="userSpaceOnUse">
+					<circle cx="1" cy="1" r="0.65" fill="var(--art-stroke)" opacity="0.4" />
+				</pattern>
+			</defs>
+			<rect x="22" y="18" width="316" height="170" rx="22" fill={`url(#${id}-dots)`} />
+			{product === 'factories' && (
+				<g fill="none" stroke-linejoin="round">
+					<ellipse cx="184" cy="163" rx="105" ry="16" fill="var(--art-shadow)" stroke="none" opacity="0.3" />
+					<path d="M103 115h50q12 0 12-12V74q0-12 12-12h69" stroke="var(--art-accent)" stroke-width="2" opacity="0.65" />
+					<path d="M104 130h64q12 0 12 12v4q0 12 12 12h55" stroke="var(--art-accent)" stroke-width="2" opacity="0.45" />
+					<g filter={`url(#${id}-shadow)`}>
+						<rect x="63" y="83" width="75" height="65" rx="13" fill="var(--art-side)" stroke="var(--art-stroke)" />
+						<rect x="63" y="76" width="75" height="65" rx="13" fill={`url(#${id}-plate)`} stroke="var(--art-stroke)" />
+						<rect x="211" y="39" width="83" height="62" rx="13" fill="var(--art-side)" stroke="var(--art-stroke)" />
+						<rect x="211" y="32" width="83" height="62" rx="13" fill={`url(#${id}-plate)`} stroke="var(--art-stroke)" />
+						<rect x="211" y="128" width="83" height="53" rx="13" fill="var(--art-side)" stroke="var(--art-stroke)" />
+						<rect x="211" y="121" width="83" height="53" rx="13" fill={`url(#${id}-plate)`} stroke="var(--art-stroke)" />
+					</g>
+					<path d="M85 98h29m-29 9h19m-19 9h25" stroke="var(--art-line)" stroke-width="3" stroke-linecap="round" />
+					<path d="m234 57 6 6 12-12m-18 27h36" stroke="var(--art-accent)" stroke-width="2.5" stroke-linecap="round" />
+					<path d="m234 140-5 6 5 6m14-12 5 6-5 6m17-9h9m-9 7h6" stroke="var(--art-line)" stroke-width="2.5" stroke-linecap="round" />
+					<circle cx="164" cy="107" r="5" fill="var(--art-plate)" stroke="var(--art-accent)" stroke-width="2" />
+					<circle cx="180" cy="143" r="4" fill="var(--art-plate)" stroke="var(--art-accent)" stroke-width="2" />
+				</g>
+			)}
+			{product === 'terminal' && (
+				<g transform="rotate(-5 180 104)" stroke-linejoin="round">
+					<rect x="73" y="48" width="216" height="133" rx="14" fill="var(--art-side)" stroke="var(--art-stroke)" />
+					<rect x="73" y="39" width="216" height="133" rx="14" fill={`url(#${id}-plate)`} stroke="var(--art-stroke)" filter={`url(#${id}-shadow)`} />
+					<path d="M73 66h216" stroke="var(--art-stroke)" />
+					<g fill="var(--art-stroke)"><circle cx="89" cy="53" r="2.5" /><circle cx="99" cy="53" r="2.5" /><circle cx="109" cy="53" r="2.5" /></g>
+					<rect x="88" y="79" width="185" height="37" rx="6" fill="var(--art-tint)" />
+					<path d="m100 90 6 6-6 6m15 0h10" fill="none" stroke="var(--art-accent)" stroke-width="2.5" stroke-linecap="round" />
+					<path d="M138 91h70m-70 10h44M95 132h159m-159 11h117m-117 11h47" stroke="var(--art-line)" stroke-width="3" stroke-linecap="round" opacity="0.65" />
+					<rect x="257" y="127" width="5" height="26" rx="2.5" fill="var(--art-stroke)" opacity="0.45" />
+				</g>
+			)}
+			{product === 'agent' && (
+				<g stroke-linejoin="round">
+					<g transform="rotate(7 220 103)">
+						<rect x="165" y="42" width="114" height="132" rx="12" fill="var(--art-side)" stroke="var(--art-stroke)" />
+						<rect x="165" y="35" width="114" height="132" rx="12" fill={`url(#${id}-plate)`} stroke="var(--art-stroke)" filter={`url(#${id}-shadow)`} />
+						<path d="M184 57h39m-39 10h64" stroke="var(--art-line)" stroke-width="3" stroke-linecap="round" opacity="0.65" />
+						<rect x="179" y="81" width="86" height="37" rx="5" fill="var(--art-tint)" />
+						<path d="M188 94h8m-4-4v8m12-4h45M188 105h8m8 0h29M185 133h62m-62 11h39" stroke="var(--art-accent)" stroke-width="2" stroke-linecap="round" />
+					</g>
+					<g transform="rotate(-6 126 123)" filter={`url(#${id}-shadow)`}>
+						<path d="M73 83h105a12 12 0 0 1 12 12v53a12 12 0 0 1-12 12h-65l-23 15v-15H73a12 12 0 0 1-12-12V95a12 12 0 0 1 12-12Z" fill={`url(#${id}-plate)`} stroke="var(--art-stroke)" />
+						<path d="m85 109 6 6-6 6m19-6h56m-77 19h63" fill="none" stroke="var(--art-line)" stroke-width="3" stroke-linecap="round" />
+					</g>
+					<circle cx="85" cy="65" r="19" fill="var(--art-tint)" stroke="var(--art-stroke)" />
+					<path d="m85 55 2.5 7.5L95 65l-7.5 2.5L85 75l-2.5-7.5L75 65l7.5-2.5Z" fill="var(--art-accent)" />
+				</g>
+			)}
+		</svg>
+	) : (
+		<div class="window-stage" role="img" aria-label={windowDescriptions[product]}>
+			<div class="window-back" aria-hidden="true"></div>
+			<div class="mini-window" aria-hidden="true">
+				<div class="window-bar">
+					<div class="window-dots"><i></i><i></i><i></i></div>
+					<span>{product === 'factories' ? 'Factory workflow' : product === 'terminal' ? 'Terminal' : 'Agent conversation'}</span>
+					<span class="window-bar-mark">↗</span>
+				</div>
+				{product === 'factories' && (
+					<div class="workflow-study">
+						<div class="window-eyebrow">Example workflow</div>
+						<div class="workflow-route"><span>Issue</span><span>→</span><span>Pull request</span></div>
+						<div class="workflow-steps">
+							<div><span>01</span><span>Plan</span><i></i></div>
+							<div><span>02</span><span>Implement</span><i></i></div>
+							<div><span>03</span><span>Review</span><i></i></div>
+						</div>
+					</div>
+				)}
+				{product === 'terminal' && (
+					<div class="terminal-study">
+						<div class="terminal-path">~/example <span>main</span></div>
+						<div class="command-study"><span class="prompt-mark">❯</span> git status --short</div>
+						<div class="terminal-output"><span>M</span> src/app.ts<br /><span>M</span> src/styles.css</div>
+						<div class="command-study next-command"><span class="prompt-mark">❯</span> <span class="example-cursor"></span></div>
+					</div>
+				)}
+				{product === 'agent' && (
+					<div class="agent-study">
+						<div class="request-study">Add a loading state</div>
+						<div class="agent-reply"><span class="agent-mark">✳︎</span> An example code change</div>
+						<div class="diff-study"><span class="diff-filename">Results.tsx</span><code>{'- <Results />'}</code><code>{'+ <Loading />'}</code></div>
+					</div>
+				)}
+			</div>
+		</div>
+	)}
+	<figcaption>{treatment === 'windows' ? 'Illustrative interface study' : 'Concept illustration'}</figcaption>
+</figure>
+
+<style>
+	.product-visual {
+		--art-plate: #f5f8fc;
+		--art-highlight: #ffffff;
+		--art-side: #dce4ef;
+		--art-stroke: #a9b7cb;
+		--art-line: #566984;
+		--art-accent: #3476bc;
+		--art-tint: #e7eff9;
+		--art-shadow: #b4c1d2;
+		position: relative;
+		height: 218px;
+		flex: none;
+		margin: 0;
+		padding: 0;
+		overflow: hidden;
+		background: radial-gradient(ellipse at 55% 45%, var(--art-tint), transparent 72%), linear-gradient(145deg, var(--art-highlight), var(--art-plate));
+		border-bottom: 1px solid color-mix(in srgb, var(--sl-color-gray-5), transparent 35%);
+	}
+	.product-visual svg { display: block; width: 100%; height: 100%; padding: 0 0 10px; }
+	.product-visual figcaption { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; color: var(--art-line); font-size: 0.5625rem; font-weight: 400; letter-spacing: 0.045em; }
+	.window-stage { position: relative; width: min(82%, 310px); height: 169px; margin: 19px auto 0; }
+	.window-back { position: absolute; inset: 4px 3px 0; border: 1px solid var(--art-stroke); border-radius: 10px; transform: rotate(-5deg) translateY(2px); background: var(--art-side); box-shadow: 0 8px 20px -6px rgb(20 38 65 / 0.16); }
+	.mini-window { position: relative; z-index: 1; height: 162px; border: 1px solid var(--art-stroke); border-radius: 9px; overflow: hidden; background: var(--art-highlight); box-shadow: 0 2px 3px rgb(20 38 65 / 0.05), 0 10px 20px -8px rgb(20 38 65 / 0.18); transform: rotate(-1deg); color: var(--art-line); font-size: 10px; line-height: 1.5; }
+	.window-bar { display: flex; align-items: center; gap: 9px; height: 28px; padding: 0 10px; background: var(--art-plate); border-bottom: 1px solid color-mix(in srgb, var(--art-stroke), transparent 50%); font-size: 8px; }
+	.window-dots { display: flex; gap: 3px; }
+	.window-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--art-stroke); }
+	.window-bar-mark { margin-left: auto; }
+	.workflow-study, .terminal-study, .agent-study { padding: 10px 13px; }
+	.window-eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 7px; opacity: 0.8; }
+	.workflow-route { display: flex; gap: 10px; margin: 3px 0 7px; color: var(--art-accent); font-size: 10px; }
+	.workflow-steps { display: grid; gap: 4px; }
+	.workflow-steps > div { display: flex; align-items: center; gap: 10px; border: 1px solid color-mix(in srgb, var(--art-stroke), transparent 50%); border-radius: 4px; padding: 3px 6px; font-size: 8px; background: var(--art-plate); }
+	.workflow-steps > div > span:first-child { font-family: var(--sl-font-mono); font-size: 6px; opacity: 0.8; }
+	.workflow-steps i { margin-left: auto; height: 4px; width: 4px; border: 1px solid var(--art-accent); border-radius: 50%; }
+	.terminal-study { font-family: var(--sl-font-mono); font-size: 9px; }
+	.terminal-path { display: flex; justify-content: space-between; font-size: 7px; margin-bottom: 9px; }
+	.terminal-path span { color: var(--art-accent); }
+	.command-study { padding: 6px; border: 1px solid color-mix(in srgb, var(--art-stroke), transparent 40%); border-radius: 4px; background: var(--art-plate); white-space: nowrap; }
+	.prompt-mark { color: var(--art-accent); }
+	.terminal-output { padding: 6px 10px; font-size: 8px; }
+	.terminal-output span { color: var(--art-accent); padding-right: 6px; }
+	.next-command { display: flex; align-items: center; gap: 5px; padding-block: 3px; }
+	.example-cursor { display: inline-block; height: 9px; width: 4px; background: var(--art-stroke); }
+	.request-study { margin: 0 0 9px 25px; border: 1px solid color-mix(in srgb, var(--art-stroke), transparent 40%); border-radius: 6px 6px 1px 6px; padding: 5px 9px; background: var(--art-plate); font-size: 9px; }
+	.agent-reply { display: flex; align-items: center; gap: 6px; font-size: 8px; margin-bottom: 6px; }
+	.agent-mark { color: var(--art-accent); font-size: 12px; }
+	.diff-study { border: 1px solid color-mix(in srgb, var(--art-stroke), transparent 40%); border-radius: 4px; overflow: hidden; margin-left: 17px; }
+	.diff-filename { display: block; font-size: 7px; padding: 3px 7px; background: var(--art-plate); }
+	.diff-study code { display: block; font-size: 8px; padding: 2px 7px; color: var(--art-line); }
+	.diff-study code:last-child { background: var(--art-tint); color: var(--art-accent); }
+	:global([data-theme='dark']) .product-visual {
+		--art-plate: #1a2432;
+		--art-highlight: #243144;
+		--art-side: #111b29;
+		--art-stroke: #52657f;
+		--art-line: #b2c3d9;
+		--art-accent: #9bc8fa;
+		--art-tint: #253e5c;
+		--art-shadow: #080f1b;
+	}
+	@media (max-width: 50rem) {
+		.product-visual { height: 226px; }
+		.product-visual svg { max-width: 400px; margin: auto; }
+		.window-stage { margin-top: 24px; }
+	}
+</style>

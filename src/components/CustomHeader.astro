@@ -16,8 +16,12 @@ import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import SocialIcons from 'virtual:starlight/components/SocialIcons';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import WarpTopicNav from './WarpTopicNav.astro';
+import DocsHubPrototypeHeader from './DocsHubPrototypeHeader.astro';
+import { isHubPrototypePath } from '../lib/docs-hub-prototype.mjs';
 ---
 
+{isHubPrototypePath(Astro.url.pathname) ? <DocsHubPrototypeHeader /> : (
+<>
 <div class="llms-directive sr-only" aria-hidden="true">
 	For the complete documentation in markdown, see <a href="/llms.txt">llms.txt</a>.
 	Markdown versions of each page are available by appending .md to any URL.
@@ -37,6 +41,8 @@ import WarpTopicNav from './WarpTopicNav.astro';
 		<LanguageSelect />
 	</div>
 </div>
+</>
+)}
 
 <style>
 	@layer starlight.core {
