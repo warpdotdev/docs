@@ -1,6 +1,317 @@
 {
-  "claims": [],
-  "page_sha256": "3e076ed492a77e50c48b9c8f760e5640508f5a2eb4bbc39d0b9bdf301d91a67f",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:a904e12b57448c6e52cafe220eec4bd784edfd33655a60237291cbf264e91f69",
+      "claim_id": "sha256:b3b57d48792294b6eb0348c4f7d38802041b235c544db4a0066376fd6b1a76dd",
+      "entity": "fallback-code-forge-access",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "provides-native-provider-events",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "GitHub, GitLab.com, and Azure DevOps Services connect both repositories and provider-specific work sources. To use another code forge for repository access, [connect another code forge to your factory](/factories/code-forges/other-code-forges/). That fallback does not receive provider-specific events or automations.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/connect-your-factory.mdx",
+        "content_sha256": "f53d2f7ccc644e8db6f809ae43724e48440b030a30396c082c9afd9341c699c1",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/factories/connect-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/connect-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:00afef7793b710b4abdcf8227150c29c51d849e3449434d4558e86751c537b1d",
+      "claim_id": "sha256:25b04d8ad33441873ec55e0de75ddb294f82b203db8f4ba67b4e19990e411974",
+      "entity": "factory-integrations",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "linear-and-jira-coexist",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Pick the sources that match where work starts for your team. You can connect multiple sources, including both Linear and Jira, during setup or later from the factory's settings or [definition](/factories/factory-as-code/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/connect-your-factory.mdx",
+        "content_sha256": "f53d2f7ccc644e8db6f809ae43724e48440b030a30396c082c9afd9341c699c1",
+        "heading": "Choose a source",
+        "heading_anchor": "choose-a-source",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/factories/connect-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/connect-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3479483a10ad191c4ee02e2b87565d1d11cffeffb11c49ecff105c7ea3bc6585",
+      "claim_id": "sha256:8deef1c046774f889eab8fc7fd1ce7398c4f72d98b98565cde079a226c238374",
+      "entity": "existing-integration-attachment",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "required-factory-role",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For built-in integrations, a factory Editor can attach a connection your team already uses. If the shared connection is missing, ask your team owner or admin on self-serve, or a workspace owner or admin on Enterprise, to coordinate setup and provider approval. Personal account linking is separate from connecting a shared integration. See [team administration and factory access](https://docs.warp.dev/knowledge-and-collaboration/roles-and-permissions/#factory-roles-and-team-administration).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/connect-your-factory.mdx",
+        "content_sha256": "f53d2f7ccc644e8db6f809ae43724e48440b030a30396c082c9afd9341c699c1",
+        "heading": "Connect a source",
+        "heading_anchor": "connect-a-source",
+        "line_end": 38,
+        "line_start": 38,
+        "path": "src/content/docs/factories/connect-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/connect-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "editor"
+        ],
+        "raw": [
+          "editor"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:870c9e8d17c3b61e6053351214c15c28a8b0ae0e392adb0ae15ca582cb704944",
+      "claim_id": "sha256:3ecfa884c54355cea1cd30a5622b401db2c8cec0da958b476321954877f640a2",
+      "entity": "automation-target",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "An automation targets a worker directly or enters a blueprint stage through the foreman. Without an explicit target, it uses the factory's foreman. See [Factory Automations](/factories/automations/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/connect-your-factory.mdx",
+        "content_sha256": "f53d2f7ccc644e8db6f809ae43724e48440b030a30396c082c9afd9341c699c1",
+        "heading": "How work reaches your factory",
+        "heading_anchor": "how-work-reaches-your-factory",
+        "line_end": 61,
+        "line_start": 61,
+        "path": "src/content/docs/factories/connect-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/connect-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "foreman"
+        ],
+        "raw": [
+          "foreman"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cc2f6e10e73bcf78a48bfc72bee4f1bf70ade7d07b30118e2940cf80f2c38222",
+      "claim_id": "sha256:0b13520f7bd87ec56f364a960fc45eebeedffd94886642291e6017f11d946625",
+      "entity": "linear-comment-trigger",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "always-resumes-original-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Eligible follow-ups can continue a linked work item, but a reply doesn't always resume the original run. For example, [Linear issue comments need a matching automation](/factories/automation-triggers/#label-intake-and-comment-handling), and an unlinked comment can start separate work. See [How Warp Factories work](/factories/how-factories-work/) for the lifecycle and human review points.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/connect-your-factory.mdx",
+        "content_sha256": "f53d2f7ccc644e8db6f809ae43724e48440b030a30396c082c9afd9341c699c1",
+        "heading": "How work reaches your factory",
+        "heading_anchor": "how-work-reaches-your-factory",
+        "line_end": 63,
+        "line_start": 63,
+        "path": "src/content/docs/factories/connect-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/connect-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ac61dbf28cf728268d862e02192738bef7fa138e0b304e750a8ca236d9a54a9f",
+      "claim_id": "sha256:a2e7a02a20d96d09f51c942ff7f91f43433e59587a0ff6d26d8f666c37b39f71",
+      "entity": "linear-default-automation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "event",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Linear** - Starts work when a new agent session arrives from one of the Linear teams you selected. See the [Linear integration guide](/factories/integrations/linear/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/connect-your-factory.mdx",
+        "content_sha256": "f53d2f7ccc644e8db6f809ae43724e48440b030a30396c082c9afd9341c699c1",
+        "heading": "Review the default automations",
+        "heading_anchor": "review-the-default-automations",
+        "line_end": 73,
+        "line_start": 73,
+        "path": "src/content/docs/factories/connect-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/connect-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "agent_session_created"
+        ],
+        "raw": [
+          "agent_session_created"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f326c6ddb7c6eb61714db8e457979b0a86939bba7cdff327d00bc2f9be670b21",
+      "claim_id": "sha256:3f3e566954664c0ece64ffe7ce045bc7b35b4c99c1dcd6749da973630d9a2f30",
+      "entity": "factory-inline-schedule",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "timezone",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* Create a scheduled automation for recurring work, such as maintenance or reports. Declare its UTC schedule in the automation's definition. See [inline schedules](/factories/factory-as-code/#triggersschedule) for syntax and update behavior.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/connect-your-factory.mdx",
+        "content_sha256": "f53d2f7ccc644e8db6f809ae43724e48440b030a30396c082c9afd9341c699c1",
+        "heading": "Direct runs and schedules",
+        "heading_anchor": "direct-runs-and-schedules",
+        "line_end": 96,
+        "line_start": 96,
+        "path": "src/content/docs/factories/connect-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/connect-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "UTC"
+        ],
+        "raw": [
+          "UTC"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "f53d2f7ccc644e8db6f809ae43724e48440b030a30396c082c9afd9341c699c1",
   "path": "src/content/docs/factories/connect-your-factory.mdx",
   "schema_version": 1
 }

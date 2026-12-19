@@ -1,0 +1,317 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:daa9f60e5e7745223d8cea8cfad072446c00e08f2eaa32bbbe2419d712fe34d9",
+      "claim_id": "sha256:7c5b0e916eb343bda2cb8959785a0c8ddc88fd106f24d8d6dc06785adf762266",
+      "entity": "factory-home",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-status-filter",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The **Home** page in the {VARS.FACTORY_WEB_APP} brings together your factory runs and items that need your attention. By default, the **Waiting on you** status filter is selected, so you can answer questions, approve specs, and review pull requests without checking each factory's **Runs** page.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-home.mdx",
+        "content_sha256": "67e137ee0746fd1635fbfecede7c45f30a4004867acdfef73f2d29588dc61f05",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 11,
+        "line_start": 11,
+        "path": "src/content/docs/factories/factory-home.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-home/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "waiting-on-you"
+        ],
+        "raw": [
+          "waiting-on-you"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cf2945ea7b070f2b6135f9064ac47680d5b69be4c3d497d8891ac8a3915f4bae",
+      "claim_id": "sha256:e04275372afdd8673f82719cd6f627c88e74e1146ea13263cd9b93a4ebb86f4b",
+      "entity": "factory-home",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "personal-feed",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Home is personal, not a team-wide feed. Its run views show factory runs you started. **Waiting on you** shows items directed to you, which can also include a GitHub PR review requested from you on someone else's work.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-home.mdx",
+        "content_sha256": "67e137ee0746fd1635fbfecede7c45f30a4004867acdfef73f2d29588dc61f05",
+        "heading": "What appears in Waiting on you",
+        "heading_anchor": "what-appears-in-waiting-on-you",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/factories/factory-home.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-home/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4d1051a762c5c00df0e110b75ff7d0046e757e517dc276755f3dc0fc326014b9",
+      "claim_id": "sha256:2b4a097a9bf082448b43a43531b84412a1b5b1fade6ee6003939334321ef9e95",
+      "entity": "factory-home",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "shows-all-team-runs",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Home is personal, not a team-wide feed. Its run views show factory runs you started. **Waiting on you** shows items directed to you, which can also include a GitHub PR review requested from you on someone else's work.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-home.mdx",
+        "content_sha256": "67e137ee0746fd1635fbfecede7c45f30a4004867acdfef73f2d29588dc61f05",
+        "heading": "What appears in Waiting on you",
+        "heading_anchor": "what-appears-in-waiting-on-you",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/factories/factory-home.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-home/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a7211058e1b9a733a7a3c2bb7f3789f7b1cb5b3aeeadf9589b003821186b3000",
+      "claim_id": "sha256:f4212915c662f5f70e6345482f13dfed87a7723170803f32a3c977b756b0e368",
+      "entity": "factory-home-pr-review",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "clears-on-human-review",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Items clear when they stop being relevant. For example, a PR review clears when a person submits a review or the pull request is merged or closed, and a question clears when its answer is submitted. You can also mark an item as resolved yourself.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-home.mdx",
+        "content_sha256": "67e137ee0746fd1635fbfecede7c45f30a4004867acdfef73f2d29588dc61f05",
+        "heading": "What appears in Waiting on you",
+        "heading_anchor": "what-appears-in-waiting-on-you",
+        "line_end": 30,
+        "line_start": 30,
+        "path": "src/content/docs/factories/factory-home.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-home/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:907cfbfbff273b5ec22cad9faa3ea43bb8ec7d706bedaf970c041ad1412f96dd",
+      "claim_id": "sha256:9d3b67d37f186fc386b4f043c4b5474c6a79699345cebbb3012810bb2d85b6d4",
+      "entity": "factory-home-item",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "opening-resolves",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Opening an item marks it as read without resolving it.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-home.mdx",
+        "content_sha256": "67e137ee0746fd1635fbfecede7c45f30a4004867acdfef73f2d29588dc61f05",
+        "heading": "Reviewing items waiting on you",
+        "heading_anchor": "reviewing-items-waiting-on-you",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/factories/factory-home.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-home/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8672e3d5783aecc7842b2a6a7e581c8a914010694b725dc6ea63cf2ce07df2cd",
+      "claim_id": "sha256:6936d1f3e49775810f57edd131d19b93687770419c096d875828e24e20ab93df",
+      "entity": "factory-home",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "status-filters",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Use **Active**, **Complete**, **Blocked**, or **Failed** status filters to view your other factory runs. Click the selected status again to remove it. A run with a pending item appears in **Waiting on you** rather than its other status view.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-home.mdx",
+        "content_sha256": "67e137ee0746fd1635fbfecede7c45f30a4004867acdfef73f2d29588dc61f05",
+        "heading": "Finding other runs on Home",
+        "heading_anchor": "finding-other-runs-on-home",
+        "line_end": 46,
+        "line_start": 46,
+        "path": "src/content/docs/factories/factory-home.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-home/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "active",
+          "complete",
+          "blocked",
+          "failed",
+          "waiting-on-you"
+        ],
+        "raw": [
+          "active",
+          "complete",
+          "blocked",
+          "failed",
+          "waiting-on-you"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a76a2b52f1b197f5d80ed0270cda0cc358a02fb6bd3a6cb1a5d77544857bf553",
+      "claim_id": "sha256:50d245351a4c9bdd825d5528fbb6bf7af71acdd64b6e2419a896469789960194",
+      "entity": "factory-home-item",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "resolving-deletes-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Use **Search your runs...** to narrow the list. Results are grouped under **Today**, **This week**, and **All time**. Resolving an attention item doesn't delete its run; use the other status views or the [Runs page](/factories/factory-dashboard/#inspect-runs) to find it.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-home.mdx",
+        "content_sha256": "67e137ee0746fd1635fbfecede7c45f30a4004867acdfef73f2d29588dc61f05",
+        "heading": "Finding other runs on Home",
+        "heading_anchor": "finding-other-runs-on-home",
+        "line_end": 48,
+        "line_start": 48,
+        "path": "src/content/docs/factories/factory-home.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-home/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "67e137ee0746fd1635fbfecede7c45f30a4004867acdfef73f2d29588dc61f05",
+  "path": "src/content/docs/factories/factory-home.mdx",
+  "schema_version": 1
+}

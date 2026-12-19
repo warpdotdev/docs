@@ -1,6 +1,175 @@
 {
-  "claims": [],
-  "page_sha256": "257214367886d5d1ae282256ea195df704816f4eb312761c4fdc6b324cd3109c",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:8452863bcead0c3b532b1a0ed406b32f0185b7b22fc140aee26170574f1b47a8",
+      "claim_id": "sha256:f12b60cc84ac4c7a10d2b9a3e72008cf570f690e5ba18be2190b827049ed09a8",
+      "entity": "factory-runs",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "uses-personal-included-allowance",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory runs use [shared team or workspace funding](/support-and-community/plans-and-billing/plans-pricing-refunds/#funding-factory-runs), not a member's included personal allowance. For standalone cloud runs, check the balance for the user or agent the run acts as. See [cloud run billing](/platform/team-access-billing-and-identity/#billing-for-cloud-agent-runs) for schedules, agent API key runs, and Enterprise terms.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx",
+        "content_sha256": "1a7d7449505c5139c4e00ce885b1d7eb3c3f0418869127a5aa37f72b705af60b",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 12,
+        "line_start": 12,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:94f369784804e38cc7d145a27501bfaa84e6f1475f09a12a1e2ecdbe9a67d73a",
+      "claim_id": "sha256:8ac977aad5a6d606d007ac87daebd975bf1794768c736a01c8e178d5f1b962a4",
+      "entity": "insufficient_credits",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "http-status",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **HTTP Status:** `403 Forbidden`",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx",
+        "content_sha256": "1a7d7449505c5139c4e00ce885b1d7eb3c3f0418869127a5aa37f72b705af60b",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": 403,
+        "raw": 403,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4dfb359e9df094988e5a883ac5c004cd1a2695f39c21ce272b82284855adabf7",
+      "claim_id": "sha256:dcf5d23ce899c271830e0495e88a7cbf1bae7e1a2b2f98f9363941dce5d0a37f",
+      "entity": "insufficient_credits",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-retryable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Retryable:** No",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx",
+        "content_sha256": "1a7d7449505c5139c4e00ce885b1d7eb3c3f0418869127a5aa37f72b705af60b",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a94744e7057d4096739737a28d8e5ef52566a21f9cf98c58f711328718ec99a8",
+      "claim_id": "sha256:62d8e8fec640f353896be3be69fe763d1023e17c70f0da93172a8b09eba3adb6",
+      "entity": "insufficient_credits",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-retried-after-funding",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "3. Start the operation again after shared funding is available. The failed run is not retried automatically.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx",
+        "content_sha256": "1a7d7449505c5139c4e00ce885b1d7eb3c3f0418869127a5aa37f72b705af60b",
+        "heading": "Factory runs",
+        "heading_anchor": "factory-runs",
+        "line_end": 55,
+        "line_start": 55,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "1a7d7449505c5139c4e00ce885b1d7eb3c3f0418869127a5aa37f72b705af60b",
   "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx",
   "schema_version": 1
 }

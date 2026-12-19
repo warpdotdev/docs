@@ -1,0 +1,511 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:e312bfec7635e0291a92113fc8c10ce8a7d91a20461fe7084f54c8f8e422d996",
+      "claim_id": "sha256:de515b5c227792603bde1f8d9142f5e12c0e3d0fb974b497943797c04e833552",
+      "entity": "claude-code-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-factory",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Claude Code also runs as a standalone cloud agent without a factory. To run the CLI locally in Warp, follow [Claude Code in Warp](/agents/cli-agents/claude-code/); local authentication is separate from the cloud setup below.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/claude-code.mdx",
+        "content_sha256": "7382dcd7214260396033a1f21dedffc6c450398c55092bcdf74cf2d9103ff7ba",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 13,
+        "line_start": 13,
+        "path": "src/content/docs/factories/harnesses/claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:00aa6fc8276ad9a1700687a71a7b97741097dd8c0fabe5a38ca4da79dccc5e82",
+      "claim_id": "sha256:f88c3d6a0080238febf8cb1f910d16643525eff6cb2fd6da149f30b53866ef77",
+      "entity": "claude-code-foreman",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-dispatch-factory-workers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Parent and child roles** - A Warp Agent parent can dispatch Claude Code children in [ad hoc orchestration](/platform/orchestration/). A factory foreman using Claude Code can dispatch named factory agents; those agents keep their configured harnesses and resources.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/claude-code.mdx",
+        "content_sha256": "7382dcd7214260396033a1f21dedffc6c450398c55092bcdf74cf2d9103ff7ba",
+        "heading": "Key features",
+        "heading_anchor": "key-features",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/factories/harnesses/claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:378c6da8336cddfa235d0017de5e660e8b9a9dad10f55a5f58a31981e3543920",
+      "claim_id": "sha256:eac3f53786deed0c4679f244d89e2a4d54edf771677d286712aa0d7b83358097",
+      "entity": "claude-code-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-transport",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "sandbox-without-acp-adapter"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "linux",
+          "macos"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **ACP transport** - Runs over the Agent Client Protocol (ACP) by default on Linux and macOS runners for native streaming and follow-up attachments, falling back to a terminal (PTY) on Windows runners or sandboxes without an ACP adapter. See [Harness transport (ACP)](/factories/harnesses/#harness-transport-acp).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/claude-code.mdx",
+        "content_sha256": "7382dcd7214260396033a1f21dedffc6c450398c55092bcdf74cf2d9103ff7ba",
+        "heading": "Key features",
+        "heading_anchor": "key-features",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/harnesses/claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "acp"
+        ],
+        "raw": [
+          "acp"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:00a4204190291ccc94d58ab6ec461ca2e322641479023dc717aa48ce95ee1194",
+      "claim_id": "sha256:27c4ff4df7ce4783ef2508c274d9a3650d4095a8581abba86c762d0498dc36ac",
+      "entity": "claude-code-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-transport",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "windows"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **ACP transport** - Runs over the Agent Client Protocol (ACP) by default on Linux and macOS runners for native streaming and follow-up attachments, falling back to a terminal (PTY) on Windows runners or sandboxes without an ACP adapter. See [Harness transport (ACP)](/factories/harnesses/#harness-transport-acp).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/claude-code.mdx",
+        "content_sha256": "7382dcd7214260396033a1f21dedffc6c450398c55092bcdf74cf2d9103ff7ba",
+        "heading": "Key features",
+        "heading_anchor": "key-features",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/harnesses/claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "pty"
+        ],
+        "raw": [
+          "pty"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:aa74610ce5a3bae8ef553260b7da1ab29c67f5642833274e1645f1ae079638e0",
+      "claim_id": "sha256:3d6eb950b74aa6735d29d6f085a3bcf247c33ab02f5cdf97cb0db1d6bd90c7a0",
+      "entity": "claude-code-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "background-command-execution-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "cloud",
+          "factory"
+        ],
+        "exceptions": [
+          "local-claude-code-cli"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The Claude Code cloud harness does not support background command execution, including background workflows started by skills. Workflows that depend on background completion or a timer waking the agent may stop progressing instead of resuming.\n\nIn your agent instructions and skills, keep commands in the foreground and wait for their results before continuing. This limitation applies to factory agents and standalone cloud runs, not to running the Claude Code CLI locally in Warp.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/claude-code.mdx",
+        "content_sha256": "7382dcd7214260396033a1f21dedffc6c450398c55092bcdf74cf2d9103ff7ba",
+        "heading": "Background command execution",
+        "heading_anchor": "background-command-execution",
+        "line_end": 26,
+        "line_start": 24,
+        "path": "src/content/docs/factories/harnesses/claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5f41a5f71c1ebc2b7a4115f3c07f2745ced1b360f88ac0fcf6ec630189def5cb",
+      "claim_id": "sha256:d22cd0758d42a9a6f8c7a23413737579237fa8b0c2b66a0327a4f7dce88e61b3",
+      "entity": "claude-code-managed-secret-auth",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "accepted-credential-types",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For cloud authentication with a managed secret, Claude Code accepts these credential types:\n\n* **Anthropic API key** - For direct Anthropic API access.\n* **Anthropic Bedrock API key** - For Bedrock-routed inference using an API key.\n* **Anthropic Bedrock access key** - For Bedrock-routed inference using AWS access credentials.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/claude-code.mdx",
+        "content_sha256": "7382dcd7214260396033a1f21dedffc6c450398c55092bcdf74cf2d9103ff7ba",
+        "heading": "Credentials and billing",
+        "heading_anchor": "credentials-and-billing",
+        "line_end": 38,
+        "line_start": 34,
+        "path": "src/content/docs/factories/harnesses/claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "anthropic-api-key",
+          "anthropic-bedrock-api-key",
+          "anthropic-bedrock-access-key"
+        ],
+        "raw": [
+          "anthropic-api-key",
+          "anthropic-bedrock-api-key",
+          "anthropic-bedrock-access-key"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ae106233f27c6cb911c9557509f3e07cda1546fa162c46185e435d95eca6d25c",
+      "claim_id": "sha256:a08f7a804f52865fb06e28502687b70dca9d96e06b9e8a07c0de2387933e85a3",
+      "entity": "claude-code-custom-endpoint",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-schema",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can also route Claude Code cloud and factory runs through a [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#harness-compatibility) that uses the Anthropic Messages schema. When you select an endpoint model, Warp uses the endpoint's stored API key and doesn't require a separate harness auth secret.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/claude-code.mdx",
+        "content_sha256": "7382dcd7214260396033a1f21dedffc6c450398c55092bcdf74cf2d9103ff7ba",
+        "heading": "Credentials and billing",
+        "heading_anchor": "credentials-and-billing",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/factories/harnesses/claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "anthropic-messages"
+        ],
+        "raw": [
+          "anthropic-messages"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a52178c22e6dead5dc99dada88f7ec69a17fdbea8e7b3b7c57d96d544dc880b4",
+      "claim_id": "sha256:869e8db5e16fc3dde3db12c6bb574baa8768f15071a41e436701bd72df4aeb1b",
+      "entity": "third-party-harness-custom-endpoint",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-separate-harness-auth-secret",
+      "qualifiers": {
+        "actors": [
+          "claude-code"
+        ],
+        "architectures": [],
+        "environments": [
+          "compatible-team-managed-custom-endpoint"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can also route Claude Code cloud and factory runs through a [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#harness-compatibility) that uses the Anthropic Messages schema. When you select an endpoint model, Warp uses the endpoint's stored API key and doesn't require a separate harness auth secret.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/claude-code.mdx",
+        "content_sha256": "7382dcd7214260396033a1f21dedffc6c450398c55092bcdf74cf2d9103ff7ba",
+        "heading": "Credentials and billing",
+        "heading_anchor": "credentials-and-billing",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/factories/harnesses/claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:371755879e73895daf48f0a4df38f9445dc78acd9999efe38c580b7e683eeac0",
+      "claim_id": "sha256:3567de259d331133e3aa5e45cbc76d0be8dc0e20c48c9e70a67aa915abacf139",
+      "entity": "factory-harness-auth-secrets",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "personal-secrets-selectable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory agents select team-scoped secrets. Standalone ad hoc runs can use personal or team-scoped secrets. For setup steps and credential scope, see [Connecting Claude Code credentials](/factories/harnesses/authentication/#connecting-claude-code-credentials).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/claude-code.mdx",
+        "content_sha256": "7382dcd7214260396033a1f21dedffc6c450398c55092bcdf74cf2d9103ff7ba",
+        "heading": "Credentials and billing",
+        "heading_anchor": "credentials-and-billing",
+        "line_end": 44,
+        "line_start": 44,
+        "path": "src/content/docs/factories/harnesses/claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:03363778158f66e3e38f98d9fb45dc04f20ea2ac477da0e13623dc7009c83d96",
+      "claim_id": "sha256:9287523344a5cb3e82b08d8a1a22e2cea2dee0bcfdb8c04c18e79fc01af06037",
+      "entity": "standalone-harness-auth-secrets",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "personal-secrets-selectable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory agents select team-scoped secrets. Standalone ad hoc runs can use personal or team-scoped secrets. For setup steps and credential scope, see [Connecting Claude Code credentials](/factories/harnesses/authentication/#connecting-claude-code-credentials).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/claude-code.mdx",
+        "content_sha256": "7382dcd7214260396033a1f21dedffc6c450398c55092bcdf74cf2d9103ff7ba",
+        "heading": "Credentials and billing",
+        "heading_anchor": "credentials-and-billing",
+        "line_end": 44,
+        "line_start": 44,
+        "path": "src/content/docs/factories/harnesses/claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9d994ca2d48c1acb064324b4fc1124732efedcacbec219bc6e949537dd106466",
+      "claim_id": "sha256:0dbf30ea5046ad75a45d39ebeee8bbd1519f21643460d33848b62ac268014930",
+      "entity": "claude-code-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "run-cloud-flags",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **{VARS.WARP_AGENT_CLI}** - Use `oz agent run-cloud --harness claude --claude-auth-secret KEY_NAME` with your prompt and environment options. Replace `KEY_NAME` with the stored secret's name.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/claude-code.mdx",
+        "content_sha256": "7382dcd7214260396033a1f21dedffc6c450398c55092bcdf74cf2d9103ff7ba",
+        "heading": "Starting a Claude Code run",
+        "heading_anchor": "starting-a-claude-code-run",
+        "line_end": 52,
+        "line_start": 52,
+        "path": "src/content/docs/factories/harnesses/claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": [
+          "--harness",
+          "--claude-auth-secret"
+        ],
+        "raw": [
+          "--harness",
+          "--claude-auth-secret"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "7382dcd7214260396033a1f21dedffc6c450398c55092bcdf74cf2d9103ff7ba",
+  "path": "src/content/docs/factories/harnesses/claude-code.mdx",
+  "schema_version": 1
+}

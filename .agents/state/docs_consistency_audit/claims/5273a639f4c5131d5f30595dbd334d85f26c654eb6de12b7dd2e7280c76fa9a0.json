@@ -1,6 +1,244 @@
 {
-  "claims": [],
-  "page_sha256": "f6cbe014f1e563e164f37cd2ac730ebd430dd4d02b1de98806576ad529340301",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:731c73809c270782aaef23cbf86551046a28a710abad49ded25cf204ab94e37d",
+      "claim_id": "sha256:78daf9b0db22b0c8e1ffca60581e64203580d808bd704a78752774e0608c0633",
+      "entity": "interactive-image-attachments",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "maximum-per-prompt",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "interactive-cloud",
+          "interactive-local"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp accepts up to 20 images per prompt",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/agent-context/images-as-context.mdx",
+        "content_sha256": "68b19d7a32a6be8ab371099f7d690f17dd5410e2f29ff64f68d4c49c66f3fa0f",
+        "heading": "**Attaching images as context**",
+        "heading_anchor": "attaching-images-as-context",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/agents/local-agents/agent-context/images-as-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/images-as-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 20,
+        "raw": 20,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0e672e36825bf388d11650fdffef6774d56480b170b5ad0e65096c43019d6053",
+      "claim_id": "sha256:6eed8a51ef6546b3dd393389bdba156c8142f09fe5aedd6c6621dac9f81f9739",
+      "entity": "interactive-image-attachments",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "maximum-per-conversation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "interactive-cloud",
+          "interactive-local"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "up to 200 per conversation",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/agent-context/images-as-context.mdx",
+        "content_sha256": "68b19d7a32a6be8ab371099f7d690f17dd5410e2f29ff64f68d4c49c66f3fa0f",
+        "heading": "**Attaching images as context**",
+        "heading_anchor": "attaching-images-as-context",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/agents/local-agents/agent-context/images-as-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/images-as-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 200,
+        "raw": 200,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:38845ba1edf50dc80d8758028ce3e7fd58931b03b06d053661470ac8ef0aac23",
+      "claim_id": "sha256:e84c5d0d56ac03c4f76ce91e8aa122cc80b3f31931b9908fedfdb1beb2715d52",
+      "entity": "interactive-image-attachments",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-formats",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "interactive-cloud",
+          "interactive-local"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "in `.jpg`, `.jpeg`, `.png`, `.gif`, and `.webp` formats.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/agent-context/images-as-context.mdx",
+        "content_sha256": "68b19d7a32a6be8ab371099f7d690f17dd5410e2f29ff64f68d4c49c66f3fa0f",
+        "heading": "**Attaching images as context**",
+        "heading_anchor": "attaching-images-as-context",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/agents/local-agents/agent-context/images-as-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/images-as-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "jpg",
+          "jpeg",
+          "png",
+          "gif",
+          "webp"
+        ],
+        "raw": [
+          "jpg",
+          "jpeg",
+          "png",
+          "gif",
+          "webp"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ada68fb214f54c9e038f04ad418626d5adc50a35095247c3bcbb170eec56350b",
+      "claim_id": "sha256:d20e594f135dea7a1b9a50d5a7c2722e6c9645ac3d244fa4ee760cd496a8dd10",
+      "entity": "interactive-image-attachments",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "all-supported-models-interpret-images",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "interactive-cloud",
+          "interactive-local"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "All supported models listed in [Model Choice](/agents/inference/model-choice/) can interpret image input.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/agent-context/images-as-context.mdx",
+        "content_sha256": "68b19d7a32a6be8ab371099f7d690f17dd5410e2f29ff64f68d4c49c66f3fa0f",
+        "heading": "Model behavior and image handling",
+        "heading_anchor": "model-behavior-and-image-handling",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/agents/local-agents/agent-context/images-as-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/images-as-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ce9fdb4e9eaf25e936a33e95c0dd3a1bad7d0dfcee210430d5417f6c39228c14",
+      "claim_id": "sha256:b05ad3ed314a077aaa14bbcfd599d6f194d4f75c85ce5eda3da0f0dbbd90d543",
+      "entity": "interactive-image-attachments",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-resized",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "interactive-cloud",
+          "interactive-local"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp will intelligently resize images before passing them as context",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/agent-context/images-as-context.mdx",
+        "content_sha256": "68b19d7a32a6be8ab371099f7d690f17dd5410e2f29ff64f68d4c49c66f3fa0f",
+        "heading": "Model behavior and image handling",
+        "heading_anchor": "model-behavior-and-image-handling",
+        "line_end": 34,
+        "line_start": 34,
+        "path": "src/content/docs/agents/local-agents/agent-context/images-as-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/images-as-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "68b19d7a32a6be8ab371099f7d690f17dd5410e2f29ff64f68d4c49c66f3fa0f",
   "path": "src/content/docs/agents/local-agents/agent-context/images-as-context.mdx",
   "schema_version": 1
 }

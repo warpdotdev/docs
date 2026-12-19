@@ -1,6 +1,747 @@
 {
-  "claims": [],
-  "page_sha256": "982c249d4b5005a7caf6c4a309fba8ad60c9c755f32ed4b30735f767cf796abc",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:5672ac1d68cb7215779e4a77acb46a9e261b47f6bfab3ffeb6359557fa727ea2",
+      "claim_id": "sha256:63c5d405fe546fe7c0904dafc7abe8723b22a8c6a98c18b11b04458075d2a46b",
+      "entity": "factory-mcp-onboarding",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-code-hosts",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The agent connects to Factory MCP, opens a browser sign-in where you log in or create a Warp account, then walks you through the same choices as the [setup wizard](/factories/quickstart/#set-up-your-factory): team, code host, repositories, agents, and integrations. Factory MCP onboarding currently connects GitHub and GitLab repositories; use the web setup wizard to connect Azure DevOps. It finishes by linking your new factory's dashboard. If the {VARS.FACTORY_WEB_APP} is still open to its setup screen in your browser, refresh the page to pick up the new factory.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "Set up with your coding agent",
+        "heading_anchor": "set-up-with-your-coding-agent",
+        "line_end": 38,
+        "line_start": 38,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "github",
+          "gitlab"
+        ],
+        "raw": [
+          "github",
+          "gitlab"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a920c4b0d3eb1ead519de58e4d57c939055a3f9833c0e4c5c89237c61e2b37b4",
+      "claim_id": "sha256:386aff549d4c7c103ec5d8425c8307c2375f0676b8ad192923466657847bcbaf",
+      "entity": "factory-mcp",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "endpoint",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "2. Otherwise, identify the coding environment and add `https://app.warp.dev/api/v1/mcp/factory` using the client's current MCP configuration.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "Coding-agent setup guidance",
+        "heading_anchor": "coding-agent-setup-guidance",
+        "line_end": 45,
+        "line_start": 45,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "https://app.warp.dev/api/v1/mcp/factory",
+        "raw": "https://app.warp.dev/api/v1/mcp/factory",
+        "type": "path"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7721cf1f179a50f2a6bca99b64eee7c4e33024bfc98dd6029e60b62e6c6c2799",
+      "claim_id": "sha256:6e8675bfd39c29142a64d2cee86a1847ab5c6501ad024e3698b9a81ede62b96e",
+      "entity": "factory-mcp",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "transport",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory MCP is a streamable HTTP server at `https://app.warp.dev/api/v1/mcp/factory`. Point any MCP client that supports remote servers at that URL; on first connect, the client opens a browser so you can sign in and approve access.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "In other MCP clients",
+        "heading_anchor": "in-other-mcp-clients",
+        "line_end": 55,
+        "line_start": 55,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "streamable-http"
+        ],
+        "raw": [
+          "streamable-http"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ca8718be89da52ca6a2f4aab5f5e860954b89ee7bad1118cdcff308ee77d1a3e",
+      "claim_id": "sha256:40a5969084ea669357f2ca191150fb0e6c9da3ecd4a15cfde4ead0c4a04e1821",
+      "entity": "factory-mcp",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supports-api-key-authentication",
+      "qualifiers": {
+        "actors": [
+          "headless-client"
+        ],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Automation that runs without a person present, such as a CI pipeline or a headless server, can't complete the browser sign-in. For those cases, authenticate with an [agent API key](/agents/cli/oz-cli/api-keys/) instead, passed as a bearer token:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "In other MCP clients",
+        "heading_anchor": "in-other-mcp-clients",
+        "line_end": 79,
+        "line_start": 79,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5e592d199ecf53fb1a8a06939fc6be3b23e941b01fb7adfb597746c63ae94ba3",
+      "claim_id": "sha256:bde62261933df1b80457489738a5cce05aa4b01164c3fe0c5f4e5a19fb34a905",
+      "entity": "factory-mcp",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "read-only-scope-available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory MCP has no read-only or per-factory scopes: a connected client acts with the full permissions of the account or agent it authenticates as. Store API keys in your client's secret storage, never in a repository.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "In other MCP clients",
+        "heading_anchor": "in-other-mcp-clients",
+        "line_end": 95,
+        "line_start": 95,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5e592d199ecf53fb1a8a06939fc6be3b23e941b01fb7adfb597746c63ae94ba3",
+      "claim_id": "sha256:39343a0bdac71c41770fca9666a40548d461bd718c731d6090d237f32e344a88",
+      "entity": "factory-mcp",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "per-factory-scope-available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory MCP has no read-only or per-factory scopes: a connected client acts with the full permissions of the account or agent it authenticates as. Store API keys in your client's secret storage, never in a repository.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "In other MCP clients",
+        "heading_anchor": "in-other-mcp-clients",
+        "line_end": 95,
+        "line_start": 95,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9dcfcfa2bde017f8a581d8a7f4e7df6e12a6a583003486618fa97bfb3fe6b3e3",
+      "claim_id": "sha256:acc925721a5551f40043b855ecc5fb5371f62cdfb0003b8b08e1b7f96381a581",
+      "entity": "factory-mcp-new-work",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-fields",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "To start a run, have your agent call `send_factory_run` with the target `factory_uid`, a `title`, and a `note`. Omit `run_id` for new work. In the note, state the goal, relevant constraints, and work already done. If the request builds on local changes, push the branch first and pass `branch` or `pr_url`. Keep the returned `run_id` for follow-up and use `run_url` to open the run.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "Send new work to a factory",
+        "heading_anchor": "send-new-work-to-a-factory",
+        "line_end": 100,
+        "line_start": 100,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "factory_uid",
+          "title",
+          "note"
+        ],
+        "raw": [
+          "factory_uid",
+          "title",
+          "note"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3cd2bdc17f64ef6d8965231294370a7d7a96fc6db90e845c96f1f1b76d7fd044",
+      "claim_id": "sha256:a9b936e60a890447328e1a2632e43bc655a729ba4562c76af2b494c39273917f",
+      "entity": "factory-mcp",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "streams-foreman-updates",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory MCP does not stream foreman messages into your coding agent. Call `get_factory_run` for status or `get_factory_run_conversation` for the foreman's updates. Set a [notification route](#get-notified-when-a-task-needs-you) if you want Slack or tracker alerts.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "Send new work to a factory",
+        "heading_anchor": "send-new-work-to-a-factory",
+        "line_end": 112,
+        "line_start": 112,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:56a11802e35244947d4f09fe2797f4d4b13a3db1b00eb7f0feca235fa3d9ba48",
+      "claim_id": "sha256:74e1cbb9182b46b4051a1f001190677ab741a9cb978903f52af34700c76fb54f",
+      "entity": "factory-mcp-local-pickup",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "pauses-cloud-work",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "2. **Pull down the context.** Call `get_factory_run` with `run_id`, `start_working: true`, and the absolute `workspace_dir` of your clone. Check `active_runs` to avoid duplicating work: local pickup does not pause or lock the run. Optionally pass `notify_foreman: true` to announce pickup. Check the returned repository and branch, then follow `next_actions` to set up an isolated [worktree](/code/git-worktrees/). Factory MCP does not modify your files.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "Pick up a task and work on it locally",
+        "heading_anchor": "pick-up-a-task-and-work-on-it-locally",
+        "line_end": 117,
+        "line_start": 117,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:56a11802e35244947d4f09fe2797f4d4b13a3db1b00eb7f0feca235fa3d9ba48",
+      "claim_id": "sha256:81a90c1fa39867bf02310bd578aef1556eb74f20f912547374d6c15a3ce7da57",
+      "entity": "factory-mcp-local-pickup",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "modifies-local-files",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "2. **Pull down the context.** Call `get_factory_run` with `run_id`, `start_working: true`, and the absolute `workspace_dir` of your clone. Check `active_runs` to avoid duplicating work: local pickup does not pause or lock the run. Optionally pass `notify_foreman: true` to announce pickup. Check the returned repository and branch, then follow `next_actions` to set up an isolated [worktree](/code/git-worktrees/). Factory MCP does not modify your files.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "Pick up a task and work on it locally",
+        "heading_anchor": "pick-up-a-task-and-work-on-it-locally",
+        "line_end": 117,
+        "line_start": 117,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b732bd961aba8718d5ead010858e6e35fb1715eec9e544c96a53bc86e8af6f67",
+      "claim_id": "sha256:0e92a9d2c88da65ba45267abe3ae3a961d93a0162b4fa39375d569a7a5e5c7f9",
+      "entity": "factory-mcp-handback",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "sees-unpushed-changes",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "4. **Commit and push.** Validate the change, then push the branch. The factory cannot see uncommitted or unpushed work.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "Pick up a task and work on it locally",
+        "heading_anchor": "pick-up-a-task-and-work-on-it-locally",
+        "line_end": 119,
+        "line_start": 119,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8078232867d212ed6e80a3137695c31b7d2279b048c1e297602d994ed7f96bd8",
+      "claim_id": "sha256:1999f621acf6b96a17ce405e8751f1b04c1147c716191aa3d90130993ad2aa37",
+      "entity": "factory-notification-routes",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "guaranteed-delivery",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "To get an alert when work needs your attention or finishes, call `list_notification_routes` for the destination factory. Pass the selected route's UID as `notification_route_uid` to `send_factory_run` when starting a run or handing work back. The result confirms the selected route. Delivery is best-effort.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "Get notified when a task needs you",
+        "heading_anchor": "get-notified-when-a-task-needs-you",
+        "line_end": 134,
+        "line_start": 134,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0c5e27d082433b02b266d82c5cd9fccc6862b4d69afc92fc9b7bb348b3802b3b",
+      "claim_id": "sha256:2ad11505610046114280c3f234ac658e3b438a54d3175cccac09074e833f3b70",
+      "entity": "factory-mcp-onboarding",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-browser-sign-in",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The onboarding tools from `list_teams` through `create_factory` require browser sign-in.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "Tool reference",
+        "heading_anchor": "tool-reference",
+        "line_end": 139,
+        "line_start": 139,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6355bcdd0c5685f7a7559cb83a245992cb0a978b246516e4eae99d205340300d",
+      "claim_id": "sha256:97392909cc2bf0029528afe2120c74bfc83fcd303fe4fe0a6fb51f3d28553810",
+      "entity": "search_factory_runs",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "limit",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| `search_factory_runs` | Searches visible root run titles across accessible factories. Pass `queries` as a list of strings. A title matches if it contains every term from at least one query, ignoring case. Each space-separated term must be at least three characters. `limit` is 1\u201350 and defaults to 20. |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "Tool reference",
+        "heading_anchor": "tool-reference",
+        "line_end": 161,
+        "line_start": 161,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": {
+          "maximum": 50,
+          "minimum": 1
+        },
+        "raw": {
+          "maximum": 50,
+          "minimum": 1
+        },
+        "type": "range"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9bb09a641c85b02a762dedb287aa1e519822999452a2c3f88ab75ed8cc2d9bd6",
+      "claim_id": "sha256:0867a6bbdcbc19beff35156a17e9773c83490e07d4e973cc9f8772c813f059a5",
+      "entity": "search_factory_runs",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-limit",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| `search_factory_runs` | Searches visible root run titles across accessible factories. Pass `queries` as a list of strings. A title matches if it contains every term from at least one query, ignoring case. Each space-separated term must be at least three characters. `limit` is 1\u201350 and defaults to 20. |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "Tool reference",
+        "heading_anchor": "tool-reference",
+        "line_end": 161,
+        "line_start": 161,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 20,
+        "raw": 20,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d0d7d7aafc78a668d3bc0e00f61ef7f78665ac058b726e1bc53b87af3cd25931",
+      "claim_id": "sha256:e52db593734a75f681f3cd17f69bff84bc2e337e5b0d8fd219d261f904818157",
+      "entity": "get_factory_run_conversation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "maximum-limit",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| `get_factory_run_conversation` | Reads the foreman's transcript for a root `run_id`. The first page returns the newest window in chronological order in `entries`. `limit` defaults to 50 and is capped at 200. While `has_more` is true, pass `next_cursor` as `cursor` for earlier entries. |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "Tool reference",
+        "heading_anchor": "tool-reference",
+        "line_end": 163,
+        "line_start": 163,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 200,
+        "raw": 200,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a1762223a361ee568d2ddf6efca747a2fa35d94d34245942369057c9738e916f",
+      "claim_id": "sha256:b4d009ece139d18928ae48c078535cdb40a247ed42e40357e0f0307403d64d5b",
+      "entity": "complete_task",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "replacement-available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| `complete_task` | No replacement. Remove this call. Handing work back continues the run rather than closing it. |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+        "heading": "Migrate from the legacy task tools",
+        "heading_anchor": "migrate-from-the-legacy-task-tools",
+        "line_end": 180,
+        "line_start": 180,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
   "path": "src/content/docs/factories/factory-mcp.mdx",
   "schema_version": 1
 }

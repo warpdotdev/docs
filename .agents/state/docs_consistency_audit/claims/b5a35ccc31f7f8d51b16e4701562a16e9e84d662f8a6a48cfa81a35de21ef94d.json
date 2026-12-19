@@ -1,6 +1,349 @@
 {
-  "claims": [],
-  "page_sha256": "afb18389cbc9e3f6e8a1c7730a9cc525ac15815321aff68388f628a16963a08f",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:9ed4085011912ab0098a04e561560699800115af69c366d6c8d18ab0aeb179e7",
+      "claim_id": "sha256:51bfbb15ef80346645ad071e9584aa4c4ef0d32d2d6d4b91a0796c441d6b0fba",
+      "entity": "azure-devops-factory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "git-identity",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Connect Azure DevOps Services to a factory so agents can work in selected repositories, open pull requests, and start runs from work item and pull request events. Warp creates a dedicated Microsoft Entra identity for each factory's Git and pull request operations.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/azure-devops.mdx",
+        "content_sha256": "914b8c70cb2847ab14b0eb6e3a875bdc5934815bae73759c3c82c62749158ad8",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 11,
+        "line_start": 11,
+        "path": "src/content/docs/factories/integrations/azure-devops.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/azure-devops/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "dedicated-microsoft-entra-identity"
+        ],
+        "raw": [
+          "dedicated-microsoft-entra-identity"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:43b19678127acd5dca971a6d994a818eb68799ff0e7e3c08c056f33d6b69edf8",
+      "claim_id": "sha256:025d7f4eabb1aa68d37bd4399110a0eb339563442b2b9c8677ec95f1641d4b44",
+      "entity": "azure-devops-first-class-integration",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "server-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The first-class integration supports hosted Azure DevOps Services at `dev.azure.com`. It doesn't support Azure DevOps Server. To use a self-hosted Azure DevOps Server repository, [configure it as another code forge](/factories/code-forges/other-code-forges/). For standalone cloud agent environments, use the [Azure DevOps access token setup](/platform/integrations/azure-devops/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/azure-devops.mdx",
+        "content_sha256": "914b8c70cb2847ab14b0eb6e3a875bdc5934815bae73759c3c82c62749158ad8",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 13,
+        "line_start": 13,
+        "path": "src/content/docs/factories/integrations/azure-devops.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/azure-devops/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:17e6e359e71ec159d46a36bf4dc4e96d8b1b7077030c1a9eb0c8f272b51dd65a",
+      "claim_id": "sha256:0bc68c1ae6c2c9ef2beaff7dc4de4c1164c8af51c553f0c920ff0873dfe962ad",
+      "entity": "azure-devops-tenant-approval",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "reusable-across-organizations",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "same-entra-tenant"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Reuse tenant approval for another Azure DevOps organization in the same Microsoft Entra tenant. Each organization requires Azure DevOps approval.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/azure-devops.mdx",
+        "content_sha256": "914b8c70cb2847ab14b0eb6e3a875bdc5934815bae73759c3c82c62749158ad8",
+        "heading": "Required administrator permissions",
+        "heading_anchor": "required-administrator-permissions",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/factories/integrations/azure-devops.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/azure-devops/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f652fc7c26d1df38dab6397d2c11e1058ab2b0567bc7e0faeb779272dda1df71",
+      "claim_id": "sha256:4902bd5258a991909ebdad5e520ce9712058341d369aec6f4974508d08584190",
+      "entity": "azure-devops-manager-and-factory-identity",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "basic-seats-per-identity",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The Manager and every factory identity use one Azure DevOps Basic seat each. Check available licenses before connecting an organization or adding factories.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/azure-devops.mdx",
+        "content_sha256": "914b8c70cb2847ab14b0eb6e3a875bdc5934815bae73759c3c82c62749158ad8",
+        "heading": "Required administrator permissions",
+        "heading_anchor": "required-administrator-permissions",
+        "line_end": 45,
+        "line_start": 45,
+        "path": "src/content/docs/factories/integrations/azure-devops.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/azure-devops/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": 1,
+        "raw": 1,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9f80f07df244e2c575b2d7662273c6ae04d7bd1e1b5ef64e0c4e9c89a42a528e",
+      "claim_id": "sha256:eae2dc51375294f35097a0e4d9d2474d74467306450831b52de70737ab34e74a",
+      "entity": "azure-devops-automation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-active-creator-oauth",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "An Azure DevOps automation starts a factory run when a supported event matches its filters. Before starting a run, Warp checks the automation creator's Azure DevOps connection. Each creator must keep their own OAuth connection active with the required scopes. New Azure DevOps factories include a default automation for pull request mentions, work item mentions, and work item assignments.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/azure-devops.mdx",
+        "content_sha256": "914b8c70cb2847ab14b0eb6e3a875bdc5934815bae73759c3c82c62749158ad8",
+        "heading": "Configure Azure DevOps automations",
+        "heading_anchor": "configure-azure-devops-automations",
+        "line_end": 67,
+        "line_start": 67,
+        "path": "src/content/docs/factories/integrations/azure-devops.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/azure-devops/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:06a261b0593b770f0eac6f077572f5b9b7ded0e20c89cb9593fc0baa47d306b6",
+      "claim_id": "sha256:30cdd8e08262585461511ffbe911fa02b810a832cefe298468d778a8082810b5",
+      "entity": "azure-devops-push-trigger",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automation-editor-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory definition files also accept the Azure DevOps `push` event with repository and branch filters. The automation editor doesn't currently offer this event.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/azure-devops.mdx",
+        "content_sha256": "914b8c70cb2847ab14b0eb6e3a875bdc5934815bae73759c3c82c62749158ad8",
+        "heading": "Supported events and filters",
+        "heading_anchor": "supported-events-and-filters",
+        "line_end": 94,
+        "line_start": 94,
+        "path": "src/content/docs/factories/integrations/azure-devops.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/azure-devops/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:154297496a5cd4b93c70ed89264c630678eefc1b3ed5375085f51d4821e22c79",
+      "claim_id": "sha256:47f3e2f9ff8967af382a07cc18b68dc9b3fa341a81d0f7ba8fb1fa413f5aa7f2",
+      "entity": "azure-devops-push-trigger",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "definition-files-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory definition files also accept the Azure DevOps `push` event with repository and branch filters. The automation editor doesn't currently offer this event.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/azure-devops.mdx",
+        "content_sha256": "914b8c70cb2847ab14b0eb6e3a875bdc5934815bae73759c3c82c62749158ad8",
+        "heading": "Supported events and filters",
+        "heading_anchor": "supported-events-and-filters",
+        "line_end": 94,
+        "line_start": 94,
+        "path": "src/content/docs/factories/integrations/azure-devops.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/azure-devops/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0a5033e2b383c2584295352148c81362aec893be583218a7905a9b8cc337df6a",
+      "claim_id": "sha256:a986af3577d19963b80bfe34c697b438f6d7c0a9941fd49df8e65d9f616103b7",
+      "entity": "azure-devops-mention",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "plain-text-name-triggers-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "3. Confirm that Azure DevOps formats the selection as a mention. Plain text with the same name doesn't trigger the automation.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/azure-devops.mdx",
+        "content_sha256": "914b8c70cb2847ab14b0eb6e3a875bdc5934815bae73759c3c82c62749158ad8",
+        "heading": "Factory identity doesn't appear in comment mention autocomplete",
+        "heading_anchor": "factory-identity-doesnt-appear-in-comment-mention-autocomplete",
+        "line_end": 132,
+        "line_start": 132,
+        "path": "src/content/docs/factories/integrations/azure-devops.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/azure-devops/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "914b8c70cb2847ab14b0eb6e3a875bdc5934815bae73759c3c82c62749158ad8",
   "path": "src/content/docs/factories/integrations/azure-devops.mdx",
   "schema_version": 1
 }

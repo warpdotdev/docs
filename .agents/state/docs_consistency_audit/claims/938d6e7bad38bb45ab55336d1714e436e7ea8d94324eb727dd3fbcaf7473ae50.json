@@ -1,0 +1,469 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:61eb61963f215cb910c043c7258ae086b5c9d972c1308d0368c1c7a475f248b3",
+      "claim_id": "sha256:c5997aa21b2505a41dbf3f91569d3e46a5580f2d714b08e433f57bac33632066",
+      "entity": "team-secret-created",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-granted-to-all-agents",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Creating a team secret doesn't automatically give every agent access. Attach the secret to an agent or include it in the factory configuration. Raw-value secrets (created with the **Secret key** type in the web app) are injected as environment variables using the secret name.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/secrets.mdx",
+        "content_sha256": "f214c637210d7629d2f5ed8a6982e747d750882b9c6c5530cd67340b3c5e568b",
+        "heading": "Secret ownership and agent access",
+        "heading_anchor": "secret-ownership-and-agent-access",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/secrets.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/secrets/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7c039ff69b6106cc348fc07bc76956e869f4f5140a9cf606f2ca7b672c33282c",
+      "claim_id": "sha256:070e84c4dcd8ae191ef12a659a72857ec7d8a285a5779f08ba7c8353123e4baf",
+      "entity": "raw-value-secret",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "injected-as-environment-variable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Creating a team secret doesn't automatically give every agent access. Attach the secret to an agent or include it in the factory configuration. Raw-value secrets (created with the **Secret key** type in the web app) are injected as environment variables using the secret name.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/secrets.mdx",
+        "content_sha256": "f214c637210d7629d2f5ed8a6982e747d750882b9c6c5530cd67340b3c5e568b",
+        "heading": "Secret ownership and agent access",
+        "heading_anchor": "secret-ownership-and-agent-access",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/secrets.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/secrets/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d741cc83aebc2ad213298c6122ca2ca60d6ff004672d0ca6c305917a7bb0a189",
+      "claim_id": "sha256:800cc3f4f07ffef470687b5b2dfbee57f7c0c21b325ebfd41e2a350f8a7d4ea9",
+      "entity": "factory-secret-picker",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "personal-secrets-selectable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Personal secrets from legacy workflows aren't listed in the factory secret picker.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/secrets.mdx",
+        "content_sha256": "f214c637210d7629d2f5ed8a6982e747d750882b9c6c5530cd67340b3c5e568b",
+        "heading": "Secret ownership and agent access",
+        "heading_anchor": "secret-ownership-and-agent-access",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/factories/secrets.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/secrets/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fe75dd758b130ead07e5ebf7c6e7d0c192670b58db70566e7cd61881af4e5012",
+      "claim_id": "sha256:431530e83d9ee4675199e1f659757a06c9901c350d5a8de7067c5a0c3c9de0df",
+      "entity": "secret-factory-selection",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "grants-to-future-agents",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory selection updates current agents, not future agents. Configure inherited access through [factory-wide and inherited access](#factory-wide-and-inherited-access).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/secrets.mdx",
+        "content_sha256": "f214c637210d7629d2f5ed8a6982e747d750882b9c6c5530cd67340b3c5e568b",
+        "heading": "Creating a raw-value secret",
+        "heading_anchor": "creating-a-raw-value-secret",
+        "line_end": 44,
+        "line_start": 44,
+        "path": "src/content/docs/factories/secrets.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/secrets/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ec961adffb2d068c5d6db1e6aff7587ffedfb8f12e3135ca73fbef7d6637a36c",
+      "claim_id": "sha256:47c2d949a021fee5799833c45039bd421ab699961c6f5d58aff4a602dae23371",
+      "entity": "private-image-credential",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "injected-into-agent-environment",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A private image credential lets a Warp-hosted Linux runner pull a private sandbox image. It isn't injected into the agent's environment, even if included in an agent's secret list. Self-hosted workers use [backend-specific registry authentication](/factories/self-hosting/private-container-registry/) instead.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/secrets.mdx",
+        "content_sha256": "f214c637210d7629d2f5ed8a6982e747d750882b9c6c5530cd67340b3c5e568b",
+        "heading": "Creating a private image credential",
+        "heading_anchor": "creating-a-private-image-credential",
+        "line_end": 48,
+        "line_start": 48,
+        "path": "src/content/docs/factories/secrets.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/secrets/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2e123b8b16002f8a5532c63c13f0a5c3b2bfca33091f45b78114b3d0e2599885",
+      "claim_id": "sha256:dd2813c59c0088d7a25fb777a53c335ed4e0e91b172433e07dcd9996588404d4",
+      "entity": "private-image-credential",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "editable-in-place",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Private image credentials can't be edited in place. To rotate one, create a replacement credential, update the runner to use it, and delete the old credential (or delete and re-create it with the same name).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/secrets.mdx",
+        "content_sha256": "f214c637210d7629d2f5ed8a6982e747d750882b9c6c5530cd67340b3c5e568b",
+        "heading": "Attaching a private image credential",
+        "heading_anchor": "attaching-a-private-image-credential",
+        "line_end": 80,
+        "line_start": 80,
+        "path": "src/content/docs/factories/secrets.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/secrets/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:557331e25d51cfd98c38948ba941aebdf3dcfa30073f5554d7aeddee375b0302",
+      "claim_id": "sha256:c40c5da83d85bdd7bede1442089dd26d4a612962ed304dcf7ff4b81e2c71e7de",
+      "entity": "factory-secret-lists",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "per-agent-empty-list-removes-factory-wide-secrets",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Factory-wide `secrets`** - Adds the named secrets to every agent.\n* **`workerDefaults.secrets`** (or legacy `agentDefaults.secrets`) - Supplies the list for workers without their own override.\n* **Per-agent `secrets`** - Replaces the default list. An empty list removes inherited defaults, but not factory-wide secrets.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/secrets.mdx",
+        "content_sha256": "f214c637210d7629d2f5ed8a6982e747d750882b9c6c5530cd67340b3c5e568b",
+        "heading": "Factory-wide and inherited access",
+        "heading_anchor": "factory-wide-and-inherited-access",
+        "line_end": 128,
+        "line_start": 126,
+        "path": "src/content/docs/factories/secrets.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/secrets/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a01022ac64e00abf9b5906c74febfe119bb76dbab5b24601f37487450f0ef7b6",
+      "claim_id": "sha256:07619fdafdef693f2fa7197ba371765d37f85341c522e1567099c9c8d110cdd9",
+      "entity": "empty-execution-secret-list",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "disables-harness-or-mcp-credentials",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "An empty execution-secret list doesn't disable separately configured harness authentication or MCP credentials. See the [definition reference](/factories/factory-as-code/#secrets).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/secrets.mdx",
+        "content_sha256": "f214c637210d7629d2f5ed8a6982e747d750882b9c6c5530cd67340b3c5e568b",
+        "heading": "Factory-wide and inherited access",
+        "heading_anchor": "factory-wide-and-inherited-access",
+        "line_end": 130,
+        "line_start": 130,
+        "path": "src/content/docs/factories/secrets.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/secrets/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6e55d5906b3017b9a16547266c5480e80eb576ef15746aa34facf40994007753",
+      "claim_id": "sha256:db0f801a265ea34e33b39afd77c6c7c301e5453c93dd8d1a59f60deb9b9ea5d9",
+      "entity": "raw-value-secret-rotation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "new-runs-use-updated-value",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "New runs use the updated value. Confirm the replacement works before revoking the old credential. For CLI rotation, see [updating a secret](https://docs.warp.dev/platform/secrets/#updating-a-secret).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/secrets.mdx",
+        "content_sha256": "f214c637210d7629d2f5ed8a6982e747d750882b9c6c5530cd67340b3c5e568b",
+        "heading": "Rotating a raw-value secret",
+        "heading_anchor": "rotating-a-raw-value-secret",
+        "line_end": 164,
+        "line_start": 164,
+        "path": "src/content/docs/factories/secrets.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/secrets/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3266c7761c27e14ac490b213cf1c66e5f15ed05feccdb0e9de36eca6a7546cf6",
+      "claim_id": "sha256:8b5eb4b44147fe569348b6933d0297602879b0f82050fe69cff8156f3d5ab7cd",
+      "entity": "webhook-secret-rotation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-definition-reapply",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Webhooks pick up the new value when their definition is reapplied. See [Manage webhooks](/factories/webhooks/#manage-webhooks) for the rotation procedure.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/secrets.mdx",
+        "content_sha256": "f214c637210d7629d2f5ed8a6982e747d750882b9c6c5530cd67340b3c5e568b",
+        "heading": "Rotating a raw-value secret",
+        "heading_anchor": "rotating-a-raw-value-secret",
+        "line_end": 166,
+        "line_start": 166,
+        "path": "src/content/docs/factories/secrets.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/secrets/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f315be72fc85f20f00622a07b2c56835736d20bb87304b8ff3f2938f5351bd59",
+      "claim_id": "sha256:d5e5b8f32e3eb468e45eca3c4a70e3dded791cdc17c13a0047381a4eb1651d52",
+      "entity": "injected-secret-variable",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "maximum-bytes-including-name-and-null",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Each injected `NAME=value` entry must fit within 128 KiB (131,072 bytes), including the terminating null byte. The value budget excludes the bytes used by the name, `=`, and null byte. Credentials that expand into several variables are checked per variable.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/secrets.mdx",
+        "content_sha256": "f214c637210d7629d2f5ed8a6982e747d750882b9c6c5530cd67340b3c5e568b",
+        "heading": "A secret value is too large",
+        "heading_anchor": "a-secret-value-is-too-large",
+        "line_end": 203,
+        "line_start": 203,
+        "path": "src/content/docs/factories/secrets.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/secrets/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 131072,
+        "raw": 131072,
+        "type": "bytes"
+      }
+    }
+  ],
+  "page_sha256": "f214c637210d7629d2f5ed8a6982e747d750882b9c6c5530cd67340b3c5e568b",
+  "path": "src/content/docs/factories/secrets.mdx",
+  "schema_version": 1
+}

@@ -1,6 +1,309 @@
 {
-  "claims": [],
-  "page_sha256": "2a301b73c444675d9bad26ed2c4d6762641ddb046d42bf5479f3761786ab3676",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:68d83c28f70e596c9964bcd15ef4c776a438b9123c21575ea88cb6f39c7a5c4a",
+      "claim_id": "sha256:81e22ef5821dfc04b423c8b1d2b3f1e28ccba9e586775d8d33510d67b0db467b",
+      "entity": "blueprint-workflow",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "stage-instructions-owned-by-blueprint",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Keep each stage's procedure, required inputs, outputs, transitions, and gates in the blueprint. Put instructions that apply across stages in the worker definition.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents.mdx",
+        "content_sha256": "705d2408e4dca2a7772d64264fa4d5a1e73e15f8a2553c74391f22c3fd540f03",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 12,
+        "line_start": 12,
+        "path": "src/content/docs/factories/factory-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:953b6a82f0cae8c5df326b5524fc185a9c02c3f15bdf78ef10c92b41efd6cc15",
+      "claim_id": "sha256:621642acbf0dfbb118cb5de8994bdbb167c13337481fed7366865e42dd0a9a9e",
+      "entity": "new-factory-default-workers",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "roles",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| Foreman | Coordinates the top-level workflow and talks to the requester | Questions, status updates, and the final handoff |\n| Lifecycle worker | Carries a change through triage, planning, implementation, and review in one conversation | The change, checks, review findings, and supporting evidence |\n| Researcher | Answers a bounded question without changing code | Findings and sources |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents.mdx",
+        "content_sha256": "705d2408e4dca2a7772d64264fa4d5a1e73e15f8a2553c74391f22c3fd540f03",
+        "heading": "The default workers",
+        "heading_anchor": "the-default-workers",
+        "line_end": 24,
+        "line_start": 22,
+        "path": "src/content/docs/factories/factory-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "foreman",
+          "lifecycle",
+          "researcher"
+        ],
+        "raw": [
+          "foreman",
+          "lifecycle",
+          "researcher"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8d6f330479f2ec4604aa3b5bc710351a50da97235c4a526e19fc887b44be707d",
+      "claim_id": "sha256:6e4b88790f401e47081e08da630b9866d44da92e0aa695c2604b90e75ca9a179",
+      "entity": "blueprint-worker",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "reuses-conversation-for-revisions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The foreman relays a worker's questions to you and sends your answers back to that worker. Follow-ups and revisions continue the worker's existing conversation, retaining the findings, branch, and PR.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents.mdx",
+        "content_sha256": "705d2408e4dca2a7772d64264fa4d5a1e73e15f8a2553c74391f22c3fd540f03",
+        "heading": "Foreman",
+        "heading_anchor": "foreman",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/factories/factory-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ec31dbcd50d6feda2a7751c108d57d46a1f6fe5e988b92767821bfa3350f5e4e",
+      "claim_id": "sha256:e1ebc8cb0586da6e9a4cd5097cc95a10c883c016a7f48ab6f79cd879f01889a8",
+      "entity": "factory-default-completion",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "waits-for-merge-notification-or-confirmation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "After implementation and review, the foreman returns the pull request and supporting evidence, then waits for your team to merge. By default, the foreman marks the work item complete on a later merge notification or your confirmation that the pull request landed.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents.mdx",
+        "content_sha256": "705d2408e4dca2a7772d64264fa4d5a1e73e15f8a2553c74391f22c3fd540f03",
+        "heading": "Foreman",
+        "heading_anchor": "foreman",
+        "line_end": 36,
+        "line_start": 36,
+        "path": "src/content/docs/factories/factory-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5834a07ec04ea225652806a50069cfe134be1934e3b51cbdcf83ec6357fc707d",
+      "claim_id": "sha256:472ef43bf817e982b45a1c76b3f578057421052397b08e047ba75a62a50d8c9f",
+      "entity": "factory-alias",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "mutable-after-creation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The factory's display name and foreman handle can differ. You can rename the factory's display name in the factory's **Settings** under **Identity**, but the foreman [`alias`](/factories/factory-as-code/#alias) is fixed after creation. Create a new factory if you need a different handle.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents.mdx",
+        "content_sha256": "705d2408e4dca2a7772d64264fa4d5a1e73e15f8a2553c74391f22c3fd540f03",
+        "heading": "Foreman name",
+        "heading_anchor": "foreman-name",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/factories/factory-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:84a9dff4635caa67b10a07fbf305faffc4317841337ff14b5569a691a16cd701",
+      "claim_id": "sha256:5ec48ec0eae854917ed8d3cc91ccb69b5fac4889918e652a973d06b147dfa884",
+      "entity": "default-lifecycle-worker",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "self-reviews",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The assigned worker checks requirements, code conventions, tests, security, and supporting evidence. The default lifecycle worker reviews its own change; assign a separate worker when your workflow requires independent review. The worker can rerun validation and recommend revisions, but it doesn't approve or merge the pull request.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents.mdx",
+        "content_sha256": "705d2408e4dca2a7772d64264fa4d5a1e73e15f8a2553c74391f22c3fd540f03",
+        "heading": "Review",
+        "heading_anchor": "review",
+        "line_end": 68,
+        "line_start": 68,
+        "path": "src/content/docs/factories/factory-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:36de31ec0ec8db94a95d5cd00ac84f670134d78f19a6b4baabaf06f730479f84",
+      "claim_id": "sha256:fd99c3032cd52e0e2a957a72b7e737e78ba086dca2e992716810ba116d63b356",
+      "entity": "default-workers",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "include-github-skills",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The default workers include GitHub skills; the foreman also includes a Slack skill. Choosing Linear or Jira during setup adds that tracker's skill and instructions. You can add custom procedures with [factory skills](/factories/factory-skills/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents.mdx",
+        "content_sha256": "705d2408e4dca2a7772d64264fa4d5a1e73e15f8a2553c74391f22c3fd540f03",
+        "heading": "Built-in skills",
+        "heading_anchor": "built-in-skills",
+        "line_end": 72,
+        "line_start": 72,
+        "path": "src/content/docs/factories/factory-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "705d2408e4dca2a7772d64264fa4d5a1e73e15f8a2553c74391f22c3fd540f03",
   "path": "src/content/docs/factories/factory-agents.mdx",
   "schema_version": 1
 }

@@ -1,0 +1,506 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:03a320b75c011a8582b0bf0aac6dcc4195cebc92b14cc6bf6b2d12e6241f31b4",
+      "claim_id": "sha256:6d47eaee95ace8dd31a61d4fda0fca5315a0abc8ccedd455f75d0f0e9497fd53",
+      "entity": "codex-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-factory",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Codex also runs as a standalone cloud agent without a factory. To run the CLI locally in Warp, follow [Codex CLI in Warp](/agents/cli-agents/codex/); local authentication is separate from the cloud setup below.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/codex.mdx",
+        "content_sha256": "1a455a539e91d3c0fbe7edfb69bf6744d64e95afaa7d8b718d2011747d603617",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 13,
+        "line_start": 13,
+        "path": "src/content/docs/factories/harnesses/codex.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/codex/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ee7bd8771875e317651472289132038a506a6dfb700a27e0c9fa67cf1b0781a2",
+      "claim_id": "sha256:788ef64a4668148f33b9b2b68ebe31983dfd1e2920e8bb7ca929584a10e74b0a",
+      "entity": "codex-foreman",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-dispatch-factory-workers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Parent and child roles** - A Warp Agent parent can dispatch Codex children in [ad hoc orchestration](/platform/orchestration/). A factory foreman using Codex can dispatch named factory agents; those agents keep their configured harnesses and resources.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/codex.mdx",
+        "content_sha256": "1a455a539e91d3c0fbe7edfb69bf6744d64e95afaa7d8b718d2011747d603617",
+        "heading": "Key features",
+        "heading_anchor": "key-features",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/factories/harnesses/codex.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/codex/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:378c6da8336cddfa235d0017de5e660e8b9a9dad10f55a5f58a31981e3543920",
+      "claim_id": "sha256:01158e8d65a6809fea4d068835f83065d0c69977d89e894fc12144b1b298d47f",
+      "entity": "codex-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-transport",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "sandbox-without-acp-adapter"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "linux",
+          "macos"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **ACP transport** - Runs over the Agent Client Protocol (ACP) by default on Linux and macOS runners for native streaming and follow-up attachments, falling back to a terminal (PTY) on Windows runners or sandboxes without an ACP adapter. See [Harness transport (ACP)](/factories/harnesses/#harness-transport-acp).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/codex.mdx",
+        "content_sha256": "1a455a539e91d3c0fbe7edfb69bf6744d64e95afaa7d8b718d2011747d603617",
+        "heading": "Key features",
+        "heading_anchor": "key-features",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/harnesses/codex.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/codex/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "acp"
+        ],
+        "raw": [
+          "acp"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:00a4204190291ccc94d58ab6ec461ca2e322641479023dc717aa48ce95ee1194",
+      "claim_id": "sha256:3a8192312deeda831da7fb0cc0929a110ce6c3062f66ca417126c6e21152d255",
+      "entity": "codex-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-transport",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "windows"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **ACP transport** - Runs over the Agent Client Protocol (ACP) by default on Linux and macOS runners for native streaming and follow-up attachments, falling back to a terminal (PTY) on Windows runners or sandboxes without an ACP adapter. See [Harness transport (ACP)](/factories/harnesses/#harness-transport-acp).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/codex.mdx",
+        "content_sha256": "1a455a539e91d3c0fbe7edfb69bf6744d64e95afaa7d8b718d2011747d603617",
+        "heading": "Key features",
+        "heading_anchor": "key-features",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/harnesses/codex.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/codex/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "pty"
+        ],
+        "raw": [
+          "pty"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ff59af4458ced4fef840f51621cdcdd31ec5bb053be993e80820f87c209363fa",
+      "claim_id": "sha256:1d244ca34231f5b73ce5d61fa0b76f73d29d62c8d8daf0d8319c19774d49d489",
+      "entity": "codex-cloud-managed-secret-auth",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "chatgpt-subscription-sign-in-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For cloud authentication with a managed secret, Codex accepts an OpenAI API key:\n\n* **OpenAI API key** - Authenticates the cloud harness for OpenAI API usage. A local Codex subscription sign-in is not this managed-secret credential.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/codex.mdx",
+        "content_sha256": "1a455a539e91d3c0fbe7edfb69bf6744d64e95afaa7d8b718d2011747d603617",
+        "heading": "Credentials and billing",
+        "heading_anchor": "credentials-and-billing",
+        "line_end": 30,
+        "line_start": 28,
+        "path": "src/content/docs/factories/harnesses/codex.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/codex/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:87064a33a15763284ac005f457d3ed60e84d50c1e411db6c495e46a65d6525e6",
+      "claim_id": "sha256:8ce3469029d923e34909c083e83c68671d040ca61015190b1c10b97c71ede286",
+      "entity": "codex-cloud-managed-secret-auth",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "inference-billed-to",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "OpenAI bills the API account for inference with this credential. Warp charges for [hosted compute](/support-and-community/plans-and-billing/usage-and-billing/#compute-usage) and [platform usage](/support-and-community/plans-and-billing/usage-and-billing/#platform-usage) according to your plan or contract. See [harness billing](/factories/harnesses/#billing) for cost-reporting limitations.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/codex.mdx",
+        "content_sha256": "1a455a539e91d3c0fbe7edfb69bf6744d64e95afaa7d8b718d2011747d603617",
+        "heading": "Credentials and billing",
+        "heading_anchor": "credentials-and-billing",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/factories/harnesses/codex.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/codex/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": [
+          "openai-api-account"
+        ],
+        "raw": [
+          "openai-api-account"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:dde945f561484ef7105f38f17bdb22aeabf85364841cc62b1b1dc9b4c1969c48",
+      "claim_id": "sha256:f93692136148e4c3ebec282c43ff88152790718516414d0c8bbc05b3e2930465",
+      "entity": "codex-custom-endpoint",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-schema",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "acp"
+        ],
+        "exceptions": [
+          "native-pty-gateway"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can also route Codex ACP cloud and factory runs through a [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#harness-compatibility) that uses the OpenAI Responses schema (native PTY gateways aren't supported). When you select an endpoint model, Warp uses the endpoint's stored API key instead of a separate OpenAI API key secret.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/codex.mdx",
+        "content_sha256": "1a455a539e91d3c0fbe7edfb69bf6744d64e95afaa7d8b718d2011747d603617",
+        "heading": "Credentials and billing",
+        "heading_anchor": "credentials-and-billing",
+        "line_end": 34,
+        "line_start": 34,
+        "path": "src/content/docs/factories/harnesses/codex.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/codex/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "openai-responses"
+        ],
+        "raw": [
+          "openai-responses"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:dd3eddb819a4d4dc4af8ba0a8c291a5a40aa7ce879bad4a369d3281d4118716c",
+      "claim_id": "sha256:546ecd2067aefa5bd5747370669941141143359e30c6eafac77d0c4cc830620f",
+      "entity": "third-party-harness-custom-endpoint",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-separate-harness-auth-secret",
+      "qualifiers": {
+        "actors": [
+          "codex-acp"
+        ],
+        "architectures": [],
+        "environments": [
+          "compatible-team-managed-custom-endpoint"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can also route Codex ACP cloud and factory runs through a [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#harness-compatibility) that uses the OpenAI Responses schema (native PTY gateways aren't supported). When you select an endpoint model, Warp uses the endpoint's stored API key instead of a separate OpenAI API key secret.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/codex.mdx",
+        "content_sha256": "1a455a539e91d3c0fbe7edfb69bf6744d64e95afaa7d8b718d2011747d603617",
+        "heading": "Credentials and billing",
+        "heading_anchor": "credentials-and-billing",
+        "line_end": 34,
+        "line_start": 34,
+        "path": "src/content/docs/factories/harnesses/codex.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/codex/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2f5f49c26983cf3db0615452dcc29a48366eeb4526acdfa024f3bf87b3ef63e0",
+      "claim_id": "sha256:0c08f38616705460fdb6cdf9cec444468dd954dc5a6339a6420b65c714edd4ff",
+      "entity": "factory-harness-auth-secrets",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "personal-secrets-selectable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory agents select team-scoped secrets. Standalone ad hoc runs can use personal or team-scoped secrets. See [Connecting Codex credentials](/factories/harnesses/authentication/#connecting-codex-credentials).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/codex.mdx",
+        "content_sha256": "1a455a539e91d3c0fbe7edfb69bf6744d64e95afaa7d8b718d2011747d603617",
+        "heading": "Credentials and billing",
+        "heading_anchor": "credentials-and-billing",
+        "line_end": 36,
+        "line_start": 36,
+        "path": "src/content/docs/factories/harnesses/codex.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/codex/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:614bf4435fa2501cf9d23ee38fa20c2a387227af2f3703d23dbdf93152fa69c8",
+      "claim_id": "sha256:33f4998aec9a982f7a65ba6b7e87069bb0a4df67d811907ac33471ee1dbe759e",
+      "entity": "standalone-harness-auth-secrets",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "personal-secrets-selectable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory agents select team-scoped secrets. Standalone ad hoc runs can use personal or team-scoped secrets. See [Connecting Codex credentials](/factories/harnesses/authentication/#connecting-codex-credentials).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/codex.mdx",
+        "content_sha256": "1a455a539e91d3c0fbe7edfb69bf6744d64e95afaa7d8b718d2011747d603617",
+        "heading": "Credentials and billing",
+        "heading_anchor": "credentials-and-billing",
+        "line_end": 36,
+        "line_start": 36,
+        "path": "src/content/docs/factories/harnesses/codex.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/codex/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6cff7a8100d5e737bbd0d9393f0aa1da0a51763fbfcd12682b1643b865eacb9a",
+      "claim_id": "sha256:7e306a16f27b3f274086d52f9c1cba9263249310cbb1c61356082607c0a2cf80",
+      "entity": "codex-harness",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "run-cloud-flags",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **{VARS.WARP_AGENT_CLI}** - Use `oz agent run-cloud --harness codex --codex-auth-secret KEY_NAME` with your prompt and environment options. Replace `KEY_NAME` with the stored secret's name.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/codex.mdx",
+        "content_sha256": "1a455a539e91d3c0fbe7edfb69bf6744d64e95afaa7d8b718d2011747d603617",
+        "heading": "Starting a Codex run",
+        "heading_anchor": "starting-a-codex-run",
+        "line_end": 44,
+        "line_start": 44,
+        "path": "src/content/docs/factories/harnesses/codex.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/codex/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": [
+          "--harness",
+          "--codex-auth-secret"
+        ],
+        "raw": [
+          "--harness",
+          "--codex-auth-secret"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "1a455a539e91d3c0fbe7edfb69bf6744d64e95afaa7d8b718d2011747d603617",
+  "path": "src/content/docs/factories/harnesses/codex.mdx",
+  "schema_version": 1
+}

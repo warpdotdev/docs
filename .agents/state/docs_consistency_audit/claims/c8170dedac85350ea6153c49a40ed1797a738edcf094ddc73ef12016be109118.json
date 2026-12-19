@@ -1,6 +1,137 @@
 {
-  "claims": [],
-  "page_sha256": "a8a605e557589c7b5ecae38653859550516d192c16fdb8e85e1dc96c749a6059",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:9b6394d86f8cc5a843719d4e7549400ff9e4653fdb9725d3f81f33e8d2ba039f",
+      "claim_id": "sha256:3561d9efe826d0e34c4a402804aa20301983005d469fe01ae4a68d196e433ec1",
+      "entity": "internal_error",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "http-status",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **HTTP Status:** `500 Internal Server Error`",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/internal-error.mdx",
+        "content_sha256": "387559bbc7fe7438c72b75ed54e8b93bfb3afc0652f34dbc46971fd9e0e7c4ea",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/internal-error.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/internal-error/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": 500,
+        "raw": 500,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9d2a83e89396bb078bc3d04b2a5f7cfb4d9eeca8d6356fdcbf1dba92abb03b87",
+      "claim_id": "sha256:9235feb65525e0993fac3c89292a02e29d7790473a1b79d415c85594b345187d",
+      "entity": "internal_error",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-retryable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Retryable:** Yes (automatic)",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/internal-error.mdx",
+        "content_sha256": "387559bbc7fe7438c72b75ed54e8b93bfb3afc0652f34dbc46971fd9e0e7c4ea",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/internal-error.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/internal-error/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:358f4dee82bd83cfe5c1a94985a96297bfdd21caee6175628cee50c49eb55d8c",
+      "claim_id": "sha256:a8db7a68e2e692ab4fe15aa05fc5993cc54ff732ea3f3e9733bacfe99d2eee6f",
+      "entity": "internal_error",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "task-state",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Task State:** ERROR",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/internal-error.mdx",
+        "content_sha256": "387559bbc7fe7438c72b75ed54e8b93bfb3afc0652f34dbc46971fd9e0e7c4ea",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/internal-error.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/internal-error/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": [
+          "ERROR"
+        ],
+        "raw": [
+          "ERROR"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "387559bbc7fe7438c72b75ed54e8b93bfb3afc0652f34dbc46971fd9e0e7c4ea",
   "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/internal-error.mdx",
   "schema_version": 1
 }

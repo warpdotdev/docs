@@ -1,6 +1,279 @@
 {
-  "claims": [],
-  "page_sha256": "d8581a2368fec16dff9668a66a7b75890a5b3c6392f4898b384a9504209cf007",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:e04e6074dd151fb1ed1b75e39f3b15afcb2c52afd80e51d26a81781b269c854c",
+      "claim_id": "sha256:b6f4ac17b3312c83352ea99e4a8cd7fe17aaa85ffc25c4c9b27dc49b2a391387",
+      "entity": "code-review-panel",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-comparison",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "By default, the Code Review panel shows all **uncommitted changes** on your current branch, excluding changes to files ignored by `.gitignore`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/code-review.mdx",
+        "content_sha256": "1b79523a2e7d0578032f1158916b98711ca2c967ce4fd17b1f2f0ff6c746ee6a",
+        "heading": "Reviewing diffs",
+        "heading_anchor": "reviewing-diffs",
+        "line_end": 97,
+        "line_start": 97,
+        "path": "src/content/docs/code/code-review.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/code-review/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "uncommitted-changes"
+        ],
+        "raw": [
+          "uncommitted-changes"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6e5906dfbb1e7eb37adfd602eb7ad4506d75b45683c4e58a2d77c28c33266b5b",
+      "claim_id": "sha256:ff253b89129e9a1b114e3fe0a237b9720e212aab0df0da94ba4db8b060b9af02",
+      "entity": "code-review-panel",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-position",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "By default, the Code Review panel opens as a pane on the right",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/code-review.mdx",
+        "content_sha256": "1b79523a2e7d0578032f1158916b98711ca2c967ce4fd17b1f2f0ff6c746ee6a",
+        "heading": "Viewing all edited files",
+        "heading_anchor": "viewing-all-edited-files",
+        "line_end": 93,
+        "line_start": 93,
+        "path": "src/content/docs/code/code-review.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/code-review/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "right-pane"
+        ],
+        "raw": [
+          "right-pane"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c4d00b742c619dc16d8ce3cad81aa67090b97144903704819e172bf0e660f341",
+      "claim_id": "sha256:7f464ef4e4ca7ee4fd257f5833be76730d076ebcd20a2d0cb40edd21d0d343b1",
+      "entity": "code-review-panel",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supports-arbitrary-comparison-branch",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "compare your work against any arbitrary branch",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/code-review.mdx",
+        "content_sha256": "1b79523a2e7d0578032f1158916b98711ca2c967ce4fd17b1f2f0ff6c746ee6a",
+        "heading": "Reviewing diffs",
+        "heading_anchor": "reviewing-diffs",
+        "line_end": 104,
+        "line_start": 104,
+        "path": "src/content/docs/code/code-review.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/code-review/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e6287aa47864cf88a4c617a04b220225b6fa81f2815958ae30dc3aa1a039ee53",
+      "claim_id": "sha256:4bfabc2c8c98d22bf9ec3219ab67c5f5c8028787fdc3a852a9a8fdd2efd77ff5",
+      "entity": "code-review-panel",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "external-edits-reflected",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Any saved edits made outside of Warp (e.g. in another editor), as well as changes applied by Warp's Agents, appear automatically.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/code-review.mdx",
+        "content_sha256": "1b79523a2e7d0578032f1158916b98711ca2c967ce4fd17b1f2f0ff6c746ee6a",
+        "heading": "Reviewing diffs",
+        "heading_anchor": "reviewing-diffs",
+        "line_end": 123,
+        "line_start": 123,
+        "path": "src/content/docs/code/code-review.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/code-review/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:30de7374eecdde19a6729a5256f64788dec2050a771f0a271596496eb0486ba3",
+      "claim_id": "sha256:8b1b54ba7fcbb75df8ae447e044b9976189213f81f6042bed4abda3fb2eb4847",
+      "entity": "code-review-panel",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supports-third-party-agent-comments",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "send them directly to a running coding agent session, including third-party CLI agents like Claude Code, Codex, and others.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/code-review.mdx",
+        "content_sha256": "1b79523a2e7d0578032f1158916b98711ca2c967ce4fd17b1f2f0ff6c746ee6a",
+        "heading": "Sending comments to a running agent",
+        "heading_anchor": "sending-comments-to-a-running-agent",
+        "line_end": 174,
+        "line_start": 174,
+        "path": "src/content/docs/code/code-review.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/code-review/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:82836dfb76350e95b01d463e81ebee770304f2aff68e889c99fdc9367059cb1f",
+      "claim_id": "sha256:3b1b0d766177f7b3356f40e160b1c5d8c55fb5e829cf186bf6ff47378f636c8b",
+      "entity": "code-review-discard-all",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-confirmation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Discarding changes will ask you to confirm",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/code-review.mdx",
+        "content_sha256": "1b79523a2e7d0578032f1158916b98711ca2c967ce4fd17b1f2f0ff6c746ee6a",
+        "heading": "Discarding all changes",
+        "heading_anchor": "discarding-all-changes",
+        "line_end": 191,
+        "line_start": 191,
+        "path": "src/content/docs/code/code-review.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/code-review/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "1b79523a2e7d0578032f1158916b98711ca2c967ce4fd17b1f2f0ff6c746ee6a",
   "path": "src/content/docs/code/code-review.mdx",
   "schema_version": 1
 }

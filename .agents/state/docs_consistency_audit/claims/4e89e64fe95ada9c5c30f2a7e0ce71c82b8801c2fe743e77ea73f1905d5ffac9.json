@@ -1,0 +1,183 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:ad80a92eb76b7588af9459815b983373fc88826f1d18cd547edb4425e1b9bad6",
+      "claim_id": "sha256:623047e3b47d92ff1d742223f14e0f53be208abdd6a35544f60869e0676ce817",
+      "entity": "environment-setup-command",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "timeout",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A setup command that runs longer than 30 minutes fails environment setup. The error identifies the command number, command text, elapsed limit, and phase. If the phase is \"resetting the working directory after the command\", the timeout is 30 seconds instead.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/troubleshooting-environments.mdx",
+        "content_sha256": "e6af10e9e9e50dfcd54d31cb9e1d85d2908a24b822d284158556fc81c3b1fb9e",
+        "heading": "\"Setup command #N timed out\"",
+        "heading_anchor": "setup-command-n-timed-out",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/environments/troubleshooting-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/troubleshooting-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 1800,
+        "raw": "30 minutes",
+        "type": "duration"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c33a3f3b7b8275ea5673432a9c5281ac5864d0f40cd3eb8dc5233ab3ee602388",
+      "claim_id": "sha256:b7c557d10a9c15e3c22cbe8db30cf973921c11784d19f137829897ecd936cd2a",
+      "entity": "setup-working-directory-reset",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "timeout",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A setup command that runs longer than 30 minutes fails environment setup. The error identifies the command number, command text, elapsed limit, and phase. If the phase is \"resetting the working directory after the command\", the timeout is 30 seconds instead.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/troubleshooting-environments.mdx",
+        "content_sha256": "e6af10e9e9e50dfcd54d31cb9e1d85d2908a24b822d284158556fc81c3b1fb9e",
+        "heading": "\"Setup command #N timed out\"",
+        "heading_anchor": "setup-command-n-timed-out",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/environments/troubleshooting-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/troubleshooting-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 30,
+        "raw": "30 seconds",
+        "type": "duration"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:99454081fa6695efab2eeeb2038c97b50eb039e6ed5881ba88dfe55c9192fa70",
+      "claim_id": "sha256:7626def5d7ec02deccf704ecb11abd6199ee7c960444e8a7038ce248128f0f7c",
+      "entity": "linux-container-run",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-root-user",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "container"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "linux"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Linux container runs use a non-root user by default. A command fails when it needs root access or writes to a directory that the selected user cannot modify.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/troubleshooting-environments.mdx",
+        "content_sha256": "e6af10e9e9e50dfcd54d31cb9e1d85d2908a24b822d284158556fc81c3b1fb9e",
+        "heading": "`Permission denied` or `EACCES`",
+        "heading_anchor": "permission-denied-or-eacces",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/factories/environments/troubleshooting-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/troubleshooting-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1cd09939fa44b7a244971cbe355ef81a3ea9412583ed9230a4ff264d945cf262",
+      "claim_id": "sha256:9b8fa7b88b46748bb384c0e84a1be3c0fc6f3a879e94ff72657d774aceb9af3c",
+      "entity": "container-image",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "recommended-libc",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "This error can mean the Docker image is incompatible with the agent runtime. If startup fails with a musl-based image such as Alpine, try a glibc-based image.\n\n1. Switch to a glibc-based image such as Debian, Ubuntu, or a default non-Alpine official image such as `node`, `python`, or `rust`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/troubleshooting-environments.mdx",
+        "content_sha256": "e6af10e9e9e50dfcd54d31cb9e1d85d2908a24b822d284158556fc81c3b1fb9e",
+        "heading": "\"VM failed before the agent could run\"",
+        "heading_anchor": "vm-failed-before-the-agent-could-run",
+        "line_end": 46,
+        "line_start": 44,
+        "path": "src/content/docs/factories/environments/troubleshooting-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/troubleshooting-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "glibc"
+        ],
+        "raw": [
+          "glibc"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "e6af10e9e9e50dfcd54d31cb9e1d85d2908a24b822d284158556fc81c3b1fb9e",
+  "path": "src/content/docs/factories/environments/troubleshooting-environments.mdx",
+  "schema_version": 1
+}

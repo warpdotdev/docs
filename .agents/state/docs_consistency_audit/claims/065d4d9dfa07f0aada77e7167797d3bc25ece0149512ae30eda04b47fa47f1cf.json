@@ -1,19 +1,16 @@
 {
   "claims": [
     {
-      "category": "privacy",
-      "claim_content_fingerprint": "sha256:41eafe8e694f5e74cd5baf76e431879e7c19868ecb71c95c77385607d6d59014",
-      "claim_id": "sha256:990eddf9fb8065ad267d4c54d5452cc8f1649a30ebf94197b92974abbae2b3d9",
-      "entity": "warp-managed-inference",
-      "extraction_confidence": 0.95,
+      "claim_content_fingerprint": "sha256:a0f387ff8ba177d58315d0b83ec7b06254e43778d5543eff4170b9300a819496",
+      "claim_id": "sha256:320df95750c9469b9b93d53fe29a187b5f3f3f95c743da1f55bea00f191b1bd0",
+      "entity": "custom-inference-endpoint",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
-      "predicate": "zero-data-retention-available",
+      "predicate": "requires-public-url",
       "qualifiers": {
         "actors": [],
         "architectures": [],
-        "environments": [
-          "custom-inference-endpoint"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -24,15 +21,137 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Warp **cannot enforce ZDR** for requests sent through a custom inference endpoint.",
+      "quote": "**Your endpoint must be reachable at a public URL.**",
       "source": {
-        "canonical_identity": "route:/agents/inference/custom-inference-endpoint",
-        "canonical_route": "/agents/inference/custom-inference-endpoint",
-        "content_sha256": "532c4755a7348f058ba2e023f954a251ae073201a40ecb1ce5d9df50214e10c5",
-        "heading": "Zero Data Retention (ZDR)",
-        "heading_anchor": "zero-data-retention-zdr",
-        "line_end": 113,
-        "line_start": 113,
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 10,
+        "line_start": 10,
+        "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-inference-endpoint/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:74361198c77d5656b53d8b4aa28fd8a31fd3af116ab4769540a090f223ea1dc3",
+      "claim_id": "sha256:c6c501ffe680afee5c8f9c3765a272550a293f297dd5e65851c27e642b45e6c2",
+      "entity": "custom-inference-endpoint",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-api",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Your endpoint must implement the **OpenAI Chat Completions API** (`POST /v1/chat/completions`).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 25,
+        "line_start": 25,
+        "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-inference-endpoint/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "POST /v1/chat/completions",
+        "type": "parameter"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:89ee5421b27930d2f5ac49a64bc0f5b30c4b854b66c44105f75f4007eb3d94d1",
+      "claim_id": "sha256:6b1d017b4d536af16c0e479d95e1b175c31b9211bf5a80716bf098e5f3e589b2",
+      "entity": "personal-endpoint-requests",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "transits-warp-servers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "your prompt, context, endpoint URL, and key pass through Warp's servers to your endpoint.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-inference-endpoint/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:02b7601d9915de0ac542179f92a0e6bfef07919d116ab6c70fffb3db11857d08",
+      "claim_id": "sha256:f85e20708f5394a4388005bde3f9c7f7c5c84ef6606c4b03ada378119946c85a",
+      "entity": "personal-endpoint-api-keys",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "stored-on-warp-servers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp does not retain your personal endpoint API key.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 32,
+        "line_start": 32,
         "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/inference/custom-inference-endpoint/",
@@ -46,11 +165,94 @@
       }
     },
     {
-      "category": "billing-policy",
-      "claim_content_fingerprint": "sha256:b57b1c1084444c17524e9213d5b122bde1bdedd2ee7ca82a3db245d77f7935f9",
-      "claim_id": "sha256:5b4a677c897514bce5856e1add63ffdcb84f0ad24e21ac86ba04f82819f350b2",
+      "claim_content_fingerprint": "sha256:cca7d65c5f6283a682536ee40e911b0bcb8f6e48fd892174e20ade5b375310e8",
+      "claim_id": "sha256:9d713540081d4b93a713aa6c2657334ceb4a0a9f87534b9ca714c3dca78d57a8",
+      "entity": "personal-custom-endpoint",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "available-to-cloud-agents",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "cloud"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Personal endpoint configurations are not available to [cloud runs](/platform/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 35,
+        "line_start": 35,
+        "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-inference-endpoint/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0e1bc1f6c2e50143c53b0db6e6f4b4fa04fde3d2d6bb4f59a416c6305423e0dd",
+      "claim_id": "sha256:a6eead9e2271ad96092ff7e790b458a9816a633102a1ae047820305f2ce89d6c",
+      "entity": "custom-endpoint-requests",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "consumes-warp-inference-usage",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Your endpoint provider bills endpoint-routed inference according to their pricing, rather than drawing from your Warp usage balance.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "Inference usage",
+        "heading_anchor": "inference-usage",
+        "line_end": 66,
+        "line_start": 66,
+        "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-inference-endpoint/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "billing-policy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ff102a1a1cc9c0872c7b56a0e9d12bdc287b23b26a635294890a49bba794b322",
+      "claim_id": "sha256:818f16d5c70699fb9166a359994e6beb1258a3c6d0c10856acf6577a6296bddb",
       "entity": "auto-models",
-      "extraction_confidence": 0.95,
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "consumes-warp-credits",
       "qualifiers": {
@@ -69,15 +271,14 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "**Auto always consumes Warp's credits**, even if you've configured a custom inference endpoint.",
+      "quote": "Warp's **Auto** models use Warp-provided inference and consume your available usage, even if you've configured an endpoint.",
       "source": {
-        "canonical_identity": "route:/agents/inference/custom-inference-endpoint",
-        "canonical_route": "/agents/inference/custom-inference-endpoint",
-        "content_sha256": "532c4755a7348f058ba2e023f954a251ae073201a40ecb1ce5d9df50214e10c5",
-        "heading": "Auto routing still uses Warp credits",
-        "heading_anchor": "auto-routing-still-uses-warp-credits",
-        "line_end": 94,
-        "line_start": 94,
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "Auto routing uses Warp-provided inference",
+        "heading_anchor": "auto-routing-uses-warp-provided-inference",
+        "line_end": 84,
+        "line_start": 84,
         "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/inference/custom-inference-endpoint/",
@@ -89,9 +290,448 @@
         "normalized": true,
         "type": "boolean"
       }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2776859fe20cae16dc7ff7676f9ba64ef7fc3296b8bd92f501f3fe1e01549690",
+      "claim_id": "sha256:47d5e538afd09c5b1e7fd41d8f346591dc9251b88baa0b53151ac6fb632e6405",
+      "entity": "custom-routers",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "supports-custom-endpoint-models",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "a router never resolves to an endpoint-routed model.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "Auto routing uses Warp-provided inference",
+        "heading_anchor": "auto-routing-uses-warp-provided-inference",
+        "line_end": 88,
+        "line_start": 88,
+        "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-inference-endpoint/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e793c83a1218a209dcc5ec71310345155145e5a93b0fe6c75ba015b074bc1b28",
+      "claim_id": "sha256:e737eaf1cd8349f4a16d5bd005102d3fef4a9e5a741e41bf934e5d22b0c98661",
+      "entity": "custom-inference-endpoint",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "available",
+      "qualifiers": {
+        "actors": [
+          "individuals",
+          "organizations-up-to-10-employees"
+        ],
+        "architectures": [],
+        "environments": [
+          "local-terminal"
+        ],
+        "exceptions": [
+          "subject-to-terms-of-service"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "build",
+          "free",
+          "max"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "personal endpoints are available on the Free plan and eligible paid plans for individuals and organizations with 10 or fewer employees",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 13,
+        "line_start": 13,
+        "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-inference-endpoint/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9e2dabb8a22ad029947146a15259e184a1de1f8f236118cc410a842fe58fba84",
+      "claim_id": "sha256:13934e290d021b17a048d77a57fb14df21a622d3400ffebcd482c78ebc3478c2",
+      "entity": "team-managed-inference",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "available-to-cloud-agents",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "factory"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise",
+          "scale"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The Scale and Enterprise plans for Warp Factories support team-managed endpoints.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "Warp Factories",
+        "heading_anchor": "warp-factories",
+        "line_end": 78,
+        "line_start": 78,
+        "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-inference-endpoint/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6df171871ff1f112e626408555578c7856563229c8501cdac7ed7cd7a03aca2c",
+      "claim_id": "sha256:9b9c11c841b1a348675bcb3410d963dd2c5ac90ae0d95940b7eaa9050ddc81e3",
+      "entity": "personal-custom-endpoint",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "provider-zdr-enforced-by-warp",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "custom-inference-endpoint"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp cannot enforce provider ZDR for these requests.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "Zero Data Retention (ZDR)",
+        "heading_anchor": "zero-data-retention-zdr",
+        "line_end": 96,
+        "line_start": 96,
+        "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-inference-endpoint/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d11e034eb5dc4ce332f34209263ec9d6edfe52f0c5f87f9a44ec43eee83d5e76",
+      "claim_id": "sha256:7745a9c5ef4001842df442d4298ffa491141724cce8d1a04f3f130a649207c5a",
+      "entity": "custom-inference-endpoint",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "rejects-private-network-addresses",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`localhost`, `127.0.0.1`, and other private or local network URLs are rejected when configuring a custom inference endpoint.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "Network requirements",
+        "heading_anchor": "network-requirements",
+        "line_end": 51,
+        "line_start": 51,
+        "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-inference-endpoint/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:eadde1c2348fcae16a7ee3fe50f17ba661ebbd9bcb209e782d15f673bab6455e",
+      "claim_id": "sha256:e27c43853262f2f22d83839103962b90d46b7efabaf15fc79928157c1ec90bb4",
+      "entity": "personal-custom-endpoint",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "configuration-stored-on-device",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Personal endpoint configurations are stored on your device, with API keys in secure storage.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-inference-endpoint/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fb68a218c0d56226a0e169bb4403a9f7e2c49c5c6cc6d6312f5e9919ba55a2a4",
+      "claim_id": "sha256:7c624fb9ff4cbe4003641c31096fa9e2dbd3d0989dfc6446b49b3afa7ed78dee",
+      "entity": "customer-supplied-inference",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "consumes-platform-usage",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "local"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "business",
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Local endpoint-routed runs on the Business and Enterprise plans incur",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "Warp Terminal",
+        "heading_anchor": "warp-terminal",
+        "line_end": 74,
+        "line_start": 74,
+        "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-inference-endpoint/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing-policy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5c9fbd13056249fc94baff49e4cf583a18e5d5b5c620d7f6ef78d31dc77ddb12",
+      "claim_id": "sha256:0dad848e8c857d532ebe831a95cc12b38fac55581fec0d031b43209dc009f554",
+      "entity": "customer-supplied-inference",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "consumes-platform-usage",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "local"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "build",
+          "free",
+          "max"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The Free, Build, and Max plans do not incur local platform charges.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "Warp Terminal",
+        "heading_anchor": "warp-terminal",
+        "line_end": 74,
+        "line_start": 74,
+        "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-inference-endpoint/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing-policy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4a65f08a7e10bc09614ce4ee780cfb1f0d1c61d828d145970f69679e49689ff7",
+      "claim_id": "sha256:b13965f610eb98d311176cf3b991a4eb0e9cad86cf5af305b1c6237c1d946e6b",
+      "entity": "custom-endpoint-requests",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "external-costs-fully-represented-in-warp-totals",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "External inference bills are not fully represented in Warp's usage totals.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "Inference usage",
+        "heading_anchor": "inference-usage",
+        "line_end": 68,
+        "line_start": 68,
+        "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-inference-endpoint/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing-policy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:72244393733c4692ddd45b45f8fb76698f8c44103d9ec2ee4158e3d4ee77042d",
+      "claim_id": "sha256:bc6e1052306822c2e02cbbe683aabd67fe12a5d1efb60e26498c3f1294c5cc54",
+      "entity": "personal-endpoint-requests",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "account-privacy-settings-apply",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp applies your account's privacy settings to this content, including any settings enforced by your organization.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "content_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
+        "heading": "Zero Data Retention (ZDR)",
+        "heading_anchor": "zero-data-retention-zdr",
+        "line_end": 98,
+        "line_start": 98,
+        "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/custom-inference-endpoint/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
     }
   ],
-  "page_sha256": "532c4755a7348f058ba2e023f954a251ae073201a40ecb1ce5d9df50214e10c5",
+  "page_sha256": "a05e1a6aee2b21d5614b27424995a35c443634e3a549502916371474e4ce5db2",
   "path": "src/content/docs/agents/inference/custom-inference-endpoint.mdx",
   "schema_version": 1
 }

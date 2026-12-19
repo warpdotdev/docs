@@ -1,6 +1,547 @@
 {
-  "claims": [],
-  "page_sha256": "6a37d32179ff1b7f72b0865a39a40c70978c25138eb0d21f7187f56a7f2f600d",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:29e0a10fec7ddd057dcc6c6e28aac315360d0299420a6c393c50d9093158f84e",
+      "claim_id": "sha256:c114294090ce28161a34308514e26b25934c42f83b992c68312852cf54e528c0",
+      "entity": "full-terminal-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "shares-user-pty",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "In both cases, the agent sees the same terminal buffer (and PTY session) you do and can act on it.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/full-terminal-use",
+        "canonical_route": "/agents/capabilities/full-terminal-use",
+        "content_sha256": "8208e48e181acae1752dea22bbaf3fd474a4d46cfad7dcd49dc407816d35f712",
+        "heading": "Overview",
+        "heading_anchor": "overview",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/agents/capabilities/full-terminal-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/full-terminal-use/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6f4e7125b213de04e7040d1edbf406fe1a0bdba057565b477537605a6e4d2057",
+      "claim_id": "sha256:53d000d35165af5325a2926ceefd588e15cd11a62c4b77b4f2c7cd418b466869",
+      "entity": "full-terminal-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "takeover-keeps-shell-open",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The shell stays open, and you can type directly into the same session.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/full-terminal-use",
+        "canonical_route": "/agents/capabilities/full-terminal-use",
+        "content_sha256": "8208e48e181acae1752dea22bbaf3fd474a4d46cfad7dcd49dc407816d35f712",
+        "heading": "Switching control between user and the agent",
+        "heading_anchor": "switching-control-between-user-and-the-agent",
+        "line_end": 79,
+        "line_start": 79,
+        "path": "src/content/docs/agents/capabilities/full-terminal-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/full-terminal-use/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:aac049a633a5ea6f80fa55512942745272c5029fca327b674968f5ac8327c184",
+      "claim_id": "sha256:fb2de7352ef1170e10fa2dbc95eaa7609cca8c0877d37c6ff1c21c248f82d58c",
+      "entity": "long-running-command-prompts",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "queued-by-default",
+      "qualifiers": {
+        "actors": [
+          "agent-started-command"
+        ],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "prompts you submit while it drives that command are queued by default instead of steering the agent mid-command.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/full-terminal-use",
+        "canonical_route": "/agents/capabilities/full-terminal-use",
+        "content_sha256": "8208e48e181acae1752dea22bbaf3fd474a4d46cfad7dcd49dc407816d35f712",
+        "heading": "Prompts queue while the agent drives a command it started",
+        "heading_anchor": "prompts-queue-while-the-agent-drives-a-command-it-started",
+        "line_end": 104,
+        "line_start": 104,
+        "path": "src/content/docs/agents/capabilities/full-terminal-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/full-terminal-use/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d6a99181e2a3836932960cf16bedbb61e056c7c41295ed62d44c4d1fc44e99c0",
+      "claim_id": "sha256:c8f1e75c4e80dc89b37cc57b4cfd661b6a37506202329d4bc51fd25d6cc593bf",
+      "entity": "long-running-command-prompts",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "queued-by-default",
+      "qualifiers": {
+        "actors": [
+          "user-started-command"
+        ],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "if you start a command and tag the agent in, your prompts keep steering the agent immediately.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/full-terminal-use",
+        "canonical_route": "/agents/capabilities/full-terminal-use",
+        "content_sha256": "8208e48e181acae1752dea22bbaf3fd474a4d46cfad7dcd49dc407816d35f712",
+        "heading": "Prompts queue while the agent drives a command it started",
+        "heading_anchor": "prompts-queue-while-the-agent-drives-a-command-it-started",
+        "line_end": 104,
+        "line_start": 104,
+        "path": "src/content/docs/agents/capabilities/full-terminal-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/full-terminal-use/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7faa9918309f7e6ecb1c87b2fda0a26e1666bcb725d2f66d52c6e068067a630a",
+      "claim_id": "sha256:8c4dac5b1ad7e757132bb145be38d6ba729fe0becf483f1220730b41e08ea283",
+      "entity": "interactive-agent-command",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "creates-separate-terminal-block",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "agent-view"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "No separate block is created in the terminal block list",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/full-terminal-use",
+        "canonical_route": "/agents/capabilities/full-terminal-use",
+        "content_sha256": "8208e48e181acae1752dea22bbaf3fd474a4d46cfad7dcd49dc407816d35f712",
+        "heading": "Long-running commands in terminal vs agent view",
+        "heading_anchor": "long-running-commands-in-terminal-vs-agent-view",
+        "line_end": 124,
+        "line_start": 124,
+        "path": "src/content/docs/agents/capabilities/full-terminal-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/full-terminal-use/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a88991fba4ace53a838155a64ba903829cc8342d11c54586b560aa1cf1f2ccd5",
+      "claim_id": "sha256:c50dc72b83106229c48cc95403595dd54bf28bd37be80b8b760678ef2a9ddc58",
+      "entity": "full-terminal-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "hidden-request-dismiss-seconds",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When agent responses are hidden, your own agent requests automatically dismiss after **4 seconds**",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/full-terminal-use",
+        "canonical_route": "/agents/capabilities/full-terminal-use",
+        "content_sha256": "8208e48e181acae1752dea22bbaf3fd474a4d46cfad7dcd49dc407816d35f712",
+        "heading": "Showing and hiding agent responses",
+        "heading_anchor": "showing-and-hiding-agent-responses",
+        "line_end": 145,
+        "line_start": 145,
+        "path": "src/content/docs/agents/capabilities/full-terminal-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/full-terminal-use/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 4,
+        "raw": 4,
+        "type": "duration"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:74a6242fc3b18184fd1b4b84a3030d4eebfaf9b60ddf06ecacda6155e3fb36bd",
+      "claim_id": "sha256:ee36ca1bef9c14d52d0ff7190ec7147c4178dd373ae441cde2b125827b3c7719",
+      "entity": "full-terminal-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "takeover-blocks-pty-writes",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "stops the agent from issuing any further PTY writes until you hand control back.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/full-terminal-use",
+        "canonical_route": "/agents/capabilities/full-terminal-use",
+        "content_sha256": "8208e48e181acae1752dea22bbaf3fd474a4d46cfad7dcd49dc407816d35f712",
+        "heading": "Session-level approvals",
+        "heading_anchor": "session-level-approvals",
+        "line_end": 163,
+        "line_start": 163,
+        "path": "src/content/docs/agents/capabilities/full-terminal-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/full-terminal-use/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ca8580d2b0b8d78d3e09ba060a7054b35278c9ad32d550ee615b0f67413878e4",
+      "claim_id": "sha256:7a296e20df1d4f3372286641aff62c5d5ea4de9f485bafd8bf1e2d172480e832",
+      "entity": "full-terminal-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "approval-frequency",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "ask-on-first-write"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The first write to a shell process requires approval. After that, all subsequent writes for that specific process/command will be approved.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/full-terminal-use",
+        "canonical_route": "/agents/capabilities/full-terminal-use",
+        "content_sha256": "8208e48e181acae1752dea22bbaf3fd474a4d46cfad7dcd49dc407816d35f712",
+        "heading": "Global permission settings",
+        "heading_anchor": "global-permission-settings",
+        "line_end": 183,
+        "line_start": 183,
+        "path": "src/content/docs/agents/capabilities/full-terminal-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/full-terminal-use/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "first-write-per-process"
+        ],
+        "raw": [
+          "first-write-per-process"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5916652f3b9309e8cea92bf8aa4b2c0a6774061a5370674557941866d46e6f22",
+      "claim_id": "sha256:13d96fff0e7edeb3ff6d37a252edf1c67d41bda8dae242af95052448535987b2",
+      "entity": "full-terminal-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "approval-frequency",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "always-ask"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Every write to the shell process from the agent requires your explicit approval.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/full-terminal-use",
+        "canonical_route": "/agents/capabilities/full-terminal-use",
+        "content_sha256": "8208e48e181acae1752dea22bbaf3fd474a4d46cfad7dcd49dc407816d35f712",
+        "heading": "Global permission settings",
+        "heading_anchor": "global-permission-settings",
+        "line_end": 184,
+        "line_start": 184,
+        "path": "src/content/docs/agents/capabilities/full-terminal-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/full-terminal-use/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "every-write"
+        ],
+        "raw": [
+          "every-write"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:62e938d91287bde8590b1e09b2e3b6e5cd2ba0960caffcd96d99e2371fd22b4e",
+      "claim_id": "sha256:23236da4f965fe9b34e540e0d04e4b2bbd78a0bed0fba57815e0e0168f5b4d14",
+      "entity": "full-terminal-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "approval-frequency",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "always-allow"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The agent can write to the shell process without prompting you each time.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/full-terminal-use",
+        "canonical_route": "/agents/capabilities/full-terminal-use",
+        "content_sha256": "8208e48e181acae1752dea22bbaf3fd474a4d46cfad7dcd49dc407816d35f712",
+        "heading": "Global permission settings",
+        "heading_anchor": "global-permission-settings",
+        "line_end": 185,
+        "line_start": 185,
+        "path": "src/content/docs/agents/capabilities/full-terminal-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/full-terminal-use/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "none"
+        ],
+        "raw": [
+          "none"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a1f817f4198953c4273a143e5f633e36a3de1f419b9988bcc62e023d1cf936f4",
+      "claim_id": "sha256:f3d859c4b217e7ebcb99ca0db8cffe0799a841d7b0f6889238cc07478d85c8ea",
+      "entity": "full-terminal-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "secret-redaction-applies",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "All [Secret Redaction](/support-and-community/privacy-and-security/secret-redaction/) features still apply during Full Terminal Use",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/full-terminal-use",
+        "canonical_route": "/agents/capabilities/full-terminal-use",
+        "content_sha256": "8208e48e181acae1752dea22bbaf3fd474a4d46cfad7dcd49dc407816d35f712",
+        "heading": "Global permission settings",
+        "heading_anchor": "global-permission-settings",
+        "line_end": 190,
+        "line_start": 190,
+        "path": "src/content/docs/agents/capabilities/full-terminal-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/full-terminal-use/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2ee0566fb0f29c714824d8ac7610495b1df5c13a473d71c55df3ff20d6aa9d0f",
+      "claim_id": "sha256:558278117109501f68e22024dcd0d4e6b32272071a2df29e6b219e4483b61dd8",
+      "entity": "full-terminal-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "uses-standard-billing",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Agent interactions during Full Terminal Use follow [standard usage billing]",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/full-terminal-use",
+        "canonical_route": "/agents/capabilities/full-terminal-use",
+        "content_sha256": "8208e48e181acae1752dea22bbaf3fd474a4d46cfad7dcd49dc407816d35f712",
+        "heading": "Usage",
+        "heading_anchor": "usage",
+        "line_end": 197,
+        "line_start": 197,
+        "path": "src/content/docs/agents/capabilities/full-terminal-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/full-terminal-use/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "8208e48e181acae1752dea22bbaf3fd474a4d46cfad7dcd49dc407816d35f712",
   "path": "src/content/docs/agents/capabilities/full-terminal-use.mdx",
   "schema_version": 1
 }

@@ -1,0 +1,691 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:d6b47380c436f184d1a87d915c2a34ba8018319ab49aedd3769e156653e4b5c4",
+      "claim_id": "sha256:9265c73d9e1b9f77359ca6c4253537503b5323a8cda8790bcf2d01f4b8f3e68c",
+      "entity": "managed-self-hosting",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "inbound-firewall-port-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The diagram shows managed self-hosting with customer-configured inference and run-data storage. The self-hosted runner opens an outbound connection to Warp; no inbound firewall port is required.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+        "heading": "Control plane and execution plane",
+        "heading_anchor": "control-plane-and-execution-plane",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4631826f270d626567a7e9579c98ead63e431935133cf79b24f554deed2fb888",
+      "claim_id": "sha256:fad64582751d008505675379dbd629b086431fc8d027af33c729ff6e9a1660c2",
+      "entity": "managed-self-hosting",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "all-code-context-stays-on-host",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "With managed self-hosting, repository checkouts, commands, and sandbox files stay on machines you control. Prompts, results, transcripts, attachments, artifacts, and telemetry still flow through Warp and can contain code context. The Warp Agent sends model requests through Warp to the configured inference provider. Claude Code, Codex, and Pi call their providers or custom gateways directly from the execution environment. See [factory infrastructure](/factories/infrastructure/), [execution security](/factories/self-hosting/security-and-networking/), and [data security and boundaries](/platform/architecture/#data-security-and-boundaries) for details.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+        "heading": "Control plane and execution plane",
+        "heading_anchor": "control-plane-and-execution-plane",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d7f230fb2f207d11fc676a41ce4f0893c507e3b98ac0b2846a8d861960676e96",
+      "claim_id": "sha256:d4d8fcea707dd762fb226212c9cd7b83c438b868a30ab1822ccaabd5d877d631",
+      "entity": "third-party-harness-inference",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "request-origin",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "With managed self-hosting, repository checkouts, commands, and sandbox files stay on machines you control. Prompts, results, transcripts, attachments, artifacts, and telemetry still flow through Warp and can contain code context. The Warp Agent sends model requests through Warp to the configured inference provider. Claude Code, Codex, and Pi call their providers or custom gateways directly from the execution environment. See [factory infrastructure](/factories/infrastructure/), [execution security](/factories/self-hosting/security-and-networking/), and [data security and boundaries](/platform/architecture/#data-security-and-boundaries) for details.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+        "heading": "Control plane and execution plane",
+        "heading_anchor": "control-plane-and-execution-plane",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "execution-environment"
+        ],
+        "raw": [
+          "execution-environment"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9349620d14c5101d76c3213764eec9d9fdde0e6b4f864ccdebce68ce66d30f98",
+      "claim_id": "sha256:88a601dd9a570528cd2934949036645a74d354703f304057d73ee9d0d7f20fa7",
+      "entity": "self-hosted-compute",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-moves-run-storage",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Self-hosting compute doesn't change storage automatically. Configure transcripts, artifacts, and prompt attachments independently through [self-hosted agent data storage](/factories/self-hosting/data-storage/); unmapped categories remain in Warp-managed storage. Warp still retains control-plane data, including configuration, lifecycle metadata, operational logs, and usage and billing records.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+        "heading": "Control plane and execution plane",
+        "heading_anchor": "control-plane-and-execution-plane",
+        "line_end": 29,
+        "line_start": 29,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fe495dbde80d0ae5192cfee5fe989591b24e9868c3741a63bcd3edb8a010a11e",
+      "claim_id": "sha256:32c5a9f0b13ccf2fdc099029032b3e1dcda59c0066fc5aa41eaae29d0d72b5f4",
+      "entity": "direct-backend",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "shares-host-os-and-kernel",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Isolation depends on the backend. The [Direct backend](/factories/self-hosting/managed-direct/) shares the host OS and kernel; the [Command backend](/factories/self-hosting/external-orchestrators/#using-the-command-backend) delegates isolation to your external runtime. [Inference support](#inference-options-for-factory-runs) also varies by provider and harness.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+        "heading": "Control plane and execution plane",
+        "heading_anchor": "control-plane-and-execution-plane",
+        "line_end": 31,
+        "line_start": 31,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d94157cef3497ff29bcbad5f043880588535ab51df3aac9587b793ba57020903",
+      "claim_id": "sha256:d592f731bc827cd13db1c9299af5e7874ac8a6e90ba26aaf58652f5d7e580a3c",
+      "entity": "warp-agent-inference-credentials",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "injected-into-agent-environment",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| **[Team-managed keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/)** | Supported on Scale and Enterprise plans for Warp Factories; see [other product eligibility](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#plan-eligibility) | Shared OpenAI, Anthropic, or Google keys (Warp Agent), or custom endpoints (Warp Agent, Claude Code, Codex, and Pi by compatible schema) | For the Warp Agent, Warp uses stored credentials only at Warp's inference boundary, and they never enter the runner or sandbox. For third-party harnesses on a custom endpoint, Warp delivers the gateway URL and API key to the authorized sandbox at startup. |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+        "heading": "Inference options for factory runs",
+        "heading_anchor": "inference-options-for-factory-runs",
+        "line_end": 62,
+        "line_start": 62,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:038c8b72a3322c39f9f50cf2b75da29ca406ee972c3817d4b87c7f3baae70ad7",
+      "claim_id": "sha256:be58935b064684dee94a691405d920ef879c2249efd8527f867510996a1ba1bc",
+      "entity": "third-party-custom-endpoint-key",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "delivered-to-sandbox",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| **[Team-managed keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/)** | Supported on Scale and Enterprise plans for Warp Factories; see [other product eligibility](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#plan-eligibility) | Shared OpenAI, Anthropic, or Google keys (Warp Agent), or custom endpoints (Warp Agent, Claude Code, Codex, and Pi by compatible schema) | For the Warp Agent, Warp uses stored credentials only at Warp's inference boundary, and they never enter the runner or sandbox. For third-party harnesses on a custom endpoint, Warp delivers the gateway URL and API key to the authorized sandbox at startup. |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+        "heading": "Inference options for factory runs",
+        "heading_anchor": "inference-options-for-factory-runs",
+        "line_end": 62,
+        "line_start": 62,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d3b960aa521a9c80a4ebb15e1e33579c80fea75a624151b8d4d5a3a052858bd3",
+      "claim_id": "sha256:9cf93b2007861c6b8c8ba5a7bbdfbe56916001454e0c699ec694659956b86355",
+      "entity": "gemini-enterprise-byollm",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "factory-runs-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| **[BYOLLM: Gemini Enterprise](/enterprise/enterprise-features/byollm-gemini-enterprise/)** | Not supported for factory runs | Interactive inference in your Google Cloud project | Gemini Enterprise BYOLLM currently supports interactive agent requests only |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+        "heading": "Inference options for factory runs",
+        "heading_anchor": "inference-options-for-factory-runs",
+        "line_end": 64,
+        "line_start": 64,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:77ec08252dcf5d08af84efa5e64be0a93b0389b5e168214fbf81f5c54d8002b3",
+      "claim_id": "sha256:f62f7b6e00977f26be99f040000fca0c3cb945c6bd0e541755395b002e4017ab",
+      "entity": "personal-inference-key",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "factory-runs-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Personal BYOK and personal custom inference endpoints are stored on a member's device and don't apply to factory runs. With team-managed keys and endpoints, select a specific provider model or endpoint. Auto continues to use Warp-managed inference. Check [provider ZDR coverage](/factories/zero-data-retention/#choose-inference-covered-by-provider-zdr) separately, including any upstream providers behind a gateway.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+        "heading": "Inference options for factory runs",
+        "heading_anchor": "inference-options-for-factory-runs",
+        "line_end": 66,
+        "line_start": 66,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d7ec3dafc7d0d9af652cda7c092da1df52170974b64edcecdf894961b2a384be",
+      "claim_id": "sha256:1cef245ccdb8cc717957e757bc6df9960f547ace98a9459e5a55a26032de58f7",
+      "entity": "auto-model",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "uses-warp-managed-inference",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Personal BYOK and personal custom inference endpoints are stored on a member's device and don't apply to factory runs. With team-managed keys and endpoints, select a specific provider model or endpoint. Auto continues to use Warp-managed inference. Check [provider ZDR coverage](/factories/zero-data-retention/#choose-inference-covered-by-provider-zdr) separately, including any upstream providers behind a gateway.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+        "heading": "Inference options for factory runs",
+        "heading_anchor": "inference-options-for-factory-runs",
+        "line_end": 66,
+        "line_start": 66,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bbd1a7aed26620ed26dbe2693057065bdf70fd5afd740e3086ba5c4f57894368",
+      "claim_id": "sha256:622d08df3c416166bb093d387232ce7cdc3936a815341b59da6daf07d8a5bd87",
+      "entity": "warp-agent-team-endpoint-inference",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "request-origin",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For factory runs using the Warp Agent and a team-managed inference endpoint, model requests are sent from Warp's servers, not your self-hosted runner or VPC. Your self-hosted runners execute checkout, tools, builds, and commands.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+        "heading": "Warp Agent",
+        "heading_anchor": "warp-agent",
+        "line_end": 86,
+        "line_start": 86,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp-servers"
+        ],
+        "raw": [
+          "warp-servers"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:661bc7e3df47aa432705afd6b9927898dc15028a1ccedf55bffe96efed01cd9d",
+      "claim_id": "sha256:151ab70f1196c38fe68d27b0d6bd6ffac0b8bdd84e8a0b726571eb5d9122873c",
+      "entity": "third-party-harness-inference",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "request-origin",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Claude Code, Codex, and Pi send inference requests directly from the execution environment to the team-managed gateway. This environment is either a Warp-hosted sandbox or a self-hosted runner.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+        "heading": "Third-party harnesses",
+        "heading_anchor": "third-party-harnesses",
+        "line_end": 101,
+        "line_start": 101,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "execution-environment"
+        ],
+        "raw": [
+          "execution-environment"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8070f0e16c191d6f07c15b63dc325fccb80e451d0fe386db85bd67c872c6d2e2",
+      "claim_id": "sha256:29b623aea201508361c32a57f80a7b9abb162cfcb341abbdedf4640cebd7d1bd",
+      "entity": "third-party-harness-team-endpoint",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "private-networking-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The endpoint must use a public HTTPS URL without query strings or fragments. Warp validates the URL at startup. Private networking isn't supported for this path.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+        "heading": "Third-party harnesses",
+        "heading_anchor": "third-party-harnesses",
+        "line_end": 103,
+        "line_start": 103,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:22b32de111b607f129ebf2007b2d1ce1d6f3b267ca0ef98d96b033b302899578",
+      "claim_id": "sha256:de11db0831bdbb0eb66a7454fa662b85961bb2cf78ffbebaa1aa03cc6f729b68",
+      "entity": "harness-credentials",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "readable-by-same-user-code",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| **Harness authentication** | Third-party harnesses such as Claude Code, Codex, or Pi (provider auth secrets or team-managed custom endpoint keys) | Credentials are delivered to the authorized execution environment for direct provider or gateway calls and are readable by same-user code and the host during the run. Configured separately from the agent's secret allowlist. |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+        "heading": "Credential boundaries",
+        "heading_anchor": "credential-boundaries",
+        "line_end": 115,
+        "line_start": 115,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:337655767457c44d276f15306264568f7d1004197bd45ada63dca47147c31f52",
+      "claim_id": "sha256:e1d84d6c35ef52d062512ec30781804cb385f711de055f40d6711ebb0d27c6af",
+      "entity": "factory-admin",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "inherited-from-team-or-workspace-admin",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Assign Factory user or Editor access to control who runs and configures a factory. Team and workspace admins inherit Admin access. See [Managing factory permissions](/factories/permissions/) for role details and assignment steps.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+        "heading": "Factory roles and permissions",
+        "heading_anchor": "factory-roles-and-permissions",
+        "line_end": 122,
+        "line_start": 122,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ca887835dc3213523b11645b1ef3bfd0f772def23ad86cf662b1afdce81609f2",
+      "claim_id": "sha256:f3334c0a36de0b2664529fd9ffb776dcf0a719d0f012cc6c0340eebb5aad7df6",
+      "entity": "factory-role",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "determines-pr-or-spec-approval",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory roles don't control specification or pull request review. For factory definition changes, treat the files as operational code and protect merges through repository settings.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+        "heading": "Factory roles and permissions",
+        "heading_anchor": "factory-roles-and-permissions",
+        "line_end": 124,
+        "line_start": 124,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "d1a964b6e028292bb634c22a646ba015ef58988e2875f508cb85967e0911b283",
+  "path": "src/content/docs/factories/security.mdx",
+  "schema_version": 1
+}

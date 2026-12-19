@@ -1,0 +1,1045 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:4dbec38b66da07b0a96aca9121fc978f026889463e25478545d044c4c2d8e506",
+      "claim_id": "sha256:aa353b22210d01ccfbeb1ff5df541c94e70f2536ce7b3cdac16df1b01ccc17e8",
+      "entity": "automation-trigger",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "provider-and-event-separate",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`linear.issue_labeled` means `provider: linear` with `event: issue_labeled`, not a dotted `event` value. The tables below list native filter keys and show a YAML mapping to put under `filter`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a3e919d0cafd0ba87900b3b6513a7df0db27ce187dacf63828a4c5275c40d9aa",
+      "claim_id": "sha256:5f4cd5716adf7b45258406bf7da7320f5c63b9bb51ae4294c97a7e808f36a02e",
+      "entity": "state-independent-validation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "guarantees-name-resolution",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The [state-independent validator](/factories/factory-as-code/#validate-locally-or-in-ci) checks syntax, event/key combinations, and matcher types without an existing factory. Linear and Slack name lookups can be deferred until apply time. A validation pass doesn't prove that a name exists, resolves uniquely, or is accessible through your team's active provider connection. Review the response's `deferred_resolutions` and list of checks not run.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Schemas and validation",
+        "heading_anchor": "schemas-and-validation",
+        "line_end": 26,
+        "line_start": 26,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f5ca12db6535ae831ca07282f03bda4266d1181313f31ecf3df0e59bff52ad73",
+      "claim_id": "sha256:64d7edbbe4af26f1fac8ea07c734254b68db722013fd0ac0f0d992911c10b666",
+      "entity": "automation-filter-keys",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "combination",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Filter keys combine with AND. Within a field, `in` matches any listed value and `not_in` excludes any listed value. A plain list is shorthand for `in`:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Matchers and defaults",
+        "heading_anchor": "matchers-and-defaults",
+        "line_end": 30,
+        "line_start": 30,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "and"
+        ],
+        "raw": [
+          "and"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d6b609926d20326f923527c15b87ffec060182662a31bc996c9be3a7ab496346",
+      "claim_id": "sha256:8b39ce680d36bb5d12060fe3dbaf5190302d826dcb33394321c2c37113d4e577",
+      "entity": "empty-optional-automation-matchers",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "restrict-matching",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Omitted optional matchers, `null`, empty lists, and empty matcher objects add no restriction. Provider access requirements and defaults still apply. A value can't appear in both `in` and `not_in`. Unknown event names, keys, and operators are rejected.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Matchers and defaults",
+        "heading_anchor": "matchers-and-defaults",
+        "line_end": 38,
+        "line_start": 38,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:af54cbb8c336265d20830c359d9fd2295ab82b0fc751ee6173baf2a42486c0b3",
+      "claim_id": "sha256:a6eaa2eee9c7e44b3d9d8d8b7ee18bf87995e86fc0cb9558dca4c5bcd678552b",
+      "entity": "github-skip-bots",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **GitHub `skip_bots`** - A scalar: `all` (default), `self`, or `none`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Matchers and defaults",
+        "heading_anchor": "matchers-and-defaults",
+        "line_end": 43,
+        "line_start": 43,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "all"
+        ],
+        "raw": [
+          "all"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5007c3ae3cc5c3e9b12dc8be8622cfe3d23f2bdcc2bf92294344cd5110281ea7",
+      "claim_id": "sha256:285904d7d719f42834947d41bcbd2e2139671b9354d829f82862b9748e96a615",
+      "entity": "native-keyword-filter",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "case-sensitive",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Lists aren't glob patterns unless a field explicitly supports globs. Native `keywords` filters match case-insensitive substrings, not regular expressions. See the [Jira session exception](#jira). Webhook payload `contains` is case-sensitive.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Matchers and defaults",
+        "heading_anchor": "matchers-and-defaults",
+        "line_end": 49,
+        "line_start": 49,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:032902b9e457d5ceba86d402595ab2b1c851128eae0318d440287920db2fa158",
+      "claim_id": "sha256:720767eaf60fef12981831325a8d7d2e73e6994f75873af4d02aaf7594292fef",
+      "entity": "linear-label-filter",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "case-sensitive",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Use `provider: linear`. Connect the [Linear integration](/factories/integrations/linear/) and grant the app access to the relevant teams. Labels are **names**, not label IDs, and match case-insensitively.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Linear",
+        "heading_anchor": "linear",
+        "line_end": 53,
+        "line_start": 53,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8b7c40a3238c6d9508174b5627fa516ef844732190129d0fe813caec975b4a33",
+      "claim_id": "sha256:e8acac899cd99b665c823a2a6e03f32946eb19396d105032085c0d9c8c5d5f76",
+      "entity": "linear-issue-labeled-inclusion",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "checks",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For `issue_labeled`, `labels.in` matches newly added labels, including labels present at issue creation; `labels.not_in` checks the current label set. On `comment_created` and `agent_session_created`, labels refer to the issue's current labels. `issue_state_changed` and `issue_assigned` match transitions into the selected state or assignee. Other issue events check current values.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Linear",
+        "heading_anchor": "linear",
+        "line_end": 66,
+        "line_start": 66,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "newly-added-labels"
+        ],
+        "raw": [
+          "newly-added-labels"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a0c7a352c17d6ec98b6fbd74feca0076e2628f634eddc99bff655afd2a026bc8",
+      "claim_id": "sha256:a7573c0a35a30dfa97d5d6a54a5d5fcdc5f6df53a72c101c99683676c8743150",
+      "entity": "linear-issue-labeled-subscription",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "includes-comments",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Subscribing to `issue_labeled` does **not** subscribe to comments. These separate automations route new label intake and subsequent comments to the existing `foreman` agent:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Label intake and comment handling",
+        "heading_anchor": "label-intake-and-comment-handling",
+        "line_end": 72,
+        "line_start": 72,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1c05bfeae22da2f3b822a09c43a92fcbb9e5baa8afe12e15b93dc9dc480220ec",
+      "claim_id": "sha256:eece7b4eb340ed2d13368612301fabeff0d4e987c5ed29f31623a3fefc86a169",
+      "entity": "linear-default-automation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "event",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Connecting Linear seeds an `agent_session_created` automation, not a general `comment_created` listener. Replies in a native Linear agent session use its follow-up path. Ordinary issue comments need a matching comment automation.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Label intake and comment handling",
+        "heading_anchor": "label-intake-and-comment-handling",
+        "line_end": 104,
+        "line_start": 104,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "agent_session_created"
+        ],
+        "raw": [
+          "agent_session_created"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8379cdce43f8a83bd9bb5b050f337b15b1a30eaa691f2a0320a63452cfe8a992",
+      "claim_id": "sha256:3d9e181feb092a8ce85bc7d8fa2d43817e0665da70ce806447ff5e7f7c192a4f",
+      "entity": "linear-comment-trigger",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "always-resumes-original-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A matching comment can continue an existing work item associated with the same factory and issue. Without that association, fallback routing can start separate work. A label alone doesn't establish which run owns an issue, and a comment trigger doesn't guarantee that every comment resumes the original run. Follow-up access restrictions still apply.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Label intake and comment handling",
+        "heading_anchor": "label-intake-and-comment-handling",
+        "line_end": 106,
+        "line_start": 106,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fa72a62dec6a72fafc871ac454246675032499daa74195a1937f7a2ed5e93b8d",
+      "claim_id": "sha256:f2d964a11aa3adb10aa35374120e6de871eaadec91ea9d99348ad60b0672e938",
+      "entity": "linear-comment-and-session-automations",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-overlap",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A comment mentioning the app can also create an agent session. If comment and agent-session automations both match, the action can reach both routes. Check existing triggers before adding these examples; don't rely on trigger order to prevent overlap.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Label intake and comment handling",
+        "heading_anchor": "label-intake-and-comment-handling",
+        "line_end": 108,
+        "line_start": 108,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cc4bf8e3dfe216d6b23679bdc03e092646c6d4508e54c604473bcce3a52e01d8",
+      "claim_id": "sha256:9ee2faa18e15bcbc0ca70c98cb7f9ed9e736ccda69a8c22695cacfdef77dceef",
+      "entity": "slack-message-dm",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "covers-group-dms",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Use `message_dm` for new automations; it covers one-to-one and group DMs. Legacy definitions can keep `message_im` for one-to-one DMs or `message_mpim` for group DMs. These legacy events aren't offered when adding a trigger in the Automations UI.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Slack",
+        "heading_anchor": "slack",
+        "line_end": 132,
+        "line_start": 132,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:238d18f0e0885482876489e3313c5644b65f18e12515fb6e3887e33beb9ebefa",
+      "claim_id": "sha256:7c3b5c15e745213d5197fddffd544e83ff9f10b8076a4b671dfda4660890d20c",
+      "entity": "slack-message-and-mention-automations",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-overlap",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Channel messages that mention the app also emit `app_mention`, so subscribing to both can overlap. Message events cover new messages, not edits or deletions. Posts by the receiving app are ignored; other apps' posts can match.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Slack",
+        "heading_anchor": "slack",
+        "line_end": 134,
+        "line_start": 134,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:793b02bf313332b8a32db2a4775f2f7baede687789c55e3abaab768bc955a1c1",
+      "claim_id": "sha256:bc4d350a11f8f23257fee90f4913b47320b987fe2f07c6e6c40ea6399072c01b",
+      "entity": "slack-message-events",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "include-edits-and-deletions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Channel messages that mention the app also emit `app_mention`, so subscribing to both can overlap. Message events cover new messages, not edits or deletions. Posts by the receiving app are ignored; other apps' posts can match.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Slack",
+        "heading_anchor": "slack",
+        "line_end": 134,
+        "line_start": 134,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0ece513e4c664a47e4cfc347172abcf9f85a5d3c46d2d048c3675b4d2224acb0",
+      "claim_id": "sha256:c8f97cd8d54e2f7af056c1684d521a229e0ae4652917469fcb602dd197ead6a2",
+      "entity": "github-commit-status-trigger",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "states",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`commit_status` fires only for `success`, `failure`, or `error`, not `pending`. `contexts` contains status names such as `ci/build`. Both status fields compare case-insensitively. Check re-request events are delivered only for checks owned by the receiving GitHub App. CI label and author constraints require exactly one linked pull request.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "GitHub",
+        "heading_anchor": "github",
+        "line_end": 160,
+        "line_start": 160,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "success",
+          "failure",
+          "error"
+        ],
+        "raw": [
+          "success",
+          "failure",
+          "error"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7efdddb88602284df9d3ed29a3ce6ebf9c34edc0584942494f5a2b531c8aa0e3",
+      "claim_id": "sha256:7b7555fa1cc406df9a72a06131506501f251d76efee059965e790af45c0a6e90",
+      "entity": "azure-devops-push-automation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "authorable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The catalogue also contains `push` with `repos` and `branches`, but `azure_devops.push` isn't available for authoring factory automations.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Azure DevOps",
+        "heading_anchor": "azure-devops",
+        "line_end": 189,
+        "line_start": 189,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5272eedead1e65921e13e651263739ed0150553afb29d42eacb961ec54aa2908",
+      "claim_id": "sha256:0e455df5dd72e049b7f3000b6743db4163dab37e431ced74ec96daa6bd8e7100",
+      "entity": "jira-label-filter",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "case-sensitive",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`project_keys` uses keys such as `ENG`; `status_ids` uses string IDs, not status names. Labels are case-sensitive names. `issue_labeled` matches newly added included labels and checks excluded labels against the current set. Session and mention labels refer to the issue's current labels. Jira has no authoring aliases.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Jira",
+        "heading_anchor": "jira",
+        "line_end": 202,
+        "line_start": 202,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3bfad4fb22abb8edfe0d2e195f09f5284decb37796c7e9061beca872a6cbaa84",
+      "claim_id": "sha256:39e6c5c495349a72852c12cab868a4125e706f29af5657f8fb62c7457c7b4eb3",
+      "entity": "jira-agent-session-keywords",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "restrict-matching",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`app_mentioned` matches comments that mention the installed Warp app, including replies. Its keywords match the comment's text, excluding mention markup, not the issue's title or description. For `agent_session_created`, `keywords` is accepted for compatibility but doesn't restrict matching; use projects and labels, or `jql`, to narrow sessions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Jira",
+        "heading_anchor": "jira",
+        "line_end": 204,
+        "line_start": 204,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:40f4ceaca1813b812c14fc42f8ce47e463ab8d158a6618564c444679e0b3025e",
+      "claim_id": "sha256:5f7d6d6239865724a134017399f816d48f77d39ea63f8f97a209f5c6083386e4",
+      "entity": "jira-jql",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "maximum-characters",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "All Jira events accept `jql` to select work items with a Jira Query Language query. It is a non-blank string of up to 10,000 characters after trimming surrounding whitespace.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Jira queries",
+        "heading_anchor": "jira-queries",
+        "line_end": 208,
+        "line_start": 208,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 10000,
+        "raw": 10000,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2d16aafef2759fe09f7aa6a8b2a0c75961cf4031b9d3b51bfb03e7c34712eabf",
+      "claim_id": "sha256:28d11f10f0891227605979b55b78fc3b7113c3c0988a3dbbaa8c052d35abebd3",
+      "entity": "jira-jql",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "replaces-project-and-current-label-filters",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "issue_labeled-new-label-inclusion"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`jql` replaces project and current-label filters. Don't combine it with non-empty `project_keys` or current-label matchers. Move those conditions, including exclusions, into the query. Event-specific filters still apply:\n\n* **`issue_labeled`** - `labels.in` can select newly added labels alongside `jql`; `labels.not_in` can't be combined with `jql`.\n* **`status_changed`** - `status_ids` can restrict the destination status alongside `jql`.\n* **`app_mentioned`** - `keywords` can restrict the mentioning comment alongside `jql`. The `agent_session_created` keyword exception still applies.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Jira queries",
+        "heading_anchor": "jira-queries",
+        "line_end": 214,
+        "line_start": 210,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a6170beb2896fd847f3951a4d3be0ea6f14afb6a8397f766a95c54260c202c92",
+      "claim_id": "sha256:1cfdfddf5d5600227e8b78f9966ede9e128cc282454c7beb9aadc4ae07deb849",
+      "entity": "teams-trigger",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "required-team-count",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`team_ids` requires exactly one Microsoft Graph team UUID, not a Bot Framework team ID. `channel_ids` requires at least one channel ID. Both support only `in`. `user_ids` takes Microsoft object UUIDs in the installation's tenant. Replace the example team and channel IDs with your own. There are no name aliases.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Microsoft Teams",
+        "heading_anchor": "microsoft-teams",
+        "line_end": 235,
+        "line_start": 235,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 1,
+        "raw": 1,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a1692f3efc6aa9dc5aced4912872a017961cbd5f26641254b8740d58c6159aca",
+      "claim_id": "sha256:defe64ff290e463b1d7ca2b9b1dc52e9529d8c8f4330b1f5b5a07179e583db95",
+      "entity": "factory-inline-schedule",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "timezone",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The required `schedule.cron` uses five-field UTC cron or a descriptor such as `@daily` or `@every 1h`. Don't set `schedule_ids`. For cron syntax restrictions, optional schedule names, and update semantics, see [inline schedules](/factories/factory-as-code/#triggersschedule).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Schedules",
+        "heading_anchor": "schedules",
+        "line_end": 255,
+        "line_start": 255,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "UTC"
+        ],
+        "raw": [
+          "UTC"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:be4195f4484cb98eee856ef69d9abf1e8649ab2c6b342ff724a51dcde3e688a2",
+      "claim_id": "sha256:841fc2f903972a9d9a042f280d7313a37ad64711a9ffd4c545d45f754dd60297",
+      "entity": "webhook-trigger",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "webhook-count",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| `received` | `webhook_ids`: exactly one webhook UID, `in` only; `payload`: optional JSON pattern | `{webhook_ids: [WEBHOOK_UID], payload: {status: [failed]}}` |\n\nReplace `WEBHOOK_UID` with the UID of a [configured webhook](/factories/webhooks/), not its file name. Use one trigger per webhook. Authentication applies before filtering. See [payload patterns](/factories/automations/#payload-filters-for-webhook-triggers) for `in`, `not_in`, `exists`, `contains`, and nested objects.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automation-triggers.mdx",
+        "content_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+        "heading": "Custom webhooks",
+        "heading_anchor": "custom-webhooks",
+        "line_end": 265,
+        "line_start": 263,
+        "path": "src/content/docs/factories/automation-triggers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automation-triggers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 1,
+        "raw": 1,
+        "type": "integer"
+      }
+    }
+  ],
+  "page_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+  "path": "src/content/docs/factories/automation-triggers.mdx",
+  "schema_version": 1
+}

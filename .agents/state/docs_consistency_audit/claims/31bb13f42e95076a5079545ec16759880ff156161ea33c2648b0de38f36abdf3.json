@@ -1,6 +1,421 @@
 {
-  "claims": [],
-  "page_sha256": "7b2331b1482899749aafe5060b4175afe71f826146a45f8b1dfe46dd271f81d6",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:fd3692e3860799b780d3facc9b84a783c5f43454960d0235975f36a442dd2af1",
+      "claim_id": "sha256:1977c0a4de786a6934ee1a85621572e1db32c54ee2266eb8711a09b9bfa04f3f",
+      "entity": "teams",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "available-plans",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A Warp team groups people and resources so you can manage membership, access, and settings. Team members can share factories, environments, secrets, and Warp Drive content. Teams are available on self-serve and Enterprise plans.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/teams.mdx",
+        "content_sha256": "d8afd8a978e8736bd118124fc983f418b82284355ea518f63745da1cc3416dac",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 9,
+        "line_start": 9,
+        "path": "src/content/docs/enterprise/team-management/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": [
+          "self-serve",
+          "ENTERPRISE"
+        ],
+        "raw": [
+          "self-serve",
+          "ENTERPRISE"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5de4c5107e08956e055e514379a766a12301fab6e4f06fd43a912d4f5a7b57e4",
+      "claim_id": "sha256:47b89b88ceb0ba7019e8eeabdab3472c5abd445a62f887dadc39b7b9debc3412",
+      "entity": "enterprise-team-creation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "required-role",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You must be a workspace admin to create a team.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/teams.mdx",
+        "content_sha256": "d8afd8a978e8736bd118124fc983f418b82284355ea518f63745da1cc3416dac",
+        "heading": "Creating teams and choosing visibility",
+        "heading_anchor": "creating-teams-and-choosing-visibility",
+        "line_end": 22,
+        "line_start": 22,
+        "path": "src/content/docs/enterprise/team-management/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "workspace-admin"
+        ],
+        "raw": [
+          "workspace-admin"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6bde0330b1c49844eb12b905ff938e17a1515014dc6709f2c879b14e8a13e57c",
+      "claim_id": "sha256:dbcb5c5373ed9fd73412d6636fa6e76b6da6da6c8d50cf62c697812e02f061c5",
+      "entity": "enterprise-team-visibility",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "options",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   * **Open** - Workspace members can discover the team and join it.\n   * **Hidden** - The team does not appear in discovery. An admin adds members directly.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/teams.mdx",
+        "content_sha256": "d8afd8a978e8736bd118124fc983f418b82284355ea518f63745da1cc3416dac",
+        "heading": "Creating teams and choosing visibility",
+        "heading_anchor": "creating-teams-and-choosing-visibility",
+        "line_end": 30,
+        "line_start": 29,
+        "path": "src/content/docs/enterprise/team-management/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "open",
+          "hidden"
+        ],
+        "raw": [
+          "open",
+          "hidden"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2c549e5694372c4eed072862057254c91a2bf4e5ab28cb72177e590956c53708",
+      "claim_id": "sha256:57f9539e680186955c0f129305a296e05a103aaa61bc68055e3f2532e2cc86db",
+      "entity": "enterprise-team",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-team-owner",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Workspace admins can administer every team, including teams they do not personally belong to. Newly created Enterprise teams do not require a team owner. Ownership belongs to the workspace.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/teams.mdx",
+        "content_sha256": "d8afd8a978e8736bd118124fc983f418b82284355ea518f63745da1cc3416dac",
+        "heading": "Creating teams and choosing visibility",
+        "heading_anchor": "creating-teams-and-choosing-visibility",
+        "line_end": 37,
+        "line_start": 37,
+        "path": "src/content/docs/enterprise/team-management/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a229d9caae5ae8e787012fb6c317b0337c15a5a544bed237f4df9dcd8e8e50c7",
+      "claim_id": "sha256:f774c6ac160f3d4f0e170f3820580ee6477cb797be4b8672a3232017e2c9c176",
+      "entity": "workspace-membership",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "joins-all-teams",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "To accept an invitation, follow [Joining through an invitation](/enterprise/team-management/workspaces/#joining-through-an-invitation). Workspace membership alone does not join every team. If you belong to the workspace but no team, follow [Joining an open team after signing in](/enterprise/team-management/workspaces/#joining-an-open-team-after-signing-in).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/teams.mdx",
+        "content_sha256": "d8afd8a978e8736bd118124fc983f418b82284355ea518f63745da1cc3416dac",
+        "heading": "Inviting and joining members",
+        "heading_anchor": "inviting-and-joining-members",
+        "line_end": 60,
+        "line_start": 60,
+        "path": "src/content/docs/enterprise/team-management/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:794ac62e886fcfc5af33f188a88add893487d1c3104a7f8cd85a2a1f61d9552f",
+      "claim_id": "sha256:fdf10c16b70066a166955950735a21d86a84eb0a33e4629b5e2c509e6ac0928d",
+      "entity": "team-membership",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "determines-factory-config-access-alone",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "To change who can run or configure a factory, follow [Managing factory permissions](/factories/permissions/). Team membership alone does not determine factory configuration access.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/teams.mdx",
+        "content_sha256": "d8afd8a978e8736bd118124fc983f418b82284355ea518f63745da1cc3416dac",
+        "heading": "Managing team access",
+        "heading_anchor": "managing-team-access",
+        "line_end": 71,
+        "line_start": 71,
+        "path": "src/content/docs/enterprise/team-management/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:27d92bd0a72010ef6004e1264da22b54553d31046d7713c3a12948ac8921efd2",
+      "claim_id": "sha256:e20c8b947519c8dd2f89e76b57419e750d1a711652f98e61144afa926d5a1e1d",
+      "entity": "team-member-removal",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "removes-workspace-membership",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You must be a team or workspace admin to remove a team member. Removing someone from one team keeps their workspace membership and their other team memberships. To remove access across the workspace instead, follow [Removing a workspace member](/enterprise/team-management/workspaces/#removing-a-workspace-member).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/teams.mdx",
+        "content_sha256": "d8afd8a978e8736bd118124fc983f418b82284355ea518f63745da1cc3416dac",
+        "heading": "Removing members from a team",
+        "heading_anchor": "removing-members-from-a-team",
+        "line_end": 82,
+        "line_start": 82,
+        "path": "src/content/docs/enterprise/team-management/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e05ecf367ba41e9e47d689538da968d048f9e117bbefec21f798c465fbe083e9",
+      "claim_id": "sha256:b56b2fec24b08a1d04abbc319a7b49d2e6da858db6ab199d5a7d0d88a4ac8269",
+      "entity": "purchased-team-usage",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "follows-departing-member",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Purchased team usage remains tied to its team when membership changes. Enterprise pools and allocation changes follow the [billing agreement](/enterprise/support-and-resources/billing/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/teams.mdx",
+        "content_sha256": "d8afd8a978e8736bd118124fc983f418b82284355ea518f63745da1cc3416dac",
+        "heading": "Removing members from a team",
+        "heading_anchor": "removing-members-from-a-team",
+        "line_end": 84,
+        "line_start": 84,
+        "path": "src/content/docs/enterprise/team-management/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3b40c7a5304948e52df77af2d33501614c95785103ee8096601ddfcfc5ffbaa6",
+      "claim_id": "sha256:85bc63cf7e924a0b4a9bf3d5000873d293e52071cb742221e47ea6f9a5876d39",
+      "entity": "workspace-ownership-transfer",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "required-role",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Only the workspace owner can transfer ownership. The previous owner becomes an Admin, and existing team roles do not change. Follow [Transferring workspace ownership](/enterprise/team-management/workspaces/#transferring-workspace-ownership), rather than the self-serve team-ownership procedure.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/teams.mdx",
+        "content_sha256": "d8afd8a978e8736bd118124fc983f418b82284355ea518f63745da1cc3416dac",
+        "heading": "Transferring workspace ownership",
+        "heading_anchor": "transferring-workspace-ownership",
+        "line_end": 98,
+        "line_start": 98,
+        "path": "src/content/docs/enterprise/team-management/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "workspace-owner"
+        ],
+        "raw": [
+          "workspace-owner"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "d8afd8a978e8736bd118124fc983f418b82284355ea518f63745da1cc3416dac",
   "path": "src/content/docs/enterprise/team-management/teams.mdx",
   "schema_version": 1
 }

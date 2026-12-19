@@ -1,0 +1,221 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:7ed4b01c40b9a190545ab0aecd0914ad580c4d43aceda5b79b5e7d3282ef68ee",
+      "claim_id": "sha256:12d5c239aa9121e09d65b0cdb3684d8d18845ea1d8f49b57dc0dc320c68d516e",
+      "entity": "blueprint-gate-without-when",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "opens",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Choose a stable gate name, such as `plan-review`, so the transitions can refer to its answer. `prompt` states what to ask; `outputs` describes the answers needed to continue. Without `when`, the gate opens after the stage's work is done.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints/gates.mdx",
+        "content_sha256": "11856a38380e39d26e3f9c67b6394eb43a039c5727abe15b5be9a39a7e581278",
+        "heading": "Require plan approval",
+        "heading_anchor": "require-plan-approval",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/factories/blueprints/gates.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/gates/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "after-stage-work"
+        ],
+        "raw": [
+          "after-stage-work"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:08c49a0707136698eb280b4ed16c80692b6fac1f976d8692da1f763068fc65bd",
+      "claim_id": "sha256:db426257e1c1601e83607ec12793fdd012f00caa9639102974bd0b99febca22a",
+      "entity": "unanswered-blueprint-gate",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "keeps-stage-open",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The stage stays open while the question is unanswered. \u201cChanges requested\u201d satisfies the gate but selects the revision transition. An unrelated reply or a question back does not approve the plan. A revised plan is a new review matter and needs its own answer.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints/gates.mdx",
+        "content_sha256": "11856a38380e39d26e3f9c67b6394eb43a039c5727abe15b5be9a39a7e581278",
+        "heading": "Require plan approval",
+        "heading_anchor": "require-plan-approval",
+        "line_end": 34,
+        "line_start": 34,
+        "path": "src/content/docs/factories/blueprints/gates.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/gates/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2cbb30bfbc37a8f74806967b211e99dedc40fab3f78c9a75053625460a1faf2c",
+      "claim_id": "sha256:c4e502d0583c1ff6de7630a1efb9126c446537cede09ca44d34680a64ec31f09",
+      "entity": "gate-changes-requested",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "approves-implementation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The stage stays open while the question is unanswered. \u201cChanges requested\u201d satisfies the gate but selects the revision transition. An unrelated reply or a question back does not approve the plan. A revised plan is a new review matter and needs its own answer.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints/gates.mdx",
+        "content_sha256": "11856a38380e39d26e3f9c67b6394eb43a039c5727abe15b5be9a39a7e581278",
+        "heading": "Require plan approval",
+        "heading_anchor": "require-plan-approval",
+        "line_end": 34,
+        "line_start": 34,
+        "path": "src/content/docs/factories/blueprints/gates.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/gates/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:694e05c32aa7ca0379709148be29387df9bc992902f60f58c257d304b6a3aaf8",
+      "claim_id": "sha256:c0c44b3105ae2e97697d942104ab33dd91ba861adc4fa62fa314c9cc1417fc12",
+      "entity": "conditional-blueprint-gate",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "checked-during-and-before-finishing",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Write `when` as a plain-language condition the worker can assess from the task and its results, not a code expression. The worker checks it during the work and again before finishing the stage. Other conditions can ask for clarification or a choice, not only approval:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints/gates.mdx",
+        "content_sha256": "11856a38380e39d26e3f9c67b6394eb43a039c5727abe15b5be9a39a7e581278",
+        "heading": "Ask when a condition arises",
+        "heading_anchor": "ask-when-a-condition-arises",
+        "line_end": 47,
+        "line_start": 47,
+        "path": "src/content/docs/factories/blueprints/gates.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/gates/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c462271752261e58e58fe5fa67e6a53b3a97dbb0a08301cf38ef9b0c12b7785d",
+      "claim_id": "sha256:14222014f7d1b4325a91390081e01bb681812bdcc5fc8172771d0371e13b70fe",
+      "entity": "multiple-open-blueprint-gates",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "all-must-be-answered",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Include the material and context a person needs to answer in the gate's `prompt`. If several gates open together, the worker asks them together; every open question must be answered before the stage finishes.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints/gates.mdx",
+        "content_sha256": "11856a38380e39d26e3f9c67b6394eb43a039c5727abe15b5be9a39a7e581278",
+        "heading": "Ask when a condition arises",
+        "heading_anchor": "ask-when-a-condition-arises",
+        "line_end": 55,
+        "line_start": 55,
+        "path": "src/content/docs/factories/blueprints/gates.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/gates/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "11856a38380e39d26e3f9c67b6394eb43a039c5727abe15b5be9a39a7e581278",
+  "path": "src/content/docs/factories/blueprints/gates.mdx",
+  "schema_version": 1
+}

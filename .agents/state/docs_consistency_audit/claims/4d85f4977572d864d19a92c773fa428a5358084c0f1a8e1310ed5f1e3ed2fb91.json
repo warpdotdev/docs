@@ -1,6 +1,607 @@
 {
-  "claims": [],
-  "page_sha256": "5eabeab5f48b5c83245c6f16c98edbae60ffed06527243e4b49dc86524b22627",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:165ebeb44adfdda01c606930b69a27cf46804520eebf5f19da97795b250bf9d4",
+      "claim_id": "sha256:e8bb5bc5474b15dcc62f6a4024297c19278cfb126b827d9d54c9e82e8c301f27",
+      "entity": "warp-github-app",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "shared-platform-and-factory-installation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "One GitHub App installation serves both the platform integration and factories.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/github.mdx",
+        "content_sha256": "7b750893586da3dab560dd23a610c30c419f981779e51ca97cf87bbb6c18ae1f",
+        "heading": "Connect GitHub to a factory",
+        "heading_anchor": "connect-github-to-a-factory",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/integrations/github.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/github/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e5c531f4c761578335ac57ba9652298a968412cf357142b6a0f888bb66147c4e",
+      "claim_id": "sha256:bad867397acc608619b3c25be40927224e1b0ca9ff1da94a18da62cddb886786",
+      "entity": "github-unmerged-pr-close",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "completes-linked-work",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Pull request closed or merged** - Completes linked work when a pull request with your factory's label merges (which can move linked tracker issues to their completed state). An unmerged close is a no-op.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/github.mdx",
+        "content_sha256": "7b750893586da3dab560dd23a610c30c419f981779e51ca97cf87bbb6c18ae1f",
+        "heading": "Connect GitHub to a factory",
+        "heading_anchor": "connect-github-to-a-factory",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/factories/integrations/github.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/github/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:37a8d9d25407754434d46503206c89a6579a1b8ba129aa03a2aa7a95e5082e12",
+      "claim_id": "sha256:2751e37c4e56f606c72624d1c808984d4833cbf670a0ee12f42a59ea8b0a951f",
+      "entity": "github-mcp",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "replaces-ordinary-git-operations",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "GitHub MCP gives factory agents managed tools for GitHub API operations, such as reading issues, opening pull requests, and posting reviews. Agents use these tools instead of the GitHub CLI (`gh`). Ordinary Git operations, including clone, fetch, commit, and push, still use `git`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/github.mdx",
+        "content_sha256": "7b750893586da3dab560dd23a610c30c419f981779e51ca97cf87bbb6c18ae1f",
+        "heading": "GitHub MCP",
+        "heading_anchor": "github-mcp",
+        "line_end": 36,
+        "line_start": 36,
+        "path": "src/content/docs/factories/integrations/github.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/github/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:740e6a243aaca8d9d72e6fc4872dfa3c1e361db4bdc4d0e0c36512140c6fd6e8",
+      "claim_id": "sha256:5b7ce67df5a99d0bc145488ee469c17482751f300950d83c19148c4469307e2c",
+      "entity": "github-mcp",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "enabled-by-default-for-new-factories",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "GitHub MCP is enabled by default for new factories. Factories created before the rollout keep their existing setting until you opt in. Changes apply to new Warp-hosted runs, not runs already in progress.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/github.mdx",
+        "content_sha256": "7b750893586da3dab560dd23a610c30c419f981779e51ca97cf87bbb6c18ae1f",
+        "heading": "GitHub MCP",
+        "heading_anchor": "github-mcp",
+        "line_end": 38,
+        "line_start": 38,
+        "path": "src/content/docs/factories/integrations/github.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/github/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8ce8a8fbc5c682d6248b1747ba5886c7bfc0adf5f1b763d5aba46065a9273d6a",
+      "claim_id": "sha256:b78a352014fa506c07300f9111a93c454b9567d6bc2f47b4481bbb74cd2a1fd3",
+      "entity": "github-mcp-setting",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "affects-existing-runs",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "GitHub MCP is enabled by default for new factories. Factories created before the rollout keep their existing setting until you opt in. Changes apply to new Warp-hosted runs, not runs already in progress.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/github.mdx",
+        "content_sha256": "7b750893586da3dab560dd23a610c30c419f981779e51ca97cf87bbb6c18ae1f",
+        "heading": "GitHub MCP",
+        "heading_anchor": "github-mcp",
+        "line_end": 38,
+        "line_start": 38,
+        "path": "src/content/docs/factories/integrations/github.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/github/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:eaed9b378e13eb6025122229a7ad89849bd03697dea4c39b6b99f182ff36419d",
+      "claim_id": "sha256:dc2e8fdf37facbc92a440eff51f68b17b4891f40a1c2065bb3a3566ccbe09625",
+      "entity": "github-commit-status-trigger",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "pending-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Commit status triggers don't fire for pending statuses. In a definition file, use `event: commit_status` and filter with `repos`, `states`, `contexts`, and `skip_bots`. Branch, label, and author filters aren't supported for this event. See [Matchers and defaults](/factories/automation-triggers/#matchers-and-defaults) for matching rules.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/github.mdx",
+        "content_sha256": "7b750893586da3dab560dd23a610c30c419f981779e51ca97cf87bbb6c18ae1f",
+        "heading": "Automation filters",
+        "heading_anchor": "automation-filters",
+        "line_end": 125,
+        "line_start": 125,
+        "path": "src/content/docs/factories/integrations/github.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/github/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:dc90290b70e5cb0d1b714f49ed03a5eb20e380152912b7c3800c61a676e63518",
+      "claim_id": "sha256:b55ec7ee2d940301a599d27f4293f05ccd13567967f769eb8c85e6287e6b92f0",
+      "entity": "github-unlabeled-mention",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "auto-routes",
+      "qualifiers": {
+        "actors": [
+          "linked-warp-user-with-one-accessible-factory"
+        ],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **One accessible factory** - Warp adds its label and starts work.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/github.mdx",
+        "content_sha256": "7b750893586da3dab560dd23a610c30c419f981779e51ca97cf87bbb6c18ae1f",
+        "heading": "Mention the factory",
+        "heading_anchor": "mention-the-factory",
+        "line_end": 135,
+        "line_start": 135,
+        "path": "src/content/docs/factories/integrations/github.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/github/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e72efdfee115cf1338394e56cd3da12177e0c41c90bc7cc7f1530165174694a6",
+      "claim_id": "sha256:89f71327332ab4075bacc6ae0715aae7e2946d0414474e77a09ded76d3d0959a",
+      "entity": "github-mention",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "edits-count-as-new-mention",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Only new content counts as a mention. Edits and mentions inside code blocks are ignored. Bot mentions follow the trigger's [bot policy](#events-from-bots-dont-start-work).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/github.mdx",
+        "content_sha256": "7b750893586da3dab560dd23a610c30c419f981779e51ca97cf87bbb6c18ae1f",
+        "heading": "Mention the factory",
+        "heading_anchor": "mention-the-factory",
+        "line_end": 139,
+        "line_start": 139,
+        "path": "src/content/docs/factories/integrations/github.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/github/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e72efdfee115cf1338394e56cd3da12177e0c41c90bc7cc7f1530165174694a6",
+      "claim_id": "sha256:c1c4dd488275fcf16f40c315b6539855e3970df8f0d78c802e094ef53723d421",
+      "entity": "github-mention",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "code-block-mentions-trigger",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Only new content counts as a mention. Edits and mentions inside code blocks are ignored. Bot mentions follow the trigger's [bot policy](#events-from-bots-dont-start-work).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/github.mdx",
+        "content_sha256": "7b750893586da3dab560dd23a610c30c419f981779e51ca97cf87bbb6c18ae1f",
+        "heading": "Mention the factory",
+        "heading_anchor": "mention-the-factory",
+        "line_end": 139,
+        "line_start": 139,
+        "path": "src/content/docs/factories/integrations/github.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/github/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d909432ff7f8174448995908ab82277a8ddbbb89695b5275c97b6be017d9dc43",
+      "claim_id": "sha256:458060e8901850c0ccb577071c5a4175572d6f45c0e2ba99e28e5a00c7f9d463",
+      "entity": "factory-alias",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "mutable-after-creation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Issues and pull requests the factory opens or adopts carry its\n`factory:<alias>` label. Warp removes it when you disconnect the repository\nor delete the factory. The alias itself\n[cannot change after creation](/factories/factory-as-code/#alias). If you",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/github.mdx",
+        "content_sha256": "7b750893586da3dab560dd23a610c30c419f981779e51ca97cf87bbb6c18ae1f",
+        "heading": "How the factory responds on GitHub",
+        "heading_anchor": "how-the-factory-responds-on-github",
+        "line_end": 150,
+        "line_start": 147,
+        "path": "src/content/docs/factories/integrations/github.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/github/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d2232ec914fc5c8bd51d9e0703c6b4c89401ffa7ab52cdcc939dfc811f5f8dba",
+      "claim_id": "sha256:8a77d9443ae65e0d3c06bd9e728fae50b0cb0784f61ca48d24d870caf6425107",
+      "entity": "automation-filters",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "limit-worker-resource-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "github"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Runs authenticate with the GitHub App installation. Its repositories and permissions control access; [automation filters](/factories/automations/) only control when work starts.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/github.mdx",
+        "content_sha256": "7b750893586da3dab560dd23a610c30c419f981779e51ca97cf87bbb6c18ae1f",
+        "heading": "Permissions",
+        "heading_anchor": "permissions",
+        "line_end": 159,
+        "line_start": 159,
+        "path": "src/content/docs/factories/integrations/github.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/github/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:14ff15f64f46dee209e7cda5956dfc76203a6dcac83f4e8186070acb01ac8473",
+      "claim_id": "sha256:7de4b268a7df4d958f18299b67a269f2e5c940660e9070a532da5279b669b10a",
+      "entity": "factory-config-check",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-target-branch",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "By default, checks run only for pull requests targeting the factory's production branch, regardless of that branch's name. To check pull requests targeting other branches, set `github.factoryConfigChecks: all` in `factory.yaml` on the production branch. This doesn't change which branch deploys the factory. See [GitHub settings in the definition reference](/factories/factory-as-code/#github) for the accepted values and when checks refresh.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/github.mdx",
+        "content_sha256": "7b750893586da3dab560dd23a610c30c419f981779e51ca97cf87bbb6c18ae1f",
+        "heading": "Factory-definition pull request checks",
+        "heading_anchor": "factory-definition-pull-request-checks",
+        "line_end": 198,
+        "line_start": 198,
+        "path": "src/content/docs/factories/integrations/github.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/github/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "factory-production-branch"
+        ],
+        "raw": [
+          "factory-production-branch"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0f3093ba57488d5c1a4b17131e7cd99df926b309a035f0b0f877c38a07c7a5c7",
+      "claim_id": "sha256:2451266cff95a27ac80e633c8a13f3245b251c3c14d1006e55fcdea270939fcc",
+      "entity": "github-triggers",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "skip-bots-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "GitHub triggers skip bot events by default. This includes completed GitHub Actions workflows with a bot sender.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/github.mdx",
+        "content_sha256": "7b750893586da3dab560dd23a610c30c419f981779e51ca97cf87bbb6c18ae1f",
+        "heading": "Events from bots don't start work",
+        "heading_anchor": "events-from-bots-dont-start-work",
+        "line_end": 218,
+        "line_start": 218,
+        "path": "src/content/docs/factories/integrations/github.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/github/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "all"
+        ],
+        "raw": [
+          "all"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bce8a4a326b0cadf533e955a20777abdfbf61ddfaa6ab7389cf1cee9af54ce47",
+      "claim_id": "sha256:778f771ab937a0b930e592c34f1dca38c0588bcfa6e2313df45079a35d0c8eda",
+      "entity": "factory-default-automation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "repository-filters-automatically-track-changes",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If you changed repositories after creating the factory, the default\nautomation's filters can still use the original repository snapshot. Edit\nthat automation so the label and repository filters match the current setup.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/github.mdx",
+        "content_sha256": "7b750893586da3dab560dd23a610c30c419f981779e51ca97cf87bbb6c18ae1f",
+        "heading": "A mention doesn't start work",
+        "heading_anchor": "a-mention-doesnt-start-work",
+        "line_end": 208,
+        "line_start": 206,
+        "path": "src/content/docs/factories/integrations/github.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/github/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "7b750893586da3dab560dd23a610c30c419f981779e51ca97cf87bbb6c18ae1f",
   "path": "src/content/docs/factories/integrations/github.mdx",
   "schema_version": 1
 }

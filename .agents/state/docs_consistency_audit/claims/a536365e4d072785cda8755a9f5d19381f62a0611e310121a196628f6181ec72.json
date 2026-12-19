@@ -1,6 +1,183 @@
 {
-  "claims": [],
-  "page_sha256": "fa2f42ca3c94f24f54cfbc0a0185dacbc08cfb603950d58c673e5f00ab789a64",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:4435efb984a1553356b12aa260113bf7856e60b279b7edf3ef68e1278baa598e",
+      "claim_id": "sha256:cfb52653edd2eecd0c92407ccfc9e3cd387344c4a26dc3ad40bd1e166d165f8c",
+      "entity": "claude-code-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-jq",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The notification plugin requires `jq`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/claude-code.mdx",
+        "content_sha256": "7dfbd515c75e3d95f05ab44a74bc9f25261a9f7e764d3d91366498f0d701e995",
+        "heading": "Manual install",
+        "heading_anchor": "manual-install",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/agents/cli-agents/claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:42dd17d1f7a8884656859640b3c3a3321d9c01d4f2c5fe8153e7ee4e0ef3e455",
+      "claim_id": "sha256:d0580aa514f4d403815bd4997f406390c8ae154ecafa0653283297c832c70fcb",
+      "entity": "claude-code-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "setup-method",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp supports agent notifications for Claude Code through a plugin.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/claude-code.mdx",
+        "content_sha256": "7dfbd515c75e3d95f05ab44a74bc9f25261a9f7e764d3d91366498f0d701e995",
+        "heading": "Setting up notifications",
+        "heading_anchor": "setting-up-notifications",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/agents/cli-agents/claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp-plugin"
+        ],
+        "raw": [
+          "warp-plugin"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f6584e7be0ea810c956867672ebe67c7098b23a2099d92e749ce9252ef8a481b",
+      "claim_id": "sha256:5fbf45d90790530522c1ff7748ef31328b59062c3ebac8a4e0dd09d528355a67",
+      "entity": "claude-code-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-plugin-activation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "After installing, restart Claude Code or run `/reload-plugins` to activate the plugin.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/claude-code.mdx",
+        "content_sha256": "7dfbd515c75e3d95f05ab44a74bc9f25261a9f7e764d3d91366498f0d701e995",
+        "heading": "Manual install",
+        "heading_anchor": "manual-install",
+        "line_end": 49,
+        "line_start": 49,
+        "path": "src/content/docs/agents/cli-agents/claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:90d94fbb763649d550b2b54e43d579724fbee2a89b333ef27086a01cb09eeb17",
+      "claim_id": "sha256:e228f4e7d5ae40cafabf8276bc7a57578296d6005c4786d0123d75617887dc12",
+      "entity": "third-party-cli-agents",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "listed-in-conversation-panel",
+      "qualifiers": {
+        "actors": [
+          "claude-code"
+        ],
+        "architectures": [],
+        "environments": [
+          "local"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Claude Code sessions do **not** appear in the Conversation Panel or Agent Management Panel.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/claude-code.mdx",
+        "content_sha256": "7dfbd515c75e3d95f05ab44a74bc9f25261a9f7e764d3d91366498f0d701e995",
+        "heading": "Supported Warp features",
+        "heading_anchor": "supported-warp-features",
+        "line_end": 73,
+        "line_start": 73,
+        "path": "src/content/docs/agents/cli-agents/claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "7dfbd515c75e3d95f05ab44a74bc9f25261a9f7e764d3d91366498f0d701e995",
   "path": "src/content/docs/agents/cli-agents/claude-code.mdx",
   "schema_version": 1
 }

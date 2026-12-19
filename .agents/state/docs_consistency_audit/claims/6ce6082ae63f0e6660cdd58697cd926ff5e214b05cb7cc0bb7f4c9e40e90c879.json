@@ -1,6 +1,449 @@
 {
-  "claims": [],
-  "page_sha256": "e70359ef8aeafed7078337dafaae4342650c337848424ff44a40f393183e0d52",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:6aed26d32d7c7ef6cae05b6d322dde8cf00240002c504788bb8d95d82aa2830b",
+      "claim_id": "sha256:6137e7f5d9bdf3026c38b24a9110096241108a741f848a02397b55ee90aaab87",
+      "entity": "enterprise-analytics-api",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "accepted-api-key-types",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The [Enterprise Analytics API](/enterprise/enterprise-features/analytics-api/) accepts only personal keys.",
+      "source": {
+        "canonical_identity": "route:/agents/cli/oz-cli/api-keys",
+        "canonical_route": "/agents/cli/oz-cli/api-keys",
+        "content_sha256": "ec59a54075fcf74a1df0bd3f4b4d90e68c10b2b75c8661e84ebe159ca66832ca",
+        "heading": "Personal vs. agent keys",
+        "heading_anchor": "personal-vs-agent-keys",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/api-keys/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "personal"
+        ],
+        "raw": [
+          "personal"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0e3dbd96c4db14f3169b9e7bac1307ac71192f4c9a41018551f1f9c021d3e8ea",
+      "claim_id": "sha256:344667cf5524a3e12e5da1dd49b3ceb0a4062820e7fed2a9396320bff837ef88",
+      "entity": "agent-api-key",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "authenticates-as",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "An agent key authenticates as the selected agent, not as the person who created the key.",
+      "source": {
+        "canonical_identity": "route:/agents/cli/oz-cli/api-keys",
+        "canonical_route": "/agents/cli/oz-cli/api-keys",
+        "content_sha256": "ec59a54075fcf74a1df0bd3f4b4d90e68c10b2b75c8661e84ebe159ca66832ca",
+        "heading": "Personal vs. agent keys",
+        "heading_anchor": "personal-vs-agent-keys",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/api-keys/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "selected-agent"
+        ],
+        "raw": [
+          "selected-agent"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9ae68a7e4f5bb3c3b561fb1e0597a77b0279f6293dd60ab53f86cf8679496023",
+      "claim_id": "sha256:58c43b088c89810c963f1146c6c25f76bddd6acf1d3484ac000caae4fc22215a",
+      "entity": "self-hosted-worker-key",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "authentication-scope",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Worker authentication is team-wide, not specific to a factory or agent",
+      "source": {
+        "canonical_identity": "route:/agents/cli/oz-cli/api-keys",
+        "canonical_route": "/agents/cli/oz-cli/api-keys",
+        "content_sha256": "ec59a54075fcf74a1df0bd3f4b4d90e68c10b2b75c8661e84ebe159ca66832ca",
+        "heading": "Self-hosted worker API keys",
+        "heading_anchor": "self-hosted-worker-api-keys",
+        "line_end": 37,
+        "line_start": 37,
+        "path": "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/api-keys/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "team"
+        ],
+        "raw": [
+          "team"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9b2186190a39a9b665a243ab571f8db0d332f2dfa063b38e095c69e5c2b1992a",
+      "claim_id": "sha256:2a0ffeb45abb1299ebd2252bb4b9ca64dfccc42167cab0116c93dd4c84e6ce01",
+      "entity": "self-hosted-worker-key",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "grants-factory-submission",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Connecting a worker does not grant the caller permission to submit factory work.",
+      "source": {
+        "canonical_identity": "route:/agents/cli/oz-cli/api-keys",
+        "canonical_route": "/agents/cli/oz-cli/api-keys",
+        "content_sha256": "ec59a54075fcf74a1df0bd3f4b4d90e68c10b2b75c8661e84ebe159ca66832ca",
+        "heading": "Self-hosted worker API keys",
+        "heading_anchor": "self-hosted-worker-api-keys",
+        "line_end": 37,
+        "line_start": 37,
+        "path": "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/api-keys/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3b022e0aeac31ad6174b0bea5427ee361cefca6f0c32697a0ee99eb08c9dd211",
+      "claim_id": "sha256:51fc4159b20fe6b5ffb58f65eff68c6c77a8835f4dddb8ba034216d4981d7483",
+      "entity": "team-api-key-creation",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-manage-team-keys",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Creating team-owned agent or worker keys requires permission to manage team API keys.",
+      "source": {
+        "canonical_identity": "route:/agents/cli/oz-cli/api-keys",
+        "canonical_route": "/agents/cli/oz-cli/api-keys",
+        "content_sha256": "ec59a54075fcf74a1df0bd3f4b4d90e68c10b2b75c8661e84ebe159ca66832ca",
+        "heading": "Creating an API key",
+        "heading_anchor": "creating-an-api-key",
+        "line_end": 41,
+        "line_start": 41,
+        "path": "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/api-keys/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c55d7a2702c3d40ce1947640378a3b82ea44f146e971edbc9e2682a96a52cef9",
+      "claim_id": "sha256:03c65427b076b5cf3272cc82b43d93e4a5976b96145d3a3c617e95f952d192e7",
+      "entity": "api-key-web-creation",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "default-expiration-days",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The default is **90 days**",
+      "source": {
+        "canonical_identity": "route:/agents/cli/oz-cli/api-keys",
+        "canonical_route": "/agents/cli/oz-cli/api-keys",
+        "content_sha256": "ec59a54075fcf74a1df0bd3f4b4d90e68c10b2b75c8661e84ebe159ca66832ca",
+        "heading": "From the web app (recommended)",
+        "heading_anchor": "from-the-web-app-recommended",
+        "line_end": 61,
+        "line_start": 61,
+        "path": "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/api-keys/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": 90,
+        "raw": 90,
+        "type": "duration"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9ba81fc986b690f99313d250b1f6687a421d4c0de5d1068b3226e09636a07d05",
+      "claim_id": "sha256:e7460e9548551b8a1aab930c8d4431a9ac326558fa83d0b89b2413190eec8ae6",
+      "entity": "warp-api-key",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "prefix",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "API keys start with the prefix `wk-`.",
+      "source": {
+        "canonical_identity": "route:/agents/cli/oz-cli/api-keys",
+        "canonical_route": "/agents/cli/oz-cli/api-keys",
+        "content_sha256": "ec59a54075fcf74a1df0bd3f4b4d90e68c10b2b75c8661e84ebe159ca66832ca",
+        "heading": "Authenticating with API keys",
+        "heading_anchor": "authenticating-with-api-keys",
+        "line_end": 113,
+        "line_start": 113,
+        "path": "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/api-keys/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "wk-",
+        "raw": "wk-",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5a9d76fd1aca7894013503eb1dcb6edc0d5961050c3eaac1aa667d02d321f7b2",
+      "claim_id": "sha256:81606a56235a4ea358d9815bb9bf219a43ea4b082a310221b0361a4332f58a4e",
+      "entity": "warp-api-key",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "deletion-immediately-invalidates",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Deleted keys are immediately invalidated and cannot be recovered.",
+      "source": {
+        "canonical_identity": "route:/agents/cli/oz-cli/api-keys",
+        "canonical_route": "/agents/cli/oz-cli/api-keys",
+        "content_sha256": "ec59a54075fcf74a1df0bd3f4b4d90e68c10b2b75c8661e84ebe159ca66832ca",
+        "heading": "Deleting API keys",
+        "heading_anchor": "deleting-api-keys",
+        "line_end": 132,
+        "line_start": 132,
+        "path": "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/api-keys/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5a6af5ca896ee25bac617f76937d86f647d1f7d0389f13e1e6eee1d28c8959b5",
+      "claim_id": "sha256:839cd0c03a95b30132977720abea07db9c09117a7fa9c0fa5d6ee0377a697be9",
+      "entity": "oz-api-key-create",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "expiration-choice-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "One expiration choice is required:",
+      "source": {
+        "canonical_identity": "route:/agents/cli/oz-cli/api-keys",
+        "canonical_route": "/agents/cli/oz-cli/api-keys",
+        "content_sha256": "ec59a54075fcf74a1df0bd3f4b4d90e68c10b2b75c8661e84ebe159ca66832ca",
+        "heading": "Create a key",
+        "heading_anchor": "create-a-key",
+        "line_end": 156,
+        "line_start": 156,
+        "path": "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/api-keys/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c33cb927ed06de4bc8395ef5d4dcd1ee483055f6ab50d0fc7e5ce365255a016e",
+      "claim_id": "sha256:61b92d4acab1233b1f1bd7bd754eb910d733d5b00c9e691ebf77b8d6d91a642e",
+      "entity": "agent-identities-api",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "multi-team-requires-team-header",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Personal-key callers on multiple teams need this header; the factory filter does not select the active team.",
+      "source": {
+        "canonical_identity": "route:/agents/cli/oz-cli/api-keys",
+        "canonical_route": "/agents/cli/oz-cli/api-keys",
+        "content_sha256": "ec59a54075fcf74a1df0bd3f4b4d90e68c10b2b75c8661e84ebe159ca66832ca",
+        "heading": "An integration key for the target factory's foreman",
+        "heading_anchor": "an-integration-key-for-the-target-factorys-foreman",
+        "line_end": 169,
+        "line_start": 169,
+        "path": "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/oz-cli/api-keys/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "ec59a54075fcf74a1df0bd3f4b4d90e68c10b2b75c8661e84ebe159ca66832ca",
   "path": "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
   "schema_version": 1
 }

@@ -1,6 +1,630 @@
 {
-  "claims": [],
-  "page_sha256": "e387dd06e5aa3b5243e7a0b953d77196f3145538ceb3a99d6400aa83c0bb07f1",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:678976c07ea61ecb6efdfe191ee335c6e9c2c8ca6c614672bb37cd214d52af54",
+      "claim_id": "sha256:682198df15a8e251e6da90de7afc9eb117623f9e811ff9b3434604f3810897bd",
+      "entity": "workspace-policies",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "team-member-override-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| Workspace enforced | Team admins and members cannot override the configured value |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "c3af15fe491d3abe734bab633749d5e296f1be786e88b0a53b29e410f3cb9e13",
+        "heading": "Setting enforcement levels",
+        "heading_anchor": "setting-enforcement-levels",
+        "line_end": 50,
+        "line_start": 50,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c9584795ca738efd5bc3bf1018a48cdd86fbb1dad3e49aebcef1898112411ff1",
+      "claim_id": "sha256:4420f80c8f27c019f2304067f1e892bf487c77d6e01ab0b8387abb17c4537050",
+      "entity": "workspace-policies",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "delegation-requires-control-support",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Only controls offering **Respect Team Setting** support delegation.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "c3af15fe491d3abe734bab633749d5e296f1be786e88b0a53b29e410f3cb9e13",
+        "heading": "Setting enforcement levels",
+        "heading_anchor": "setting-enforcement-levels",
+        "line_end": 55,
+        "line_start": 55,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7e8edb4d8350c02912811c189b7b24351e470873e3f18deaeb6ea05a24e764d3",
+      "claim_id": "sha256:d67cf13dc0f221c607996ca88c910751f5b7a2678f24c28b5bfd4c7cfcda9ab4",
+      "entity": "workspace-policies",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "delegation-removes-plan-restrictions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Delegation does not remove plan restrictions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "c3af15fe491d3abe734bab633749d5e296f1be786e88b0a53b29e410f3cb9e13",
+        "heading": "Plan limitations",
+        "heading_anchor": "plan-limitations",
+        "line_end": 79,
+        "line_start": 79,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ee9234317309409810700ffece53026bb208adee3e53d671c426db8f53b8c2e9",
+      "claim_id": "sha256:be88ae75cbafbaf68e77cde29b3aeb3330c0d646fe78aa8d0ef471ff39703c1c",
+      "entity": "admin-panel-models",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "workspace-section-exists",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "There is no workspace **Models** section.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "c3af15fe491d3abe734bab633749d5e296f1be786e88b0a53b29e410f3cb9e13",
+        "heading": "Model settings",
+        "heading_anchor": "model-settings",
+        "line_end": 137,
+        "line_start": 137,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:804adf8ae2b10a4488f4d684129d40edba01e502c1ab55c214b2888d3e040d6d",
+      "claim_id": "sha256:b7a46fcad17efb69e3120583b149cc3c13191a949d1c3a2ab60a34cda1b06302",
+      "entity": "autonomy-denylist",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "effect",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Autonomy denylist matches require explicit approval.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "c3af15fe491d3abe734bab633749d5e296f1be786e88b0a53b29e410f3cb9e13",
+        "heading": "Directory and command control",
+        "heading_anchor": "directory-and-command-control",
+        "line_end": 102,
+        "line_start": 102,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "requires-explicit-approval"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5717b8beaec25c8c6601a1def463dfbd761be5446af56af2d3623cfc63221406",
+      "claim_id": "sha256:d2ff62e33c589934ec6e32e07529c879c2c193c4088e9c09eafd2e9adf9c1eae",
+      "entity": "sandboxed-agent-denylist",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "effect",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The separate \"Sandboxed Agents\" denylist blocks matching commands.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "c3af15fe491d3abe734bab633749d5e296f1be786e88b0a53b29e410f3cb9e13",
+        "heading": "Directory and command control",
+        "heading_anchor": "directory-and-command-control",
+        "line_end": 102,
+        "line_start": 102,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "blocks-execution"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f3e9bf8626bd5107f163c76d1b50e65f8722d96f4aed498d722b62eedc792b1b",
+      "claim_id": "sha256:80432daf4760b29ee034ac7b42163c002f26e76a4b879074d966e82094b07b54",
+      "entity": "autonomy-settings",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "apply-to-sandboxed-agents",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Autonomy settings do not apply to sandboxed agents.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "c3af15fe491d3abe734bab633749d5e296f1be786e88b0a53b29e410f3cb9e13",
+        "heading": "Directory and command control",
+        "heading_anchor": "directory-and-command-control",
+        "line_end": 102,
+        "line_start": 102,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f452b00ed8f7dceee463e6e93d99787eb249cd34c33dd8ba3859e767f60c7470",
+      "claim_id": "sha256:eeb84e5113647ab23649d6fcc54ab108d708adaf582f2db0a16e33eea41fbdba",
+      "entity": "cloud-conversation-storage-control",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "disabling-stops-cloud-run-storage",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "This control applies to personal Terminal conversations. Disabling it does not disable factory or other cloud agent run storage.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "c3af15fe491d3abe734bab633749d5e296f1be786e88b0a53b29e410f3cb9e13",
+        "heading": "Cloud conversation storage",
+        "heading_anchor": "cloud-conversation-storage",
+        "line_end": 121,
+        "line_start": 121,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f83b2a6ad6b1ea054740ddfa654190e008a31b4b72ac76bfb5fb6543798d7a70",
+      "claim_id": "sha256:122f4b03313e6f39c33a766092ac3d12efe2f508baf67e3a30b1965b01802850",
+      "entity": "enterprise-secret-redaction",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "sets-storage-policy",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Redaction does not set retention or storage policy.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "c3af15fe491d3abe734bab633749d5e296f1be786e88b0a53b29e410f3cb9e13",
+        "heading": "Enterprise secret redaction",
+        "heading_anchor": "enterprise-secret-redaction",
+        "line_end": 125,
+        "line_start": 125,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ec3365b58d2995aad4a6d4eba5e4e25b6c40df9aba5b6274bda01f92ce707f11",
+      "claim_id": "sha256:d605f630176d29d00b2829108455d14397b863e8e4afa5ba8deb447531981121",
+      "entity": "provider-retention-required-models",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "enterprise-enabled-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "They are exceptions to [Zero Data Retention (ZDR)](/support-and-community/privacy-and-security/privacy/#zero-data-retention-zdr) and are disabled by default for Enterprise teams.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "c3af15fe491d3abe734bab633749d5e296f1be786e88b0a53b29e410f3cb9e13",
+        "heading": "Models with provider-specific data retention requirements",
+        "heading_anchor": "models-with-provider-specific-data-retention-requirements",
+        "line_end": 145,
+        "line_start": 145,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:920b6df91aab60d41c6ad0d6d457dc123ed49138a913fdb1ce255b97b330be94",
+      "claim_id": "sha256:3dc919bd93c28ece4a5a4d8d4d94df35ae46254e4f4149505d8c9def8bcbdee8",
+      "entity": "provider-retention-required-models",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "enable-requires-workspace-admin",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A workspace admin must enable them before use.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "c3af15fe491d3abe734bab633749d5e296f1be786e88b0a53b29e410f3cb9e13",
+        "heading": "Models with provider-specific data retention requirements",
+        "heading_anchor": "models-with-provider-specific-data-retention-requirements",
+        "line_end": 145,
+        "line_start": 145,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5c935a75f8b5ad0d68acf07b2a301411b684f6aa0e37fe8bbd4deef698216007",
+      "claim_id": "sha256:4a77e885e99ea9a33651f8daaf641dfe428ae166c329bd2177d0c2d3d6c45d9e",
+      "entity": "us-direct-api-inference-control",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "guarantees-all-data-residency",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The inference control is not an all-data residency guarantee.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "c3af15fe491d3abe734bab633749d5e296f1be786e88b0a53b29e410f3cb9e13",
+        "heading": "Plan limitations",
+        "heading_anchor": "plan-limitations",
+        "line_end": 81,
+        "line_start": 81,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:884b71de0345abc93397c74988cb895c2f14151c3915a6b18cfd57c89dcfde86",
+      "claim_id": "sha256:86ae846f4bbc3a3e6ff9679117430fbeb85c4f3c1e20113c0745a4455a4c98cd",
+      "entity": "warp-drive-sharing",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "team-controls-editable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Workspace sharing values apply across every team. Team Sharing controls are read-only.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "c3af15fe491d3abe734bab633749d5e296f1be786e88b0a53b29e410f3cb9e13",
+        "heading": "Sharing settings",
+        "heading_anchor": "sharing-settings",
+        "line_end": 159,
+        "line_start": 159,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a4695bb109ba9956f34890938f4bb3aa7b877d436b358b5f579d74e4232401e7",
+      "claim_id": "sha256:1d130e732f9b13e18e50b4cb429704a2c05a87aa005d0ad5352a8c8d0d3950fd",
+      "entity": "warp-drive-sharing",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "supports-team-delegation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Set \"Direct Link Sharing\" or \"Anyone with Link Sharing\" to **Enabled** or **Disabled** (neither offers **Respect Team Setting**).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "c3af15fe491d3abe734bab633749d5e296f1be786e88b0a53b29e410f3cb9e13",
+        "heading": "Sharing settings",
+        "heading_anchor": "sharing-settings",
+        "line_end": 162,
+        "line_start": 162,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:aa677cdfa58374fafdf32073d19f9133dd17e172e9df24767d158e176dc599de",
+      "claim_id": "sha256:5cc19a2ce0026d377819aa2cb003b18ccba2b37ce25694b62a33cf60bfdd201e",
+      "entity": "preview-url-disable",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "deletes-active-previews",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Disabling preview URLs permanently deletes active preview URLs in that scope, and a workspace-level disable locks the control off for every team.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "c3af15fe491d3abe734bab633749d5e296f1be786e88b0a53b29e410f3cb9e13",
+        "heading": "Platform settings",
+        "heading_anchor": "platform-settings",
+        "line_end": 171,
+        "line_start": 171,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "c3af15fe491d3abe734bab633749d5e296f1be786e88b0a53b29e410f3cb9e13",
   "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
   "schema_version": 1
 }

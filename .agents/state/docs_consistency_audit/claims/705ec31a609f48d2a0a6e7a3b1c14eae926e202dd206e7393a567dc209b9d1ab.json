@@ -1,6 +1,390 @@
 {
-  "claims": [],
-  "page_sha256": "f84803f4d951a94e84fe05cac3fa91e9f1cb7585ad2a17f20bc2fc8d13a56b3a",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:70c763f15b915f645e22720188f00f1430b24c9397ccece480a87330137d290d",
+      "claim_id": "sha256:beabe5ffdfb386a4655d9eee994ebf3430cda3ddd1f57586fd90c22795b0ba25",
+      "entity": "stage-benchmark",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "continues-rest-of-workflow",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Stage** - For a factory with a [blueprint](/factories/blueprints/), enter the selected stage directly and stop when it completes, rather than continuing through the rest of the workflow.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/benchmarks.mdx",
+        "content_sha256": "3fe198e38a75a14bb4200594c9a497e2ca1b5a3ff69a48da673fe8fe4a745e6f",
+        "heading": "How benchmarks work",
+        "heading_anchor": "how-benchmarks-work",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/factories/benchmarks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/benchmarks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5c0e0207b93e8e3925607f5720a6036830e9fa432328fa34b0aacece5797f766",
+      "claim_id": "sha256:373adabf3a6cae57b2dc5510bb975cdf33f59fa991ca55caf623b58cda68f178",
+      "entity": "task-benchmark",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "includes-descendants",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "judge-runs",
+          "self-improvement-runs"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Task** - Run each task through the factory's normal entry worker and evaluate the complete logical task tree, including executed descendants (excluding judge and self-improvement runs). In `suite.yaml`, set `scope_mode: task`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/benchmarks.mdx",
+        "content_sha256": "3fe198e38a75a14bb4200594c9a497e2ca1b5a3ff69a48da673fe8fe4a745e6f",
+        "heading": "How benchmarks work",
+        "heading_anchor": "how-benchmarks-work",
+        "line_end": 24,
+        "line_start": 24,
+        "path": "src/content/docs/factories/benchmarks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/benchmarks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a8aed72dc4aeb916a029cd7bc5c8a7f0a3ad7a1454634c7d4de8b5bb09e72790",
+      "claim_id": "sha256:e85cd9da949b8716f994d1ec243594f98b223061a31a6337d3617b09548bbf9d",
+      "entity": "blocked-benchmark-trial",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-be-scored",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When you launch a suite, choose the configurations, [Scorers](/factories/measure-and-improve/scorers/), and repetitions to compare. Warp runs the trials, then scores trials that reach a terminal state. A blocked trial remains **Blocked**, but Warp can score the evidence it produced; each Scorer decides whether that evidence satisfies its criteria. The run keeps those inputs, so later changes to the suite do not change its past results.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/benchmarks.mdx",
+        "content_sha256": "3fe198e38a75a14bb4200594c9a497e2ca1b5a3ff69a48da673fe8fe4a745e6f",
+        "heading": "How benchmarks work",
+        "heading_anchor": "how-benchmarks-work",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/factories/benchmarks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/benchmarks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cb4e0bca6d6f60d989604c121cdb84467b2e2d98d9eaecea07ffda88af1c473f",
+      "claim_id": "sha256:3973542233c4133bb05c8331119cb38f6ca016c5aaf6b4dde60ea362dfc925c3",
+      "entity": "branch-benchmark-setup",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "combines-manual-execution-overrides",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   - Enter a definition branch to use that branch's full definition, including its harness, model, runner, and workers. Manual execution overrides do not combine with a branch selection.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/benchmarks.mdx",
+        "content_sha256": "3fe198e38a75a14bb4200594c9a497e2ca1b5a3ff69a48da673fe8fe4a745e6f",
+        "heading": "Create and run a benchmark",
+        "heading_anchor": "create-and-run-a-benchmark",
+        "line_end": 79,
+        "line_start": 79,
+        "path": "src/content/docs/factories/benchmarks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/benchmarks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4fe560796a016d4a0bfffb4044a5f87fbfc746dbf567827defe9852c965212e1",
+      "claim_id": "sha256:4b057c4d9c460690ce6a29eba0cf00f0273282ea2d5b1e6e7e778c8c09b4a2a9",
+      "entity": "benchmark",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "correctness-always-included",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "7. Select additional Scorers and set \"Repetitions.\" Correctness is always included. The dialog shows the number of trials created. More trials and Scorers increase the run's cost.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/benchmarks.mdx",
+        "content_sha256": "3fe198e38a75a14bb4200594c9a497e2ca1b5a3ff69a48da673fe8fe4a745e6f",
+        "heading": "Create and run a benchmark",
+        "heading_anchor": "create-and-run-a-benchmark",
+        "line_end": 81,
+        "line_start": 81,
+        "path": "src/content/docs/factories/benchmarks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/benchmarks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8e477eb22d5450fd23b85b39dc4941eb1fc40ebd20f2c4b447fbf7d333fe4507",
+      "claim_id": "sha256:1607f55543ad01fb056c84feff176edbe554a819ab114f9442d82faacce8a652",
+      "entity": "benchmark-total-cost",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "includes-scorers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The run's \"Total cost\" includes trials and Scorer usage. Reported costs combine billed Warp inference, compute, and platform usage with available estimates for externally billed inference. Use them to compare configurations, not reconcile invoices; historical estimates and missing external costs can affect the comparison. See [charges and estimates](/support-and-community/plans-and-billing/credits/#charges-and-estimates).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/benchmarks.mdx",
+        "content_sha256": "3fe198e38a75a14bb4200594c9a497e2ca1b5a3ff69a48da673fe8fe4a745e6f",
+        "heading": "Review benchmark results",
+        "heading_anchor": "review-benchmark-results",
+        "line_end": 117,
+        "line_start": 117,
+        "path": "src/content/docs/factories/benchmarks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/benchmarks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3a1d0b645fbb7574b13cfcfc08fdb2f10982ffeff07a967846d4c84e42a64432",
+      "claim_id": "sha256:fef5cbfb4d0e2429f26055227fe56423349c3f946651897ad572c46a6d4e5e78",
+      "entity": "benchmark-cost-average",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "includes-failed-correctness-trials",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "execution-failed-trials"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Configuration averages** - Average cost and duration use the final attempts of trials whose execution succeeded, including trials that failed Correctness or have no score yet.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/benchmarks.mdx",
+        "content_sha256": "3fe198e38a75a14bb4200594c9a497e2ca1b5a3ff69a48da673fe8fe4a745e6f",
+        "heading": "Review benchmark results",
+        "heading_anchor": "review-benchmark-results",
+        "line_end": 121,
+        "line_start": 121,
+        "path": "src/content/docs/factories/benchmarks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/benchmarks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2f58257adf5cf1aaaf56fca981e99f97dc70b85c9183a8e1479a421f0c483b90",
+      "claim_id": "sha256:efcfaf043152635ca5db7da55fd59771270dcdc6ae73b750d805a7fc93f579f6",
+      "entity": "benchmark-cost-totals",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "include-retries-and-failures",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Totals** - Trial and configuration cost totals include retries and failed work. A trial's total duration also includes its retry attempts. \"Run time\" is not billable active agent time.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/benchmarks.mdx",
+        "content_sha256": "3fe198e38a75a14bb4200594c9a497e2ca1b5a3ff69a48da673fe8fe4a745e6f",
+        "heading": "Review benchmark results",
+        "heading_anchor": "review-benchmark-results",
+        "line_end": 122,
+        "line_start": 122,
+        "path": "src/content/docs/factories/benchmarks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/benchmarks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:eb3437b3b28f58c2b53912d9363babadf72394ee314562888900c6ed15aecf04",
+      "claim_id": "sha256:8adf72843e89e48492947ac33f0d589c37f07bc62692b823f3ce04b6e9087bef",
+      "entity": "missing-benchmark-measurements",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "equal-zero",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Missing measurements** - Unavailable usage or scores are not zero.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/benchmarks.mdx",
+        "content_sha256": "3fe198e38a75a14bb4200594c9a497e2ca1b5a3ff69a48da673fe8fe4a745e6f",
+        "heading": "Review benchmark results",
+        "heading_anchor": "review-benchmark-results",
+        "line_end": 124,
+        "line_start": 124,
+        "path": "src/content/docs/factories/benchmarks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/benchmarks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "3fe198e38a75a14bb4200594c9a497e2ca1b5a3ff69a48da673fe8fe4a745e6f",
   "path": "src/content/docs/factories/benchmarks.mdx",
   "schema_version": 1
 }

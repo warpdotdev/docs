@@ -1,6 +1,185 @@
 {
-  "claims": [],
-  "page_sha256": "bfa3cffe677be19e85c6f1c25234b9ee079410a3363a57bcfdd530a471ec09b5",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:8a15dab86ad3a0c1957f20f59b8a2e2d18cef3e283c82cd57e585533dfc9bbba",
+      "claim_id": "sha256:d628675b259cd5dc7aa8454bd421543c1d99f073f86d84b1a141c6c9ca9788bb",
+      "entity": "tabbed-file-viewer",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "enabled-by-default",
+      "qualifiers": {
+        "actors": [
+          "new-users"
+        ],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Enabled by default for new users",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/code-editor/index.mdx",
+        "content_sha256": "781c8e2bc112d15e87a87f91fc3c3d0912000b182e20d97b66a1438eebadd7a0",
+        "heading": "Tabbed file viewer",
+        "heading_anchor": "tabbed-file-viewer",
+        "line_end": 40,
+        "line_start": 40,
+        "path": "src/content/docs/code/code-editor/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/code-editor/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2dea505f743de52ba98853b947c56fc707444e8d916660aa1b41ab40c8439cb4",
+      "claim_id": "sha256:a2967770d7e672e7c6fa9c9cc3f60aff3de543ef9198b847cd627dd3cca07f9e",
+      "entity": "code-editor",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "shared-buffers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When you open the same file in multiple tabs or panes, Warp keeps them in sync automatically.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/code-editor/index.mdx",
+        "content_sha256": "781c8e2bc112d15e87a87f91fc3c3d0912000b182e20d97b66a1438eebadd7a0",
+        "heading": "Built-in Code Editor",
+        "heading_anchor": "built-in-code-editor",
+        "line_end": 65,
+        "line_start": 65,
+        "path": "src/content/docs/code/code-editor/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/code-editor/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:aba4efc40ea6d73351ffe9928adb0da7ff3b479338675e0a598a307993e40d86",
+      "claim_id": "sha256:08af4082ee62ed2b7d674bba8fb3fa0870cefd4a7c6424c65a24482c0fe1dd91",
+      "entity": "code-editor",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "updates-on-disk-changes",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "when a file changes on disk (for example, after switching branches), every view updates together.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/code-editor/index.mdx",
+        "content_sha256": "781c8e2bc112d15e87a87f91fc3c3d0912000b182e20d97b66a1438eebadd7a0",
+        "heading": "Built-in Code Editor",
+        "heading_anchor": "built-in-code-editor",
+        "line_end": 65,
+        "line_start": 65,
+        "path": "src/content/docs/code/code-editor/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/code-editor/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2dbb2e50f7850f0b833db566439dd847c55149ead1f56c3c092321123341a745",
+      "claim_id": "sha256:03bff96efcacd212b1bc6ecadc9722882a2ff5d9c3c0467e4f3cefb0ddc5f481",
+      "entity": "code-editor",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supports-lsp",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Get hover info, go-to-definition, find references, inline diagnostics, and format-on-save powered by language servers",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/code-editor/index.mdx",
+        "content_sha256": "781c8e2bc112d15e87a87f91fc3c3d0912000b182e20d97b66a1438eebadd7a0",
+        "heading": "Other editor features",
+        "heading_anchor": "other-editor-features",
+        "line_end": 71,
+        "line_start": 71,
+        "path": "src/content/docs/code/code-editor/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/code-editor/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "781c8e2bc112d15e87a87f91fc3c3d0912000b182e20d97b66a1438eebadd7a0",
   "path": "src/content/docs/code/code-editor/index.mdx",
   "schema_version": 1
 }

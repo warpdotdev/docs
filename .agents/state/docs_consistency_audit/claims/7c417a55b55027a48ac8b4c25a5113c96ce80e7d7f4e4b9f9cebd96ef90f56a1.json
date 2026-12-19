@@ -1,6 +1,584 @@
 {
-  "claims": [],
-  "page_sha256": "c9a0959073430ad675e6b4f1a716bf5a52fd1c580a7111c1ea67d5f0c8da15c7",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:2bebead6c446524c1ebd8ca954af5aad16ef516e83de0fca9e492354f4d8ee95",
+      "claim_id": "sha256:e5c91f1d988b2f7d75f871a64157fee85520d4a93ab1ada0a0ec66df830b390a",
+      "entity": "workspace",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "maximum-owners",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| Workspace | Owner | Workspace administration plus ownership transfer; exactly one owner |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "content_sha256": "3268ba234539c9149287c83609b63451a8b866474ac07cb6d5244e38474e2dda",
+        "heading": "Workspace roles and team roles",
+        "heading_anchor": "workspace-roles-and-team-roles",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/roles-and-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": 1,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:48e05170891e03fda2f214411a41cee8a3d8c75ad4574fb4227cb876bb330c7f",
+      "claim_id": "sha256:bcfceb7ab61226f0c312ebbb96714cb91b62f7a9a7877eb643a09222b2f9dfc2",
+      "entity": "team",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "roles",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| Team | Admin | Membership and configurable settings for their team; no automatic workspace authority |\n| Team | Member | Team resources within applicable policies and factory access |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "content_sha256": "3268ba234539c9149287c83609b63451a8b866474ac07cb6d5244e38474e2dda",
+        "heading": "Workspace roles and team roles",
+        "heading_anchor": "workspace-roles-and-team-roles",
+        "line_end": 24,
+        "line_start": 23,
+        "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/roles-and-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": [
+          "team-admin",
+          "member"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6ca65ca244eb45f05925627f34d6e3798ebc154d996659041d6d2bc5bf00ee10",
+      "claim_id": "sha256:ba6a7dcaa2ec3d0105caa480105cfc2fc3b9d1f9f1fd3d40c05a1eeda07530c1",
+      "entity": "workspace-and-team-roles",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "additive",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Workspace and team roles are additive.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "content_sha256": "3268ba234539c9149287c83609b63451a8b866474ac07cb6d5244e38474e2dda",
+        "heading": "Workspace roles and team roles",
+        "heading_anchor": "workspace-roles-and-team-roles",
+        "line_end": 26,
+        "line_start": 26,
+        "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/roles-and-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bf77b70bad5b6fc17fd29f724cb96ee9824e2aec819e98ba7d04cad1387e6010",
+      "claim_id": "sha256:128815057dc7050268904ee2c905649520b99f6aa2491601c299fb2c1612eb89",
+      "entity": "workspace-membership",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "automatically-joins-every-team",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Workspace membership also does not join every team.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "content_sha256": "3268ba234539c9149287c83609b63451a8b866474ac07cb6d5244e38474e2dda",
+        "heading": "Workspace roles and team roles",
+        "heading_anchor": "workspace-roles-and-team-roles",
+        "line_end": 26,
+        "line_start": 26,
+        "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/roles-and-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:94cca7b315bfd2e7a88e5362f260f9d36e40ff3c45506b5dcf9aab34c2efb305",
+      "claim_id": "sha256:ade21c1512e1a703a1bd0c96e980cb9c838921359649bf5553249f6ed4304dd6",
+      "entity": "workspace-admin",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "inherits-team-admin",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| Workspace | Admin | Workspace membership, billing, and supported policies; administration of every team, including teams they do not belong to |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "content_sha256": "3268ba234539c9149287c83609b63451a8b866474ac07cb6d5244e38474e2dda",
+        "heading": "Workspace roles and team roles",
+        "heading_anchor": "workspace-roles-and-team-roles",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/roles-and-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d47d2c74b7fb7540664b385de79f8945bcff5bb2e5cd62fc407a3dc8db22086d",
+      "claim_id": "sha256:0bf5b7dd9fe8d47e9a486462e5bd95189c6d3af40f6fba8f0c164ccd9ccf3b34",
+      "entity": "team-admin",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "has-workspace-wide-authority",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| Team | Admin | Membership and configurable settings for their team; no automatic workspace authority |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "content_sha256": "3268ba234539c9149287c83609b63451a8b866474ac07cb6d5244e38474e2dda",
+        "heading": "Workspace roles and team roles",
+        "heading_anchor": "workspace-roles-and-team-roles",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/roles-and-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:967e32704f1b74f42e5c63338c42936094a089ed46772cabf27ef07e3e2efe70",
+      "claim_id": "sha256:d6d535cefad8349a11c13eec595bc6935180e47c51d6f65ff3d3fcbad2c4f106",
+      "entity": "team-admin",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "can-override-workspace-enforced-value",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Team admins cannot override workspace-enforced policies.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "content_sha256": "3268ba234539c9149287c83609b63451a8b866474ac07cb6d5244e38474e2dda",
+        "heading": "Member access and policy limits",
+        "heading_anchor": "member-access-and-policy-limits",
+        "line_end": 55,
+        "line_start": 55,
+        "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/roles-and-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c42d0e925ee4c3457d405ebfa8efeae2f373144a9b7c0611116f3d85823f3932",
+      "claim_id": "sha256:fe25fc5a1c8b9f631dc831b10069ad4710a548cd4a826c4a99927e963c382427",
+      "entity": "member",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "read-only-guaranteed",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A Member role is not a promise of read-only access. A member can separately have factory Editor access.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "content_sha256": "3268ba234539c9149287c83609b63451a8b866474ac07cb6d5244e38474e2dda",
+        "heading": "Member access and policy limits",
+        "heading_anchor": "member-access-and-policy-limits",
+        "line_end": 51,
+        "line_start": 51,
+        "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/roles-and-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fd3d9a019a8e61443395eb649289f4c9203e340def8b23b4c8794a72750157af",
+      "claim_id": "sha256:f0b6498e47b130386be14a54d50595105ad48c76ecee07f33f28ab38a300367d",
+      "entity": "factory-roles",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "grant-repository-or-merge-permissions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory roles do not grant repository permissions or permission to merge pull requests.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "content_sha256": "3268ba234539c9149287c83609b63451a8b866474ac07cb6d5244e38474e2dda",
+        "heading": "Resource sharing controls",
+        "heading_anchor": "resource-sharing-controls",
+        "line_end": 61,
+        "line_start": 61,
+        "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/roles-and-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d4329b940c70bcd677d37d96dd975e71eb70c4b15038efd6537a04f7801cc56c",
+      "claim_id": "sha256:6ce140221faf77936a22686bb92727c92980599d195632e836362d76af2f789e",
+      "entity": "factory-editor",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "attach-existing-shared-integration",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "An Editor can attach an existing shared integration.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "content_sha256": "3268ba234539c9149287c83609b63451a8b866474ac07cb6d5244e38474e2dda",
+        "heading": "Factory roles and team administration",
+        "heading_anchor": "factory-roles-and-team-administration",
+        "line_end": 34,
+        "line_start": 34,
+        "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/roles-and-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8d02d83b55e89890c5d8e5b1aa9b6afb6a13f1220cd3a53d0c466ea861b571e1",
+      "claim_id": "sha256:d7556b564ac562218932f5082c5cd4a90d747a3be11a820f0ef8146bc9cbb6e5",
+      "entity": "enterprise-team-admin",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "new-workspace-connection-authority",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Establishing a new workspace-owned connection or initiating delegated setup requires a workspace owner or admin. Enterprise team-admin authority alone is not enough.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "content_sha256": "3268ba234539c9149287c83609b63451a8b866474ac07cb6d5244e38474e2dda",
+        "heading": "Factory roles and team administration",
+        "heading_anchor": "factory-roles-and-team-administration",
+        "line_end": 34,
+        "line_start": 34,
+        "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/roles-and-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c7caf60e1be5616324fd3e262d9d46a5260d7f62bbddbc05b5ea34397b6fe975",
+      "claim_id": "sha256:3aa52faef518b13762b6bce2f6326e2117a107c12a0bd8c4c2174f03865580c2",
+      "entity": "factory-assignments",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "reduce-inherited-admin",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Workspace owners and admins inherit Admin access to factories across the workspace. Team admins inherit Admin only for their team's factories. Factory-specific assignments cannot reduce that inherited access.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "content_sha256": "3268ba234539c9149287c83609b63451a8b866474ac07cb6d5244e38474e2dda",
+        "heading": "Factory roles and team administration",
+        "heading_anchor": "factory-roles-and-team-administration",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/roles-and-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8878438f01c7119d24467c76457958b0daede8187f2dd9c03bc62e211883f17f",
+      "claim_id": "sha256:c18d473fd97953adbcfb17f2f7259000d0f764fe1845b4b61139ed0779d5217b",
+      "entity": "team-admin",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "can-manage-own-team-admins",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Team admins can add or remove admins within their own team.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "content_sha256": "3268ba234539c9149287c83609b63451a8b866474ac07cb6d5244e38474e2dda",
+        "heading": "Changing team admins",
+        "heading_anchor": "changing-team-admins",
+        "line_end": 68,
+        "line_start": 68,
+        "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/roles-and-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:246355f3cc5dea7b53eb0b5f19b13c1f3c3006673f9379fa24baf04a09fef3fb",
+      "claim_id": "sha256:106563b5ccc01fa2d9fab4faf3dca8ad970510b4bbce82ced9f54b1be90967ad",
+      "entity": "workspace-admin",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "can-manage-any-team-admins",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Workspace admins can assign admins to any team.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "content_sha256": "3268ba234539c9149287c83609b63451a8b866474ac07cb6d5244e38474e2dda",
+        "heading": "Changing team admins",
+        "heading_anchor": "changing-team-admins",
+        "line_end": 68,
+        "line_start": 68,
+        "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/roles-and-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "3268ba234539c9149287c83609b63451a8b866474ac07cb6d5244e38474e2dda",
   "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
   "schema_version": 1
 }

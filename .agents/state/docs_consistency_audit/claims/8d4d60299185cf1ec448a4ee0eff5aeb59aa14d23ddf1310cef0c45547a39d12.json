@@ -1,0 +1,434 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:6cf88361848c41b89378829ca35289b3f0f78c8fe9d722900e25ef4fc1ef8afa",
+      "claim_id": "sha256:e02a5dbf49a6640eaf3b41a4eec24d3a844f540567a3dc719b814fb75bb9e0a7",
+      "entity": "factory-nonadmin-member",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-role",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "scale",
+          "start"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Enterprise plans include Factory user and Editor role assignment. On Start and Scale plans, non-admin members have Editor access.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/permissions.mdx",
+        "content_sha256": "2213b5fae48c8b863358324efdaf7b56b4f45c470eec448780fbba2f5a36be9f",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 10,
+        "line_start": 10,
+        "path": "src/content/docs/factories/permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "editor"
+        ],
+        "raw": [
+          "editor"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:08e0bef9ec5b7f41e7eea25466a861b4d5544324f0bbcd640f159a0dfe86498a",
+      "claim_id": "sha256:3b550f3b79b4ffa953b61c7ecb3f03b59f90b8a0480d1e99bb252825efa3cfac",
+      "entity": "factory-specific-role",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "overrides-team-role",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A team-wide factory role applies to every factory on the team. To override that role for an individual factory, assign the person a different role in that factory\u2019s access settings.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/permissions.mdx",
+        "content_sha256": "2213b5fae48c8b863358324efdaf7b56b4f45c470eec448780fbba2f5a36be9f",
+        "heading": "Team-wide roles and factory-specific access",
+        "heading_anchor": "team-wide-roles-and-factory-specific-access",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/factories/permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:15d76c82aebe6d9928214dfa8a2d0c3a6ea1792e5a35e9699acca0cce73d2cc0",
+      "claim_id": "sha256:e98ac448c44c4525b4ae3937c420bebad48f5e73e45d3345bebd3cde16160e70",
+      "entity": "factory-workspace-role-default",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "overrides-team-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Defaults apply to new and existing members without an assigned role. A workspace default takes priority over the team default. Changing a default doesn't replace a person's assigned team-wide or factory-specific role.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/permissions.mdx",
+        "content_sha256": "2213b5fae48c8b863358324efdaf7b56b4f45c470eec448780fbba2f5a36be9f",
+        "heading": "Team-wide roles and factory-specific access",
+        "heading_anchor": "team-wide-roles-and-factory-specific-access",
+        "line_end": 29,
+        "line_start": 29,
+        "path": "src/content/docs/factories/permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a4df25a2beec21ee2cb4800601e897f8e4fc88bb8fb9b6d066167ab6964862b5",
+      "claim_id": "sha256:d4a9fe6b025673d1cfaa9ad176cac29db8407c2a87681fa18787df0b55a8159d",
+      "entity": "factory-role-default-change",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "replaces-explicit-assignments",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Defaults apply to new and existing members without an assigned role. A workspace default takes priority over the team default. Changing a default doesn't replace a person's assigned team-wide or factory-specific role.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/permissions.mdx",
+        "content_sha256": "2213b5fae48c8b863358324efdaf7b56b4f45c470eec448780fbba2f5a36be9f",
+        "heading": "Team-wide roles and factory-specific access",
+        "heading_anchor": "team-wide-roles-and-factory-specific-access",
+        "line_end": 29,
+        "line_start": 29,
+        "path": "src/content/docs/factories/permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:276d0c2c4b272461e6a0487d94ca8f408878e31f7001b4503c09e0cc7ff74e04",
+      "claim_id": "sha256:cbe43b1c94c421f6da23b11198bd4cbada264b797a4943874272364fa946625a",
+      "entity": "factory-editor",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-manage-roles-or-delete-factory",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| Manage factory roles | No | No | Yes |\n| Create a factory | No | Yes | Yes |\n| Delete the factory | No | No | Yes |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/permissions.mdx",
+        "content_sha256": "2213b5fae48c8b863358324efdaf7b56b4f45c470eec448780fbba2f5a36be9f",
+        "heading": "Roles and capabilities",
+        "heading_anchor": "roles-and-capabilities",
+        "line_end": 41,
+        "line_start": 39,
+        "path": "src/content/docs/factories/permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d00742e56fa40f11d42d9d172809a6c2e3194cb3d1263f2914db1d774ce056da",
+      "claim_id": "sha256:fc494afbe74d64f00e5ccf312e41c44356b3fa44cc93d374424cba07c07113e8",
+      "entity": "factory-specific-editor",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-create-factories",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Permission to create factories depends on your team-wide factory role. Assigning someone Editor access to an individual factory does not let them create new factories.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/permissions.mdx",
+        "content_sha256": "2213b5fae48c8b863358324efdaf7b56b4f45c470eec448780fbba2f5a36be9f",
+        "heading": "Roles and capabilities",
+        "heading_anchor": "roles-and-capabilities",
+        "line_end": 43,
+        "line_start": 43,
+        "path": "src/content/docs/factories/permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5cb4bbf241998f38dfc67308c88ceb8cd7a289f7f1ef454beee5ae4e44f505f6",
+      "claim_id": "sha256:cc473e5090814d9d048009a4ed51bf74f3b621910c6827cebb8265351e79a710",
+      "entity": "factory-role-settings",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-reduce-inherited-admin-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Team and workspace admins and owners inherit Admin access within their team or workspace. You can\u2019t grant or reduce that access through a factory\u2019s role settings. See [team roles and factory access](/factories/teams-and-admin-controls/#team-roles-and-factory-access).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/permissions.mdx",
+        "content_sha256": "2213b5fae48c8b863358324efdaf7b56b4f45c470eec448780fbba2f5a36be9f",
+        "heading": "Roles and capabilities",
+        "heading_anchor": "roles-and-capabilities",
+        "line_end": 45,
+        "line_start": 45,
+        "path": "src/content/docs/factories/permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6ccc1a55cdfe50aa3cbc8eac60faef7ad2c4eb58719d0956ef558c11c03724b9",
+      "claim_id": "sha256:660a91c47c4e99498030c412b79f5c8dd31b8d43c54e227f6a6e98dc790e1a38",
+      "entity": "factory-editor",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-attach-existing-team-resources",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Editors can attach existing team secrets, MCP servers, and integrations to a factory. Connecting new team-wide integrations and managing shared runners require separate team or workspace permissions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/permissions.mdx",
+        "content_sha256": "2213b5fae48c8b863358324efdaf7b56b4f45c470eec448780fbba2f5a36be9f",
+        "heading": "Roles and capabilities",
+        "heading_anchor": "roles-and-capabilities",
+        "line_end": 47,
+        "line_start": 47,
+        "path": "src/content/docs/factories/permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b2cf60f33c3f942034ee274d4cd242ddd5abdbe3dfca4068c7869c37f909c01f",
+      "claim_id": "sha256:fdf674bfd30d8d8598a44d00e659de42a3330682356f1c9576369dd8f927ee9f",
+      "entity": "factory-role",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "grants-external-repository-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory roles don\u2019t grant access to repositories or external services. A run\u2019s access to those resources depends on its configured [repository identity](/factories/factory-as-code/#credentialstrategy), [secrets](/factories/secrets/), and [MCP servers](/factories/factory-as-code/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/permissions.mdx",
+        "content_sha256": "2213b5fae48c8b863358324efdaf7b56b4f45c470eec448780fbba2f5a36be9f",
+        "heading": "Factory permissions and external access",
+        "heading_anchor": "factory-permissions-and-external-access",
+        "line_end": 88,
+        "line_start": 88,
+        "path": "src/content/docs/factories/permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e985892785428c6baf75cfa87b9dd52e9c5ff53bd5c7fece2b2e7738a059e812",
+      "claim_id": "sha256:07378dd0a56da6ca80b9f062f5f7e12a5868e3aebfadedc6f1d347b56d813869",
+      "entity": "factory-role",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "determines-pr-or-spec-approval",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory roles don't determine who can approve specifications or merge pull requests. Configure [human decisions in Factory Blueprints](/factories/blueprints/#gates-ask-for-answers-not-automatic-approval). Repository permissions and branch protection govern pull request approval and merging.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/permissions.mdx",
+        "content_sha256": "2213b5fae48c8b863358324efdaf7b56b4f45c470eec448780fbba2f5a36be9f",
+        "heading": "Factory permissions and external access",
+        "heading_anchor": "factory-permissions-and-external-access",
+        "line_end": 90,
+        "line_start": 90,
+        "path": "src/content/docs/factories/permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "2213b5fae48c8b863358324efdaf7b56b4f45c470eec448780fbba2f5a36be9f",
+  "path": "src/content/docs/factories/permissions.mdx",
+  "schema_version": 1
+}

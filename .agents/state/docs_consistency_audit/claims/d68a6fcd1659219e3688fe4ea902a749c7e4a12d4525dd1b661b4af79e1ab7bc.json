@@ -1,6 +1,239 @@
 {
-  "claims": [],
-  "page_sha256": "abf949d49d288ed3635a0b9e43cf4dd47f8f4ad19f8469515f68fad21bbeaf9c",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:8d017359361f5827d1964df56cc0f516d392de98303ddd114fc4e4011f065ad8",
+      "claim_id": "sha256:80018db7257955ca8d856138e2ee65ca4a9cde45d25cd50a8f0433843c0dae68",
+      "entity": "slash-commands",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "available-modes",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Slash Commands are quick actions and saved prompts you can invoke by typing `/` in terminal mode or Agent Mode.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/slash-commands.mdx",
+        "content_sha256": "471e9571ad4fe725586a331c2cc06d9d8d9555693e6dee131b137eef0d741d97",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 8,
+        "line_start": 8,
+        "path": "src/content/docs/agents/capabilities/slash-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/slash-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "terminal",
+          "agent"
+        ],
+        "raw": [
+          "terminal",
+          "agent"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:96129416f302fad8d6fb007782bf4153371a8a01ced57f09bc647833431fc375",
+      "claim_id": "sha256:6bb2d92f4e463ce8e55c85537d7733819870b52085210b596a7bd2b61a10ee92",
+      "entity": "slash-commands",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "starred-actions-metered",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Slash commands marked with a `*` use metered inference to complete the task.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/slash-commands.mdx",
+        "content_sha256": "471e9571ad4fe725586a331c2cc06d9d8d9555693e6dee131b137eef0d741d97",
+        "heading": "Static slash commands",
+        "heading_anchor": "static-slash-commands",
+        "line_end": 24,
+        "line_start": 24,
+        "path": "src/content/docs/agents/capabilities/slash-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/slash-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:dbf78bb74a5208e5308078e1bd7da18e095e221cc3d66d3239dce9e5e6530b88",
+      "claim_id": "sha256:8d1c9a0f598c545160adf9c2997bbab42052710abb37ef01218916a72762a5d0",
+      "entity": "fork-from",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "scope",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Select a query to create a fork that includes everything up to that point.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/slash-commands.mdx",
+        "content_sha256": "471e9571ad4fe725586a331c2cc06d9d8d9555693e6dee131b137eef0d741d97",
+        "heading": "Static slash commands",
+        "heading_anchor": "static-slash-commands",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/agents/capabilities/slash-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/slash-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "history-through-selected-query",
+        "raw": "history-through-selected-query",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0172910633ff3248a0cecd926663bef7c7a48a4276d28f2e70606bac698e9e0c",
+      "claim_id": "sha256:1c9ede1dfc08e3494063b069f3c4f4e00aeeffc751593ee9f6bf422725981590",
+      "entity": "handoff",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "preserves-uncommitted-changes",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Hand the current local conversation off to a cloud agent, carrying its history and a snapshot of your uncommitted changes.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/slash-commands.mdx",
+        "content_sha256": "471e9571ad4fe725586a331c2cc06d9d8d9555693e6dee131b137eef0d741d97",
+        "heading": "Static slash commands",
+        "heading_anchor": "static-slash-commands",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/agents/capabilities/slash-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/slash-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e546746ee1a79640b4c5cc255f0a17f4b74ff8f98365694300d2d8274f75a6d8",
+      "claim_id": "sha256:183cb59219bfd3dc8cffd9b08ef195d6590911b3cb3085ef0219f01c91704c5b",
+      "entity": "set-tab-color",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "accepted-colors",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Takes a required color argument: <code>red</code>, <code>green</code>, <code>yellow</code>, <code>blue</code>, <code>magenta</code>, <code>cyan</code>, or <code>none</code>",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/slash-commands.mdx",
+        "content_sha256": "471e9571ad4fe725586a331c2cc06d9d8d9555693e6dee131b137eef0d741d97",
+        "heading": "Static slash commands",
+        "heading_anchor": "static-slash-commands",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/agents/capabilities/slash-commands.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/slash-commands/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "red",
+          "green",
+          "yellow",
+          "blue",
+          "magenta",
+          "cyan",
+          "none"
+        ],
+        "raw": [
+          "red",
+          "green",
+          "yellow",
+          "blue",
+          "magenta",
+          "cyan",
+          "none"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "471e9571ad4fe725586a331c2cc06d9d8d9555693e6dee131b137eef0d741d97",
   "path": "src/content/docs/agents/capabilities/slash-commands.mdx",
   "schema_version": 1
 }

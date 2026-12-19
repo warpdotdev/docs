@@ -1,6 +1,649 @@
 {
-  "claims": [],
-  "page_sha256": "31403f99a39d3848dd4b9bdd827ec12b8c9ce6b39ed3232e667af1d011d3d46a",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:dd490e553b441d83b11cd766377f4411d9bee7e035d80db97937fa36261cccf7",
+      "claim_id": "sha256:79f540e03b1ef75430070954f6cd1fa408d1144144b4c57ef86c7abf5e70fbc3",
+      "entity": "jira-integration",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "server-and-data-center-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* A Jira Cloud site. Jira Server and Data Center are not supported.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "bf40d0f71c497a5abfd269b06f3595ccd36f329b1763905a5561059d43321730",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:47415f245cb9a674292830127c7664db78abcabd870375eb657fcbd6c78d6fcb",
+      "claim_id": "sha256:06fca47c4b83ce28c48c3ee403252077f05b8d7168e3b69a375692e3cb2940c9",
+      "entity": "jira-setup-approval-link",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "expiry",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If the Warp admin needs someone else to approve Jira access, the Warp admin chooses **Someone else** during setup and emails the request or copies the approval link to a Jira site admin. The link expires after seven days. The requesting Warp admin can resend or revoke it while the request is pending.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "bf40d0f71c497a5abfd269b06f3595ccd36f329b1763905a5561059d43321730",
+        "heading": "Connect Jira and add an automation",
+        "heading_anchor": "connect-jira-and-add-an-automation",
+        "line_end": 26,
+        "line_start": 26,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": 604800,
+        "raw": "7 days",
+        "type": "duration"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b95054bc8c4197aaaac5b6acb346ca298f0a2f0d0c737f69a6be254eb821ff17",
+      "claim_id": "sha256:5cb7beef915f7a27d2e9b5208fbf874bc743cd376bbc7c33d3bb785a6cb1e8be",
+      "entity": "factory-jira-intake",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "warp-agent-label-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The standalone Jira integration uses the `warp-agent` label to start cloud agent runs. Factories use an automation instead.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "bf40d0f71c497a5abfd269b06f3595ccd36f329b1763905a5561059d43321730",
+        "heading": "Connect Jira and add an automation",
+        "heading_anchor": "connect-jira-and-add-an-automation",
+        "line_end": 38,
+        "line_start": 38,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a8b80c2253a9d8620b9816f52898a7aba82593beb916c410f459cdee3b0cf587",
+      "claim_id": "sha256:5a3ee3ef9b611e368eb7d7f05eaef9a974b2310a3a8b4f2a04bab66c58cbaa80",
+      "entity": "jira-new-session-trigger",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "event",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`agent_session_created` routes new Jira agent sessions. To route comments that mention the installed Warp app, use `app_mentioned`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "bf40d0f71c497a5abfd269b06f3595ccd36f329b1763905a5561059d43321730",
+        "heading": "Filter which sessions start runs",
+        "heading_anchor": "filter-which-sessions-start-runs",
+        "line_end": 63,
+        "line_start": 63,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "agent_session_created"
+        ],
+        "raw": [
+          "agent_session_created"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cccee146aa71d737cf0d12f7fab613475fa009d9f7c6f903e0a951f766af6c3f",
+      "claim_id": "sha256:b616616ecd0e1db175c684d85c7fc97e74cd319340e1063d688dd0e6de5e26ec",
+      "entity": "jira-label-filter",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "case-sensitive",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **`labels`** - Match the work item's current labels by case-sensitive name.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "bf40d0f71c497a5abfd269b06f3595ccd36f329b1763905a5561059d43321730",
+        "heading": "Filter which sessions start runs",
+        "heading_anchor": "filter-which-sessions-start-runs",
+        "line_end": 68,
+        "line_start": 68,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:20b750232b444c1cd2d0e023d4d1c95fdcd21491a54de5e3be0103442dce49f1",
+      "claim_id": "sha256:81f5fcc3c961413142266419f7848e8cb7ebbe2cad1492c3c6d45964b7693394",
+      "entity": "jira-session-keywords-filter",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "restricts-matching",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **`keywords`** - On `app_mentioned`, match case-insensitive substrings in the comment text, excluding mention markup. On `agent_session_created`, this field is accepted but doesn't restrict matching.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "bf40d0f71c497a5abfd269b06f3595ccd36f329b1763905a5561059d43321730",
+        "heading": "Filter which sessions start runs",
+        "heading_anchor": "filter-which-sessions-start-runs",
+        "line_end": 69,
+        "line_start": 69,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:20b750232b444c1cd2d0e023d4d1c95fdcd21491a54de5e3be0103442dce49f1",
+      "claim_id": "sha256:e1e195c1840021a28f2af4be02504a5d5fcf947930daae2b6a999a6958e075af",
+      "entity": "jira-app-mention-keywords-filter",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "case-sensitive",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **`keywords`** - On `app_mentioned`, match case-insensitive substrings in the comment text, excluding mention markup. On `agent_session_created`, this field is accepted but doesn't restrict matching.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "bf40d0f71c497a5abfd269b06f3595ccd36f329b1763905a5561059d43321730",
+        "heading": "Filter which sessions start runs",
+        "heading_anchor": "filter-which-sessions-start-runs",
+        "line_end": 69,
+        "line_start": 69,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3d50988f9cef21e4540b754dbc79fbb9788aee5aef657dc5a811a5564b958832",
+      "claim_id": "sha256:bdc3cc55159b33c124d86cea968506a78c9db126dbf5b9f5e8cd31c1510bea47",
+      "entity": "jira-event",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "offered-to-all-workspace-automations",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A Jira event is offered to every automation in the connected workspace, so another team's automation with a broader filter can start its own run on the same work item. Filters decide what *your* automation picks up, not who else can see the event. See [Automations](/factories/automations/#filters-dont-control-access).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "bf40d0f71c497a5abfd269b06f3595ccd36f329b1763905a5561059d43321730",
+        "heading": "Filter which sessions start runs",
+        "heading_anchor": "filter-which-sessions-start-runs",
+        "line_end": 78,
+        "line_start": 78,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:257fcfaa93d6f48268bad13e2501f1445ddc2eb7002317e63a3542a519fba230",
+      "claim_id": "sha256:08c9bbfbe74d0166b70e9c05e54f293cf1dbb4fc060baaa54a66305d6124ef3f",
+      "entity": "jira-agent-session-reply",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "continues-same-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Replies in the same agent session continue the same run, even after the agent finishes a turn, so you can answer questions or add direction mid-task.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "bf40d0f71c497a5abfd269b06f3595ccd36f329b1763905a5561059d43321730",
+        "heading": "What happens during a run",
+        "heading_anchor": "what-happens-during-a-run",
+        "line_end": 87,
+        "line_start": 87,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:92e5975c03640bf7b749263563e824e742f6876cf5c0c1dddd9d77b83641b3a5",
+      "claim_id": "sha256:8f4a74555d902ac596719594a1151090d9f9a41a2f314c51d4a0cce69451ddaa",
+      "entity": "jira-agent-session-result",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-comments-on-work-item",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When the run finishes, the result appears in the agent session. The agent doesn't comment on the work item unless you ask it to. The agent can act in Jira when asked: update the work item, post or edit comments, change workflow status, add or remove labels, or reassign it. State the actions you want in the automation instructions or the assignment; Jira permissions and valid workflow transitions apply to everything the agent does. For the full list of built-in tools, including attachment downloads and uploads, see [Available Jira tools](/platform/integrations/jira/#available-jira-tools).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "bf40d0f71c497a5abfd269b06f3595ccd36f329b1763905a5561059d43321730",
+        "heading": "What happens during a run",
+        "heading_anchor": "what-happens-during-a-run",
+        "line_end": 89,
+        "line_start": 89,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:49a682bced9dd8f9a8616aae084041edb566f036f82bad276d8ae0b7d6ce40b2",
+      "claim_id": "sha256:a7cfedb4c920f343972c85c8fdcb2f6fa5eb4c01f63f58b1836ce027522660ae",
+      "entity": "factory-jira-session-requester",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "linked-account-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **A connected Jira user becomes the run's creator, not its agent** - [Connect your Jira account to Warp](/platform/integrations/jira/#connecting-your-jira-account-to-warp) so a session you start is attributed to you; an unconnected account gets a prompt to connect instead of a run starting. Either way, the run executes as the agent selected by the automation, not as that Jira user.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "bf40d0f71c497a5abfd269b06f3595ccd36f329b1763905a5561059d43321730",
+        "heading": "Permissions",
+        "heading_anchor": "permissions",
+        "line_end": 108,
+        "line_start": 108,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:92b0973a93d53cd05d916ee5fde98f4f0cb5fcda43025cbfd52e3ded119885ad",
+      "claim_id": "sha256:7080cef2237b0bb600e423adb5029fa06ace24c8f23ddcc506e07c56a4659b97",
+      "entity": "jira-authorization",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "grants-repository-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Jira access doesn't include code access** - Connecting Jira lets agents read and update Jira work items, nothing more. Repository access comes from the factory itself.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "bf40d0f71c497a5abfd269b06f3595ccd36f329b1763905a5561059d43321730",
+        "heading": "Permissions",
+        "heading_anchor": "permissions",
+        "line_end": 109,
+        "line_start": 109,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ff12768ea959b1ab75914c07ad6cabed0e8a43915cdc725d40683af6081681e3",
+      "claim_id": "sha256:0e8c8b13d0592f5c4ef3a8aa79c323d79895cc44b4d3c6dcf91a5da343a402cd",
+      "entity": "factory-automation-jira-tools",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "credential-owner",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "run-without-human-creator"
+        ],
+        "exceptions": [
+          "service-account-created-automation"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Human-created runs** - The tools use the run creator's account.\n* **Automation runs without a human creator** - For factory automations, including scheduled runs, **Run now**, and other automation-triggered runs, the tools use the automation creator's account. Helper agents use the same account, not the last editor's, trigger creator's, or agent's account.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "bf40d0f71c497a5abfd269b06f3595ccd36f329b1763905a5561059d43321730",
+        "heading": "Permissions",
+        "heading_anchor": "permissions",
+        "line_end": 114,
+        "line_start": 113,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "automation-creator"
+        ],
+        "raw": [
+          "automation-creator"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:74f4e107a68d7374012991de6f9804993e1b2537ca3e40e83e51ad3ffc0c3016",
+      "claim_id": "sha256:18b2d2a24206c9ceb85ada7278591fb106534c1bb0431cba9f73ed5488825304",
+      "entity": "disabling-jira-automation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "revokes-existing-run-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The automation creator must still have access to the team and factory and a linked Jira account for the site. Unlinking, losing access, or deleting the automation stops access on the next request. Pausing or disabling the automation doesn't revoke access for runs already started.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "bf40d0f71c497a5abfd269b06f3595ccd36f329b1763905a5561059d43321730",
+        "heading": "Permissions",
+        "heading_anchor": "permissions",
+        "line_end": 118,
+        "line_start": 118,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bb4ecdb008b435b888a50af4ed8843dc1494851bb45ccd9a41e727acaf72d571",
+      "claim_id": "sha256:4dc8566f1f18633c2a695c49a3ec77fe97983a77752208458ffd191c9ece0df5",
+      "entity": "factory-automation-jira-fallback",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "service-account-creators-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Automations created by a service account don't get this fallback. Neither do runs outside factory automations, including standalone schedules and API, CLI, or CI runs created with a service account or API key. For those runs, add the Atlassian MCP server as a [managed MCP install](/factories/mcp/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "bf40d0f71c497a5abfd269b06f3595ccd36f329b1763905a5561059d43321730",
+        "heading": "Permissions",
+        "heading_anchor": "permissions",
+        "line_end": 120,
+        "line_start": 120,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "bf40d0f71c497a5abfd269b06f3595ccd36f329b1763905a5561059d43321730",
   "path": "src/content/docs/factories/integrations/jira.mdx",
   "schema_version": 1
 }

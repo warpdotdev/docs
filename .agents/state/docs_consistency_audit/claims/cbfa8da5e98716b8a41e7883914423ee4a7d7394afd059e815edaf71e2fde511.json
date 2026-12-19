@@ -1,0 +1,399 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:0684a965de899f130676641ef4850f26491c9e8651199150905455124d0045c2",
+      "claim_id": "sha256:9f4fa57348ca3eff9408fb6350bf385e6a2b22788cea6cefa7c8191625d912ea",
+      "entity": "self-hosted-agent-data-storage",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "required-plan",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Self-hosted agent data storage is only available on Enterprise plans. [Contact sales](https://www.warp.dev/contact-sales) to learn more.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/data-storage.mdx",
+        "content_sha256": "a15c36de696247a470531ce80f53aa5f0463bd9849e289d79344a99c37655774",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 12,
+        "line_start": 12,
+        "path": "src/content/docs/factories/self-hosting/data-storage.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/data-storage/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": "ENTERPRISE",
+        "raw": "enterprise",
+        "type": "plan"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:35653d864dfbd6583eeb880e37613579c7a66476f86eeb42643de638953a66ed",
+      "claim_id": "sha256:9820c8ef4225473d5a2c61137200ca47db9bca0ba9e1109edb989802e0cbbc66",
+      "entity": "self-hosted-agent-data-storage",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-providers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "azure-requires-enablement"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "**AWS S3** and **Azure Blob Storage** are available. [Contact sales](https://www.warp.dev/contact-sales) to enable Azure Blob Storage for your team or workspace. Google Cloud Storage support is planned.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/data-storage.mdx",
+        "content_sha256": "a15c36de696247a470531ce80f53aa5f0463bd9849e289d79344a99c37655774",
+        "heading": "Supported storage providers",
+        "heading_anchor": "supported-storage-providers",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/self-hosting/data-storage.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/data-storage/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "aws-s3",
+          "azure-blob-storage"
+        ],
+        "raw": [
+          "aws-s3",
+          "azure-blob-storage"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4aceb6da1d4e68c3c1f08b5a82c71cafaefaa35aa9eb41436f7e668dd2f8ef60",
+      "claim_id": "sha256:0cd891e06127e637c97f5d6cea06fa03add656153ea8450274a1a5dbaa2673dd",
+      "entity": "unmapped-storage-category",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "uses-warp-storage",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A category you don't map keeps using Warp-hosted storage. For example, you can route artifacts to your bucket while transcripts stay with Warp.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/data-storage.mdx",
+        "content_sha256": "a15c36de696247a470531ce80f53aa5f0463bd9849e289d79344a99c37655774",
+        "heading": "What data can be self-hosted",
+        "heading_anchor": "what-data-can-be-self-hosted",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/factories/self-hosting/data-storage.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/data-storage/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0d69b6fd04fdea59e9fd6ec0ff9d4b82c17fe56ef3ade37b30b26670a8fe61a9",
+      "claim_id": "sha256:12eb7d61340d9702398d4b825226c72e417efaf40dae3a9b40cf2e60aee737c3",
+      "entity": "self-hosted-agent-data-storage",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-team-admin-to-configure",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Only team admins can connect, remap, or disconnect storage. See [Access, billing, and identity](/platform/access-and-identity/) for more on team roles.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/data-storage.mdx",
+        "content_sha256": "a15c36de696247a470531ce80f53aa5f0463bd9849e289d79344a99c37655774",
+        "heading": "What data can be self-hosted",
+        "heading_anchor": "what-data-can-be-self-hosted",
+        "line_end": 29,
+        "line_start": 29,
+        "path": "src/content/docs/factories/self-hosting/data-storage.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/data-storage/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5498d6b0de878d89d8e4fe21a12bd4ac68ec8fbed754e6f5509002b7a80948be",
+      "claim_id": "sha256:94e9ed0dceeeec547b5af51b8a010317a34cc40a7546fcc144e258e07fa520e7",
+      "entity": "storage-remapping",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "migrates-existing-data",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Data is not migrated when changing storage mappings. It stays in its original location, but will no longer be accessible through Warp APIs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/data-storage.mdx",
+        "content_sha256": "a15c36de696247a470531ce80f53aa5f0463bd9849e289d79344a99c37655774",
+        "heading": "What data can be self-hosted",
+        "heading_anchor": "what-data-can-be-self-hosted",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/factories/self-hosting/data-storage.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/data-storage/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e20a94c57ddb409e7db2e347b94b45ae868317dd1ca76b6ed7788a8894614bd8",
+      "claim_id": "sha256:fda9bf1c34c994463c64e17f1b3f2e3a5bdc3239970b6b1a88332c6b878fa879",
+      "entity": "self-hosted-agent-data-storage",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "warp-control-plane-reads-and-writes",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp's control plane accesses self-hosted storage through provider-specific\npermissions that you grant and can revoke at any time. The control plane writes\nto your storage over the course of a run, such as by updating the conversation\ntranscript after each turn. It also reads from the bucket to provide run data,\nincluding conversation history and the display of Computer Use screenshots.\nWarp periodically accesses persisted data for background maintenance such as\nto run [Scorers](/factories/measure-and-improve/scorers/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/data-storage.mdx",
+        "content_sha256": "a15c36de696247a470531ce80f53aa5f0463bd9849e289d79344a99c37655774",
+        "heading": "How data flows",
+        "heading_anchor": "how-data-flows",
+        "line_end": 45,
+        "line_start": 39,
+        "path": "src/content/docs/factories/self-hosting/data-storage.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/data-storage/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:722f4e57bf603664cf06f6344e93d664703c3478bb2a3dc4d41e7cdc0d4568a4",
+      "claim_id": "sha256:bf9169a1bcb4a471d1a0378e8dda6dbbf4599a51e16ca56e0397dccbe8f6eaa8",
+      "entity": "self-hosted-agent-data-storage",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "warp-caches-bucket-contents",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp never caches bucket contents. It uses presigned URLs wherever possible so that data flows directly from your bucket to the client, without\ntransiting Warp's backend.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/data-storage.mdx",
+        "content_sha256": "a15c36de696247a470531ce80f53aa5f0463bd9849e289d79344a99c37655774",
+        "heading": "How data flows",
+        "heading_anchor": "how-data-flows",
+        "line_end": 48,
+        "line_start": 47,
+        "path": "src/content/docs/factories/self-hosting/data-storage.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/data-storage/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1ff6f70e46ab8734a215dbbe89047beae330ff0950a6125cc02c91154303696b",
+      "claim_id": "sha256:a84c2fc25d7010f8df6383edfd4e2b093f27f6a7f5b1d717d0055d8d687d2beb",
+      "entity": "self-hosted-s3-storage",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-encryption",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Create the bucket that will hold your agent data. Warp writes objects using your bucket's own encryption settings \u2014 both SSE-S3 (the default) and SSE-KMS are supported.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/data-storage.mdx",
+        "content_sha256": "a15c36de696247a470531ce80f53aa5f0463bd9849e289d79344a99c37655774",
+        "heading": "1. Create an S3 bucket",
+        "heading_anchor": "1-create-an-s3-bucket",
+        "line_end": 54,
+        "line_start": 54,
+        "path": "src/content/docs/factories/self-hosting/data-storage.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/data-storage/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": [
+          "sse-s3",
+          "sse-kms"
+        ],
+        "raw": [
+          "sse-s3",
+          "sse-kms"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:050e7e0d874924c406b642bf83630fe513341b06cc0ee5f8067bfc46e335ac5f",
+      "claim_id": "sha256:406ba725f160d545d54bf524df3b99116f0aa6143de7cc17c10918eb6d615ad1",
+      "entity": "storage-mapping-change",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "applies-to-new-writes",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "**Expected outcome:** The bucket appears as an option in each mapped category's storage dropdown, and new writes for those categories go to your bucket going forward.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/data-storage.mdx",
+        "content_sha256": "a15c36de696247a470531ce80f53aa5f0463bd9849e289d79344a99c37655774",
+        "heading": "5. Enter the role ARN and choose what to store",
+        "heading_anchor": "5-enter-the-role-arn-and-choose-what-to-store",
+        "line_end": 256,
+        "line_start": 256,
+        "path": "src/content/docs/factories/self-hosting/data-storage.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/data-storage/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "a15c36de696247a470531ce80f53aa5f0463bd9849e289d79344a99c37655774",
+  "path": "src/content/docs/factories/self-hosting/data-storage.mdx",
+  "schema_version": 1
+}

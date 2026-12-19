@@ -1,6 +1,525 @@
 {
-  "claims": [],
-  "page_sha256": "43b317f336f489d8e378d1489e1094c36f114964d80c5be74f9b2547e31bfe03",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:fc92ec33a6b4037d95f608dd1abf366d8f971df622ac189f952e05dd04cf9102",
+      "claim_id": "sha256:a3f6c42c08a590a026d319774c8c9df14b995a8038ec07ce4817e825b235a366",
+      "entity": "factory-work-item",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "identity-retained-across-workers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A work item is one request the factory acts on. This can be an issue, a support thread, a pull request, or a scheduled job. It keeps its source context from intake to handoff, however many workers contribute along the way.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/index.mdx",
+        "content_sha256": "156d44146920ec70fec914748c01ed0ae12bab742c753c995dabef8d602eb25c",
+        "heading": "Work items",
+        "heading_anchor": "work-items",
+        "line_end": 52,
+        "line_start": 52,
+        "path": "src/content/docs/factories/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e781503fff062228f800795222ce0fae704988b4885bee5341c8c5946456e090",
+      "claim_id": "sha256:6c8d875344a6086e6d9a7f328142ad44cb8939d43ea74485d83c3f2836954fbc",
+      "entity": "factory-foreman",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "continues-worker-conversations",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The foreman coordinates the top-level workflow: it sends requests to the assigned workers, relays questions and your answers, and returns results for your review. It continues the same worker conversations for follow-ups. See [Factory Workers](/factories/factory-agents/) for their roles, and [configuring factory workers](/factories/factory-agents/configuration/) to change their models, harnesses, and instructions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/index.mdx",
+        "content_sha256": "156d44146920ec70fec914748c01ed0ae12bab742c753c995dabef8d602eb25c",
+        "heading": "Foreman and factory workers",
+        "heading_anchor": "foreman-and-factory-workers",
+        "line_end": 60,
+        "line_start": 60,
+        "path": "src/content/docs/factories/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f20b12e724cbdc646669b3b25be5827d1c08aef7d854d47326b989c7e4c2621a",
+      "claim_id": "sha256:172573c37949a583743857dc865bab511f40e316e5cf8fe27204386c1d507828",
+      "entity": "factory-foreman",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-handle-matches-factory",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Setup gives the foreman the same handle as the factory, so `payments` is the factory and `@payments` reaches its foreman from Slack or Linear. See [Foreman name](/factories/factory-agents/#foreman-name).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/index.mdx",
+        "content_sha256": "156d44146920ec70fec914748c01ed0ae12bab742c753c995dabef8d602eb25c",
+        "heading": "Foreman and factory workers",
+        "heading_anchor": "foreman-and-factory-workers",
+        "line_end": 62,
+        "line_start": 62,
+        "path": "src/content/docs/factories/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:21fc4d57749de499b3e7acabe3490c259513e38d102170df7bbb7c6e4c06b0d8",
+      "claim_id": "sha256:f30764449f0772347c592ed70fbc73edfb2850e35929164d90a5976638792468",
+      "entity": "new-factory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-blueprint",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The default blueprint extends Warp's maintained [`warp/core@^1` shared component](/factories/shared-components/), covering research, triage, planning, implementation, security checks, and review. Start from `warp/core@^1` and tune it with parameters or overlays before writing custom stages. Configure worker resources and shared behavior in the worker definitions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/index.mdx",
+        "content_sha256": "156d44146920ec70fec914748c01ed0ae12bab742c753c995dabef8d602eb25c",
+        "heading": "Stages and checkpoints",
+        "heading_anchor": "stages-and-checkpoints",
+        "line_end": 68,
+        "line_start": 68,
+        "path": "src/content/docs/factories/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp/core@^1"
+        ],
+        "raw": [
+          "warp/core@^1"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e70b3d5891c3d80ed250fc548356095d640b79b7fcff3e284e708bdd5b0d2a3c",
+      "claim_id": "sha256:f487842a0d81cac04e9fe84ca45c91640bf90bb8fff2f5b5314d86b2cde6e76d",
+      "entity": "factory-workflow-policy",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "grants-merge-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The coordinating worker follows the blueprint's transitions to skip unnecessary stages or return work for revisions. A plan-review gate waits for your answer before the workflow continues. Workflow policy does not grant merge access; repository permissions and branch protection control approval and merging. See [How Warp Factories work](/factories/how-factories-work/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/index.mdx",
+        "content_sha256": "156d44146920ec70fec914748c01ed0ae12bab742c753c995dabef8d602eb25c",
+        "heading": "Stages and checkpoints",
+        "heading_anchor": "stages-and-checkpoints",
+        "line_end": 75,
+        "line_start": 75,
+        "path": "src/content/docs/factories/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8488520151eabb7d953143ee5fe123bfd9f633dcb89ba0ddb93c597665a766f8",
+      "claim_id": "sha256:0a93761b85f0f0ed58ff48c655660542c2c340544f3210873fe0d7b8c72e69cb",
+      "entity": "factory-definition",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-hosts",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A factory's repositories, workers, automations, runners, skills, and MCP servers are declared in definition files hosted by Warp or in a GitHub repository your team owns. Warp's format implements the [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec). Changes to a definition hosted by GitHub go through pull request review like any other code. See [Factory definition as code](/factories/factory-as-code/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/index.mdx",
+        "content_sha256": "156d44146920ec70fec914748c01ed0ae12bab742c753c995dabef8d602eb25c",
+        "heading": "Factory definition",
+        "heading_anchor": "factory-definition",
+        "line_end": 79,
+        "line_start": 79,
+        "path": "src/content/docs/factories/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp-managed",
+          "github"
+        ],
+        "raw": [
+          "warp-managed",
+          "github"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4d80de01ecac068c7069869d819c2faaf7f681ec16e997f9eed61b601ff568b9",
+      "claim_id": "sha256:7539c777e702cf285e9aca2fb9a6d98c0a607ae15866ea0cd245fd1de389a507",
+      "entity": "factory-worker-run",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "cloud-agent-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Every worker run in a factory is an ordinary [cloud agent run](/platform/) on the {VARS.WARP_AUTOMATION_PLATFORM}. Runs execute on Warp-hosted compute by default; Enterprise teams can keep checkout and execution on their own infrastructure with [managed self-hosting](/factories/self-hosting/). See [infrastructure and security](/factories/security/) for runners, inference, and credential boundaries.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/index.mdx",
+        "content_sha256": "156d44146920ec70fec914748c01ed0ae12bab742c753c995dabef8d602eb25c",
+        "heading": "Execution",
+        "heading_anchor": "execution",
+        "line_end": 89,
+        "line_start": 89,
+        "path": "src/content/docs/factories/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3359b1a3780dc1155d5994bca9558fcd905ba1aa5d4337091168a65665f87491",
+      "claim_id": "sha256:d0695e9d7c4df552c8122778b861cfbf459ecd54feeeb8018b41b237fc2a4f5f",
+      "entity": "factory-execution",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-host",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Every worker run in a factory is an ordinary [cloud agent run](/platform/) on the {VARS.WARP_AUTOMATION_PLATFORM}. Runs execute on Warp-hosted compute by default; Enterprise teams can keep checkout and execution on their own infrastructure with [managed self-hosting](/factories/self-hosting/). See [infrastructure and security](/factories/security/) for runners, inference, and credential boundaries.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/index.mdx",
+        "content_sha256": "156d44146920ec70fec914748c01ed0ae12bab742c753c995dabef8d602eb25c",
+        "heading": "Execution",
+        "heading_anchor": "execution",
+        "line_end": 89,
+        "line_start": 89,
+        "path": "src/content/docs/factories/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp-hosted"
+        ],
+        "raw": [
+          "warp-hosted"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:721caf600e0bbc8dba61a46f6684f78da35f79ac5ab5fc6337fd1133c2ebd0d4",
+      "claim_id": "sha256:8ae612062b59a1f422105153e53589d51a36060d7a69bb6e0d03183f8ac3ab6e",
+      "entity": "managed-self-hosting",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "required-plan",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Every worker run in a factory is an ordinary [cloud agent run](/platform/) on the {VARS.WARP_AUTOMATION_PLATFORM}. Runs execute on Warp-hosted compute by default; Enterprise teams can keep checkout and execution on their own infrastructure with [managed self-hosting](/factories/self-hosting/). See [infrastructure and security](/factories/security/) for runners, inference, and credential boundaries.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/index.mdx",
+        "content_sha256": "156d44146920ec70fec914748c01ed0ae12bab742c753c995dabef8d602eb25c",
+        "heading": "Execution",
+        "heading_anchor": "execution",
+        "line_end": 89,
+        "line_start": 89,
+        "path": "src/content/docs/factories/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": "ENTERPRISE",
+        "raw": "enterprise",
+        "type": "plan"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fbb7942ad98936c618466ca1705deafc823a34e9bf1af4af31881131cf6556a8",
+      "claim_id": "sha256:fdc0dc84022c0c8c6a8b4343e729e459212515098f777af0c937bab93b79f144",
+      "entity": "factory-harness-auth",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "subscription-sign-in-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory cloud workers do not use a personal ChatGPT, Claude.ai, or Codex\n*subscription* sign-in. Fund inference with Warp-hosted models,\nteam-managed keys and endpoints, or\n[third-party harness auth secrets](/factories/harnesses/authentication/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/index.mdx",
+        "content_sha256": "156d44146920ec70fec914748c01ed0ae12bab742c753c995dabef8d602eb25c",
+        "heading": "Execution",
+        "heading_anchor": "execution",
+        "line_end": 94,
+        "line_start": 91,
+        "path": "src/content/docs/factories/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3bf9fd5026043ba1077e1ab25367ec74244d30b2dcebecca4711407f1b34ef9a",
+      "claim_id": "sha256:2ff6d0ea2c5da40a3bf586ebd4f4e72ac933843fb955231707945583106844e2",
+      "entity": "factory-preview-url",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-live-sandbox",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "While a sandbox is alive,\n[preview URLs](/factories/preview-urls/) expose services running in that\nsandbox so you can open UI or API changes in a browser before merge.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/index.mdx",
+        "content_sha256": "156d44146920ec70fec914748c01ed0ae12bab742c753c995dabef8d602eb25c",
+        "heading": "Execution",
+        "heading_anchor": "execution",
+        "line_end": 100,
+        "line_start": 98,
+        "path": "src/content/docs/factories/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ecbe8034d262ca4156004d81df34b14e3f3b257e3a41e4dc0ecfbf70d81c0bae",
+      "claim_id": "sha256:f9c98b9d259380ebc9f4b908a16cca3f07e055bf0dac053904eb37466e71e455",
+      "entity": "warp-factories",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "separate-projects-product-layer",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp Factories does not add a separate \"projects\" product layer. A factory\nowns its repositories, workers, automations, and integrations. Issue\ntrackers still use their own projects or teams as intake filters (for\nexample Jira project keys or Linear teams).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/index.mdx",
+        "content_sha256": "156d44146920ec70fec914748c01ed0ae12bab742c753c995dabef8d602eb25c",
+        "heading": "Sizing a factory",
+        "heading_anchor": "sizing-a-factory",
+        "line_end": 125,
+        "line_start": 122,
+        "path": "src/content/docs/factories/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "156d44146920ec70fec914748c01ed0ae12bab742c753c995dabef8d602eb25c",
   "path": "src/content/docs/factories/index.mdx",
   "schema_version": 1
 }
