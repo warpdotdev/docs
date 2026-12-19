@@ -37,6 +37,20 @@ assert.ok(
 	organizations[0].sameAs.every((url) => !url.startsWith('https://go.warp.dev/')),
 	'sameAs lists identity profiles only, not signup links',
 );
+assert.deepEqual(organizations[0].address, {
+	'@type': 'PostalAddress',
+	streetAddress: '704 Broadway, #802',
+	addressLocality: 'New York',
+	addressRegion: 'NY',
+	postalCode: '10003',
+	addressCountry: 'US',
+});
+assert.deepEqual(organizations[0].contactPoint, {
+	'@type': 'ContactPoint',
+	contactType: 'customer support',
+	email: 'support@warp.dev',
+	url: `${WARP_ORIGIN}/contact`,
+});
 assert.equal(websites[0]['@id'], WEBSITE_ID);
 assert.equal(websites[0].url, DOCS_ORIGIN);
 assert.match(websites[0].description, /^Documentation for Warp\b/);
