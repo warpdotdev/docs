@@ -1,0 +1,247 @@
+import { readFileSync } from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
+import ts from 'typescript';
+
+// Execute production source, not a second implementation of its event handling.
+// Pagefind result rendering and React state setters are fixture-owned; the
+// Starlight dialog controller and Kapa openPanel callback come from their sources.
+const sidebarSource = readFileSync(new URL('../../src/components/CustomSidebar.astro', import.meta.url), 'utf8');
+const sidebarScript = sidebarSource.match(/<script is:inline>([\s\S]*?)<\/script>/)?.[1];
+if (!sidebarScript) throw new Error('Sidebar search enhancement script not found');
+const starlightSource = readFileSync(new URL('../../node_modules/@astrojs/starlight/components/Search.astro', import.meta.url), 'utf8');
+const controllerSource = starlightSource.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+if (!controllerSource) throw new Error('Starlight Search controller not found');
+const transpile = (source: string) => ts.transpileModule(source, {
+	compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
+}).outputText;
+const searchController = transpile(controllerSource
+	.replace(/import \{ pagefindUserConfig \} from 'virtual:starlight\/pagefind-config';/, 'const pagefindUserConfig = {};')
+	.replaceAll('import.meta.env.DEV', 'true')
+	.replaceAll('import.meta.env.BASE_URL', "'/'"));
+const pagefindSource = readFileSync(new URL('../../node_modules/@pagefind/default-ui/svelte/ui.svelte', import.meta.url), 'utf8');
+const pagefindInputHandler = pagefindSource.match(/on:keydown=\{(\(e\) => \{[\s\S]*?\n      \})\}/)?.[1];
+if (!pagefindInputHandler) throw new Error('Pagefind input keydown callback not found');
+const kapaSource = readFileSync(new URL('../../src/components/KapaChatLauncher.tsx', import.meta.url), 'utf8');
+const kapaAst = ts.createSourceFile('KapaChatLauncher.tsx', kapaSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+let openPanelSource: string | undefined;
+function findOpenPanel(node: ts.Node) {
+	if (ts.isVariableDeclaration(node) && node.name.getText(kapaAst) === 'openPanel') {
+		openPanelSource = node.parent.parent.getText(kapaAst);
+	}
+	ts.forEachChild(node, findOpenPanel);
+}
+findOpenPanel(kapaAst);
+if (!openPanelSource) throw new Error('Actual Kapa openPanel callback not found');
+const kapaHandoff = transpile(openPanelSource);
+const fixtureUrl = 'https://docs-search.test/fixture';
+
+declare global {
+	interface Window {
+		__searchTest: { clear: number; cancel: number; askOpens: number; submissions: number; query: string };
+	}
+}
+
+function fixture(configured: boolean) {
+	return `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>
+		<site-search data-translations="{}">
+			<button data-open-modal disabled>Search</button>
+			<dialog aria-label="Search"><div class="dialog-frame">
+				<button id="cancel" data-close-modal>Cancel</button>
+				<div class="search-container"><div id="starlight__search">
+					<form><input class="pagefind-ui__search-input" aria-label="Search docs" value="terminal themes">
+					<button type="button" id="clear" class="pagefind-ui__search-clear">Clear</button></form>
+					<div class="pagefind-ui__result-title"><a href="#first" class="pagefind-ui__result-link">First guide</a></div>
+					<div class="pagefind-ui__result-nested"><div class="pagefind-ui__result-title"><a href="#nested" class="pagefind-ui__result-link">Nested result</a></div></div>
+					<div class="pagefind-ui__result-title"><a href="#second" class="pagefind-ui__result-link">Second guide</a></div>
+				</div></div>
+			</div></dialog>
+		</site-search>
+		${configured ? '<button class="warp-kapa-button">Ask</button><dialog id="sl-kapa-panel"><form class="sl-kapa-form"><input aria-label="Ask Warp"><button>Send</button></form></dialog>' : ''}
+		<script>
+			window.__searchTest = { clear: 0, cancel: 0, askOpens: 0, submissions: 0, query: '' };
+			const input_el = document.querySelector('.pagefind-ui__search-input');
+			let val = input_el.value;
+			const pagefindKeydown = ${pagefindInputHandler};
+			input_el.addEventListener('keydown', e => {
+				val = input_el.value;
+				pagefindKeydown(e);
+				input_el.value = val;
+			});
+			document.querySelector('#starlight__search form').addEventListener('submit', e => e.preventDefault());
+			document.querySelector('#clear').addEventListener('click', () => {
+				window.__searchTest.clear++;
+				const input = document.querySelector('.pagefind-ui__search-input');
+				input.value = '';
+				input.dispatchEvent(new Event('input', { bubbles: true }));
+				input.blur();
+			});
+			document.querySelector('#cancel').addEventListener('click', () => window.__searchTest.cancel++);
+			document.querySelector('.sl-kapa-form')?.addEventListener('submit', e => {
+				e.preventDefault();
+				window.__searchTest.submissions++;
+			});
+			function setIsOpen(value) {
+				if (value) { window.__searchTest.askOpens++; document.querySelector('#sl-kapa-panel').showModal(); }
+			}
+			function setQuery(value) {
+				window.__searchTest.query = value;
+				document.querySelector('#sl-kapa-panel input').value = value;
+			}
+			${kapaHandoff}
+			document.querySelector('.warp-kapa-button')?.addEventListener('click', openPanel);
+		</script>
+		<script>${searchController}</script>
+		<script>${sidebarScript}</script>
+	</body></html>`;
+}
+
+async function mount(page: Page, configured = true) {
+	const blocked: string[] = [];
+	await page.route('**/*', async (route) => {
+		if (route.request().url() === fixtureUrl) {
+			await route.fulfill({ contentType: 'text/html', body: fixture(configured) });
+		} else {
+			blocked.push(route.request().url());
+			await route.abort();
+		}
+	});
+	await page.goto(fixtureUrl);
+	await page.locator('[data-open-modal]').click();
+	await page.locator('#warp-search-footer').waitFor();
+	await page.getByRole('textbox', { name: 'Search docs' }).focus();
+	return blocked;
+}
+
+test('Tab and Shift+Tab preserve native Clear and Cancel activation', async ({ page }) => {
+	const blocked = await mount(page);
+	await page.keyboard.press('ArrowDown');
+	await page.keyboard.press('Tab');
+	await expect(page.locator('#clear')).toBeFocused();
+	await page.keyboard.press('Enter');
+	await expect(page.getByRole('textbox', { name: 'Search docs' })).toHaveValue('');
+	expect(await page.evaluate(() => window.__searchTest.clear)).toBe(1);
+	expect(new URL(page.url()).hash).toBe('');
+	await page.getByRole('textbox', { name: 'Search docs' }).focus();
+	await page.keyboard.press('Shift+Tab');
+	await expect(page.locator('#cancel')).toBeFocused();
+	await page.keyboard.press('Enter');
+	await expect(page.locator('site-search dialog')).not.toBeVisible();
+	expect(await page.evaluate(() => window.__searchTest.cancel)).toBe(1);
+	expect(new URL(page.url()).hash).toBe('');
+	expect(blocked).toEqual([]);
+});
+
+test('Tab-focused links activate their own destination, not the custom selection', async ({ page }) => {
+	await mount(page);
+	await page.keyboard.press('ArrowDown');
+	for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
+	await expect(page.getByRole('link', { name: 'Second guide' })).toBeFocused();
+	await page.keyboard.press('Enter');
+	await expect(page).toHaveURL(`${fixtureUrl}#second`);
+});
+
+test('Shift+Tab to a result link preserves its native Enter activation', async ({ page }) => {
+	await mount(page);
+	await page.locator('#warp-search-ask-ai').focus();
+	await page.keyboard.press('Shift+Tab');
+	await expect(page.getByRole('link', { name: 'Second guide' })).toBeFocused();
+	await page.keyboard.press('Enter');
+	await expect(page).toHaveURL(`${fixtureUrl}#second`);
+});
+
+test('focused Ask uses the actual Kapa query-prefill callback without submission', async ({ page }) => {
+	const blocked = await mount(page);
+	await page.keyboard.press('ArrowDown');
+	for (let i = 0; i < 5; i++) await page.keyboard.press('Tab');
+	await expect(page.locator('#warp-search-ask-ai')).toBeFocused();
+	await page.keyboard.press('Enter');
+	await expect(page.locator('site-search dialog')).not.toBeVisible();
+	await expect(page.getByRole('textbox', { name: 'Ask Warp' })).toHaveValue('terminal themes');
+	expect(await page.evaluate(() => window.__searchTest)).toMatchObject({ askOpens: 1, submissions: 0, query: 'terminal themes' });
+	expect(new URL(page.url()).hash).toBe('');
+	expect(blocked).toEqual([]);
+});
+
+test('input arrow navigation includes nested results and Enter selects the highlighted row', async ({ page }) => {
+	await mount(page);
+	await page.keyboard.press('ArrowDown');
+	await page.keyboard.press('ArrowDown');
+	await expect(page.locator('.pagefind-ui__result-nested')).toHaveClass(/warp-search-selected/);
+	await expect(page.getByRole('textbox', { name: 'Search docs' })).toBeFocused();
+	await page.keyboard.press('Enter');
+	await expect(page).toHaveURL(`${fixtureUrl}#nested`);
+});
+
+test('arrow selection reaches configured Ask and hands off without sending', async ({ page }) => {
+	await mount(page);
+	await page.keyboard.press('ArrowUp');
+	await expect(page.locator('#warp-search-ask-ai')).toHaveClass(/warp-search-selected/);
+	await page.keyboard.press('Enter');
+	await expect(page.getByRole('textbox', { name: 'Ask Warp' })).toHaveValue('terminal themes');
+	expect(await page.evaluate(() => window.__searchTest.submissions)).toBe(0);
+});
+
+test('unconfigured Ask is omitted and search selection still works', async ({ page }) => {
+	const blocked = await mount(page, false);
+	await expect(page.locator('.warp-kapa-button')).toHaveCount(0);
+	await expect(page.locator('#warp-search-ask-ai')).toHaveCount(0);
+	await expect(page.locator('.warp-search-keyboard-hints')).toHaveCount(1);
+	await page.keyboard.press('ArrowUp');
+	await expect(page.getByRole('link', { name: 'Second guide' }).locator('..')).toHaveClass(/warp-search-selected/);
+	await page.keyboard.press('Enter');
+	await expect(page).toHaveURL(`${fixtureUrl}#second`);
+	expect(blocked).toEqual([]);
+});
+
+test('input Enter retains the first-result fallback', async ({ page }) => {
+	await mount(page, false);
+	await page.keyboard.press('Enter');
+	await expect(page).toHaveURL(`${fixtureUrl}#first`);
+});
+
+test('Tab clears virtual selection and modified or composing keys stay native', async ({ page }) => {
+	await mount(page);
+	const input = page.getByRole('textbox', { name: 'Search docs' });
+	await page.keyboard.press('ArrowDown');
+	await page.keyboard.press('Tab');
+	await expect(page.locator('.warp-search-selected')).toHaveCount(0);
+	await page.keyboard.press('ArrowDown');
+	await expect(page.locator('.warp-search-selected')).toHaveCount(0);
+	await page.keyboard.press('Shift+Tab');
+	await expect(input).toBeFocused();
+	await page.keyboard.press('Shift+ArrowDown');
+	await expect(page.locator('.warp-search-selected')).toHaveCount(0);
+	const prevented = await input.evaluate((element) => {
+		const event = new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true, cancelable: true });
+		element.dispatchEvent(event);
+		return event.defaultPrevented;
+	});
+	// Pagefind prevents input Enter itself, including during composition.
+	// Our enhancement must not activate a result or Ask in this case.
+	expect(prevented).toBe(true);
+	expect(new URL(page.url()).hash).toBe('');
+});
+
+test('reopening preserves shortcuts and injects footer and breadcrumbs only once', async ({ page }) => {
+	const blocked = await mount(page);
+	for (let i = 0; i < 3; i++) {
+		await expect(page.locator('#warp-search-footer')).toHaveCount(1);
+		await expect(page.locator('#warp-search-ask-ai')).toHaveCount(1);
+		await expect(page.locator('.warp-search-breadcrumb')).toHaveCount(2);
+		await page.keyboard.press('Escape');
+		await expect(page.locator('site-search dialog')).not.toBeVisible();
+		await expect(page.locator('#warp-search-footer')).toHaveCount(0);
+		await page.keyboard.press(i % 2 ? 'Meta+k' : 'Control+k');
+		await expect(page.locator('site-search dialog')).toBeVisible();
+	}
+	await page.getByRole('textbox', { name: 'Search docs' }).fill('terminal themes');
+	await page.getByRole('textbox', { name: 'Search docs' }).focus();
+	await page.keyboard.press('ArrowDown');
+	await expect(page.getByRole('link', { name: 'First guide' }).locator('..')).toHaveClass(/warp-search-selected/);
+	await page.keyboard.press('ArrowUp');
+	await expect(page.locator('#warp-search-ask-ai')).toHaveClass(/warp-search-selected/);
+	await page.keyboard.press('Enter');
+	await expect(page.getByRole('textbox', { name: 'Ask Warp' })).toHaveValue('terminal themes');
+	expect(await page.evaluate(() => window.__searchTest.askOpens)).toBe(1);
+	expect(blocked).toEqual([]);
+});
