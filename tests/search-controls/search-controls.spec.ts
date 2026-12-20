@@ -1,16 +1,32 @@
 import { readFileSync } from 'node:fs';
+import { parse } from '@astrojs/compiler-rs';
 import { expect, test, type Page } from '@playwright/test';
 import ts from 'typescript';
+
+function extractScript(source: string, inline = false) {
+	const scripts: string[] = [];
+	for (const node of parse(source).ast.body) {
+		if (node.type !== 'JSXElement') continue;
+		const { openingElement, closingElement } = node;
+		if (openingElement.name.type !== 'JSXIdentifier' || openingElement.name.name.toLowerCase() !== 'script') continue;
+		const isInline = openingElement.attributes.some((attribute: { type: string; name?: { type: string; name: string } }) =>
+			attribute.type === 'JSXAttribute' &&
+			attribute.name?.type === 'JSXIdentifier' &&
+			attribute.name.name.toLowerCase() === 'is:inline');
+		if (isInline !== inline || !closingElement) continue;
+		scripts.push(source.slice(openingElement.end, closingElement.start));
+	}
+	if (scripts.length !== 1) throw new Error(`Expected one ${inline ? 'inline' : 'processed'} Astro script, found ${scripts.length}`);
+	return scripts[0];
+}
 
 // Execute production source, not a second implementation of its event handling.
 // Pagefind result rendering and React state setters are fixture-owned; the
 // Starlight dialog controller and Kapa openPanel callback come from their sources.
 const sidebarSource = readFileSync(new URL('../../src/components/CustomSidebar.astro', import.meta.url), 'utf8');
-const sidebarScript = sidebarSource.match(/<script is:inline>([\s\S]*?)<\/script>/)?.[1];
-if (!sidebarScript) throw new Error('Sidebar search enhancement script not found');
+const sidebarScript = extractScript(sidebarSource, true);
 const starlightSource = readFileSync(new URL('../../node_modules/@astrojs/starlight/components/Search.astro', import.meta.url), 'utf8');
-const controllerSource = starlightSource.match(/<script>([\s\S]*?)<\/script>/)?.[1];
-if (!controllerSource) throw new Error('Starlight Search controller not found');
+const controllerSource = extractScript(starlightSource);
 const transpile = (source: string) => ts.transpileModule(source, {
 	compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
 }).outputText;
@@ -111,6 +127,15 @@ async function mount(page: Page, configured = true) {
 	await page.getByRole('textbox', { name: 'Search docs' }).focus();
 	return blocked;
 }
+
+test('script extraction handles uppercase tags, attributes, comments, and Unicode offsets', () => {
+	const source = `<!-- ☃ <script>not executable</script> -->
+<SCRIPT
+ type="module">const controller = true;</SCRIPT>
+<script is:inline>const enhancement = true;</script>`;
+	expect(extractScript(source)).toBe('const controller = true;');
+	expect(extractScript(source, true)).toBe('const enhancement = true;');
+});
 
 test('Tab and Shift+Tab preserve native Clear and Cancel activation', async ({ page }) => {
 	const blocked = await mount(page);
