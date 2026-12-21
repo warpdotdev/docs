@@ -157,6 +157,11 @@ jobs:
       - name: Test Kapa agent retrieval proxy
         run: npm run test:kapa-agent-retrieval
 
+      - name: Test documentation-search controls
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:search-controls
+
       - name: Test markdown negotiation helpers
         run: npm run test:markdown-negotiation
 

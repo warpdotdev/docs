@@ -30,6 +30,7 @@
     "test:billing-legacy-routes": "node scripts/validate-billing-legacy-routes.mjs",
     "test:billing-anchors": "node --test src/lib/billing-navigation.test.mjs",
     "test:sidebar-current-page": "node --test src/lib/sidebar-current-page.test.mjs",
+    "test:search-controls": "playwright test --config=playwright.search.config.ts",
     "test:docs-markdown": "node --test src/integrations/docs-markdown-integration.test.js",
     "test:tracking-redirect": "node --test scripts/tracking-redirect.test.mjs",
     "test:redirect-slashes": "node --test scripts/redirect-slashes.test.mjs",
@@ -113,6 +114,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.8",
     "@mdx-js/mdx": "^3.1.1",
+    "@playwright/test": "^1.66.1",
     "patch-package": "^8.0.1",
     "typescript": "^5.9.3"
   }
