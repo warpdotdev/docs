@@ -11,8 +11,6 @@ import VideoEmbed from '@components/VideoEmbed.astro';
 
 Benchmarks in Warp Factories compare configurations for a worker, a Factory Blueprints stage, or a complete task on the same fixed tasks. Test a model, harness, runner, or definition-branch change before you apply it to your factory.
 
-This video shows how to compare benchmark results for quality and cost before changing a coding agent's configuration.
-
 <VideoEmbed url="https://www.youtube.com/watch?v=LKx5MeUsptQ" title="Comparing factory benchmark results to reduce coding agent costs" />
 
 ## How benchmarks work
@@ -32,16 +30,11 @@ When you launch a suite, choose the configurations, [Scorers](/factories/measure
 <figcaption>The Runs tab for a benchmark suite.</figcaption>
 </figure>
 
-Use separate suites for focused questions:
-
-* **Factory default** - Compare models and runners to choose the default configuration for a coding agent.
-* **Frontend changes** - Compare configurations on representative frontend tasks before applying one to that workflow.
+Choose tasks that reflect the work you want to improve, including different difficulty levels. Use separate suites when workflows need different task samples or evaluation criteria.
 
 ## Create and run a benchmark
 
-To use Benchmarks, you need access to a factory and permission to edit its benchmarks and launch runs. Write representative tasks yourself, or use [completed runs](#create-tasks-from-completed-runs) to capture real work.
-
-This video shows how to turn your team's coding tasks into a reusable benchmark suite.
+To use Benchmarks, you need access to a factory and permission to edit its benchmarks and launch runs. Write tasks yourself, or adapt [completed runs](#create-tasks-from-completed-runs).
 
 <VideoEmbed url="https://www.youtube.com/watch?v=mojpQjwBXN0" title="Creating a model benchmark from your team's coding tasks" />
 
@@ -67,7 +60,7 @@ This video shows how to turn your team's coding tasks into a reusable benchmark 
    <figcaption>The task source picker.</figcaption>
    </figure>
 
-5. Enter a unique task title, prompt, and "Correctness criteria." Optionally pin the task's repositories to [exact commits](/factories/factory-as-code/#startingreporefs). Click **Save**.
+5. Enter a unique task title, prompt, and "Correctness criteria." For historical tasks, pin the repositories to [exact commits](/factories/factory-as-code/#startingreporefs) from before the solution existed. Click **Save**.
 
    <figure style={{ maxWidth: "375px" }}>
    ![The task editor with fields for a title, prompt, correctness criteria, and pinned repositories.](../../../assets/factories/benchmark-task-editor.png)
@@ -75,9 +68,9 @@ This video shows how to turn your team's coding tasks into a reusable benchmark 
    </figure>
 
 6. Click **Run**. Under "Setups," configure each comparison independently:
-   - Leave "Factory branch" blank to use production with the harness, model or authorized custom router, and runner you choose.
-   - Enter a definition branch to use that branch's full definition, including its harness, model, runner, and workers. Manual execution overrides do not combine with a branch selection.
-   - Click **Add setup** to add another configuration. For example, compare production with a branch that changes the review agent's instructions.
+   - Keep the production branch selected in "Factory branch" to compare harness, model or authorized custom router, and runner settings.
+   - To [compare workflow changes](#compare-factory-definition-branches), select a candidate in "Factory branch." It supplies the full definition, including execution settings and workers. Manual overrides do not combine with a branch selection.
+   - Click **Add setup** for each additional configuration.
 7. Select additional Scorers and set "Repetitions." Correctness is always included. The dialog shows the number of trials created. More trials and Scorers increase the run's cost.
 8. For manual Warp-hosted setups, choose a compatible team-owned secret under "Harness credentials" if your harness requires credentials. Setups using the same harness share one selected credential. Self-hosted configurations use credentials from their worker environment.
 9. Click **Run benchmark**. The benchmark page shows its status and scored trials. You can cancel a running or scoring benchmark.
@@ -94,9 +87,26 @@ For a repository-backed factory definition, open a completed factory run's menu 
 
 Alternatively, in a suite's **Add task** picker, select completed runs and click **Add task** to start the same authoring workflow.
 
+Include required clarifications from the original conversation in a generated prompt. For a Markdown editor that lacks TOML support:
+
+* "Prompt" - Add TOML to the code block language picker and syntax highlighting. Preserve the language when saving and reopening a note. Keep existing languages working. Run the repository's documented checks and report their results. Do not push or open pull requests.
+* "Correctness criteria" - TOML is selectable, highlighted, and preserved after reopening. Existing languages still work. The run includes passing results from the required checks.
+
+Writing criteria does not execute checks. See [benchmarking models on real tasks](https://www.warp.dev/learn/build-a-self-improving-software-factory/benchmark-models-on-real-tasks) for a complete example.
+
+### Compare factory definition branches
+
+Test workflow changes before merging them into production. Use a task-scoped suite to evaluate the full workflow. The definition branch selects the workflow. Task commits select the starting application code.
+
+1. In your factory's [definition repository](/factories/factory-as-code/), create `benchmark/review-stage` from the production branch. Add a review stage, keeping unrelated settings unchanged. Commit and push the branch.
+2. In the suite's **Run** dialog, keep the first setup on production with its current execution settings. Click **Add setup**. In the second setup's "Factory branch" dropdown, select `benchmark/review-stage`.
+3. Use the same tasks, Scorers, judge settings, and repetitions for both setups. Click **Run benchmark**.
+
+For the full example, follow [benchmarking factory configurations](https://www.warp.dev/learn/build-a-self-improving-software-factory/benchmark-factory-configurations).
+
 ## Review benchmark results
 
-After the run completes, review the result as a comparison, not as a universal model ranking.
+After the run completes, compare quality, cost, and duration against your workflow's requirements. Inspect individual tasks for regressions before accepting an overall improvement.
 
 <figure style={{ maxWidth: "736px" }}>
 ![A completed benchmark result showing the overall recommendation, additional recommendations, total cost, and a correctness versus average cost chart.](../../../assets/factories/benchmark-run-results-overview.png)
