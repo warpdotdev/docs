@@ -20,6 +20,18 @@ function extractScript(source: string, inline = false) {
 	return scripts[0];
 }
 
+
+function extractStyles(source: string) {
+	const styles: string[] = [];
+	for (const node of parse(source).ast.body) {
+		if (node.type !== 'JSXElement') continue;
+		const { openingElement, closingElement } = node;
+		if (openingElement.name.type !== 'JSXIdentifier' || openingElement.name.name.toLowerCase() !== 'style' || !closingElement) continue;
+		styles.push(source.slice(openingElement.end, closingElement.start));
+	}
+	return styles;
+}
+
 // Execute production source, not a second implementation of its event handling.
 // Pagefind result rendering and React state setters are fixture-owned; the
 // Starlight dialog controller and Kapa openPanel callback come from their sources.
@@ -49,6 +61,11 @@ function findOpenPanel(node: ts.Node) {
 findOpenPanel(kapaAst);
 if (!openPanelSource) throw new Error('Actual Kapa openPanel callback not found');
 const kapaHandoff = transpile(openPanelSource);
+const pagefindCss = readFileSync(new URL('../../node_modules/@pagefind/default-ui/css/ui.css', import.meta.url), 'utf8');
+const warpComponentsCss = readFileSync(new URL('../../src/styles/warp-components.css', import.meta.url), 'utf8');
+const starlightStyles = extractStyles(starlightSource)
+	.map((style) => style.replace(/@import\s+url\(['"]@pagefind\/default-ui\/css\/ui\.css['"]\)\s+layer\(starlight\.core\);/, `@layer starlight.core { ${pagefindCss} }`))
+	.join('\n');
 const fixtureUrl = 'https://docs-search.test/fixture';
 
 declare global {
@@ -269,4 +286,60 @@ test('reopening preserves shortcuts and injects footer and breadcrumbs only once
 	await expect(page.getByRole('textbox', { name: 'Ask Warp' })).toHaveValue('terminal themes');
 	expect(await page.evaluate(() => window.__searchTest.askOpens)).toBe(1);
 	expect(blocked).toEqual([]);
+});
+
+test('search clear button is centered near the right edge of the search input', async ({ page }) => {
+	const html = `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+		<style>${starlightStyles}</style>
+		<style>${warpComponentsCss}</style>
+	</head><body>
+		<site-search><dialog open aria-label="Search"><div class="dialog-frame">
+			<button type="button" data-close-modal>Cancel</button>
+			<div class="search-container"><div id="starlight__search">
+				<form class="pagefind-ui__form svelte-e9gkc3">
+					<input class="pagefind-ui__search-input svelte-e9gkc3" type="text" value="terminal themes" aria-label="Search docs">
+					<button type="button" class="pagefind-ui__search-clear svelte-e9gkc3">Clear</button>
+				</form>
+			</div></div>
+		</div></dialog></site-search>
+	</body></html>`;
+	await page.setContent(html);
+	const metrics = await page.evaluate(() => {
+		const form = document.querySelector('.pagefind-ui__form')!;
+		const input = document.querySelector('.pagefind-ui__search-input')!;
+		const clear = document.querySelector('.pagefind-ui__search-clear')!;
+		const formRect = form.getBoundingClientRect();
+		const inputRect = input.getBoundingClientRect();
+		const clearRect = clear.getBoundingClientRect();
+		const clearStyle = getComputedStyle(clear);
+		const clearBefore = getComputedStyle(clear, '::before');
+		const formBefore = getComputedStyle(form, '::before');
+		const inputStyle = getComputedStyle(input);
+		const magnifierCenterFromLeft = parseFloat(formBefore.left) + parseFloat(formBefore.width) / 2;
+		const clearIconWidth = parseFloat(clearBefore.width);
+		const clearIconCenterX = clearStyle.display === 'flex' && clearStyle.justifyContent === 'center'
+			? clearRect.left + clearRect.width / 2
+			: clearRect.left + clearIconWidth / 2;
+		return {
+			inputWidthGap: Math.abs(formRect.width - inputRect.width),
+			clearRightInset: inputRect.right - clearRect.right,
+			clearCenterYDelta: Math.abs((clearRect.top + clearRect.height / 2) - (inputRect.top + inputRect.height / 2)),
+			clearIconCenterFromRight: inputRect.right - clearIconCenterX,
+			magnifierCenterFromLeft,
+			clearWidth: clearRect.width,
+			inputPaddingRight: parseFloat(inputStyle.paddingRight),
+			display: clearStyle.display,
+			alignItems: clearStyle.alignItems,
+			justifyContent: clearStyle.justifyContent,
+		};
+	});
+	expect(metrics.inputWidthGap).toBeLessThanOrEqual(1);
+	expect(metrics.clearRightInset).toBeGreaterThanOrEqual(0);
+	expect(metrics.clearRightInset).toBeLessThanOrEqual(4);
+	expect(metrics.display).toBe('flex');
+	expect(metrics.alignItems).toBe('center');
+	expect(metrics.justifyContent).toBe('center');
+	expect(metrics.clearCenterYDelta).toBeLessThanOrEqual(1);
+	expect(Math.abs(metrics.clearIconCenterFromRight - metrics.magnifierCenterFromLeft)).toBeLessThanOrEqual(2);
+	expect(metrics.clearWidth).toBeLessThanOrEqual(metrics.inputPaddingRight);
 });
