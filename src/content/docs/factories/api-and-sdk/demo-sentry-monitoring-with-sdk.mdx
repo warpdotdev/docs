@@ -12,7 +12,7 @@ A small TypeScript "Sentry monitor" service turns specific Sentry alerts, such a
 
 The service validates the webhook, extracts the stack trace, and injects it into an agent run inside a [cloud environment](/factories/environments/) so the agent can inspect the repo and propose a fix. The full source is in the [Sentry monitor example repository](https://github.com/warpdotdev/warp-agents-sdk-demo-sentry-monitor).
 
-To route the alert through a factory's agents and workflow instead, dispatch it with [factory endpoints](/factories/factory-api/) or a [custom webhook](/factories/webhooks/). This demo covers standalone cloud agent intake.
+This demo covers standalone cloud agent intake. To route the alert through a factory's agents and workflow instead, dispatch it with [factory endpoints](/factories/factory-api/) or a [custom webhook](/factories/webhooks/). For a full factory incident workflow, see [Resolving production incidents with your factory](/factories/use-cases/production-incident-resolution/).
 
 <VideoEmbed url="https://www.youtube.com/watch?feature=youtu.be&v=fHQXLg9ybi4" title="Monitoring Sentry with the TypeScript SDK demo video" />
 
