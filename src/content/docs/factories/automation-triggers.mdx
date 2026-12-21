@@ -113,13 +113,13 @@ Use `provider: slack`. Connect [Slack](/factories/integrations/slack/); the app 
 
 | Event | Native filter keys | Example `filter` |
 | --- | --- | --- |
-| `app_mention` | `channel_ids`, `user_ids`, `keywords` | `{channels: [engineering], keywords: [review]}` |
-| `message_dm`; legacy `message_im`, `message_mpim` | `channel_ids`, `user_ids`, `keywords` | `{users: [alex@example.com], keywords: [help]}` |
-| `message_posted` | `channel_ids`, `user_ids`, `keywords` | `{channels: ["#incidents"], keywords: [outage]}` |
+| `app_mention` | `channel_ids`, `user_ids`, `app_ids`, `keywords` | `{channels: [engineering], keywords: [review]}` |
+| `message_dm`; legacy `message_im`, `message_mpim` | `channel_ids`, `user_ids`, `app_ids`, `keywords` | `{users: [alex@example.com], keywords: [help]}` |
+| `message_posted` | `channel_ids`, `user_ids`, `app_ids`, `keywords` | `{channels: ["#incidents"], keywords: [outage]}` |
 | `reaction_added` | `channel_ids`, `user_ids`, `keywords`, `emojis`, `item_user_ids` | `{channels: [engineering], emojis: [eyes]}` |
 | `member_joined_channel` | `channel_ids`, `user_ids` | `{channel_ids: [C0123456789]}` |
 
-`channel_ids` takes Slack conversation IDs such as `C0123456789` or a DM conversation ID, not channel names. `user_ids` takes Slack user IDs such as `U0123456789`; for reactions it selects the reacting user, and `item_user_ids` selects the original message's author. Emoji names such as `eyes` ignore surrounding colons and skin-tone suffixes. Reaction keywords examine the reacted-to message's visible text; message keywords include text in blocks and attachments.
+`channel_ids` takes Slack conversation IDs such as `C0123456789` or a DM conversation ID, not channel names. `user_ids` takes Slack user IDs such as `U0123456789`; for reactions it selects the reacting user, and `item_user_ids` selects the original message's author. `app_ids` takes Slack app IDs starting with `A` (such as `A0123456789`) on message events. When both `user_ids` and `app_ids` set `in`, either can match; `not_in` exclusions apply across both fields. Emoji names such as `eyes` ignore surrounding colons and skin-tone suffixes. Reaction keywords examine the reacted-to message's visible text; message keywords include text in blocks and attachments.
 
 Definition-file aliases:
 
