@@ -5,6 +5,13 @@ import { HUB_PROTOTYPE_PREFIX, hubVariants, hubVisualTreatments, isProductDirect
 
 const output = new URL('../.vercel/output/static/', import.meta.url);
 const disabled = process.argv.includes('--disabled');
+const expectedAskCount = process.argv.includes('--ask-configured') ? 1 : process.argv.includes('--ask-unconfigured') ? 0 : undefined;
+function checkAsk(document, selector, expected = expectedAskCount) {
+	const count = document.querySelectorAll('.warp-kapa-button').length;
+	assert.ok(count <= 1, 'Ask must not render duplicate launchers');
+	assert.equal(document.querySelectorAll(selector).length, count, 'Ask belongs beside the page Search control');
+	if (expected !== undefined) assert.equal(count, expected, 'Ask matches the tested integration configuration');
+}
 let originalLinks;
 const destinations = new Set();
 const originalSummaries = [
@@ -38,9 +45,15 @@ for (const variant of hubVariants) {
 	assert.deepEqual(robots, ['noindex, nofollow'], variant.id);
 	assert.ok(document.querySelector('site-search dialog'), 'Search must exist outside the sidebar');
 	assert.ok(document.querySelector('.hub-tools'), 'Neutral prototype header must render');
+	checkAsk(document, '.hub-tools .warp-kapa-button');
 	assert.equal(document.querySelector('.warp-topic-nav'), null, 'No selected product navigation');
 	assert.equal(document.querySelectorAll('[data-hub-prototype] h3').length, 3);
 	if (isDirectory) {
+		assert.ok(document.querySelector('[data-hub-transition]'), 'A uses the shared global header');
+		assert.equal(document.querySelector('[data-hub-home]').getAttribute('href'), `${HUB_PROTOTYPE_PREFIX}${variant.id}/`);
+		assert.equal(document.querySelectorAll('[data-hub-resources-menu] a').length, 6);
+		assert.equal(document.querySelector('[data-hub-resources-menu]').hasAttribute('open'), false);
+		assert.equal(document.querySelectorAll('site-search').length, 1);
 		assert.equal(document.querySelector('.review-strip'), null, 'Selected A uses only visual comparison controls');
 		const toggles = [...document.querySelectorAll('[aria-label="Visual treatment"] a')];
 		assert.deepEqual(toggles.map((link) => link.getAttribute('href')), hubVisualTreatments.map((item) => `${HUB_PROTOTYPE_PREFIX}${item.variant}/`));
@@ -63,6 +76,7 @@ for (const variant of hubVariants) {
 		}
 		assert.equal(document.querySelectorAll('[data-hub-prototype] details').length, 0, 'Selected A has no bottom review dropdowns');
 	} else {
+		assert.equal(document.querySelector('[data-hub-transition]'), null, 'B/C keep their historical header');
 		assert.equal(document.querySelectorAll('[aria-label="Compare landing-page prototypes"] a[aria-current="page"]').length, 1);
 		assert.equal(document.querySelectorAll('[data-hub-prototype] details').length, 2, 'Reference layouts keep their review controls');
 	}
@@ -87,6 +101,39 @@ for (const variant of hubVariants) {
 		destinations.add(href);
 	}
 }
+
+for (const href of ['/', '/factories/', '/factories/quickstart/', '/quickstart/', '/agents/', '/agents/cli/', '/guides/', '/support-and-community/plans-and-billing/']) {
+	const { document } = parseHTML(await readFile(new URL(`.${href}index.html`, output), 'utf8'));
+	const hasSidebar = document.querySelector('html').hasAttribute('data-has-sidebar');
+	assert.equal(document.querySelectorAll('[data-hub-transition]').length, disabled ? 0 : 1, href);
+	assert.equal(document.querySelectorAll('[data-hub-home]').length, disabled ? 0 : 1, href);
+	if (disabled) {
+		checkAsk(document, '.warp-sidebar-search .warp-kapa-button', hasSidebar ? expectedAskCount : 0);
+		assert.equal(document.querySelector('[data-hub-resources-menu]'), null, href);
+		if (hasSidebar) {
+			assert.equal(document.querySelectorAll('.warp-sidebar-search site-search').length, 1, href);
+			assert.ok(document.querySelector('.topic-nav-slot .warp-topic-nav'), href);
+		}
+	} else {
+		checkAsk(document, '.hub-tools .warp-kapa-button');
+		assert.equal(document.querySelectorAll('.hub-tools site-search').length, 1, href);
+		assert.equal(document.querySelectorAll('site-search').length, 1, href);
+		assert.equal(document.querySelector('.warp-sidebar-search'), null, href);
+		assert.equal(document.querySelectorAll('.hub-secondary-navigation .warp-topic-nav').length, hasSidebar ? 1 : 0, href);
+		assert.equal(document.querySelectorAll('[data-hub-resources-menu] a').length, 6, href);
+		assert.equal(document.querySelector('[data-hub-home]').getAttribute('href'), `${HUB_PROTOTYPE_PREFIX}products/`, href);
+	}
+	assert.ok(document.querySelector('link[rel="canonical"]'), href);
+}
+
+const { document: api } = parseHTML(await readFile(new URL('api/index.html', output), 'utf8'));
+assert.equal(api.querySelector('.warp-topbar__docs').textContent.trim(), disabled ? 'Docs' : 'Docs home');
+assert.equal(api.querySelector('.warp-topbar__docs').getAttribute('href'), disabled ? '/' : `${HUB_PROTOTYPE_PREFIX}products/`);
+assert.equal(api.querySelectorAll('[data-hub-home]').length, disabled ? 0 : 1);
+assert.equal(api.querySelector('[data-hub-transition]'), null, 'Scalar keeps its specialized shell');
+assert.equal(api.querySelector('site-search'), null, 'Do not inject Starlight search into Scalar');
+assert.equal(api.querySelector('.warp-kapa-button'), null, 'Scalar keeps its specialized controls');
+assert.equal(api.querySelector('link[rel="canonical"]').getAttribute('href'), 'https://docs.warp.dev/api/');
 
 for (const href of destinations) {
 	const { document } = parseHTML(await readFile(new URL(`.${href}index.html`, output), 'utf8'));

@@ -18,9 +18,13 @@ import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import WarpTopicNav from './WarpTopicNav.astro';
 import DocsHubPrototypeHeader from './DocsHubPrototypeHeader.astro';
 import { isHubPrototypePath } from '../lib/docs-hub-prototype.mjs';
+import DocsHubTransitionHeader from './DocsHubTransitionHeader.astro';
+import { hubTransitionEnabled } from '../lib/docs-hub-transition.mjs';
+
+const transition = hubTransitionEnabled(import.meta.env.DEV, process.env.DOCS_HUB_PROTOTYPES, process.env.VERCEL_ENV, Astro.url.pathname);
 ---
 
-{isHubPrototypePath(Astro.url.pathname) ? <DocsHubPrototypeHeader /> : (
+{transition ? <DocsHubTransitionHeader /> : isHubPrototypePath(Astro.url.pathname) ? <DocsHubPrototypeHeader /> : (
 <>
 <div class="llms-directive sr-only" aria-hidden="true">
 	For the complete documentation in markdown, see <a href="/llms.txt">llms.txt</a>.

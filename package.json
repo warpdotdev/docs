@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "dev:hub": "npm run predev && astro dev --host localhost --port 4341",
     "build:hub": "DOCS_HUB_PROTOTYPES=1 npm run build",
-    "test:docs-hub": "node --test src/lib/docs-hub-prototype.test.mjs",
+    "test:docs-hub": "node --test src/lib/docs-hub-prototype.test.mjs src/lib/docs-hub-transition.test.mjs",
     "test:docs-hub-output": "node scripts/validate-docs-hub-prototypes.mjs",
     "predev": "node scripts/generate-openapi-json.mjs",
     "build": "astro build",

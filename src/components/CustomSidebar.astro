@@ -23,12 +23,17 @@ import Default from '@astrojs/starlight/components/Sidebar.astro';
 import Search from '@astrojs/starlight/components/Search.astro';
 import StarlightSidebarTopicsSidebar from 'starlight-sidebar-topics/components/Sidebar.astro';
 import KapaLauncher from './KapaLauncher.astro';
+import { hubTransitionEnabled } from '../lib/docs-hub-transition.mjs';
+
+const transition = hubTransitionEnabled(import.meta.env.DEV, process.env.DOCS_HUB_PROTOTYPES, process.env.VERCEL_ENV, Astro.url.pathname);
 ---
 
+{!transition && (
 <div class="warp-sidebar-search">
 	<Search />
 	<KapaLauncher />
 </div>
+)}
 <div class="md:sl-hidden">
 	<StarlightSidebarTopicsSidebar />
 </div>
