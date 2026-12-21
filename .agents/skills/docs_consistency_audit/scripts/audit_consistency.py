@@ -3029,10 +3029,17 @@ def blocked_report_command(args: argparse.Namespace) -> int:
 
 
 def slack_text(value: str, limit: int = 300) -> str:
-    """Keep evidence on one line and prevent Slack mentions/link injection."""
+    """Keep evidence on one line, truncate cleanly, and escape Slack markup."""
     value = " ".join(value.split())
     if len(value) > limit:
-        value = value[:limit - 1] + "…"
+        cut = value[:limit - 1]
+        sentence_end = cut.rfind(". ")
+        if sentence_end >= limit // 2:
+            value = cut[:sentence_end + 1]
+        else:
+            if " " in cut and cut.rfind(" ") >= limit // 2:
+                cut = cut[:cut.rfind(" ")]
+            value = cut.rstrip(" ,;:-.") + "…"
     return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
@@ -3344,12 +3351,14 @@ def finding_message(
     lifecycle = finding.get("lifecycle", "changed")
     if finding.get("reopened") and lifecycle == "changed":
         lifecycle = "reopened"
-    line = (
-        f"• {slack_text(lifecycle.capitalize())} · "
-        f"{slack_text(finding.get('severity', 'unknown'))} severity · "
-        f"{slack_text(finding.get('confidence', 'unknown'))} confidence: "
-        f"{slack_text(finding.get('title', 'Untitled finding'), 160)}"
-    )
+    tags = [
+        slack_text(lifecycle),
+        slack_text(finding.get("severity", "unknown")),
+    ]
+    confidence = finding.get("confidence", "high")
+    if confidence != "high":
+        tags.append(f"{slack_text(confidence)} confidence")
+    line = f"• *{slack_text(finding.get('title', 'Untitled finding'), 140)}* ({' · '.join(tags)})"
     claims = finding.get("claims", [])
     public_pages = []
     for claim in claims:
@@ -3364,20 +3373,24 @@ def finding_message(
             link = slack_link("https://docs.warp.dev" + route, route)
             if link not in public_pages:
                 public_pages.append(link)
-    # The title/rationale describes the conflict; full quotes belong in the artifact.
     if finding.get("rationale"):
-        line += "\n  " + slack_text(finding["rationale"])
-    if public_pages:
-        line += "\n  Pages: " + " · ".join(public_pages[:3])
+        line += "\n  " + slack_text(finding["rationale"], 180)
     if lifecycle == "resolved":
-        action = "Resolved in this comparison; no documentation edit requested."
+        action = "Resolved — no edit needed"
     elif fixed_finding_ids and finding.get("finding_id") in fixed_finding_ids:
-        action = "Draft fix opened in the linked PR."
+        action = "Draft fix PR opened"
     elif is_human_review_finding(finding):
-        action = "Human policy review required before editing these claims."
+        action = "Needs human policy review"
     else:
-        action = finding.get("suggested_resolution") or "Review the conflicting claims before editing."
-    return line + "\n  Action: " + slack_text(action)
+        action = slack_text(
+            finding.get("suggested_resolution") or "Review conflicting claims",
+            140,
+        )
+    if public_pages:
+        line += f"\n  {' · '.join(public_pages[:3])} — {action}"
+    else:
+        line += f"\n  {action}"
+    return line
 
 
 def render_notification(
@@ -3452,21 +3465,23 @@ def render_notification(
         "partial": "partial audit",
         "blocked": "could not check docs",
     }[coverage]
-    lines = [
-        f"*Docs consistency audit — {outcome}*",
-        "Checks public documentation for conflicting or stale claims and opens draft fix PRs for eligible authority-backed findings.",
-        "",
-    ]
+    lines = [f"*Docs consistency audit — {outcome}*"]
     pages, total = context.get("pages_extracted"), context.get("total_pages")
     coverage_text = (
-        f"{pages}/{total} pages extracted."
+        f"{pages}/{total} pages scanned"
         if pages is not None and total is not None
-        else f"{pages} pages extracted; total unavailable."
+        else f"{pages} pages scanned (total unknown)"
         if pages is not None
-        else "Page coverage was not recorded."
+        else "page coverage unknown"
     )
-    if not blocked and "pages_reused" in context:
-        coverage_text += f" {context['pages_reused']} unchanged pages reused from saved claims."
+    if not blocked and context.get("pages_reused"):
+        coverage_text += f" ({context['pages_reused']} cached)"
+    no_completed_full_audit = (
+        coverage != "complete"
+        and context.get("prior_state_available")
+        and "last_completed_run" in context
+        and context["last_completed_run"] is None
+    )
     if blocked:
         failure = artifact.get("failure", {})
         stage = failure.get("stage", "unknown")
@@ -3475,76 +3490,84 @@ def render_notification(
         explanation, action = FAILURE_MESSAGES.get(
             failure.get("code"), FAILURE_MESSAGES["unknown"],
         )
-        lines.extend([
-            f"*What happened:* {explanation}",
-            f"*Stopped at:* {stage.replace('-', ' ')}. {coverage_text}",
-            "*What changed:* No new results are available from this blocked audit.",
-        ])
+        lines.append(
+            f"Stopped during {stage.replace('-', ' ')} ({coverage_text}): {explanation}"
+        )
         if context.get("prior_state_available") and "active" in summary:
             count = summary["active"]
-            saved_findings = "finding remains" if count == 1 else "findings remain"
-            lines.append(
-                f"{count} previously active {saved_findings} in saved history; "
-                "this run did not verify their current status."
+            history_note = (
+                f"No new results. {count} previously active "
+                f"{'finding' if count == 1 else 'findings'} in saved history "
+                f"{'was' if count == 1 else 'were'} not rechecked."
             )
+            if no_completed_full_audit:
+                history_note += " No completed full audit yet."
+            lines.append(history_note)
         else:
-            lines.append("Saved findings were not loaded; their current count is unknown.")
+            lines.append("No new results. Saved findings were not loaded; their count is unknown.")
         lines.append("*Next action:* " + action)
     else:
-        lines.extend([
-            f"*Coverage:* {coverage_text}",
-            (
-                f"*What changed:* {summary.get('new', 0)} new · "
-                f"{summary.get('changed', 0)} changed · "
-                f"{summary.get('resolved', 0) if coverage == 'complete' else 0} resolved · "
-                f"{summary.get('existing', 0)} unchanged active · {summary.get('active', 0)} active total."
-            ),
-        ])
+        change_parts = []
+        for key, label in (("new", "new"), ("changed", "changed")):
+            if summary.get(key, 0):
+                change_parts.append(f"{summary[key]} {label}")
+        if coverage == "complete" and summary.get("resolved", 0):
+            change_parts.append(f"{summary['resolved']} resolved")
+        if not change_parts:
+            change_parts.append("No new findings")
+        change_parts.append(f"{summary.get('active', 0)} active total")
+        lines.append(f"{' · '.join(change_parts)} | {coverage_text}")
         if coverage == "partial":
-            lines.append(
-                "Coverage is incomplete. Prior findings are not resolved by this run; "
-                f"{context.get('carried_forward', 'an unknown number of')} active findings "
-                "were carried forward without rechecking."
-            )
-        lines.extend(finding_message(item, fixed_finding_ids) for item in titles)
-        if len(actionable) > len(titles):
-            count = len(actionable) - len(titles)
-            remainder = "change is" if count == 1 else "changes are"
-            lines.append(f"{count} more {remainder} in the audit history.")
+            carried = context.get("carried_forward")
+            if isinstance(carried, int):
+                carried_text = f"{carried} older {'finding' if carried == 1 else 'findings'} carried forward without rechecking"
+            else:
+                carried_text = "older findings carried forward without rechecking"
+            caveat = f"Partial run: {carried_text}; none resolved."
+            if no_completed_full_audit:
+                caveat += " No completed full audit yet."
+            lines.append(f"_{caveat}_")
+        if titles:
+            lines.extend(["", "*Changes*"])
+            lines.extend(finding_message(item, fixed_finding_ids) for item in titles)
+            if len(actionable) > len(titles):
+                count = len(actionable) - len(titles)
+                lines.append(f"+{count} more in audit history.")
         if fix_status == "opened" and fix_pr_url:
             fixed_count = len(fixed_finding_ids) or len(fixed_titles)
-            count_label = f"{fixed_count} {'finding' if fixed_count == 1 else 'findings'}" if fixed_count else "eligible findings"
-            fix_line = f"*Draft fix PR:* {slack_link(fix_pr_url, 'Draft fix PR')} ({count_label})."
-            notes = []
+            details = [
+                f"{fixed_count} {'finding' if fixed_count == 1 else 'findings'}"
+                if fixed_count
+                else "eligible findings"
+            ]
             if skipped_open_pr_count:
-                notes.append(f"{skipped_open_pr_count} skipped (covered by open PR)")
+                details.append(f"{skipped_open_pr_count} skipped, open PR")
             if deferred_by_cap_count:
-                notes.append(f"{deferred_by_cap_count} deferred by per-run cap")
+                details.append(f"{deferred_by_cap_count} deferred to next run")
             if failed_validation_count:
-                notes.append(f"{failed_validation_count} dropped after validation failure")
-            if notes:
-                fix_line += " " + "; ".join(notes) + "."
-            lines.append(fix_line)
+                details.append(f"{failed_validation_count} dropped after validation")
+            lines.extend([
+                "",
+                f"*Draft fix PR:* {slack_link(fix_pr_url, 'Draft fix PR')} ({' · '.join(details)})",
+            ])
             for title in fixed_titles[:3]:
-                lines.append(f"• {slack_text(title, 160)}")
+                lines.append(f"• {slack_text(title, 140)}")
         elif fix_failed:
+            fix_word = "fix" if failed_validation_count == 1 else "fixes"
             if failed_validation_count > 0 and fix_error:
-                fix_word = "fix" if failed_validation_count == 1 else "fixes"
-                lines.append(
-                    f"*Auto-fix:* Draft fix PR creation failed ({slack_text(fix_error, 160)}; "
-                    f"{failed_validation_count} {fix_word} failed validation); saved audit state was preserved."
+                fail_line = (
+                    f"*Auto-fix failed:* {slack_text(fix_error, 140)} "
+                    f"({failed_validation_count} {fix_word} failed validation). Audit state preserved."
                 )
             elif failed_validation_count > 0:
-                fix_word = "fix" if failed_validation_count == 1 else "fixes"
-                lines.append(
-                    f"*Auto-fix:* {failed_validation_count} selected {fix_word} failed validation; "
-                    "no draft fix PR was opened and saved audit state was preserved."
+                fail_line = (
+                    f"*Auto-fix failed:* {failed_validation_count} selected {fix_word} failed validation; "
+                    "no draft fix PR opened. Audit state preserved."
                 )
             else:
-                error_suffix = f" ({slack_text(fix_error, 160)})" if fix_error else ""
-                lines.append(
-                    f"*Auto-fix:* Draft fix PR creation failed{error_suffix}; saved audit state was preserved."
-                )
+                error_suffix = f" ({slack_text(fix_error, 140)})" if fix_error else ""
+                fail_line = f"*Auto-fix failed:* Draft fix PR creation failed{error_suffix}. Audit state preserved."
+            lines.extend(["", fail_line])
         active_human_review = sorted(
             [
                 item for item in (artifact.get("active_findings") or [])
@@ -3560,65 +3583,36 @@ def render_notification(
         )
         if active_human_review and (fix_status == "opened" or fix_failed):
             hr_count = len(active_human_review)
-            hr_word = "finding" if hr_count == 1 else "findings"
             carried_count = sum(
                 1 for item in active_human_review
                 if item.get("carried_forward_due_to_incomplete_run")
             )
             if carried_count == hr_count:
-                lines.append(
-                    f"*Remaining human-review findings:* {hr_count} active {hr_word} "
-                    "in saved history (carried forward; not rechecked in this run)."
-                )
+                hr_header = f"*Needs human review ({hr_count}, carried forward — not rechecked):*"
             elif carried_count > 0:
-                lines.append(
-                    f"*Remaining human-review findings:* {hr_count} active {hr_word} "
-                    f"({carried_count} carried forward in saved history; not rechecked in this run)."
-                )
+                hr_header = f"*Needs human review ({hr_count}, {carried_count} carried forward — not rechecked):*"
             else:
-                lines.append(
-                    f"*Remaining human-review findings:* {hr_count} active {hr_word} requiring manual policy review."
-                )
+                hr_header = f"*Needs human review ({hr_count}):*"
+            lines.extend(["", hr_header])
             for item in active_human_review[:3]:
                 cat = slack_text(str(item.get("category") or item.get("topic") or "policy"))
                 sev = slack_text(str(item.get("severity", "unknown")))
                 title = slack_text(str(item.get("title", "Untitled finding")), 140)
-                carried_tag = (
-                    " · saved history, not rechecked"
-                    if item.get("carried_forward_due_to_incomplete_run")
-                    else ""
-                )
-                lines.append(f"• {sev} severity · {cat}{carried_tag}: {title}")
+                item_tags = [sev, cat]
+                if item.get("carried_forward_due_to_incomplete_run"):
+                    item_tags.append("not rechecked")
+                lines.append(f"• *{title}* ({' · '.join(item_tags)})")
             if hr_count > 3:
-                extra = hr_count - 3
-                extra_word = "finding is" if extra == 1 else "findings are"
-                lines.append(f"{extra} more human-review {extra_word} in saved history.")
-        if any(item.get("lifecycle") != "resolved" for item in actionable):
-            lines.append("*Next action:* Review the changes above.")
-        elif fix_status == "opened" and fix_pr_url:
-            lines.append("*Next action:* Review the draft fix PR above.")
-        elif fix_failed:
-            lines.append("*Next action:* Inspect the run details for the auto-fix failure; saved audit state was preserved.")
-        else:
-            lines.append("*Next action:* No edits requested for these resolved findings.")
-    if (
-        coverage != "complete"
-        and context.get("prior_state_available")
-        and "last_completed_run" in context
-        and context["last_completed_run"] is None
-    ):
-        lines.append("Saved history records no completed full audit.")
+                lines.append(f"+{hr_count - 3} more in audit history.")
     links = []
     if fix_status == "opened" and fix_pr_url:
         links.append(slack_link(fix_pr_url, "Draft fix PR"))
     if run_url:
         links.append(slack_link(run_url, "Run details"))
     if state_pr_url:
-        links.append(slack_link(state_pr_url, "Saved findings and audit history"))
+        links.append(slack_link(state_pr_url, "Audit history (state only, no docs fixes)"))
     if links:
         lines.extend(["", " · ".join(links)])
-    if state_pr_url:
-        lines.append("Saved findings and audit history stores audit state; it contains no documentation fixes.")
     return {
         "should_post": should_post,
         "reason": (
