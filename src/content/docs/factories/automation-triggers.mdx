@@ -146,7 +146,7 @@ Use `provider: github`. Events are scoped to repositories available through the 
 | `pull_request_opened`, `pull_request_ready`, `pull_request_reopened` | `repos`, `base_branches`, `pr_numbers`, `paths`, `assignees`, `authors`, `labels`, `keywords`, `skip_bots` | `{repos: [acme/api], base_branches: [main]}` |
 | `pull_request_closed`, `pull_request_dequeued`, `pull_request_enqueued`, `pull_request_labeled`, `pull_request_merged`, `pull_request_synchronized` | `repos`, `base_branches`, `pr_numbers`, `paths`, `assignees`, `authors`, `labels`, `skip_bots` | `{repos: [acme/api], pr_numbers: [42]}` |
 | `pull_request_review_requested` | `repos`, `reviewers`, `reviewer_teams`, `authors`, `skip_bots` | `{repos: [acme/api], reviewers: [alex]}` |
-| `pull_request_review_submitted` | `repos`, `mentioned`, `labels`, `review_states`, `authors`, `keywords`, `skip_bots` | `{repos: [acme/api], review_states: [changes_requested]}` |
+| `pull_request_review_submitted` | `repos`, `mentioned`, `labels`, `review_states`, `reviewers`, `authors`, `keywords`, `skip_bots` | `{repos: [acme/api], review_states: [changes_requested]}` |
 | `push` | `repos`, `branches`, `paths`, `skip_bots` | `{repos: [acme/api], branches: [main]}` |
 | `check_suite_completed` | `repos`, `conclusions`, `branches`, `labels`, `authors`, `skip_bots` | `{repos: [acme/api], conclusions: [failure]}` |
 | `workflow_run_completed` | `repos`, `conclusions`, `branches`, `workflows`, `labels`, `authors`, `skip_bots` | `{repos: [acme/api], workflows: [CI], conclusions: [failure]}` |
