@@ -26,7 +26,7 @@
       "quote": "~/.warp_cli/settings.toml",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "The settings file",
         "heading_anchor": "the-settings-file",
         "line_end": 17,
@@ -71,7 +71,7 @@
       "quote": "~/.config/warp-terminal/cli/settings.toml",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "The settings file",
         "heading_anchor": "the-settings-file",
         "line_end": 18,
@@ -114,7 +114,7 @@
       "quote": "%LOCALAPPDATA%\\warp\\Warp\\config\\cli\\settings.toml",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "The settings file",
         "heading_anchor": "the-settings-file",
         "line_end": 19,
@@ -155,7 +155,7 @@
       "quote": "CLI settings are local to your machine and are never synced to the cloud.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "The settings file",
         "heading_anchor": "the-settings-file",
         "line_end": 29,
@@ -196,7 +196,7 @@
       "quote": "the app and the CLI keep separate settings files, so changing one never affects the other.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "The settings file",
         "heading_anchor": "the-settings-file",
         "line_end": 29,
@@ -239,7 +239,7 @@
       "quote": "The CLI watches the file while it's running and reloads most values as you save, so edits take effect without a restart. Theme edits are the exception: they apply the next time you run `/theme` or restart the CLI.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "Edit the file directly",
         "heading_anchor": "edit-the-file-directly",
         "line_end": 38,
@@ -280,7 +280,7 @@
       "quote": "If a value is invalid, the CLI logs the problem and uses the default for that setting instead.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "Edit the file directly",
         "heading_anchor": "edit-the-file-directly",
         "line_end": 38,
@@ -321,7 +321,7 @@
       "quote": "**`/theme auto`** - Matches the host terminal's background (default).",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "Themes",
         "heading_anchor": "themes",
         "line_end": 58,
@@ -364,7 +364,7 @@
       "quote": "In auto mode, detection runs at startup",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "Themes",
         "heading_anchor": "themes",
         "line_end": 64,
@@ -407,7 +407,7 @@
       "quote": "Seconds per full rotation, from 1 through 60.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "Start screen",
         "heading_anchor": "start-screen",
         "line_end": 107,
@@ -451,7 +451,7 @@
       "quote": "Off by default, and applied as soon as you save the setting.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "Start screen",
         "heading_anchor": "start-screen",
         "line_end": 109,
@@ -492,7 +492,7 @@
       "quote": "When you `cd`, project rules and skills re-scope to the new directory automatically.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "Project context and rules",
         "heading_anchor": "project-context-and-rules",
         "line_end": 117,
@@ -533,7 +533,7 @@
       "quote": "A rule file at `~/.agents/AGENTS.md` applies across all projects on your machine.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "Project context and rules",
         "heading_anchor": "project-context-and-rules",
         "line_end": 122,
@@ -574,7 +574,7 @@
       "quote": "Credentials and OAuth state are never copied, so MCP servers that require authentication prompt you to re-authenticate.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "Bundled skills",
         "heading_anchor": "bundled-skills",
         "line_end": 137,
@@ -615,11 +615,11 @@
       "quote": "The CLI reads MCP servers from its global config file only. Project-scoped MCP config files in repositories are not detected.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "MCP servers",
         "heading_anchor": "mcp-servers",
-        "line_end": 146,
-        "line_start": 146,
+        "line_end": 152,
+        "line_start": 152,
         "path": "src/content/docs/agents/cli/configuration.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/cli/configuration/",
@@ -656,7 +656,7 @@
       "quote": "The CLI keeps its own MCP server configuration, separate from the Warp app's",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "MCP servers",
         "heading_anchor": "mcp-servers",
         "line_end": 141,
@@ -697,11 +697,11 @@
       "quote": "Configured servers start automatically once you're logged in.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/configuration.mdx",
-        "content_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+        "content_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
         "heading": "MCP servers",
         "heading_anchor": "mcp-servers",
-        "line_end": 143,
-        "line_start": 143,
+        "line_end": 149,
+        "line_start": 149,
         "path": "src/content/docs/agents/cli/configuration.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/cli/configuration/",
@@ -715,7 +715,7 @@
       }
     }
   ],
-  "page_sha256": "b91d812a509d4098f7490c56cbd4f5bf7e446351c13fafa980acecd4eac607fa",
+  "page_sha256": "5083f93468ded290448d908657610a313f8a18ca87904d5bf009aa3aa9a1a0b7",
   "path": "src/content/docs/agents/cli/configuration.mdx",
   "schema_version": 1
 }

@@ -4,7 +4,7 @@
       "claim_content_fingerprint": "sha256:2b23559b06bead64408dbba980258c7c48a34fb989225203155374a54c471c9d",
       "claim_id": "sha256:5e2a6dd6e15e92de3ead96af1acdd2c694b705df30cd1536b27edc9c3afca48c",
       "entity": "agent_mode_codebase_context_auto_indexing",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "default",
       "qualifiers": {
@@ -25,7 +25,7 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/codebase-context",
         "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
         "heading": "Indexing your codebase",
         "heading_anchor": "indexing-your-codebase",
         "line_end": 33,
@@ -47,7 +47,7 @@
       "claim_content_fingerprint": "sha256:75eb6d3aa45c56a0ca0a1eac608d3a0fc991edd07e7b30c819ee776c62e55521",
       "claim_id": "sha256:a23159061399b7d7b939389ccae6a5cf54542b356190f6f0141ae844b7265bf8",
       "entity": "git-worktrees",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "indexed-separately",
       "qualifiers": {
@@ -68,7 +68,7 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/codebase-context",
         "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
         "heading": "Indexing your codebase",
         "heading_anchor": "indexing-your-codebase",
         "line_end": 33,
@@ -90,7 +90,7 @@
       "claim_content_fingerprint": "sha256:2c535602537ae1bff786a8cb2478bf599447ff1f064799db1e1f662a4bdeb697",
       "claim_id": "sha256:7cd712de58b0fccb9dbd0ef5afe40707194e8b714ad43fa81a6c1e278ee26458",
       "entity": "codebase-context",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "code-stored-on-warp-servers",
       "qualifiers": {
@@ -111,7 +111,7 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/codebase-context",
         "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
         "heading": "Indexing your codebase",
         "heading_anchor": "indexing-your-codebase",
         "line_end": 36,
@@ -133,7 +133,7 @@
       "claim_content_fingerprint": "sha256:652ce21fff491b6970af2a52b900d4a2f2f0f55b6d56dabdd276899b977ef68e",
       "claim_id": "sha256:153975a8095e68b591f1ee8509ed2170a0152a939cf7d69aa0b509bb06e71b5d",
       "entity": "codebase-context",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "available",
       "qualifiers": {
@@ -158,7 +158,7 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/codebase-context",
         "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
         "heading": "Indexing your codebase",
         "heading_anchor": "indexing-your-codebase",
         "line_end": 39,
@@ -180,7 +180,7 @@
       "claim_content_fingerprint": "sha256:38151b8f810952641967bf17cfbf78d89be03b3caea141f788f37a78c7aedb89",
       "claim_id": "sha256:89e01ae7a49f31f5754ee46b9acc23d493843ed402fa6d59f6284d5dcca2711c",
       "entity": "codebase-context",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "available",
       "qualifiers": {
@@ -203,7 +203,7 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/codebase-context",
         "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
         "heading": "Indexing your codebase",
         "heading_anchor": "indexing-your-codebase",
         "line_end": 39,
@@ -225,7 +225,7 @@
       "claim_content_fingerprint": "sha256:99e0fd71f47691f698ec6b1e64a54989721fe9a15c81c2f0e29fcf854a5c871d",
       "claim_id": "sha256:7105b4f74cbb868adfbaead582400989dbc0abbe355d0c1397b237a5175cecd4",
       "entity": "codebase-context",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "usable-before-indexing-completes",
       "qualifiers": {
@@ -246,7 +246,7 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/codebase-context",
         "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
         "heading": "Indexing your codebase",
         "heading_anchor": "indexing-your-codebase",
         "line_end": 59,
@@ -265,370 +265,10 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:d7cb7a235d0f9a1e138499787234cdbe18e2050693c24e04f87fc38ae16c31a7",
-      "claim_id": "sha256:6c719eb7ec5a79678b79673ca9ef92353522e82376a5df6e8ff45bc2323a96de",
-      "entity": "codebase-context",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "max-codebases",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "free"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Free** - Up to 3 codebases and **3,000 files per repository**.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/codebase-context",
-        "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
-        "heading": "File and codebase limits",
-        "heading_anchor": "file-and-codebase-limits",
-        "line_end": 89,
-        "line_start": 89,
-        "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/codebase-context/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "plan-gating",
-      "value": {
-        "normalized": 3,
-        "raw": 3,
-        "type": "integer"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:a3819bd68dbace447e375f95473e095e8508fc1b576e7184d6edcfd76db8dd0c",
-      "claim_id": "sha256:516410137369238b3e240d191d756c5a336c3329d5f17f710ec7089a0788f92e",
-      "entity": "codebase-context",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "max-files-per-repository",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "free"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Free** - Up to 3 codebases and **3,000 files per repository**.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/codebase-context",
-        "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
-        "heading": "File and codebase limits",
-        "heading_anchor": "file-and-codebase-limits",
-        "line_end": 89,
-        "line_start": 89,
-        "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/codebase-context/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "plan-gating",
-      "value": {
-        "normalized": 3000,
-        "raw": 3000,
-        "type": "integer"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:5d74d6fcaa8d6fdeb4be2efccc6f173573feece34dea580e5db6727b09ffc7e9",
-      "claim_id": "sha256:9c4757b20d828fabf92f42995a20887acadf180ead9d6d9a681cbc34c8e026d4",
-      "entity": "codebase-context",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "max-codebases",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "build"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Build and Max** - Up to 40 codebases and **100,000 files per repository**.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/codebase-context",
-        "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
-        "heading": "File and codebase limits",
-        "heading_anchor": "file-and-codebase-limits",
-        "line_end": 90,
-        "line_start": 90,
-        "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/codebase-context/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "plan-gating",
-      "value": {
-        "normalized": 40,
-        "raw": 40,
-        "type": "integer"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:62003a6674a9f115556a500080c6b4590651c69e61b38e2a4ad1b6302d7082cf",
-      "claim_id": "sha256:a824f37c3a798b74218c41969f48d2f92019ce0082a3c42d86785523d071ddcd",
-      "entity": "codebase-context",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "max-files-per-repository",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "build"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Build and Max** - Up to 40 codebases and **100,000 files per repository**.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/codebase-context",
-        "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
-        "heading": "File and codebase limits",
-        "heading_anchor": "file-and-codebase-limits",
-        "line_end": 90,
-        "line_start": 90,
-        "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/codebase-context/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "plan-gating",
-      "value": {
-        "normalized": 100000,
-        "raw": 100000,
-        "type": "integer"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:74cc218ef302783ddebbdb142367b06357651e0ba5fc3206e28d754cc8195ab1",
-      "claim_id": "sha256:60f2d3cd1a4961403814f68470d708496296627e25306cf2c0c645f29edc58be",
-      "entity": "codebase-context",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "max-codebases",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "max"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Build and Max** - Up to 40 codebases and **100,000 files per repository**.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/codebase-context",
-        "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
-        "heading": "File and codebase limits",
-        "heading_anchor": "file-and-codebase-limits",
-        "line_end": 90,
-        "line_start": 90,
-        "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/codebase-context/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "plan-gating",
-      "value": {
-        "normalized": 40,
-        "raw": 40,
-        "type": "integer"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:bb94e84aa1cf9eb4b462c0d77d5189aeb3deef815ca6bc7dea06dbef61bd86bc",
-      "claim_id": "sha256:7baf73eaec8995812136d7c13896b14dccd4c7256ffe30067c6975922bb401b9",
-      "entity": "codebase-context",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "max-files-per-repository",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "max"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Build and Max** - Up to 40 codebases and **100,000 files per repository**.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/codebase-context",
-        "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
-        "heading": "File and codebase limits",
-        "heading_anchor": "file-and-codebase-limits",
-        "line_end": 90,
-        "line_start": 90,
-        "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/codebase-context/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "plan-gating",
-      "value": {
-        "normalized": 100000,
-        "raw": 100000,
-        "type": "integer"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:6fd16a82abd0cbf54e62db5fea75d2f7f9878ffac06d9c026f2d65faf2bf68ba",
-      "claim_id": "sha256:f03f9d8b3c8c0329e0e5e042f1c19bb2072c323ced928fd219114a8410d0fd00",
-      "entity": "codebase-context",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "max-codebases",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "business"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Business** - Up to 80 codebases and **100,000 files per repository**.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/codebase-context",
-        "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
-        "heading": "File and codebase limits",
-        "heading_anchor": "file-and-codebase-limits",
-        "line_end": 91,
-        "line_start": 91,
-        "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/codebase-context/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "plan-gating",
-      "value": {
-        "normalized": 80,
-        "raw": 80,
-        "type": "integer"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:9030a380b7a26ba7fa5a8e46f587740184aa32312611952c55e0e89b74188033",
-      "claim_id": "sha256:f1d2bf560f2f0f090c2f684230ec4621ce6266f3a01f933becf7b2aa3f3391bb",
-      "entity": "codebase-context",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "max-files-per-repository",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "business"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Business** - Up to 80 codebases and **100,000 files per repository**.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/codebase-context",
-        "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
-        "heading": "File and codebase limits",
-        "heading_anchor": "file-and-codebase-limits",
-        "line_end": 91,
-        "line_start": 91,
-        "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/codebase-context/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "plan-gating",
-      "value": {
-        "normalized": 100000,
-        "raw": 100000,
-        "type": "integer"
-      }
-    },
-    {
       "claim_content_fingerprint": "sha256:0a66b3337c4be7b17558d11bcb5895ac4f70bd605e7ddc34626f28acc94ef5be",
       "claim_id": "sha256:609fe35f0fd4693fcc86fc9c974921f189333f1d576ca272dc4dfff9175f334a",
       "entity": "codebase-context",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "limits",
       "qualifiers": {
@@ -651,11 +291,11 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/codebase-context",
         "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
         "heading": "File and codebase limits",
         "heading_anchor": "file-and-codebase-limits",
-        "line_end": 92,
-        "line_start": 92,
+        "line_end": 91,
+        "line_start": 91,
         "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/codebase-context/",
@@ -673,7 +313,7 @@
       "claim_content_fingerprint": "sha256:bba69a1275d8260f7ef49c538cd01e60ef2962a6600336930ed5bb6dfc056c8a",
       "claim_id": "sha256:230688ab8aa8343c59010435047760a66c4fbd110711f53e6097a3d84b18db81",
       "entity": "codebase-context",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "ignore-files",
       "qualifiers": {
@@ -694,11 +334,11 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/codebase-context",
         "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
         "heading": "Ignore files",
         "heading_anchor": "ignore-files",
-        "line_end": 106,
-        "line_start": 100,
+        "line_end": 105,
+        "line_start": 99,
         "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/codebase-context/",
@@ -728,7 +368,7 @@
       "claim_content_fingerprint": "sha256:f9da381fd669023d5b0a9585b1e648676b3ac53d0c8fb6b6a9b4f0d4c540adee",
       "claim_id": "sha256:6538338fc2f9cee74bc8f7c278bf71df2b96e2daf65eec99b42cc438d0059def",
       "entity": "codebase-context",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "ignored-files-count-toward-limit",
       "qualifiers": {
@@ -749,11 +389,11 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/codebase-context",
         "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
         "heading": "Ignore files",
         "heading_anchor": "ignore-files",
-        "line_end": 111,
-        "line_start": 111,
+        "line_end": 110,
+        "line_start": 110,
         "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/codebase-context/",
@@ -771,7 +411,7 @@
       "claim_content_fingerprint": "sha256:56694bcf1e3f1e5d7ab1e2a91fd37a2de1af97d5bfcc0f26bc9c89735dccb211",
       "claim_id": "sha256:b110b369f152811a16a4e8033a531857a61e301959ee42b5e230f900447fec8d",
       "entity": "codebase-context",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "available",
       "qualifiers": {
@@ -796,11 +436,11 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/codebase-context",
         "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
         "heading": "Codebase Context in cloud agent runs",
         "heading_anchor": "codebase-context-in-cloud-agent-runs",
-        "line_end": 116,
-        "line_start": 116,
+        "line_end": 115,
+        "line_start": 115,
         "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/codebase-context/",
@@ -818,7 +458,7 @@
       "claim_content_fingerprint": "sha256:b93585107c7f53c6a8987f6b3d4f91a4a9dc95d4dd63016886a1b68d713a3f40",
       "claim_id": "sha256:7a227a1fd4c219eedc9b07a9c54356d17bfa3460732b51bfeb6d7da5d1d36d90",
       "entity": "cloud-codebase-context",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "requires-additional-configuration",
       "qualifiers": {
@@ -841,11 +481,11 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/codebase-context",
         "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
         "heading": "Codebase Context in cloud agent runs",
         "heading_anchor": "codebase-context-in-cloud-agent-runs",
-        "line_end": 118,
-        "line_start": 118,
+        "line_end": 117,
+        "line_start": 117,
         "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/codebase-context/",
@@ -863,7 +503,7 @@
       "claim_content_fingerprint": "sha256:a3a6375dc5e0a9b57d1e118f42345fdb6e7e0aa11f8b9b2ae9329b2554f80485",
       "claim_id": "sha256:8b78da2343fa7c38125da830d62024b143903248b12149e6dd41e253b5dfd3e0",
       "entity": "cross-repo-context",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "requires-indexed-repository",
       "qualifiers": {
@@ -884,11 +524,11 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/codebase-context",
         "canonical_route": "/agents/capabilities/codebase-context",
-        "content_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
         "heading": "Multi-repo context",
         "heading_anchor": "multi-repo-context",
-        "line_end": 129,
-        "line_start": 129,
+        "line_end": 128,
+        "line_start": 128,
         "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/codebase-context/",
@@ -901,9 +541,369 @@
         "raw": true,
         "type": "boolean"
       }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2cf0e3b072f3fac3ae764f763fc300b07764b1536ffad515fe2400f5ab8083fd",
+      "claim_id": "sha256:6c719eb7ec5a79678b79673ca9ef92353522e82376a5df6e8ff45bc2323a96de",
+      "entity": "codebase-context",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "max-codebases",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "free"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Free** - Up to 3 codebases and **5,000 files per repository**.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/codebase-context",
+        "canonical_route": "/agents/capabilities/codebase-context",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
+        "heading": "File and codebase limits",
+        "heading_anchor": "file-and-codebase-limits",
+        "line_end": 89,
+        "line_start": 89,
+        "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/codebase-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": 3,
+        "raw": 3,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6a17b1c4587da2625627e3d3762712c3a8cbd35e3e7ae2b9c682e43f456c1ceb",
+      "claim_id": "sha256:516410137369238b3e240d191d756c5a336c3329d5f17f710ec7089a0788f92e",
+      "entity": "codebase-context",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "max-files-per-repository",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "free"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Free** - Up to 3 codebases and **5,000 files per repository**.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/codebase-context",
+        "canonical_route": "/agents/capabilities/codebase-context",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
+        "heading": "File and codebase limits",
+        "heading_anchor": "file-and-codebase-limits",
+        "line_end": 89,
+        "line_start": 89,
+        "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/codebase-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": 5000,
+        "raw": 5000,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5a0d74188237b2d28cbf6176c5b3255bf4f40851541b27c2cf8b9802139c2def",
+      "claim_id": "sha256:9c4757b20d828fabf92f42995a20887acadf180ead9d6d9a681cbc34c8e026d4",
+      "entity": "codebase-context",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "max-codebases",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "build"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Build, Max, and Business** - Up to 40 codebases and **100,000 files per repository**.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/codebase-context",
+        "canonical_route": "/agents/capabilities/codebase-context",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
+        "heading": "File and codebase limits",
+        "heading_anchor": "file-and-codebase-limits",
+        "line_end": 90,
+        "line_start": 90,
+        "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/codebase-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": 40,
+        "raw": 40,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7552f4ee9d5d842f4141e161cdfc9240b965b49455d870560bec3ea93a802977",
+      "claim_id": "sha256:a824f37c3a798b74218c41969f48d2f92019ce0082a3c42d86785523d071ddcd",
+      "entity": "codebase-context",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "max-files-per-repository",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "build"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Build, Max, and Business** - Up to 40 codebases and **100,000 files per repository**.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/codebase-context",
+        "canonical_route": "/agents/capabilities/codebase-context",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
+        "heading": "File and codebase limits",
+        "heading_anchor": "file-and-codebase-limits",
+        "line_end": 90,
+        "line_start": 90,
+        "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/codebase-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": 100000,
+        "raw": 100000,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e04e47a5a7a7a30638bda0c08a68acac97c0e48443b2fc4aacf8984bec654871",
+      "claim_id": "sha256:60f2d3cd1a4961403814f68470d708496296627e25306cf2c0c645f29edc58be",
+      "entity": "codebase-context",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "max-codebases",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "max"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Build, Max, and Business** - Up to 40 codebases and **100,000 files per repository**.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/codebase-context",
+        "canonical_route": "/agents/capabilities/codebase-context",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
+        "heading": "File and codebase limits",
+        "heading_anchor": "file-and-codebase-limits",
+        "line_end": 90,
+        "line_start": 90,
+        "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/codebase-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": 40,
+        "raw": 40,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2f4c497bb417b3b6370066730ff13e760089a2ba84b8ee43baca16090d544a10",
+      "claim_id": "sha256:7baf73eaec8995812136d7c13896b14dccd4c7256ffe30067c6975922bb401b9",
+      "entity": "codebase-context",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "max-files-per-repository",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "max"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Build, Max, and Business** - Up to 40 codebases and **100,000 files per repository**.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/codebase-context",
+        "canonical_route": "/agents/capabilities/codebase-context",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
+        "heading": "File and codebase limits",
+        "heading_anchor": "file-and-codebase-limits",
+        "line_end": 90,
+        "line_start": 90,
+        "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/codebase-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": 100000,
+        "raw": 100000,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:53c89885d11d2dd89ba6c9e4f4d255e46e3a4996298b2a85ecf958fbfed042e7",
+      "claim_id": "sha256:f03f9d8b3c8c0329e0e5e042f1c19bb2072c323ced928fd219114a8410d0fd00",
+      "entity": "codebase-context",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "max-codebases",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "business"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Build, Max, and Business** - Up to 40 codebases and **100,000 files per repository**.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/codebase-context",
+        "canonical_route": "/agents/capabilities/codebase-context",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
+        "heading": "File and codebase limits",
+        "heading_anchor": "file-and-codebase-limits",
+        "line_end": 90,
+        "line_start": 90,
+        "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/codebase-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": 40,
+        "raw": 40,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d14d86052b08b34087ece640c5dd3887bd88b25a78eff46c8183ffd50d1af385",
+      "claim_id": "sha256:f1d2bf560f2f0f090c2f684230ec4621ce6266f3a01f933becf7b2aa3f3391bb",
+      "entity": "codebase-context",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "max-files-per-repository",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "business"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Build, Max, and Business** - Up to 40 codebases and **100,000 files per repository**.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/codebase-context",
+        "canonical_route": "/agents/capabilities/codebase-context",
+        "content_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
+        "heading": "File and codebase limits",
+        "heading_anchor": "file-and-codebase-limits",
+        "line_end": 90,
+        "line_start": 90,
+        "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/codebase-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": 100000,
+        "raw": 100000,
+        "type": "integer"
+      }
     }
   ],
-  "page_sha256": "7243869d3ab0e6f32ed9fc5220a0f9008c6618f6ca73bbcde008001d4f59f148",
+  "page_sha256": "e533ec591ebbf5f5fb082eaca4fb95338dd13d7d140cca42c7c610221d464f74",
   "path": "src/content/docs/agents/capabilities/codebase-context.mdx",
   "schema_version": 1
 }

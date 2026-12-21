@@ -26,7 +26,7 @@
       "source": {
         "canonical_identity": "route:/agents/local-agents/session-sharing",
         "canonical_route": "/agents/local-agents/session-sharing",
-        "content_sha256": "daea2152f6dd0ec74cefe65f0ae85ad406131f0dfa96f02e951c0f68fd52ce48",
+        "content_sha256": "cab28224e072224cde7641b2eb194c248d2a9be39fe9e022c8d0255495bec84b",
         "heading": "How it works",
         "heading_anchor": "how-it-works",
         "line_end": 37,
@@ -69,7 +69,7 @@
       "source": {
         "canonical_identity": "route:/agents/local-agents/session-sharing",
         "canonical_route": "/agents/local-agents/session-sharing",
-        "content_sha256": "daea2152f6dd0ec74cefe65f0ae85ad406131f0dfa96f02e951c0f68fd52ce48",
+        "content_sha256": "cab28224e072224cde7641b2eb194c248d2a9be39fe9e022c8d0255495bec84b",
         "heading": "How long shared data is kept",
         "heading_anchor": "how-long-shared-data-is-kept",
         "line_end": 45,
@@ -112,7 +112,7 @@
       "source": {
         "canonical_identity": "route:/agents/local-agents/session-sharing",
         "canonical_route": "/agents/local-agents/session-sharing",
-        "content_sha256": "daea2152f6dd0ec74cefe65f0ae85ad406131f0dfa96f02e951c0f68fd52ce48",
+        "content_sha256": "cab28224e072224cde7641b2eb194c248d2a9be39fe9e022c8d0255495bec84b",
         "heading": "Who can access a shared session",
         "heading_anchor": "who-can-access-a-shared-session",
         "line_end": 66,
@@ -158,7 +158,7 @@
       "source": {
         "canonical_identity": "route:/agents/local-agents/session-sharing",
         "canonical_route": "/agents/local-agents/session-sharing",
-        "content_sha256": "daea2152f6dd0ec74cefe65f0ae85ad406131f0dfa96f02e951c0f68fd52ce48",
+        "content_sha256": "cab28224e072224cde7641b2eb194c248d2a9be39fe9e022c8d0255495bec84b",
         "heading": "Who can access a shared session",
         "heading_anchor": "who-can-access-a-shared-session",
         "line_end": 64,
@@ -201,7 +201,7 @@
       "source": {
         "canonical_identity": "route:/agents/local-agents/session-sharing",
         "canonical_route": "/agents/local-agents/session-sharing",
-        "content_sha256": "daea2152f6dd0ec74cefe65f0ae85ad406131f0dfa96f02e951c0f68fd52ce48",
+        "content_sha256": "cab28224e072224cde7641b2eb194c248d2a9be39fe9e022c8d0255495bec84b",
         "heading": "Who can access a shared session",
         "heading_anchor": "who-can-access-a-shared-session",
         "line_end": 66,
@@ -244,7 +244,7 @@
       "source": {
         "canonical_identity": "route:/agents/local-agents/session-sharing",
         "canonical_route": "/agents/local-agents/session-sharing",
-        "content_sha256": "daea2152f6dd0ec74cefe65f0ae85ad406131f0dfa96f02e951c0f68fd52ce48",
+        "content_sha256": "cab28224e072224cde7641b2eb194c248d2a9be39fe9e022c8d0255495bec84b",
         "heading": "Secrets in shared sessions",
         "heading_anchor": "secrets-in-shared-sessions",
         "line_end": 71,
@@ -287,7 +287,7 @@
       "source": {
         "canonical_identity": "route:/agents/local-agents/session-sharing",
         "canonical_route": "/agents/local-agents/session-sharing",
-        "content_sha256": "daea2152f6dd0ec74cefe65f0ae85ad406131f0dfa96f02e951c0f68fd52ce48",
+        "content_sha256": "cab28224e072224cde7641b2eb194c248d2a9be39fe9e022c8d0255495bec84b",
         "heading": "Stopping a share",
         "heading_anchor": "stopping-a-share",
         "line_end": 49,
@@ -330,7 +330,7 @@
       "source": {
         "canonical_identity": "route:/agents/local-agents/session-sharing",
         "canonical_route": "/agents/local-agents/session-sharing",
-        "content_sha256": "daea2152f6dd0ec74cefe65f0ae85ad406131f0dfa96f02e951c0f68fd52ce48",
+        "content_sha256": "cab28224e072224cde7641b2eb194c248d2a9be39fe9e022c8d0255495bec84b",
         "heading": "Stopping a share",
         "heading_anchor": "stopping-a-share",
         "line_end": 49,
@@ -373,7 +373,7 @@
       "source": {
         "canonical_identity": "route:/agents/local-agents/session-sharing",
         "canonical_route": "/agents/local-agents/session-sharing",
-        "content_sha256": "daea2152f6dd0ec74cefe65f0ae85ad406131f0dfa96f02e951c0f68fd52ce48",
+        "content_sha256": "cab28224e072224cde7641b2eb194c248d2a9be39fe9e022c8d0255495bec84b",
         "heading": "AI and shared sessions",
         "heading_anchor": "ai-and-shared-sessions",
         "line_end": 76,
@@ -416,7 +416,7 @@
       "source": {
         "canonical_identity": "route:/agents/local-agents/session-sharing",
         "canonical_route": "/agents/local-agents/session-sharing",
-        "content_sha256": "daea2152f6dd0ec74cefe65f0ae85ad406131f0dfa96f02e951c0f68fd52ce48",
+        "content_sha256": "cab28224e072224cde7641b2eb194c248d2a9be39fe9e022c8d0255495bec84b",
         "heading": "AI and shared sessions",
         "heading_anchor": "ai-and-shared-sessions",
         "line_end": 76,
@@ -459,7 +459,7 @@
       "source": {
         "canonical_identity": "route:/agents/local-agents/session-sharing",
         "canonical_route": "/agents/local-agents/session-sharing",
-        "content_sha256": "daea2152f6dd0ec74cefe65f0ae85ad406131f0dfa96f02e951c0f68fd52ce48",
+        "content_sha256": "cab28224e072224cde7641b2eb194c248d2a9be39fe9e022c8d0255495bec84b",
         "heading": "AI and shared sessions",
         "heading_anchor": "ai-and-shared-sessions",
         "line_end": 76,
@@ -502,7 +502,7 @@
       "source": {
         "canonical_identity": "route:/agents/local-agents/session-sharing",
         "canonical_route": "/agents/local-agents/session-sharing",
-        "content_sha256": "daea2152f6dd0ec74cefe65f0ae85ad406131f0dfa96f02e951c0f68fd52ce48",
+        "content_sha256": "cab28224e072224cde7641b2eb194c248d2a9be39fe9e022c8d0255495bec84b",
         "heading": "Stopping a share",
         "heading_anchor": "stopping-a-share",
         "line_end": 55,
@@ -547,7 +547,7 @@
       "source": {
         "canonical_identity": "route:/agents/local-agents/session-sharing",
         "canonical_route": "/agents/local-agents/session-sharing",
-        "content_sha256": "daea2152f6dd0ec74cefe65f0ae85ad406131f0dfa96f02e951c0f68fd52ce48",
+        "content_sha256": "cab28224e072224cde7641b2eb194c248d2a9be39fe9e022c8d0255495bec84b",
         "heading": "Viewing shared sessions",
         "heading_anchor": "viewing-shared-sessions",
         "line_end": 105,
@@ -592,7 +592,7 @@
       "source": {
         "canonical_identity": "route:/agents/local-agents/session-sharing",
         "canonical_route": "/agents/local-agents/session-sharing",
-        "content_sha256": "daea2152f6dd0ec74cefe65f0ae85ad406131f0dfa96f02e951c0f68fd52ce48",
+        "content_sha256": "cab28224e072224cde7641b2eb194c248d2a9be39fe9e022c8d0255495bec84b",
         "heading": "Edit access",
         "heading_anchor": "edit-access",
         "line_end": 127,
@@ -610,7 +610,7 @@
       }
     }
   ],
-  "page_sha256": "daea2152f6dd0ec74cefe65f0ae85ad406131f0dfa96f02e951c0f68fd52ce48",
+  "page_sha256": "cab28224e072224cde7641b2eb194c248d2a9be39fe9e022c8d0255495bec84b",
   "path": "src/content/docs/agents/local-agents/session-sharing.mdx",
   "schema_version": 1
 }

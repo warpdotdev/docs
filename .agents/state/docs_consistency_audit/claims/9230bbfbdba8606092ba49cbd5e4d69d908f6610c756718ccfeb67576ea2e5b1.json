@@ -24,7 +24,7 @@
       "quote": "The `--mcp` flag accepts four formats:",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/mcp-servers.mdx",
-        "content_sha256": "62ceac5624ef242d1e98bf2bd84000bbeb90b55977e3ad1079142fe5d1dcb9a9",
+        "content_sha256": "5d2d0db33a07530ed77daccc08d704cb87dc7e9980f3c82d3aa839ec0f541929",
         "heading": "Using the `--mcp` flag",
         "heading_anchor": "using-the-mcp-flag",
         "line_end": 25,
@@ -70,7 +70,7 @@
       "quote": "You can repeat `--mcp` to include multiple servers.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/mcp-servers.mdx",
-        "content_sha256": "62ceac5624ef242d1e98bf2bd84000bbeb90b55977e3ad1079142fe5d1dcb9a9",
+        "content_sha256": "5d2d0db33a07530ed77daccc08d704cb87dc7e9980f3c82d3aa839ec0f541929",
         "heading": "Using the `--mcp` flag",
         "heading_anchor": "using-the-mcp-flag",
         "line_end": 32,
@@ -111,7 +111,7 @@
       "quote": "Warp recognizes these managed integration ids:\n\n* `linear` \u2014 the hosted [Linear](/factories/integrations/linear/) MCP server\n* `slack` \u2014 the hosted [Slack](/factories/integrations/slack/) MCP server\n* `jira` \u2014 the hosted [Jira](/factories/integrations/jira/) MCP server",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/mcp-servers.mdx",
-        "content_sha256": "62ceac5624ef242d1e98bf2bd84000bbeb90b55977e3ad1079142fe5d1dcb9a9",
+        "content_sha256": "5d2d0db33a07530ed77daccc08d704cb87dc7e9980f3c82d3aa839ec0f541929",
         "heading": "Passing Warp-managed integration servers by id",
         "heading_anchor": "passing-warp-managed-integration-servers-by-id",
         "line_end": 72,
@@ -158,7 +158,7 @@
       "quote": "These short IDs are not general aliases for a service in an ordinary standalone CLI run.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/mcp-servers.mdx",
-        "content_sha256": "62ceac5624ef242d1e98bf2bd84000bbeb90b55977e3ad1079142fe5d1dcb9a9",
+        "content_sha256": "5d2d0db33a07530ed77daccc08d704cb87dc7e9980f3c82d3aa839ec0f541929",
         "heading": "Passing Warp-managed integration servers by id",
         "heading_anchor": "passing-warp-managed-integration-servers-by-id",
         "line_end": 75,
@@ -199,7 +199,7 @@
       "quote": "If an integration reference can't be resolved in the run's context, the server is skipped.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/mcp-servers.mdx",
-        "content_sha256": "62ceac5624ef242d1e98bf2bd84000bbeb90b55977e3ad1079142fe5d1dcb9a9",
+        "content_sha256": "5d2d0db33a07530ed77daccc08d704cb87dc7e9980f3c82d3aa839ec0f541929",
         "heading": "Passing Warp-managed integration servers by id",
         "heading_anchor": "passing-warp-managed-integration-servers-by-id",
         "line_end": 78,
@@ -240,11 +240,11 @@
       "quote": "Warp syncs MCP server configuration between machines logged in with your Warp account, but **does not** sync the environment variables used in that configuration.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/mcp-servers.mdx",
-        "content_sha256": "62ceac5624ef242d1e98bf2bd84000bbeb90b55977e3ad1079142fe5d1dcb9a9",
+        "content_sha256": "5d2d0db33a07530ed77daccc08d704cb87dc7e9980f3c82d3aa839ec0f541929",
         "heading": "Environment variables on remote machines",
         "heading_anchor": "environment-variables-on-remote-machines",
-        "line_end": 121,
-        "line_start": 121,
+        "line_end": 123,
+        "line_start": 123,
         "path": "src/content/docs/agents/cli/oz-cli/mcp-servers.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/cli/oz-cli/mcp-servers/",
@@ -281,7 +281,7 @@
       "quote": "The CLI does not start every configured MCP server for every run.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/mcp-servers.mdx",
-        "content_sha256": "62ceac5624ef242d1e98bf2bd84000bbeb90b55977e3ad1079142fe5d1dcb9a9",
+        "content_sha256": "5d2d0db33a07530ed77daccc08d704cb87dc7e9980f3c82d3aa839ec0f541929",
         "heading": "",
         "heading_anchor": "",
         "line_end": 17,
@@ -322,7 +322,7 @@
       "quote": "A selected agent profile can start installed servers on its MCP allowlist",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/mcp-servers.mdx",
-        "content_sha256": "62ceac5624ef242d1e98bf2bd84000bbeb90b55977e3ad1079142fe5d1dcb9a9",
+        "content_sha256": "5d2d0db33a07530ed77daccc08d704cb87dc7e9980f3c82d3aa839ec0f541929",
         "heading": "",
         "heading_anchor": "",
         "line_end": 17,
@@ -340,11 +340,11 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:ee89532beb0e35d89c8aee3fde850f25b1f9cb3fdbdb9f21351746264859daf1",
+      "claim_content_fingerprint": "sha256:09ffab572ff6e2bc47ec0de1f3e0168b6bd7cef407157d4ce20824da635baaa1",
       "claim_id": "sha256:4e4057ac5160fead444dd058152b22afbb3871a8d0f501da6eeba379922bba45",
       "entity": "mcp-run-scoped-servers",
       "extraction_confidence": "high",
-      "polarity": "positive",
+      "polarity": "affirmative",
       "predicate": "explicit-flag-starts-server",
       "qualifiers": {
         "actors": [],
@@ -363,7 +363,7 @@
       "quote": "Explicit `--mcp` values start run-scoped servers.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/mcp-servers.mdx",
-        "content_sha256": "62ceac5624ef242d1e98bf2bd84000bbeb90b55977e3ad1079142fe5d1dcb9a9",
+        "content_sha256": "5d2d0db33a07530ed77daccc08d704cb87dc7e9980f3c82d3aa839ec0f541929",
         "heading": "",
         "heading_anchor": "",
         "line_end": 17,
@@ -382,11 +382,11 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:dd4a11faeb323aabc575646ea1bd58e8f82a49ee162df17f0e9950aab378c931",
+      "claim_content_fingerprint": "sha256:46b7b4bb107be8d50f9bd198df8226038fb37986c82a6a7de14f5b4bd3981d8e",
       "claim_id": "sha256:5445aa84478e76eed9d7757c37a8245dd832527026f45ed8b4967b278b61bdd5",
       "entity": "mcp-configuration",
       "extraction_confidence": "high",
-      "polarity": "positive",
+      "polarity": "affirmative",
       "predicate": "file-and-global-discovery",
       "qualifiers": {
         "actors": [],
@@ -405,7 +405,7 @@
       "quote": "eligible file-based and global servers follow their own discovery path.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/mcp-servers.mdx",
-        "content_sha256": "62ceac5624ef242d1e98bf2bd84000bbeb90b55977e3ad1079142fe5d1dcb9a9",
+        "content_sha256": "5d2d0db33a07530ed77daccc08d704cb87dc7e9980f3c82d3aa839ec0f541929",
         "heading": "",
         "heading_anchor": "",
         "line_end": 17,
@@ -424,11 +424,11 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:4ebcd0d27028af7d829b36acf48b3526e99862f0b921e928c1046c209bba5977",
+      "claim_content_fingerprint": "sha256:399f7cb54f6b45d2afb8945afd2ac51be83c119ff70c4384f871fa1ea34ef4fe",
       "claim_id": "sha256:a47d92a0467252b914a9faac9b97b1804a05f97f43c0dc591a1d8906d01e04c6",
       "entity": "factory-mcp-integrations",
       "extraction_confidence": "high",
-      "polarity": "positive",
+      "polarity": "affirmative",
       "predicate": "uses-declared-connected-integrations",
       "qualifiers": {
         "actors": [],
@@ -447,7 +447,7 @@
       "quote": "Factory integration tools use the factory's declared and connected integrations.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/oz-cli/mcp-servers.mdx",
-        "content_sha256": "62ceac5624ef242d1e98bf2bd84000bbeb90b55977e3ad1079142fe5d1dcb9a9",
+        "content_sha256": "5d2d0db33a07530ed77daccc08d704cb87dc7e9980f3c82d3aa839ec0f541929",
         "heading": "Passing Warp-managed integration servers by id",
         "heading_anchor": "passing-warp-managed-integration-servers-by-id",
         "line_end": 78,
@@ -466,7 +466,7 @@
       }
     }
   ],
-  "page_sha256": "62ceac5624ef242d1e98bf2bd84000bbeb90b55977e3ad1079142fe5d1dcb9a9",
+  "page_sha256": "5d2d0db33a07530ed77daccc08d704cb87dc7e9980f3c82d3aa839ec0f541929",
   "path": "src/content/docs/agents/cli/oz-cli/mcp-servers.mdx",
   "schema_version": 1
 }

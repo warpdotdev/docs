@@ -2,7 +2,7 @@
   "claims": [
     {
       "claim_content_fingerprint": "sha256:2f181c785a52f11ac916b8ef797b4411f88a210862bf5a5d49eda92bbaca7b09",
-      "claim_id": "sha256:ad5042cc839a57e975dcb9e9546e39b94e46bba7617060c7d67bc653c4f97cad",
+      "claim_id": "sha256:b3c61dc498dde2b3477e177544fcaa3e11f8826c217d66cbd1b42ee93e3396bc",
       "entity": "personal-terminal-conversations",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -23,9 +23,9 @@
       },
       "quote": "When it's off, those conversations are stored only on your device.",
       "source": {
-        "canonical_identity": "route:/agents/local-agents/cloud-conversations",
+        "canonical_identity": "path:src/content/docs/agents/local-agents/cloud-conversations.mdx",
         "canonical_route": "/agents/local-agents/cloud-conversations",
-        "content_sha256": "689ef601c372de3f6cde249a16b7d0128a9910b032d6aba9dff10afefba1972b",
+        "content_sha256": "237b2c4596d0ee6cc2b23a644e4df8a10bebd4f6d4a18aed0263f45577199007",
         "heading": "Enabling cloud conversations",
         "heading_anchor": "enabling-cloud-conversations",
         "line_end": 28,
@@ -44,7 +44,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:fe38caab06cc946df8849c8e488b9c674f5f2178e5348bd0f9f6ec61fadb90f6",
-      "claim_id": "sha256:561b776c3ca028c021c5be2b59ea3b9bb8e84ec2029786bdda9fabdc36f0a7c2",
+      "claim_id": "sha256:907c2053bb2d910a2f5226a20f398a765462beed26407ee45194322888c06c8a",
       "entity": "cloud-agent-conversations",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -67,9 +67,9 @@
       },
       "quote": "Factory and other cloud agent runs still store their transcripts, attachments, and artifacts independently of this setting.",
       "source": {
-        "canonical_identity": "route:/agents/local-agents/cloud-conversations",
+        "canonical_identity": "path:src/content/docs/agents/local-agents/cloud-conversations.mdx",
         "canonical_route": "/agents/local-agents/cloud-conversations",
-        "content_sha256": "689ef601c372de3f6cde249a16b7d0128a9910b032d6aba9dff10afefba1972b",
+        "content_sha256": "237b2c4596d0ee6cc2b23a644e4df8a10bebd4f6d4a18aed0263f45577199007",
         "heading": "Enabling cloud conversations",
         "heading_anchor": "enabling-cloud-conversations",
         "line_end": 31,
@@ -88,7 +88,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:31b36b8be33432cb9eb7fce06b10735c21276d648c80dcb7a7f14beae27efa5b",
-      "claim_id": "sha256:6578a1240ebecd046757328a916459b27cf02616a5a4e13c23318c277f77bcff",
+      "claim_id": "sha256:c386b9b83b271f343c145a1b61aea11915b61f7a2e97511ceaa3a1e647dba700",
       "entity": "local-conversation-data",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -113,9 +113,9 @@
       },
       "quote": "If personal cloud conversation sync is disabled, local conversation data is lost when you log out",
       "source": {
-        "canonical_identity": "route:/agents/local-agents/cloud-conversations",
+        "canonical_identity": "path:src/content/docs/agents/local-agents/cloud-conversations.mdx",
         "canonical_route": "/agents/local-agents/cloud-conversations",
-        "content_sha256": "689ef601c372de3f6cde249a16b7d0128a9910b032d6aba9dff10afefba1972b",
+        "content_sha256": "237b2c4596d0ee6cc2b23a644e4df8a10bebd4f6d4a18aed0263f45577199007",
         "heading": "Enabling cloud conversations",
         "heading_anchor": "enabling-cloud-conversations",
         "line_end": 31,
@@ -134,7 +134,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:c239220ae6cfba256e9478ab9e9acb4dddb7049bfa1b29203b274e1d48c61668",
-      "claim_id": "sha256:eba438a95a105eb0d371478696357365b2be151ccc2076fa122e3fe2273f5725",
+      "claim_id": "sha256:b0e4f701ea21be72515e4eaf94bd35cd2315c3921c9114d982cf5c90c5190d46",
       "entity": "cloud-conversation-sync",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -157,9 +157,9 @@
       },
       "quote": "Warp automatically syncs your conversation data after each Agent interaction.",
       "source": {
-        "canonical_identity": "route:/agents/local-agents/cloud-conversations",
+        "canonical_identity": "path:src/content/docs/agents/local-agents/cloud-conversations.mdx",
         "canonical_route": "/agents/local-agents/cloud-conversations",
-        "content_sha256": "689ef601c372de3f6cde249a16b7d0128a9910b032d6aba9dff10afefba1972b",
+        "content_sha256": "237b2c4596d0ee6cc2b23a644e4df8a10bebd4f6d4a18aed0263f45577199007",
         "heading": "Conversation syncing",
         "heading_anchor": "conversation-syncing",
         "line_end": 38,
@@ -178,7 +178,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:9fd8b09349647c893ce6b53cecd0a9265126ebbb30fde1da6a508359c47d5f1f",
-      "claim_id": "sha256:b20081bb5d4a3dddee245a0e5afa5aa6a8b9917935d71d9efb8ee41358103938",
+      "claim_id": "sha256:0155b82496047d1610302bfd6f451f52eedc72436dbeb6315090313d96c69cb8",
       "entity": "cloud-conversation-sync",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -199,9 +199,9 @@
       },
       "quote": "changes on one machine do not sync to the other in real time.",
       "source": {
-        "canonical_identity": "route:/agents/local-agents/cloud-conversations",
+        "canonical_identity": "path:src/content/docs/agents/local-agents/cloud-conversations.mdx",
         "canonical_route": "/agents/local-agents/cloud-conversations",
-        "content_sha256": "689ef601c372de3f6cde249a16b7d0128a9910b032d6aba9dff10afefba1972b",
+        "content_sha256": "237b2c4596d0ee6cc2b23a644e4df8a10bebd4f6d4a18aed0263f45577199007",
         "heading": "Conversation syncing",
         "heading_anchor": "conversation-syncing",
         "line_end": 40,
@@ -220,7 +220,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:134f51c95f49f4a7b36012ac8d43bf502b8d7a42342598dd5bb76cbbb83957ed",
-      "claim_id": "sha256:44fd513ca4f9698f8199ce0511d1f1b2d47b81c288390adb5f9c65a74c1ee5d0",
+      "claim_id": "sha256:be3052d9aa9caa8606df29f0bc80235cebc2595c0ad53860f3ab2a4a41c5fc9b",
       "entity": "cloud-shared-conversation",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -243,9 +243,9 @@
       },
       "quote": "Continuing creates a fork, giving you a new conversation that starts with the shared context but does not modify the original.",
       "source": {
-        "canonical_identity": "route:/agents/local-agents/cloud-conversations",
+        "canonical_identity": "path:src/content/docs/agents/local-agents/cloud-conversations.mdx",
         "canonical_route": "/agents/local-agents/cloud-conversations",
-        "content_sha256": "689ef601c372de3f6cde249a16b7d0128a9910b032d6aba9dff10afefba1972b",
+        "content_sha256": "237b2c4596d0ee6cc2b23a644e4df8a10bebd4f6d4a18aed0263f45577199007",
         "heading": "Continuing vs. forking",
         "heading_anchor": "continuing-vs-forking",
         "line_end": 47,
@@ -264,7 +264,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:36dcad08f7a6e4861d1cc95020ca4a7d007365706c317f51fe65c927655c71a6",
-      "claim_id": "sha256:aea736222347708688cb2574494a659ad586521bfdd7a7903e221f8f42a1552e",
+      "claim_id": "sha256:ec6886c8739a847f19fcdd1f2898593f5e809389e8e28071df796c3903410feb",
       "entity": "shared-conversations",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -285,9 +285,9 @@
       },
       "quote": "By default, shared conversations are visible to anyone on your team.",
       "source": {
-        "canonical_identity": "route:/agents/local-agents/cloud-conversations",
+        "canonical_identity": "path:src/content/docs/agents/local-agents/cloud-conversations.mdx",
         "canonical_route": "/agents/local-agents/cloud-conversations",
-        "content_sha256": "689ef601c372de3f6cde249a16b7d0128a9910b032d6aba9dff10afefba1972b",
+        "content_sha256": "237b2c4596d0ee6cc2b23a644e4df8a10bebd4f6d4a18aed0263f45577199007",
         "heading": "Creating a share link",
         "heading_anchor": "creating-a-share-link",
         "line_end": 79,
@@ -306,7 +306,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:1b4c587b8806c840f8d86cfdb056313b526bc258228e08adfdaddebc51f359e2",
-      "claim_id": "sha256:10f0807d99ccb4370c8f57dc52814c5a82baa98ecd3fb31c2f32721dad2b8a8d",
+      "claim_id": "sha256:c7acbb7a05096bc305ee22f0f132db6e4ba2eb10a8ebf49066742ca37f2359d7",
       "entity": "shared-conversations",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -329,9 +329,9 @@
       },
       "quote": "**Anyone with the link** - No authentication required",
       "source": {
-        "canonical_identity": "route:/agents/local-agents/cloud-conversations",
+        "canonical_identity": "path:src/content/docs/agents/local-agents/cloud-conversations.mdx",
         "canonical_route": "/agents/local-agents/cloud-conversations",
-        "content_sha256": "689ef601c372de3f6cde249a16b7d0128a9910b032d6aba9dff10afefba1972b",
+        "content_sha256": "237b2c4596d0ee6cc2b23a644e4df8a10bebd4f6d4a18aed0263f45577199007",
         "heading": "Creating a share link",
         "heading_anchor": "creating-a-share-link",
         "line_end": 77,
@@ -350,7 +350,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:908774f057d72c22fb8ec3c7ea8f65c27545662641092e44b1aab2612591bfb3",
-      "claim_id": "sha256:0b844a3aa2382fc2e7b113f2f7f1a7cef1a101fd33609e36b0fdb445a442aebf",
+      "claim_id": "sha256:3d6b3b047e936ca3d4d3b41f392af1ada56196f4006a13830ab1588d69c3407b",
       "entity": "cloud-agent-run-data",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -375,9 +375,9 @@
       },
       "quote": "By default, run data is stored by Warp.",
       "source": {
-        "canonical_identity": "route:/agents/local-agents/cloud-conversations",
+        "canonical_identity": "path:src/content/docs/agents/local-agents/cloud-conversations.mdx",
         "canonical_route": "/agents/local-agents/cloud-conversations",
-        "content_sha256": "689ef601c372de3f6cde249a16b7d0128a9910b032d6aba9dff10afefba1972b",
+        "content_sha256": "237b2c4596d0ee6cc2b23a644e4df8a10bebd4f6d4a18aed0263f45577199007",
         "heading": "Cloud agent conversations",
         "heading_anchor": "cloud-agent-conversations",
         "line_end": 96,
@@ -396,7 +396,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:cf17787048bba3cf10ca1204ee7fbd43d2f3fae4347c6ffa7299a5a14c1bc114",
-      "claim_id": "sha256:d46a46f0d04ff3daf64ec71ed49a12c0802af3fb485462af395ff066fa43a8dd",
+      "claim_id": "sha256:c2a3f99f979295909a9ac8e9a2a18a65d0b049943fadac819934bf9d3e74bfee",
       "entity": "provider-zdr",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -417,9 +417,9 @@
       },
       "quote": "Provider ZDR does not prevent storage of these conversations.",
       "source": {
-        "canonical_identity": "route:/agents/local-agents/cloud-conversations",
+        "canonical_identity": "path:src/content/docs/agents/local-agents/cloud-conversations.mdx",
         "canonical_route": "/agents/local-agents/cloud-conversations",
-        "content_sha256": "689ef601c372de3f6cde249a16b7d0128a9910b032d6aba9dff10afefba1972b",
+        "content_sha256": "237b2c4596d0ee6cc2b23a644e4df8a10bebd4f6d4a18aed0263f45577199007",
         "heading": "Cloud agent conversations",
         "heading_anchor": "cloud-agent-conversations",
         "line_end": 96,
@@ -438,7 +438,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:6a771ea456db0ee05ab4a4c5c724d4c919518bced2ba2d924ec57b56af2bdebc",
-      "claim_id": "sha256:bf3d0d391f467fde90fd4b5a43438959e8fd0f3803143e435e27e4b137c0467b",
+      "claim_id": "sha256:040cc97c37d8baefd2f7cefd96e2c444d188b146c8e5f955d21a17f3be0ab149",
       "entity": "personal-terminal-cloud-sync",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -461,9 +461,9 @@
       },
       "quote": "Enterprise administrators can disable cloud sync for personal Warp Terminal conversations",
       "source": {
-        "canonical_identity": "route:/agents/local-agents/cloud-conversations",
+        "canonical_identity": "path:src/content/docs/agents/local-agents/cloud-conversations.mdx",
         "canonical_route": "/agents/local-agents/cloud-conversations",
-        "content_sha256": "689ef601c372de3f6cde249a16b7d0128a9910b032d6aba9dff10afefba1972b",
+        "content_sha256": "237b2c4596d0ee6cc2b23a644e4df8a10bebd4f6d4a18aed0263f45577199007",
         "heading": "Enterprise controls",
         "heading_anchor": "enterprise-controls",
         "line_end": 113,
@@ -482,7 +482,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:53dcdecb3c702a590f7349e31f297e6521e307cdb0725dd107d51bbde7281a8a",
-      "claim_id": "sha256:f589a494297b53defbeedf9e67cdb82191f1ec21d7335107779ce7b90906b5f8",
+      "claim_id": "sha256:2293b2aa5554ed0e3254abf9b8adfb706deb49855640ef8fa819d77ef7e9622d",
       "entity": "free-cloud-synced-terminal-conversations",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -507,9 +507,9 @@
       },
       "quote": "On Free, Warp removes the oldest cloud-synced copies when you reach your limit to make room for new ones.",
       "source": {
-        "canonical_identity": "route:/agents/local-agents/cloud-conversations",
+        "canonical_identity": "path:src/content/docs/agents/local-agents/cloud-conversations.mdx",
         "canonical_route": "/agents/local-agents/cloud-conversations",
-        "content_sha256": "689ef601c372de3f6cde249a16b7d0128a9910b032d6aba9dff10afefba1972b",
+        "content_sha256": "237b2c4596d0ee6cc2b23a644e4df8a10bebd4f6d4a18aed0263f45577199007",
         "heading": "Storage limits",
         "heading_anchor": "storage-limits",
         "line_end": 122,
@@ -528,7 +528,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:7ad0ef6d679610b02c7a8b2b41ecc12bc1517111645afb8cc35f4eac4488bf96",
-      "claim_id": "sha256:38bd01186ffef53c35d5e7b42f92386bcc5d0d4b5b71529cf690c826f09d1afe",
+      "claim_id": "sha256:bc47e869d40784be28250dde29a8fbede5d7e64e98f497eae56a036b42b39362",
       "entity": "free-cloud-synced-terminal-conversations",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -553,9 +553,9 @@
       },
       "quote": "Removing a cloud-synced copy doesn't delete the local copy on your device.",
       "source": {
-        "canonical_identity": "route:/agents/local-agents/cloud-conversations",
+        "canonical_identity": "path:src/content/docs/agents/local-agents/cloud-conversations.mdx",
         "canonical_route": "/agents/local-agents/cloud-conversations",
-        "content_sha256": "689ef601c372de3f6cde249a16b7d0128a9910b032d6aba9dff10afefba1972b",
+        "content_sha256": "237b2c4596d0ee6cc2b23a644e4df8a10bebd4f6d4a18aed0263f45577199007",
         "heading": "Storage limits",
         "heading_anchor": "storage-limits",
         "line_end": 122,
@@ -574,7 +574,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:4dd14a89672d9a34932a9a28ed77f3dc2b5e88cbe4dbd82412d7ab3f7a1aa3aa",
-      "claim_id": "sha256:2bbc14990caa660751df894bfed92641d33a3b3ba2b838311488a15888a05f38",
+      "claim_id": "sha256:bb825ae49e65837668610716f1614f221553721ddccfec077e7864e4bdf308ed",
       "entity": "conversation-deletion",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -595,9 +595,9 @@
       },
       "quote": "When you delete a conversation, it is removed permanently and immediately.",
       "source": {
-        "canonical_identity": "route:/agents/local-agents/cloud-conversations",
+        "canonical_identity": "path:src/content/docs/agents/local-agents/cloud-conversations.mdx",
         "canonical_route": "/agents/local-agents/cloud-conversations",
-        "content_sha256": "689ef601c372de3f6cde249a16b7d0128a9910b032d6aba9dff10afefba1972b",
+        "content_sha256": "237b2c4596d0ee6cc2b23a644e4df8a10bebd4f6d4a18aed0263f45577199007",
         "heading": "Deleting conversations",
         "heading_anchor": "deleting-conversations",
         "line_end": 128,
@@ -615,7 +615,7 @@
       }
     }
   ],
-  "page_sha256": "689ef601c372de3f6cde249a16b7d0128a9910b032d6aba9dff10afefba1972b",
+  "page_sha256": "237b2c4596d0ee6cc2b23a644e4df8a10bebd4f6d4a18aed0263f45577199007",
   "path": "src/content/docs/agents/local-agents/cloud-conversations.mdx",
   "schema_version": 1
 }

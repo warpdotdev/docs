@@ -3,7 +3,7 @@
     {
       "category": "product-behavior",
       "claim_content_fingerprint": "sha256:f53ec38e919d81e53bc2d68fa644146acdb7a7b4ccee1369b891b05bb0aba163",
-      "claim_id": "sha256:14a5e31d425fccecf132f3d75a3164dd97f027683b45226848f0a84411de6767",
+      "claim_id": "sha256:49d69b937c29feaf2dbc45c431c066acd9c887f4a7711d7944fc35d8fed0b5d8",
       "entity": "grok-subscription",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -26,9 +26,9 @@
       },
       "quote": "X Premium subscriptions that include Grok access work the same way.",
       "source": {
-        "canonical_identity": "route:/agents/inference/grok-subscription",
+        "canonical_identity": "path:src/content/docs/agents/inference/grok-subscription.mdx",
         "canonical_route": "/agents/inference/grok-subscription",
-        "content_sha256": "767a5a2acb7ef3b21e6c345d9c1d30d52fab5dec7a389efb8e597d53d66fd457",
+        "content_sha256": "fae2fb6fb0c625bc7861739f7ad7004cfb1ada1c5331069a324b2e94b25f2bac",
         "heading": "",
         "heading_anchor": "",
         "line_end": 9,
@@ -48,7 +48,7 @@
     {
       "category": "product-behavior",
       "claim_content_fingerprint": "sha256:f0491d0edbc2722862c34b038ff050c98eef361b4df2f21717f933db9a404508",
-      "claim_id": "sha256:2f62239a1fd3942d67e53efcb745c2f03864e07046abe1da4349053615cb6421",
+      "claim_id": "sha256:d98d91fae5aa3918d913420a9c86f5ce31eee642d793a0bb00d377eda409d320",
       "entity": "grok-provider-api-key",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -69,9 +69,9 @@
       },
       "quote": "There is no xAI API key field in Warp today",
       "source": {
-        "canonical_identity": "route:/agents/inference/grok-subscription",
+        "canonical_identity": "path:src/content/docs/agents/inference/grok-subscription.mdx",
         "canonical_route": "/agents/inference/grok-subscription",
-        "content_sha256": "767a5a2acb7ef3b21e6c345d9c1d30d52fab5dec7a389efb8e597d53d66fd457",
+        "content_sha256": "fae2fb6fb0c625bc7861739f7ad7004cfb1ada1c5331069a324b2e94b25f2bac",
         "heading": "",
         "heading_anchor": "",
         "line_end": 11,
@@ -91,7 +91,7 @@
     {
       "category": "privacy",
       "claim_content_fingerprint": "sha256:83ca7d1aa7ccfd7154968462282fbfaa2a9e2c041491649654c66f451957d81c",
-      "claim_id": "sha256:dfe48254f658d8aca43302f3838140bcc8f7f3bfb210ed5c3547c976588366a3",
+      "claim_id": "sha256:802ff484ecbab3a9e915b3dd13e5f66a12cb4617299dadf78d48a05151bd281f",
       "entity": "grok-oauth-tokens",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -112,9 +112,9 @@
       },
       "quote": "stores them **only on your device** (in your OS keychain or equivalent secure storage), never on Warp's servers.",
       "source": {
-        "canonical_identity": "route:/agents/inference/grok-subscription",
+        "canonical_identity": "path:src/content/docs/agents/inference/grok-subscription.mdx",
         "canonical_route": "/agents/inference/grok-subscription",
-        "content_sha256": "767a5a2acb7ef3b21e6c345d9c1d30d52fab5dec7a389efb8e597d53d66fd457",
+        "content_sha256": "fae2fb6fb0c625bc7861739f7ad7004cfb1ada1c5331069a324b2e94b25f2bac",
         "heading": "How it works",
         "heading_anchor": "how-it-works",
         "line_end": 19,
@@ -134,7 +134,7 @@
     {
       "category": "privacy",
       "claim_content_fingerprint": "sha256:1803c665c1e5426052f2fa3ce7cbe9ecb2ba3c0d1da551529b4580e4a09379cd",
-      "claim_id": "sha256:1379e4fa44044239c64d37e6da8668ab9dd99514bc5d56b24133d711c9f77a29",
+      "claim_id": "sha256:704b70e4c4eb2f55cfb8eae3e373240282de077a01fa358c98f76cb2e75c3fd5",
       "entity": "grok-requests",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -155,9 +155,9 @@
       },
       "quote": "Your token passes through Warp's servers on each request but is used only in-flight to call xAI, then discarded",
       "source": {
-        "canonical_identity": "route:/agents/inference/grok-subscription",
+        "canonical_identity": "path:src/content/docs/agents/inference/grok-subscription.mdx",
         "canonical_route": "/agents/inference/grok-subscription",
-        "content_sha256": "767a5a2acb7ef3b21e6c345d9c1d30d52fab5dec7a389efb8e597d53d66fd457",
+        "content_sha256": "fae2fb6fb0c625bc7861739f7ad7004cfb1ada1c5331069a324b2e94b25f2bac",
         "heading": "How it works",
         "heading_anchor": "how-it-works",
         "line_end": 27,
@@ -177,7 +177,7 @@
     {
       "category": "product-behavior",
       "claim_content_fingerprint": "sha256:d6e8b93cc4e36ef3950b31b166d510550ddf8e0bda51b081ce08b67b743d2f3a",
-      "claim_id": "sha256:13051cb02b3bf65d0e4d159ac2fd29acd6773ec62ddc1bdf6a52d99a94baadbf",
+      "claim_id": "sha256:8ebc3b3f45ff6cfa24f8a2b0bf83132a7a1fa71128cbc194746002b7bd49cd32",
       "entity": "grok-subscription",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -198,9 +198,9 @@
       },
       "quote": "In the [Warp Agent CLI](/agents/cli/), run `/connect-grok` instead.",
       "source": {
-        "canonical_identity": "route:/agents/inference/grok-subscription",
+        "canonical_identity": "path:src/content/docs/agents/inference/grok-subscription.mdx",
         "canonical_route": "/agents/inference/grok-subscription",
-        "content_sha256": "767a5a2acb7ef3b21e6c345d9c1d30d52fab5dec7a389efb8e597d53d66fd457",
+        "content_sha256": "fae2fb6fb0c625bc7861739f7ad7004cfb1ada1c5331069a324b2e94b25f2bac",
         "heading": "Connecting your SuperGrok subscription",
         "heading_anchor": "connecting-your-supergrok-subscription",
         "line_end": 38,
@@ -220,7 +220,7 @@
     {
       "category": "billing-policy",
       "claim_content_fingerprint": "sha256:01808c92d962208e0f95a37deb3c815f984ccc9794a77837a14968b49d2bfc9c",
-      "claim_id": "sha256:91e36b42b21df33afae76bec73a5ae28483cafb5c0237ee7e94d7ab8680c51a8",
+      "claim_id": "sha256:c279734d9b9e0dc1801c3b61c4b82400e729dd228908d56c56f49078e797dbcf",
       "entity": "grok-subscription",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -243,9 +243,9 @@
       },
       "quote": "The request does not consume Warp-provided inference usage.",
       "source": {
-        "canonical_identity": "route:/agents/inference/grok-subscription",
+        "canonical_identity": "path:src/content/docs/agents/inference/grok-subscription.mdx",
         "canonical_route": "/agents/inference/grok-subscription",
-        "content_sha256": "767a5a2acb7ef3b21e6c345d9c1d30d52fab5dec7a389efb8e597d53d66fd457",
+        "content_sha256": "fae2fb6fb0c625bc7861739f7ad7004cfb1ada1c5331069a324b2e94b25f2bac",
         "heading": "Usage and billing behavior",
         "heading_anchor": "usage-and-billing-behavior",
         "line_end": 44,
@@ -265,7 +265,7 @@
     {
       "category": "product-behavior",
       "claim_content_fingerprint": "sha256:d4652ceee997d8aa8fdfc46ac2c843dd5aecd1decacbaf5e4649b087d6cdbf62",
-      "claim_id": "sha256:410b4756410e332d1b2b55678ac13a6d0f90cb183e0f243c474e8cb1dfacdd87",
+      "claim_id": "sha256:0b9e172b7472c3942cae1c60549766c30b46654cd9a679985bdb7fddcb55685c",
       "entity": "grok-rate-limit",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -288,9 +288,9 @@
       },
       "quote": "Warp does not retry with Warp-provided inference unless you enable **Warp credit fallback**.",
       "source": {
-        "canonical_identity": "route:/agents/inference/grok-subscription",
+        "canonical_identity": "path:src/content/docs/agents/inference/grok-subscription.mdx",
         "canonical_route": "/agents/inference/grok-subscription",
-        "content_sha256": "767a5a2acb7ef3b21e6c345d9c1d30d52fab5dec7a389efb8e597d53d66fd457",
+        "content_sha256": "fae2fb6fb0c625bc7861739f7ad7004cfb1ada1c5331069a324b2e94b25f2bac",
         "heading": "Usage and billing behavior",
         "heading_anchor": "usage-and-billing-behavior",
         "line_end": 46,
@@ -310,7 +310,7 @@
     {
       "category": "billing-policy",
       "claim_content_fingerprint": "sha256:8e0afab7eb22a8a49faf12a2504b5bf104e85e13b5f8eb9d44d435481484af0b",
-      "claim_id": "sha256:8631db82d03e9b5f95c983ea03998e7b22f5c854f25c6e078bf85e2454dda16d",
+      "claim_id": "sha256:195c38004947f7d45622bab79450a10860b2b154e4067cb9dc9fe523cb332fcb",
       "entity": "grok-subscription",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -331,9 +331,9 @@
       },
       "quote": "one weekly usage pool that is shared across all Grok products",
       "source": {
-        "canonical_identity": "route:/agents/inference/grok-subscription",
+        "canonical_identity": "path:src/content/docs/agents/inference/grok-subscription.mdx",
         "canonical_route": "/agents/inference/grok-subscription",
-        "content_sha256": "767a5a2acb7ef3b21e6c345d9c1d30d52fab5dec7a389efb8e597d53d66fd457",
+        "content_sha256": "fae2fb6fb0c625bc7861739f7ad7004cfb1ada1c5331069a324b2e94b25f2bac",
         "heading": "How usage counts against your xAI subscription",
         "heading_anchor": "how-usage-counts-against-your-xai-subscription",
         "line_end": 50,
@@ -353,7 +353,7 @@
     {
       "category": "billing-policy",
       "claim_content_fingerprint": "sha256:44ae65595508c9faa2dd2a0153f10812c45afb77d92a36ad577081c7017bf9fa",
-      "claim_id": "sha256:ab7293cf884f1ebf2f07dfbcb0c9777d918fe57ac02b1e3182d090b506c29ffe",
+      "claim_id": "sha256:5e6ec4a8ca13dd368ae958c78d6ec0ac7477a07718fe4ea39cebb8075f4131b7",
       "entity": "auto-models",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -376,9 +376,9 @@
       },
       "quote": "Warp's **Auto** models use Warp-provided inference and consume Warp usage, even with a SuperGrok subscription connected.",
       "source": {
-        "canonical_identity": "route:/agents/inference/grok-subscription",
+        "canonical_identity": "path:src/content/docs/agents/inference/grok-subscription.mdx",
         "canonical_route": "/agents/inference/grok-subscription",
-        "content_sha256": "767a5a2acb7ef3b21e6c345d9c1d30d52fab5dec7a389efb8e597d53d66fd457",
+        "content_sha256": "fae2fb6fb0c625bc7861739f7ad7004cfb1ada1c5331069a324b2e94b25f2bac",
         "heading": "Auto models",
         "heading_anchor": "auto-models",
         "line_end": 58,
@@ -398,7 +398,7 @@
     {
       "category": "product-behavior",
       "claim_content_fingerprint": "sha256:c993678a7b9443e71ec492c4179a2efdbe3052f7abf8ac1078955bd0d24224a7",
-      "claim_id": "sha256:268b7f6aa38e997da5af570478b36771e1468d4e26c12131ff57d4f16a3e859c",
+      "claim_id": "sha256:ac5d2ce06e55251a6d9670b264c04dabb6c1b26977defd921f9c4815f5bd746f",
       "entity": "grok-subscription",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -421,9 +421,9 @@
       },
       "quote": "A connected SuperGrok subscription does not apply to [cloud runs](/platform/).",
       "source": {
-        "canonical_identity": "route:/agents/inference/grok-subscription",
+        "canonical_identity": "path:src/content/docs/agents/inference/grok-subscription.mdx",
         "canonical_route": "/agents/inference/grok-subscription",
-        "content_sha256": "767a5a2acb7ef3b21e6c345d9c1d30d52fab5dec7a389efb8e597d53d66fd457",
+        "content_sha256": "fae2fb6fb0c625bc7861739f7ad7004cfb1ada1c5331069a324b2e94b25f2bac",
         "heading": "Auto models",
         "heading_anchor": "auto-models",
         "line_end": 61,
@@ -443,7 +443,7 @@
     {
       "category": "privacy",
       "claim_content_fingerprint": "sha256:cfae39ef72d0d9ee4f71da81c24182c53b672dc6756a24751d38cee53287204c",
-      "claim_id": "sha256:31df1a55cb7408f0558589a1de11c21b8ee73f37f3a581e6c37cb17adc58d2bb",
+      "claim_id": "sha256:ad35b6df9009e62012a6ecf98613fe3e4d9e860186eb1c3c8408656e6b7c2243",
       "entity": "warp-managed-inference",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -466,9 +466,9 @@
       },
       "quote": "Warp cannot enforce ZDR for requests sent through your subscription.",
       "source": {
-        "canonical_identity": "route:/agents/inference/grok-subscription",
+        "canonical_identity": "path:src/content/docs/agents/inference/grok-subscription.mdx",
         "canonical_route": "/agents/inference/grok-subscription",
-        "content_sha256": "767a5a2acb7ef3b21e6c345d9c1d30d52fab5dec7a389efb8e597d53d66fd457",
+        "content_sha256": "fae2fb6fb0c625bc7861739f7ad7004cfb1ada1c5331069a324b2e94b25f2bac",
         "heading": "Zero data retention (ZDR)",
         "heading_anchor": "zero-data-retention-zdr",
         "line_end": 66,
@@ -488,7 +488,7 @@
     {
       "category": "product-behavior",
       "claim_content_fingerprint": "sha256:07c1505c7406a98cc64f18ebaf917480b73d6f3b5629d326190591877da3fa0e",
-      "claim_id": "sha256:6b4e6f5248efa84b211bf2ec08f000516375ae29693324e5d0b103b79714a138",
+      "claim_id": "sha256:15648f0331f15690da97231868713f330b660267203fba462a1610da0b0a81fa",
       "entity": "grok-oauth",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -509,9 +509,9 @@
       },
       "quote": "Warp waits 5 minutes for you to approve the connection in your browser.",
       "source": {
-        "canonical_identity": "route:/agents/inference/grok-subscription",
+        "canonical_identity": "path:src/content/docs/agents/inference/grok-subscription.mdx",
         "canonical_route": "/agents/inference/grok-subscription",
-        "content_sha256": "767a5a2acb7ef3b21e6c345d9c1d30d52fab5dec7a389efb8e597d53d66fd457",
+        "content_sha256": "fae2fb6fb0c625bc7861739f7ad7004cfb1ada1c5331069a324b2e94b25f2bac",
         "heading": "\"Couldn't connect SuperGrok: timed out waiting for the Grok authorization callback\"",
         "heading_anchor": "couldnt-connect-supergrok-timed-out-waiting-for-the-grok-authorization-callback",
         "line_end": 84,
@@ -529,7 +529,7 @@
       }
     }
   ],
-  "page_sha256": "767a5a2acb7ef3b21e6c345d9c1d30d52fab5dec7a389efb8e597d53d66fd457",
+  "page_sha256": "fae2fb6fb0c625bc7861739f7ad7004cfb1ada1c5331069a324b2e94b25f2bac",
   "path": "src/content/docs/agents/inference/grok-subscription.mdx",
   "schema_version": 1
 }

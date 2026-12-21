@@ -155,7 +155,7 @@
       "verdict": "contradiction"
     },
     "sha256:404ba67d97883ed9e1fbb6887412035e7587d4097d86fbe03d16311deb5b1b42": {
-      "audit_run_id": "01a28a4f-93a6-7e48-9f33-d97e458c7aec",
+      "audit_run_id": "01a299c2-a819-772c-a1a5-efbe1afa5f70",
       "authority_reason": "The linking procedure provides a concrete public GitLab selection path, but both participating claims are docs-prose with equal configured rank. Public prose alone cannot select the deployed behavior.",
       "canonical_source": {
         "path": "src/content/docs/factories/link-existing-definition.mdx",
@@ -254,8 +254,8 @@
       "finding_content_fingerprint": "sha256:61e325807c09b63947e2d547157deb24405456fd00a4f26a463145de96c977a1",
       "finding_id": "sha256:404ba67d97883ed9e1fbb6887412035e7587d4097d86fbe03d16311deb5b1b42",
       "first_seen_run": "01a28a4f-93a6-7e48-9f33-d97e458c7aec",
-      "last_seen_run": "01a28a4f-93a6-7e48-9f33-d97e458c7aec",
-      "lifecycle": "new",
+      "last_seen_run": "01a299c2-a819-772c-a1a5-efbe1afa5f70",
+      "lifecycle": "existing",
       "predicate": "supported",
       "qualifier_status": "complete",
       "rationale": "The GitLab integration explicitly says GitLab is not yet supported for hosting a factory definition and requires Warp-managed or GitHub-hosted definitions. The existing-definition procedure explicitly accepts GitLab, instructs readers to select it, and keeps the repository as the source of truth. Neither full page limits this to a different version, legacy workflow, or release state. The factory-as-code reference also links the GitLab procedure.",
@@ -264,14 +264,14 @@
       "requires_human_review": true,
       "scope_quotes": [
         {
-          "quote": "Revoking your personal [GitLab OAuth authorization](https://docs.gitlab.com/integration/oauth_provider/#view-all-authorized-applications) is separate from retiring those service accounts. Review both the connection and service-account access when withdrawing approval.\n\n## Definitions as code\n\nIf the factory's [definition is managed as code](/factories/factory-as-code/), declare GitLab triggers in an automation file:\n\n```markdown title=\"automations/gitlab-merge-requests/automation.md\"\n---\nenabled: true\nworker: foreman\ntriggers:\n  - provider: gitlab\n    event: merge_request\n    filter:\n      repos: [my-group/my-app]\n      actions: [open]\n---\n\nTriage newly opened merge requests and post an initial review.\n```\n\nA `bot_mentioned` trigger takes only a `repos` filter. Leave `mentioned` out. Warp seeds it with the factory's bot username and rejects definitions that set it. GitLab isn't yet supported as a definition-hosting repository, so declare these triggers in a Warp-managed or GitHub-hosted definition even when the factory's automations and mentions run through GitLab; see [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).\n\n## Troubleshooting\n\n### A mention doesn't start work\n\nConfirm the mention is in a new comment rather than an edit, the username matches the factory's bot exactly, the project is one of the factory's selected projects, and the **gitlab-bot-mentions** automation is enabled.\n\n### A merge request event doesn't start work\n\nConfirm an enabled automation includes the **Merge request** trigger and check its project, action, and base-branch filters. Activity authored by Warp's own service accounts is always ignored.",
+          "quote": "A `bot_mentioned` trigger takes only a `repos` filter. Leave `mentioned` out. Warp seeds it with the factory's bot username and rejects definitions that set it. GitLab isn't yet supported as a definition-hosting repository, so declare these triggers in a Warp-managed or GitHub-hosted definition even when the factory's automations and mentions run through GitLab; see [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).",
           "source": {
             "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
             "content_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
             "heading": "Definitions as code",
             "heading_anchor": "definitions-as-code",
-            "line_end": 145,
-            "line_start": 114,
+            "line_end": 135,
+            "line_start": 135,
             "path": "src/content/docs/factories/integrations/gitlab.mdx",
             "repository": "warpdotdev/docs",
             "route": "/factories/integrations/gitlab/",
@@ -279,14 +279,14 @@
           }
         },
         {
-          "quote": "\nIf you already have a [factory definition](/factories/factory-as-code/) in a repository, you can create a factory from it instead of building one from scratch. For example, you might use a definition from [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples) or one stored in your team's repository. Warp reads `factory.yaml` and worker definitions to create a factory linked to the repository. Merges to the linked branch update the factory.\n\nThe factory takes its name, description, alias, credential strategy, and repositories from `factory.yaml`. The repository that holds the definition is always one of the factory's repositories, even if `repositories` doesn't list it.\n\n## Prerequisites\n\n* A [Warp account](https://app.warp.dev/signup) and membership in a [Warp team](/factories/teams-and-admin-controls/).\n* Team or workspace admin access, or the team-wide [factory Editor role](/factories/permissions/).\n* The Scale or Enterprise [Warp Factories plan](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding). Definitions hosted in your own repository aren't available on the Start plan.\n* Access to a GitHub, GitLab, or Azure DevOps repository containing a valid `factory.yaml`. [Validate the definition](/factories/factory-as-code/#validate-a-definition) before linking it.\n* A top-level [`alias`](/factories/factory-as-code/#alias) in `factory.yaml` that no other factory in your workspace uses. You can't add it after the factory is created.\n\n## Creating the factory\n\nStart from the {VARS.FACTORY_WEB_APP} sidebar. Linking an existing definition isn't available during first-time onboarding.\n\n1. Open the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>. In the sidebar, click **Create factory**.\n2. Select **Link an existing factory definition**, then click **Continue**.\n3. Select **GitHub**, **GitLab**, or **Azure DevOps**, depending on where the definition is stored. If prompted, connect your account.\n4. Select the organization or group that contains the repository. For Azure DevOps, also select the project. Then select the repository containing `factory.yaml`.\n5. Enter the definition's location:\n   * In \"Factory folder,\" enter the repository-relative folder containing `factory.yaml`, such as `factories/payments`. Leave this blank if the file is at the repository root.\n   * In \"Branch,\" enter the branch containing the definition. Leave this blank to use the repository's default branch. Merges to the selected branch update the factory.\n6. Click **Link and create factory**.\n\nWarp validates the definition, then creates the factory and syncs its worker definitions. The setup summary shows the sync's progress. Confirm that the sync succeeds before [connecting a source](/factories/connect-your-factory/) to send work to the factory.\n\nIf validation fails, Warp displays errors on the form without creating a factory. If the first sync fails, the factory exists, but its workers aren't available until a sync succeeds. See [Troubleshooting](#troubleshooting).\n\nTo update the factory later, edit the definition in its repository and merge to the linked branch. See [Factory definition as code](/factories/factory-as-code/#where-the-definition-lives).\n",
+          "quote": "* Access to a GitHub, GitLab, or Azure DevOps repository containing a valid `factory.yaml`. [Validate the definition](/factories/factory-as-code/#validate-a-definition) before linking it.",
           "source": {
             "canonical_identity": "path:src/content/docs/factories/link-existing-definition.mdx",
             "content_sha256": "873b183b2a81ab69f5b0be6cee9a25985ee1abfb52d0567ade1f98a71e985a0d",
             "heading": "Prerequisites",
             "heading_anchor": "prerequisites",
-            "line_end": 42,
-            "line_start": 11,
+            "line_end": 21,
+            "line_start": 21,
             "path": "src/content/docs/factories/link-existing-definition.mdx",
             "repository": "warpdotdev/docs",
             "route": "/factories/link-existing-definition/",
@@ -295,7 +295,7 @@
         }
       ],
       "severity": "medium",
-      "source_commit": "7fe527c97594a9f9cb10eec527045e19a2791c7b",
+      "source_commit": "4bfd5d0f74ab29649e4eb17f2400c521343c6e4a",
       "status": "active",
       "suggested_resolution": "Ask the factory definition owner to confirm production support and reconcile the GitLab limitation with the existing-definition prerequisites and provider-selection step. Do not infer rollout from the prose or schema.",
       "suggested_resolution_class": "human-review-definition-hosting-support",
@@ -459,7 +459,7 @@
       "verdict": "contradiction"
     },
     "sha256:5dea12a69666e551b312d5f826a50a03581267d05195ae1ebc5da1bb2c5850a3": {
-      "audit_run_id": "01a28a4f-93a6-7e48-9f33-d97e458c7aec",
+      "audit_run_id": "01a299c2-a819-772c-a1a5-efbe1afa5f70",
       "authority_reason": "The multi-repository guide and repositories reference explicitly describe the deferred case; both participating claims remain docs-prose of equal configured rank, so human confirmation is required.",
       "canonical_source": {
         "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
@@ -564,8 +564,8 @@
       "finding_content_fingerprint": "sha256:c1d9974b2264518cfdf8db40439ad2c1d5dac0ba1162b246bee770cee1bf34a4",
       "finding_id": "sha256:5dea12a69666e551b312d5f826a50a03581267d05195ae1ebc5da1bb2c5850a3",
       "first_seen_run": "01a28a4f-93a6-7e48-9f33-d97e458c7aec",
-      "last_seen_run": "01a28a4f-93a6-7e48-9f33-d97e458c7aec",
-      "lifecycle": "new",
+      "last_seen_run": "01a299c2-a819-772c-a1a5-efbe1afa5f70",
+      "lifecycle": "existing",
       "predicate": "all-listed-repos-eagerly-cloned",
       "qualifier_status": "complete",
       "rationale": "The Factory boundaries page universally says the repositories list specifies checkouts with every run and contains no deferred-repository or explicit-environment qualification. The multi-repository guide explicitly documents repositories attached without cloning on every run, with requiredRepos and existing-environment exceptions. The linked repositories reference corroborates deferred preparation. These public scopes overlap for factory-managed runs without requiredRepos.",
@@ -574,14 +574,14 @@
       "requires_human_review": true,
       "scope_quotes": [
         {
-          "quote": "   * **Warp-managed factory:** Open the factory's **Settings** in the factory dashboard and update the repository selection under \"Repos\".\n   * **GitHub-backed factory:** Update `repositories` in the existing `factory.yaml` using the fragment below. Retain its blueprint and other settings.\n\n   For repositories on different code hosts, specify each repository's `codeForge`. See [`codeForges`](/factories/factory-as-code/#codeforges).\n\n   ```yaml title=\"factory.yaml\"\n   schemaVersion: v1alpha1\n   name: related-services\n   alias: Services\n   repositories:\n     - owner: acme\n       name: api-service\n     - owner: acme\n       name: webapp\n   workerDefaults:\n     model: auto\n     runner: linux-services\n   ```\n\n2. Confirm the GitHub App installation grants access to every repository. The worker can push only to repositories covered by the installation. See [GitHub permissions](/factories/integrations/github/#permissions).\n\n   Runs using the factory-managed workspace check out the factory's non-deferred repositories under `/workspace` (an explicit `environmentId` override retains its own repository preparation). To attach secondary repositories without cloning them on every run, set `deferred: true` on those entries in `factory.yaml` and list them in `requiredRepos` only on workers or automations that need them eagerly. See [`repositories`](/factories/factory-as-code/#repositories).\n3. Create the `factory-ready` label in each repository. GitHub labels are configured separately for each repository.\n4. Configure the intake automation to match all of the factory's repositories and the `factory-ready` label:",
+          "quote": "   Runs using the factory-managed workspace check out the factory's non-deferred repositories under `/workspace` (an explicit `environmentId` override retains its own repository preparation). To attach secondary repositories without cloning them on every run, set `deferred: true` on those entries in `factory.yaml` and list them in `requiredRepos` only on workers or automations that need them eagerly. See [`repositories`](/factories/factory-as-code/#repositories).",
           "source": {
             "canonical_identity": "path:src/content/docs/factories/guides/multi-repository-factory.mdx",
             "content_sha256": "65b5ab10b4f0040e2f326d5570394fd90bf1eef5378fb4639674b4423d1228a4",
             "heading": "Connect the repositories",
             "heading_anchor": "connect-the-repositories",
-            "line_end": 70,
-            "line_start": 47,
+            "line_end": 68,
+            "line_start": 68,
             "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
             "repository": "warpdotdev/docs",
             "route": "/factories/guides/multi-repository-factory/",
@@ -589,14 +589,14 @@
           }
         },
         {
-          "quote": "In Warp Factories, a factory boundary defines which code a factory works on, which requests it handles, and which changes require human approval. That scope can range from part of a repository to several repositories.\n\nChoose that scope based on how your code is owned, changed, and approved, not how many repositories you have. A frontend and backend that the same team maintains and ships together can share a factory, even across two repositories. Products with different owners and approval requirements may need separate factories, even within one monorepo.\n\nGroup code that ships together in one factory, and keep separate products in separate factories. Use [custom workers](/factories/factory-agents/creating-custom-agents/) and [skills](/factories/factory-skills/) to specialize work within a factory rather than creating separate factories for each team or task. See [sizing a factory](/factories/#sizing-a-factory) for more guidance.\n\n## What a boundary decides\n\n* **Repositories** - The [`repositories`](/factories/factory-as-code/#repositories) list specifies which repositories are checked out with every run and where the workers are instructed to work. Access comes from the code host connection and its permissions, so narrow the installation as well as the list. See [GitHub permissions](/factories/integrations/github/#permissions).\n* **Workers and skills** - The foreman, the default workers, and any custom workers share the factory's [skills](/factories/factory-skills/), so repository conventions and commands are written once per factory.\n* **Intake** - [Automations](/factories/automations/) filter events by repository, label, team, or channel and send them to the factory's foreman. When two factories watch the same event, each starts its own run.\n* **Credentials** - Repository identity, secrets, and MCP servers are configured per factory and per worker. Automation filters control which events start runs, not which resources workers can access. See [credential boundaries](/factories/security/#credential-boundaries).\n* **Approvals** - [Factory Blueprints gates and transitions](/factories/blueprints/gates/) specify when a person must answer, including spec approval. Each repository's branch protection and required reviews enforce merging.\n* **Operations** - A factory has one default [runner](/factories/runners/), which workers can override, and one [dashboard](/factories/factory-dashboard/) for cost, Scorers, and pull request metrics. Every stack inside the boundary has to fit that setup, and their results are measured together.",
+          "quote": "* **Repositories** - The [`repositories`](/factories/factory-as-code/#repositories) list specifies which repositories are checked out with every run and where the workers are instructed to work. Access comes from the code host connection and its permissions, so narrow the installation as well as the list. See [GitHub permissions](/factories/integrations/github/#permissions).",
           "source": {
             "canonical_identity": "path:src/content/docs/factories/guides/structuring-your-factory.mdx",
             "content_sha256": "4f5f0074be03ab6235132d430c2e1a7ecb1a73b110918f14c7ee3b7cf88580b6",
             "heading": "What a boundary decides",
             "heading_anchor": "what-a-boundary-decides",
-            "line_end": 24,
-            "line_start": 11,
+            "line_end": 19,
+            "line_start": 19,
             "path": "src/content/docs/factories/guides/structuring-your-factory.mdx",
             "repository": "warpdotdev/docs",
             "route": "/factories/guides/structuring-your-factory/",
@@ -605,7 +605,7 @@
         }
       ],
       "severity": "medium",
-      "source_commit": "7fe527c97594a9f9cb10eec527045e19a2791c7b",
+      "source_commit": "4bfd5d0f74ab29649e4eb17f2400c521343c6e4a",
       "status": "active",
       "suggested_resolution": "Have the docs owner qualify the every-run checkout sentence for non-deferred repositories and link to the existing deferred and requiredRepos reference; preserve access-control and existing-environment distinctions.",
       "suggested_resolution_class": "human-review-deferred-repository-scope",
@@ -1579,7 +1579,7 @@
       "verdict": "contradiction"
     },
     "sha256:c450821b56a073447e30386b4d4258fd9aacc11e8f92a346f2bd25a2cb5b53d9": {
-      "audit_run_id": "01a28a4f-93a6-7e48-9f33-d97e458c7aec",
+      "audit_run_id": "01a299c2-a819-772c-a1a5-efbe1afa5f70",
       "authority_reason": "The overview and SSH feature reference explicitly scope native diff availability by extension installation; participating docs-prose ranks are tied, so automatic correction is not authorized.",
       "canonical_source": {
         "path": "src/content/docs/code/overview.mdx",
@@ -1687,7 +1687,7 @@
       "finding_content_fingerprint": "sha256:dc6e42691f2ca81add41bbe38a83ce57955ad96975125af425eb7c2b9a28b424",
       "finding_id": "sha256:c450821b56a073447e30386b4d4258fd9aacc11e8f92a346f2bd25a2cb5b53d9",
       "first_seen_run": "01a26643-0fee-79a8-91f2-33f9ac420fa1",
-      "last_seen_run": "01a28a4f-93a6-7e48-9f33-d97e458c7aec",
+      "last_seen_run": "01a299c2-a819-772c-a1a5-efbe1afa5f70",
       "lifecycle": "existing",
       "predicate": "available-over-ssh",
       "qualifier_status": "complete",
@@ -1697,14 +1697,14 @@
       "requires_human_review": true,
       "scope_quotes": [
         {
-          "quote": "## Reviewing code diffs\n\nDuring an Agent Conversation, Warp can generate code diffs that open directly in a built-in diff editor.\n\nThis lets you review proposed changes line by line, refine them with natural language, or make manual edits before choosing whether to apply them. It\u2019s a fast, transparent way to stay in control of agent-generated code.\n\n:::caution\nIf the `Apply Code Diffs` permission is set to `Always allow` in [Agent Profiles & Permissions](/agents/capabilities/agent-profiles-permissions/), code diffs are applied automatically without being surfaced for review. If it's set to `Agent decides` or `Always ask`, you'll always be prompted to review diffs before they're applied.\n:::\n\nCode diffs generated by Warp are never stored on our servers. Warp's coding agent only works on local repositories. The agent can make changes on remote or Docker repositories, but falls back to using terminal commands (i.e. `sed`, `grep` ) to make the changes.\n\n<figure style={{ maxWidth: \"736px\" }}>\n![A code diff surfaced in an Agent Conversation.](../../../../assets/agent-platform/generated_blocklist_diff.png)\n<figcaption>A code diff surfaced in an Agent Conversation.</figcaption>\n</figure>\n\nYou can also choose whether Warp automatically opens the [Code Review](/code/code-review/) panel the first time you accept a diff in a conversation.\n",
+          "quote": "The agent can make changes on remote or Docker repositories, but falls back to using terminal commands (i.e. `sed`, `grep` ) to make the changes.",
           "source": {
             "canonical_identity": "path:src/content/docs/agents/local-agents/code-diffs.mdx",
             "content_sha256": "578747c87d212fdbc1dafae7e3f64ec28661ec5c812bbac582b18dd00e0ea4cf",
             "heading": "Reviewing code diffs",
             "heading_anchor": "reviewing-code-diffs",
-            "line_end": 31,
-            "line_start": 13,
+            "line_end": 23,
+            "line_start": 23,
             "path": "src/content/docs/agents/local-agents/code-diffs.mdx",
             "repository": "warpdotdev/docs",
             "route": "/agents/local-agents/code-diffs/",
@@ -1712,14 +1712,14 @@
           }
         },
         {
-          "quote": "### How it works\n\n* **Prompt-driven coding**: You write natural language prompts such as _\u201cAdd a retry mechanism to this API call\u201d_ or _\u201cFix the failing unit test in auth.test.ts.\u201d_\n* **Inline code diffs**: When the agent proposes changes, it shows them as diffs you can inspect, modify, or reject.\n* **Agent steering**: You can refine prompts, interrupt and retry, or attach context (such as a file, diff, or selection) to guide the agent toward better results.\n\n<VideoEmbed url=\"https://youtu.be/W8rCsznM5HA\" title=\"Coding Features Overview\" />\n\n:::note\nWith the [SSH extension](/terminal/warpify/ssh/#installing-the-ssh-extension) installed on a remote macOS or Linux host, the coding agent applies edits using Warp's native diff tool over SSH. When the extension isn't installed, the agent falls back to terminal commands (i.e. `sed`, `grep`) to make changes.\n:::\n",
+          "quote": "With the [SSH extension](/terminal/warpify/ssh/#installing-the-ssh-extension) installed on a remote macOS or Linux host, the coding agent applies edits using Warp's native diff tool over SSH.",
           "source": {
             "canonical_identity": "path:src/content/docs/code/overview.mdx",
             "content_sha256": "b57c9ed07d00e88bdce8124d85db1a4359216ba580e0fe621298b1b71ccc4f92",
             "heading": "How it works",
             "heading_anchor": "how-it-works",
-            "line_end": 41,
-            "line_start": 30,
+            "line_end": 39,
+            "line_start": 39,
             "path": "src/content/docs/code/overview.mdx",
             "repository": "warpdotdev/docs",
             "route": "/code/overview/",
@@ -1728,7 +1728,7 @@
         }
       ],
       "severity": "medium",
-      "source_commit": "7fe527c97594a9f9cb10eec527045e19a2791c7b",
+      "source_commit": "4bfd5d0f74ab29649e4eb17f2400c521343c6e4a",
       "status": "active",
       "suggested_resolution": "Qualify the local-only and remote-fallback wording with the documented SSH-extension exception and link to the SSH feature-support reference; preserve Docker and unsupported-host limitations.",
       "suggested_resolution_class": "qualify-remote-fallback",

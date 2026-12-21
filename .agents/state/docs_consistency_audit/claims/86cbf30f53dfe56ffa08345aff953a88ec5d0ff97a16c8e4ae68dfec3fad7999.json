@@ -4,7 +4,7 @@
       "claim_content_fingerprint": "sha256:101134cdaf6311d2ce78b9f8f41da099a00fb78ece19b31fd6a9fc8e1bce3c06",
       "claim_id": "sha256:46b5281b2dea29b77e6013d2df329b5b4b04a29c30cd27276e9afd7ab99d2b95",
       "entity": "web-search",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "automatic-invocation",
       "qualifiers": {
@@ -25,7 +25,7 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/web-search",
         "canonical_route": "/agents/capabilities/web-search",
-        "content_sha256": "f908c865e48deb19a8f218f582def8b64f77cf81c5bdbb6b9cf2a45669199572",
+        "content_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
         "heading": "When agents use web search",
         "heading_anchor": "when-agents-use-web-search",
         "line_end": 25,
@@ -47,7 +47,7 @@
       "claim_content_fingerprint": "sha256:c23265f0a3788214399e99c390fe60ead54c80880706b874f7c9ad2acc74cf95",
       "claim_id": "sha256:cbea85576e9884f618bbe551bbe3dfbf25f1c56fb7189315c08e240fefce5201",
       "entity": "web-search",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "control-scope",
       "qualifiers": {
@@ -68,7 +68,7 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/web-search",
         "canonical_route": "/agents/capabilities/web-search",
-        "content_sha256": "f908c865e48deb19a8f218f582def8b64f77cf81c5bdbb6b9cf2a45669199572",
+        "content_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
         "heading": "Enabling or disabling web search",
         "heading_anchor": "enabling-or-disabling-web-search",
         "line_end": 62,
@@ -94,7 +94,7 @@
       "claim_content_fingerprint": "sha256:7a92f426c198b2dfaac385f0156f93d43ac8798d087a800687f00ec8ebfb71b2",
       "claim_id": "sha256:f1bc7bcf39cdfb5b014714a695a9ecc4049a0d806c2d7e1d5996a95e8b0e4e4e",
       "entity": "web-search",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "disabled-setting-enforced",
       "qualifiers": {
@@ -115,7 +115,7 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/web-search",
         "canonical_route": "/agents/capabilities/web-search",
-        "content_sha256": "f908c865e48deb19a8f218f582def8b64f77cf81c5bdbb6b9cf2a45669199572",
+        "content_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
         "heading": "Enabling or disabling web search",
         "heading_anchor": "enabling-or-disabling-web-search",
         "line_end": 74,
@@ -137,7 +137,7 @@
       "claim_content_fingerprint": "sha256:0039b32e4c6b84cdf7738a703116c7dea839c48e51582a4eb2a28963f8e16661",
       "claim_id": "sha256:4cdfcd330df910fcdbd30aaee8a1ed8ed77ecd2d20bff745ac6475b64ce7a643",
       "entity": "web-search",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "tool-call-charge",
       "qualifiers": {
@@ -158,7 +158,7 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/web-search",
         "canonical_route": "/agents/capabilities/web-search",
-        "content_sha256": "f908c865e48deb19a8f218f582def8b64f77cf81c5bdbb6b9cf2a45669199572",
+        "content_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
         "heading": "Usage and billing",
         "heading_anchor": "usage-and-billing",
         "line_end": 80,
@@ -180,7 +180,7 @@
       "claim_content_fingerprint": "sha256:20fc68ccf61a62b35052b2c5de7d66445f4d6ea56fd21ec4bc5bfb0836b94b1c",
       "claim_id": "sha256:51ca9afc02c08d6b414e25011c96d09e66874cf1f62e13c74d73df40182328f9",
       "entity": "web-search",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "content-token-charge",
       "qualifiers": {
@@ -201,7 +201,7 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/web-search",
         "canonical_route": "/agents/capabilities/web-search",
-        "content_sha256": "f908c865e48deb19a8f218f582def8b64f77cf81c5bdbb6b9cf2a45669199572",
+        "content_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
         "heading": "Usage and billing",
         "heading_anchor": "usage-and-billing",
         "line_end": 81,
@@ -218,9 +218,95 @@
         "raw": true,
         "type": "boolean"
       }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e8c468312754aba085fab96375f838e62159aaa9447a6a917cc6b17ab8c30fc5",
+      "claim_id": "sha256:c13847c80c890e635e1b83115c82bbef08da7ae5f9eb383dca77c1baf4e00594",
+      "entity": "web-search",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-anthropic-model-families",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Anthropic** - `Claude 5.5 Series` (`Opus 5.5`, `Sonnet 5.5`, `Haiku 5.5`), `Claude 5 Series` (`Opus 5`, `Sonnet 5`), `Claude Fable 5 Series` (`5.2`, `5.1`, `5`), `Claude Opus 4.8`, `Claude Opus 4.7`, `Claude 4.6 Series`, `Claude 4.5 Series`",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/web-search",
+        "canonical_route": "/agents/capabilities/web-search",
+        "content_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
+        "heading": "Supported models",
+        "heading_anchor": "supported-models",
+        "line_end": 39,
+        "line_start": 39,
+        "path": "src/content/docs/agents/capabilities/web-search.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/web-search/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "Claude 5.5, 5, Fable 5, Opus 4.8, Opus 4.7, 4.6, 4.5",
+        "raw": "Claude 5.5, 5, Fable 5, Opus 4.8, Opus 4.7, 4.6, 4.5",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5b8d46b298260dbaeb0732d1c778afed0fe5de4a7850113e2f07a3357265c381",
+      "claim_id": "sha256:b31b737554e244f87789b445b5641fa8f4f665d2025e93a6e8f51a15b1ed85ce",
+      "entity": "web-search",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-openai-models",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **OpenAI** - `GPT-6.2 Astra`, `GPT-6.2 Sol`, `GPT-6.1 Sol`, `GPT-6.1 Terra`, `GPT-6 Astra`, `GPT-6 Sol`, `GPT-6 Luna`, `GPT-5.6 Sol`, `GPT-5.6 Terra`, `GPT-5.6 Luna`, `GPT-5.5`, `GPT-5.4`",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/web-search",
+        "canonical_route": "/agents/capabilities/web-search",
+        "content_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
+        "heading": "Supported models",
+        "heading_anchor": "supported-models",
+        "line_end": 40,
+        "line_start": 40,
+        "path": "src/content/docs/agents/capabilities/web-search.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/web-search/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "GPT-6.2 Astra and Sol; GPT-6.1 Sol and Terra; GPT-6 Astra, Sol, Luna; GPT-5.6 Sol, Terra, Luna; GPT-5.5 and GPT-5.4",
+        "raw": "GPT-6.2 Astra and Sol; GPT-6.1 Sol and Terra; GPT-6 Astra, Sol, Luna; GPT-5.6 Sol, Terra, Luna; GPT-5.5 and GPT-5.4",
+        "type": "free-text"
+      }
     }
   ],
-  "page_sha256": "f908c865e48deb19a8f218f582def8b64f77cf81c5bdbb6b9cf2a45669199572",
+  "page_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
   "path": "src/content/docs/agents/capabilities/web-search.mdx",
   "schema_version": 1
 }
