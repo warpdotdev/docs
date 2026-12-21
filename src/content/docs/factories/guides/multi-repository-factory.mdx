@@ -65,7 +65,7 @@ List every repository a coordinated change can touch. This selects the checkouts
 
 2. Confirm the GitHub App installation grants access to every repository. The worker can push only to repositories covered by the installation. See [GitHub permissions](/factories/integrations/github/#permissions).
 
-   Every run checks out the factory's repositories under `/workspace`.
+   Runs using the factory-managed workspace check out the factory's non-deferred repositories under `/workspace` (an explicit `environmentId` override retains its own repository preparation). To attach secondary repositories without cloning them on every run, set `deferred: true` on those entries in `factory.yaml` and list them in `requiredRepos` only on workers or automations that need them eagerly. See [`repositories`](/factories/factory-as-code/#repositories).
 3. Create the `factory-ready` label in each repository. GitHub labels are configured separately for each repository.
 4. Configure the intake automation to match all of the factory's repositories and the `factory-ready` label:
 
