@@ -529,15 +529,14 @@ mcpServers:
 ### `hooks`
 
 **Optional.**
-[Agent Hooks](/factories/agent-hooks/) directories applied to every declared worker. Top-level `hooks` cannot be cleared by a worker and don't apply to Scorers or the Self-improvement agent. Requires the Warp Agent harness (`harness.type: oz` or `model: ...`) on every worker that receives hooks; sync rejects `hooks` when any affected worker, automation, or benchmark uses another harness.
-
-{/* TODO: Document allowDeferred on hook entries once deferred factory repositories (repositories[].deferred) are documented. */}
+[Agent hooks](/factories/agent-hooks/) directories applied to every declared worker. Top-level `hooks` cannot be cleared by a worker and don't apply to Scorers or the Self-improvement agent. Requires the Warp Agent harness (`harness.type: oz` or `model: ...`) on every worker that receives hooks; sync rejects `hooks` when any affected worker, automation, or benchmark uses another harness.
 
 * `format` - Required. Hook directory format. Currently accepts `cursor` (reads `hooks.json` inside `path`); additional formats are planned. See [Supported hook formats](/factories/agent-hooks/#supported-hook-formats).
-* `repository` - Optional. Attached repository (`owner`, `name`, and optional `codeForge`) containing the hook directory. Omit for an existing directory on the worker.
+* `repository` - Optional. Attached repository (`owner`, `name`, and optional `codeForge`) containing the hook directory. Deferred repositories require `allowDeferred: true`. Omit for an existing directory on the worker.
 * `path` - Required. Directory relative to the repository root (no leading `/`, no `..`, no backslashes; `.` for root) when `repository` is set, or an absolute directory on the worker starting with `/` when `repository` is omitted.
 * `strict` - Optional boolean (default `false`). When `true`, fails the run before start if the directory can't load, turns evaluation failures on blocking events into denials or halted prompts, and enforces `ask` on `preToolUse`.
 * `onAsk` - Optional (`deny` or `fail_run`, default `deny`). Controls headless behavior when a hook returns `ask`: `deny` denies the tool call and lets the run continue; `fail_run` denies the tool call and ends the run as failed.
+* `allowDeferred` - Optional boolean (default `false`). When `true`, allows `repository` to name a [deferred repository](#repositories) whose hooks load only if and when the repository is checked out. Valid only alongside `repository`.
 
 ```yaml
 hooks:
@@ -590,6 +589,22 @@ integrations:
     slack:
       autoRespondToThreadReplies: false
 ```
+
+To connect a [custom Linear OAuth app](/factories/integrations/linear/#set-up-a-custom-linear-app) to a factory, add `linear.app` with both `clientId` and `secretName`:
+
+```yaml
+integrations:
+  - type: linear
+    linear:
+      app:
+        clientId: YOUR_LINEAR_CLIENT_ID
+        secretName: LINEAR_APP_SECRET
+```
+
+* **`linear.app.clientId`** - The OAuth client ID from your Linear application. Each factory requires its own unique client ID.
+* **`linear.app.secretName`** - Name of a team [Linear integration app credential](/factories/secrets/#linear) holding the Linear client secret and webhook signing secret. Each factory requires its own secret, and `linear.app` can't be declared inside a shared `settings/` block.
+
+[Custom Jira apps](/factories/integrations/jira/#set-up-a-custom-jira-app) are configured in Warp rather than in `factory.yaml`. Declare `{ type: jira }` under `integrations`, configure Jira automations under `automations/`, and complete the Forge app setup in **Settings** > **Integrations** > **Jira**.
 
 For issue discovery and routing, use automation filters such as `team_ids` and `project_keys`.
 
@@ -841,7 +856,7 @@ All frontmatter keys are optional.
 | `model`, `harness` | Override the corresponding [`workerDefaults`](#workerdefaults). Set at most one. |
 | `runner`, `environmentId`, `secrets`, `mcpServers`, `workerHost`, `computerUseModel` | Override the corresponding [`workerDefaults`](#workerdefaults), subject to each field's inheritance rules. |
 | `assignmentCommands` | List of shell-command strings for each assignment. Inherits [`workerDefaults.assignmentCommands`](#workerdefaultsassignmentcommands) when omitted. A declared list replaces the defaults; `[]` clears them. |
-| `hooks` | Overrides [`workerDefaults.hooks`](#agentdefaultshooks) (use `hooks: []` to clear) and takes merge and deduplication priority over factory-level [`hooks`](#hooks) (matching hooks run concurrently). Requires the Warp Agent harness. See [Agent Hooks](/factories/agent-hooks/). |
+| `hooks` | Overrides [`workerDefaults.hooks`](#agentdefaultshooks) (use `hooks: []` to clear) and takes merge and deduplication priority over factory-level [`hooks`](#hooks) (matching hooks run concurrently). Requires the Warp Agent harness. See [Configuring agent hooks](/factories/agent-hooks/). |
 | `requiredRepos` or `required_repos` | Repositories already attached to the factory that must be cloned eagerly for runs of this worker using the factory-managed workspace, even if marked `deferred: true` in [`repositories`](#repositories). An explicit `environmentId` override retains its own repository preparation instead. Each entry takes `owner`, `name`, and optional `codeForge` (required only when the same `owner` and `name` are attached on more than one code forge). Set only one of `requiredRepos` or `required_repos`. |
 | `idleTimeoutMinutes` | Keeps a completed session available for follow-up for 1 through 60 minutes. Omit it or use `null` to inherit. Without an inherited or run-level value, Warp uses 10 minutes, or 60 minutes for an orchestrated child run. |
 

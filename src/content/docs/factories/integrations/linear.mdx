@@ -37,12 +37,54 @@ Review Linear's OAuth consent screen before approving workspace access to inspec
 
 ## Connect Linear
 
-You connect Linear either while creating a factory, at the **Connect your issue trackers** step, or afterward from the factory's **Settings**. Either way you do the same two things:
+Most teams use the shared Warp app. It connects once per workspace and routes Linear issues to each factory by team. If you want a factory to have its own name and avatar in Linear, [set up a custom Linear app](#set-up-a-custom-linear-app) instead.
+
+You connect the shared Warp app either while creating a factory, at the **Connect your issue trackers** step, or afterward from the factory's **Settings**. Either way you do the same two things:
 
 1. [Authorize Warp for your Linear workspace](#install-linear-for-your-workspace) if it isn't already connected.
 2. In the factory's **Settings**, click **Integrations**, connect **Linear**, select the Linear teams this factory handles, then click **Enable**. During factory creation, select those teams before finishing setup.
 
 Warp then adds a default automation that routes new [agent sessions](#route-agent-sessions) from those teams to your factory. Issue and comment activity doesn't start work until you [add triggers](#configure-linear-triggers) for it.
+
+## Set up a custom Linear app
+
+If you want teammates to mention or assign a factory by its own name in Linear instead of `@Warp`, you can connect a custom Linear OAuth app. A factory uses either the shared Warp app or a custom Linear app, not both.
+
+| Difference | Shared Warp app (recommended) | Custom Linear app |
+| --- | --- | --- |
+| Ownership and maintenance | Warp owns and maintains one app shared across your workspace. | Your team creates and maintains a dedicated Linear OAuth app for one factory. You can't reuse a client ID or team secret across factories. |
+| How teammates use it | Mention `@Warp` or assign or delegate an issue to Warp. Team filters route sessions to the right factory. | Mention the custom app's name (such as `@Triage Bot`) or assign or delegate an issue to it. Requests go only to that factory without needing a team filter, and `@Warp` mentions don't route to it. |
+| Setup and permissions | A Linear workspace admin authorizes Warp once per workspace. | A Linear workspace admin creates and installs an OAuth application and saves its credentials in Warp. |
+
+Only Linear workspace admins can create and install a custom Linear app. If the factory already uses the shared Warp app, remove Linear from the factory first.
+
+### Warp-managed factories
+
+1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open your factory and go to **Settings** > **Integrations** > **Linear**.
+2. Click **Connect**, select **Custom app**, and click **Next**. Warp displays the Redirect URI, Webhook URL, and required webhook events.
+3. In Linear, open **Settings** > **API** > **OAuth applications** and create a new application. Add the Redirect URI, enable webhooks, enter the Webhook URL, and select all listed events:
+   * **Data change events** - `Comment`, `Reaction`, `IssueLabel`, `Attachment`, `Issue`, `ProjectLabel`, `ProjectUpdate`, `Project`, `User`.
+   * **App events** - `AgentSessionEvent`.
+   * **Authorization events** - `OAuthAuthorization`.
+4. Return to Warp. Enter the "Client ID", "Client secret", and "Webhook signing secret", then click **Save credentials**. Warp saves the secrets in a team [integration app credential](/factories/secrets/#creating-an-integration-app-credential) (`LINEAR_APP_SECRET_<factory_uid>` by default), updates `factory.yaml`, and creates a default agent-session automation if none exists.
+5. Click **Install in Linear** and approve the installation (`actor=app`).
+
+Once connected, **Settings** > **Integrations** > **Linear** shows the **Connected** status badge. To rotate credentials later, edit "Client secret" or "Webhook signing secret" directly on that page; the client ID can't be changed.
+
+To disconnect the custom app, click **Disconnect Linear** in **Settings** > **Integrations** > **Linear**. Disconnecting removes Linear from the factory and deletes its Warp-managed secret, while keeping the factory's Linear automations. The OAuth application stays in your Linear workspace; remove it separately in Linear under **Settings** > **API** > **OAuth applications**.
+
+### Externally managed factories
+
+For factories managed in an external Git repository, you store the app's secrets in Warp team secrets and connect the app through `factory.yaml`.
+
+1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open your factory and go to **Settings** > **Integrations** > **Linear**. Click **Set up custom app** to view the Redirect URI, Webhook URL, and required webhook events.
+2. Create the OAuth application in Linear under **Settings** > **API** > **OAuth applications** using that Redirect URI, Webhook URL, and the webhook events listed above.
+3. Have a team admin [create an integration app credential](/factories/secrets/#creating-an-integration-app-credential) for Linear with the app's client secret and webhook signing secret.
+4. In your repository, add `linear.app` with both `clientId` and `secretName` to `factory.yaml` (outside any shared `settings/` block). External sync doesn't create a default automation automatically, so also create or verify an enabled automation under `automations/` with `provider: linear` and `event: agent_session_created` targeting your worker. Commit and sync the factory. See [`integrations` in `factory.yaml`](/factories/factory-as-code/#integrations).
+5. Return to **Settings** > **Integrations** > **Linear**. Click **Check Linear app status** if the synced configuration hasn't appeared yet, then click **Install in Linear**.
+6. Mention the custom app on a Linear issue and confirm the matching run appears in your factory dashboard.
+
+To rotate credentials on an externally managed factory, follow the [Linear rotation steps](/factories/secrets/#linear). To switch back to the shared Warp app, remove `app` from the `linear` entry in `factory.yaml` and sync. To disconnect Linear entirely, remove the `linear` entry and sync, then delete the OAuth application in Linear.
 
 ## Route agent sessions
 
@@ -155,6 +197,7 @@ This removes Warp's workspace connection. It doesn't uninstall the app in Linear
 * **One action starts multiple runs** - Look for overlapping agent-session and comment triggers, then narrow or remove one.
 * **A reply doesn't resume a waiting run** - [Check delivery and forward the answer](#replying-to-a-waiting-run). A comment trigger doesn't associate a label-started run with the issue.
 * **No pull request appears** - Check the factory's code-host credentials and repository access. Linear authorization alone doesn't allow code changes.
+* **Custom Linear app setup is rejected** - Confirm the factory isn't already using the shared Linear connection, and verify that the client ID and team secret name aren't used by another factory.
 
 ## Related pages
 

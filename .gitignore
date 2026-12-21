@@ -28,3 +28,7 @@ __pycache__/
 
 # Trunk tools cache
 .trunk/tools
+
+# browser test output
+test-results/
+playwright-report/
