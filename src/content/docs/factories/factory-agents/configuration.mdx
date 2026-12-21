@@ -29,6 +29,7 @@ Keep workflow changes in the [blueprint](/factories/blueprints/) and worker reso
 | Behavior shared across a worker's stages | The existing worker file under [`workers/` or `agents/`](/factories/factory-as-code/#directory-structure) |
 | A reusable procedure, such as repository checks | A [skill](/factories/factory-skills/) |
 | Model, harness, runner, tools, or access | The worker settings below |
+| Deterministic tool guardrails or lifecycle scripts (Warp Agent harness) | [Agent hooks](/factories/agent-hooks/) in the factory definition |
 
 The blueprint's stage procedures and routing take precedence over workflow instructions in worker prompts. Editing a worker prompt is not a way to replace the blueprint's review loop.
 
