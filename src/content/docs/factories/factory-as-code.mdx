@@ -940,8 +940,7 @@ Use `stage` when the event must enter a particular part of the workflow, rather 
 
 ### `triggers`
 
-**Required for standalone automations.** An automation that sets `extends` can inherit its triggers.
-One or more events that start runs. Each trigger declares `provider` and `event`, and can include `filter` or, for scheduled runs, `schedule`.
+List one or more events that start runs. If you set `extends`, omit `triggers` to use the imported automation's triggers. Each trigger declares `provider` and `event`, and can include `filter` or, for scheduled runs, `schedule`.
 
 For exact provider and event strings, per-event filter keys, and examples, see [Events and filters for factory automations](/factories/automation-triggers/).
 
@@ -1075,13 +1074,15 @@ Optional `platform.strict` defaults to `false`, which forwards only explicitly s
 **Optional resource.**
 Router files define factory-owned custom model routers. Use a lowercase slug with the `.yaml` extension, and reference it as `router:<slug>` anywhere the definition accepts a Warp Agent model (for example, `model: router:by-task` for `routers/by-task.yaml`).
 
-| Field | Requirement | Description |
+If you set `extends`, omit `type` or `default` to use the imported router's value for that field.
+
+| Field | Required without `extends` | Description |
 | --- | --- | --- |
-| `extends` | Optional | Imported router to inherit, in the form `<alias>/<name>`. |
-| `name` | Optional | Display label. Defaults to the file's slug when omitted. |
-| `type` | Required unless inherited | `complexity` or `prompt`. |
-| `default` | Required unless inherited | Concrete model used when no route matches. |
-| `routing` | Optional | Type-specific routing rules. |
+| `extends` | No | Imported router to inherit, in the form `<alias>/<name>`. |
+| `name` | No | Display label. Defaults to the file's slug when omitted. |
+| `type` | Yes | `complexity` or `prompt`. |
+| `default` | Yes | Concrete model used when no route matches. |
+| `routing` | No | Type-specific routing rules. |
 
 ```yaml title="routers/by-task.yaml"
 name: By task
