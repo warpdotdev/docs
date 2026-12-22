@@ -55,7 +55,7 @@ Choose one task your team can evaluate on its own, like triaging incoming issues
 
 If the shared blueprint's stages meet your needs, customize their instructions with `params`, adjust human checkpoints with `gateOverrides`, and use worker overlays to change worker settings or shared instructions. For independent review rather than self-review, use `staffing` to assign the `review` stage to a separate worker.
 
-To add a separate triage, review, verification, or investigation workflow, define its stages directly in `factory.yaml`. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block. Follow the chosen recipe to eject, replace, or embed the shared blueprint before adding stages. Ejecting stops automatic updates from Warp for that component. See [Using shared factory components](/factories/shared-components/) for these options.
+To add a separate triage, review, verification, or investigation workflow, define its stages directly in `factory.yaml`. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block. Follow the chosen recipe to eject, replace, or embed the shared blueprint before adding stages. Ejecting stops automatic updates from Warp for that component. See [Using Factory Components](/factories/shared-components/) for these options.
 
 Before you add an automation, choose the event that should start work and check whether it's handled by an existing automation. Update that automation where appropriate, or use nonoverlapping filters when separate automations serve different purposes. See [automation matching rules](/factories/automations/#how-matching-works).
 
@@ -64,7 +64,7 @@ Configure the workers, access, and repository-specific skills the recipe require
 ## Related pages
 
 * [Warp Factories quickstart](/factories/quickstart/) - Create a factory and send its first work item
-* [Using shared factory components](/factories/shared-components/) - Extend `warp/core@^1` and customize it with parameters and overlays
+* [Using Factory Components](/factories/shared-components/) - Extend `warp/core@^1` and customize it with parameters and overlays
 * [Factory Workers](/factories/factory-agents/) - Choose resources and general instructions for stage work
 * [Factory Automations](/factories/automations/) - Route provider events to workers with filters
 * [Factory definition as code](/factories/factory-as-code/) - Look up configuration keys and validate definitions

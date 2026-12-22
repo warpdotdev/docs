@@ -40,7 +40,7 @@ PROPER_FEATURE_NAMES = {
     "Oz CLI", "Oz Platform", "Project Rules",
     "Slash Commands", "Warp Drive",
     "Warp Platform", "Automation Platform", "Warp Factories", "Factory Blueprints", "Factory MCP", "Factory Workers",
-    "Factory Skills", "Factory Automations",
+    "Factory Skills", "Factory Automations", "Factory Components",
     "Skills", "Benchmarks", "Scorer", "Scorers", "Self-improvement", "Metrics", "Artifacts",
     "Computer Use", "Full Terminal Use", "Zero Data Retention", "Single Sign-On",
     "Blocks", "Block", "Tab Configs", "Tab Config",
@@ -1579,6 +1579,7 @@ FACTORY_ALLOWED_NEXT_WORDS = {
     "Workers",
     "Skills",
     "Automations",
+    "Components",
     # Verbatim UI strings. Changing these would make the docs disagree with the
     # screen, so they are quoted as-is until the app copy changes.
     "name",          # **Factory name** field in the setup wizard
