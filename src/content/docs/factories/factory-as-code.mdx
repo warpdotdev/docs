@@ -35,6 +35,8 @@ Paths identify resources: `workers/reviewer/worker.md` defines a worker named `r
 
 ```text
 factory.yaml
+imports/
+  platform.yaml
 workers/
   foreman/
     worker.md
@@ -147,6 +149,9 @@ Warp publishes unauthenticated JSON Schemas for editor completion and validation
 | `webhook.schema.json` | Webhook YAML files |
 | `benchmark_suite.schema.json` | Benchmark suite YAML files |
 | `benchmark_suite_task.schema.json` | Benchmark task YAML files |
+| `import.schema.json` | Shared-component import files (`imports/<alias>.yaml`) |
+| `settings.schema.json` | Shared settings blocks (`settings/<name>.yaml`) in shared-source repositories |
+| `shared_object_exports.schema.json` | Shared-source root manifest (`warp-factory-component-exports.yaml`) |
 | `skill_reference.schema.json` | Shared or worker-specific skill reference YAML files |
 | `common.schema.json` | Shared field definitions |
 
@@ -182,6 +187,7 @@ workerDefaults:
 | <span id="schemaversion" />`schemaVersion` | Yes | None | `v1alpha1`. Existing definitions using the compatible alias `v1alpha2` remain supported, with or without a blueprint. |
 | <span id="name" />`name` | Yes | None | The factory's name. |
 | <span id="description" />`description` | No | Not specified | What the factory is for. |
+| `extends` | No | None | One or more shared `settings` blocks (`<alias>/<name>` or a list of references) imported from your own shared-source repositories. See [Hosting your own Factory Components](/factories/shared-components/hosting-your-own/). |
 
 ### `blueprint`
 
@@ -193,7 +199,7 @@ Declares the workflow's stages, workers, transitions, and gates. Start by extend
 
 #### Extending a shared blueprint
 
-A root `blueprint` or a nested stage (`blueprint.stages.<stage>`) can extend a Warp-hosted shared blueprint with `extends` (up to two `extends` steps below the factory). When `extends` is set, inline `worker`, `start`, and `stages` are disallowed; customize the imported workflow with overlay fields instead.
+A root `blueprint` or a nested stage (`blueprint.stages.<stage>`) can extend a Warp-hosted shared blueprint or one imported from your own repository with `extends` (up to two `extends` steps below the factory). When `extends` is set, inline `worker`, `start`, and `stages` are disallowed; customize the imported workflow with overlay fields instead.
 
 ```yaml title="factory.yaml"
 schemaVersion: v1alpha1
@@ -211,17 +217,17 @@ Hosted `warp/core` workers do not install skill files. Any definition that exten
 
 | Field | Description |
 | --- | --- |
-| `extends` | Hosted blueprint reference in `warp/<name>@<constraint>` format (for example, `warp/core@^1`, `warp/core@~1.0`, `warp/core@1.0.0`, or `warp/core@latest`). |
+| `extends` | Warp-hosted blueprint reference (`warp/<name>@<constraint>`, such as `warp/core@^1`) or imported reference (`<alias>/<name>` from `imports/<alias>.yaml`). |
 | `params` | Mapping of flat stage names to stage prompt parameters. Choices accept a string or `{ text: "..." }`; slots accept `{ text: "..." }` or `{ text: "" }`. |
-| `staffing` | Mapping of flat stage names (or `foreman` for the imported root scope) to local worker names or hosted worker references. |
-| `workers` | Mapping of hosted worker names (`warp/<roster>/<name>`, without `@<constraint>`) to local worker directory names that replace them across the extended blueprint. |
+| `staffing` | Mapping of flat stage names (or `foreman` for the imported root scope) to local worker names or shared worker references. |
+| `workers` | Mapping of shared worker names (`warp/<roster>/<name>` without `@<constraint>`, or `<alias>/<name>`) to local worker directory names that replace them across the extended blueprint. |
 | `gateOverrides` | Nested mapping of flat stage names to gate names (`gateOverrides.<stage>.<gate>`). Set an existing gate to `null` to remove it, or pass `{ when, prompt, outputs }` to patch or add a gate. |
 
-Referencing the same hosted worker at conflicting version constraints in one definition fails validation. When a local worker in `workers` extends the hosted worker it replaces, its constraint must admit the version selected by the base blueprint.
+Referencing the same Warp-hosted worker at conflicting version constraints in one definition fails validation. When a local worker in `workers` extends the Warp-hosted worker it replaces, its constraint must admit the version selected by the base blueprint.
 
-To edit the inherited stages and transitions directly, [eject the blueprint or stage](/factories/shared-components/#ejecting-to-local-files). Ejecting is available for Warp-managed factory definitions and stops Warp updates for that component.
+To edit the inherited stages and transitions of a Warp-hosted component directly, [eject the blueprint or stage](/factories/shared-components/#ejecting-to-local-files). Ejecting is available for Warp-hosted components on Warp-managed factory definitions and stops Warp updates for that component.
 
-See [Using Factory Components](/factories/shared-components/) and working examples ([`core-blueprint-minimal`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-minimal), [`core-blueprint-params`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-params), [`embedded-core-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/embedded-core-blueprint), and [`warp-default-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/warp-default-blueprint)) for full configurations.
+See [Using Factory Components](/factories/shared-components/), [Hosting your own Factory Components](/factories/shared-components/hosting-your-own/), and working examples ([`core-blueprint-minimal`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-minimal), [`core-blueprint-params`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-params), [`embedded-core-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/embedded-core-blueprint), and [`warp-default-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/warp-default-blueprint)) for full configurations.
 
 #### Defining an inline blueprint
 
@@ -806,6 +812,8 @@ Use `computer-use-agent-auto` for automatic selection. A model suffix selects it
 | Model | Supported values |
 | --- | --- |
 | Auto | `computer-use-agent-auto` |
+| Claude Sonnet 5.6 | `claude-5-6-sonnet-low`, `claude-5-6-sonnet-medium`, `claude-5-6-sonnet-high`, `claude-5-6-sonnet-xhigh`, `claude-5-6-sonnet-max` |
+| Claude Opus 5.6 | `claude-5-6-opus-low`, `claude-5-6-opus-medium`, `claude-5-6-opus-high`, `claude-5-6-opus-xhigh`, `claude-5-6-opus-max` |
 | Claude Sonnet 5.5 | `claude-5-5-sonnet-low`, `claude-5-5-sonnet-medium`, `claude-5-5-sonnet-high`, `claude-5-5-sonnet-xhigh`, `claude-5-5-sonnet-max` |
 | Claude Opus 5.5 | `claude-5-5-opus-low`, `claude-5-5-opus-medium`, `claude-5-5-opus-high`, `claude-5-5-opus-xhigh`, `claude-5-5-opus-xhigh-fast`, `claude-5-5-opus-max` |
 | Claude Sonnet 5 | `claude-5-sonnet-low`, `claude-5-sonnet-medium`, `claude-5-sonnet-high`, `claude-5-sonnet-xhigh`, `claude-5-sonnet-max` |
@@ -846,7 +854,7 @@ All frontmatter keys are optional.
 
 | Field | Description |
 | --- | --- |
-| `extends` | Hosted worker reference in `warp/<roster>/<name>@<constraint>` format (for example, `warp/core/task-worker@^1`). |
+| `extends` | Warp-hosted worker reference (`warp/<roster>/<name>@<constraint>`, such as `warp/core/task-worker@^1`) or imported reference (`<alias>/<name>`). Direct-import overrides at `workers/@<alias>/<name>/worker.md` must extend `<alias>/<name>`. |
 | `params` | Named prompt parameter overrides for a worker that uses `extends`. Set choices as strings and text slots as `{ text: "..." }` (use `additional_instructions` to append without replacing defaults). |
 | `description` | What the worker does. |
 | [`workerRole`](#workerrole) or `agentType` | The worker's role. Set only one. |
@@ -1393,6 +1401,70 @@ source:
 include:
   - skills/release-notes/SKILL.md
 ```
+
+## `imports/<alias>.yaml`
+
+**Optional resource.**
+Selects shared components from your own Git repository containing `warp-factory-component-exports.yaml`. The file name without `.yaml` becomes the `<alias>` used to reference imported components as `<alias>/<name>` (`warp` and `team` are reserved). See [Hosting your own Factory Components](/factories/shared-components/hosting-your-own/) for repository layout, rollouts, and override workflows.
+
+```yaml title="imports/platform.yaml"
+source: github.com:acme/factory-components@main
+path: platform
+bundles:
+  - standard-review
+workers:
+  include: [foreman, reviewer]
+  exclude: [experimental-worker]
+```
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `source` | Yes | Repository shorthand `[<host>:]<owner>/<repo>[@<ref>]` (`github.com`, `gitlab.com`, `dev.azure.com`) or a mapping with `owner`, `repo`, optional `codeForge` (`GITHUB`, `GITLAB`, `AZURE_DEVOPS`), and optional `ref`. Omit the host or `codeForge` only when the factory uses one code forge. |
+| `path` | No | Safe relative subdirectory inside the source repository containing `warp-factory-component-exports.yaml` (no leading `/`, `..`, or `:`). |
+| `bundles` | No | Non-empty list of unique bundle names defined in `warp-factory-component-exports.yaml`. |
+| `blueprints`, `workers`, `settings`, `runners`, `automations`, `scorers`, `routers`, `skills` | No | Per-kind selector objects, each requiring non-empty `include` and accepting optional `exclude`. |
+
+`ref` accepts a 40-character lowercase hexadecimal commit SHA, a branch name, or a tag name (64-character SHAs are unsupported). If a new ref matches both a branch and a tag, disambiguate it with `heads/<name>` or `tags/<name>`; already-applied refs retain their established branch or tag kind. Omitting `ref` tracks the default branch.
+
+Imported `settings`, `runners`, `automations`, `scorers`, and `routers` also support `extends: <alias>/<name>` (plus direct-import overrides at `@<alias>/<name>` paths). Inheritance supports up to two `extends` steps below the factory, or three steps when a local `@<alias>/<name>` override directly extends `<alias>/<name>`.
+
+### Cross-source references
+
+Inside a shared-source repository, a component can reference or extend a component in another shared-source repository using a source mapping `{ source, path?, name }`:
+
+```yaml
+extends:
+  source: github.com:acme/base-components@v1
+  path: shared
+  name: standard-runner
+```
+
+Source mapping references are permitted only inside shared-source directories (not in consuming factory files) and resolve up to two hops deep from the factory's import.
+
+### Structured prompt parameters
+
+Shared Markdown prompts (such as blueprint stage prompts and worker bodies) can declare inline `<slot>` and `<choice>` fill-in points that consumers populate through `params`:
+
+```markdown
+<slot name="additional_instructions" description="Extra team rules."/>
+
+<slot name="bug_reproduction" description="When to reproduce a bug.">
+  <default>
+  Reproduce the bug when research does not identify the cause.
+  </default>
+</slot>
+
+<choice name="visual_proof" default="opt_in" description="When to capture visual proof.">
+  <when value="always" description="Every UI change ships with visual proof.">
+  Capture a screenshot or recording for every UI change.
+  </when>
+  <when value="opt_in" description="Only when requested.">
+  Capture visual proof only when the request asks for it.
+  </when>
+</choice>
+```
+
+Each `<slot>` or `<choice>` declaration must begin a line (after optional whitespace) with only whitespace after its closing tag. Tags inside fenced code blocks or escaped with `\` are treated as literal text.
 
 ## Example factory definition
 
