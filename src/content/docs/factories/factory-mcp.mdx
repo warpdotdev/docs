@@ -114,27 +114,16 @@ Factory MCP does not stream foreman messages into your coding agent. Call `get_f
 
 ## Delegate work between same-team factories
 
-A production factory's foreman or opted-in workers can delegate root runs to another factory in the same team, or to their own factory, through Factory MCP. Delegation works across the Warp Agent and third-party harnesses (Claude Code, Codex, and Pi).
+A production factory's foreman or opted-in workers can delegate root runs to another factory in the same team, or to their own factory, through Factory MCP on the Warp Agent and third-party harnesses (Claude Code, Codex, and Pi).
 
-1. **Opt in on the target factory.** Add [`delegation.allowFrom`](/factories/factory-as-code/#delegation) to the receiving factory's `factory.yaml` (or a shared `settings/<name>.yaml` block). Delegation is disabled by default and restricted to factories in the same team.
-2. **Discover eligible targets.** Have the calling agent call `list_factories`. Same-team factories that accept delegation from that caller include `can_delegate: true`.
-3. **Start a delegated run.** Call `send_factory_run` with the target `factory_uid`, a `title`, and a `note`. Omit `subscribe` (default `false`) for fire-and-forget intake, or pass `subscribe: true` to link the spawned root run back to the calling run.
-4. **Coordinate or inspect progress.** When `subscribe: true`, the calling agent and spawned foreman exchange follow-ups through orchestration messaging (`send_message_to_agent`, `list_messages_from_agents`, `read_messages_from_agents`, and `wait_for_events`), and completion (`finish_task`) or abnormal terminal states deliver automatically to the caller. Don't use `send_factory_run` with `run_id` for cross-factory follow-ups. Cross-factory handbacks are rejected.
+1. **Opt in and apply the target definition.** For peer delegation or same-factory non-foreman workers, add [`delegation.allowFrom`](/factories/factory-as-code/#delegation) to the receiving factory's `factory.yaml` (or a shared `settings/<name>.yaml` block) and apply the definition. A production foreman can start runs in its own factory without an allowlist entry.
+2. **Discover targets.** Call `list_factories`. Opted-in same-team peers (and, for authorized non-foreman workers, their own factory) carry `can_delegate: true`. `list_factories` omits `can_delegate` for a foreman's own factory.
+3. **Start a delegated run.** Call `send_factory_run` with the target `factory_uid`, `title`, and `note`. Omit `subscribe` (default `false`) for fire-and-forget intake, or pass `subscribe: true` to link the spawned root run back to the calling run.
+4. **Coordinate subscribed runs.** On the Warp Agent, use `send_message_to_agent`, `list_messages_from_agents`, `read_messages_from_agents`, `wait_for_events`, and `finish_task`. On third-party harnesses (Claude Code, Codex, and Pi), use the `oz-child-agent-orchestration` and `oz-finish-task` skills. Completion and abnormal terminal states deliver automatically to the caller. Don't use `send_factory_run` with `run_id` for cross-factory follow-ups. Cross-factory handbacks are rejected.
 
-For example, pass `subscribe: true` when the calling agent needs the delegated run's result before continuing. Replace `TARGET_FACTORY_UID` with a UID marked `can_delegate: true` in `list_factories`:
+Authorized callers can also inspect opted-in peers with `list_factory_runs`, `get_factory_run`, and `get_factory_run_conversation` (peer branch runs stay hidden, and `search_factory_runs` remains own-factory-only).
 
-```json
-{
-  "factory_uid": "TARGET_FACTORY_UID",
-  "title": "Update checkout docs",
-  "note": "Document the new checkout retry timeout added in the payments service release.",
-  "subscribe": true
-}
-```
-
-Authorized callers can also inspect runs in opted-in same-team peers with `list_factory_runs`, `get_factory_run`, and `get_factory_run_conversation` (peer branch runs stay hidden, and `search_factory_runs` remains own-factory-only).
-
-Warp propagates the originating human starter to the delegated run and verifies their access to the target factory. If a run has no human starter, such as a scheduled run, a target factory using `EXECUTOR` [`credentialStrategy`](/factories/factory-as-code/#credentialstrategy) falls back to the calling agent, while a target using `CREATOR` rejects the delegation.
+For creator attribution, Warp attributes the delegated run to the calling run's originating human starter when they are an active member of the owning team or a workspace admin. The run still executes as the target factory's foreman. When no eligible human starter exists, a target using `EXECUTOR` [`credentialStrategy`](/factories/factory-as-code/#credentialstrategy) falls back to the calling agent as creator, while `CREATOR` rejects the request.
 
 ## Pick up a task and work on it locally
 
@@ -165,7 +154,7 @@ The onboarding tools from `list_teams` through `create_factory` require browser 
 
 | Tool | What it does |
 | --- | --- |
-| `list_factories` | Lists the factories you can access. For authorized factory agents, same-team factories accepting delegation from the caller include `can_delegate: true`. |
+| `list_factories` | Lists accessible factories. Marks opted-in same-team peers (and a non-foreman worker's own factory when allowed) with `can_delegate: true`. |
 | `list_inbox` | Lists unresolved inbox assignments. Defaults to `scope=mine` for a signed-in user; service accounts use `scope=team` within their authorized team scope. Supports factory and recipient filters and pagination. It does not send notifications. |
 | `list_warp_shared_factory_components` | Lists names and available versions of Warp-hosted [Factory Components](/factories/shared-components/), with optional `kind` and `name` filters. |
 | `get_warp_shared_factory_component_definition` | Returns the authored definition, structured prompt parameters, resolved version, and release notes for one Warp-hosted shared blueprint or worker. |
@@ -184,11 +173,11 @@ The onboarding tools from `list_teams` through `create_factory` require browser 
 | `create_factory` | Creates a factory with the selected repositories, integrations, and optional factory agents. |
 | `start_factory_learning` | Starts an optional foreman run to customize a new or existing factory from its definition, integrations, and repository conventions. The agent must explain the work and usage and ask for your approval before starting. |
 | `attach_integration` | Attaches Slack, Linear, or Jira to an existing factory while preserving its other integrations. First use `start_connection` until it reports `already_connected`. For Slack, read the returned note for any remaining administrator setup; attachment alone does not prove intake is ready. |
-| `list_factory_runs` | Lists visible root runs in one factory. Requires `factory_uid`. Filter by literal title substring (`q`), by `created_by` email or `created_by_me`, or by exclusive RFC 3339 timestamps (`created_after`, `created_before`, `updated_after`). Set `sort_by` to `created_at` (default) or `updated_at`, and `sort_order` to `desc` (default) or `asc`. Authorized factory agents can also list runs in opted-in same-team peer factories. |
+| `list_factory_runs` | Lists visible root runs in one factory. Requires `factory_uid`. Filter by literal title substring (`q`), by `created_by` email or `created_by_me`, or by exclusive RFC 3339 timestamps (`created_after`, `created_before`, `updated_after`). Set `sort_by` to `created_at` (default) or `updated_at`, and `sort_order` to `desc` (default) or `asc`. Supports opted-in same-team peers. |
 | `search_factory_runs` | Searches visible root run titles across accessible factories. Pass `queries` as a list of strings. A title matches if it contains every term from at least one query, ignoring case. Each space-separated term must be at least three characters. `limit` is 1–50 and defaults to 20. |
-| `get_factory_run` | Reads a run's `state`, history, `outputs`, and `blueprint_stage` when available. Set exactly one of `run_id` or `reference`. For a bare branch reference, pass `repository` as `owner/repo`. For local setup, use `start_working`, `workspace_dir`, and optional `branch`. `notify_foreman` requires `start_working: true` and accepts an optional `note`. Authorized factory agents can also inspect runs in opted-in same-team peer factories. |
-| `get_factory_run_conversation` | Reads the foreman's transcript for a root `run_id`. The first page returns the newest window in chronological order in `entries`. `limit` defaults to 50 and is capped at 200. While `has_more` is true, pass `next_cursor` as `cursor` for earlier entries. Authorized factory agents can also read transcripts of opted-in same-team peer factory runs. |
-| `send_factory_run` | Requires `note`. For new work, omit `run_id` and pass `factory_uid` and `title`. Optionally pass `ticket_ref` as `source:id`, `ticket_url`, or a supported `initial_snapshot_token`. A `ticket_url` for an already linked GitHub issue routes the note to its existing run. For authorized factory agents starting new work, optional `subscribe` (default `false`) links the spawned run for orchestration messaging instead of fire-and-forget intake. Cross-factory `run_id` handbacks aren't supported. For handback, pass the exact root `run_id`; `factory_uid` is an optional scope check. Both modes accept `branch`, `pr_url`, and `notification_route_uid`. The result reports `mode` (`intake` or `handback`), `run_id`, and `state`. |
+| `get_factory_run` | Reads a run's `state`, history, `outputs`, and `blueprint_stage` when available. Set exactly one of `run_id` or `reference`. For a bare branch reference, pass `repository` as `owner/repo`. For local setup, use `start_working`, `workspace_dir`, and optional `branch`. `notify_foreman` requires `start_working: true` and accepts an optional `note`. Supports opted-in same-team peers. |
+| `get_factory_run_conversation` | Reads the foreman's transcript for a root `run_id`. The first page returns the newest window in chronological order in `entries`. `limit` defaults to 50 and is capped at 200. While `has_more` is true, pass `next_cursor` as `cursor` for earlier entries. Supports opted-in same-team peers. |
+| `send_factory_run` | Requires `note`. For new work, omit `run_id` and pass `factory_uid` and `title`. Optionally pass `ticket_ref` as `source:id`, `ticket_url`, or a supported `initial_snapshot_token`. A `ticket_url` for an already linked GitHub issue routes to its existing run for human and own-factory callers, but rejects cross-factory callers (inspect with `get_factory_run` or message if subscribed). For [delegated intake](#delegate-work-between-same-team-factories), optional `subscribe` (default `false`) enables orchestration messaging. Cross-factory `run_id` handbacks aren't supported. For handback, pass the exact root `run_id`; `factory_uid` is an optional scope check. Both modes accept `branch`, `pr_url`, and `notification_route_uid`. The result reports `mode` (`intake` or `handback`), `run_id`, and `state`. |
 | `list_notification_routes` | Lists the notification destinations available to you in a factory. |
 
 Both discovery tools return `runs`. While `has_next_page` is true, pass `next_cursor` as `cursor` and keep the original filters and sort or the original queries.
