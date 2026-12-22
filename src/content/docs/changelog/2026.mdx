@@ -6,6 +6,33 @@ description: >-
 
 Submit bugs and feature requests on our [GitHub board!](https://github.com/warpdotdev/Warp/issues/new/choose)
 
+### 2026.12.17 (v0.2026.12.16.08.18)
+
+**Improvements**
+
+* Reduces memory use when restoring command history in existing conversations. ([#17203](https://github.com/warpdotdev/warp/pull/17203))
+* Reduces redundant repository downloads when loading Factory skills from prepared environments. ([#17147](https://github.com/warpdotdev/warp/pull/17147))
+* The cloud agent setup guide and loading tips now mention the Jira integration. ([#17144](https://github.com/warpdotdev/warp/pull/17144))
+
+**Bug fixes**
+
+* Fixed cloud agent setup commands failing in PowerShell. ([#17210](https://github.com/warpdotdev/warp/pull/17210))
+* Fixed native agents missing structured MCP tool results needed for follow-up calls. ([#17205](https://github.com/warpdotdev/warp/pull/17205))
+* Fixed agent follow-ups including repeated command output after restoring a conversation. ([#17202](https://github.com/warpdotdev/warp/pull/17202))
+* Fixed an issue where cloud-synced settings could revert after restarting Warp. ([#17070](https://github.com/warpdotdev/warp/pull/17070))
+* Fixed resumed Codex runs using the wrong model and increased project instruction capacity to 256 KiB. ([#17145](https://github.com/warpdotdev/warp/pull/17145))
+* Pi agent runs no longer show MCP connection notices as agent output. ([#17129](https://github.com/warpdotdev/warp/pull/17129))
+
+**Oz updates**
+
+* Fixed Azure DevOps repository checkout authentication on managed Windows runners. ([#17168](https://github.com/warpdotdev/warp/pull/17168))
+* Restore configured reasoning levels for Claude Code runs when the model supports the requested level. ([#17211](https://github.com/warpdotdev/warp/pull/17211))
+* Fixed a delay that could leave queued follow-up prompts waiting for several minutes after a native Oz agent went idle. ([#17196](https://github.com/warpdotdev/warp/pull/17196))
+* Reduced GitHub authentication failures during long-running cloud agent tasks. ([#17195](https://github.com/warpdotdev/warp/pull/17195))
+* Reduced unnecessary model calls when Claude Code and Codex agents receive routine progress updates. ([#17167](https://github.com/warpdotdev/warp/pull/17167))
+* Third-party harnesses use a custom OpenAI Responses gateway model's saved reasoning effort unless the harness explicitly overrides it. ([#17132](https://github.com/warpdotdev/warp/pull/17132))
+* Fixed incorrect co-author attribution in third-party agent runs. ([#17162](https://github.com/warpdotdev/warp/pull/17162))
+
 ### 2026.12.10 (v0.2026.12.09.08.19)
 
 **Improvements**
