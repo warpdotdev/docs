@@ -13,7 +13,7 @@ spec.loader.exec_module(lint)
 def main():
     names = [
         "Factory Blueprints", "Factory Workers", "Factory Skills",
-        "Factory Automations", "Factory MCP", "Skills", "Benchmarks",
+        "Factory Automations", "Factory Components", "Factory MCP", "Skills", "Benchmarks",
         "Scorer", "Scorers", "Self-improvement", "Metrics", "Artifacts",
     ]
     checks = 0
@@ -25,6 +25,8 @@ def main():
         checks += 3
     for prose in [
         "Add a skill and edit your factory's automations.",
+        "Factory Components give you reusable blueprints and workers.",
+        "Use Factory Components and customize individual components.",
         "Compare benchmark suites and collect artifacts.",
         "Create a Scorer; list two scorers in the example tree.",
         "Review the factory dashboard, then open **Metrics**.",
