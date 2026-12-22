@@ -49,7 +49,11 @@ If you want teammates to mention or assign a factory by its own name in Linear i
 | How teammates use it | Mention `@Warp` or assign or delegate an issue to Warp. Team filters route sessions to the right factory. | Mention the custom app's name (such as `@Triage Bot`) or assign or delegate an issue to it. Requests go only to that factory without needing a team filter, and `@Warp` mentions don't route to it. |
 | Setup and permissions | A Linear workspace admin authorizes Warp once per workspace. | A Linear workspace admin creates and installs an OAuth application and saves its credentials in Warp. |
 
-Only Linear workspace admins can create and install a custom Linear app. On a Warp-managed factory that already uses the shared Warp app, remove Linear from the factory first.
+:::note
+Only Linear workspace admins can create and install a custom Linear app. To create a team secret during setup, you must be a Warp team owner or admin (or a workspace owner or admin on Enterprise).
+:::
+
+On a Warp-managed factory that already uses the shared Warp app, remove Linear from the factory first.
 
 ### Warp-managed factories
 
@@ -72,10 +76,10 @@ For factories managed in an external Git repository, you save the app's client I
 2. Click **Create in Linear** to open Linear's pre-filled OAuth application form. Confirm or enter the application name, verify the Redirect URI, Webhook URL, and webhook events, enter the developer name, and create the application. To copy those values into Linear by hand instead, click **or connect manually**.
 3. Return to Warp and complete the **Save credentials** step:
    * Enter the Linear application's "Client ID".
-   * If you can create team secrets, enter a "Secret name" (`LINEAR_APP_SECRET_<factory_uid>` by default), "Client secret", and "Webhook signing secret", then click **Create secret**. To reuse an existing Linear [integration app credential](/factories/secrets/#creating-an-integration-app-credential), click **choose an existing one**, select it from the "Team secret" dropdown, and click **Use secret**.
-   * If you can't create team secrets, have a team admin create a Linear integration app credential on the **Secrets** page, then select it from the "Team secret" dropdown and click **Use secret**.
+   * Enter a "Secret name" (`LINEAR_APP_SECRET_<factory_uid>` by default), "Client secret", and "Webhook signing secret", then click **Create secret**. To reuse an existing Linear [integration app credential](/factories/secrets/#creating-an-integration-app-credential), click **choose an existing one**, select it from the "Team secret" dropdown, and click **Use secret**.
+
    Warp validates that the client ID and secret aren't used by another factory and saves them on the draft setup. Once saved, the setup stays open across page reloads with the **Setup pending** status badge, and the `factory.yaml` snippet below fills in your saved values.
-4. Copy the `factory.yaml` entry from Warp into your repository's `factory.yaml` (outside any shared `settings/` block). External sync doesn't create a default automation automatically, so also create or verify an enabled automation under `automations/` with `provider: linear` and `event: agent_session_created` targeting your worker. Commit and sync the factory. See [`integrations` in `factory.yaml`](/factories/factory-as-code/#integrations).
+4. Copy the `factory.yaml` entry from Warp into your repository's `factory.yaml` (outside any shared `settings/` block), setting `linear.app` with both `clientId` and `secretName`. External sync doesn't create a default automation automatically, so also create or verify an enabled automation under `automations/` with `provider: linear` and `event: agent_session_created` targeting your worker. Commit and sync the factory. See [`integrations` in `factory.yaml`](/factories/factory-as-code/#integrations).
 5. Return to **Settings** > **Integrations** > **Linear**. Click **Check Linear app status** if the synced configuration hasn't appeared yet, then click **Install in Linear**.
 6. Mention the custom app on a Linear issue and confirm the matching run appears in your factory dashboard.
 
@@ -174,7 +178,7 @@ Connecting Linear doesn't grant repository access. Branches and pull requests us
 * **One action starts multiple runs** - Look for overlapping agent-session and comment triggers, then narrow or remove one.
 * **A reply doesn't resume a waiting run** - [Check delivery and forward the answer](#replying-to-a-waiting-run). A comment trigger doesn't associate a label-started run with the issue.
 * **No pull request appears** - Check the factory's code-host credentials and repository access. Linear authorization alone doesn't allow code changes.
-* **Custom Linear app setup is rejected** - Confirm the factory isn't already using the shared Linear connection, and verify that the client ID and team secret name aren't used by another factory.
+* **Custom Linear app setup is rejected** - On a Warp-managed factory, confirm the factory isn't already using the shared Linear connection. On both Warp-managed and externally managed factories, verify that the client ID and team secret name aren't used by another factory.
 
 ## Related pages
 
