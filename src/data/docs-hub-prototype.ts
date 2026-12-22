@@ -79,20 +79,22 @@ export const directoryStarters = [
 		title: 'Create your first factory',
 		description: 'Connect your repositories, send a small request, and review the pull request your factory returns.',
 		href: '/factories/quickstart/',
-		secondaryLink: null,
 	},
 	{
 		title: 'Run your first commands in Warp',
 		description: 'Install Warp, edit multiline commands, and learn how Blocks organize command output.',
 		href: '/quickstart/',
-		secondaryLink: { label: `Install ${VARS.WARP_TERMINAL}`, href: '/getting-started/quickstart/installation-and-setup/' },
 	},
 	{
 		title: 'Start a conversation with the Warp Agent',
 		description: 'Ask a question about your project, then use follow-up prompts to investigate an issue or make a change.',
 		href: '/quickstart/#5-ask-your-first-agent-question',
-		secondaryLink: { label: 'Use the Warp Agent in another terminal', href: '/agents/cli/quickstart/' },
 	},
+] as const;
+
+export const directoryStartingAlternatives = [
+	{ label: `Install ${VARS.WARP_TERMINAL}`, href: '/getting-started/quickstart/installation-and-setup/' },
+	{ label: 'Use the Warp Agent in another terminal', href: '/agents/cli/quickstart/' },
 ] as const;
 
 export const directoryNextSteps = [

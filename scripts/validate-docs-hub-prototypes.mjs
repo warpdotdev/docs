@@ -65,7 +65,7 @@ for (const variant of hubVariants) {
 		assert.equal(document.querySelector('.hero-eyebrow'), null, 'No redundant documentation eyebrow');
 		assert.equal(document.querySelector('meta[name="description"]').content, 'Choose documentation for Warp Factories, Warp Terminal, or the Warp Agent. Review-only landing-page prototype.', 'Keep the metadata description');
 		assert.equal(document.querySelectorAll('[data-primary-entry]').length, 3);
-		assert.deepEqual([...document.querySelectorAll('.directory-starting > h2, .directory-further > h2')].map((heading) => heading.textContent), ['Get started', 'Go further']);
+		assert.deepEqual([...document.querySelectorAll('.directory-section > h2')].map((heading) => heading.textContent), ['Get started', 'Go further', 'Resources and support']);
 		const starters = [...document.querySelectorAll('[data-hub-starter]')];
 		const nextSteps = [...document.querySelectorAll('[data-hub-next-step]')];
 		assert.deepEqual(starters.map((starter) => starter.querySelector('h3 span').textContent), ['Create your first factory', 'Run your first commands in Warp', 'Start a conversation with the Warp Agent']);
@@ -75,7 +75,17 @@ for (const variant of hubVariants) {
 			'Install Warp, edit multiline commands, and learn how Blocks organize command output.',
 			'Ask a question about your project, then use follow-up prompts to investigate an issue or make a change.',
 		]);
-		assert.deepEqual([...document.querySelectorAll('.starter-secondary')].map((link) => link.getAttribute('href')), ['/getting-started/quickstart/installation-and-setup/', '/agents/cli/quickstart/']);
+		assert.deepEqual([...document.querySelectorAll('.starting-alternatives a')].map((link) => link.getAttribute('href')), ['/getting-started/quickstart/installation-and-setup/', '/agents/cli/quickstart/']);
+		assert.equal(document.querySelector('.starting-alternatives').getAttribute('aria-label'), 'Other ways to start');
+		assert.equal(document.querySelectorAll('.documentation-card').length, 12, 'All three lower sections use the shared card');
+		for (const card of document.querySelectorAll('.documentation-card')) {
+			assert.equal(card.querySelectorAll('h3 a').length, 1, 'One consistent primary link per card');
+			assert.equal(card.querySelectorAll('a').length, 1, 'No uneven per-card secondary links');
+			assert.ok(card.querySelector('p')?.textContent.trim(), 'Each card has a visible description');
+		}
+		assert.equal(document.querySelectorAll('.directory-section > .documentation-grid').length, 3);
+		assert.equal(document.querySelectorAll('[data-hub-resource-card]').length, 6, 'Resources has equal card treatment');
+		assert.equal(document.querySelector('.starter-secondary, .quiet-resources, .resources-heading'), null, 'Remove the old inconsistent row treatments');
 		assert.deepEqual(nextSteps.map((topic) => topic.querySelector('h3 span').textContent), ['Use Claude Code or Codex in Warp', 'Connect tools with MCP', 'Run your first cloud agent']);
 		assert.deepEqual(nextSteps.map((topic) => topic.querySelector('h3 a').getAttribute('href')), ['/agents/cli-agents/overview/', '/agents/capabilities/mcp/', '/platform/quickstart/']);
 		assert.deepEqual(nextSteps.map((topic) => topic.querySelector('p').textContent), [
@@ -86,7 +96,7 @@ for (const variant of hubVariants) {
 		const content = [...document.querySelectorAll('[data-hub-starter], [data-hub-next-step]')].map((topic) => topic.textContent);
 		directoryContent ??= content;
 		assert.deepEqual(content, directoryContent, 'Both visual treatments share the same starter content');
-		const sectionOrder = [...document.querySelectorAll('.docs-directory > section')].map((section) => [...section.classList].filter((name) => !name.startsWith('astro-')).join(' '));
+		const sectionOrder = [...document.querySelectorAll('.docs-directory > section')].map((section) => ['offerings', 'directory-starting', 'directory-further', 'directory-resources'].find((name) => section.classList.contains(name)));
 		assert.deepEqual(sectionOrder, ['offerings', 'directory-starting', 'directory-further', 'directory-resources']);
 		assert.equal(document.querySelector('.offering-card a[href="/factories/quickstart/"]'), null, 'Promote factory setup instead of repeating its old card link');
 		assert.equal(document.querySelector('.offering-card a[href="/getting-started/quickstart/installation-and-setup/"]'), null, 'Promote Terminal setup instead of repeating its old card link');
@@ -96,6 +106,9 @@ for (const variant of hubVariants) {
 		assert.equal(document.querySelector('#copy-dropdown-wrapper'), null, 'Hub has no inherited article copy menu');
 		if (variant.id === 'products-windows') {
 			assert.deepEqual([...document.querySelectorAll('.product-visual img')].map((image) => image.getAttribute('data-product-window')), ['factories', 'terminal', 'agent']);
+			assert.equal(document.querySelectorAll('.product-window-stage img').length, 3, 'All interfaces share one frame treatment');
+			assert.ok([...document.querySelectorAll('.product-visual img')].every((image) => image.getAttribute('width') === '800' && image.getAttribute('height') === '544'), 'Use interface-only crops with a consistent aspect ratio');
+			assert.ok([...document.querySelectorAll('.product-visual img')].every((image) => image.getAttribute('src')?.includes('product-interface')), 'Do not render the original colored-background exports');
 			assert.ok([...document.querySelectorAll('.product-visual img')].every((image) => image.getAttribute('alt')?.startsWith('Placeholder product visual')));
 			assert.ok([...document.querySelectorAll('.product-visual figcaption')].every((caption) => caption.textContent.includes('Placeholder')));
 			assert.equal(document.querySelector('.mini-window'), null, 'Original interface studies have been replaced');
