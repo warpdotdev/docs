@@ -550,9 +550,13 @@ their area. Do NOT bundle unrelated features into a single mega PR.
   bookkeeping PR.
 
   If one exists and `reviewDecision` is not `APPROVED`, check out its branch and add this
-  run's map entries and ledger rows on top, then re-run `check_new_release.py --commit` and
-  `--update-snapshot` there so the marker and snapshot stay a single regen covering every
-  release the PR now carries. Update its title and body to name them all. The one
+  run's map entries and dispositions on top, then re-run `--update-snapshot` and stage the
+  refreshed `surface_snapshot.json`, `surface_snapshot_dispositions.json`, and
+  `deferred_surfaces.json` there so the snapshot and sidecars stay a single regen. Run
+  `check_new_release.py --commit` and append `changelog_decisions.md` **only on exit-0
+  client-release runs** — never touch `last_release_processed.json` or client release
+  markers when extending a bookkeeping PR during an exit-10 non-client-release run. Update
+  its title and body to name every release or surface-drift sweep it carries. The one
   exception: if `reviewDecision` is already `APPROVED` (it's about to merge), wait for the
   merge and branch from the result instead of extending it.
 
@@ -671,10 +675,14 @@ with the product. Each run:
 8. **Open one PR per feature** following the PR strategy above (not a single mega PR):
    one focused PR per documented feature (grouping only features that share a doc file or
    owner), each carrying its content design plan as a section in the PR body, plus the
-   run's bookkeeping changes to `feature_surface_map.md`, `changelog_decisions.md`,
-   `last_release_processed.json`, and `surface_snapshot.json`. Extend the open bookkeeping
-   PR if there is one; open a new one titled `chore(missing_docs): bookkeeping for
-   <version>` only if there is not. Use the `create_pr` skill: every drafting PR body
+   run's mode-aware bookkeeping changes: `feature_surface_map.md`,
+   `surface_snapshot_dispositions.json`, `deferred_surfaces.json`, and
+   `surface_snapshot.json` on every run, plus `changelog_decisions.md` and
+   `last_release_processed.json` **only on exit-0 client-release runs** (never touch client
+   release markers on exit-10 non-client-release runs). Extend the open bookkeeping PR if
+   there is one; open a new one titled `chore(missing_docs): bookkeeping for <version>` (or
+   `chore(missing_docs): bookkeeping for surface drift YYYY-MM-DD` on exit-10 runs) only if
+   there is not. Use the `create_pr` skill: every drafting PR body
    opens with the required `## What this feature does` summary, and every PR goes
    through the reviewer routing in step 7 before the run is done (which may
    legitimately end with no requested reviewer). Summarize remaining (deferred)

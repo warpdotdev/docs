@@ -452,8 +452,10 @@ docs quotes against current `origin/main` before selection, skipping findings wh
 text changed (`stale_evidence_needs_reverification`) so auto-fix never stalls or edits stale
 text. During step 7 (`run`), a vanished quote is never treated as proof that a contradiction
 was fixed: unverified stale findings are retained with `needs_reverification: true`, and
-active findings resolve on `partial` runs only after all of their cited docs pages have been
-re-extracted and verified without reproducing the contradiction (never on `blocked` runs).
+active findings resolve on `partial` runs only with affirmative finding-level resolution
+evidence (verified non-contradiction adjudication / `resolved_finding_ids`, or deterministic
+deletion of every cited docs file — never merely because extraction emitted zero candidates,
+and never on `blocked` runs).
 Fix-PR failures must never corrupt or roll back the
 already-persisted audit state.
 

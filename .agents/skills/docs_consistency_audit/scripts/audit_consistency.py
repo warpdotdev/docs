@@ -949,6 +949,20 @@ def docs_finding_quotes_still_present(finding: dict[str, Any], docs_root: Path) 
     return True
 
 
+def _all_cited_docs_files_deleted(finding: dict[str, Any], docs_root: Path) -> bool:
+    """Return True if the finding cites warpdotdev/docs files and every cited file is deleted."""
+    docs_paths = [
+        claim["source"]["path"]
+        for claim in finding.get("claims", [])
+        if isinstance(claim, dict)
+        and isinstance(claim.get("source"), dict)
+        and claim["source"].get("repository") == "warpdotdev/docs"
+        and isinstance(claim["source"].get("path"), str)
+        and claim["source"]["path"]
+    ]
+    return bool(docs_paths) and all(not (docs_root / rel).exists() for rel in docs_paths)
+
+
 def calculate_lifecycle(
     current_findings: Iterable[dict[str, Any]],
     previous_state: dict[str, Any],
@@ -957,7 +971,7 @@ def calculate_lifecycle(
     docs_root: Path | None = None,
     backlog_pages: set[str] | None = None,
     coverage: str | None = None,
-    verified_pages: set[str] | None = None,
+    resolved_finding_ids: set[str] | None = None,
 ) -> dict[str, Any]:
     previous = previous_state.get("findings", {})
     current = {finding["finding_id"]: finding for finding in map(normalize_finding, current_findings)}
@@ -988,23 +1002,17 @@ def calculate_lifecycle(
         carried = copy.deepcopy(old)
         if not complete:
             effective_coverage = coverage or "partial"
-            cited_docs_paths = {
-                claim["source"]["path"]
-                for claim in old.get("claims", [])
-                if isinstance(claim, dict)
-                and isinstance(claim.get("source"), dict)
-                and claim["source"].get("repository") == "warpdotdev/docs"
-                and isinstance(claim["source"].get("path"), str)
-            }
-            in_backlog = bool(backlog_pages and (cited_docs_paths & backlog_pages))
-            all_docs_verified = bool(
+            affirmatively_resolved = bool(
                 effective_coverage == "partial"
-                and cited_docs_paths
-                and verified_pages is not None
-                and cited_docs_paths <= verified_pages
-                and not in_backlog
+                and (
+                    (resolved_finding_ids is not None and finding_id in resolved_finding_ids)
+                    or (
+                        docs_root is not None
+                        and _all_cited_docs_files_deleted(old, docs_root)
+                    )
+                )
             )
-            if old.get("status") == "active" and all_docs_verified:
+            if old.get("status") == "active" and affirmatively_resolved:
                 carried.update({
                     "lifecycle": "resolved",
                     "status": "resolved",
@@ -2582,19 +2590,24 @@ def run_pipeline(args: argparse.Namespace) -> int:
     if coverage == "complete" and (backlog_pages or unverified_candidate_ids):
         coverage = "partial"
     complete = coverage == "complete"
-    unverified_docs_pages = {
-        claim["source"]["path"]
-        for candidate in candidates
-        if candidate["candidate_id"] in unverified_candidate_ids
-        for claim in (candidate["left"], candidate["right"])
-        if claim["source"].get("repository") == "warpdotdev/docs"
-        and isinstance(claim["source"].get("path"), str)
-    }
-    verified_docs_pages = (
-        (set(processed_pages) - set(backlog_pages) - unverified_docs_pages)
-        if coverage == "partial"
-        else None
-    )
+    verified_resolved_finding_ids: set[str] = set()
+    if coverage == "partial":
+        explicit_resolved = claims_document.get("resolved_finding_ids", [])
+        if isinstance(explicit_resolved, list):
+            verified_resolved_finding_ids.update(
+                str(fid) for fid in explicit_resolved if isinstance(fid, str) and fid
+            )
+        adjudicated_non_contradiction_candidates = {
+            cid
+            for cid, verification in verification_by_id.items()
+            if verification.get("context_complete") is True
+            and cid in candidate_by_id
+            and verification.get("verdict") not in {"contradiction", "inconsistency"}
+        }
+        for prev_id, prev_finding in previous_findings.get("findings", {}).items():
+            prev_cid = prev_finding.get("candidate_id")
+            if isinstance(prev_cid, str) and prev_cid in adjudicated_non_contradiction_candidates:
+                verified_resolved_finding_ids.add(prev_id)
     lifecycle = calculate_lifecycle(
         active,
         previous_findings,
@@ -2603,7 +2616,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
         docs_root=docs_root,
         backlog_pages=set(backlog_pages) if backlog_pages else None,
         coverage=coverage,
-        verified_pages=verified_docs_pages,
+        resolved_finding_ids=verified_resolved_finding_ids if coverage == "partial" else None,
     )
     active_count = sum(
         finding.get("status") == "active"
