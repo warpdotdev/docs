@@ -75,7 +75,7 @@ A stage can contain its own `start` and `stages` instead of a leaf `prompt`. Its
 
 Use a group when one worker needs to coordinate a subworkflow, such as implementation and review, before returning a single result. Stage names must be unique across the blueprint. See [blueprint syntax](/factories/factory-as-code/#blueprint) for the fields and constraints.
 
-To reuse Warp's maintained workflow inside a stage without writing nested stages by hand, set `stages.<stage>.extends: warp/core@^1` (see [Using shared factory components](/factories/shared-components/#extending-a-shared-blueprint) and [`embedded-core-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/embedded-core-blueprint)).
+To reuse Warp's maintained workflow inside a stage without writing nested stages by hand, set `stages.<stage>.extends: warp/core@^1` (see [Using Factory Components](/factories/shared-components/#extending-a-shared-blueprint) and [`embedded-core-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/embedded-core-blueprint)).
 
 ## Apply and check the handoff
 
