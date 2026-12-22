@@ -1640,6 +1640,18 @@ paths:
                   type: string
           style: form
           explode: true
+        - name: harness
+          in: query
+          description: Filter team runs by harness before pagination.
+          required: false
+          schema:
+            type: string
+            enum:
+              - warp
+              - claude
+              - codex
+              - gemini
+              - pi
         - name: ancestor_run_id
           in: query
           description: Filter runs by ancestor run ID. The referenced run must exist and be accessible to the caller.
@@ -3249,6 +3261,8 @@ paths:
       description: |
         Retrieve aggregate outcomes, coverage, and costs for the run.
         Task and tag filters select the trials used to calculate the results.
+        Set `exclude_integrity_flagged=true` to recalculate results without
+        trials with a final failing Integrity verdict. The saved run is unchanged.
         By default, the response contains summary fields without detailed
         metric arrays; use `include` to add those arrays.
         Configuration and scorer filters limit returned metric rows without
@@ -3264,6 +3278,7 @@ paths:
         - $ref: '#/components/parameters/BenchmarkTagSelection'
         - $ref: '#/components/parameters/BenchmarkConfigurationProjection'
         - $ref: '#/components/parameters/BenchmarkScorerProjection'
+        - $ref: '#/components/parameters/BenchmarkExcludeIntegrityFlagged'
         - $ref: '#/components/parameters/BenchmarkFactoryPath'
         - $ref: '#/components/parameters/BenchmarkSuitePath'
         - $ref: '#/components/parameters/BenchmarkRunPath'
@@ -3349,6 +3364,7 @@ paths:
             type: array
             items:
               type: string
+        - $ref: '#/components/parameters/BenchmarkExcludeIntegrityFlagged'
         - name: agent_run_id
           in: query
           schema:
@@ -4367,6 +4383,27 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/FactoryUserRoleResponse'
+        '400':
+          $ref: '#/components/responses/FactoryPermissionInvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/FactoryPermissionDenied'
+        '404':
+          $ref: '#/components/responses/FactoryPermissionNotFound'
+        '500':
+          $ref: '#/components/responses/FactoryPermissionInternalError'
+    delete:
+      summary: Clear a user's Factory-specific permission role
+      description: 'Remove the user''s Factory-specific role. On a standard Factory, the user falls back to their team role. On a private Factory, this removes their access. Requires permission to manage Factory roles.'
+      operationId: clearFactoryRole
+      tags:
+        - factory-permissions
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: The Factory-specific role was cleared
         '400':
           $ref: '#/components/responses/FactoryPermissionInvalidRequest'
         '401':
@@ -6812,6 +6849,16 @@ components:
         type: array
         items:
           type: string
+    BenchmarkExcludeIntegrityFlagged:
+      name: exclude_integrity_flagged
+      in: query
+      description: |
+        Exclude trials with a final failing verdict from the benchmark Integrity scorer.
+        Trials with no Integrity verdict are retained. When omitted or false,
+        trials are not excluded by Integrity.
+      schema:
+        type: boolean
+        default: false
     BenchmarkConfigurationProjection:
       name: configuration_uid
       in: query
@@ -9022,6 +9069,9 @@ components:
             - 'null'
           description: |
             Optional base model for runs executed by this agent.
+        inference_provider_id:
+          type: string
+          description: 'Optional reusable inference provider UUID. Empty inherits Factory, team, then workspace defaults.'
         inference_providers:
           allOf:
             - $ref: '#/components/schemas/InferenceProvidersConfig'
@@ -9187,6 +9237,11 @@ components:
             unchanged, pass an empty object to clear, or pass a non-empty object
             to replace. Run-level MCP config takes precedence over this agent-level
             default.
+        inference_provider_id:
+          type:
+            - string
+            - 'null'
+          description: Replacement reusable inference provider UUID. Omit or null preserves; empty clears to inheritance.
         inference_providers:
           oneOf:
             - $ref: '#/components/schemas/InferenceProvidersConfig'
@@ -9335,6 +9390,9 @@ components:
                 1. The model specified on the run itself
                 2. The agent's base model
                 3. The team's default model
+            inference_provider_id:
+              type: string
+              description: 'Stored reusable inference provider UUID, or empty when inherited.'
             inference_providers:
               allOf:
                 - $ref: '#/components/schemas/InferenceProvidersConfig'
@@ -9541,6 +9599,9 @@ components:
         Either prompt or skill (via skill field, config.skill_spec, or config.skills) is required,
         except for handoff requests that set conversation_id.
       properties:
+        inference_provider_id:
+          type: string
+          description: 'Optional reusable inference provider UUID. Overrides worker, Factory, team and workspace defaults; invalid or inaccessible selections fail closed.'
         prompt:
           type: string
           description: |
@@ -12429,6 +12490,7 @@ components:
             - uid
             - team_uid
             - name
+            - is_private
             - description
             - alias
             - avatar_url
@@ -12445,6 +12507,8 @@ components:
             - created_at
             - updated_at
           properties:
+            inference_provider_defaults:
+              $ref: '#/components/schemas/InferenceProviderDefaults'
             uid:
               type: string
               description: Public UID of the factory.
@@ -12454,6 +12518,9 @@ components:
             name:
               type: string
               description: Display name of the factory.
+            is_private:
+              type: boolean
+              description: 'Whether this Factory is private within its team. All Factories are private to their owning team. When true, only added team members can access this Factory.'
             description:
               type:
                 - string
@@ -14423,8 +14490,10 @@ components:
           type: string
           description: Public UID of the user.
         effective_role:
-          $ref: '#/components/schemas/FactoryRole'
-          description: The Factory permission role that applies to the user.
+          oneOf:
+            - $ref: '#/components/schemas/FactoryRole'
+            - type: 'null'
+          description: 'The user''s active Factory role, or null if they have a saved private Factory role but no current access.'
         assigned_role:
           oneOf:
             - $ref: '#/components/schemas/FactoryRole'
@@ -14451,12 +14520,18 @@ components:
       properties:
         roles:
           type: array
-          description: Team members and their Factory permission roles.
+          description: 'Members and their Factory roles. On a private Factory, only members added to the Factory are returned.'
           items:
             $ref: '#/components/schemas/FactoryUserRole'
         can_manage:
           type: boolean
           description: Whether the caller can change these roles.
+        can_revoke:
+          type: boolean
+          description: Whether the caller can remove members' access on a private Factory. Stays true even if the team's plan no longer allows assigning roles.
+        is_private:
+          type: boolean
+          description: True when this Factory is private within its team and only added members can access it.
     SetFactoryRoleRequest:
       type: object
       required:
@@ -16506,3 +16581,10 @@ components:
               $ref: '#/components/schemas/RetainedHarnessUsageCoverage'
             payload:
               $ref: '#/components/schemas/PiHarnessUsagePayload'
+    InferenceProviderDefaults:
+      type: object
+      propertyNames:
+        pattern: '^(warp|claude|codex|pi/[a-z0-9_-]{1,128})$'
+      additionalProperties:
+        type: string
+      description: 'Harness-specific provider UUIDs keyed by warp, claude, codex or pi/<provider>. A missing or empty slot inherits from the next scope. An empty object clears all slots.'
