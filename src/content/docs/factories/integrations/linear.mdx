@@ -49,33 +49,37 @@ If you want teammates to mention or assign a factory by its own name in Linear i
 | How teammates use it | Mention `@Warp` or assign or delegate an issue to Warp. Team filters route sessions to the right factory. | Mention the custom app's name (such as `@Triage Bot`) or assign or delegate an issue to it. Requests go only to that factory without needing a team filter, and `@Warp` mentions don't route to it. |
 | Setup and permissions | A Linear workspace admin authorizes Warp once per workspace. | A Linear workspace admin creates and installs an OAuth application and saves its credentials in Warp. |
 
-Only Linear workspace admins can create and install a custom Linear app. If the factory already uses the shared Warp app, remove Linear from the factory first.
+Only Linear workspace admins can create and install a custom Linear app. On a Warp-managed factory that already uses the shared Warp app, remove Linear from the factory first.
 
 ### Warp-managed factories
 
 1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open your factory and go to **Settings** > **Integrations** > **Linear**.
-2. Click **Connect**, select **Custom app**, and click **Next**. Warp displays the Redirect URI, Webhook URL, and required webhook events.
-3. In Linear, open **Settings** > **API** > **OAuth applications** and create a new application. Add the Redirect URI, enable webhooks, enter the Webhook URL, and select all listed events:
-   * **Data change events** - `Comment`, `Reaction`, `IssueLabel`, `Attachment`, `Issue`, `ProjectLabel`, `ProjectUpdate`, `Project`, `User`.
-   * **App events** - `AgentSessionEvent`.
-   * **Authorization events** - `OAuthAuthorization`.
+2. Click **Connect**, select **Custom app**, and click **Next**.
+3. Click **Create in Linear** to open Linear's new OAuth application form pre-filled for this factory. Confirm or enter the application name, verify the Redirect URI, Webhook URL, and webhook events, enter the developer name, and create the application.
+   * To configure the application by hand instead, click **or connect manually** to view the Redirect URI, Webhook URL, and required webhook events (`Comment`, `Reaction`, `IssueLabel`, `Attachment`, `Issue`, `ProjectLabel`, `ProjectUpdate`, `Project`, `User`, `AgentSessionEvent`, and `OAuthAuthorization`), then create the app in Linear under **Settings** > **API** > **OAuth applications**.
 4. Return to Warp. Enter the "Client ID", "Client secret", and "Webhook signing secret", then click **Save credentials**. Warp saves the secrets in a team [integration app credential](/factories/secrets/#creating-an-integration-app-credential) (`LINEAR_APP_SECRET_<factory_uid>` by default), updates `factory.yaml`, and creates a default agent-session automation if none exists.
 5. Click **Install in Linear** and approve the installation (`actor=app`).
 
-Once connected, **Settings** > **Integrations** > **Linear** shows the **Connected** status badge. To rotate credentials later, edit "Client secret" or "Webhook signing secret" directly on that page; the client ID can't be changed.
+Once connected, **Settings** > **Integrations** > **Linear** shows the **Connected** status badge. To rotate credentials later, edit "Client secret" or "Webhook signing secret" directly on that page. The client ID can't be changed.
 
 To disconnect the custom app, click **Disconnect Linear** in **Settings** > **Integrations** > **Linear**. Disconnecting removes Linear from the factory and deletes its Warp-managed secret, while keeping the factory's Linear automations. The OAuth application stays in your Linear workspace; remove it separately in Linear under **Settings** > **API** > **OAuth applications**.
 
 ### Externally managed factories
 
-For factories managed in an external Git repository, you store the app's secrets in Warp team secrets and connect the app through `factory.yaml`.
+For factories managed in an external Git repository, you save the app's client ID and team secret in Warp during setup, then commit the generated `factory.yaml` entry to your repository. If the factory already uses the shared Warp app, Linear events keep using the Warp app until the custom app configuration syncs.
 
-1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open your factory and go to **Settings** > **Integrations** > **Linear**. Click **Set up custom app** to view the Redirect URI, Webhook URL, and required webhook events.
-2. Create the OAuth application in Linear under **Settings** > **API** > **OAuth applications** using that Redirect URI, Webhook URL, and the webhook events listed above.
-3. Have a team admin [create an integration app credential](/factories/secrets/#creating-an-integration-app-credential) for Linear with the app's client secret and webhook signing secret.
-4. In your repository, add `linear.app` with both `clientId` and `secretName` to `factory.yaml` (outside any shared `settings/` block). External sync doesn't create a default automation automatically, so also create or verify an enabled automation under `automations/` with `provider: linear` and `event: agent_session_created` targeting your worker. Commit and sync the factory. See [`integrations` in `factory.yaml`](/factories/factory-as-code/#integrations).
+1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open your factory and go to **Settings** > **Integrations** > **Linear**, then click **Set up custom app**.
+2. Click **Create in Linear** to open Linear's pre-filled OAuth application form. Confirm or enter the application name, verify the Redirect URI, Webhook URL, and webhook events, enter the developer name, and create the application. To copy those values into Linear by hand instead, click **or connect manually**.
+3. Return to Warp and complete the **Save credentials** step:
+   * Enter the Linear application's "Client ID".
+   * If you can create team secrets, enter a "Secret name" (`LINEAR_APP_SECRET_<factory_uid>` by default), "Client secret", and "Webhook signing secret", then click **Create secret**. To reuse an existing Linear [integration app credential](/factories/secrets/#creating-an-integration-app-credential), click **choose an existing one**, select it from the "Team secret" dropdown, and click **Use secret**.
+   * If you can't create team secrets, have a team admin create a Linear integration app credential on the **Secrets** page, then select it from the "Team secret" dropdown and click **Use secret**.
+   Warp validates that the client ID and secret aren't used by another factory and saves them on the draft setup. Once saved, the setup stays open across page reloads with the **Setup pending** status badge, and the `factory.yaml` snippet below fills in your saved values.
+4. Copy the `factory.yaml` entry from Warp into your repository's `factory.yaml` (outside any shared `settings/` block). External sync doesn't create a default automation automatically, so also create or verify an enabled automation under `automations/` with `provider: linear` and `event: agent_session_created` targeting your worker. Commit and sync the factory. See [`integrations` in `factory.yaml`](/factories/factory-as-code/#integrations).
 5. Return to **Settings** > **Integrations** > **Linear**. Click **Check Linear app status** if the synced configuration hasn't appeared yet, then click **Install in Linear**.
 6. Mention the custom app on a Linear issue and confirm the matching run appears in your factory dashboard.
+
+Once you save credentials on a draft setup, you can click **Change** next to "Team secret" to pick or create a different secret. The saved client ID can't be changed because it identifies the Linear application created with the draft's URLs. To start over with a different Linear application, click **Discard setup**, then click **Discard** to confirm. Discarding deletes the draft setup and generates new Redirect URI and Webhook URL values on the next setup, while keeping the team secret and the Linear application.
 
 To rotate credentials on an externally managed factory, follow the [Linear rotation steps](/factories/secrets/#linear). To switch back to the shared Warp app, remove `app` from the `linear` entry in `factory.yaml` and sync. To disconnect Linear entirely, remove the `linear` entry and sync, then delete the OAuth application in Linear.
 
