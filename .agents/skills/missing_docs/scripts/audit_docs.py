@@ -2737,6 +2737,7 @@ def snapshot_disposition_errors(
     changes: list[dict],
     path: Path,
     expected_snapshot_fingerprint: str,
+    pending_deferred: list[dict] | None = None,
 ) -> list[str]:
     """Validate that the sidecar ledger accounts for exactly the pending changes."""
     try:
@@ -2792,8 +2793,15 @@ def snapshot_disposition_errors(
             errors.append(f"{label} needs non-empty evidence")
 
     required = {(item["change"], item["surface"]) for item in changes}
+    known_deferred = {
+        (item["change"], item["surface"])
+        for item in (pending_deferred or [])
+        if isinstance(item, dict)
+        and isinstance(item.get("change"), str)
+        and isinstance(item.get("surface"), str)
+    }
     missing = sorted(required - set(recorded))
-    extra = sorted(set(recorded) - required)
+    extra = sorted(set(recorded) - required - known_deferred)
     if missing:
         errors.append(
             "snapshot changes without dispositions: "
@@ -3976,10 +3984,13 @@ def main():
                     disposition_path = (
                         snapshot_path.parent / SNAPSHOT_DISPOSITIONS_FILENAME
                     )
+                    deferred_path = snapshot_path.parent / DEFERRED_SURFACES_FILENAME
+                    pending_deferred = load_deferred_surfaces(deferred_path)
                     disposition_errors = snapshot_disposition_errors(
                         snapshot_changes,
                         disposition_path,
                         snapshot_fingerprint(previous),
+                        pending_deferred=pending_deferred,
                     )
                     if disposition_errors:
                         audits_skipped.append({
@@ -3994,7 +4005,6 @@ def main():
                             ) + "\n",
                             encoding="utf-8",
                         )
-                        deferred_path = snapshot_path.parent / DEFERRED_SURFACES_FILENAME
                         deferred_list = sync_deferred_surfaces(
                             deferred_path,
                             disposition_path,

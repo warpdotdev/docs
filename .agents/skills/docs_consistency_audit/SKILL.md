@@ -448,11 +448,13 @@ counts, and recommended action consistent in Slack, the run log, and final run o
 
 After step 8 persists audit state on `chore/docs-consistency-audit-state`, evaluate active
 findings for bounded auto-fixes. Passing `--docs-root .` validates every candidate's cited
-docs quotes against current `origin/main` before selection, skipping findings already fixed
-on `main` (`already_fixed_on_main`) so auto-fix never stalls. During step 7 (`run`), active
-findings whose cited docs quotes were removed on `main` (and whose page is not awaiting
-extraction in `backlog_pages`) are also resolved automatically via targeted re-verification
-even on `partial` runs. Fix-PR failures must never corrupt or roll back the
+docs quotes against current `origin/main` before selection, skipping findings whose quoted
+text changed (`stale_evidence_needs_reverification`) so auto-fix never stalls or edits stale
+text. During step 7 (`run`), a vanished quote is never treated as proof that a contradiction
+was fixed: unverified stale findings are retained with `needs_reverification: true`, and
+active findings resolve on `partial` runs only after all of their cited docs pages have been
+re-extracted and verified without reproducing the contradiction (never on `blocked` runs).
+Fix-PR failures must never corrupt or roll back the
 already-persisted audit state.
 
 1. List open PRs and existing remote fix branches:

@@ -1027,23 +1027,23 @@ class TestManagedMCPTools(unittest.TestCase):
 
 
 class TestDeferredSurfaceTracking(unittest.TestCase):
-    def test_deferred_disposition_is_accepted_and_synced(self):
+    def test_defer_advance_resolve_cycle_with_no_fresh_delta(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp = Path(tmpdir)
-            snap = {"schema_version": 2, "flags": {}}
-            fp = audit_docs.snapshot_fingerprint(snap)
+            snap_v1 = {"schema_version": 2, "flags": {}}
+            snap_v2 = {"schema_version": 2, "flags": {"StagingOnlyFlag": "preview"}}
+            fp_v1 = audit_docs.snapshot_fingerprint(snap_v1)
+            fp_v2 = audit_docs.snapshot_fingerprint(snap_v2)
             disp_path = tmp / audit_docs.SNAPSHOT_DISPOSITIONS_FILENAME
             deferred_path = tmp / audit_docs.DEFERRED_SURFACES_FILENAME
 
-            changes = [
-                {"change": "flag_added", "surface": "StagingOnlyFlag"},
-                {"change": "flag_added", "surface": "InternalFlag"},
-            ]
+            # Step 1: Defer a fresh delta and advance snapshot v1 -> v2
+            fresh_changes = [{"change": "flag_added", "surface": "StagingOnlyFlag"}]
             disp_path.write_text(
                 json.dumps(
                     {
                         "schema_version": audit_docs.SNAPSHOT_DISPOSITION_SCHEMA_VERSION,
-                        "snapshot_fingerprint": fp,
+                        "snapshot_fingerprint": fp_v1,
                         "dispositions": [
                             {
                                 "change": "flag_added",
@@ -1051,45 +1051,72 @@ class TestDeferredSurfaceTracking(unittest.TestCase):
                                 "disposition": "deferred",
                                 "evidence": "Gate 0: staging-only in warp-server",
                             },
-                            {
-                                "change": "flag_added",
-                                "surface": "InternalFlag",
-                                "disposition": "internal",
-                                "evidence": "Internal debug flag",
-                            },
                         ],
                     }
                 ),
                 encoding="utf-8",
             )
-            errors = audit_docs.snapshot_disposition_errors(changes, disp_path, fp)
-            self.assertEqual(errors, [])
-
-            tracked = audit_docs.sync_deferred_surfaces(deferred_path, disp_path, "new-fp")
+            self.assertEqual(
+                audit_docs.snapshot_disposition_errors(
+                    fresh_changes, disp_path, fp_v1, pending_deferred=[]
+                ),
+                [],
+            )
+            tracked = audit_docs.sync_deferred_surfaces(deferred_path, disp_path, fp_v2)
             self.assertEqual(len(tracked), 1)
             self.assertEqual(tracked[0]["surface"], "StagingOnlyFlag")
-            self.assertEqual(audit_docs.load_deferred_surfaces(deferred_path), tracked)
 
-            # Re-dispositioning a deferred item to documented clears it
+            # Step 2: Subsequent run has NO fresh delta (changes == []), but resolves the deferred item
             disp_path.write_text(
                 json.dumps(
                     {
                         "schema_version": audit_docs.SNAPSHOT_DISPOSITION_SCHEMA_VERSION,
-                        "snapshot_fingerprint": "new-fp",
+                        "snapshot_fingerprint": fp_v2,
                         "dispositions": [
                             {
                                 "change": "flag_added",
                                 "surface": "StagingOnlyFlag",
                                 "disposition": "documented",
-                                "evidence": "Documented in PR #999",
+                                "evidence": "Promoted to prod and documented in PR #999",
                             },
                         ],
                     }
                 ),
                 encoding="utf-8",
             )
-            tracked_after = audit_docs.sync_deferred_surfaces(deferred_path, disp_path, "fp-2")
+            pending = audit_docs.load_deferred_surfaces(deferred_path)
+            self.assertEqual(
+                audit_docs.snapshot_disposition_errors(
+                    [], disp_path, fp_v2, pending_deferred=pending
+                ),
+                [],
+            )
+            tracked_after = audit_docs.sync_deferred_surfaces(deferred_path, disp_path, fp_v2)
             self.assertEqual(tracked_after, [])
+
+            # Step 3: Unknown extra disposition (neither fresh delta nor pending deferred) is still rejected
+            disp_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": audit_docs.SNAPSHOT_DISPOSITION_SCHEMA_VERSION,
+                        "snapshot_fingerprint": fp_v2,
+                        "dispositions": [
+                            {
+                                "change": "flag_added",
+                                "surface": "UnknownPhantomFlag",
+                                "disposition": "internal",
+                                "evidence": "Not a real delta",
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            errors = audit_docs.snapshot_disposition_errors(
+                [], disp_path, fp_v2, pending_deferred=tracked_after
+            )
+            self.assertEqual(len(errors), 1)
+            self.assertIn("UnknownPhantomFlag", errors[0])
 
 
 if __name__ == "__main__":

@@ -956,6 +956,8 @@ def calculate_lifecycle(
     complete: bool,
     docs_root: Path | None = None,
     backlog_pages: set[str] | None = None,
+    coverage: str | None = None,
+    verified_pages: set[str] | None = None,
 ) -> dict[str, Any]:
     previous = previous_state.get("findings", {})
     current = {finding["finding_id"]: finding for finding in map(normalize_finding, current_findings)}
@@ -985,6 +987,7 @@ def calculate_lifecycle(
             continue
         carried = copy.deepcopy(old)
         if not complete:
+            effective_coverage = coverage or "partial"
             cited_docs_paths = {
                 claim["source"]["path"]
                 for claim in old.get("claims", [])
@@ -994,12 +997,14 @@ def calculate_lifecycle(
                 and isinstance(claim["source"].get("path"), str)
             }
             in_backlog = bool(backlog_pages and (cited_docs_paths & backlog_pages))
-            if (
-                old.get("status") == "active"
-                and docs_root is not None
+            all_docs_verified = bool(
+                effective_coverage == "partial"
+                and cited_docs_paths
+                and verified_pages is not None
+                and cited_docs_paths <= verified_pages
                 and not in_backlog
-                and not docs_finding_quotes_still_present(old, docs_root)
-            ):
+            )
+            if old.get("status") == "active" and all_docs_verified:
                 carried.update({
                     "lifecycle": "resolved",
                     "status": "resolved",
@@ -1008,12 +1013,19 @@ def calculate_lifecycle(
                     "resolved_by_targeted_reverification": True,
                 })
                 carried.pop("carried_forward_due_to_incomplete_run", None)
+                carried.pop("needs_reverification", None)
                 changes.append(carried)
                 result[finding_id] = carried
                 continue
             carried["lifecycle"] = "existing"
             carried["status"] = old.get("status", "active")
             carried["carried_forward_due_to_incomplete_run"] = True
+            if (
+                old.get("status") == "active"
+                and docs_root is not None
+                and not docs_finding_quotes_still_present(old, docs_root)
+            ):
+                carried["needs_reverification"] = True
             result[finding_id] = carried
             continue
         if old.get("status") == "active":
@@ -2570,6 +2582,19 @@ def run_pipeline(args: argparse.Namespace) -> int:
     if coverage == "complete" and (backlog_pages or unverified_candidate_ids):
         coverage = "partial"
     complete = coverage == "complete"
+    unverified_docs_pages = {
+        claim["source"]["path"]
+        for candidate in candidates
+        if candidate["candidate_id"] in unverified_candidate_ids
+        for claim in (candidate["left"], candidate["right"])
+        if claim["source"].get("repository") == "warpdotdev/docs"
+        and isinstance(claim["source"].get("path"), str)
+    }
+    verified_docs_pages = (
+        (set(processed_pages) - set(backlog_pages) - unverified_docs_pages)
+        if coverage == "partial"
+        else None
+    )
     lifecycle = calculate_lifecycle(
         active,
         previous_findings,
@@ -2577,6 +2602,8 @@ def run_pipeline(args: argparse.Namespace) -> int:
         complete,
         docs_root=docs_root,
         backlog_pages=set(backlog_pages) if backlog_pages else None,
+        coverage=coverage,
+        verified_pages=verified_docs_pages,
     )
     active_count = sum(
         finding.get("status") == "active"
@@ -3298,7 +3325,7 @@ def plan_auto_fixes(
         if docs_root is not None and not docs_finding_quotes_still_present(finding, docs_root):
             skipped_ineligible.append({
                 "finding_id": finding_id,
-                "reason": "already_fixed_on_main",
+                "reason": "stale_evidence_needs_reverification",
             })
             continue
 

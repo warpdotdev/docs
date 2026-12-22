@@ -2994,7 +2994,7 @@ class TestTargetedActiveReverificationAndQuoteValidation(unittest.TestCase):
                 {
                     "topic": "settings",
                     "source_class": "public-source-derived",
-                    "quote": "default = true",
+                    "quote": "default = false",
                     "source": {
                         "repository": "warpdotdev/warp",
                         "path": "settings.rs",
@@ -3005,56 +3005,102 @@ class TestTargetedActiveReverificationAndQuoteValidation(unittest.TestCase):
             ],
         }
 
-    def test_partial_run_resolves_active_finding_when_quote_removed(self):
+    def test_paraphrased_contradiction_is_retained_not_resolved_and_skipped_in_plan_fixes(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             docs_root = Path(tmpdir)
             doc_file = docs_root / "src/content/docs/example.mdx"
             doc_file.parent.mkdir(parents=True, exist_ok=True)
-            doc_file.write_text("Line 1\nLine 2\nStill broken claim here.\n", encoding="utf-8")
+            # Paraphrased wording that still contradicts default = false
+            doc_file.write_text("The feature is enabled by default.\n", encoding="utf-8")
 
-            fixed_finding = self._make_finding("f-fixed", "src/content/docs/example.mdx", "Old stale claim.")
-            still_active = self._make_finding("f-active", "src/content/docs/example.mdx", "Still broken claim here.")
-            previous_state = {"findings": {"f-fixed": fixed_finding, "f-active": still_active}}
-
+            finding = self._make_finding(
+                "f-paraphrase",
+                "src/content/docs/example.mdx",
+                "The feature defaults to enabled.",
+            )
             lifecycle = audit.calculate_lifecycle(
                 current_findings=[],
-                previous_state=previous_state,
+                previous_state={"findings": {"f-paraphrase": finding}},
                 run_id="run-2",
                 complete=False,
                 docs_root=docs_root,
+                coverage="partial",
+                verified_pages=set(),
             )
-            self.assertEqual(lifecycle["findings"]["f-fixed"]["status"], "resolved")
-            self.assertEqual(lifecycle["findings"]["f-fixed"]["lifecycle"], "resolved")
-            self.assertTrue(lifecycle["findings"]["f-fixed"]["resolved_by_targeted_reverification"])
-            self.assertEqual(lifecycle["findings"]["f-active"]["status"], "active")
-            self.assertTrue(lifecycle["findings"]["f-active"]["carried_forward_due_to_incomplete_run"])
+            item = lifecycle["findings"]["f-paraphrase"]
+            self.assertEqual(item["status"], "active")
+            self.assertEqual(item["lifecycle"], "existing")
+            self.assertTrue(item["carried_forward_due_to_incomplete_run"])
+            self.assertTrue(item["needs_reverification"])
 
-    def test_plan_auto_fixes_skips_findings_already_fixed_on_main(self):
-        with tempfile.TemporaryDirectory() as tmpdir:
-            docs_root = Path(tmpdir)
-            doc_file = docs_root / "src/content/docs/example.mdx"
-            doc_file.parent.mkdir(parents=True, exist_ok=True)
-            doc_file.write_text("Updated accurate text.\nStill broken claim here.\n", encoding="utf-8")
-
-            fixed_finding = self._make_finding("f-fixed", "src/content/docs/example.mdx", "Old stale claim.")
-            still_active = self._make_finding("f-active", "src/content/docs/example.mdx", "Still broken claim here.")
             authority_rules = audit.load_json(audit.DEFAULT_AUTHORITY_RULES)
-
             plan = audit.plan_auto_fixes(
-                findings={"f-fixed": fixed_finding, "f-active": still_active},
+                findings={"f-paraphrase": finding},
                 authority_rules=authority_rules,
                 open_prs=[],
                 business_date="2026-12-22",
                 existing_branches=[],
                 docs_root=docs_root,
             )
-            selected_ids = [f["finding_id"] for f in plan["selected_findings"]]
-            self.assertEqual(selected_ids, ["f-active"])
+            self.assertEqual(plan["selected_findings"], [])
             self.assertIn(
-                {"finding_id": "f-fixed", "reason": "already_fixed_on_main"},
+                {"finding_id": "f-paraphrase", "reason": "stale_evidence_needs_reverification"},
                 plan["skipped_ineligible"],
             )
 
+    def test_verified_partial_run_resolves_genuinely_corrected_finding(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            docs_root = Path(tmpdir)
+            doc_file = docs_root / "src/content/docs/example.mdx"
+            doc_file.parent.mkdir(parents=True, exist_ok=True)
+            doc_file.write_text("The feature defaults to disabled.\n", encoding="utf-8")
+
+            finding = self._make_finding(
+                "f-corrected",
+                "src/content/docs/example.mdx",
+                "The feature defaults to enabled.",
+            )
+            lifecycle = audit.calculate_lifecycle(
+                current_findings=[],
+                previous_state={"findings": {"f-corrected": finding}},
+                run_id="run-3",
+                complete=False,
+                docs_root=docs_root,
+                coverage="partial",
+                verified_pages={"src/content/docs/example.mdx"},
+            )
+            item = lifecycle["findings"]["f-corrected"]
+            self.assertEqual(item["status"], "resolved")
+            self.assertEqual(item["lifecycle"], "resolved")
+            self.assertTrue(item["resolved_by_targeted_reverification"])
+            self.assertNotIn("needs_reverification", item)
+
+    def test_blocked_run_never_resolves_active_findings(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            docs_root = Path(tmpdir)
+            doc_file = docs_root / "src/content/docs/example.mdx"
+            doc_file.parent.mkdir(parents=True, exist_ok=True)
+            doc_file.write_text("The feature defaults to disabled.\n", encoding="utf-8")
+
+            finding = self._make_finding(
+                "f-blocked",
+                "src/content/docs/example.mdx",
+                "The feature defaults to enabled.",
+            )
+            lifecycle = audit.calculate_lifecycle(
+                current_findings=[],
+                previous_state={"findings": {"f-blocked": finding}},
+                run_id="run-4",
+                complete=False,
+                docs_root=docs_root,
+                coverage="blocked",
+                verified_pages={"src/content/docs/example.mdx"},
+            )
+            item = lifecycle["findings"]["f-blocked"]
+            self.assertEqual(item["status"], "active")
+            self.assertEqual(item["lifecycle"], "existing")
+            self.assertTrue(item["carried_forward_due_to_incomplete_run"])
+
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    unittest.main()
