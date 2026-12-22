@@ -2964,5 +2964,171 @@ class NotificationAutoFixTests(unittest.TestCase):
         )
 
 
+
+class TestTargetedActiveReverificationAndQuoteValidation(unittest.TestCase):
+    def _make_finding(self, finding_id: str, rel_path: str, quote: str) -> dict:
+        return {
+            "finding_id": finding_id,
+            "title": f"Finding {finding_id}",
+            "topic": "settings",
+            "entity": "example_feature",
+            "predicate": "default_enabled",
+            "category": "settings-default",
+            "severity": "high",
+            "confidence": "high",
+            "verdict": "contradiction",
+            "status": "active",
+            "lifecycle": "existing",
+            "canonical_source": "public-source-derived",
+            "authority_reason": "Public authority outranks docs prose.",
+            "suggested_resolution": "Update docs to match public authority.",
+            "claims": [
+                {
+                    "topic": "settings",
+                    "entity": "example_feature",
+                    "predicate": "default_enabled",
+                    "polarity": "affirmative",
+                    "qualifiers": {},
+                    "value": {"type": "boolean", "raw": "enabled", "normalized": True},
+                    "source_class": "docs-prose",
+                    "quote": quote,
+                    "source": {
+                        "repository": "warpdotdev/docs",
+                        "path": rel_path,
+                        "line_start": 1,
+                        "line_end": 1,
+                    },
+                },
+                {
+                    "topic": "settings",
+                    "entity": "example_feature",
+                    "predicate": "default_enabled",
+                    "polarity": "affirmative",
+                    "qualifiers": {},
+                    "value": {"type": "boolean", "raw": "false", "normalized": False},
+                    "source_class": "public-source-derived",
+                    "quote": "default = false",
+                    "source": {
+                        "repository": "warpdotdev/warp",
+                        "path": "settings.rs",
+                        "line_start": 1,
+                        "line_end": 1,
+                    },
+                },
+            ],
+        }
+
+    def test_run_pipeline_paraphrase_with_zero_candidates_retains_active_finding(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            doc_file = root / "src/content/docs/example.mdx"
+            doc_file.parent.mkdir(parents=True, exist_ok=True)
+            doc_file.write_text("The feature is enabled by default.\n", encoding="utf-8")
+
+            state_dir = root / "state"
+            state_dir.mkdir(parents=True, exist_ok=True)
+            prior = audit.normalize_finding(self._make_finding(
+                "f-paraphrase",
+                "src/content/docs/example.mdx",
+                "The feature defaults to enabled.",
+            ))
+            fid = prior["finding_id"]
+            audit.write_json(state_dir / "findings.json", {"schema_version": 1, "findings": {fid: prior}})
+            audit.write_json(state_dir / "manifest.json", {"schema_version": 1, "last_completed_run": None})
+
+            inventory_path = root / "inventory.json"
+            audit.write_json(inventory_path, {
+                "pages": {"src/content/docs/example.mdx": {"extraction_status": "changed"}},
+                "extraction_plan": {"selected_pages": ["src/content/docs/example.mdx"], "backlog_pages": []},
+            })
+            claims_path = root / "claims.json"
+            audit.write_json(claims_path, {"claims": [], "processed_pages": ["src/content/docs/example.mdx"]})
+            suppressions_path = root / "suppressions.json"
+            audit.write_json(suppressions_path, {"schema_version": 1, "suppressions": []})
+
+            args = audit.argparse.Namespace(
+                claims=str(claims_path),
+                inventory=str(inventory_path),
+                repository_root=[f"warpdotdev/docs={root}"],
+                state_dir=str(state_dir),
+                authority_rules=str(audit.DEFAULT_AUTHORITY_RULES),
+                authorities=None,
+                redirects=None,
+                suppressions=str(suppressions_path),
+                artifact_json=str(root / "artifact.json"),
+                artifact_markdown=str(root / "artifact.md"),
+                candidate_output=None,
+                run_id="run-paraphrase",
+                source_commit="abc123",
+                coverage="partial",
+                source_availability=None,
+                model_identifier="test",
+                model_calls=0,
+                pages=1,
+                characters=0,
+                no_state_write=False,
+            )
+            self.assertEqual(audit.run_pipeline(args), 0)
+            artifact = audit.load_json(root / "artifact.json")
+            self.assertEqual(artifact["coverage"], "partial")
+            self.assertEqual(artifact["summary"]["resolved"], 0)
+            self.assertEqual(artifact["summary"]["active"], 1)
+            saved = audit.load_json(state_dir / "findings.json")["findings"][fid]
+            self.assertEqual(saved["status"], "active")
+            self.assertTrue(saved["needs_reverification"])
+
+            authority_rules = audit.load_json(audit.DEFAULT_AUTHORITY_RULES)
+            plan = audit.plan_auto_fixes(
+                findings={fid: saved},
+                authority_rules=authority_rules,
+                open_prs=[],
+                business_date="2026-12-22",
+                existing_branches=[],
+                docs_root=root,
+            )
+            self.assertEqual(plan["selected_findings"], [])
+            self.assertIn(
+                {"finding_id": fid, "reason": "stale_evidence_needs_reverification"},
+                plan["skipped_ineligible"],
+            )
+
+    def test_affirmative_resolution_or_deleted_file_resolves_on_partial_never_on_blocked(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            docs_root = Path(tmpdir)
+            doc_file = docs_root / "src/content/docs/example.mdx"
+            doc_file.parent.mkdir(parents=True, exist_ok=True)
+            doc_file.write_text("The feature defaults to disabled.\n", encoding="utf-8")
+
+            f_verified = self._make_finding("f-verified", "src/content/docs/example.mdx", "The feature defaults to enabled.")
+            f_deleted = self._make_finding("f-deleted", "src/content/docs/removed.mdx", "Old deleted page claim.")
+            prev = {"findings": {"f-verified": f_verified, "f-deleted": f_deleted}}
+
+            # Partial run with affirmative finding_id resolves f-verified and deleted-file resolves f-deleted
+            lc_partial = audit.calculate_lifecycle(
+                current_findings=[],
+                previous_state=prev,
+                run_id="run-3",
+                complete=False,
+                docs_root=docs_root,
+                coverage="partial",
+                resolved_finding_ids={"f-verified"},
+            )
+            self.assertEqual(lc_partial["findings"]["f-verified"]["status"], "resolved")
+            self.assertEqual(lc_partial["findings"]["f-deleted"]["status"], "resolved")
+
+            # Blocked run NEVER resolves either finding
+            lc_blocked = audit.calculate_lifecycle(
+                current_findings=[],
+                previous_state=prev,
+                run_id="run-4",
+                complete=False,
+                docs_root=docs_root,
+                coverage="blocked",
+                resolved_finding_ids={"f-verified"},
+            )
+            self.assertEqual(lc_blocked["findings"]["f-verified"]["status"], "active")
+            self.assertEqual(lc_blocked["findings"]["f-deleted"]["status"], "active")
+
+
 if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    unittest.main()
