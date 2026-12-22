@@ -76,11 +76,11 @@ Existing work keeps the blueprint selected when its run started.
 
 ### Shared blueprint and worker updates
 
-When a factory extends Warp-hosted [shared factory components](/factories/shared-components/), the **Blueprint** page shows the "Hosted Blueprint and worker updates" card with release notes for newly applied versions. If a new release conflicts with your local customizations, Warp keeps your factory on its last applied version and opens the "Warp Factory update blocked" dialog, where you can keep the current version or launch an automated repair run.
+When a factory extends Warp-hosted [Factory Components](/factories/shared-components/), the **Blueprint** page shows the "Hosted Blueprint and worker updates" card with release notes for newly applied versions. If a new release conflicts with your local customizations, Warp keeps your factory on its last applied version and opens the "Warp Factory update blocked" dialog, where you can keep the current version or launch an automated repair run.
 
 For full control over a Warp-hosted component on a Warp-managed definition, click **Eject** in the blueprint or stage menu, or on the worker's detail page, then confirm. You can then edit that component directly, and it no longer receives Warp updates.
 
-Update holds and **Eject** apply only to Warp-hosted components (and **Eject** is not supported for factory definitions managed in GitHub, GitLab, or Azure DevOps). For [shared components hosted in your own repositories](/factories/shared-components/hosting-your-own/), pushes to a tracked branch trigger automatic rollouts, and per-factory customizations use local overrides.
+Update holds and **Eject** apply only to Warp-hosted components (and **Eject** is not supported for factory definitions managed in GitHub, GitLab, or Azure DevOps). For [Factory Components hosted in your own repositories](/factories/shared-components/hosting-your-own/), pushes to a tracked branch trigger automatic rollouts, and per-factory customizations use local overrides.
 
 <span id="manage-agents-and-automations" />
 

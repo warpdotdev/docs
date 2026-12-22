@@ -187,7 +187,7 @@ workerDefaults:
 | <span id="schemaversion" />`schemaVersion` | Yes | None | `v1alpha1`. Existing definitions using the compatible alias `v1alpha2` remain supported, with or without a blueprint. |
 | <span id="name" />`name` | Yes | None | The factory's name. |
 | <span id="description" />`description` | No | Not specified | What the factory is for. |
-| `extends` | No | None | One or more shared `settings` blocks (`<alias>/<name>` or a list of references) imported from your own shared-source repositories. See [Hosting your own shared factory components](/factories/shared-components/hosting-your-own/). |
+| `extends` | No | None | One or more shared `settings` blocks (`<alias>/<name>` or a list of references) imported from your own shared-source repositories. See [Hosting your own Factory Components](/factories/shared-components/hosting-your-own/). |
 
 ### `blueprint`
 
@@ -227,7 +227,7 @@ Referencing the same Warp-hosted worker at conflicting version constraints in on
 
 To edit the inherited stages and transitions of a Warp-hosted component directly, [eject the blueprint or stage](/factories/shared-components/#ejecting-to-local-files). Ejecting is available for Warp-hosted components on Warp-managed factory definitions and stops Warp updates for that component.
 
-See [Using shared factory components](/factories/shared-components/), [Hosting your own shared factory components](/factories/shared-components/hosting-your-own/), and working examples ([`core-blueprint-minimal`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-minimal), [`core-blueprint-params`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-params), [`embedded-core-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/embedded-core-blueprint), and [`warp-default-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/warp-default-blueprint)) for full configurations.
+See [Using Factory Components](/factories/shared-components/), [Hosting your own Factory Components](/factories/shared-components/hosting-your-own/), and working examples ([`core-blueprint-minimal`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-minimal), [`core-blueprint-params`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-params), [`embedded-core-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/embedded-core-blueprint), and [`warp-default-blueprint`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/warp-default-blueprint)) for full configurations.
 
 #### Defining an inline blueprint
 
@@ -1405,7 +1405,7 @@ include:
 ## `imports/<alias>.yaml`
 
 **Optional resource.**
-Selects shared components from your own Git repository containing `warp-factory-component-exports.yaml`. The file name without `.yaml` becomes the `<alias>` used to reference imported components as `<alias>/<name>` (`warp` and `team` are reserved). See [Hosting your own shared factory components](/factories/shared-components/hosting-your-own/) for repository layout, rollouts, and override workflows.
+Selects shared components from your own Git repository containing `warp-factory-component-exports.yaml`. The file name without `.yaml` becomes the `<alias>` used to reference imported components as `<alias>/<name>` (`warp` and `team` are reserved). See [Hosting your own Factory Components](/factories/shared-components/hosting-your-own/) for repository layout, rollouts, and override workflows.
 
 ```yaml title="imports/platform.yaml"
 source: github.com:acme/factory-components@main
