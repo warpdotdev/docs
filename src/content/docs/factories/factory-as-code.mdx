@@ -931,6 +931,7 @@ unresolved product questions to a human.
 
 | Field | Required | Default | Description |
 | --- | --- | --- | --- |
+| `extends` | No | None | Imported automation to inherit, in the form `<alias>/<name>`. |
 | <span id="enabled" />`enabled` | No | `true` | Turns the automation on or off. |
 | <span id="agent" />`worker` or `agent` | No | Foreman | The worker that handles the automation's runs. Set only one. Mutually exclusive with `stage`. |
 | <span id="stage" />`stage` | No | None | Enters a named blueprint stage through the foreman. Requires a blueprint; cannot be combined with `worker`, `agent`, or execution overrides. |
@@ -939,7 +940,7 @@ Use `stage` when the event must enter a particular part of the workflow, rather 
 
 ### `triggers`
 
-**Required.**
+**Required for standalone automations.** An automation that sets `extends` can inherit its triggers.
 One or more events that start runs. Each trigger declares `provider` and `event`, and can include `filter` or, for scheduled runs, `schedule`.
 
 For exact provider and event strings, per-event filter keys, and examples, see [Events and filters for factory automations](/factories/automation-triggers/).
@@ -1011,6 +1012,7 @@ The image supplies Node.js; the setup command checks that it's available. Use an
 
 | Field | Required | When omitted | Description |
 | --- | --- | --- | --- |
+| `extends` | No | None | Imported runner to inherit, in the form `<alias>/<name>`. |
 | <span id="description-1" />`description` | No | Not specified | A description of the runner. |
 | <span id="setupcommands" />`setupCommands` | No | No commands declared here | Shell commands that run in order while the sandbox is prepared. |
 | <span id="failuresessionretentionminutes" />`failureSessionRetentionMinutes` | No | Uses the environment setting | Keeps a failed session open for inspection for 1 through 60 minutes. |
@@ -1075,9 +1077,10 @@ Router files define factory-owned custom model routers. Use a lowercase slug wit
 
 | Field | Requirement | Description |
 | --- | --- | --- |
+| `extends` | Optional | Imported router to inherit, in the form `<alias>/<name>`. |
 | `name` | Optional | Display label. Defaults to the file's slug when omitted. |
-| `type` | Required | `complexity` or `prompt`. |
-| `default` | Required | Concrete model used when no route matches. |
+| `type` | Required unless inherited | `complexity` or `prompt`. |
+| `default` | Required unless inherited | Concrete model used when no route matches. |
 | `routing` | Optional | Type-specific routing rules. |
 
 ```yaml title="routers/by-task.yaml"
@@ -1220,6 +1223,7 @@ exactly one declared label.
 
 | Field | Required | Default | Description |
 | --- | --- | --- | --- |
+| `extends` | No | None | Imported Scorer to inherit, in the form `<alias>/<name>`. |
 | <span id="name-2" />`name` | Yes | None | Scorer name. Changing it doesn't move the directory. |
 | <span id="description-3" />`description` | No | Not specified | What the Scorer checks. |
 | `stages` | Exactly one target | None | Non-empty list of globally unique blueprint stage names to evaluate. Requires a blueprint. Mutually exclusive with `workers`, `agents`, and `scope_mode`. |
@@ -1426,7 +1430,9 @@ workers:
 
 `ref` accepts a 40-character lowercase hexadecimal commit SHA, a branch name, or a tag name (64-character SHAs are unsupported). If a new ref matches both a branch and a tag, disambiguate it with `heads/<name>` or `tags/<name>`; already-applied refs retain their established branch or tag kind. Omitting `ref` tracks the default branch.
 
-Imported `settings`, `runners`, `automations`, `scorers`, and `routers` also support `extends: <alias>/<name>` (plus direct-import overrides at `@<alias>/<name>` paths). Inheritance supports up to two `extends` steps below the factory, or three steps when a local `@<alias>/<name>` override directly extends `<alias>/<name>`.
+Selected workers, runners, automations, Scorers, routers, and skills apply directly. To use selected settings or a blueprint, reference them in `factory.yaml` with `extends` or `blueprint.extends`, respectively.
+
+To inherit an imported worker, runner, automation, Scorer, or router under a new local name, set `extends: <alias>/<name>` in its definition. To customize a directly imported resource in place, use the [`@<alias>/<name>` override path](/factories/shared-components/hosting-your-own/#overriding-directly-imported-components-aliasname). Inheritance supports up to two `extends` steps below the factory, or three steps when a local override directly extends `<alias>/<name>`.
 
 ### Cross-source references
 
