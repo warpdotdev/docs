@@ -328,6 +328,36 @@ Omitting `restrictFollowupsToStarter` or setting it to `false` disables this res
 **Optional.** Boolean; defaults to `false`.
 Set to `true` to accept follow-ups authenticated with a team-issued service-account API key even when `restrictFollowupsToStarter` is `true`. This exception doesn't include system-generated run or sandbox keys, or messages attributed to another person. It has no effect when `restrictFollowupsToStarter` is `false`.
 
+### `delegation`
+
+**Optional.**
+Controls which agents from factories in the same team can delegate runs into this factory through [Factory MCP](/factories/factory-mcp/#delegate-work-between-same-team-factories). Editing `delegation` requires Factory Editor access (`agentPlatform.factories.agentDefaults.edit`).
+
+Delegation is disabled by default. Declare `delegation.allowFrom` as a list of unique namespaced tokens to opt in:
+
+```yaml title="factory.yaml"
+delegation:
+  allowFrom:
+    - factory:payments
+    - factory:checkout/reviewer
+    - self:implementer
+```
+
+| Token | Who can delegate |
+| --- | --- |
+| `team:foreman` | The foreman of any factory in the same team. |
+| `team:*` | Any eligible production worker in any factory in the same team. |
+| `self:foreman` | This factory's own foreman. |
+| `self:*` | Any eligible production worker in this factory. |
+| `self:<agent>` | A specific production worker in this factory, matched by agent name (case-insensitive) or UID (case-sensitive). |
+| `factory:<id>` | The foreman of a specific same-team factory. `<id>` matches the factory's [`alias`](#alias) (case-insensitive) or UID (case-sensitive). |
+| `factory:<id>/<agent>` | A specific production worker in that same-team factory. `<agent>` matches by agent name (case-insensitive) or UID (case-sensitive). |
+| `factory:<id>/*` | Any eligible production worker in that same-team factory. |
+
+Omitting `delegation`, setting `delegation: {}`, or setting `allowFrom: []` disables delegation. You can also declare `delegation` in a shared [`settings/<name>.yaml`](/factories/shared-components/hosting-your-own/) block and override or clear it with `allowFrom: []` in a consuming factory's `factory.yaml`.
+
+Ad hoc subagents, benchmark trial runs, branch-scoped agents, Coordinator agents, and system-managed agents (such as Scorers and the Self-improvement agent) can't delegate runs, even when a wildcard token matches their factory.
+
 ### `automations`
 
 **Optional.**
