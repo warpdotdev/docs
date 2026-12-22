@@ -45,7 +45,6 @@ export const productDirectoryProducts = [
 		summary: 'Open, flexible infrastructure for building your own software factory. Define development workflows as code, connect your tools, and measure the results.',
 		entryLabel: 'Explore Warp Factories',
 		links: [
-			{ label: 'Create your first factory', href: '/factories/quickstart/', group: 'Getting started' },
 			{ label: 'Define a factory as code', href: '/factories/factory-as-code/', group: 'Configuration' },
 			{ label: `Explore the ${VARS.WARP_AUTOMATION_PLATFORM}`, href: '/platform/overview/', group: 'Cloud workflows' },
 			{ label: 'Manage standalone cloud-agent schedules', href: '/platform/triggers/scheduled-agents/', group: 'Cloud workflows' },
@@ -57,7 +56,6 @@ export const productDirectoryProducts = [
 		href: '/quickstart/',
 		entryLabel: `Explore ${VARS.WARP_TERMINAL}`,
 		links: [
-			{ label: `Install ${VARS.WARP_TERMINAL}`, href: '/getting-started/quickstart/installation-and-setup/', group: 'Getting started' },
 			{ label: 'Edit commands', href: '/terminal/editor/', group: 'Terminal features' },
 			{ label: 'Customize your terminal theme', href: '/terminal/appearance/themes/', group: 'Customization' },
 			{ label: 'Edit and review code', href: '/code/overview/', group: 'Code' },
@@ -73,6 +71,45 @@ export const productDirectoryProducts = [
 			{ label: 'Control agent permissions', href: '/agents/capabilities/agent-profiles-permissions/', group: 'Configuration' },
 			{ label: `Use the ${VARS.WARP_CLI}`, href: '/agents/cli/', group: 'Agent CLI' },
 		],
+	},
+] as const;
+
+export const directoryStarters = [
+	{
+		title: 'Create your first factory',
+		description: 'Connect your repositories, send a small request, and review the pull request your factory returns.',
+		href: '/factories/quickstart/',
+		secondaryLink: null,
+	},
+	{
+		title: 'Run your first commands in Warp',
+		description: 'Install Warp, edit multiline commands, and learn how Blocks organize command output.',
+		href: '/quickstart/',
+		secondaryLink: { label: `Install ${VARS.WARP_TERMINAL}`, href: '/getting-started/quickstart/installation-and-setup/' },
+	},
+	{
+		title: 'Start a conversation with the Warp Agent',
+		description: 'Ask a question about your project, then use follow-up prompts to investigate an issue or make a change.',
+		href: '/quickstart/#5-ask-your-first-agent-question',
+		secondaryLink: { label: 'Use the Warp Agent in another terminal', href: '/agents/cli/quickstart/' },
+	},
+] as const;
+
+export const directoryNextSteps = [
+	{
+		title: 'Use Claude Code or Codex in Warp',
+		description: 'Run a supported coding agent inside Warp and configure the features available for it.',
+		href: '/agents/cli-agents/overview/',
+	},
+	{
+		title: 'Connect tools with MCP',
+		description: 'Give local agents access to tools and data sources by configuring an MCP server.',
+		href: '/agents/capabilities/mcp/',
+	},
+	{
+		title: 'Run your first cloud agent',
+		description: 'Choose an environment, send a task to a cloud agent, and inspect its commands and results.',
+		href: '/platform/quickstart/',
 	},
 ] as const;
 

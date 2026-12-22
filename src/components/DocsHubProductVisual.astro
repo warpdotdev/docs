@@ -1,5 +1,10 @@
 ---
-interface Props { product: string; treatment: string }
+import { Image } from 'astro:assets';
+import factoriesVisual from '../assets/docs-hub/factories-product-placeholder.png';
+import terminalVisual from '../assets/docs-hub/terminal-product-placeholder.png';
+import agentVisual from '../assets/docs-hub/agent-cli-product-placeholder.png';
+
+interface Props { product: 'factories' | 'terminal' | 'agent'; treatment: string }
 const { product, treatment } = Astro.props;
 const id = `hub-art-${product}`;
 const descriptions: Record<string, string> = {
@@ -7,10 +12,10 @@ const descriptions: Record<string, string> = {
 	terminal: 'Illustration of a terminal window with editable commands and organized output.',
 	agent: 'Illustration of a conversation beside a code change.',
 };
-const windowDescriptions: Record<string, string> = {
-	factories: 'Illustrative factory workflow with planning, implementation, and review. Not a product screenshot.',
-	terminal: 'Illustrative terminal showing an example Git command and file changes. Not a product screenshot.',
-	agent: 'Illustrative agent conversation and a loading-state code change. Not a product screenshot.',
+const productWindows = {
+	factories: { src: factoriesVisual, alt: 'Placeholder product visual of a factory benchmark dashboard with model comparisons.' },
+	terminal: { src: terminalVisual, alt: 'Placeholder product visual of the Warp desktop workspace with an agent conversation and parallel tasks.' },
+	agent: { src: agentVisual, alt: 'Placeholder product visual of the Warp Agent CLI preparing a plan for parallel investigations.' },
 };
 ---
 
@@ -81,44 +86,18 @@ const windowDescriptions: Record<string, string> = {
 			)}
 		</svg>
 	) : (
-		<div class="window-stage" role="img" aria-label={windowDescriptions[product]}>
-			<div class="window-back" aria-hidden="true"></div>
-			<div class="mini-window" aria-hidden="true">
-				<div class="window-bar">
-					<div class="window-dots"><i></i><i></i><i></i></div>
-					<span>{product === 'factories' ? 'Factory workflow' : product === 'terminal' ? 'Terminal' : 'Agent conversation'}</span>
-					<span class="window-bar-mark">↗</span>
-				</div>
-				{product === 'factories' && (
-					<div class="workflow-study">
-						<div class="window-eyebrow">Example workflow</div>
-						<div class="workflow-route"><span>Issue</span><span>→</span><span>Pull request</span></div>
-						<div class="workflow-steps">
-							<div><span>01</span><span>Plan</span><i></i></div>
-							<div><span>02</span><span>Implement</span><i></i></div>
-							<div><span>03</span><span>Review</span><i></i></div>
-						</div>
-					</div>
-				)}
-				{product === 'terminal' && (
-					<div class="terminal-study">
-						<div class="terminal-path">~/example <span>main</span></div>
-						<div class="command-study"><span class="prompt-mark">❯</span> git status --short</div>
-						<div class="terminal-output"><span>M</span> src/app.ts<br /><span>M</span> src/styles.css</div>
-						<div class="command-study next-command"><span class="prompt-mark">❯</span> <span class="example-cursor"></span></div>
-					</div>
-				)}
-				{product === 'agent' && (
-					<div class="agent-study">
-						<div class="request-study">Add a loading state</div>
-						<div class="agent-reply"><span class="agent-mark">✳︎</span> An example code change</div>
-						<div class="diff-study"><span class="diff-filename">Results.tsx</span><code>{'- <Results />'}</code><code>{'+ <Loading />'}</code></div>
-					</div>
-				)}
-			</div>
-		</div>
+		<Image
+			class="product-window-image"
+			src={productWindows[product].src}
+			alt={productWindows[product].alt}
+			format="png"
+			widths={[320, 640, 1000]}
+			sizes="(max-width: 50rem) 100vw, 33vw"
+			loading="eager"
+			data-product-window={product}
+		/>
 	)}
-	<figcaption>{treatment === 'windows' ? 'Illustrative interface study' : 'Concept illustration'}</figcaption>
+	<figcaption>{treatment === 'windows' ? 'Placeholder product visual' : 'Concept illustration'}</figcaption>
 </figure>
 
 <style>
@@ -142,36 +121,9 @@ const windowDescriptions: Record<string, string> = {
 	}
 	.product-visual svg { display: block; width: 100%; height: 100%; padding: 0 0 10px; }
 	.product-visual figcaption { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; color: var(--art-line); font-size: 0.5625rem; font-weight: 400; letter-spacing: 0.045em; }
-	.window-stage { position: relative; width: min(82%, 310px); height: 169px; margin: 19px auto 0; }
-	.window-back { position: absolute; inset: 4px 3px 0; border: 1px solid var(--art-stroke); border-radius: 10px; transform: rotate(-5deg) translateY(2px); background: var(--art-side); box-shadow: 0 8px 20px -6px rgb(20 38 65 / 0.16); }
-	.mini-window { position: relative; z-index: 1; height: 162px; border: 1px solid var(--art-stroke); border-radius: 9px; overflow: hidden; background: var(--art-highlight); box-shadow: 0 2px 3px rgb(20 38 65 / 0.05), 0 10px 20px -8px rgb(20 38 65 / 0.18); transform: rotate(-1deg); color: var(--art-line); font-size: 10px; line-height: 1.5; }
-	.window-bar { display: flex; align-items: center; gap: 9px; height: 28px; padding: 0 10px; background: var(--art-plate); border-bottom: 1px solid color-mix(in srgb, var(--art-stroke), transparent 50%); font-size: 8px; }
-	.window-dots { display: flex; gap: 3px; }
-	.window-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--art-stroke); }
-	.window-bar-mark { margin-left: auto; }
-	.workflow-study, .terminal-study, .agent-study { padding: 10px 13px; }
-	.window-eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 7px; opacity: 0.8; }
-	.workflow-route { display: flex; gap: 10px; margin: 3px 0 7px; color: var(--art-accent); font-size: 10px; }
-	.workflow-steps { display: grid; gap: 4px; }
-	.workflow-steps > div { display: flex; align-items: center; gap: 10px; border: 1px solid color-mix(in srgb, var(--art-stroke), transparent 50%); border-radius: 4px; padding: 3px 6px; font-size: 8px; background: var(--art-plate); }
-	.workflow-steps > div > span:first-child { font-family: var(--sl-font-mono); font-size: 6px; opacity: 0.8; }
-	.workflow-steps i { margin-left: auto; height: 4px; width: 4px; border: 1px solid var(--art-accent); border-radius: 50%; }
-	.terminal-study { font-family: var(--sl-font-mono); font-size: 9px; }
-	.terminal-path { display: flex; justify-content: space-between; font-size: 7px; margin-bottom: 9px; }
-	.terminal-path span { color: var(--art-accent); }
-	.command-study { padding: 6px; border: 1px solid color-mix(in srgb, var(--art-stroke), transparent 40%); border-radius: 4px; background: var(--art-plate); white-space: nowrap; }
-	.prompt-mark { color: var(--art-accent); }
-	.terminal-output { padding: 6px 10px; font-size: 8px; }
-	.terminal-output span { color: var(--art-accent); padding-right: 6px; }
-	.next-command { display: flex; align-items: center; gap: 5px; padding-block: 3px; }
-	.example-cursor { display: inline-block; height: 9px; width: 4px; background: var(--art-stroke); }
-	.request-study { margin: 0 0 9px 25px; border: 1px solid color-mix(in srgb, var(--art-stroke), transparent 40%); border-radius: 6px 6px 1px 6px; padding: 5px 9px; background: var(--art-plate); font-size: 9px; }
-	.agent-reply { display: flex; align-items: center; gap: 6px; font-size: 8px; margin-bottom: 6px; }
-	.agent-mark { color: var(--art-accent); font-size: 12px; }
-	.diff-study { border: 1px solid color-mix(in srgb, var(--art-stroke), transparent 40%); border-radius: 4px; overflow: hidden; margin-left: 17px; }
-	.diff-filename { display: block; font-size: 7px; padding: 3px 7px; background: var(--art-plate); }
-	.diff-study code { display: block; font-size: 8px; padding: 2px 7px; color: var(--art-line); }
-	.diff-study code:last-child { background: var(--art-tint); color: var(--art-accent); }
+	.window-visual { display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--sl-color-black); }
+	.window-visual :global(.product-window-image) { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+	.window-visual figcaption { position: static; padding: 0.25rem 0.5rem 0.5rem; color: var(--sl-color-gray-2); }
 	:global([data-theme='dark']) .product-visual {
 		--art-plate: #1a2432;
 		--art-highlight: #243144;
@@ -185,6 +137,5 @@ const windowDescriptions: Record<string, string> = {
 	@media (max-width: 50rem) {
 		.product-visual { height: 226px; }
 		.product-visual svg { max-width: 400px; margin: auto; }
-		.window-stage { margin-top: 24px; }
 	}
 </style>

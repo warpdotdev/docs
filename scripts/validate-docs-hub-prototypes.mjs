@@ -13,6 +13,7 @@ function checkAsk(document, selector, expected = expectedAskCount) {
 	if (expected !== undefined) assert.equal(count, expected, 'Ask matches the tested integration configuration');
 }
 let originalLinks;
+let directoryContent;
 const destinations = new Set();
 const originalSummaries = [
 	'Infrastructure for building, running, and improving your software-development workflows.',
@@ -25,8 +26,8 @@ const revisedSummaries = [
 	'Warp’s built-in agent for writing code, investigating bugs, and working directly with your terminal tools.',
 ];
 const revisedProductLinks = [
-	['/factories/', '/factories/quickstart/', '/factories/factory-as-code/', '/platform/overview/', '/platform/triggers/scheduled-agents/'],
-	['/quickstart/', '/getting-started/quickstart/installation-and-setup/', '/terminal/editor/', '/terminal/appearance/themes/', '/code/overview/'],
+	['/factories/', '/factories/factory-as-code/', '/platform/overview/', '/platform/triggers/scheduled-agents/'],
+	['/quickstart/', '/terminal/editor/', '/terminal/appearance/themes/', '/code/overview/'],
 	['/agents/', '/agents/capabilities/', '/agents/capabilities/full-terminal-use/', '/agents/capabilities/agent-profiles-permissions/', '/agents/cli/'],
 ];
 
@@ -47,7 +48,7 @@ for (const variant of hubVariants) {
 	assert.ok(document.querySelector('.hub-tools'), 'Neutral prototype header must render');
 	checkAsk(document, '.hub-tools .warp-kapa-button');
 	assert.equal(document.querySelector('.warp-topic-nav'), null, 'No selected product navigation');
-	assert.equal(document.querySelectorAll('[data-hub-prototype] h3').length, 3);
+	assert.equal(document.querySelectorAll('[data-hub-prototype] article[data-product] h3').length, 3);
 	if (isDirectory) {
 		assert.ok(document.querySelector('[data-hub-transition]'), 'A uses the shared global header');
 		assert.equal(document.querySelector('[data-hub-home]').getAttribute('href'), `${HUB_PROTOTYPE_PREFIX}${variant.id}/`);
@@ -64,26 +65,56 @@ for (const variant of hubVariants) {
 		assert.equal(document.querySelector('.hero-eyebrow'), null, 'No redundant documentation eyebrow');
 		assert.equal(document.querySelector('meta[name="description"]').content, 'Choose documentation for Warp Factories, Warp Terminal, or the Warp Agent. Review-only landing-page prototype.', 'Keep the metadata description');
 		assert.equal(document.querySelectorAll('[data-primary-entry]').length, 3);
+		assert.deepEqual([...document.querySelectorAll('.directory-starting > h2, .directory-further > h2')].map((heading) => heading.textContent), ['Get started', 'Go further']);
+		const starters = [...document.querySelectorAll('[data-hub-starter]')];
+		const nextSteps = [...document.querySelectorAll('[data-hub-next-step]')];
+		assert.deepEqual(starters.map((starter) => starter.querySelector('h3 span').textContent), ['Create your first factory', 'Run your first commands in Warp', 'Start a conversation with the Warp Agent']);
+		assert.deepEqual(starters.map((starter) => starter.querySelector('h3 a').getAttribute('href')), ['/factories/quickstart/', '/quickstart/', '/quickstart/#5-ask-your-first-agent-question']);
+		assert.deepEqual(starters.map((starter) => starter.querySelector('p').textContent), [
+			'Connect your repositories, send a small request, and review the pull request your factory returns.',
+			'Install Warp, edit multiline commands, and learn how Blocks organize command output.',
+			'Ask a question about your project, then use follow-up prompts to investigate an issue or make a change.',
+		]);
+		assert.deepEqual([...document.querySelectorAll('.starter-secondary')].map((link) => link.getAttribute('href')), ['/getting-started/quickstart/installation-and-setup/', '/agents/cli/quickstart/']);
+		assert.deepEqual(nextSteps.map((topic) => topic.querySelector('h3 span').textContent), ['Use Claude Code or Codex in Warp', 'Connect tools with MCP', 'Run your first cloud agent']);
+		assert.deepEqual(nextSteps.map((topic) => topic.querySelector('h3 a').getAttribute('href')), ['/agents/cli-agents/overview/', '/agents/capabilities/mcp/', '/platform/quickstart/']);
+		assert.deepEqual(nextSteps.map((topic) => topic.querySelector('p').textContent), [
+			'Run a supported coding agent inside Warp and configure the features available for it.',
+			'Give local agents access to tools and data sources by configuring an MCP server.',
+			'Choose an environment, send a task to a cloud agent, and inspect its commands and results.',
+		]);
+		const content = [...document.querySelectorAll('[data-hub-starter], [data-hub-next-step]')].map((topic) => topic.textContent);
+		directoryContent ??= content;
+		assert.deepEqual(content, directoryContent, 'Both visual treatments share the same starter content');
+		const sectionOrder = [...document.querySelectorAll('.docs-directory > section')].map((section) => [...section.classList].filter((name) => !name.startsWith('astro-')).join(' '));
+		assert.deepEqual(sectionOrder, ['offerings', 'directory-starting', 'directory-further', 'directory-resources']);
+		assert.equal(document.querySelector('.offering-card a[href="/factories/quickstart/"]'), null, 'Promote factory setup instead of repeating its old card link');
+		assert.equal(document.querySelector('.offering-card a[href="/getting-started/quickstart/installation-and-setup/"]'), null, 'Promote Terminal setup instead of repeating its old card link');
 		assert.deepEqual([...document.querySelectorAll('[data-primary-entry] > span:first-child')].map((label) => label.textContent), ['Explore Warp Factories', 'Explore Warp Terminal', 'Explore the Warp Agent'], 'Use consistent primary-entry verbs in both treatments');
-		assert.equal(document.querySelectorAll('.product-visual [role="img"][aria-label]').length, 3);
+		assert.equal(document.querySelectorAll('.product-visual [role="img"][aria-label], .product-visual img[alt]').length, 3);
 		assert.equal(document.querySelectorAll('.product-visual figcaption').length, 3);
 		assert.equal(document.querySelector('#copy-dropdown-wrapper'), null, 'Hub has no inherited article copy menu');
 		if (variant.id === 'products-windows') {
-			assert.equal(document.querySelectorAll('.window-stage').length, 3);
-			assert.ok([...document.querySelectorAll('.product-visual figcaption')].every((caption) => caption.textContent.includes('Illustrative')));
+			assert.deepEqual([...document.querySelectorAll('.product-visual img')].map((image) => image.getAttribute('data-product-window')), ['factories', 'terminal', 'agent']);
+			assert.ok([...document.querySelectorAll('.product-visual img')].every((image) => image.getAttribute('alt')?.startsWith('Placeholder product visual')));
+			assert.ok([...document.querySelectorAll('.product-visual figcaption')].every((caption) => caption.textContent.includes('Placeholder')));
+			assert.equal(document.querySelector('.mini-window'), null, 'Original interface studies have been replaced');
 		} else {
 			assert.equal(document.querySelectorAll('.product-visual svg[role="img"]').length, 3);
+			assert.equal(document.querySelector('.product-visual img'), null, 'Illustrated treatment stays unchanged');
 		}
 		assert.equal(document.querySelectorAll('[data-hub-prototype] details').length, 0, 'Selected A has no bottom review dropdowns');
 	} else {
+		assert.equal(document.querySelector('[data-hub-starter], [data-hub-next-step]'), null, 'B/C keep their original content');
 		assert.equal(document.querySelector('[data-hub-transition]'), null, 'B/C keep their historical header');
 		assert.equal(document.querySelectorAll('[aria-label="Compare landing-page prototypes"] a[aria-current="page"]').length, 1);
 		assert.equal(document.querySelectorAll('[data-hub-prototype] details').length, 2, 'Reference layouts keep their review controls');
 	}
 	const links = [...document.querySelectorAll('[data-hub-destination], [data-hub-resource]')]
 		.map((link) => link.getAttribute('href')).sort();
-	assert.equal(links.length, 21, 'Keep the destination set bounded');
-	assert.equal(new Set(links).size, links.length, 'No duplicate destination padding');
+	assert.equal(links.length, isDirectory ? 27 : 21, 'Keep the destination set bounded');
+	const duplicates = links.filter((href, index) => links.indexOf(href) !== index);
+	assert.deepEqual(duplicates, isDirectory ? ['/quickstart/'] : [], 'Only Terminal overview and its first-use path intentionally share a destination');
 	const products = [...document.querySelectorAll('[data-hub-prototype] article[data-product]')];
 	assert.deepEqual(products.map((product) => product.querySelector('p').textContent), isDirectory ? revisedSummaries : originalSummaries);
 	if (isDirectory) {
@@ -136,9 +167,11 @@ assert.equal(api.querySelector('.warp-kapa-button'), null, 'Scalar keeps its spe
 assert.equal(api.querySelector('link[rel="canonical"]').getAttribute('href'), 'https://docs.warp.dev/api/');
 
 for (const href of destinations) {
-	const { document } = parseHTML(await readFile(new URL(`.${href}index.html`, output), 'utf8'));
+	const { pathname, hash } = new URL(href, 'https://docs.warp.dev');
+	const { document } = parseHTML(await readFile(new URL(`.${pathname}index.html`, output), 'utf8'));
 	assert.ok(document.querySelector('h1'), `Destination has a heading: ${href}`);
 	assert.equal(document.querySelector('meta[http-equiv="refresh"]'), null, `Not a redirect stub: ${href}`);
+	if (hash) assert.ok(document.getElementById(decodeURIComponent(hash.slice(1))), `Destination anchor exists: ${href}`);
 }
 
 for (const file of ['sitemap-0.xml', 'llms.txt', 'llms-full.txt']) {
