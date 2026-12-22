@@ -918,11 +918,44 @@ def normalize_finding(finding: dict[str, Any]) -> dict[str, Any]:
     return normalized
 
 
+def docs_finding_quotes_still_present(finding: dict[str, Any], docs_root: Path) -> bool:
+    """Return True if all cited warpdotdev/docs claim quotes still exist in docs_root.
+
+    Checks full file text rather than exact line numbers so harmless line shifts from
+    unrelated edits do not falsely mark an active finding as resolved. Returns False if
+    any cited docs file was deleted or any cited quote was removed or edited away.
+    """
+    docs_claims = [
+        claim
+        for claim in finding.get("claims", [])
+        if isinstance(claim, dict)
+        and isinstance(claim.get("source"), dict)
+        and claim["source"].get("repository") == "warpdotdev/docs"
+    ]
+    if not docs_claims:
+        return True
+    for claim in docs_claims:
+        rel_path = claim["source"].get("path")
+        quote = claim.get("quote")
+        if not isinstance(rel_path, str) or not rel_path:
+            continue
+        target = docs_root / rel_path
+        if not target.exists():
+            return False
+        if isinstance(quote, str) and quote:
+            content = target.read_text(encoding="utf-8")
+            if quote not in content:
+                return False
+    return True
+
+
 def calculate_lifecycle(
     current_findings: Iterable[dict[str, Any]],
     previous_state: dict[str, Any],
     run_id: str,
     complete: bool,
+    docs_root: Path | None = None,
+    backlog_pages: set[str] | None = None,
 ) -> dict[str, Any]:
     previous = previous_state.get("findings", {})
     current = {finding["finding_id"]: finding for finding in map(normalize_finding, current_findings)}
@@ -952,6 +985,32 @@ def calculate_lifecycle(
             continue
         carried = copy.deepcopy(old)
         if not complete:
+            cited_docs_paths = {
+                claim["source"]["path"]
+                for claim in old.get("claims", [])
+                if isinstance(claim, dict)
+                and isinstance(claim.get("source"), dict)
+                and claim["source"].get("repository") == "warpdotdev/docs"
+                and isinstance(claim["source"].get("path"), str)
+            }
+            in_backlog = bool(backlog_pages and (cited_docs_paths & backlog_pages))
+            if (
+                old.get("status") == "active"
+                and docs_root is not None
+                and not in_backlog
+                and not docs_finding_quotes_still_present(old, docs_root)
+            ):
+                carried.update({
+                    "lifecycle": "resolved",
+                    "status": "resolved",
+                    "resolved_run": run_id,
+                    "last_seen_run": run_id,
+                    "resolved_by_targeted_reverification": True,
+                })
+                carried.pop("carried_forward_due_to_incomplete_run", None)
+                changes.append(carried)
+                result[finding_id] = carried
+                continue
             carried["lifecycle"] = "existing"
             carried["status"] = old.get("status", "active")
             carried["carried_forward_due_to_incomplete_run"] = True
@@ -2511,7 +2570,14 @@ def run_pipeline(args: argparse.Namespace) -> int:
     if coverage == "complete" and (backlog_pages or unverified_candidate_ids):
         coverage = "partial"
     complete = coverage == "complete"
-    lifecycle = calculate_lifecycle(active, previous_findings, run_id, complete)
+    lifecycle = calculate_lifecycle(
+        active,
+        previous_findings,
+        run_id,
+        complete,
+        docs_root=docs_root,
+        backlog_pages=set(backlog_pages) if backlog_pages else None,
+    )
     active_count = sum(
         finding.get("status") == "active"
         for finding in lifecycle["findings"].values()
@@ -3121,6 +3187,7 @@ def plan_auto_fixes(
     existing_branches: Iterable[str],
     max_findings: int = 10,
     max_files: int = 10,
+    docs_root: Path | None = None,
 ) -> dict[str, Any]:
     if max_findings < 1 or max_files < 1:
         raise AuditError("max_findings and max_files must be at least 1")
@@ -3228,6 +3295,13 @@ def plan_auto_fixes(
             ),
             None,
         )
+        if docs_root is not None and not docs_finding_quotes_still_present(finding, docs_root):
+            skipped_ineligible.append({
+                "finding_id": finding_id,
+                "reason": "already_fixed_on_main",
+            })
+            continue
+
         if matching_body_pr is not None:
             skipped_open_pr.append({
                 "finding_id": finding_id,
@@ -3338,6 +3412,7 @@ def plan_fixes_command(args: argparse.Namespace) -> int:
         existing_branches=existing_branches,
         max_findings=args.max_findings,
         max_files=args.max_files,
+        docs_root=Path(args.docs_root) if getattr(args, "docs_root", None) else None,
     )
     write_json(Path(args.output), plan)
     print(canonical_json(plan))
@@ -3995,6 +4070,7 @@ def build_parser() -> argparse.ArgumentParser:
     plan_fixes.add_argument("--state-dir", default=str(STATE_PATH))
     plan_fixes.add_argument("--authority-rules", default=str(DEFAULT_AUTHORITY_RULES))
     plan_fixes.add_argument("--open-prs")
+    plan_fixes.add_argument("--docs-root", help="Path to current docs checkout to validate finding quotes before selecting auto-fix targets")
     plan_fixes.add_argument("--business-date")
     plan_fixes.add_argument("--existing-branches")
     plan_fixes.add_argument("--max-findings", type=int, default=10)

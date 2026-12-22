@@ -447,7 +447,12 @@ counts, and recommended action consistent in Slack, the run log, and final run o
 ### 8.5. Plan and open batched draft fix PR (when eligible)
 
 After step 8 persists audit state on `chore/docs-consistency-audit-state`, evaluate active
-findings for bounded auto-fixes. Fix-PR failures must never corrupt or roll back the
+findings for bounded auto-fixes. Passing `--docs-root .` validates every candidate's cited
+docs quotes against current `origin/main` before selection, skipping findings already fixed
+on `main` (`already_fixed_on_main`) so auto-fix never stalls. During step 7 (`run`), active
+findings whose cited docs quotes were removed on `main` (and whose page is not awaiting
+extraction in `backlog_pages`) are also resolved automatically via targeted re-verification
+even on `partial` runs. Fix-PR failures must never corrupt or roll back the
 already-persisted audit state.
 
 1. List open PRs and existing remote fix branches:
@@ -469,6 +474,7 @@ python3 .agents/skills/docs_consistency_audit/scripts/audit_consistency.py plan-
   --open-prs /tmp/docs-open-prs.json \
   --business-date YYYY-MM-DD \
   --existing-branches /tmp/docs-remote-fix-branches.json \
+  --docs-root . \
   --max-findings 10 \
   --max-files 10 \
   --output /tmp/docs-consistency-fix-plan.json

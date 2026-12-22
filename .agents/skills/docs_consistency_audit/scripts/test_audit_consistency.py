@@ -2964,5 +2964,97 @@ class NotificationAutoFixTests(unittest.TestCase):
         )
 
 
+
+class TestTargetedActiveReverificationAndQuoteValidation(unittest.TestCase):
+    def _make_finding(self, finding_id: str, rel_path: str, quote: str) -> dict:
+        return {
+            "finding_id": finding_id,
+            "title": f"Finding {finding_id}",
+            "category": "settings-default",
+            "severity": "high",
+            "confidence": "high",
+            "verdict": "contradiction",
+            "status": "active",
+            "lifecycle": "existing",
+            "canonical_source": "public-source-derived",
+            "authority_reason": "Public authority outranks docs prose.",
+            "suggested_resolution": "Update docs to match public authority.",
+            "claims": [
+                {
+                    "topic": "settings",
+                    "source_class": "docs-prose",
+                    "quote": quote,
+                    "source": {
+                        "repository": "warpdotdev/docs",
+                        "path": rel_path,
+                        "line_start": 1,
+                        "line_end": 1,
+                    },
+                },
+                {
+                    "topic": "settings",
+                    "source_class": "public-source-derived",
+                    "quote": "default = true",
+                    "source": {
+                        "repository": "warpdotdev/warp",
+                        "path": "settings.rs",
+                        "line_start": 1,
+                        "line_end": 1,
+                    },
+                },
+            ],
+        }
+
+    def test_partial_run_resolves_active_finding_when_quote_removed(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            docs_root = Path(tmpdir)
+            doc_file = docs_root / "src/content/docs/example.mdx"
+            doc_file.parent.mkdir(parents=True, exist_ok=True)
+            doc_file.write_text("Line 1\nLine 2\nStill broken claim here.\n", encoding="utf-8")
+
+            fixed_finding = self._make_finding("f-fixed", "src/content/docs/example.mdx", "Old stale claim.")
+            still_active = self._make_finding("f-active", "src/content/docs/example.mdx", "Still broken claim here.")
+            previous_state = {"findings": {"f-fixed": fixed_finding, "f-active": still_active}}
+
+            lifecycle = audit.calculate_lifecycle(
+                current_findings=[],
+                previous_state=previous_state,
+                run_id="run-2",
+                complete=False,
+                docs_root=docs_root,
+            )
+            self.assertEqual(lifecycle["findings"]["f-fixed"]["status"], "resolved")
+            self.assertEqual(lifecycle["findings"]["f-fixed"]["lifecycle"], "resolved")
+            self.assertTrue(lifecycle["findings"]["f-fixed"]["resolved_by_targeted_reverification"])
+            self.assertEqual(lifecycle["findings"]["f-active"]["status"], "active")
+            self.assertTrue(lifecycle["findings"]["f-active"]["carried_forward_due_to_incomplete_run"])
+
+    def test_plan_auto_fixes_skips_findings_already_fixed_on_main(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            docs_root = Path(tmpdir)
+            doc_file = docs_root / "src/content/docs/example.mdx"
+            doc_file.parent.mkdir(parents=True, exist_ok=True)
+            doc_file.write_text("Updated accurate text.\nStill broken claim here.\n", encoding="utf-8")
+
+            fixed_finding = self._make_finding("f-fixed", "src/content/docs/example.mdx", "Old stale claim.")
+            still_active = self._make_finding("f-active", "src/content/docs/example.mdx", "Still broken claim here.")
+            authority_rules = audit.load_json(audit.DEFAULT_AUTHORITY_RULES)
+
+            plan = audit.plan_auto_fixes(
+                findings={"f-fixed": fixed_finding, "f-active": still_active},
+                authority_rules=authority_rules,
+                open_prs=[],
+                business_date="2026-12-22",
+                existing_branches=[],
+                docs_root=docs_root,
+            )
+            selected_ids = [f["finding_id"] for f in plan["selected_findings"]]
+            self.assertEqual(selected_ids, ["f-active"])
+            self.assertIn(
+                {"finding_id": "f-fixed", "reason": "already_fixed_on_main"},
+                plan["skipped_ineligible"],
+            )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

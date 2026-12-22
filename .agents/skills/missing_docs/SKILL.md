@@ -514,6 +514,16 @@ their area. Do NOT bundle unrelated features into a single mega PR.
   target page to exist on the base branch, so the bookkeeping PR merges independently of
   those feature PRs, in any order. If a run documents exactly one feature, fold its map +
   snapshot changes into that single PR and skip the companion.
+- **Deduplicate against open PRs before opening any feature PR.** Before creating a new
+  feature or fix PR, list open PRs (`GH_PAGER=cat gh pr list --repo warpdotdev/docs --state open --limit 100 --json number,title,headRefName,files`)
+  and skip any surface or target page already covered by an open PR. Record the open PR
+  number in the run summary or `deferred_surfaces.json` rather than opening a duplicate PR.
+- **Advance the snapshot without losing deferred items.** When a surface change is
+  blocked or deferred (for example, Gate 0 staging-only deferral or waiting on an open PR),
+  record `"disposition": "deferred"` with evidence in `references/surface_snapshot_dispositions.json`.
+  `audit_docs.py --update-snapshot` persists deferred items in `references/deferred_surfaces.json`
+  and clears them automatically once re-dispositioned, so `surface_snapshot.json` can advance
+  without freezing or dropping pending items.
 - **Keep at most one bookkeeping PR open. Extend the open one rather than opening a
   second.** The independence above holds against *feature* PRs; it does not hold against
   another bookkeeping PR. Two of those edit the same shared files, and
@@ -566,8 +576,12 @@ with the product. Each run:
    ```bash
    python3 .agents/skills/missing_docs/scripts/check_new_release.py
    ```
-   Exit `0` means a new stable release is available — continue. Exit `10` means no new
-   release; record the no-op outcome in run output and **stop**. Exit `1` is a fetch or
+   Exit `0` means a new stable release is available — continue with full release triage.
+   Exit `10` means no new desktop client release shipped since the last run; when running
+   in **non-client-release drift mode** (for scheduled runs that also watch server, CLI,
+   settings, and Factory schema changes between weekly client releases), proceed directly
+   to step 2 (`audit_docs.py --diff`) to catch independently shipped changes without
+   re-running client changelog triage. Otherwise record the no-op outcome and **stop**. Exit `1` is a fetch or
    parse failure; report it and stop rather than proceeding as if nothing shipped. Exit
    `2` with `can't open file` is not a gate outcome at all — it is `python3` reporting the
    wrong working directory. `cd` to the docs repo root and re-run.

@@ -73,6 +73,8 @@ DEFAULT_SNAPSHOT_PATH = SKILL_DIR / "references" / "surface_snapshot.json"
 CONSISTENCY_SEEDS_PATH = SKILL_DIR / "references" / "consistency_seeds.json"
 SNAPSHOT_DISPOSITIONS_FILENAME = "surface_snapshot_dispositions.json"
 SNAPSHOT_DISPOSITION_SCHEMA_VERSION = 2
+DEFERRED_SURFACES_FILENAME = "deferred_surfaces.json"
+DEFERRED_SURFACES_SCHEMA_VERSION = 1
 
 SNAPSHOT_SCHEMA_VERSION = 2
 SNAPSHOT_DISPOSITIONS = (
@@ -81,6 +83,7 @@ SNAPSHOT_DISPOSITIONS = (
     "internal",
     "no_docs_needed",
     "removed",
+    "deferred",
 )
 CONSISTENCY_STATUSES = (
     "fix",
@@ -2804,6 +2807,76 @@ def snapshot_disposition_errors(
     return errors
 
 
+
+def load_deferred_surfaces(path: Path) -> list[dict]:
+    """Load currently tracked deferred surface changes from deferred_surfaces.json."""
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+    if not isinstance(payload, dict):
+        return []
+    items = payload.get("deferred")
+    if not isinstance(items, list):
+        return []
+    return [item for item in items if isinstance(item, dict)]
+
+
+def sync_deferred_surfaces(
+    deferred_path: Path,
+    dispositions_path: Path,
+    snapshot_fp: str,
+) -> list[dict]:
+    """Update deferred_surfaces.json from validated snapshot dispositions.
+
+    Entries with disposition == "deferred" are recorded or updated so they stay
+    tracked after surface_snapshot.json advances. Entries later re-dispositioned
+    to a non-deferred outcome are cleared automatically.
+    """
+    existing = {
+        (item["change"], item["surface"]): item
+        for item in load_deferred_surfaces(deferred_path)
+        if isinstance(item.get("change"), str) and isinstance(item.get("surface"), str)
+    }
+    try:
+        payload = json.loads(dispositions_path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        payload = {}
+    entries = payload.get("dispositions", []) if isinstance(payload, dict) else []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        change = entry.get("change")
+        surface = entry.get("surface")
+        disposition = entry.get("disposition")
+        if not isinstance(change, str) or not isinstance(surface, str):
+            continue
+        key = (change, surface)
+        if disposition == "deferred":
+            existing[key] = {
+                "change": change,
+                "surface": surface,
+                "evidence": entry.get("evidence", ""),
+                "snapshot_fingerprint": snapshot_fp,
+            }
+        else:
+            existing.pop(key, None)
+
+    ordered = sorted(existing.values(), key=lambda x: (x["change"], x["surface"]))
+    deferred_path.parent.mkdir(parents=True, exist_ok=True)
+    deferred_path.write_text(
+        json.dumps(
+            {
+                "schema_version": DEFERRED_SURFACES_SCHEMA_VERSION,
+                "deferred": ordered,
+            },
+            indent=2,
+            sort_keys=False,
+        ) + "\n",
+        encoding="utf-8",
+    )
+    return ordered
+
 _RELEASE_VERSION_RE = re.compile(r"(\d{4}\.\d{2}\.\d{2})")
 
 
@@ -3441,7 +3514,8 @@ REPORT_CATEGORIES = [
 def generate_report(findings_by_category: dict[str, list], audits_run: list[str],
                     audits_skipped: list[dict], mode: str,
                     accounting: dict | None = None,
-                    consistency: dict | None = None) -> dict:
+                    consistency: dict | None = None,
+                    deferred_surfaces: list[dict] | None = None) -> dict:
     """Assemble the full audit report."""
     total = sum(len(v) for v in findings_by_category.values())
     report = {
@@ -3460,6 +3534,9 @@ def generate_report(findings_by_category: dict[str, list], audits_run: list[str]
         report["summary"]["accounting"] = accounting
     if consistency is not None:
         report["consistency"] = consistency
+    if deferred_surfaces is not None:
+        report["summary"]["deferred_surfaces_count"] = len(deferred_surfaces)
+        report["deferred_surfaces"] = deferred_surfaces
     for key, _, _ in REPORT_CATEGORIES:
         report[key] = findings_by_category.get(key, [])
     return report
@@ -3917,7 +3994,17 @@ def main():
                             ) + "\n",
                             encoding="utf-8",
                         )
-                        print(f"Snapshot updated: {snapshot_path}", file=sys.stderr)
+                        deferred_path = snapshot_path.parent / DEFERRED_SURFACES_FILENAME
+                        deferred_list = sync_deferred_surfaces(
+                            deferred_path,
+                            disposition_path,
+                            snapshot_fingerprint(current_snapshot),
+                        )
+                        print(
+                            f"Snapshot updated: {snapshot_path} "
+                            f"({len(deferred_list)} deferred surface(s) tracked)",
+                            file=sys.stderr,
+                        )
         else:
             audits_skipped.append({
                 "audit": "diff" if args.diff else "update-snapshot",
@@ -3962,6 +4049,11 @@ def main():
         consistency_result["findings"] = findings.get(
             "consistency_findings", []
         )
+    deferred_surfaces = None
+    if args.diff or args.update_snapshot:
+        deferred_surfaces = load_deferred_surfaces(
+            Path(args.snapshot).parent / DEFERRED_SURFACES_FILENAME
+        )
     report = generate_report(
         findings,
         audits_run,
@@ -3969,6 +4061,7 @@ def main():
         mode,
         accounting=accounting,
         consistency=consistency_result,
+        deferred_surfaces=deferred_surfaces,
     )
 
     print_report(report)

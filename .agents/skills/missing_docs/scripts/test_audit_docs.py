@@ -1025,5 +1025,72 @@ class TestManagedMCPTools(unittest.TestCase):
         )
 
 
+
+class TestDeferredSurfaceTracking(unittest.TestCase):
+    def test_deferred_disposition_is_accepted_and_synced(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            snap = {"schema_version": 2, "flags": {}}
+            fp = audit_docs.snapshot_fingerprint(snap)
+            disp_path = tmp / audit_docs.SNAPSHOT_DISPOSITIONS_FILENAME
+            deferred_path = tmp / audit_docs.DEFERRED_SURFACES_FILENAME
+
+            changes = [
+                {"change": "flag_added", "surface": "StagingOnlyFlag"},
+                {"change": "flag_added", "surface": "InternalFlag"},
+            ]
+            disp_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": audit_docs.SNAPSHOT_DISPOSITION_SCHEMA_VERSION,
+                        "snapshot_fingerprint": fp,
+                        "dispositions": [
+                            {
+                                "change": "flag_added",
+                                "surface": "StagingOnlyFlag",
+                                "disposition": "deferred",
+                                "evidence": "Gate 0: staging-only in warp-server",
+                            },
+                            {
+                                "change": "flag_added",
+                                "surface": "InternalFlag",
+                                "disposition": "internal",
+                                "evidence": "Internal debug flag",
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            errors = audit_docs.snapshot_disposition_errors(changes, disp_path, fp)
+            self.assertEqual(errors, [])
+
+            tracked = audit_docs.sync_deferred_surfaces(deferred_path, disp_path, "new-fp")
+            self.assertEqual(len(tracked), 1)
+            self.assertEqual(tracked[0]["surface"], "StagingOnlyFlag")
+            self.assertEqual(audit_docs.load_deferred_surfaces(deferred_path), tracked)
+
+            # Re-dispositioning a deferred item to documented clears it
+            disp_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": audit_docs.SNAPSHOT_DISPOSITION_SCHEMA_VERSION,
+                        "snapshot_fingerprint": "new-fp",
+                        "dispositions": [
+                            {
+                                "change": "flag_added",
+                                "surface": "StagingOnlyFlag",
+                                "disposition": "documented",
+                                "evidence": "Documented in PR #999",
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            tracked_after = audit_docs.sync_deferred_surfaces(deferred_path, disp_path, "fp-2")
+            self.assertEqual(tracked_after, [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
