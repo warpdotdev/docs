@@ -1,0 +1,30 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DocsHubPrototype from '../../../components/DocsHubPrototype.astro';
+import { hubPrototypesEnabled, hubVariants } from '../../../lib/docs-hub-prototype.mjs';
+
+export function getStaticPaths() {
+	if (!hubPrototypesEnabled(import.meta.env.DEV, process.env.DOCS_HUB_PROTOTYPES, process.env.VERCEL_ENV)) return [];
+	return hubVariants.map((variant) => ({ params: { variant: variant.id } }));
+}
+
+const { variant } = Astro.params;
+---
+
+<StarlightPage
+	hasSidebar={false}
+	frontmatter={{
+		title: 'Warp documentation',
+		description: 'Choose documentation for Warp Factories, Warp Terminal, or the Warp Agent. Review-only landing-page prototype.',
+		template: 'splash',
+		tableOfContents: false,
+		pagefind: false,
+		prev: false,
+		next: false,
+		editUrl: false,
+		lastUpdated: false,
+		head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],
+	}}
+>
+	<DocsHubPrototype variant={variant!} />
+</StarlightPage>
