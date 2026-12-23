@@ -1,6 +1,48 @@
 {
-  "claims": [],
-  "page_sha256": "ab6d855c10bc13d5b352595d59670306ed0e51b58c99f46fe8f4b5f07ee3b642",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:d6dfefd8e2b6f4616355baae4cf87462caf7225e313c813d2fb186a65d251f56",
+      "claim_id": "sha256:a658004617c3deebf563808e7e199f9d9d4b91969d6c5487b0f3722b230c4049",
+      "entity": "warp-hosted-agent-network-egress",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-value",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp-hosted agents have network egress enabled by default. If you need to allowlist traffic from Warp agents, such as in a firewall policy, get Warp's IP address ranges from the \"Warp-hosted agent networking\" settings for your team. Find it on your team's **Platform** page in the [Admin Panel](https://app.warp.dev/admin/) or on <a href={`${VARS.FACTORY_WEB_APP_URL}/settings`}>User settings in the {VARS.FACTORY_WEB_APP}</a>.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/warp-hosting.mdx",
+        "content_sha256": "ee6e745341fd49804633b41e2bd7f7d06b963500eb65385f3e1df2ce8f959303",
+        "heading": "Networking",
+        "heading_anchor": "networking",
+        "line_end": 37,
+        "line_start": 37,
+        "path": "src/content/docs/factories/warp-hosting.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/warp-hosting/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "ee6e745341fd49804633b41e2bd7f7d06b963500eb65385f3e1df2ce8f959303",
   "path": "src/content/docs/factories/warp-hosting.mdx",
   "schema_version": 1
 }

@@ -1,6 +1,89 @@
 {
-  "claims": [],
-  "page_sha256": "1fb4f5564f784866dc1cdb0a9e0766b8038f618a506418c2632faea8965044b7",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:6539d19c03886de741f060c5e3d9ed5afca3662fa4c710084bb2ade4406e9c60",
+      "claim_id": "sha256:94c52cf0f298926030279f6646c5fa54befeba0a7c7cda136c6bcbb4a6ebb1d9",
+      "entity": "ghostty-migration",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "one-click-importer",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp doesn't have a one-click Ghostty importer. Because Ghostty stores its configuration in a plain-text key-value file at `~/.config/ghostty/config`, the Warp Agent can read that file and translate matching values into Warp's `settings.toml`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-ghostty.mdx",
+        "content_sha256": "17acf4b2ee52bb82d7e419d23bc00a5c63e38bcaf2f77c1c013df9e0ba541656",
+        "heading": "What Warp can help transfer",
+        "heading_anchor": "what-warp-can-help-transfer",
+        "line_end": 13,
+        "line_start": 13,
+        "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-ghostty.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/migrate-to-warp/migrate-to-warp-from-ghostty/",
+        "visibility": "public"
+      },
+      "source_class": "migration",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d586f7f6d048d21994089e9fe85f9bb30e7debe209b68a9c25f7a8af79839cb1",
+      "claim_id": "sha256:e40b0a11346c97f75b2268aa0d270146599ac675bca6b52dfafb1c1c364ce3c8",
+      "entity": "warp-startup-shell",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "auto-detects-login-shell",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp detects your login shell automatically. To override it, open **Settings** > **Features** > **Session** in the Warp app and choose a shell from **Startup shell for new sessions**.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-ghostty.mdx",
+        "content_sha256": "17acf4b2ee52bb82d7e419d23bc00a5c63e38bcaf2f77c1c013df9e0ba541656",
+        "heading": "Shell and prompt",
+        "heading_anchor": "shell-and-prompt",
+        "line_end": 47,
+        "line_start": 47,
+        "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-ghostty.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/migrate-to-warp/migrate-to-warp-from-ghostty/",
+        "visibility": "public"
+      },
+      "source_class": "migration",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "17acf4b2ee52bb82d7e419d23bc00a5c63e38bcaf2f77c1c013df9e0ba541656",
   "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-ghostty.mdx",
   "schema_version": 1
 }

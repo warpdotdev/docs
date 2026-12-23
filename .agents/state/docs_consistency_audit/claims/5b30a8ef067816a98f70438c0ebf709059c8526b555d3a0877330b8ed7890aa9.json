@@ -1,12 +1,12 @@
 {
   "claims": [
     {
-      "claim_content_fingerprint": "sha256:440bd862b967a76e0f0b4c9d87332af8f5c0e92a7f853c456fb04164a402b567",
-      "claim_id": "sha256:b6619db2695e0289224ac490390225e2f11d6ec760c44d3c4a9270491f8f04aa",
-      "entity": "agent-run-api",
+      "claim_content_fingerprint": "sha256:a0009ac2a69e9bde9b1915d630d8d4ef8cb5459d6061378882e26cf3bb091d58",
+      "claim_id": "sha256:726321a3b0f37c62d5354ed5b360d89d73c37c54aa5d4ab0e86eead52ee0e9cd",
+      "entity": "failed-run",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "requires-desktop-app",
+      "polarity": "positive",
+      "predicate": "status-detail-field",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -21,146 +21,14 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "The {VARS.WARP_PLATFORM_API} lets you run and manage cloud agents from CI/CD pipelines, backend services, scripts, or custom tooling without the Warp desktop app. Create your first run and check its status in about five minutes.",
+      "quote": "* `FAILED` - The run encountered an error. Check the `status_message` field in the response for details, then use the [API error reference](/factories/api-and-sdk/troubleshooting/errors/) to interpret the error code.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/api-and-sdk/quickstart.mdx",
-        "content_sha256": "3beffc564e9eb011fdb4ee34700b2c687e3c270752b94fe1a701602a6e179d96",
-        "heading": "",
-        "heading_anchor": "",
-        "line_end": 13,
-        "line_start": 13,
-        "path": "src/content/docs/factories/api-and-sdk/quickstart.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/api-and-sdk/quickstart/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "api",
-      "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:8085056d3a1e98e85d3ed2538c9d1bbee876f8d1a54859922660b2284533fb33",
-      "claim_id": "sha256:9f8cd77dbc875637a36dc9c705a07420aab51b466f8109252af40273fbf35462",
-      "entity": "run-attribution",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "key-types",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Use a personal key to attribute runs to you, or an agent key to attribute them to a [cloud agent](/platform/agents/).",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/quickstart.mdx",
-        "content_sha256": "3beffc564e9eb011fdb4ee34700b2c687e3c270752b94fe1a701602a6e179d96",
-        "heading": "1. Set your API key",
-        "heading_anchor": "1-set-your-api-key",
-        "line_end": 27,
-        "line_start": 27,
-        "path": "src/content/docs/factories/api-and-sdk/quickstart.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/api-and-sdk/quickstart/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "api",
-      "value": {
-        "normalized": [
-          "personal",
-          "agent"
-        ],
-        "raw": [
-          "personal",
-          "agent"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:99ed261619c475d333ef92266b92020eb770c41fd09bdb0679d01fe6ed980ec7",
-      "claim_id": "sha256:0d7e89c345360b6768269002c1c43f9d5dfaf23c36dc550e8c66a0dcc6ce530b",
-      "entity": "create-agent-run",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "asynchronous",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "The API returns a `run_id` immediately. The agent starts asynchronously \u2014 you can check its status at any time using the run ID.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/quickstart.mdx",
-        "content_sha256": "3beffc564e9eb011fdb4ee34700b2c687e3c270752b94fe1a701602a6e179d96",
-        "heading": "2. Create your first run",
-        "heading_anchor": "2-create-your-first-run",
-        "line_end": 59,
-        "line_start": 59,
-        "path": "src/content/docs/factories/api-and-sdk/quickstart.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/api-and-sdk/quickstart/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "api",
-      "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:2ac2140db9b78ee51343bd3b46fe4aaf98e7a12e49b926c1c9669c732afc1373",
-      "claim_id": "sha256:0b24ace3d48a0cbdcf15a88f5551fa945ad1668890c9f3811d33fc97a785bb5d",
-      "entity": "agent-run",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "common-states",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* `QUEUED` - The run is waiting to start.\n* `INPROGRESS` - The agent is actively running.\n* `SUCCEEDED` - The run completed successfully.\n* `FAILED` - The run encountered an error. Check the `status_message` field in the response for details, then use the [API error reference](/factories/api-and-sdk/troubleshooting/errors/) to interpret the error code.\n\nThese are the most common states. See the [Agent & run endpoints](/factories/api-and-sdk/) and [{VARS.WARP_PLATFORM_API} reference](/api/) for all possible values.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/quickstart.mdx",
-        "content_sha256": "3beffc564e9eb011fdb4ee34700b2c687e3c270752b94fe1a701602a6e179d96",
+        "content_sha256": "b15fbd040bcc94155e13c97a5765d7f077b43167a2d0643195f818697041cc74",
         "heading": "3. Check run status",
         "heading_anchor": "3-check-run-status",
-        "line_end": 77,
-        "line_start": 72,
+        "line_end": 71,
+        "line_start": 71,
         "path": "src/content/docs/factories/api-and-sdk/quickstart.mdx",
         "repository": "warpdotdev/docs",
         "route": "/factories/api-and-sdk/quickstart/",
@@ -169,65 +37,12 @@
       "source_class": "docs-prose",
       "topic": "api",
       "value": {
-        "normalized": [
-          "QUEUED",
-          "INPROGRESS",
-          "SUCCEEDED",
-          "FAILED"
-        ],
-        "raw": [
-          "QUEUED",
-          "INPROGRESS",
-          "SUCCEEDED",
-          "FAILED"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:d9e395e57f86b5a8407ae07cac295ffb1fd83c34fd1196c9ca751d5e3862a6ee",
-      "claim_id": "sha256:6af3157d26fb460edf80319161b68e51b730c70efe182b91ac6d58704ac4a102",
-      "entity": "succeeded-agent-run",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "includes-session-link",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Once the run reaches `SUCCEEDED`, the response includes a `session_link` \u2014 a direct URL to the full run transcript, including commands executed, files changed, and agent output.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/quickstart.mdx",
-        "content_sha256": "3beffc564e9eb011fdb4ee34700b2c687e3c270752b94fe1a701602a6e179d96",
-        "heading": "4. View the results",
-        "heading_anchor": "4-view-the-results",
-        "line_end": 88,
-        "line_start": 88,
-        "path": "src/content/docs/factories/api-and-sdk/quickstart.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/api-and-sdk/quickstart/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "api",
-      "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
+        "normalized": "status_message",
+        "type": "parameter"
       }
     }
   ],
-  "page_sha256": "3beffc564e9eb011fdb4ee34700b2c687e3c270752b94fe1a701602a6e179d96",
+  "page_sha256": "b15fbd040bcc94155e13c97a5765d7f077b43167a2d0643195f818697041cc74",
   "path": "src/content/docs/factories/api-and-sdk/quickstart.mdx",
   "schema_version": 1
 }

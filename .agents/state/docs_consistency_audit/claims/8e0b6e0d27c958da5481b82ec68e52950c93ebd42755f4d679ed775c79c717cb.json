@@ -1,12 +1,12 @@
 {
   "claims": [
     {
-      "claim_content_fingerprint": "sha256:d85d8aa2bab9627ddfe69b7066bb01024bbfa61065116d971e1284b05f73cb93",
-      "claim_id": "sha256:a49b4fb10ff31be38327a80653904247dbf29d8f2c89b9876e1edca936e5f979",
-      "entity": "automation-filter-keys",
+      "claim_content_fingerprint": "sha256:691a04f520298c2f16f41dc837cdcde11a285524ac56f8552476143c7dfe8351",
+      "claim_id": "sha256:3b0e2ed41c41e0b5b1c16762ca47ca9e42be1a7ccf7f731b0c58ba6ed0b1d66c",
+      "entity": "automation-filters",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "combination",
+      "polarity": "positive",
+      "predicate": "all-conditions-must-match",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -24,7 +24,7 @@
       "quote": "* **Every filter must match** - A trigger that sets both a team and a label matches only events carrying both.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/automations.mdx",
-        "content_sha256": "8bf32c03008c80e42ae482f5d7c03a13e59e8ae27c481f022df02e4b1554ce4e",
+        "content_sha256": "6f5a2c41f557b0fb77260c7265ebc543fb5537210645cc2c9eba1e79b48cb016",
         "heading": "How matching works",
         "heading_anchor": "how-matching-works",
         "line_end": 18,
@@ -37,22 +37,17 @@
       "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
-        "normalized": [
-          "and"
-        ],
-        "raw": [
-          "and"
-        ],
-        "type": "enum"
+        "normalized": true,
+        "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:ce85707060fad3353a4ba42eb85237e8f1c581601532623c1783c7e1cedc4062",
-      "claim_id": "sha256:a952ea27542ec89b047f96eb679cd9fb537ff1c56c3c064d6ab6d559d7f36b2c",
-      "entity": "github-skip-bots",
+      "claim_content_fingerprint": "sha256:9cb194190a7fc97e645db2fa667d7fea46945ae01e7594c1440c1d96a3d85a34",
+      "claim_id": "sha256:d0a70609432b9d3413130d973fcc1f019b3ee7b5fb485fa6038f9d585261935b",
+      "entity": "github-trigger",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "default",
+      "polarity": "positive",
+      "predicate": "skip-bots-default",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -70,7 +65,7 @@
       "quote": "* **Empty optional list filters don't restrict matching** - Provider defaults still apply: [GitHub triggers skip bot events by default](/factories/integrations/github/#events-from-bots-dont-start-work), with `skip_bots` set to `all` when omitted.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/automations.mdx",
-        "content_sha256": "8bf32c03008c80e42ae482f5d7c03a13e59e8ae27c481f022df02e4b1554ce4e",
+        "content_sha256": "6f5a2c41f557b0fb77260c7265ebc543fb5537210645cc2c9eba1e79b48cb016",
         "heading": "How matching works",
         "heading_anchor": "how-matching-works",
         "line_end": 20,
@@ -83,395 +78,12 @@
       "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
-        "normalized": [
-          "all"
-        ],
-        "raw": [
-          "all"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:5c90d237d89e442733e69c1c7fdbffac720ab47a1c884b5c92edfbd21358b925",
-      "claim_id": "sha256:a66e504b958f9c7424d1d51fe111556c07ffc5d852dcd6303835a69f59eafeb1",
-      "entity": "overlapping-automations",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "each-starts-own-run",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "One event can match more than one automation, and each match starts its own run. If a single action starts duplicate runs, narrow or remove one of the overlapping triggers.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/automations.mdx",
-        "content_sha256": "8bf32c03008c80e42ae482f5d7c03a13e59e8ae27c481f022df02e4b1554ce4e",
-        "heading": "How matching works",
-        "heading_anchor": "how-matching-works",
-        "line_end": 22,
-        "line_start": 22,
-        "path": "src/content/docs/factories/automations.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/automations/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:52d15e38930d04cf22cfff6f76db6f8b8db50b94497bc5b72c2b15693ea3279a",
-      "claim_id": "sha256:3e42ba46a7edf245f88bf71a2a15b6e4599ab78a5bbefc0e855315a24c0aa2c2",
-      "entity": "automation-filters",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "control-worker-access",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Filters decide when work starts, not what an integration or running worker can access. To change an integration's access, change its permissions with the provider, not its filters.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/automations.mdx",
-        "content_sha256": "8bf32c03008c80e42ae482f5d7c03a13e59e8ae27c481f022df02e4b1554ce4e",
-        "heading": "Filters don't control access",
-        "heading_anchor": "filters-dont-control-access",
-        "line_end": 26,
-        "line_start": 26,
-        "path": "src/content/docs/factories/automations.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/automations/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "permissions",
-      "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:1b172c8b97860035e817614d85658b39bd72f3fe9ecfe9d0d553484f96688ec5",
-      "claim_id": "sha256:d68200830ff5dfc83a806f8aba5d16ba45ba28cc211125ae47ddf91c4c4d6e31",
-      "entity": "external-definition-automations-ui",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "editable",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "You can edit custom automations and the defaults Warp creates when you connect a provider. If your definition lives in an external repository, the Automations page is read-only; edit the [definition files](#filters-in-definitions-as-code) instead.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/automations.mdx",
-        "content_sha256": "8bf32c03008c80e42ae482f5d7c03a13e59e8ae27c481f022df02e4b1554ce4e",
-        "heading": "Edit filters on an automation",
-        "heading_anchor": "edit-filters-on-an-automation",
-        "line_end": 49,
-        "line_start": 49,
-        "path": "src/content/docs/factories/automations.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/automations/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:a7f598e4e0e59e5f391cb0c33d9ea932a89816284bb8366da8cbfe9ff0ab7a71",
-      "claim_id": "sha256:eea562b09aad9b4cd67e56d07c0b7b47c4f632997c7a345c62a9f1cf3fa1c1c4",
-      "entity": "stage-targeted-automation",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "can-combine-worker-or-execution-overrides",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "The foreman receives the event and enters the named stage; that stage's worker supplies its execution settings. Do not combine `stage` with `worker`, `agent`, or [execution overrides](/factories/factory-as-code/#execution-overrides). Put the review procedure in the stage, not a competing workflow in the automation body.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/automations.mdx",
-        "content_sha256": "8bf32c03008c80e42ae482f5d7c03a13e59e8ae27c481f022df02e4b1554ce4e",
-        "heading": "Target a blueprint stage",
-        "heading_anchor": "target-a-blueprint-stage",
-        "line_end": 92,
-        "line_start": 92,
-        "path": "src/content/docs/factories/automations.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/automations/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:b2c487785156843ceda5d1a83b61d7057f7eb19890a6c1326d8e29de8d670041",
-      "claim_id": "sha256:bce950aa469b241975e81b7a25f812e61bef7c5f6b3001ac8b3d14440ef9329b",
-      "entity": "webhook-payload-string-filter",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "case-sensitive",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Values match by type** - Strings match exactly and case-sensitively, numbers match numerically (`1` equals `1.0`), and booleans and `null` are matchable values.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/automations.mdx",
-        "content_sha256": "8bf32c03008c80e42ae482f5d7c03a13e59e8ae27c481f022df02e4b1554ce4e",
-        "heading": "Payload filter reference",
-        "heading_anchor": "payload-filter-reference",
-        "line_end": 121,
-        "line_start": 121,
-        "path": "src/content/docs/factories/automations.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/automations/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:02a203fb39acf26f5ba49bd39d650a7fd52fa1944eaf1c5a1fa070d39726b5c0",
-      "claim_id": "sha256:43ae5513efc528991ed31eb6c5cb5296cb5ce53eb33b4e6a4f21a1a84c29c5f2",
-      "entity": "webhook-payload-filter",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "maximum-depth",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Limits** - A pattern nests up to 10 levels deep, holds up to 64 leaf fields, and lists up to 32 values per set.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/automations.mdx",
-        "content_sha256": "8bf32c03008c80e42ae482f5d7c03a13e59e8ae27c481f022df02e4b1554ce4e",
-        "heading": "Payload filter reference",
-        "heading_anchor": "payload-filter-reference",
-        "line_end": 126,
-        "line_start": 126,
-        "path": "src/content/docs/factories/automations.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/automations/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": 10,
-        "raw": 10,
-        "type": "integer"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:517911b1677e9c12c5027f5c4d8763110e2d3533e9c942aa034aa30ac5eeca23",
-      "claim_id": "sha256:41c63f81c36512d602aa24e8477c1bb94eb7a8dc9f8a9650bcd7783e35c83a41",
-      "entity": "webhook-payload-filter",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "maximum-leaf-fields",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Limits** - A pattern nests up to 10 levels deep, holds up to 64 leaf fields, and lists up to 32 values per set.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/automations.mdx",
-        "content_sha256": "8bf32c03008c80e42ae482f5d7c03a13e59e8ae27c481f022df02e4b1554ce4e",
-        "heading": "Payload filter reference",
-        "heading_anchor": "payload-filter-reference",
-        "line_end": 126,
-        "line_start": 126,
-        "path": "src/content/docs/factories/automations.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/automations/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": 64,
-        "raw": 64,
-        "type": "integer"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:413d4831e65337d7b798e1596cc11b814bf1538dce026c511da597207268ebf4",
-      "claim_id": "sha256:faa55cb615525ffbb8b6b78cf9ad1974d9490f5b197d61456b928b28f02f5166",
-      "entity": "webhook-payload-filter",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "maximum-set-values",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Limits** - A pattern nests up to 10 levels deep, holds up to 64 leaf fields, and lists up to 32 values per set.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/automations.mdx",
-        "content_sha256": "8bf32c03008c80e42ae482f5d7c03a13e59e8ae27c481f022df02e4b1554ce4e",
-        "heading": "Payload filter reference",
-        "heading_anchor": "payload-filter-reference",
-        "line_end": 126,
-        "line_start": 126,
-        "path": "src/content/docs/factories/automations.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/automations/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": 32,
-        "raw": 32,
-        "type": "integer"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:d3230855b4c81e569a323fe985bb92a2855cdf339c142cf5627772069bd4285e",
-      "claim_id": "sha256:d847ff237c605a44655a3f98c3ac90759b85354ab259f18448f4e81c4db191ed",
-      "entity": "unevaluable-webhook-filter",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "matches",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Fail closed** - A filter that can't be evaluated never matches.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/automations.mdx",
-        "content_sha256": "8bf32c03008c80e42ae482f5d7c03a13e59e8ae27c481f022df02e4b1554ce4e",
-        "heading": "Payload filter reference",
-        "heading_anchor": "payload-filter-reference",
-        "line_end": 128,
-        "line_start": 128,
-        "path": "src/content/docs/factories/automations.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/automations/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "security",
-      "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
+        "normalized": "all",
+        "type": "free-text"
       }
     }
   ],
-  "page_sha256": "8bf32c03008c80e42ae482f5d7c03a13e59e8ae27c481f022df02e4b1554ce4e",
+  "page_sha256": "6f5a2c41f557b0fb77260c7265ebc543fb5537210645cc2c9eba1e79b48cb016",
   "path": "src/content/docs/factories/automations.mdx",
   "schema_version": 1
 }

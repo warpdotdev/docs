@@ -1,6 +1,48 @@
 {
-  "claims": [],
-  "page_sha256": "d7514713e5d4857eafed05d773d75cf0ef09ad778f041b09ddeb53566a851551",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:ac8bae2849098b8e836b2eea03d8ba9ecda716e85e798203dec023196e34e586",
+      "claim_id": "sha256:e68f863b18ce592350710a47b47b8952798eec2ba4cb1121857da9117634c821",
+      "entity": "warp-core-blueprint",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "includes-adversarial-self-review",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Use Warp\u2019s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides triage, planning, implementation, security checks, and adversarial self-review. Follow the Factory Components instructions to customize its existing stages with parameters and worker overlays.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/use-cases/end-to-end-sdlc-automation.mdx",
+        "content_sha256": "48a647a4aead1712bbfcc21f776a6ceda3e7d344167163139ac39e4816f154d1",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 13,
+        "line_start": 13,
+        "path": "src/content/docs/factories/use-cases/end-to-end-sdlc-automation.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/use-cases/end-to-end-sdlc-automation/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "48a647a4aead1712bbfcc21f776a6ceda3e7d344167163139ac39e4816f154d1",
   "path": "src/content/docs/factories/use-cases/end-to-end-sdlc-automation.mdx",
   "schema_version": 1
 }

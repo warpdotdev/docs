@@ -1,6 +1,89 @@
 {
-  "claims": [],
-  "page_sha256": "4353d5c3d657c586cb4c5085ff2f5108199d501b817c3d28601af1fc3293a5ac",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:472fe34a351a028dbf32474d5fed07fb957aedbc61f4bb06f391b6b8677cc7ae",
+      "claim_id": "sha256:f400fd88c11f7e65a737def2210ccd445fecfb76ddac11e09dbdadcf15b9023e",
+      "entity": "vercel-webhook-without-secret",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "initially-enabled",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Vercel shows a webhook's signing secret only after you save its URL, and Warp has a URL only once the webhook exists. To break the loop, create the webhook without a secret: Warp creates it disabled, gives you the URL, and takes the secret in a second step. Stripe and PagerDuty issue their secrets the same way, so the same steps work for them with **Stripe** or **PagerDuty** as the provider scheme.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/webhooks/vercel.mdx",
+        "content_sha256": "600c2b68d1b274e9d641430d3a357a2bec024797d8e8f0465899d99496ffd2b9",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 11,
+        "line_start": 11,
+        "path": "src/content/docs/factories/webhooks/vercel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/webhooks/vercel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cc8bb0bc5aad1330e8f721a7d9acf6514f107b0418835b1e3c3ca32e72f86f84",
+      "claim_id": "sha256:88877e044767011040373d0aa6a7b8126447990aaf6da2e0c88745abbf2dadc0",
+      "entity": "vercel-webhook-signature",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "header-name",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The webhook is enabled and verifies the `x-vercel-signature` header on every delivery. Trigger a deployment and confirm it appears under **Recent deliveries** as **Accepted**, then [add a Webhook trigger to an automation](/factories/webhooks/#add-a-webhook-trigger-to-an-automation) so deliveries start runs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/webhooks/vercel.mdx",
+        "content_sha256": "600c2b68d1b274e9d641430d3a357a2bec024797d8e8f0465899d99496ffd2b9",
+        "heading": "Creating the webhook in the factory dashboard",
+        "heading_anchor": "creating-the-webhook-in-the-factory-dashboard",
+        "line_end": 31,
+        "line_start": 31,
+        "path": "src/content/docs/factories/webhooks/vercel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/webhooks/vercel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": "x-vercel-signature",
+        "type": "parameter"
+      }
+    }
+  ],
+  "page_sha256": "600c2b68d1b274e9d641430d3a357a2bec024797d8e8f0465899d99496ffd2b9",
   "path": "src/content/docs/factories/webhooks/vercel.mdx",
   "schema_version": 1
 }

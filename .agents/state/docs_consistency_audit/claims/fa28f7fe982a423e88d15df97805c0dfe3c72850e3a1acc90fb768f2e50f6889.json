@@ -1,138 +1,12 @@
 {
   "claims": [
     {
-      "claim_content_fingerprint": "sha256:64928f03d6e8a3ac26adc24429dd905eec553987aa2b5ed0006f8f3d563c4778",
-      "claim_id": "sha256:4257f6dbf2c240cac7d22d3b6c365065d3e5472bf6b54d2762e25e34c8f30c93",
-      "entity": "blueprint-stage-inputs-outputs",
+      "claim_content_fingerprint": "sha256:85fc08242a3f03918f60cf8e26f443482cb7feff7ebe0abf0a282dbadddb86b3",
+      "claim_id": "sha256:3de8f94ef6483a14ac54ec4cba1912562919277abe4db1702a37a0aa1bc4255b",
+      "entity": "blueprint-stage-name",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "typed-schemas",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Inputs and outputs are instructions, not typed schemas. \u201cThe checks passed\u201d is less useful than the command, exit code, and tested commit. Put recurring check procedures in a [skill](/factories/factory-skills/), and name that skill in the stage prompt.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/blueprints/stages.mdx",
-        "content_sha256": "14e30f3a3626b5e374978947741e9d428566e82c171c4c61983bcb39f4355e76",
-        "heading": "Choose the worker and instructions",
-        "heading_anchor": "choose-the-worker-and-instructions",
-        "line_end": 46,
-        "line_start": 46,
-        "path": "src/content/docs/factories/blueprints/stages.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/blueprints/stages/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:23d071fd521f30cb2e821a8b474a29a480fcda19a31f2f21c1d83640bd63d99a",
-      "claim_id": "sha256:aa5df9daf4f20ceb19bcc2e8b206f015c695814f61cabe3c9b035b937cdfdd58",
-      "entity": "blueprint-worker",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "reuses-conversation-for-revisions",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "When a stage uses the worker already driving its workflow, it runs in that conversation. A different worker receives a delegated stage. For later revisions, the coordinator continues that worker's existing conversation for the work item.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/blueprints/stages.mdx",
-        "content_sha256": "14e30f3a3626b5e374978947741e9d428566e82c171c4c61983bcb39f4355e76",
-        "heading": "Reuse a worker across stages",
-        "heading_anchor": "reuse-a-worker-across-stages",
-        "line_end": 68,
-        "line_start": 68,
-        "path": "src/content/docs/factories/blueprints/stages.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/blueprints/stages/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:35b71d7529633be8dc4978df9b5e3a0dd46229225976224f60765f48401c695a",
-      "claim_id": "sha256:d8cb3a952c99db2264b5190a29b9060e1539827dd4b4b9516642d631fdcb54b6",
-      "entity": "blueprint-group-end",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "finishes-whole-work-item",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "A stage can contain its own `start` and `stages` instead of a leaf `prompt`. Its worker drives that group, runs stages assigned to itself, and delegates other stages. Reaching the group's `end` returns its declared outputs to the enclosing workflow; it does not finish the whole work item.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/blueprints/stages.mdx",
-        "content_sha256": "14e30f3a3626b5e374978947741e9d428566e82c171c4c61983bcb39f4355e76",
-        "heading": "Group related stages",
-        "heading_anchor": "group-related-stages",
-        "line_end": 74,
-        "line_start": 74,
-        "path": "src/content/docs/factories/blueprints/stages.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/blueprints/stages/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:e1b27bbde893a68cdaaa2ddcba0338ef60bf3185de22297e5ac7a061817853b6",
-      "claim_id": "sha256:8771631da3d72f050451d0cda724b81bbb28d5d8aaa7b4249d7118c3956b3db2",
-      "entity": "blueprint-stage-names",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "globally-unique",
+      "polarity": "positive",
+      "predicate": "must-be-unique-within-blueprint",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -150,7 +24,7 @@
       "quote": "Use a group when one worker needs to coordinate a subworkflow, such as implementation and review, before returning a single result. Stage names must be unique across the blueprint. See [blueprint syntax](/factories/factory-as-code/#blueprint) for the fields and constraints.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/blueprints/stages.mdx",
-        "content_sha256": "14e30f3a3626b5e374978947741e9d428566e82c171c4c61983bcb39f4355e76",
+        "content_sha256": "e0049cb0220d002b31bb0b4f79440f73bab98c6a2a8f71f458a1ccfd670bc78f",
         "heading": "Group related stages",
         "heading_anchor": "group-related-stages",
         "line_end": 76,
@@ -164,12 +38,11 @@
       "topic": "product-behavior",
       "value": {
         "normalized": true,
-        "raw": true,
         "type": "boolean"
       }
     }
   ],
-  "page_sha256": "14e30f3a3626b5e374978947741e9d428566e82c171c4c61983bcb39f4355e76",
+  "page_sha256": "e0049cb0220d002b31bb0b4f79440f73bab98c6a2a8f71f458a1ccfd670bc78f",
   "path": "src/content/docs/factories/blueprints/stages.mdx",
   "schema_version": 1
 }

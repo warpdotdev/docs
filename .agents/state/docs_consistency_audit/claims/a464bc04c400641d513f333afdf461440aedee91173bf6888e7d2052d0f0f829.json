@@ -1,6 +1,134 @@
 {
-  "claims": [],
-  "page_sha256": "f6e528e3f18763e2abcd2fd6865cac62027bffcded89d8e8e51d36f95d80c44f",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:653213860e217c0f029f1fe36a373a486b4639c45c63107f76505da879549758",
+      "claim_id": "sha256:e09d4e1bf67161d115cd2b315077ca2887a27a110d0958ccaba76e4b44133eaf",
+      "entity": "direct-backend-workspace-root",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-value",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* A worker host with write access to `workspace_root`, which defaults to `/var/lib/oz/workspaces`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/managed-direct.mdx",
+        "content_sha256": "c0d0179db1b939bc347bffc312f192e2122f0b1dd6d0e2d2d137d15d173aa80d",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 37,
+        "line_start": 37,
+        "path": "src/content/docs/factories/self-hosting/managed-direct.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/managed-direct/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "/var/lib/oz/workspaces",
+        "type": "path"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:eec77e1ce62f82f438f5e9ecb1e88dbd077d1ebfb41db92193f6ba8a3f52f527",
+      "claim_id": "sha256:e2b5e503fb9f211a203ef54ba3fb7a553d1b5d8a91e4b9182c06c34ab5e660ee",
+      "entity": "direct-backend-target-dir",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "per-task-isolation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Setting `target_dir` makes every task run in one shared directory and disables per-task workspace isolation. Use it only when the worker processes one task at a time.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/managed-direct.mdx",
+        "content_sha256": "c0d0179db1b939bc347bffc312f192e2122f0b1dd6d0e2d2d137d15d173aa80d",
+        "heading": "Workspace model",
+        "heading_anchor": "workspace-model",
+        "line_end": 83,
+        "line_start": 83,
+        "path": "src/content/docs/factories/self-hosting/managed-direct.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/managed-direct/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c9527dc64e1a62ac3de93b4ea9f8843c0edef386c501171cc0a9d79672578b5b",
+      "claim_id": "sha256:c5cc1e6367b0f255f74003973fff44600750af9192edd1afaba0ae6ab782538b",
+      "entity": "direct-backend-task",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "inherited-environment-variables",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The Direct backend starts tasks with a **minimal environment** (only `HOME`, `TMPDIR`, and `PATH` from the host) to avoid leaking sensitive worker credentials like `WARP_API_KEY` into tasks. Add variables explicitly via `environment` in the config file or `-e` flags on the worker CLI.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/managed-direct.mdx",
+        "content_sha256": "c0d0179db1b939bc347bffc312f192e2122f0b1dd6d0e2d2d137d15d173aa80d",
+        "heading": "Environment variables for Direct tasks",
+        "heading_anchor": "environment-variables-for-direct-tasks",
+        "line_end": 105,
+        "line_start": 105,
+        "path": "src/content/docs/factories/self-hosting/managed-direct.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/managed-direct/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": [
+          "HOME",
+          "TMPDIR",
+          "PATH"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "c0d0179db1b939bc347bffc312f192e2122f0b1dd6d0e2d2d137d15d173aa80d",
   "path": "src/content/docs/factories/self-hosting/managed-direct.mdx",
   "schema_version": 1
 }

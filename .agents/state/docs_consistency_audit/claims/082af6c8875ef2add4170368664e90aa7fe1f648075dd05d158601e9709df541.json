@@ -1,6 +1,48 @@
 {
-  "claims": [],
-  "page_sha256": "270273d616e71f516612256a785f564469d6e2248b3d263473e6ec4b18b5b072",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:edec463305b8214136b6ad6f181f8985c2afcf926384b517e428fd17957c559c",
+      "claim_id": "sha256:1e2565f3da92f185e3b206132dc8654a1fff597ba5eed68a9e6307faed223003",
+      "entity": "new-factory",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-blueprint",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When you [create a factory from scratch](/factories/quickstart/), it starts with Warp\u2019s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides triage, planning, implementation, security checks, and adversarial self-review.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/use-cases/index.mdx",
+        "content_sha256": "fb8b3105bbaa676b331efff43b0910065044d64088a77fd0a3efb123a3526f6f",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 13,
+        "line_start": 13,
+        "path": "src/content/docs/factories/use-cases/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/use-cases/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-overview",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "warp/core@^1",
+        "type": "free-text"
+      }
+    }
+  ],
+  "page_sha256": "fb8b3105bbaa676b331efff43b0910065044d64088a77fd0a3efb123a3526f6f",
   "path": "src/content/docs/factories/use-cases/index.mdx",
   "schema_version": 1
 }

@@ -1,6 +1,48 @@
 {
-  "claims": [],
-  "page_sha256": "5b8d8d75c310419ac50e54a17cc2798b608d259ef743986ab604fae6369bad9c",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:bc72bb493e3967ee4c18427fb508078681c3a51ab6659ae3688368b296bb9d52",
+      "claim_id": "sha256:b109059da05e897727c9c42d4a48143dfa675377d6a4784d11d66e563404563d",
+      "entity": "triage-recipe",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "implements-without-follow-up",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "In this [recipe](/factories/use-cases/), the foreman delegates triage and relays questions to you. After returning the findings, the workflow stops without implementation. You can request implementation later in the same foreman conversation.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/use-cases/issue-triage.mdx",
+        "content_sha256": "0d7a3210fae575882c5d25a0b17c1730a8e8bb7b4a2de69d850be794e755eb28",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 12,
+        "line_start": 12,
+        "path": "src/content/docs/factories/use-cases/issue-triage.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/use-cases/issue-triage/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "0d7a3210fae575882c5d25a0b17c1730a8e8bb7b4a2de69d850be794e755eb28",
   "path": "src/content/docs/factories/use-cases/issue-triage.mdx",
   "schema_version": 1
 }

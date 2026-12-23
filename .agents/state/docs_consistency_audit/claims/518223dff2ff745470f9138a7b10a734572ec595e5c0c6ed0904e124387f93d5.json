@@ -1,6 +1,52 @@
 {
-  "claims": [],
-  "page_sha256": "b244987bccd78b23963fb38f2ce1b06cc18f848ae4318d0efb23644b8a6792c4",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:df9ece1610d8a861bd3646c428dd8f982960f73857159542a0b799b5105789e7",
+      "claim_id": "sha256:6573bc5ea6290d8559a93bafbf319916f5aac9cfcb52a6007e867f5eacb27445",
+      "entity": "factory-creation",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "eligible-roles",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "**Cause:** Creating a factory requires a team or workspace admin role, or the team-level Warp Factories Editor role. Configuring an existing factory requires its Editor or Admin role.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/troubleshooting.mdx",
+        "content_sha256": "dd3eca231a6ce324be005fcaaa3819583021dc84447f46b4f402d922e8ae7121",
+        "heading": "You can't create or configure a factory",
+        "heading_anchor": "you-cant-create-or-configure-a-factory",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/troubleshooting.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/troubleshooting/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "team admin",
+          "workspace admin",
+          "team-level Warp Factories Editor"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "dd3eca231a6ce324be005fcaaa3819583021dc84447f46b4f402d922e8ae7121",
   "path": "src/content/docs/factories/troubleshooting.mdx",
   "schema_version": 1
 }

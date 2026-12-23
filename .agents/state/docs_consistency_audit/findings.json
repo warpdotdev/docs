@@ -105,6 +105,7 @@
       "first_seen_run": "01a1cbc4-48c3-7bdf-9f7f-2fd69464861d",
       "last_seen_run": "01a1e584-1560-7694-9c5a-e179ae468c99",
       "lifecycle": "existing",
+      "needs_reverification": true,
       "predicate": "retained-by-model-provider",
       "qualifier_status": "complete",
       "rationale": "The security overview qualifies its provider no-retention statements with models requiring provider retention and an Enterprise admin opt-in. The Trust Center repeats the blanket no-storage assurance without that exception, although its page links to the qualified overview.",
@@ -155,7 +156,7 @@
       "verdict": "contradiction"
     },
     "sha256:404ba67d97883ed9e1fbb6887412035e7587d4097d86fbe03d16311deb5b1b42": {
-      "audit_run_id": "01a299c2-a819-772c-a1a5-efbe1afa5f70",
+      "audit_run_id": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
       "authority_reason": "The linking procedure provides a concrete public GitLab selection path, but both participating claims are docs-prose with equal configured rank. Public prose alone cannot select the deployed behavior.",
       "canonical_source": {
         "path": "src/content/docs/factories/link-existing-definition.mdx",
@@ -254,7 +255,7 @@
       "finding_content_fingerprint": "sha256:61e325807c09b63947e2d547157deb24405456fd00a4f26a463145de96c977a1",
       "finding_id": "sha256:404ba67d97883ed9e1fbb6887412035e7587d4097d86fbe03d16311deb5b1b42",
       "first_seen_run": "01a28a4f-93a6-7e48-9f33-d97e458c7aec",
-      "last_seen_run": "01a299c2-a819-772c-a1a5-efbe1afa5f70",
+      "last_seen_run": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
       "lifecycle": "existing",
       "predicate": "supported",
       "qualifier_status": "complete",
@@ -266,36 +267,42 @@
         {
           "quote": "A `bot_mentioned` trigger takes only a `repos` filter. Leave `mentioned` out. Warp seeds it with the factory's bot username and rejects definitions that set it. GitLab isn't yet supported as a definition-hosting repository, so declare these triggers in a Warp-managed or GitHub-hosted definition even when the factory's automations and mentions run through GitLab; see [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).",
           "source": {
-            "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
-            "content_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
-            "heading": "Definitions as code",
-            "heading_anchor": "definitions-as-code",
             "line_end": 135,
             "line_start": 135,
             "path": "src/content/docs/factories/integrations/gitlab.mdx",
-            "repository": "warpdotdev/docs",
-            "route": "/factories/integrations/gitlab/",
-            "visibility": "public"
+            "repository": "warpdotdev/docs"
           }
         },
         {
-          "quote": "* Access to a GitHub, GitLab, or Azure DevOps repository containing a valid `factory.yaml`. [Validate the definition](/factories/factory-as-code/#validate-a-definition) before linking it.",
+          "quote": "* A [Warp account](https://app.warp.dev/signup) and membership in a [Warp team](/factories/teams-and-admin-controls/).\n* Team or workspace admin access, or the team-wide [factory Editor role](/factories/permissions/).\n* The Scale or Enterprise [Warp Factories plan](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding). Definitions hosted in your own repository aren't available on the Start plan.\n* Access to a GitHub, GitLab, or Azure DevOps repository containing a valid `factory.yaml`. [Validate the definition](/factories/factory-as-code/#validate-a-definition) before linking it.\n* A top-level [`alias`](/factories/factory-as-code/#alias) in `factory.yaml` that no other factory in your workspace uses. You can't add it after the factory is created.",
           "source": {
-            "canonical_identity": "path:src/content/docs/factories/link-existing-definition.mdx",
-            "content_sha256": "873b183b2a81ab69f5b0be6cee9a25985ee1abfb52d0567ade1f98a71e985a0d",
-            "heading": "Prerequisites",
-            "heading_anchor": "prerequisites",
-            "line_end": 21,
-            "line_start": 21,
+            "line_end": 22,
+            "line_start": 18,
             "path": "src/content/docs/factories/link-existing-definition.mdx",
-            "repository": "warpdotdev/docs",
-            "route": "/factories/link-existing-definition/",
-            "visibility": "public"
+            "repository": "warpdotdev/docs"
+          }
+        },
+        {
+          "quote": "2. Select **Link an existing factory definition**, then click **Continue**.\n3. Select **GitHub**, **GitLab**, or **Azure DevOps**, depending on where the definition is stored. If prompted, connect your account.\n4. Select the organization or group that contains the repository. For Azure DevOps, also select the project. Then select the repository containing `factory.yaml`.\n5. Enter the definition's location:\n   * In \"Factory folder,\" enter the repository-relative folder containing `factory.yaml`, such as `factories/payments`. Leave this blank if the file is at the repository root.\n   * In \"Branch,\" enter the branch containing the definition. Leave this blank to use the repository's default branch. Merges to the selected branch update the factory.\n6. Click **Link and create factory**.\n\nWarp validates the definition, then creates the factory and syncs its worker definitions. The setup summary shows the sync's progress. Confirm that the sync succeeds before [connecting a source](/factories/connect-your-factory/) to send work to the factory.\n\nIf validation fails, Warp displays errors on the form without creating a factory. If the first sync fails, the factory exists, but its workers aren't available until a sync succeeds. See [Troubleshooting](#troubleshooting).",
+          "source": {
+            "line_end": 39,
+            "line_start": 29,
+            "path": "src/content/docs/factories/link-existing-definition.mdx",
+            "repository": "warpdotdev/docs"
+          }
+        },
+        {
+          "quote": "## Where the definition lives\n\nChoose where to host the definition when you create a factory:\n\n* **Warp-managed (default)** - Edit the definition in the [{VARS.FACTORY_WEB_APP}](/factories/factory-dashboard/) or [clone its Git repository](/factories/factory-dashboard/#clone-a-warp-hosted-definition) to work locally. Push local changes to a separate branch, then review and merge them in the factory dashboard.\n* **Your own repository (GitHub, GitLab, or Azure DevOps)** - On the Scale and Enterprise plans for Warp Factories, keep the definition in your own GitHub, GitLab, or Azure DevOps repository (the Start plan uses Warp-hosted definitions). The web app links to the files in a read-only view. Merges to the production branch (`main` by default) update the factory. See [plan eligibility](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding).\n\nBoth modes share the file format. You can link a Warp-managed factory to GitHub later. If the definition is already stored in a GitHub, GitLab, or Azure DevOps repository, [create the factory from that definition](/factories/link-existing-definition/).\n\nThe definition repository stores configuration, not the execution environment or run data. Configure [execution hosting](/factories/security/#choose-an-execution-host) and [run-data storage](/factories/self-hosting/data-storage/) separately.",
+          "source": {
+            "line_end": 26,
+            "line_start": 17,
+            "path": "src/content/docs/factories/factory-as-code.mdx",
+            "repository": "warpdotdev/docs"
           }
         }
       ],
       "severity": "medium",
-      "source_commit": "4bfd5d0f74ab29649e4eb17f2400c521343c6e4a",
+      "source_commit": "63eb40f894ac907cf53255c72a33a58b3def07cf",
       "status": "active",
       "suggested_resolution": "Ask the factory definition owner to confirm production support and reconcile the GitLab limitation with the existing-definition prerequisites and provider-selection step. Do not infer rollout from the prose or schema.",
       "suggested_resolution_class": "human-review-definition-hosting-support",
@@ -410,6 +417,7 @@
       "first_seen_run": "01a1174e-c87a-7dd8-b072-61ac8c8cbab5",
       "last_seen_run": "01a1174e-c87a-7dd8-b072-61ac8c8cbab5",
       "lifecycle": "existing",
+      "needs_reverification": true,
       "predicate": "retained-by-model-provider",
       "qualifier_status": "complete",
       "rationale": "The agents overview states without qualification that no customer AI data is retained, while the model-choice page says Anthropic requires retention for Claude Fable 5 and 5.1. The narrower current-model exception is incompatible with the overview\u2019s universal wording.",
@@ -564,14 +572,16 @@
       "finding_content_fingerprint": "sha256:c1d9974b2264518cfdf8db40439ad2c1d5dac0ba1162b246bee770cee1bf34a4",
       "finding_id": "sha256:5dea12a69666e551b312d5f826a50a03581267d05195ae1ebc5da1bb2c5850a3",
       "first_seen_run": "01a28a4f-93a6-7e48-9f33-d97e458c7aec",
-      "last_seen_run": "01a299c2-a819-772c-a1a5-efbe1afa5f70",
-      "lifecycle": "existing",
+      "last_seen_run": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
+      "lifecycle": "resolved",
       "predicate": "all-listed-repos-eagerly-cloned",
       "qualifier_status": "complete",
       "rationale": "The Factory boundaries page universally says the repositories list specifies checkouts with every run and contains no deferred-repository or explicit-environment qualification. The multi-repository guide explicitly documents repositories attached without cloning on every run, with requiredRepos and existing-environment exceptions. The linked repositories reference corroborates deferred preparation. These public scopes overlap for factory-managed runs without requiredRepos.",
       "rationale_class": "missing-deferred-repository-exception",
       "reopened": false,
       "requires_human_review": true,
+      "resolved_by_targeted_reverification": true,
+      "resolved_run": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
       "scope_quotes": [
         {
           "quote": "   Runs using the factory-managed workspace check out the factory's non-deferred repositories under `/workspace` (an explicit `environmentId` override retains its own repository preparation). To attach secondary repositories without cloning them on every run, set `deferred: true` on those entries in `factory.yaml` and list them in `requiredRepos` only on workers or automations that need them eagerly. See [`repositories`](/factories/factory-as-code/#repositories).",
@@ -606,7 +616,7 @@
       ],
       "severity": "medium",
       "source_commit": "4bfd5d0f74ab29649e4eb17f2400c521343c6e4a",
-      "status": "active",
+      "status": "resolved",
       "suggested_resolution": "Have the docs owner qualify the every-run checkout sentence for non-deferred repositories and link to the existing deferred and requiredRepos reference; preserve access-control and existing-environment distinctions.",
       "suggested_resolution_class": "human-review-deferred-repository-scope",
       "title": "Factory boundaries guide treats every listed repository as an every-run checkout",
@@ -718,6 +728,7 @@
       "first_seen_run": "manual-20261104T224556Z",
       "last_seen_run": "01a1c177-9270-7ed9-9e0e-52738f50e53f",
       "lifecycle": "existing",
+      "needs_reverification": true,
       "predicate": "retained-by-model-provider",
       "qualifier_status": "complete",
       "rationale": "The complete model-choice context restricts ZDR to supported models and explicitly names Claude Fable 5 and 5.1 retention requirements. Enterprise security says admins can enable retention-required models. The deployment page's complete data-flow and deployment sections assert provider non-storage without this exception. Human policy review must confirm and reconcile the scope.",
@@ -904,6 +915,7 @@
       "first_seen_run": "01a18dc1-0a96-7631-bee5-cc1e5dee9535",
       "last_seen_run": "01a213dd-5263-7b6a-8219-dec72b4b0aa6",
       "lifecycle": "existing",
+      "needs_reverification": true,
       "predicate": "requires-agent-profile-permissions",
       "qualifier_status": "complete",
       "rationale": "The current cloud-run reference says that cloud runs do not use Agent Profiles, but the cloud-failure checklist tells readers to check profile command and MCP permissions. The intervening orchestration-child example also invokes run-cloud, and no public scope exception reconciles the advice.",
@@ -1052,6 +1064,7 @@
       "first_seen_run": "01a25bf6-591c-72cc-8087-bd634fba3e58",
       "last_seen_run": "01a25bf6-591c-72cc-8087-bd634fba3e58",
       "lifecycle": "existing",
+      "needs_reverification": true,
       "predicate": "defined",
       "qualifier_status": "complete",
       "rationale": "The guide tells readers to run verbatim commands and correctly shows /open-project-rules in its code block, then describes /open project rules as the command that opens the editor. The transcript-only note does not make the contradictory executable instruction historical-only. Public command registration uses the hyphenated name on the GUI repository surface, which matches this guide's workflow.",
@@ -1203,6 +1216,7 @@
       "first_seen_run": "01a1174e-c87a-7dd8-b072-61ac8c8cbab5",
       "last_seen_run": "01a1c177-9270-7ed9-9e0e-52738f50e53f",
       "lifecycle": "existing",
+      "needs_reverification": true,
       "predicate": "used-for-training",
       "qualifier_status": "complete",
       "rationale": "The agents overview broadly says no customer AI data is used for training, but the agent FAQ reserves Warp's right to use collected data for training. The linked privacy page discusses collection of AI interactions and plan and telemetry controls; it does not eliminate the overlapping data scope or establish a universal no-training promise. This is a public wording conflict requiring policy-owner review, not a conclusion about actual training use.",
@@ -1371,6 +1385,7 @@
       "first_seen_run": "manual-20261104T224556Z",
       "last_seen_run": "01a1e584-1560-7694-9c5a-e179ae468c99",
       "lifecycle": "existing",
+      "needs_reverification": true,
       "predicate": "transits-warp-servers",
       "qualifier_status": "complete",
       "rationale": "The self-hosted deployment selection says code is not sent to Warp, while the same page's split architecture explicitly routes code context in prompts and transcripts through Warp. The public architecture reference also distinguishes local checkouts from code context that transits and may persist as run data.",
@@ -1424,7 +1439,6 @@
       "audit_run_id": "01a21e2a-0953-79a5-b1c3-eb35fc5b99e7",
       "authority_reason": "The dedicated public setup page contains executable plugin installation and restart instructions. Public client source implements plugin installation and a feature-gated native fallback, so source presence does not establish the shipped default; the integration owner must confirm release scope.",
       "canonical_source": "src/content/docs/agents/cli-agents/codex.mdx#setting-up-notifications",
-      "carried_forward_due_to_incomplete_run": true,
       "category": "product-behavior",
       "claims": [
         {
@@ -1528,13 +1542,15 @@
       "finding_content_fingerprint": "sha256:0cde5e8c82bf99e484a70be7d25c7061eb8ded3a677164de407e4caf17984be1",
       "finding_id": "sha256:ad94d2b549d43b173263f9534c974a5725aabd91cd6e6576f81105bc6418ccf6",
       "first_seen_run": "01a1b204-7d29-7637-a3da-da71f6f712af",
-      "last_seen_run": "01a21e2a-0953-79a5-b1c3-eb35fc5b99e7",
-      "lifecycle": "existing",
+      "last_seen_run": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
+      "lifecycle": "resolved",
       "predicate": "setup-mechanism",
       "qualifier_status": "complete",
       "rationale": "The overview says Codex notifications use a native config change, while the dedicated Codex page requires installing the Warp plugin and restarting Codex. Both describe local notification setup without public version or rollout scope distinguishing the two paths.",
       "rationale_class": "codex-notification-setup-scope-conflict",
       "reopened": false,
+      "resolved_by_targeted_reverification": true,
+      "resolved_run": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
       "scope_quotes": [
         {
           "quote": "When Warp detects a Codex session without the plugin, it shows an install chip in the terminal. Click the chip to install the plugin, then restart Codex. Warp shows an update chip the same way when a newer plugin version is required.",
@@ -1571,7 +1587,7 @@
       ],
       "severity": "medium",
       "source_commit": "07590710824203d9fd149a90ae925b4d59256603",
-      "status": "active",
+      "status": "resolved",
       "suggested_resolution": "Ask the CLI integration owner to confirm the shipped setup mechanism, then align the overview and dedicated procedure or state the supported version and rollout scopes.",
       "suggested_resolution_class": "owner-review-notification-setup-scope",
       "title": "Codex notification setup conflicts between overview and setup guide",
@@ -1687,14 +1703,16 @@
       "finding_content_fingerprint": "sha256:dc6e42691f2ca81add41bbe38a83ce57955ad96975125af425eb7c2b9a28b424",
       "finding_id": "sha256:c450821b56a073447e30386b4d4258fd9aacc11e8f92a346f2bd25a2cb5b53d9",
       "first_seen_run": "01a26643-0fee-79a8-91f2-33f9ac420fa1",
-      "last_seen_run": "01a299c2-a819-772c-a1a5-efbe1afa5f70",
-      "lifecycle": "existing",
+      "last_seen_run": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
+      "lifecycle": "resolved",
       "predicate": "available-over-ssh",
       "qualifier_status": "complete",
       "rationale": "The complete code-diffs section says the coding agent only works locally and remote edits fall back to terminal commands, without an SSH-extension exception. The overview explicitly supports native diffs on remote macOS and Linux with the extension and limits terminal fallback to hosts without it. The dedicated SSH feature reference independently describes the same native-diff distinction.",
       "rationale_class": "missing-ssh-extension-exception",
       "reopened": false,
       "requires_human_review": true,
+      "resolved_by_targeted_reverification": true,
+      "resolved_run": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
       "scope_quotes": [
         {
           "quote": "The agent can make changes on remote or Docker repositories, but falls back to using terminal commands (i.e. `sed`, `grep` ) to make the changes.",
@@ -1729,7 +1747,7 @@
       ],
       "severity": "medium",
       "source_commit": "4bfd5d0f74ab29649e4eb17f2400c521343c6e4a",
-      "status": "active",
+      "status": "resolved",
       "suggested_resolution": "Qualify the local-only and remote-fallback wording with the documented SSH-extension exception and link to the SSH feature-support reference; preserve Docker and unsupported-host limitations.",
       "suggested_resolution_class": "qualify-remote-fallback",
       "title": "Code-diffs page omits native SSH diffs supported with the extension",
@@ -1836,6 +1854,7 @@
       "first_seen_run": "01a25bf6-591c-72cc-8087-bd634fba3e58",
       "last_seen_run": "01a25bf6-591c-72cc-8087-bd634fba3e58",
       "lifecycle": "existing",
+      "needs_reverification": true,
       "predicate": "default-value",
       "qualifier_status": "complete",
       "rationale": "The settings reference says omitted settings use built-in defaults and lists ai_auto_detection_enabled as true. The public declaration for the exact TOML path sets false for all platforms and surfaces with no field-level feature gate; its getter only adds the global AI-enabled condition. No adjacent reference text scopes the true value to another version or migrated account. This establishes source/reference drift, not the default in a verified deployed release.",
@@ -1895,6 +1914,146 @@
       "title": "AI autodetection default disagrees with public settings source",
       "topic": "settings-default",
       "verdict": "stale"
+    },
+    "sha256:f1b2d97f1dee526f7b86927bedbb89c678272bd4bd6b67435a24bddcf638ec1c": {
+      "audit_run_id": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
+      "authority_reason": "The dedicated router reference explains model-selection reuse and lists exceptions; the CLI page is a summary. The extracted claims have equal authority rank, and identical deployed CLI behavior has not been established independently.",
+      "canonical_source": {
+        "path": "src/content/docs/agents/inference/custom-routers.mdx",
+        "repository": "warpdotdev/docs"
+      },
+      "category": "product-behavior",
+      "claims": [
+        {
+          "claim_content_fingerprint": "sha256:b76cbcf33e928b4e3f3558dc9d97de32cb81dff9fbc5dffa11691d95af6089fb",
+          "claim_id": "sha256:5ad6fd46b894a260640f8a8086d69c7d21512445776caa6e8cd4fca3d7739744",
+          "entity": "custom-routers",
+          "extraction_confidence": "high",
+          "polarity": "affirmative",
+          "predicate": "routes-every-prompt-independently",
+          "qualifiers": {
+            "actors": [],
+            "architectures": [],
+            "environments": [],
+            "exceptions": [],
+            "install_methods": [],
+            "legacy": false,
+            "operating_systems": [],
+            "plans": [],
+            "release_statuses": [],
+            "shells": [],
+            "time_scope": null,
+            "versions": []
+          },
+          "quote": "[Custom routers](/agents/inference/custom-routers/) appear in the `/model` picker alongside individual models. Select one and each prompt resolves to a concrete model using the routing logic you defined.",
+          "source": {
+            "canonical_identity": "path:src/content/docs/agents/cli/models-and-usage.mdx",
+            "content_sha256": "2e42307dfb2612c2427279bfc10316289510a381ec56449b30091f5388906247",
+            "heading": "Custom model routing",
+            "heading_anchor": "custom-model-routing",
+            "line_end": 40,
+            "line_start": 40,
+            "path": "src/content/docs/agents/cli/models-and-usage.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/agents/cli/models-and-usage/",
+            "visibility": "public"
+          },
+          "source_class": "docs-prose",
+          "topic": "product-behavior",
+          "value": {
+            "normalized": true,
+            "raw": true,
+            "type": "boolean"
+          }
+        },
+        {
+          "claim_content_fingerprint": "sha256:e07c8941a60accc7c9765d245641c9a31e9c0bc2d336685ac050e7e0bb1a52c1",
+          "claim_id": "sha256:61ab510959adaa0d322ebe03b990643cb463857b407c52554d4c2ac5098a2409",
+          "entity": "custom-routers",
+          "extraction_confidence": "high",
+          "polarity": "affirmative",
+          "predicate": "routes-every-prompt-independently",
+          "qualifiers": {
+            "actors": [],
+            "architectures": [],
+            "environments": [],
+            "exceptions": [
+              "complexity-router-easy-prompt-may-reselect",
+              "selected-model-unavailable"
+            ],
+            "install_methods": [],
+            "legacy": false,
+            "operating_systems": [],
+            "plans": [],
+            "release_statuses": [],
+            "shells": [],
+            "time_scope": null,
+            "versions": []
+          },
+          "quote": "The router resolves to a concrete model when the conversation needs a selection. Warp normally reuses that choice for later prompts rather than routing every prompt independently.",
+          "source": {
+            "canonical_identity": "path:src/content/docs/agents/inference/custom-routers.mdx",
+            "content_sha256": "9dbd325c4496a8a7051014ef1cff1bf599ef912a5ea3832b4075f7ae633d6c70",
+            "heading": "How it works",
+            "heading_anchor": "how-it-works",
+            "line_end": 25,
+            "line_start": 25,
+            "path": "src/content/docs/agents/inference/custom-routers.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/agents/inference/custom-routers/",
+            "visibility": "public"
+          },
+          "source_class": "docs-prose",
+          "topic": "product-behavior",
+          "value": {
+            "normalized": false,
+            "raw": false,
+            "type": "boolean"
+          }
+        }
+      ],
+      "confidence": "high",
+      "context_complete": true,
+      "entity": "custom-routers",
+      "finding_content_fingerprint": "sha256:6b84d6abe82a6a00380fbac14d9f1ea0cba572f27c10a3b6f367421a4c3e7213",
+      "finding_id": "sha256:f1b2d97f1dee526f7b86927bedbb89c678272bd4bd6b67435a24bddcf638ec1c",
+      "first_seen_run": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
+      "last_seen_run": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
+      "lifecycle": "new",
+      "predicate": "routes-every-prompt-independently",
+      "qualifier_status": "complete",
+      "rationale": "The CLI guide says each prompt resolves a model using the routing logic and says it loads the same router definitions. The router reference says later prompts normally reuse a selection, with documented complexity and availability exceptions. Confirm identical CLI behavior before editing.",
+      "rationale_class": "cli-router-resolution-scope-conflict",
+      "reopened": false,
+      "requires_human_review": true,
+      "scope_quotes": [
+        {
+          "quote": "[Custom routers](/agents/inference/custom-routers/) appear in the `/model` picker alongside individual models. Select one and each prompt resolves to a concrete model using the routing logic you defined.\n\nThe CLI loads the same router definitions as the Warp app. These are YAML files in Warp's `custom_model_routers/` directory (`~/.warp/custom_model_routers/` on macOS), plus any team-synced routers your admin shares. [Authoring a router as a file](/agents/inference/custom-routers/#author-a-router-as-a-file) documents the per-platform paths and file format.",
+          "source": {
+            "line_end": 42,
+            "line_start": 40,
+            "path": "src/content/docs/agents/cli/models-and-usage.mdx",
+            "repository": "warpdotdev/docs"
+          }
+        },
+        {
+          "quote": "The router resolves to a concrete model when the conversation needs a selection. Warp normally reuses that choice for later prompts rather than routing every prompt independently.\n\nComplexity-based routers can choose again after an easy prompt, such as a greeting or a short question. Rule-based routers keep their first selection while it remains available to the router. Check the conversation's model indicator to see which model ran.",
+          "source": {
+            "line_end": 27,
+            "line_start": 25,
+            "path": "src/content/docs/agents/inference/custom-routers.mdx",
+            "repository": "warpdotdev/docs"
+          }
+        }
+      ],
+      "severity": "medium",
+      "source_commit": "63eb40f894ac907cf53255c72a33a58b3def07cf",
+      "status": "active",
+      "suggested_resolution": "Have the CLI and inference owners confirm deployed model reuse, then align the CLI summary with the routing reference.",
+      "suggested_resolution_class": "human-review-router-behavior",
+      "title": "CLI custom-router guide implies routing on every prompt",
+      "topic": "product-behavior",
+      "verdict": "contradiction"
     }
   },
   "schema_version": 1

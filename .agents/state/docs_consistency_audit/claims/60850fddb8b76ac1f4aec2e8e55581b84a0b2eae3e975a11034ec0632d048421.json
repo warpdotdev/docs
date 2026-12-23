@@ -1,12 +1,12 @@
 {
   "claims": [
     {
-      "claim_content_fingerprint": "sha256:5c4e5b808b731bc93a98f89237967012def60de87e5f261682cfea91563d730f",
-      "claim_id": "sha256:b4fc24c577825282b3dba721cfa2c12c7ccde49029c49ccb92049693092e69d5",
-      "entity": "workspace-membership",
+      "claim_content_fingerprint": "sha256:ec0e63695229c97c51c1ddb170f1427b9ae87963f7e65c8d6d4adb8c2ffec94e",
+      "claim_id": "sha256:2390fb95495866e89777225cf951cc147f3ec9f00e144886e03e4c22e14713d9",
+      "entity": "workspace-domain-capture",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "maximum-workspaces-per-user",
+      "polarity": "positive",
+      "predicate": "automatically-adds-matching-users",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -15,141 +15,7 @@
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
-        "plans": [
-          "enterprise"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Membership** - Each user belongs to one workspace and can be a member of multiple teams within that workspace.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/enterprise/team-management/workspaces.mdx",
-        "content_sha256": "14630aa867c415d6be79a6293dd1d0c75141047eb011d785a72965aa65834910",
-        "heading": "Workspaces and teams",
-        "heading_anchor": "workspaces-and-teams",
-        "line_end": 21,
-        "line_start": 21,
-        "path": "src/content/docs/enterprise/team-management/workspaces.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/team-management/workspaces/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "permissions",
-      "value": {
-        "normalized": 1,
-        "raw": 1,
-        "type": "integer"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:a1decabfd9d48c1521c67b3c020552db11e30a80be6c2e697382ec4aac8d7044",
-      "claim_id": "sha256:49c68cd8915b331ad50d874cddcb37382ce5c1fa75ec867ab11ef0592e5e0c71",
-      "entity": "workspace",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "owner-count",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "enterprise"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Owner** - Has every admin capability and can transfer ownership to another member. Each workspace has one owner.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/enterprise/team-management/workspaces.mdx",
-        "content_sha256": "14630aa867c415d6be79a6293dd1d0c75141047eb011d785a72965aa65834910",
-        "heading": "Workspace roles",
-        "heading_anchor": "workspace-roles",
-        "line_end": 33,
-        "line_start": 33,
-        "path": "src/content/docs/enterprise/team-management/workspaces.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/team-management/workspaces/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "permissions",
-      "value": {
-        "normalized": 1,
-        "raw": 1,
-        "type": "integer"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:16f4f27e7db11fe930686d766bf48c9c72f0521310ad311060d084fbc549454b",
-      "claim_id": "sha256:efe2b6f87f7e1bc2aa9596734ce4549c42f12f89fc41649a1aac24944d3dcbbf",
-      "entity": "unassigned-workspace-users",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "can-start-cloud-or-factory-runs",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "enterprise"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Unassigned users cannot start cloud agent or factory runs until they join a team. Workspace-level billing and policies still apply to them.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/enterprise/team-management/workspaces.mdx",
-        "content_sha256": "14630aa867c415d6be79a6293dd1d0c75141047eb011d785a72965aa65834910",
-        "heading": "Unassigned users",
-        "heading_anchor": "unassigned-users",
-        "line_end": 43,
-        "line_start": 43,
-        "path": "src/content/docs/enterprise/team-management/workspaces.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/team-management/workspaces/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "permissions",
-      "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:8f50c8d89b72a80b33993534602dfedec98742ec7959213a0b988573fa90c803",
-      "claim_id": "sha256:421909b2bf09a4416276419862fe4209245144cb0601f4d2032905e1576a7677",
-      "entity": "enterprise-domain-capture",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "scope",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "enterprise"
-        ],
+        "plans": [],
         "release_statuses": [],
         "shells": [],
         "time_scope": null,
@@ -158,7 +24,7 @@
       "quote": "[Single Sign-On (SSO)](/enterprise/security-and-compliance/sso/) and domain capture apply at the workspace level. Domain capture automatically adds users who sign up with a verified company domain. When a workspace admin enforces a setting, team admins see it as locked.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/team-management/workspaces.mdx",
-        "content_sha256": "14630aa867c415d6be79a6293dd1d0c75141047eb011d785a72965aa65834910",
+        "content_sha256": "8a6c6ffdb96f93f4db7e94e376b3fdf3f65202693906a8ff277c9797aedf47dc",
         "heading": "Workspace settings and team settings",
         "heading_anchor": "workspace-settings-and-team-settings",
         "line_end": 49,
@@ -171,66 +37,17 @@
       "source_class": "docs-prose",
       "topic": "permissions",
       "value": {
-        "normalized": [
-          "workspace"
-        ],
-        "raw": [
-          "workspace"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:79b074a601315d1a36c447c5242a5aa4104922327a776881cdceb6dfe7d90868",
-      "claim_id": "sha256:342a0b87c2e6a1d7abc44b05915e2c19ac60a143746e079063afb53066adaec3",
-      "entity": "workspace-admin",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "can-access-other-team-runs",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "enterprise"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Workspace admins can view and manage each team-owned {VARS.PLATFORM_RUN} in the workspace, including runs that members of other teams started. Their access matches members of the team that owns the run.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/enterprise/team-management/workspaces.mdx",
-        "content_sha256": "14630aa867c415d6be79a6293dd1d0c75141047eb011d785a72965aa65834910",
-        "heading": "Cloud agent run visibility",
-        "heading_anchor": "cloud-agent-run-visibility",
-        "line_end": 59,
-        "line_start": 59,
-        "path": "src/content/docs/enterprise/team-management/workspaces.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/team-management/workspaces/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "permissions",
-      "value": {
         "normalized": true,
-        "raw": true,
         "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:74e8ef8accf47ffadcf0027bb703f2cab4e098084c71b01b948f46821643cb40",
-      "claim_id": "sha256:dbaf9ab2afec71c22a886c59bdc5f5a4f7d0a5bd674ce042228fa42d7c4810fe",
-      "entity": "workspace-admin",
+      "claim_content_fingerprint": "sha256:793c5355c2489f083c099b05d8b3470c9fc4609af9bdb63b7408cad83ea989d1",
+      "claim_id": "sha256:843b103ad036f45eca419b3c88e8ca858e265206a5e0412b24e0d800073fd5c4",
+      "entity": "individual-cloud-run",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "can-access-individually-owned-runs-by-role",
+      "polarity": "positive",
+      "predicate": "default-owner-only",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -239,9 +56,7 @@
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
-        "plans": [
-          "enterprise"
-        ],
+        "plans": [],
         "release_statuses": [],
         "shells": [],
         "time_scope": null,
@@ -250,7 +65,7 @@
       "quote": "Workspace and team roles don't grant access to runs owned by an individual user. Only the user who owns a run can access it by default, though the owner can choose to [share the session](/platform/viewing-cloud-agent-runs/). Other members can access their own runs and runs owned by their teams.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/team-management/workspaces.mdx",
-        "content_sha256": "14630aa867c415d6be79a6293dd1d0c75141047eb011d785a72965aa65834910",
+        "content_sha256": "8a6c6ffdb96f93f4db7e94e376b3fdf3f65202693906a8ff277c9797aedf47dc",
         "heading": "Cloud agent run visibility",
         "heading_anchor": "cloud-agent-run-visibility",
         "line_end": 61,
@@ -263,18 +78,17 @@
       "source_class": "docs-prose",
       "topic": "permissions",
       "value": {
-        "normalized": false,
-        "raw": false,
+        "normalized": true,
         "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:39e04474b24c51d2a8ffc801d7486553514611c5b5278110ebd25b0a39056092",
-      "claim_id": "sha256:54320199f0cfc1040c10327ebbf6d09aac3e1fc86a28e62f3206f08d51e1a74a",
-      "entity": "team-invite-links",
+      "claim_content_fingerprint": "sha256:70f2814422fc8dd257f6090a48874b82e81c4d63ffb0f7f21941cdc65526f00d",
+      "claim_id": "sha256:b46a1794e55e37cd3186338a3a139f228d037a7a831cb6da1eaf4343a8d345da",
+      "entity": "workspace-only-member",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "allowed-team-visibility",
+      "polarity": "positive",
+      "predicate": "cloud-run-access",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -283,22 +97,20 @@
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
-        "plans": [
-          "enterprise"
-        ],
+        "plans": [],
         "release_statuses": [],
         "shells": [],
         "time_scope": null,
         "versions": []
       },
-      "quote": "You must be a team or workspace admin. Team invite links are available only for open teams. Use [email invitations](#inviting-members-by-email) for hidden teams.",
+      "quote": "5. If you joined a team, open **Settings** > **Teams** in the Warp app and confirm the intended team appears. If you joined only the workspace, ask a workspace admin to confirm your workspace membership and add you to a team before starting cloud agent or factory runs.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/team-management/workspaces.mdx",
-        "content_sha256": "14630aa867c415d6be79a6293dd1d0c75141047eb011d785a72965aa65834910",
-        "heading": "Sharing a team invite link",
-        "heading_anchor": "sharing-a-team-invite-link",
-        "line_end": 96,
-        "line_start": 96,
+        "content_sha256": "8a6c6ffdb96f93f4db7e94e376b3fdf3f65202693906a8ff277c9797aedf47dc",
+        "heading": "Joining through an invitation",
+        "heading_anchor": "joining-through-an-invitation",
+        "line_end": 93,
+        "line_start": 93,
         "path": "src/content/docs/enterprise/team-management/workspaces.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/team-management/workspaces/",
@@ -307,22 +119,17 @@
       "source_class": "docs-prose",
       "topic": "permissions",
       "value": {
-        "normalized": [
-          "open"
-        ],
-        "raw": [
-          "open"
-        ],
-        "type": "enum"
+        "normalized": false,
+        "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:a536674d83fca2b839bf6228978d75810b18cada3bea7568b2a10e7521d8f215",
-      "claim_id": "sha256:1b6014eeb4253065209db19f38741d91f0af6ae506f0f844307e0d14675e3a88",
+      "claim_content_fingerprint": "sha256:4439c839de8b493803af7bbe5aebfc36a2b0f13c1fa9dbea746960a9c4aebdb7",
+      "claim_id": "sha256:77d3addafeb72626262bf66b85849c7b57c8f4010dd1902beba9426f0a3f2020",
       "entity": "workspace-ownership-transfer",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "required-role",
+      "polarity": "positive",
+      "predicate": "requires-workspace-owner",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -331,9 +138,7 @@
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
-        "plans": [
-          "enterprise"
-        ],
+        "plans": [],
         "release_statuses": [],
         "shells": [],
         "time_scope": null,
@@ -342,59 +147,11 @@
       "quote": "Only the workspace owner can transfer ownership to another member. After the transfer, you become an Admin. Existing team roles do not change.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/team-management/workspaces.mdx",
-        "content_sha256": "14630aa867c415d6be79a6293dd1d0c75141047eb011d785a72965aa65834910",
+        "content_sha256": "8a6c6ffdb96f93f4db7e94e376b3fdf3f65202693906a8ff277c9797aedf47dc",
         "heading": "Transferring workspace ownership",
         "heading_anchor": "transferring-workspace-ownership",
-        "line_end": 144,
-        "line_start": 144,
-        "path": "src/content/docs/enterprise/team-management/workspaces.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/team-management/workspaces/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "permissions",
-      "value": {
-        "normalized": [
-          "workspace-owner"
-        ],
-        "raw": [
-          "workspace-owner"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:14c062c282e9bea4dc0c914f1d700b5dca11aaf36f9230ca896767ca39b4df95",
-      "claim_id": "sha256:67a67fe43e372b572ebdfbd39b21bdabd71ffbe122bc035b867e39690e4e4a76",
-      "entity": "workspace-member-removal",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "removes-all-team-memberships",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "enterprise"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Workspace owners and admins can remove workspace members. Removal also removes the person from every team. To remove only one team membership, follow [Removing members from a team](/enterprise/team-management/teams/#removing-members-from-a-team).",
-      "source": {
-        "canonical_identity": "path:src/content/docs/enterprise/team-management/workspaces.mdx",
-        "content_sha256": "14630aa867c415d6be79a6293dd1d0c75141047eb011d785a72965aa65834910",
-        "heading": "Removing a workspace member",
-        "heading_anchor": "removing-a-workspace-member",
-        "line_end": 155,
-        "line_start": 155,
+        "line_end": 121,
+        "line_start": 121,
         "path": "src/content/docs/enterprise/team-management/workspaces.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/team-management/workspaces/",
@@ -404,56 +161,11 @@
       "topic": "permissions",
       "value": {
         "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:c162ae752961199cafb6245bb89a06c8fc5f090d91e4020dc75eafa828a4e5ad",
-      "claim_id": "sha256:427a9c90cdfb775768eb8722f9745cdb6a575fabd55633b01ad4a9c1bd920d30",
-      "entity": "workspace-member",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "can-leave-without-admin",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [
-          "enterprise"
-        ],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Members cannot leave a workspace themselves. Ask an admin to remove you. Owners must transfer ownership before they can be removed.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/enterprise/team-management/workspaces.mdx",
-        "content_sha256": "14630aa867c415d6be79a6293dd1d0c75141047eb011d785a72965aa65834910",
-        "heading": "Removing a workspace member",
-        "heading_anchor": "removing-a-workspace-member",
-        "line_end": 157,
-        "line_start": 157,
-        "path": "src/content/docs/enterprise/team-management/workspaces.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/enterprise/team-management/workspaces/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "permissions",
-      "value": {
-        "normalized": false,
-        "raw": false,
         "type": "boolean"
       }
     }
   ],
-  "page_sha256": "14630aa867c415d6be79a6293dd1d0c75141047eb011d785a72965aa65834910",
+  "page_sha256": "8a6c6ffdb96f93f4db7e94e376b3fdf3f65202693906a8ff277c9797aedf47dc",
   "path": "src/content/docs/enterprise/team-management/workspaces.mdx",
   "schema_version": 1
 }

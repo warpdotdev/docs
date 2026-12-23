@@ -1,6 +1,89 @@
 {
-  "claims": [],
-  "page_sha256": "734f08deba63a0c3d4c06776e3626145457ef40f69b11d9ece18f4f5f9c4549e",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:b8b9ad5a03b7f0d181ca306bfbfd35664c0a11a8320851315cf4339e8d4bbbee",
+      "claim_id": "sha256:1b1f8366887b1b018581e64449f0236b7d0e79087835742feed7c57c0f444ab7",
+      "entity": "factory-editor",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "can-manage-team-membership",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "An Editor can configure a factory but cannot manage team membership or shared settings. Factory access and team administration use different roles.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/teams-and-admin-controls.mdx",
+        "content_sha256": "14a2b5d54489d5da342b9cc4f31838c399279196995eaa7c2d60c6f0359a6aa8",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 12,
+        "line_start": 12,
+        "path": "src/content/docs/factories/teams-and-admin-controls.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/teams-and-admin-controls/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:538c7f1378422c3c044c57dca438a76a8c0c0fac744e2173ab24cb7de4916f0e",
+      "claim_id": "sha256:eecc4549252e0629b7cc307165f5b88200a824ced387fd080e3267f8f0b17ab5",
+      "entity": "enterprise-team-admin",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "inherits-factory-admin-for-own-team",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "In Enterprise, workspace owners and admins inherit Admin access to factories across every team, including teams they don't belong to. Team admins inherit Admin access only to their team's factories. See [Enterprise roles and permissions](/enterprise/team-management/roles-and-permissions/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/teams-and-admin-controls.mdx",
+        "content_sha256": "14a2b5d54489d5da342b9cc4f31838c399279196995eaa7c2d60c6f0359a6aa8",
+        "heading": "Team roles and factory access",
+        "heading_anchor": "team-roles-and-factory-access",
+        "line_end": 36,
+        "line_start": 36,
+        "path": "src/content/docs/factories/teams-and-admin-controls.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/teams-and-admin-controls/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "14a2b5d54489d5da342b9cc4f31838c399279196995eaa7c2d60c6f0359a6aa8",
   "path": "src/content/docs/factories/teams-and-admin-controls.mdx",
   "schema_version": 1
 }

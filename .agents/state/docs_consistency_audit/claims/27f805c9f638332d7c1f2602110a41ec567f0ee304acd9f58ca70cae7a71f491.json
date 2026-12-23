@@ -1,6 +1,89 @@
 {
-  "claims": [],
-  "page_sha256": "26fa7df0d93a9702c66110cafef4ab4bedcafac60ea6eb4b85ac868afa5b49e8",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:eab6070834d60789f4a635e4d1cd9fc74fe3d217e378f7dc0431ea51eab12a6e",
+      "claim_id": "sha256:370802bccdad8c23459824aa0bd4ae9412e27365b1f26076c3d9661a7d15601a",
+      "entity": "self-hosted-execution",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "code-can-transit-in-prompts-or-saved-data",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Code content can appear in transcripts, artifacts, and LLM prompts even though repository checkouts stay on your infrastructure. Run data is stored separately from the execution workspace; see [Self-hosted agent data storage](/factories/self-hosting/data-storage/). For retention and provider boundaries, see [Privacy and data control](/support-and-community/privacy-and-security/privacy/#provider-retention-analytics-and-storage) and [LLM inference and BYOLLM](#llm-inference-and-byollm).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/security-and-networking.mdx",
+        "content_sha256": "cfd4ca20e841bd06590d8b78e0b49fa204410ea9687b4ab42e30012e69307369",
+        "heading": "Data boundaries",
+        "heading_anchor": "data-boundaries",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/factories/self-hosting/security-and-networking.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/security-and-networking/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:95602ed756a840b51aeec500256f9625dfbd58c72c30ac5abd906916968a5d9a",
+      "claim_id": "sha256:56339cf6a3a4b06acac4c4f4c9bcda7a5436a7ee319f0759a7e713f9a7aaa099",
+      "entity": "self-hosted-runner-warp-connection",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "requires-inbound-runner-port",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Self-hosted runners connect outbound to Warp; task assignment does not require an inbound firewall port. Allow the required destinations from both the self-hosted runner and the task runtime. A connected self-hosted runner does not confirm that a task container or Pod has the same access.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/security-and-networking.mdx",
+        "content_sha256": "cfd4ca20e841bd06590d8b78e0b49fa204410ea9687b4ab42e30012e69307369",
+        "heading": "Network requirements",
+        "heading_anchor": "network-requirements",
+        "line_end": 33,
+        "line_start": 33,
+        "path": "src/content/docs/factories/self-hosting/security-and-networking.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/security-and-networking/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "cfd4ca20e841bd06590d8b78e0b49fa204410ea9687b4ab42e30012e69307369",
   "path": "src/content/docs/factories/self-hosting/security-and-networking.mdx",
   "schema_version": 1
 }

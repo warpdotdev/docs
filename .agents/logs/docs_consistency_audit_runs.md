@@ -1,6 +1,17 @@
 # Docs consistency audit run log
 
 Scheduled and manual runs prepend one compact entry through the standing state branch.
+## 2026-12-23 — partial
+- Run: https://staging.warp.dev/conversation/344b39ce-e4e0-463e-8132-ff44aa764ef1
+- Source commits: docs 63eb40f894ac907cf53255c72a33a58b3def07cf; public client 576c20c7c7a9ae8d7d6c03fc97dadf9c68c03dc6; private authority verified transiently (revision omitted)
+- Coverage: 68/426 pages extracted in seven batches; 128 unchanged pages reused; 230 deferred
+- Findings: 1 new; 0 changed; 3 resolved with affirmative evidence; 10 active; 8 carried forward without rechecking
+- Suppressed: 0; expired: 0
+- Cost: 749891 extraction characters; 121 candidates; 8 bounded model passes, no separate model API calls
+- Sources unavailable / blocker: none; public CLI source used; 4 style issues delegated; no UI-reference issues; 32 receipts preserved
+- State PR: https://github.com/warpdotdev/docs/pull/876 (state only)
+- Fix PR: pending bounded planning after state persistence
+
 ## 2026-12-21 — partial
 - Run: https://staging.warp.dev/conversation/21b4dabc-4a3d-40e8-8b17-2106011e55c5
 - Source commits: docs 4bfd5d0f74ab29649e4eb17f2400c521343c6e4a; public client 44784ab29ae8a3a77b198539978c788b60f6afe4; private authority verified transiently (revision omitted)

@@ -1,6 +1,130 @@
 {
-  "claims": [],
-  "page_sha256": "7ac03ee93887ca92f5a8708a24d903d3465e9ca162473c3ad6253eb4b8f8cdfa",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:4bc607c33976b7c928e2a9e98275a179cdb3f0a2f5443f8c3fbf83e8211d3e31",
+      "claim_id": "sha256:5275748d0030abce3327cf5d0518d9c55822f6d9072a51e08a1ec651f268608d",
+      "entity": "webhook-payload-filter",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "all-keys-must-match",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Without a payload filter, an automation starts a run for every delivery from its selected webhook. A payload filter is a JSON object that mirrors the shape of the delivery body: each key names a payload field, an array lists the values that field may hold, and every key must match.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/webhooks.mdx",
+        "content_sha256": "89e5723c5e77d5defbcd47fb5143488f9349ed09097b358427b28e27426402d4",
+        "heading": "Filter deliveries by payload",
+        "heading_anchor": "filter-deliveries-by-payload",
+        "line_end": 100,
+        "line_start": 100,
+        "path": "src/content/docs/factories/webhooks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/webhooks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2ff99a7721e1c4bbdf55474a972979c5dc5af239ac7c70eb61381b1726a3ef2e",
+      "claim_id": "sha256:3411b7759e4afe6d18296bbd2e235f871d07725c97cd87d30cfd94034370779c",
+      "entity": "disabled-webhook-delivery",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "http-status",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Enabled** toggle - Disabling a webhook stops deliveries immediately: senders get `404`, the same as for an unknown webhook. Its automations and delivery history are untouched, and re-enabling it resumes deliveries.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/webhooks.mdx",
+        "content_sha256": "89e5723c5e77d5defbcd47fb5143488f9349ed09097b358427b28e27426402d4",
+        "heading": "Manage webhooks",
+        "heading_anchor": "manage-webhooks",
+        "line_end": 123,
+        "line_start": 123,
+        "path": "src/content/docs/factories/webhooks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/webhooks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": 404,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:73ab97cdb7ab942b8b34685d1b13687726e5182b2e699a7cffc337954105a391",
+      "claim_id": "sha256:ab8eed35b501100ac7be0f5f5be52524605aba7335bf9f28693ef549bd315e7c",
+      "entity": "warp-managed-webhook",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "supports-renaming",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "On a Warp-managed factory, the dashboard writes each webhook to a definition file, so two actions work differently: rename isn't supported, and instead of **Rotate secret** you [rotate the managed secret](/factories/secrets/#rotating-a-secret) the webhook references in the {VARS.FACTORY_WEB_APP} (or with `oz secret update --team --value SECRET_NAME` on the legacy {VARS.WARP_AGENT_CLI}). The webhook picks up the new value the next time its definition applies, such as when you toggle **Enabled** off and on.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/webhooks.mdx",
+        "content_sha256": "89e5723c5e77d5defbcd47fb5143488f9349ed09097b358427b28e27426402d4",
+        "heading": "Manage webhooks",
+        "heading_anchor": "manage-webhooks",
+        "line_end": 127,
+        "line_start": 127,
+        "path": "src/content/docs/factories/webhooks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/webhooks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "89e5723c5e77d5defbcd47fb5143488f9349ed09097b358427b28e27426402d4",
   "path": "src/content/docs/factories/webhooks.mdx",
   "schema_version": 1
 }
