@@ -30,7 +30,27 @@ On [Enterprise](/enterprise/) plans, resources are configurable up to 32 vCPUs a
 
 ## Concurrency
 
-Warp limits concurrent hosted runs per team. Runs started at the limit are queued until another run completes.
+Warp limits concurrent Warp-hosted work by total allocated CPU (vCPUs) and memory (GB) across your team or workspace, rather than by a fixed number of runs. How many runs execute at the same time depends on the [instance size](/factories/runners/#runner-settings-by-execution-host) each runner requests.
+
+Active Warp-hosted runs (including standalone cloud runs) and prewarmed sandboxes both count toward these limits. Runs that exceed the remaining vCPU or memory capacity wait in the queue until running sandboxes finish and release resources. Self-hosted runs do not count toward Warp-hosted limits.
+
+### Hosted capacity by plan
+
+| Plan | Concurrent CPU | Concurrent memory |
+| --- | --- | --- |
+| Start (and Warp Agent plans) | 24 vCPUs | 64 GB |
+| Scale | 160 vCPUs | 400 GB |
+| Enterprise | 800 vCPUs | 1,600 GB |
+
+For plan features and upgrades, see [Warp Factories plans](/support-and-community/plans-and-billing/factory-billing/#warp-factories-plans). On [Enterprise](/enterprise/) plans, custom capacity limits are available under your contract. Contact your account team or [Warp sales](https://www.warp.dev/contact-sales) if you need higher limits.
+
+### Viewing capacity in Compute settings
+
+Check your workspace limits and current allocations on the **Compute** settings pages in the {VARS.FACTORY_WEB_APP}. Both views show declared sandbox allocations rather than measured CPU or memory utilization, and filters do not change workspace totals or limits.
+
+To see your team's share of the workspace vCPU and memory limits, open the <a href={`${VARS.FACTORY_WEB_APP_URL}/settings/compute`}>Team Compute page in the {VARS.FACTORY_WEB_APP}</a> (in **Settings**, click **Compute**). The "Factories breakdown" table lists each factory's allocated CPU and memory, share of the hosted limit, active run states (`starting`, `running`, `idle`), and prewarmed sandbox counts, alongside standalone runs. Filter the table by factory or host type, or click a factory name to open its Compute settings.
+
+To inspect a single factory, open that factory in the {VARS.FACTORY_WEB_APP}, open **Settings**, and click **Compute**. The page compares the factory's allocations against other workspace allocations and remaining capacity, with "Active agents" and "Prewarmed sandboxes" tables you can filter by runner, agent type, or target. Click **View team Compute** to return to the team view.
 
 ## Networking
 
