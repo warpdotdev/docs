@@ -37,7 +37,7 @@ Warp's built-in Auto models always use Warp-provided inference, even with BYOK c
 
 ## Custom model routing
 
-[Custom routers](/agents/inference/custom-routers/) appear in the `/model` picker alongside individual models. When you select one, the router chooses a concrete model for the conversation using the routing logic you defined. Warp normally reuses that choice for later prompts rather than routing every prompt independently.
+[Custom routers](/agents/inference/custom-routers/) appear in the `/model` picker alongside individual models. The router chooses a concrete model for the conversation when it needs a selection, using the routing logic you defined. Warp normally reuses that choice for later prompts rather than routing every prompt independently.
 
 The CLI loads the same router definitions as the Warp app. These are YAML files in Warp's `custom_model_routers/` directory (`~/.warp/custom_model_routers/` on macOS), plus any team-synced routers your admin shares. [Authoring a router as a file](/agents/inference/custom-routers/#author-a-router-as-a-file) documents the per-platform paths and file format.
 
@@ -56,5 +56,5 @@ The CLI shows usage at three levels:
 * [Model choice](/agents/inference/model-choice/) - Supported models and how automatic model selection works.
 * [Bring Your Own API Key](/agents/inference/bring-your-own-api-key/) - How BYOK works, key storage, and billing behavior.
 * [SuperGrok subscription](/agents/inference/grok-subscription/) - Use Grok models through your xAI account.
-* [Custom routers](/agents/inference/custom-routers/) - Define routing logic that picks a model per task.
+* [Custom routers](/agents/inference/custom-routers/) - Define how Warp chooses a model for a conversation.
 * [{VARS.WARP_CLI} reference](/agents/cli/reference/) - Flags and slash commands, including the API key commands.
