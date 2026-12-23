@@ -355,3 +355,32 @@ test('rewrites root-relative links and images to absolute docs.warp.dev URLs', (
 	);
 	assert.doesNotMatch(markdown, /\]\(\/[^/)]/);
 });
+
+test('escapes pipes in table cells and emits GFM double-tilde strikethrough', () => {
+	const html = createPage(`
+		<p>Strikethrough: <del><code>password</code></del> and <s>old</s>.</p>
+		<table>
+			<thead><tr><th>Secret Type</th><th>Regex Pattern</th></tr></thead>
+			<tbody>
+				<tr>
+					<td>IP V4 Address</td>
+					<td><code>\\b((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.?\\b){4}\\b</code></td>
+				</tr>
+				<tr>
+					<td>Plain union</td>
+					<td>foo | bar</td>
+				</tr>
+			</tbody>
+		</table>
+	`);
+
+	const markdown = convertHtmlToMarkdown(html);
+
+	assert.match(markdown, /Strikethrough: ~~`password`~~ and ~~old~~\./);
+	assert.ok(
+		markdown.includes(
+			'| IP V4 Address | `\\b((25[0-5]\\|(2[0-4]\\|1\\d\\|[1-9]\\|)\\d)\\.?\\b){4}\\b` |',
+		),
+	);
+	assert.ok(markdown.includes('| Plain union | foo \\| bar |'));
+});
