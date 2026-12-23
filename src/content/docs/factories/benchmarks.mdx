@@ -83,24 +83,29 @@ In the suite's configuration, use "Correctness scorer" to override "Judge model"
 
 ### Create tasks from completed runs
 
-For a repository-backed factory definition, open a completed factory run's menu and click **Add to benchmark**. Choose an existing suite, then click **Add task**. The foreman authors a benchmark task for review in the definition repository, rather than inserting it immediately. Review its prompt, correctness criteria, and starting commits before merging.
+For a repository-backed factory definition:
+
+1. Open a completed factory run's menu and click **Add to benchmark**.
+2. Select an existing suite, then click **Add task**. The foreman authors a task for review in the definition repository rather than adding it to the suite.
+3. In the definition repository, review the task's prompt, correctness criteria, and starting commits before merging. Include clarifications from the original conversation in the prompt.
 
 Alternatively, in a suite's **Add task** picker, select completed runs and click **Add task** to start the same authoring workflow.
 
-Include required clarifications from the original conversation in a generated prompt. For a Markdown editor that lacks TOML support:
+Adapt these field values for a task that adds TOML support to a Markdown editor:
 
 * "Prompt" - Add TOML to the code block language picker and syntax highlighting. Preserve the language when saving and reopening a note. Keep existing languages working. Run the repository's documented checks and report their results. Do not push or open pull requests.
-* "Correctness criteria" - TOML is selectable, highlighted, and preserved after reopening. Existing languages still work. The run includes passing results from the required checks.
+* "Correctness criteria" - TOML is selectable, highlighted, and preserved after reopening. Existing languages still work. Required checks pass, with results recorded.
 
 Writing criteria does not execute checks. See [benchmarking models on real tasks](https://www.warp.dev/learn/build-a-self-improving-software-factory/benchmark-models-on-real-tasks) for a complete example.
 
 ### Compare factory definition branches
 
-Test workflow changes before merging them into production. Use a task-scoped suite to evaluate the full workflow. The definition branch selects the workflow. Task commits select the starting application code.
+You can compare a workflow change with production in a task-scoped suite before merging it. The definition branch controls the workflow, while each task's pinned commits set the starting application code.
 
 1. In your factory's [definition repository](/factories/factory-as-code/), create `benchmark/review-stage` from the production branch. Add a review stage, keeping unrelated settings unchanged. Commit and push the branch.
-2. In the suite's **Run** dialog, keep the first setup on production with its current execution settings. Click **Add setup**. In the second setup's "Factory branch" dropdown, select `benchmark/review-stage`.
-3. Use the same tasks, Scorers, judge settings, and repetitions for both setups. Click **Run benchmark**.
+2. In the suite's **Run** dialog, keep the first setup on production with its current execution settings. Click **Add setup**.
+3. In the second setup's "Factory branch" dropdown, select `benchmark/review-stage`.
+4. Use the same tasks, Scorers, judge settings, and repetitions for both setups. Click **Run benchmark**.
 
 For the full example, follow [benchmarking factory configurations](https://www.warp.dev/learn/build-a-self-improving-software-factory/benchmark-factory-configurations).
 
