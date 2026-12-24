@@ -57,7 +57,7 @@ skills/
 
 Workers can also use the legacy `agents/<name>/agent.md` layout, but a single shared-source directory cannot combine `workers/` and `agents/`.
 
-Shared `settings/<name>.yaml` files hold sparse `factory.yaml` settings blocks. They can set shared keys such as `workerDefaults`, `scorerDefaults`, `credentialStrategy`, `networkPolicy`, `hooks`, `mcpServers`, and `selfImprovement`, and can extend other settings blocks with `extends`. They cannot set factory-identity or structural keys: `schemaVersion`, `name`, `alias`, `repositories`, `codeForges`, `blueprint`, or `coordinatorAgent`.
+Shared `settings/<name>.yaml` files hold sparse `factory.yaml` settings blocks. They can set shared keys such as `workerDefaults`, `scorerDefaults`, `credentialStrategy`, `delegation`, `networkPolicy`, `hooks`, `mcpServers`, and `selfImprovement`, and can extend other settings blocks with `extends`. They cannot set factory-identity or structural keys: `schemaVersion`, `name`, `alias`, `repositories`, `codeForges`, `blueprint`, or `coordinatorAgent`.
 
 ### Export manifest (`warp-factory-component-exports.yaml`)
 
