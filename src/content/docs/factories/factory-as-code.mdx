@@ -115,7 +115,7 @@ The [`warp-factory-examples`](https://github.com/warpdotdev/warp-factory-example
 python3 scripts/validate_factory_files.py FACTORY_ROOT
 ```
 
-Replace `FACTORY_ROOT` with the directory containing `factory.yaml`. The script submits factory, worker or agent, automation, runner, scorer, benchmark suite and task, webhook, and skill reference files to Warp's validation service. It reports errors by file and line when available. It doesn't submit router files, self-improvement files, or skill contents.
+Replace `FACTORY_ROOT` with the directory containing `factory.yaml`. The script submits factory, worker or agent, automation, runner, scorer, benchmark suite and task, webhook, and skill reference files to Warp's validation service. It reports errors by file and line when available. It doesn't submit [shared-component import files](#importsaliasyaml), router files, self-improvement files, or skill contents.
 
 Exit `0` means validation passed, `1` means diagnostics were found, and `2` means the definition wasn't validated. Use `--json` for machine-readable results, including deferred name resolutions.
 
@@ -1056,8 +1056,7 @@ The compute size. Set both `vcpus` and `memoryGb`, or omit `instanceShape` for t
 
 ### `platform`
 
-**Required.**
-The operating system and architecture:
+Required for a standalone runner. To inherit the platform from an imported runner, set `extends` and omit `platform`.
 
 | `platform.os` | `platform.arch` | OS-specific settings |
 | --- | --- | --- |
@@ -1425,7 +1424,7 @@ workers:
 | Field | Required | Description |
 | --- | --- | --- |
 | `source` | Yes | Repository shorthand `[<host>:]<owner>/<repo>[@<ref>]` (`github.com`, `gitlab.com`, `dev.azure.com`) or a mapping with `owner`, `repo`, optional `codeForge` (`GITHUB`, `GITLAB`, `AZURE_DEVOPS`), and optional `ref`. Omit the host or `codeForge` only when the factory uses one code forge. |
-| `path` | No | Safe relative subdirectory inside the source repository containing `warp-factory-component-exports.yaml` (no leading `/`, `..`, or `:`). |
+| `path` | No | Non-empty relative path to the subdirectory containing `warp-factory-component-exports.yaml`. Use `/` between directories. Leading `/`, backslashes, colons, and `..` path segments are not allowed. |
 | `bundles` | No | Non-empty list of unique bundle names defined in `warp-factory-component-exports.yaml`. |
 | `blueprints`, `workers`, `settings`, `runners`, `automations`, `scorers`, `routers`, `skills` | No | Per-kind selector objects, each requiring non-empty `include` and accepting optional `exclude`. |
 
