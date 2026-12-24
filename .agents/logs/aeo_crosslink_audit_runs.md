@@ -8,6 +8,16 @@ This log tracks every run of the `aeo_crosslink_audit` skill — both runs that 
 
 ---
 
+## 2026-12-21 — PR opened
+
+- **Run**: https://platform.staging.warp.dev/rBn42naTYeqJPuRZ7i7KOR/runs/01a2991d-db89-7e07-81ff-ce00d5cc1790
+- **Source signals**: Peec available (native MCP, resolved Warp project; bounded 2026-11-21–2026-12-21 prompts, queries, actions, and URL citations), GSC unavailable (GSC_SERVICE_ACCOUNT_CREDENTIALS_JSON missing); Peec and existing-docs fallback completed
+- **PR**: https://github.com/warpdotdev/docs/pull/1274
+- **Links proposed / added**: 4 proposed, 4 added
+- **Pages touched**: src/content/docs/factories/webhooks.mdx, src/content/docs/factories/api-and-sdk/demo-sentry-monitoring-with-sdk.mdx, src/content/docs/factories/security.mdx, src/content/docs/factories/factory-agents/configuration.mdx
+- **Themes**: Sentry webhook and SDK intake → Resolving production incidents with your factory; Factory security and worker configuration → Configuring agent hooks
+- **No-change reason**: N/A
+
 ## 2026-12-14 — PR opened
 
 - **Run**: https://platform.staging.warp.dev/rBn42naTYeqJPuRZ7i7KOR/runs/01a27511-57d0-753b-8165-ca274cfbc9fd
