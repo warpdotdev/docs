@@ -1,12 +1,55 @@
 {
   "claims": [
     {
-      "claim_content_fingerprint": "sha256:a33c231519d575a0782fbb13a6ac3a966cb57da70d5bb61925f85c9a550ca3cc",
-      "claim_id": "sha256:4bd9656924014b8ab99ad77f2220972811f43053895a1a8813192fd023a52a20",
-      "entity": "auto-models",
-      "extraction_confidence": 1.0,
+      "claim_content_fingerprint": "sha256:0aefb88b73797b976bc97257d18c4092e2d08ead3d5ebc0e77ad11d0a6b7e63c",
+      "claim_id": "sha256:01defd3d367d9eb4741a51f28b179151b043373caffe40dac9e45886a102af1e",
+      "entity": "warp-agent",
+      "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "supported-model-ids",
+      "predicate": "selection-options",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp lets you choose from a curated set of large language models to power your agents, or let Warp auto-select the best model for each task. Models from OpenAI, Anthropic, Google, and open source providers are available, with configurable reasoning levels and per-profile defaults. You can also define [custom routers](/agents/inference/custom-routers/) that pick a model for each task using your own logic.",
+      "source": {
+        "canonical_identity": "route:/agents/inference/model-choice",
+        "canonical_route": "/agents/inference/model-choice",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 11,
+        "line_start": 11,
+        "path": "src/content/docs/agents/inference/model-choice.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/model-choice/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "models",
+      "value": {
+        "normalized": "Manual or automatic selection, configurable reasoning and per-profile defaults, and custom routing",
+        "raw": "Manual or automatic selection, configurable reasoning and per-profile defaults, and custom routing",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:655875ad3564d6149c7c617144d6afa3170af51d09e7e73f0b13374e279a7636",
+      "claim_id": "sha256:11b5ab32da6850a6514d02f1f3f84bed2f7102c0cfe5df7d762051c14673b4df",
+      "entity": "warp-auto",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "model-ids",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -25,7 +68,7 @@
       "source": {
         "canonical_identity": "route:/agents/inference/model-choice",
         "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
         "heading": "Auto models",
         "heading_anchor": "auto-models",
         "line_end": 30,
@@ -35,8 +78,8 @@
         "route": "/agents/inference/model-choice/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
+      "source_class": "docs-prose",
+      "topic": "models",
       "value": {
         "normalized": [
           "auto",
@@ -44,14 +87,20 @@
           "auto-genius",
           "auto-open"
         ],
-        "type": "enum"
+        "raw": [
+          "auto",
+          "auto-efficient",
+          "auto-genius",
+          "auto-open"
+        ],
+        "type": "ordered-list"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:1f7aaeaff06cd239132e30c50f0d11de086102ba0acb3975ec80e24c2d5c8a7c",
-      "claim_id": "sha256:b114c061b28665c5e0e4ad1abafbdb6952c01b9f6fdd80156847e141b60679e4",
+      "claim_content_fingerprint": "sha256:4d045de2d847523131c53e0e1d6ef0ff33d4ab906f4be452848146ed6a6c31c8",
+      "claim_id": "sha256:9f1f89aa0323a6ce7692499bca7696c4407a2edf73732f1106f0133ac77acf65",
       "entity": "model-picker",
-      "extraction_confidence": 1.0,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "selection-persists",
       "qualifiers": {
@@ -68,34 +117,35 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Your selection will automatically persist for future prompts.",
+      "quote": "To change models, click the dropdown showing the current model name (for example, _Claude Sonnet 5_) and select a model. The dropdown lists all supported options. Your selection will automatically persist for future prompts.",
       "source": {
         "canonical_identity": "route:/agents/inference/model-choice",
         "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
         "heading": "How to change models",
         "heading_anchor": "how-to-change-models",
-        "line_end": 142,
-        "line_start": 142,
+        "line_end": 144,
+        "line_start": 144,
         "path": "src/content/docs/agents/inference/model-choice.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/inference/model-choice/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
+      "source_class": "docs-prose",
+      "topic": "models",
       "value": {
         "normalized": true,
+        "raw": true,
         "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:ac3db1f3bddd952aa7e0dffd915b919a22d5d94b2a73c69a88fe3fbba6922b96",
-      "claim_id": "sha256:0d2124f9ad9e54a83f645853fd3779dffdfa86236f9ec7a7cf2119a5b4f2c05a",
-      "entity": "model-fallback",
-      "extraction_confidence": 1.0,
+      "claim_content_fingerprint": "sha256:5e5cf13331d746bb61be0eb3e81204a110eb0e3c83337a84539bdfc40ce0d23a",
+      "claim_id": "sha256:f9622d725ce800c2f9432e1ca88a8cfa22faa845e3146b1bbb5833d492a1f7d4",
+      "entity": "custom-router",
+      "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "automatic",
+      "predicate": "model-picker-availability",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -110,211 +160,40 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "If your selected model isn't available, Warp automatically uses a fallback model from a predefined chain to continue your conversation without errors.",
+      "quote": "Beyond the built-in Auto models, you can define your own custom routers that automatically route each task to a concrete model based on task complexity or rules you write. Custom routers appear in the model picker alongside Auto and individual models.",
       "source": {
         "canonical_identity": "route:/agents/inference/model-choice",
         "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Model fallback",
-        "heading_anchor": "model-fallback",
-        "line_end": 156,
-        "line_start": 156,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:a818aed12557328b609946568d5df1626fc50cdc28a730ff87464e6736352205",
-      "claim_id": "sha256:ea82b764409b8390e98adeed3100567b4944e80ec71f4a55823277907b92cd67",
-      "entity": "model-fallback",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "restores-selected-model",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "As soon as your originally selected model becomes available again, Warp automatically switches back to it.",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Model fallback",
-        "heading_anchor": "model-fallback",
-        "line_end": 157,
-        "line_start": 157,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:b102c9c164d3dcacc581f24d8fd8ba5bebaed5339cf405fcc6129f3a58ac8e49",
-      "claim_id": "sha256:0349b4b46520ac3810b4da9b0cecfd37248351d9715755dc16547d3abb487e77",
-      "entity": "agent-profile-base-model",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "used-for-planning",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "The base model is also used for [Planning](/agents/capabilities/planning/).",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Configuring models per Agent Profile",
-        "heading_anchor": "configuring-models-per-agent-profile",
-        "line_end": 162,
-        "line_start": 162,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:25679f5b020f30772ad2a83d9e7d725a53dcefd05a187084fc47ce4ae40c453e",
-      "claim_id": "sha256:4880db7c6aa3c6fdcd6f61643722d2b77a4aa1d15351d3c27bdafa3eb41f530f",
-      "entity": "claude-haiku-5.5",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "has-fixed-default-model-id",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Claude Haiku 5.5 has no fixed default `model_id`; choose one of its effort-specific IDs.",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 77,
-        "line_start": 77,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:f34cada3914354e49b39f19fb23a0deaac21a270ac01c90197fa744d369b1bd4",
-      "claim_id": "sha256:c64573c24fa45ef6a7cbc4f182871512c8ae229c9a6bcab1dd163ef7d3d85441",
-      "entity": "custom-routers",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "appear-in-model-picker",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Custom routers appear in the model picker alongside Auto and individual models.",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
         "heading": "Custom routers",
         "heading_anchor": "custom-routers",
-        "line_end": 146,
-        "line_start": 146,
+        "line_end": 148,
+        "line_start": 148,
         "path": "src/content/docs/agents/inference/model-choice.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/inference/model-choice/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
+      "source_class": "docs-prose",
+      "topic": "models",
       "value": {
         "normalized": true,
+        "raw": true,
         "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:a62dcd15a22981dd4c5f0b50c43cc2c3910b3363a5805acf7e08be67556c60e2",
-      "claim_id": "sha256:aabd6da34679f04623b6477450af8bce55e5da2162138e9dda11e61baa4853d2",
-      "entity": "grok-subscription-models",
-      "extraction_confidence": 1.0,
+      "claim_content_fingerprint": "sha256:2a9fa94657b5119ffa8cb9c3ad8347828bb8f6b79a7893414f37dc808c407855",
+      "claim_id": "sha256:da20eacf2e661f6f7ddc390f516a5c989fb3176a3b631ccf48b3a69af9760582",
+      "entity": "warp-agent",
+      "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "consumes-warp-inference-usage",
+      "predicate": "unavailable-model-behavior",
       "qualifiers": {
-        "actors": [
-          "connected-xai-subscriber"
-        ],
+        "actors": [],
         "architectures": [],
         "environments": [],
-        "exceptions": [
-          "other-applicable-charges"
-        ],
+        "exceptions": [],
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
@@ -324,34 +203,82 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "To use eligible Grok models without Warp-provided inference charges, connect your xAI account.",
+      "quote": "* If your selected model isn't available, Warp automatically uses a fallback model from a predefined chain to continue your conversation without errors.",
       "source": {
         "canonical_identity": "route:/agents/inference/model-choice",
         "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "xAI",
-        "heading_anchor": "xai",
-        "line_end": 117,
-        "line_start": 117,
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "Model fallback",
+        "heading_anchor": "model-fallback",
+        "line_end": 158,
+        "line_start": 158,
         "path": "src/content/docs/agents/inference/model-choice.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/inference/model-choice/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "billing",
+      "source_class": "docs-prose",
+      "topic": "models",
       "value": {
-        "normalized": false,
+        "normalized": [
+          "automatic-predefined-fallback"
+        ],
+        "raw": [
+          "automatic-predefined-fallback"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:07ec71782a44bb9bc7f0235ca0b5f0a5973ab59bd6c987d7ab3dc8707f6bda81",
+      "claim_id": "sha256:29a2ea3b9d00da62fc9e01eff2d0ce847b911392a2ec64c80d38264b075a2042",
+      "entity": "warp-agent",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "restore-original-model",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* As soon as your originally selected model becomes available again, Warp automatically switches back to it.",
+      "source": {
+        "canonical_identity": "route:/agents/inference/model-choice",
+        "canonical_route": "/agents/inference/model-choice",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "Model fallback",
+        "heading_anchor": "model-fallback",
+        "line_end": 159,
+        "line_start": 159,
+        "path": "src/content/docs/agents/inference/model-choice.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/model-choice/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "models",
+      "value": {
+        "normalized": true,
+        "raw": true,
         "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:453c6cbdac0cf4e1580cf96d0c87447a386fb9c1823c74be12ce6cc70b2bf56d",
-      "claim_id": "sha256:f8e51d643007418832cf8306b1bbc41834b6eac003491f38a52ed17b718cdb6b",
-      "entity": "gpt-6-astra",
-      "extraction_confidence": 1.0,
+      "claim_content_fingerprint": "sha256:72a6e0f051a8d080a02c7ea692bd8e4d4e6eda92cbea7cf4aefe3d53b7b5f231",
+      "claim_id": "sha256:e75e0b9c9c8a1570e18b2392600a88f41e24acae6faae5982d484a086cb7f16f",
+      "entity": "provider-zero-data-retention",
+      "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "supported-model-ids",
+      "predicate": "plan-scope",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -366,40 +293,35 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "| GPT-6 Astra | `gpt-6-astra-low`, `gpt-6-astra-medium`, `gpt-6-astra-high`, `gpt-6-astra-xhigh`, `gpt-6-astra-max` |",
+      "quote": "Warp's provider Zero Data Retention (ZDR) agreements apply to supported models on every plan when Warp supplies the provider account. See [Privacy and data control](/support-and-community/privacy-and-security/privacy/#zero-data-retention-zdr) for the policy.",
       "source": {
         "canonical_identity": "route:/agents/inference/model-choice",
         "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "OpenAI",
-        "heading_anchor": "openai",
-        "line_end": 43,
-        "line_start": 43,
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "Zero data retention (ZDR)",
+        "heading_anchor": "zero-data-retention-zdr",
+        "line_end": 189,
+        "line_start": 189,
         "path": "src/content/docs/agents/inference/model-choice.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/inference/model-choice/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
+      "source_class": "docs-prose",
+      "topic": "privacy",
       "value": {
-        "normalized": [
-          "gpt-6-astra-low",
-          "gpt-6-astra-medium",
-          "gpt-6-astra-high",
-          "gpt-6-astra-xhigh",
-          "gpt-6-astra-max"
-        ],
-        "type": "enum"
+        "normalized": "Supported models on every plan using Warp-managed provider accounts",
+        "raw": "Supported models on every plan using Warp-managed provider accounts",
+        "type": "free-text"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:5a068ec6b586c32dee247ec27a36d34d93663b0e7216331d095042f7409581bf",
-      "claim_id": "sha256:e959ba453e62fb19b7e9f9fe5b452619e64819a7d209423154870139a1a9d97f",
-      "entity": "gpt-6.1-sol",
-      "extraction_confidence": 1.0,
+      "claim_content_fingerprint": "sha256:6207c36f020ebf19c4c6a14a2eaac8c471101ab721e6c985391ee28653bdcffb",
+      "claim_id": "sha256:99fe2319301ef356662ccf883cd9217cf2e69723864a3fe220ff0c382bda1d9d",
+      "entity": "anthropic",
+      "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "supported-model-ids",
+      "predicate": "requires-provider-retention",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -414,1886 +336,88 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "| GPT-6.1 Sol | `gpt-6-1-sol-low`, `gpt-6-1-sol-medium`, `gpt-6-1-sol-high`, `gpt-6-1-sol-xhigh`, `gpt-6-1-sol-max` |",
+      "quote": "This list applies to Warp-managed inference in both Warp Terminal and factory runs.\n\nAnthropic requires data retention for safety, abuse monitoring, and compliance. This requirement applies to the following models at every effort level:\n\n* Claude Fable 5\n* Claude Fable 5.1\n* Claude Fable 5.2\n* Claude Opus 5.6",
       "source": {
         "canonical_identity": "route:/agents/inference/model-choice",
         "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "OpenAI",
-        "heading_anchor": "openai",
-        "line_end": 44,
-        "line_start": 44,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gpt-6-1-sol-low",
-          "gpt-6-1-sol-medium",
-          "gpt-6-1-sol-high",
-          "gpt-6-1-sol-xhigh",
-          "gpt-6-1-sol-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:2378adbc8eb7b8639066365af2b3c383ec5e7913663d46ca317c082f02f92152",
-      "claim_id": "sha256:8d30bcb975dac7146f756e9443cf78bc53fb3725df49e4f9669d2e3822d1690e",
-      "entity": "gpt-6.1-terra",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| GPT-6.1 Terra | `gpt-6-1-terra-low`, `gpt-6-1-terra-medium`, `gpt-6-1-terra-high`, `gpt-6-1-terra-xhigh` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "OpenAI",
-        "heading_anchor": "openai",
-        "line_end": 45,
-        "line_start": 45,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gpt-6-1-terra-low",
-          "gpt-6-1-terra-medium",
-          "gpt-6-1-terra-high",
-          "gpt-6-1-terra-xhigh"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:07f39d6e9de99098aebac10a59ecc9c9fc6ad5ef83015ae0f38187a6394e1f75",
-      "claim_id": "sha256:ab5e127d7815022570062cd887e09122bdcf6e77a4b6e33d567290b139760a9c",
-      "entity": "gpt-6-sol",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| GPT-6 Sol | `gpt-6-sol-low`, `gpt-6-sol-medium`, `gpt-6-sol-high`, `gpt-6-sol-xhigh`, `gpt-6-sol-max` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "OpenAI",
-        "heading_anchor": "openai",
-        "line_end": 46,
-        "line_start": 46,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gpt-6-sol-low",
-          "gpt-6-sol-medium",
-          "gpt-6-sol-high",
-          "gpt-6-sol-xhigh",
-          "gpt-6-sol-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:e4d3c355136b81b83e3f1a49c89a63989bd82197a43f768197776234319ce01a",
-      "claim_id": "sha256:504c4308a031f53a896cb7cf1ae552c09c083497bdb01333a0ad5d5f0d408415",
-      "entity": "gpt-6-luna",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| GPT-6 Luna | `gpt-6-luna-low`, `gpt-6-luna-medium`, `gpt-6-luna-high`, `gpt-6-luna-xhigh`, `gpt-6-luna-max` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "OpenAI",
-        "heading_anchor": "openai",
-        "line_end": 47,
-        "line_start": 47,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gpt-6-luna-low",
-          "gpt-6-luna-medium",
-          "gpt-6-luna-high",
-          "gpt-6-luna-xhigh",
-          "gpt-6-luna-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:e9f3311d5c81ea7a3c239d5fcc4a8e80e999269b83b4a35ab31cb0aaa3f12ddf",
-      "claim_id": "sha256:08068a585ebc0e0a75efb0219bd74d479f72ce0d26d3e1d92e5a591b766565a2",
-      "entity": "gpt-5.6-sol",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| GPT-5.6 Sol | `gpt-5-6-sol-low`, `gpt-5-6-sol-medium`, `gpt-5-6-sol-high`, `gpt-5-6-sol-xhigh` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "OpenAI",
-        "heading_anchor": "openai",
-        "line_end": 48,
-        "line_start": 48,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gpt-5-6-sol-low",
-          "gpt-5-6-sol-medium",
-          "gpt-5-6-sol-high",
-          "gpt-5-6-sol-xhigh"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:8f4ae29f8fa9c20bbaf5cb8ff0431e8d885696e5dc8a0168b71d249b807ad65e",
-      "claim_id": "sha256:b4a90e5276573066b9ca3da613f81f4c5ab0959cc1db0d3ab3109837d39436cf",
-      "entity": "gpt-5.6-terra",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| GPT-5.6 Terra | `gpt-5-6-terra-low`, `gpt-5-6-terra-medium`, `gpt-5-6-terra-high`, `gpt-5-6-terra-xhigh` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "OpenAI",
-        "heading_anchor": "openai",
-        "line_end": 49,
-        "line_start": 49,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gpt-5-6-terra-low",
-          "gpt-5-6-terra-medium",
-          "gpt-5-6-terra-high",
-          "gpt-5-6-terra-xhigh"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:ccc2bda7984e611bbf17d5562c805ad22689351be4a37824fc641a4f50f17b74",
-      "claim_id": "sha256:f4c04f72a4f2459996a25d6509e66e2f86ca589bbad3cc761ed0c86ce0006a15",
-      "entity": "gpt-5.6-luna",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| GPT-5.6 Luna | `gpt-5-6-luna-low`, `gpt-5-6-luna-medium`, `gpt-5-6-luna-high`, `gpt-5-6-luna-xhigh` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "OpenAI",
-        "heading_anchor": "openai",
-        "line_end": 50,
-        "line_start": 50,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gpt-5-6-luna-low",
-          "gpt-5-6-luna-medium",
-          "gpt-5-6-luna-high",
-          "gpt-5-6-luna-xhigh"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:b94fcb4f8c58991b902a842540a4a7db28706b996abd7b8fd0aa9e08169f24cc",
-      "claim_id": "sha256:4ebd392d7f68a344b0f965626bb6778801831d24c80e72e42fd845853f94c487",
-      "entity": "gpt-5.5",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| GPT-5.5 | `gpt-5-5-low`, `gpt-5-5-medium`, `gpt-5-5-high`, `gpt-5-5-xhigh` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "OpenAI",
-        "heading_anchor": "openai",
-        "line_end": 51,
-        "line_start": 51,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gpt-5-5-low",
-          "gpt-5-5-medium",
-          "gpt-5-5-high",
-          "gpt-5-5-xhigh"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:d15b6e5bdc1a317df966e315c2b00e9fa98a33b355913f6c19623a1e06842c2e",
-      "claim_id": "sha256:50b0ce01f3caadac9949a42786af6b596f6edda93c7e0df47b5a47c72d0bdea8",
-      "entity": "gpt-5.4",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| GPT-5.4 | `gpt-5-4-low`, `gpt-5-4-medium`, `gpt-5-4-high`, `gpt-5-4-xhigh` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "OpenAI",
-        "heading_anchor": "openai",
-        "line_end": 52,
-        "line_start": 52,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gpt-5-4-low",
-          "gpt-5-4-medium",
-          "gpt-5-4-high",
-          "gpt-5-4-xhigh"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:98971730b95c6519d56afc7729f2630f4624c734be3a1077cdfe5fd0d1afe19b",
-      "claim_id": "sha256:156b646c2431a4730a2157978159863042f2e64f0a2aee6eac41b73037477723",
-      "entity": "claude-opus-5.5",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Claude Opus 5.5 | `claude-5-5-opus-low`, `claude-5-5-opus-medium`, `claude-5-5-opus-high`, `claude-5-5-opus-xhigh`, `claude-5-5-opus-xhigh-fast`, `claude-5-5-opus-max` | `claude-5-5-opus-high` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 62,
-        "line_start": 62,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "claude-5-5-opus-low",
-          "claude-5-5-opus-medium",
-          "claude-5-5-opus-high",
-          "claude-5-5-opus-xhigh",
-          "claude-5-5-opus-xhigh-fast",
-          "claude-5-5-opus-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:d61665bff252b0d572d4949657b9c059d53a86b0a9202f3f9768a98dd7ac1bc9",
-      "claim_id": "sha256:2118e152bae82c13d55e981056829e62b882eb6ad5a3c3ece6e7a40a8f78ab3c",
-      "entity": "claude-opus-5",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Claude Opus 5 | `claude-5-opus-low`, `claude-5-opus-medium`, `claude-5-opus-high`, `claude-5-opus-xhigh`, `claude-5-opus-xhigh-fast`, `claude-5-opus-max` | `claude-5-opus-high` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 63,
-        "line_start": 63,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "claude-5-opus-low",
-          "claude-5-opus-medium",
-          "claude-5-opus-high",
-          "claude-5-opus-xhigh",
-          "claude-5-opus-xhigh-fast",
-          "claude-5-opus-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:c03f2bce80ddb28606d7193a07c4a909f5c45ca2400d0c726e8109bf7d3b152d",
-      "claim_id": "sha256:f3109ec0dab6b45dcbc7870e2e67f791fc528e8657fc9fdac125e09f2cd157c1",
-      "entity": "claude-fable-5.2",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Claude Fable 5.2 | `claude-5-2-fable-low`, `claude-5-2-fable-medium`, `claude-5-2-fable-high`, `claude-5-2-fable-xhigh`, `claude-5-2-fable-max` | Choose an effort-specific ID |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 64,
-        "line_start": 64,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "claude-5-2-fable-low",
-          "claude-5-2-fable-medium",
-          "claude-5-2-fable-high",
-          "claude-5-2-fable-xhigh",
-          "claude-5-2-fable-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:8c42892421dcd54767c6dfaf49898a212977f9f86ad25c19261dcb060b1458c6",
-      "claim_id": "sha256:0c9304516191c78c8769c256f3a69f689889523c3370e7c23c19bb0cfc7ca6c9",
-      "entity": "claude-fable-5.1",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Claude Fable 5.1 | `claude-5-1-fable-low`, `claude-5-1-fable-medium`, `claude-5-1-fable-high`, `claude-5-1-fable-xhigh`, `claude-5-1-fable-max` | `claude-5-1-fable-high` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 65,
-        "line_start": 65,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "claude-5-1-fable-low",
-          "claude-5-1-fable-medium",
-          "claude-5-1-fable-high",
-          "claude-5-1-fable-xhigh",
-          "claude-5-1-fable-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:52450e0e915e79b37316817c8720b074b5d31a31247ab665c992bc343cdb6d6b",
-      "claim_id": "sha256:e074814ed844d182a8805bc965e63aa00035a3ba8e8392c6ab7ed3dd7f92447d",
-      "entity": "claude-fable-5",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Claude Fable 5 | `claude-5-fable-low`, `claude-5-fable-medium`, `claude-5-fable-high`, `claude-5-fable-xhigh`, `claude-5-fable-max` | `claude-5-fable-high` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 66,
-        "line_start": 66,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "claude-5-fable-low",
-          "claude-5-fable-medium",
-          "claude-5-fable-high",
-          "claude-5-fable-xhigh",
-          "claude-5-fable-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:8bec8c5640db00648ada98df3b7d5e2e49fef8fc1ec9393f47b5d348d31d8621",
-      "claim_id": "sha256:ac8455a40d855d2e5e0c2bb0d80d26a8bdd141c3d5f294bf33e09f7f06e86fd2",
-      "entity": "claude-sonnet-5.5",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Claude Sonnet 5.5 | `claude-5-5-sonnet-low`, `claude-5-5-sonnet-medium`, `claude-5-5-sonnet-high`, `claude-5-5-sonnet-xhigh`, `claude-5-5-sonnet-max` | `claude-5-5-sonnet-xhigh` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 67,
-        "line_start": 67,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "claude-5-5-sonnet-low",
-          "claude-5-5-sonnet-medium",
-          "claude-5-5-sonnet-high",
-          "claude-5-5-sonnet-xhigh",
-          "claude-5-5-sonnet-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:ba55e1eccf4290c81f957a87923afe0d97da3682ef5947fec424484cdd840be3",
-      "claim_id": "sha256:ef5adc86d1ffd70875600c43cccd895d2479f64c5690d431160e061dd7f2a555",
-      "entity": "claude-sonnet-5",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Claude Sonnet 5 | `claude-5-sonnet-low`, `claude-5-sonnet-medium`, `claude-5-sonnet-high`, `claude-5-sonnet-xhigh`, `claude-5-sonnet-max` | `claude-5-sonnet-xhigh` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 68,
-        "line_start": 68,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "claude-5-sonnet-low",
-          "claude-5-sonnet-medium",
-          "claude-5-sonnet-high",
-          "claude-5-sonnet-xhigh",
-          "claude-5-sonnet-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:0c45e51ffefc5d06eb59f16b797a611b72e4061d4cf7f753274c25aeb948cbe4",
-      "claim_id": "sha256:09fe72f9853454a25dca0c3187249f7c33d66793b603cbc4eaaddf97fb6252d5",
-      "entity": "claude-opus-4.8",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Claude Opus 4.8 | `claude-4-8-opus-low`, `claude-4-8-opus-medium`, `claude-4-8-opus-high`, `claude-4-8-opus-xhigh`, `claude-4-8-opus-xhigh-fast`, `claude-4-8-opus-max` | `claude-4-8-opus-xhigh` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 69,
-        "line_start": 69,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "claude-4-8-opus-low",
-          "claude-4-8-opus-medium",
-          "claude-4-8-opus-high",
-          "claude-4-8-opus-xhigh",
-          "claude-4-8-opus-xhigh-fast",
-          "claude-4-8-opus-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:37fae09bdd4e52847df4a7f2967ef6c8de06947a3c779ab66b38137ac9bb89b2",
-      "claim_id": "sha256:8ec49d2561734613afcbb3125f0b261b27695fdcb1c232f718896fec11e02eda",
-      "entity": "claude-opus-4.7",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Claude Opus 4.7 | `claude-4-7-opus-high`, `claude-4-7-opus-xhigh`, `claude-4-7-opus-max` | `claude-4-7-opus-xhigh` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 70,
-        "line_start": 70,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "claude-4-7-opus-high",
-          "claude-4-7-opus-xhigh",
-          "claude-4-7-opus-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:86d3d0aee2b6aaa170f28ab78ca6c1c815e79f4ed9184b7a5e6989532d043e00",
-      "claim_id": "sha256:6d387a2c640862e99a65019d085505d8c1a1b1d616cf6146058162578729eaf8",
-      "entity": "claude-opus-4.6",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Claude Opus 4.6 | `claude-4-6-opus-high`, `claude-4-6-opus-max` | `claude-4-6-opus-high` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 71,
-        "line_start": 71,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "claude-4-6-opus-high",
-          "claude-4-6-opus-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:49e62c20b378d19f98b8e451406a2feedc53fd2fd3ba66b977498935687e63ab",
-      "claim_id": "sha256:aefcc309e9734fc05b79aec7fd0e40fe4f54d5e41d663fe2b38bfdeaa3c23c38",
-      "entity": "claude-sonnet-4.6",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Claude Sonnet 4.6 | `claude-4-6-sonnet-high`, `claude-4-6-sonnet-max` | `claude-4-6-sonnet-high` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 72,
-        "line_start": 72,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "claude-4-6-sonnet-high",
-          "claude-4-6-sonnet-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:50e17f8bc3ac4c88097ca1f4da05c0acd62223f8eb7fee66d3ce6b405346e063",
-      "claim_id": "sha256:aac76c3f155cb8151d0e48b6f00e838ad1042e75261c54a4f890e887b117f988",
-      "entity": "claude-opus-4.5",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Claude Opus 4.5 | `claude-4-5-opus`, `claude-4-5-opus-thinking` | `claude-4-5-opus` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 73,
-        "line_start": 73,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "claude-4-5-opus",
-          "claude-4-5-opus-thinking"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:cbfbf3f54870255f5bd0178b8b23a4488793033e07d1273fe816b063d87e8692",
-      "claim_id": "sha256:049c08239e322361815465aa8ab6f1a9ea6c1d23e3925aba8394028b0723cb74",
-      "entity": "claude-haiku-5.5",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Claude Haiku 5.5 | `claude-5-5-haiku-low`, `claude-5-5-haiku-medium`, `claude-5-5-haiku-high`, `claude-5-5-haiku-xhigh`, `claude-5-5-haiku-max` | \u2014 |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 74,
-        "line_start": 74,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "claude-5-5-haiku-low",
-          "claude-5-5-haiku-medium",
-          "claude-5-5-haiku-high",
-          "claude-5-5-haiku-xhigh",
-          "claude-5-5-haiku-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:7351315d4057f761cdd58ce3356a96e24e12c41d9cf3100f2de39ab4a0039e74",
-      "claim_id": "sha256:6c2d32578f5268f0c930ac1d342138370b50accb05c09fd95608da596d1b6193",
-      "entity": "claude-haiku-4.5",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Claude Haiku 4.5 | `claude-4-5-haiku` | `claude-4-5-haiku` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 75,
-        "line_start": 75,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "claude-4-5-haiku"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:63bd3d07f4ca095778e040e6c6465f8b6326a668b3e5047a9a1fc9ac18c195e0",
-      "claim_id": "sha256:8b7e7498be22b1efca3ad514d7a917b0e5067c79a369a044c8922e611fe421c6",
-      "entity": "gemini-4-argon",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Gemini 4 Argon | `gemini-4-argon` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Google",
-        "heading_anchor": "google",
-        "line_end": 90,
-        "line_start": 90,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gemini-4-argon"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:4d003d968d4ae79d5b15625e19262da344786eeabd6f915bfa26c8e1559bcfdc",
-      "claim_id": "sha256:a2e5e80346e8fb0a39ac6f30e78aebd1e0da74193a76706664175064b6e14e54",
-      "entity": "gemini-3.1-pro",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Gemini 3.1 Pro | `gemini-3.1-pro` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Google",
-        "heading_anchor": "google",
-        "line_end": 91,
-        "line_start": 91,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gemini-3.1-pro"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:cad45704b052aeb3f4d227a6c56d1d41692aca5166d328537ffaedb108733c3a",
-      "claim_id": "sha256:734e4c644c4fc390f1d406ddce7ee887f1f2b51ee51ce2e0ec426bc683f608cf",
-      "entity": "gemini-3.8-flash",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Gemini 3.8 Flash | `gemini-3.8-flash` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Google",
-        "heading_anchor": "google",
-        "line_end": 92,
-        "line_start": 92,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gemini-3.8-flash"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:d53fd4a9d6b57e0b03ce810379b4acb1b2132ee1035811e0f381b36e85112089",
-      "claim_id": "sha256:f7fe9ac3275a3c19b7343d674285ebe7d7d43917ae3e2e0560a2bcd16d24fc29",
-      "entity": "gemini-3.7-flash",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Gemini 3.7 Flash | `gemini-3.7-flash` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Google",
-        "heading_anchor": "google",
-        "line_end": 93,
-        "line_start": 93,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gemini-3.7-flash"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:a391b900ccb2c6021c01e827574d6815b78261addcb9112a65b58ccac28cef5b",
-      "claim_id": "sha256:ca4e7b1518a939986c9ab5037b8cc25e7008db228d9d6d048aa139ce7a0a42ea",
-      "entity": "gemini-3.6-flash",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Gemini 3.6 Flash | `gemini-3.6-flash` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Google",
-        "heading_anchor": "google",
-        "line_end": 94,
-        "line_start": 94,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gemini-3.6-flash"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:5119c5eb4e0195435a3841adcac12c98c39818f6acaa332fd39b18a1d63719c9",
-      "claim_id": "sha256:6d5e8d0fbd13c0fb4407925415ff8a20c643aa0d1bab9578cd1b083957171eec",
-      "entity": "gemini-3.5-flash",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Gemini 3.5 Flash | `gemini-3.5-flash` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Google",
-        "heading_anchor": "google",
-        "line_end": 95,
-        "line_start": 95,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gemini-3.5-flash"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:3e14563991fedaa3186c9ddd6740c206856b13b555c23dfe9207542ca83a6430",
-      "claim_id": "sha256:9c0e0aecf52aea1e1cfcfbc5ae56628df98679c53ca507fa45de02ccfd1c8341",
-      "entity": "grok-4.7",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Grok 4.7 | `grok-4-7-low` | Low |\n| Grok 4.7 | `grok-4-7-medium` | Medium |\n| Grok 4.7 | `grok-4-7-high` | High |\n| Grok 4.7 | `grok-4-7-xhigh` | Extra High |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "xAI",
-        "heading_anchor": "xai",
-        "line_end": 104,
-        "line_start": 101,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "grok-4-7-low",
-          "grok-4-7-medium",
-          "grok-4-7-high",
-          "grok-4-7-xhigh"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:8365edf95d5c2097e625c4018a7f96ec4ad03191c11923fd35006d80754f99e4",
-      "claim_id": "sha256:633ef9a9863b9d9fa65c2aa4e1ea1945844abb4e7993e5c965fd93571658f634",
-      "entity": "grok-4.6",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Grok 4.6 | `grok-4-6-low` | Low |\n| Grok 4.6 | `grok-4-6-medium` | Medium |\n| Grok 4.6 | `grok-4-6-high` | High |\n| Grok 4.6 | `grok-4-6-xhigh` | Extra High |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "xAI",
-        "heading_anchor": "xai",
-        "line_end": 108,
-        "line_start": 105,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "grok-4-6-low",
-          "grok-4-6-medium",
-          "grok-4-6-high",
-          "grok-4-6-xhigh"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:0b81da522982fc0768c42bbbcfae857afaa52ad0212a6c073e6266896d921216",
-      "claim_id": "sha256:396eebe8da7c09a0120ed694b66508a14978bc64dc88cbea6d6e5852b4176c86",
-      "entity": "grok-4.5",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Grok 4.5 | `grok-4-5-low` | Low |\n| Grok 4.5 | `grok-4-5-medium` | Medium |\n| Grok 4.5 | `grok-4-5-high` | High |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "xAI",
-        "heading_anchor": "xai",
-        "line_end": 111,
-        "line_start": 109,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "grok-4-5-low",
-          "grok-4-5-medium",
-          "grok-4-5-high"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:ac41e46ec8be44886c759b0f9e4402fba2ec968fa63891f277bacf8313bf3eef",
-      "claim_id": "sha256:fadb65483b5d3391673f3f2ff9bc5522fc6bef8e52ea38f530d14c122cec57e6",
-      "entity": "grok-4.3",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Grok 4.3 | `grok-4-3-low` | Low |\n| Grok 4.3 | `grok-4-3-medium` | Medium |\n| Grok 4.3 | `grok-4-3-high` | High |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "xAI",
-        "heading_anchor": "xai",
-        "line_end": 114,
-        "line_start": 112,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "grok-4-3-low",
-          "grok-4-3-medium",
-          "grok-4-3-high"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:6f4506542971eab9596de50811eee8bc97eea753d1033ea21f51b59f66a3edb6",
-      "claim_id": "sha256:c4a51b5c0e31734b88497b60f4bf239b855be3554d4cbb45a39f6fe6c5fd4bbd",
-      "entity": "grok-build-0.1",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Grok Build 0.1 | `grok-build-0.1` | \u2014 |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "xAI",
-        "heading_anchor": "xai",
-        "line_end": 115,
-        "line_start": 115,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "grok-build-0.1"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:5d179ada3a4ba42c15e697a9a6a763252b3dc0ecdc5e7fe1671571f98faad4ca",
-      "claim_id": "sha256:c24f171ca8fd63b2687dc5776f599c761948d2522a119b430608810a08e91ce2",
-      "entity": "glm-5.3",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| GLM 5.3 | `glm-5.3-fireworks` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Hosted models (via [Fireworks AI](https://fireworks.ai))",
-        "heading_anchor": "hosted-models-via-fireworks-aihttpsfireworksai",
-        "line_end": 125,
-        "line_start": 125,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "glm-5.3-fireworks"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:583d6ae24a0697caf1faff220b7dca0886b35294a38f491a5508a193bb575645",
-      "claim_id": "sha256:1b2157c348c1f8240053fb23fe78874313ae4366463a332fd2e65a43f88278fd",
-      "entity": "glm-5.3-flash",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| GLM 5.3 Flash | `glm-5.3-flash-fireworks` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Hosted models (via [Fireworks AI](https://fireworks.ai))",
-        "heading_anchor": "hosted-models-via-fireworks-aihttpsfireworksai",
-        "line_end": 126,
-        "line_start": 126,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "glm-5.3-flash-fireworks"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:952f5ecfed3ed4463c51e755a602338ad6f2dce8754179adb8812631078f0cc0",
-      "claim_id": "sha256:46f8e837a544168aeb02fb4c97d5519b2898e6432514e9c2c7825b76410442b2",
-      "entity": "kimi-k3",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Kimi K3 | `kimi-k3-fireworks` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Hosted models (via [Fireworks AI](https://fireworks.ai))",
-        "heading_anchor": "hosted-models-via-fireworks-aihttpsfireworksai",
-        "line_end": 128,
-        "line_start": 128,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "kimi-k3-fireworks"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:ea10f635c06932c894e6b94df16199fcf622baf67839253dc2fcf41118ffe8f4",
-      "claim_id": "sha256:4bc33206c54269fb7bf3685cb7e674396ad918119364ea2f665678134a3deaff",
-      "entity": "minimax-3",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Minimax 3 | `minimax-3-fireworks` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Hosted models (via [Fireworks AI](https://fireworks.ai))",
-        "heading_anchor": "hosted-models-via-fireworks-aihttpsfireworksai",
-        "line_end": 129,
-        "line_start": 129,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "minimax-3-fireworks"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:7c2745edc25e14d2b5a621faca16698bec2d46ff33be6380e329831aed313cff",
-      "claim_id": "sha256:bcedbf32ba29002b397a7f32b424dd8cf32f951af4b34b48115bdba095a4e4b2",
-      "entity": "qwen-3.8-max",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Qwen 3.8 Max | `qwen-3.8-max-fireworks` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Hosted models (via [Fireworks AI](https://fireworks.ai))",
-        "heading_anchor": "hosted-models-via-fireworks-aihttpsfireworksai",
-        "line_end": 130,
-        "line_start": 130,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "qwen-3.8-max-fireworks"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:7da62093a7f86985add31ba6abbdf593208e34a3876a6f7bb30c9ab93065027f",
-      "claim_id": "sha256:ac7d8eaa31799c949fd60ee16e95d1bb4013403c9c327cb8e8c163acdf61199e",
-      "entity": "deepseek-v4.1-flash",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| DeepSeek V4.1 Flash | `deepseek-v4.1-flash-fireworks` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Hosted models (via [Fireworks AI](https://fireworks.ai))",
-        "heading_anchor": "hosted-models-via-fireworks-aihttpsfireworksai",
-        "line_end": 131,
-        "line_start": 131,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "deepseek-v4.1-flash-fireworks"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:b4b8e6b14029c135bd4eb57f1b40163a1008db2d929d0bbea94f09d9ad11e4ec",
-      "claim_id": "sha256:a5efa9f2dd76db67148d3322f112c97c919ed6166e58044dc1d4c2abe7099a2d",
-      "entity": "customer-ai-data",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "retained-by-model-provider",
-      "qualifiers": {
-        "actors": [
-          "anthropic"
-        ],
-        "architectures": [],
-        "environments": [
-          "warp-managed-inference"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": [
-          "claude-fable-5",
-          "claude-fable-5.1",
-          "claude-fable-5.2"
-        ]
-      },
-      "quote": "Anthropic requires data retention for safety, abuse monitoring, and compliance. This requirement applies to the following models at every effort level:\n\n* Claude Fable 5\n* Claude Fable 5.1\n* Claude Fable 5.2",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
         "heading": "Models that require data retention",
         "heading_anchor": "models-that-require-data-retention",
-        "line_end": 201,
+        "line_end": 204,
         "line_start": 197,
         "path": "src/content/docs/agents/inference/model-choice.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/inference/model-choice/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "privacy",
+      "source_class": "docs-prose",
+      "topic": "retention",
       "value": {
-        "normalized": true,
+        "normalized": [
+          "Claude Fable 5",
+          "Claude Fable 5.1",
+          "Claude Fable 5.2",
+          "Claude Opus 5.6"
+        ],
+        "raw": [
+          "Claude Fable 5",
+          "Claude Fable 5.1",
+          "Claude Fable 5.2",
+          "Claude Opus 5.6"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3354227824db3dfc27a8fe53a99515cbe62a2ac8996296e7bc4ed5497a26095b",
+      "claim_id": "sha256:76e85121baafe01669b333f8b72f5bfd6f861595b012cc551a1738bb4153deeb",
+      "entity": "anthropic",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "help-improve-warp-overrides-retention",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Turning off the **Help improve Warp** toggle doesn't remove these retention requirements.",
+      "source": {
+        "canonical_identity": "route:/agents/inference/model-choice",
+        "canonical_route": "/agents/inference/model-choice",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "Models that require data retention",
+        "heading_anchor": "models-that-require-data-retention",
+        "line_end": 206,
+        "line_start": 206,
+        "path": "src/content/docs/agents/inference/model-choice.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/model-choice/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "retention",
+      "value": {
+        "normalized": false,
+        "raw": false,
         "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:aeca741c30fc6e04b3989f0539ea78d14d3c9b4768967e65ff48c084ac3812be",
-      "claim_id": "sha256:82d0dab5e763d491e005bc259fb8610ec4f308418646f33c27e0b426ec085d4a",
-      "entity": "claude-fable-models",
-      "extraction_confidence": 1.0,
+      "claim_content_fingerprint": "sha256:11f6e64fca3656efa3d471d0a837bb4461aa6c4b4b327b78a3540339a57caa04",
+      "claim_id": "sha256:89dd4308a923258c41a616c0239748e2037407eb201fe9e6dcd3a4025e3027a8",
+      "entity": "anthropic-retention-models",
+      "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "enterprise-enabled-by-default",
+      "predicate": "default-enabled",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -2308,508 +432,37 @@
         "release_statuses": [],
         "shells": [],
         "time_scope": null,
-        "versions": [
-          "claude-fable-5",
-          "claude-fable-5.1",
-          "claude-fable-5.2"
-        ]
+        "versions": []
       },
-      "quote": "For Enterprise teams, these models are disabled by default and a workspace admin must enable them",
+      "quote": "For Enterprise teams, these models are disabled by default and a workspace admin must enable them in the [Admin Panel](/enterprise/team-management/admin-panel/#models-settings).",
       "source": {
         "canonical_identity": "route:/agents/inference/model-choice",
         "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
         "heading": "Models that require data retention",
         "heading_anchor": "models-that-require-data-retention",
-        "line_end": 205,
-        "line_start": 205,
+        "line_end": 208,
+        "line_start": 208,
         "path": "src/content/docs/agents/inference/model-choice.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/inference/model-choice/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
+      "source_class": "docs-prose",
+      "topic": "permissions",
       "value": {
         "normalized": false,
+        "raw": false,
         "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:33f51eb0d537141bd3c715e9b96b44036900186736670fc8a2a44a3aa4b806ff",
-      "claim_id": "sha256:001052a143a27c2f683cf2314aef6c795fdaaa87a3c6a961f128bfb40a9ed802",
-      "entity": "claude-fable-models",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "help-improve-warp-disables-provider-retention",
-      "qualifiers": {
-        "actors": [
-          "anthropic"
-        ],
-        "architectures": [],
-        "environments": [
-          "warp-managed-inference"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": [
-          "claude-fable-5",
-          "claude-fable-5.1",
-          "claude-fable-5.2"
-        ]
-      },
-      "quote": "Turning off the **Help improve Warp** toggle doesn't remove these retention requirements.",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Models that require data retention",
-        "heading_anchor": "models-that-require-data-retention",
-        "line_end": 203,
-        "line_start": 203,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "privacy",
-      "value": {
-        "normalized": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:35ed97bb4b9fef9a5dcd43f21830aa689dc1f1d71fa5b67d4d34d72600c3826e",
-      "claim_id": "sha256:e4592cda0239eb8a78bd58a14dfff04f962a16677c513ad36e7c1179f02d5aef",
-      "entity": "warp-managed-inference",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "zero-data-retention-available",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "warp-managed-inference"
-        ],
-        "exceptions": [
-          "provider-retention-required-models"
-        ],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Warp's provider Zero Data Retention (ZDR) agreements apply to supported models on every plan when Warp supplies the provider account.",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Zero data retention (ZDR)",
-        "heading_anchor": "zero-data-retention-zdr",
-        "line_end": 187,
-        "line_start": 187,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "privacy",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:fc45e0b24722032b2b4d3ed9f90465cd8de359daf9a63ffa62061c77d8824f0c",
-      "claim_id": "sha256:936feca66ebc6f2c76e317ed2b141b9277350939b83f9748a92ce07d11573a59",
-      "entity": "customer-managed-inference",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "model-outside-exception-list-proves-zdr",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Choosing a model outside this list doesn't establish ZDR coverage for requests through your own provider account.",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Models that require data retention",
-        "heading_anchor": "models-that-require-data-retention",
-        "line_end": 207,
-        "line_start": 207,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "privacy",
-      "value": {
-        "normalized": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:ddb048043d30d9cf0c2ee1c53503a32e03b2725b7e906d383bef5bac6ca54746",
-      "claim_id": "sha256:1dd0cadc032e006c007ea0b0d6c0c4220fb0ca37acec86a1d9a7fcf6b68c4171",
-      "entity": "gpt-6.2-astra",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| GPT-6.2 Astra | `gpt-6-2-astra-low`, `gpt-6-2-astra-medium`, `gpt-6-2-astra-high`, `gpt-6-2-astra-xhigh`, `gpt-6-2-astra-max` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "OpenAI",
-        "heading_anchor": "openai",
-        "line_end": 41,
-        "line_start": 41,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gpt-6-2-astra-low",
-          "gpt-6-2-astra-medium",
-          "gpt-6-2-astra-high",
-          "gpt-6-2-astra-xhigh",
-          "gpt-6-2-astra-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:864a8dcfd99cf974aef4e697595c2fb58a095050dca1e8162050150ad9ea20a4",
-      "claim_id": "sha256:323f693283539a1cfecf9781293e4b8ed663ae330aa4dde6c6f337d3e50bdd7f",
-      "entity": "gpt-6.2-sol",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| GPT-6.2 Sol | `gpt-6-2-sol-low`, `gpt-6-2-sol-medium`, `gpt-6-2-sol-high`, `gpt-6-2-sol-xhigh`, `gpt-6-2-sol-max` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "OpenAI",
-        "heading_anchor": "openai",
-        "line_end": 42,
-        "line_start": 42,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gpt-6-2-sol-low",
-          "gpt-6-2-sol-medium",
-          "gpt-6-2-sol-high",
-          "gpt-6-2-sol-xhigh",
-          "gpt-6-2-sol-max"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:07cc28070ea6dc764ca0ac740b22d55e09b7f2f5d23ea719163ebe5bc77b258e",
-      "claim_id": "sha256:93182858ce8c829106be32dcea56003163618576341848a845ac9e197cdb8c0c",
-      "entity": "gemini-4-neon",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Gemini 4 Neon | `gemini-4-neon-low`, `gemini-4-neon-medium`, `gemini-4-neon-high`, `gemini-4-neon-xhigh` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Google",
-        "heading_anchor": "google",
-        "line_end": 87,
-        "line_start": 87,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gemini-4-neon-low",
-          "gemini-4-neon-medium",
-          "gemini-4-neon-high",
-          "gemini-4-neon-xhigh"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:2ac819a036508a7fa2fb43e5ee986efb594e98588f14bc2d5fcda028ef701e87",
-      "claim_id": "sha256:cec0edf03c51ec98b38464b96be817541ddc98c2cbd2b0f801534675f90d9c6a",
-      "entity": "gemini-4-hydrogen",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Gemini 4 Hydrogen | `gemini-4-hydrogen-low`, `gemini-4-hydrogen-medium`, `gemini-4-hydrogen` (high), `gemini-4-hydrogen-xhigh` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Google",
-        "heading_anchor": "google",
-        "line_end": 88,
-        "line_start": 88,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gemini-4-hydrogen-low",
-          "gemini-4-hydrogen-medium",
-          "gemini-4-hydrogen",
-          "gemini-4-hydrogen-xhigh"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:205ab203959cdd8c68db0bfc37d203272da0c5cea2b713f95065f6a07ad7e7c5",
-      "claim_id": "sha256:0a1a4411cdb92a4d9f6e38d95c559ba32dd013ad158f21c20ce744e9714fc67a",
-      "entity": "gemini-4-carbon",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Gemini 4 Carbon | `gemini-4-carbon-low`, `gemini-4-carbon` (medium), `gemini-4-carbon-high` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Google",
-        "heading_anchor": "google",
-        "line_end": 89,
-        "line_start": 89,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "gemini-4-carbon-low",
-          "gemini-4-carbon",
-          "gemini-4-carbon-high"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:24d1875f586deb5f2b05519a3c882d733e0d6e26f4595dc8ebe6b47402a6b2a5",
-      "claim_id": "sha256:cdc59ef5988bdb5b27c582c2ae2a2e59651a9d88b2b8a08f688d1514c1b94ea1",
-      "entity": "kimi-k3.1-pro",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "supported-model-ids",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "| Kimi K3.1 Pro | `kimi-k3.1-pro-fireworks` |",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Hosted models (via [Fireworks AI](https://fireworks.ai))",
-        "heading_anchor": "hosted-models-via-fireworks-aihttpsfireworksai",
-        "line_end": 127,
-        "line_start": 127,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "model-identifiers",
-      "value": {
-        "normalized": [
-          "kimi-k3.1-pro-fireworks"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:b4b8e6b14029c135bd4eb57f1b40163a1008db2d929d0bbea94f09d9ad11e4ec",
-      "claim_id": "sha256:94b87827bf432d9003ab8ac63e693b47f64bfde84c527a4d1117b85e775eecf3",
-      "entity": "claude-fable-models",
-      "extraction_confidence": 1.0,
-      "polarity": "affirmative",
-      "predicate": "all-effort-levels-require-retention",
-      "qualifiers": {
-        "actors": [
-          "anthropic"
-        ],
-        "architectures": [],
-        "environments": [
-          "warp-managed-inference"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": [
-          "claude-fable-5",
-          "claude-fable-5.1",
-          "claude-fable-5.2"
-        ]
-      },
-      "quote": "Anthropic requires data retention for safety, abuse monitoring, and compliance. This requirement applies to the following models at every effort level:\n\n* Claude Fable 5\n* Claude Fable 5.1\n* Claude Fable 5.2",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "Models that require data retention",
-        "heading_anchor": "models-that-require-data-retention",
-        "line_end": 201,
-        "line_start": 197,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "privacy",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:649679acac7e8c12f8b27aff2cafd356b2e3add42a286a9914b1a5dac1ab37fa",
-      "claim_id": "sha256:54b1ee040b8c9366ee0d49ae26b6275f8ab802cbe2c4c2592a2a7e6c1f4341ba",
-      "entity": "gpt-6.3-astra",
+      "claim_content_fingerprint": "sha256:82be00a1be5dacdaaba9ae8e524afc9b668baca12bf1bf8c406207da48f064f9",
+      "claim_id": "sha256:2431aca73ba87e6ed3bc28b280c1c79a8266ff25565630f3ec550784c2e11e49",
+      "entity": "provider-zero-data-retention",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "supported-model-ids",
+      "predicate": "customer-account-coverage",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -2824,42 +477,30 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "| GPT-6.3 Astra | `gpt-6-3-astra-low`, `gpt-6-3-astra-medium`, `gpt-6-3-astra-high`, `gpt-6-3-astra-xhigh`, `gpt-6-3-astra-max` |",
+      "quote": "If you use your own provider account, [verify retention with your provider](/support-and-community/privacy-and-security/privacy/#zero-data-retention-zdr). Choosing a model outside this list doesn't establish ZDR coverage for requests through your own provider account.",
       "source": {
         "canonical_identity": "route:/agents/inference/model-choice",
         "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
-        "heading": "OpenAI",
-        "heading_anchor": "openai",
-        "line_end": 40,
-        "line_start": 40,
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "Models that require data retention",
+        "heading_anchor": "models-that-require-data-retention",
+        "line_end": 210,
+        "line_start": 210,
         "path": "src/content/docs/agents/inference/model-choice.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/inference/model-choice/",
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "model-identifiers",
+      "topic": "privacy",
       "value": {
-        "normalized": [
-          "gpt-6-3-astra-low",
-          "gpt-6-3-astra-medium",
-          "gpt-6-3-astra-high",
-          "gpt-6-3-astra-xhigh",
-          "gpt-6-3-astra-max"
-        ],
-        "raw": [
-          "gpt-6-3-astra-low",
-          "gpt-6-3-astra-medium",
-          "gpt-6-3-astra-high",
-          "gpt-6-3-astra-xhigh",
-          "gpt-6-3-astra-max"
-        ],
-        "type": "enum"
+        "normalized": "Verify retention with provider; absence from Warp retention list does not establish coverage",
+        "raw": "Verify retention with provider; absence from Warp retention list does not establish coverage",
+        "type": "free-text"
       }
     }
   ],
-  "page_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
+  "page_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
   "path": "src/content/docs/agents/inference/model-choice.mdx",
   "schema_version": 1
 }

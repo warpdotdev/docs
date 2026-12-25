@@ -156,8 +156,8 @@
       "verdict": "contradiction"
     },
     "sha256:404ba67d97883ed9e1fbb6887412035e7587d4097d86fbe03d16311deb5b1b42": {
-      "audit_run_id": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
-      "authority_reason": "The linking procedure provides a concrete public GitLab selection path, but both participating claims are docs-prose with equal configured rank. Public prose alone cannot select the deployed behavior.",
+      "audit_run_id": "01a2ae5c-1789-752f-8afa-56ab6946e6f4",
+      "authority_reason": "The linking procedure describes selecting GitLab and maintaining the repository as the source of truth; both participating sources have the same configured rank and do not independently confirm deployed availability.",
       "canonical_source": {
         "path": "src/content/docs/factories/link-existing-definition.mdx",
         "repository": "warpdotdev/docs"
@@ -255,14 +255,13 @@
       "finding_content_fingerprint": "sha256:61e325807c09b63947e2d547157deb24405456fd00a4f26a463145de96c977a1",
       "finding_id": "sha256:404ba67d97883ed9e1fbb6887412035e7587d4097d86fbe03d16311deb5b1b42",
       "first_seen_run": "01a28a4f-93a6-7e48-9f33-d97e458c7aec",
-      "last_seen_run": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
+      "last_seen_run": "01a2ae5c-1789-752f-8afa-56ab6946e6f4",
       "lifecycle": "existing",
       "predicate": "supported",
       "qualifier_status": "complete",
-      "rationale": "The GitLab integration explicitly says GitLab is not yet supported for hosting a factory definition and requires Warp-managed or GitHub-hosted definitions. The existing-definition procedure explicitly accepts GitLab, instructs readers to select it, and keeps the repository as the source of truth. Neither full page limits this to a different version, legacy workflow, or release state. The factory-as-code reference also links the GitLab procedure.",
+      "rationale": "The GitLab integration denies GitLab definition hosting without a plan or release qualifier. The existing-definition procedure includes GitLab and describes using it on supported plans; the factory-as-code reference independently lists that hosting option.",
       "rationale_class": "gitlab-definition-hosting-support-conflict",
       "reopened": false,
-      "requires_human_review": true,
       "scope_quotes": [
         {
           "quote": "A `bot_mentioned` trigger takes only a `repos` filter. Leave `mentioned` out. Warp seeds it with the factory's bot username and rejects definitions that set it. GitLab isn't yet supported as a definition-hosting repository, so declare these triggers in a Warp-managed or GitHub-hosted definition even when the factory's automations and mentions run through GitLab; see [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).",
@@ -274,37 +273,37 @@
           }
         },
         {
-          "quote": "* A [Warp account](https://app.warp.dev/signup) and membership in a [Warp team](/factories/teams-and-admin-controls/).\n* Team or workspace admin access, or the team-wide [factory Editor role](/factories/permissions/).\n* The Scale or Enterprise [Warp Factories plan](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding). Definitions hosted in your own repository aren't available on the Start plan.\n* Access to a GitHub, GitLab, or Azure DevOps repository containing a valid `factory.yaml`. [Validate the definition](/factories/factory-as-code/#validate-a-definition) before linking it.\n* A top-level [`alias`](/factories/factory-as-code/#alias) in `factory.yaml` that no other factory in your workspace uses. You can't add it after the factory is created.",
+          "quote": "* Access to a GitHub, GitLab, or Azure DevOps repository containing a valid `factory.yaml`. [Validate the definition](/factories/factory-as-code/#validate-a-definition) before linking it.",
           "source": {
-            "line_end": 22,
-            "line_start": 18,
+            "line_end": 21,
+            "line_start": 21,
             "path": "src/content/docs/factories/link-existing-definition.mdx",
             "repository": "warpdotdev/docs"
           }
         },
         {
-          "quote": "2. Select **Link an existing factory definition**, then click **Continue**.\n3. Select **GitHub**, **GitLab**, or **Azure DevOps**, depending on where the definition is stored. If prompted, connect your account.\n4. Select the organization or group that contains the repository. For Azure DevOps, also select the project. Then select the repository containing `factory.yaml`.\n5. Enter the definition's location:\n   * In \"Factory folder,\" enter the repository-relative folder containing `factory.yaml`, such as `factories/payments`. Leave this blank if the file is at the repository root.\n   * In \"Branch,\" enter the branch containing the definition. Leave this blank to use the repository's default branch. Merges to the selected branch update the factory.\n6. Click **Link and create factory**.\n\nWarp validates the definition, then creates the factory and syncs its worker definitions. The setup summary shows the sync's progress. Confirm that the sync succeeds before [connecting a source](/factories/connect-your-factory/) to send work to the factory.\n\nIf validation fails, Warp displays errors on the form without creating a factory. If the first sync fails, the factory exists, but its workers aren't available until a sync succeeds. See [Troubleshooting](#troubleshooting).",
+          "quote": "* **Your own repository (GitHub, GitLab, or Azure DevOps)** - On the Scale and Enterprise plans for Warp Factories, keep the definition in your own GitHub, GitLab, or Azure DevOps repository (the Start plan uses Warp-hosted definitions). The web app links to the files in a read-only view. Merges to the production branch (`main` by default) update the factory. See [plan eligibility](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding).\n\nBoth modes share the file format. You can link a Warp-managed factory to GitHub later. If the definition is already stored in a GitHub, GitLab, or Azure DevOps repository, [create the factory from that definition](/factories/link-existing-definition/).",
           "source": {
-            "line_end": 39,
-            "line_start": 29,
-            "path": "src/content/docs/factories/link-existing-definition.mdx",
-            "repository": "warpdotdev/docs"
-          }
-        },
-        {
-          "quote": "## Where the definition lives\n\nChoose where to host the definition when you create a factory:\n\n* **Warp-managed (default)** - Edit the definition in the [{VARS.FACTORY_WEB_APP}](/factories/factory-dashboard/) or [clone its Git repository](/factories/factory-dashboard/#clone-a-warp-hosted-definition) to work locally. Push local changes to a separate branch, then review and merge them in the factory dashboard.\n* **Your own repository (GitHub, GitLab, or Azure DevOps)** - On the Scale and Enterprise plans for Warp Factories, keep the definition in your own GitHub, GitLab, or Azure DevOps repository (the Start plan uses Warp-hosted definitions). The web app links to the files in a read-only view. Merges to the production branch (`main` by default) update the factory. See [plan eligibility](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding).\n\nBoth modes share the file format. You can link a Warp-managed factory to GitHub later. If the definition is already stored in a GitHub, GitLab, or Azure DevOps repository, [create the factory from that definition](/factories/link-existing-definition/).\n\nThe definition repository stores configuration, not the execution environment or run data. Configure [execution hosting](/factories/security/#choose-an-execution-host) and [run-data storage](/factories/self-hosting/data-storage/) separately.",
-          "source": {
-            "line_end": 26,
-            "line_start": 17,
+            "line_end": 24,
+            "line_start": 22,
             "path": "src/content/docs/factories/factory-as-code.mdx",
+            "repository": "warpdotdev/docs"
+          }
+        },
+        {
+          "quote": "* Team or workspace admin access, or the team-wide [factory Editor role](/factories/permissions/).\n* The Scale or Enterprise [Warp Factories plan](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding). Definitions hosted in your own repository aren't available on the Start plan.\n* Access to a GitHub, GitLab, or Azure DevOps repository containing a valid `factory.yaml`. [Validate the definition](/factories/factory-as-code/#validate-a-definition) before linking it.",
+          "source": {
+            "line_end": 21,
+            "line_start": 19,
+            "path": "src/content/docs/factories/link-existing-definition.mdx",
             "repository": "warpdotdev/docs"
           }
         }
       ],
       "severity": "medium",
-      "source_commit": "63eb40f894ac907cf53255c72a33a58b3def07cf",
+      "source_commit": "d9a61d57d14eaf991c841324abb406642472a136",
       "status": "active",
-      "suggested_resolution": "Ask the factory definition owner to confirm production support and reconcile the GitLab limitation with the existing-definition prerequisites and provider-selection step. Do not infer rollout from the prose or schema.",
+      "suggested_resolution": "Have the factory definition owner verify the deployed hosting path before correcting the integration guide.",
       "suggested_resolution_class": "human-review-definition-hosting-support",
       "title": "GitLab integration denies definition hosting offered by the linking procedure",
       "topic": "product-behavior",
@@ -473,6 +472,7 @@
         "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
         "repository": "warpdotdev/docs"
       },
+      "carried_forward_due_to_incomplete_run": true,
       "category": "product-behavior",
       "claims": [
         {
@@ -573,7 +573,7 @@
       "finding_id": "sha256:5dea12a69666e551b312d5f826a50a03581267d05195ae1ebc5da1bb2c5850a3",
       "first_seen_run": "01a28a4f-93a6-7e48-9f33-d97e458c7aec",
       "last_seen_run": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
-      "lifecycle": "resolved",
+      "lifecycle": "existing",
       "predicate": "all-listed-repos-eagerly-cloned",
       "qualifier_status": "complete",
       "rationale": "The Factory boundaries page universally says the repositories list specifies checkouts with every run and contains no deferred-repository or explicit-environment qualification. The multi-repository guide explicitly documents repositories attached without cloning on every run, with requiredRepos and existing-environment exceptions. The linked repositories reference corroborates deferred preparation. These public scopes overlap for factory-managed runs without requiredRepos.",
@@ -1435,10 +1435,156 @@
       "topic": "privacy",
       "verdict": "contradiction"
     },
+    "sha256:ab11de495dc5fb4edfb176c07608a30c6bca25db564564fcb64baeb8dc9bf2ff": {
+      "audit_run_id": "01a2ae5c-1789-752f-8afa-56ab6946e6f4",
+      "authority_reason": "The factory definition reference documents the exact deferred field and scope. The two participating guide claims have equal configured source rank.",
+      "canonical_source": {
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs"
+      },
+      "category": "product-behavior",
+      "claims": [
+        {
+          "claim_content_fingerprint": "sha256:6a6e73bced5c3d96b497f27f8405e55cc138657c76392892fb84b9d2ece7f999",
+          "claim_id": "sha256:89fcfcfecbacf444cd92c98823b31abe28430a87d728eba05604006112311052",
+          "entity": "factory-repositories",
+          "extraction_confidence": "high",
+          "polarity": "affirmative",
+          "predicate": "all-listed-repos-eagerly-cloned",
+          "qualifiers": {
+            "actors": [],
+            "architectures": [],
+            "environments": [],
+            "exceptions": [],
+            "install_methods": [],
+            "legacy": false,
+            "operating_systems": [],
+            "plans": [],
+            "release_statuses": [],
+            "shells": [],
+            "time_scope": null,
+            "versions": []
+          },
+          "quote": "* **Repositories** - The [`repositories`](/factories/factory-as-code/#repositories) list specifies which repositories are checked out with every run and where the workers are instructed to work. Access comes from the code host connection and its permissions, so narrow the installation as well as the list. See [GitHub permissions](/factories/integrations/github/#permissions).",
+          "source": {
+            "canonical_identity": "path:src/content/docs/factories/guides/structuring-your-factory.mdx",
+            "content_sha256": "4f5f0074be03ab6235132d430c2e1a7ecb1a73b110918f14c7ee3b7cf88580b6",
+            "heading": "What a boundary decides",
+            "heading_anchor": "what-a-boundary-decides",
+            "line_end": 19,
+            "line_start": 19,
+            "path": "src/content/docs/factories/guides/structuring-your-factory.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/factories/guides/structuring-your-factory/",
+            "visibility": "public"
+          },
+          "source_class": "docs-prose",
+          "topic": "product-behavior",
+          "value": {
+            "normalized": true,
+            "raw": true,
+            "type": "boolean"
+          }
+        },
+        {
+          "claim_content_fingerprint": "sha256:3a2e1362027dfea23b8e98f2f5c0c4e3e116310009e7c1c812090662cef01f74",
+          "claim_id": "sha256:440a84419f266800a4ba83c8cba7e74c05aeca1bce3b80dd906cb18228310f48",
+          "entity": "factory-repositories",
+          "extraction_confidence": "high",
+          "polarity": "affirmative",
+          "predicate": "all-listed-repos-eagerly-cloned",
+          "qualifiers": {
+            "actors": [],
+            "architectures": [],
+            "environments": [],
+            "exceptions": [],
+            "install_methods": [],
+            "legacy": false,
+            "operating_systems": [],
+            "plans": [],
+            "release_statuses": [],
+            "shells": [],
+            "time_scope": null,
+            "versions": []
+          },
+          "quote": "The factory checks out the repositories it lists on every run, so list every repository the app ships from.",
+          "source": {
+            "canonical_identity": "path:src/content/docs/factories/guides/web-application-factory.mdx",
+            "content_sha256": "3bcdd6b22ed85ab7f0b5a6c610d693cfe891ef2795a69fe269aa8d52f1ab4857",
+            "heading": "Connect the repositories",
+            "heading_anchor": "connect-the-repositories",
+            "line_end": 41,
+            "line_start": 41,
+            "path": "src/content/docs/factories/guides/web-application-factory.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/factories/guides/web-application-factory/",
+            "visibility": "public"
+          },
+          "source_class": "docs-prose",
+          "topic": "product-behavior",
+          "value": {
+            "normalized": true,
+            "raw": true,
+            "type": "boolean"
+          }
+        }
+      ],
+      "confidence": "high",
+      "context_complete": true,
+      "entity": "factory-repositories",
+      "finding_content_fingerprint": "sha256:9b427ff648df8da836d9bcb9511997bad374bc9072996f6023f6ff692ff0def1",
+      "finding_id": "sha256:ab11de495dc5fb4edfb176c07608a30c6bca25db564564fcb64baeb8dc9bf2ff",
+      "first_seen_run": "01a2ae5c-1789-752f-8afa-56ab6946e6f4",
+      "last_seen_run": "01a2ae5c-1789-752f-8afa-56ab6946e6f4",
+      "lifecycle": "new",
+      "predicate": "all-listed-repos-eagerly-cloned",
+      "qualifier_status": "complete",
+      "rationale": "The guide says every listed repository is checked out on every run. The factory boundaries guide explicitly permits on-demand checkouts, and the factory definition reference specifies deferred repositories and the conditions that make them eager. The example uses default checkout but the surrounding instruction is unqualified.",
+      "rationale_class": "deferred-repository-startup-checkout",
+      "reopened": false,
+      "scope_quotes": [
+        {
+          "quote": "* **Repositories** - The [`repositories`](/factories/factory-as-code/#repositories) list defines which repositories are available to the factory and where workers can make changes. In the factory-managed workspace, configured repositories are checked out by default, and you can configure some repositories to be checked out only as needed (see [multi-repository factories](/factories/guides/multi-repository-factory/)). Access comes from the code host connection and its permissions, so narrow the installation as well as the list. See [GitHub permissions](/factories/integrations/github/#permissions).",
+          "source": {
+            "line_end": 19,
+            "line_start": 19,
+            "path": "src/content/docs/factories/guides/structuring-your-factory.mdx",
+            "repository": "warpdotdev/docs"
+          }
+        },
+        {
+          "quote": "The factory checks out the repositories it lists on every run, so list every repository the app ships from.",
+          "source": {
+            "line_end": 41,
+            "line_start": 41,
+            "path": "src/content/docs/factories/guides/web-application-factory.mdx",
+            "repository": "warpdotdev/docs"
+          }
+        },
+        {
+          "quote": "Optional `deferred` defaults to `false`. For runs using the factory-managed workspace, setting `deferred: true` attaches a repository to the factory without cloning it at run startup. A deferred repository is still prepared eagerly when a worker or automation lists it in `requiredRepos` (or its alias `required_repos`), or when a task specifies it as an additional repository. Otherwise, the run receives the deferred repository inventory and can check out needed repositories on demand. Runs that select an explicit existing environment (`environmentId`) retain that environment's own repository preparation instead of applying this plan.",
+          "source": {
+            "line_end": 375,
+            "line_start": 375,
+            "path": "src/content/docs/factories/factory-as-code.mdx",
+            "repository": "warpdotdev/docs"
+          }
+        }
+      ],
+      "severity": "medium",
+      "source_commit": "d9a61d57d14eaf991c841324abb406642472a136",
+      "status": "active",
+      "suggested_resolution": "Qualify the web application guide to distinguish default checkout from deferred repositories and link to the repository configuration reference.",
+      "suggested_resolution_class": "align-with-repository-reference",
+      "title": "Web application guide overstates which repositories are cloned at startup",
+      "topic": "product-behavior",
+      "verdict": "stale"
+    },
     "sha256:ad94d2b549d43b173263f9534c974a5725aabd91cd6e6576f81105bc6418ccf6": {
       "audit_run_id": "01a21e2a-0953-79a5-b1c3-eb35fc5b99e7",
       "authority_reason": "The dedicated public setup page contains executable plugin installation and restart instructions. Public client source implements plugin installation and a feature-gated native fallback, so source presence does not establish the shipped default; the integration owner must confirm release scope.",
       "canonical_source": "src/content/docs/agents/cli-agents/codex.mdx#setting-up-notifications",
+      "carried_forward_due_to_incomplete_run": true,
       "category": "product-behavior",
       "claims": [
         {
@@ -1543,7 +1689,7 @@
       "finding_id": "sha256:ad94d2b549d43b173263f9534c974a5725aabd91cd6e6576f81105bc6418ccf6",
       "first_seen_run": "01a1b204-7d29-7637-a3da-da71f6f712af",
       "last_seen_run": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
-      "lifecycle": "resolved",
+      "lifecycle": "existing",
       "predicate": "setup-mechanism",
       "qualifier_status": "complete",
       "rationale": "The overview says Codex notifications use a native config change, while the dedicated Codex page requires installing the Warp plugin and restarting Codex. Both describe local notification setup without public version or rollout scope distinguishing the two paths.",
@@ -1601,6 +1747,7 @@
         "path": "src/content/docs/code/overview.mdx",
         "repository": "warpdotdev/docs"
       },
+      "carried_forward_due_to_incomplete_run": true,
       "category": "product-behavior",
       "claims": [
         {
@@ -1704,7 +1851,7 @@
       "finding_id": "sha256:c450821b56a073447e30386b4d4258fd9aacc11e8f92a346f2bd25a2cb5b53d9",
       "first_seen_run": "01a26643-0fee-79a8-91f2-33f9ac420fa1",
       "last_seen_run": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
-      "lifecycle": "resolved",
+      "lifecycle": "existing",
       "predicate": "available-over-ssh",
       "qualifier_status": "complete",
       "rationale": "The complete code-diffs section says the coding agent only works locally and remote edits fall back to terminal commands, without an SSH-extension exception. The overview explicitly supports native diffs on remote macOS and Linux with the extension and limits terminal fallback to hosts without it. The dedicated SSH feature reference independently describes the same native-diff distinction.",
@@ -1922,6 +2069,7 @@
         "path": "src/content/docs/agents/inference/custom-routers.mdx",
         "repository": "warpdotdev/docs"
       },
+      "carried_forward_due_to_incomplete_run": true,
       "category": "product-behavior",
       "claims": [
         {
@@ -2019,7 +2167,8 @@
       "finding_id": "sha256:f1b2d97f1dee526f7b86927bedbb89c678272bd4bd6b67435a24bddcf638ec1c",
       "first_seen_run": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
       "last_seen_run": "01a2a40f-5fc8-7bbe-b4b5-18911c8aabb3",
-      "lifecycle": "new",
+      "lifecycle": "existing",
+      "needs_reverification": true,
       "predicate": "routes-every-prompt-independently",
       "qualifier_status": "complete",
       "rationale": "The CLI guide says each prompt resolves a model using the routing logic and says it loads the same router definitions. The router reference says later prompts normally reuse a selection, with documented complexity and availability exceptions. Confirm identical CLI behavior before editing.",

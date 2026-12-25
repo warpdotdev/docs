@@ -1,18 +1,16 @@
 {
   "claims": [
     {
-      "claim_content_fingerprint": "sha256:d6014cafeec9c0a0d9cfe419e8dcf650f96933c0bbe6de3f8ae367f4ce19d490",
-      "claim_id": "sha256:28cb71fbb50eaac11f1ba8bca2883bbb3643ce99300121c41b5bf3e44495f5e8",
-      "entity": "third-party-cli-agents",
-      "extraction_confidence": 1.0,
+      "claim_content_fingerprint": "sha256:c0177c23817f611288b513b0b31e9e424dd8ee5562c924ce50d3edf1440cd5c1",
+      "claim_id": "sha256:c927d3b959de57790b0608543acbeea3de63570b19aa60bfcff04c28097d10e8",
+      "entity": "warp-terminal",
+      "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "listed-in-conversation-panel",
+      "predicate": "supported-agent-detection",
       "qualifiers": {
         "actors": [],
         "architectures": [],
-        "environments": [
-          "local"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -23,10 +21,186 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Claude Code, Codex, OpenCode, and other third-party CLI agents do **not** appear there.",
+      "quote": "Warp auto-detects supported CLI agents and enhances them with IDE-level features \u2014 a rich input editor, agent notifications, inline code review, [Remote Control](/agents/cli-agents/remote-control/), and more. Run your preferred coding agent inside Warp and get a better experience out of the box.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
-        "content_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
+        "content_sha256": "93b50268c6abf80be127cec334703653cac1d248e6c41b71739aafe3a1d68bb7",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 11,
+        "line_start": 11,
+        "path": "src/content/docs/agents/cli-agents/overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli-agents",
+      "value": {
+        "normalized": [
+          "automatic"
+        ],
+        "raw": [
+          "automatic"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ba941b6797bc4a3b9aaeeda6e8c9c2d815fefacc387a32dd58b7eed4373b29f2",
+      "claim_id": "sha256:8fd5fe16b1978f592dc290defb4950bf94e2746a7950dfa0b7fff858e608759e",
+      "entity": "third-party-harnesses",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-harnesses",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Claude Code and Codex are also supported as harnesses in the {VARS.WARP_AUTOMATION_PLATFORM} for [multi-agent orchestration](/platform/orchestration/). See [Agent harnesses](/factories/harnesses/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
+        "content_sha256": "93b50268c6abf80be127cec334703653cac1d248e6c41b71739aafe3a1d68bb7",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/agents/cli-agents/overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "orchestration",
+      "value": {
+        "normalized": "Claude Code and Codex",
+        "raw": "Claude Code and Codex",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:828a63aa4604f7737be16ed64be60756afb583997b9429e165bd58433fb608a1",
+      "claim_id": "sha256:e73f386999d49aff281953a54f1a7a7081c6c77f6498d228978fee3fc3fdfba1",
+      "entity": "warp-terminal",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-agents",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* [**Claude Code**](/agents/cli-agents/claude-code/) \u2014 Anthropic's CLI coding agent\n* [**OpenAI Codex**](/agents/cli-agents/codex/) \u2014 OpenAI's CLI coding agent\n* [**OpenCode**](/agents/cli-agents/opencode/) \u2014 Open-source CLI coding agent\n* **Amp** \u2014 Sourcegraph's CLI coding agent\n* **Auggie** \u2014 Augment Code's CLI coding agent\n* **Copilot CLI** \u2014 GitHub's CLI coding agent\n* **Cursor CLI** \u2014 Cursor's CLI coding agent\n* **Gemini CLI** \u2014 Google's CLI coding agent\n* **Droid** \u2014 Factory's CLI coding agent\n* **Pi** \u2014 Open-source CLI coding agent\n* **Goose** \u2014 Block's CLI coding agent\n* **Antigravity** \u2014 the Antigravity CLI coding agent (invoked with `agy` or `antigravity`)\n* **Hermes** \u2014 Nous Research's CLI coding agent\n* **Mistral Vibe** \u2014 Mistral's CLI coding agent\n* **Grok Build** \u2014 xAI's CLI coding agent (invoked with `grok`)\n* **Kiro CLI** \u2014 Amazon's CLI coding agent (invoked with `kiro-cli` or `kiro`)",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
+        "content_sha256": "93b50268c6abf80be127cec334703653cac1d248e6c41b71739aafe3a1d68bb7",
+        "heading": "Supported agents",
+        "heading_anchor": "supported-agents",
+        "line_end": 40,
+        "line_start": 25,
+        "path": "src/content/docs/agents/cli-agents/overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli-agents",
+      "value": {
+        "normalized": "Claude Code, Codex, OpenCode, Amp, Auggie, Copilot CLI, Cursor CLI, Gemini CLI, Droid, Pi, Goose, Antigravity, Hermes, Mistral Vibe, Grok Build, Kiro CLI",
+        "raw": "Claude Code, Codex, OpenCode, Amp, Auggie, Copilot CLI, Cursor CLI, Gemini CLI, Droid, Pi, Goose, Antigravity, Hermes, Mistral Vibe, Grok Build, Kiro CLI",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ba491a378cb4ed795e427344beb29da06558ac2c5665fbdaef55696ea4906eb6",
+      "claim_id": "sha256:eb6635a6680e02bd73c57389fa391f2f36a0a3d6f8a80d262125e9e18690c135",
+      "entity": "agent-toolbelt",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "activation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When you launch a supported agent inside Warp, the **agent toolbelt** appears automatically, giving you quick access to Warp's enhanced features.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
+        "content_sha256": "93b50268c6abf80be127cec334703653cac1d248e6c41b71739aafe3a1d68bb7",
+        "heading": "Supported agents",
+        "heading_anchor": "supported-agents",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/agents/cli-agents/overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli-agents",
+      "value": {
+        "normalized": [
+          "automatic-on-supported-agent-launch"
+        ],
+        "raw": [
+          "automatic-on-supported-agent-launch"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:05c987ca24271b7532bb8d2249df31aa3e21eeab8b8f1e3786e539878262865a",
+      "claim_id": "sha256:f3a27a91fd9241f5bed6fe3a005fb19ad9bbc4b6e4a9a9716bb57f4a704822fc",
+      "entity": "third-party-terminal-session",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "appears-in-conversation-panel",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Conversation Panel** - Lists Warp Agent conversations and cloud agent runs. Claude Code, Codex, OpenCode, and other third-party CLI agents do **not** appear there.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
+        "content_sha256": "93b50268c6abf80be127cec334703653cac1d248e6c41b71739aafe3a1d68bb7",
         "heading": "Where third-party CLI agents appear",
         "heading_anchor": "where-third-party-cli-agents-appear",
         "line_end": 53,
@@ -37,7 +211,7 @@
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "cli-agents",
       "value": {
         "normalized": false,
         "raw": false,
@@ -45,18 +219,16 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:46398ad95cd86a17b061649c0db8e8d8d246ad3ca22869fb43bd2bee8e2b07bf",
-      "claim_id": "sha256:7d9eff632c40750c56b805e6841bb4d43e2339d2b18ba3efe6e7226fd601bc10",
-      "entity": "third-party-cli-agents",
-      "extraction_confidence": 1.0,
+      "claim_content_fingerprint": "sha256:7a5c0e47e068ae65225d3d3c604bc433fe8f13fd856d47c6189d8c8e5224f633",
+      "claim_id": "sha256:ee76c1f0987b6c68b62bcf88355e81d574a010549bfcf319dba842312fee4576",
+      "entity": "third-party-terminal-session",
+      "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "listed-in-management-panel",
+      "predicate": "appears-in-agent-management-panel",
       "qualifiers": {
         "actors": [],
         "architectures": [],
-        "environments": [
-          "local"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -67,10 +239,10 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Manages Warp-managed agents and cloud runs. Third-party CLI agents do **not** appear there.",
+      "quote": "* **Agent Management Panel** - Manages Warp-managed agents and cloud runs. Third-party CLI agents do **not** appear there.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
-        "content_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
+        "content_sha256": "93b50268c6abf80be127cec334703653cac1d248e6c41b71739aafe3a1d68bb7",
         "heading": "Where third-party CLI agents appear",
         "heading_anchor": "where-third-party-cli-agents-appear",
         "line_end": 54,
@@ -81,7 +253,7 @@
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "cli-agents",
       "value": {
         "normalized": false,
         "raw": false,
@@ -89,12 +261,12 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:0ebdfb75af092c0160a41bc46516f42adc09f3a31159182daa3c1d51f0a866ee",
-      "claim_id": "sha256:561d5d06c6ed3c8a25aad4d29596463fd1345a00e13497acd64245bfd1fab703",
-      "entity": "cli-agent-toolbelt",
-      "extraction_confidence": 1.0,
+      "claim_content_fingerprint": "sha256:315840d42cf014b58fcaa31e3a15c708c1f3aeb3cc7ab7d963d84d014e35c9ae",
+      "claim_id": "sha256:85f63effaca7086d06fa62284bb5d4606b6894b7721e4ecca78c415ab521bea7",
+      "entity": "third-party-terminal-session",
+      "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "layout-persists",
+      "predicate": "shows-active-status",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -109,34 +281,34 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Your layout is saved and persists across app restarts.",
+      "quote": "* **Vertical tabs and the agent toolbelt** - Show live third-party CLI agent status while the process is running in a pane.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
-        "content_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
-        "heading": "Customizing the toolbelt",
-        "heading_anchor": "customizing-the-toolbelt",
-        "line_end": 82,
-        "line_start": 82,
+        "content_sha256": "93b50268c6abf80be127cec334703653cac1d248e6c41b71739aafe3a1d68bb7",
+        "heading": "Where third-party CLI agents appear",
+        "heading_anchor": "where-third-party-cli-agents-appear",
+        "line_end": 55,
+        "line_start": 55,
         "path": "src/content/docs/agents/cli-agents/overview.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/cli-agents/overview/",
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "cli-agents",
       "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
+        "normalized": "Vertical tabs and agent toolbelt show live status while process runs",
+        "raw": "Vertical tabs and agent toolbelt show live status while process runs",
+        "type": "free-text"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:e594500493b6ba9337a7c3838ef6b6dda435fcc6e1299edf75196744f1046022",
-      "claim_id": "sha256:d116fe60aa600ad7e20245633d63042eeb6f8eaac8114220643b7bc164c584fc",
-      "entity": "codex-notifications",
-      "extraction_confidence": 1.0,
+      "claim_content_fingerprint": "sha256:b9e9d424ce87e0199085f95db31d206c845bf6bd589e0d1f759e42c5c2dd8720",
+      "claim_id": "sha256:a887c0736e2281453de3eb821263aa501fa5c70d93f952ff213ac0c81dd513ea",
+      "entity": "remote-control",
+      "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "setup-mechanism",
+      "predicate": "capability",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -151,46 +323,36 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Codex uses a native config change.",
+      "quote": "* **Remote Control** - Publishes a running third-party session so you can monitor or steer it from another device. See [Remote Control](/agents/cli-agents/remote-control/).",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
-        "content_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
-        "heading": "Feature support",
-        "heading_anchor": "feature-support",
-        "line_end": 78,
-        "line_start": 78,
+        "content_sha256": "93b50268c6abf80be127cec334703653cac1d248e6c41b71739aafe3a1d68bb7",
+        "heading": "Where third-party CLI agents appear",
+        "heading_anchor": "where-third-party-cli-agents-appear",
+        "line_end": 56,
+        "line_start": 56,
         "path": "src/content/docs/agents/cli-agents/overview.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/cli-agents/overview/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
+      "source_class": "docs-prose",
+      "topic": "cli-agents",
       "value": {
-        "normalized": [
-          "native-config-change"
-        ],
-        "raw": [
-          "native-config-change"
-        ],
-        "type": "enum"
+        "normalized": "Publishes a running third-party session for remote monitoring and steering",
+        "raw": "Publishes a running third-party session for remote monitoring and steering",
+        "type": "free-text"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:d2ec8afb5369fe61f662553de2af277ce5ce66e723cac7825a30f85303d9f082",
-      "claim_id": "sha256:f503bd6ed95ca62049d9b3075d72eee0911f33ca5e8b1f648923c0cbde13319d",
-      "entity": "cli-agent-notifications",
-      "extraction_confidence": 1.0,
+      "claim_content_fingerprint": "sha256:67891fcaf54fb441825d06f1a828816a3343dcf9865ed424447c12949f24361c",
+      "claim_id": "sha256:2a39d13e7779030c617a5fa5119a39e3229a834323ab94a6e3dbec73e5048577",
+      "entity": "warp-terminal",
+      "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "supported",
+      "predicate": "feature-matrix",
       "qualifiers": {
-        "actors": [
-          "goose",
-          "grok-build",
-          "hermes",
-          "kiro-cli",
-          "mistral-vibe"
-        ],
+        "actors": [],
         "architectures": [],
         "environments": [],
         "exceptions": [],
@@ -203,10 +365,52 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "don't support agent notifications yet.",
+      "quote": "| Feature&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Claude Code | Codex | OpenCode | Amp | Auggie | Copilot CLI | Cursor | Gemini CLI | Droid | Pi |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Rich input editor (`Ctrl+G`) | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 |\n| Agent notifications | \u2713 | \u2713 | \u2713 | \u2717 | \u2717 | \u2717 | \u2717 | \u2717 | \u2717 | \u2717 |\n| Code review comments | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 |\n| Attach code as context | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 |\n| Vertical tabs + metadata | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 |\n| Tab Configs | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 |\n| Remote Control | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 | \u2713 |",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
-        "content_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
+        "content_sha256": "93b50268c6abf80be127cec334703653cac1d248e6c41b71739aafe3a1d68bb7",
+        "heading": "Feature support",
+        "heading_anchor": "feature-support",
+        "line_end": 72,
+        "line_start": 64,
+        "path": "src/content/docs/agents/cli-agents/overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli-agents",
+      "value": {
+        "normalized": "All ten listed agents support the six non-notification features; only Claude Code, Codex and OpenCode support notifications",
+        "raw": "All ten listed agents support the six non-notification features; only Claude Code, Codex and OpenCode support notifications",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:452ff2c8200d7fefcecbe10d24a2b46523b32dd36d37554aab5d51fc03d3ee7f",
+      "claim_id": "sha256:a0e0d59406588664d5ee410c3d21e64a4b3d229f1322ba1fa5c261483418e7d0",
+      "entity": "warp-terminal",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "additional-agents-feature-support",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Goose, Hermes, Mistral Vibe, Grok Build (`grok`), and Kiro CLI (`kiro-cli` or `kiro`) are also recognized. They get the same enhanced features as the agents above \u2014 rich input editor, code review comments, attach code as context, vertical tabs and metadata, Tab Configs, and Remote Control \u2014 but don't support agent notifications yet.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
+        "content_sha256": "93b50268c6abf80be127cec334703653cac1d248e6c41b71739aafe3a1d68bb7",
         "heading": "Feature support",
         "heading_anchor": "feature-support",
         "line_end": 74,
@@ -217,29 +421,25 @@
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "cli-agents",
       "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
+        "normalized": "Goose, Hermes, Mistral Vibe, Grok Build and Kiro CLI support enhanced features except agent notifications",
+        "raw": "Goose, Hermes, Mistral Vibe, Grok Build and Kiro CLI support enhanced features except agent notifications",
+        "type": "free-text"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:e9b822fc6f0496bca68204e2dff3ecbf9366725bd8534ef14f6448a4073152df",
-      "claim_id": "sha256:626855c6bc32150274bdbe0c577b7ee42a5689e168d403781112c671c51e5df0",
-      "entity": "cli-agent-notifications",
-      "extraction_confidence": 1.0,
+      "claim_content_fingerprint": "sha256:4c3ef84a061b58a95838e19dc392128e42457d48e4fd7f8de613039ee7822f10",
+      "claim_id": "sha256:c6ab5c307737db7f837fea9b8b1d0f4125bdb444fee4f8a9f0cb3db6392cdbd3",
+      "entity": "antigravity",
+      "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "supported",
+      "predicate": "notification-support",
       "qualifiers": {
-        "actors": [
-          "antigravity"
-        ],
+        "actors": [],
         "architectures": [],
         "environments": [],
-        "exceptions": [
-          "requires-structured-cli-notifications"
-        ],
+        "exceptions": [],
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
@@ -249,10 +449,10 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "can report task completion and requests for input when its CLI emits structured notifications.",
+      "quote": "Antigravity (`agy` or `antigravity`) also supports these features and can report task completion and requests for input when its CLI emits structured notifications.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
-        "content_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
+        "content_sha256": "93b50268c6abf80be127cec334703653cac1d248e6c41b71739aafe3a1d68bb7",
         "heading": "Feature support",
         "heading_anchor": "feature-support",
         "line_end": 76,
@@ -263,15 +463,99 @@
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "cli-agents",
       "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
+        "normalized": "Reports task completion and requests for input when the CLI emits structured notifications",
+        "raw": "Reports task completion and requests for input when the CLI emits structured notifications",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b5443770139cec5dca20ca0d60ab15f11ea1be336043c2299d9ed87c8171bd5c",
+      "claim_id": "sha256:e2587f342542045fcc5b9820a36fb80b9ec4f8164e3b0bb8472c71aa54ad37dd",
+      "entity": "notifications",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "plugin-setup-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Agent notifications in Claude Code, OpenCode, and Codex require a one-time setup using a Warp notification plugin. See the individual agent pages for setup instructions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
+        "content_sha256": "93b50268c6abf80be127cec334703653cac1d248e6c41b71739aafe3a1d68bb7",
+        "heading": "Feature support",
+        "heading_anchor": "feature-support",
+        "line_end": 78,
+        "line_start": 78,
+        "path": "src/content/docs/agents/cli-agents/overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli-agents",
+      "value": {
+        "normalized": "Claude Code, OpenCode and Codex require one-time plugin setup",
+        "raw": "Claude Code, OpenCode and Codex require one-time plugin setup",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b56472624f87f1e0e35602e008b9503ceef8ca547cfc2183cf59ae846870425a",
+      "claim_id": "sha256:9b70ea479acd3da7ba36c4b42cea6d7863de0057f0a56a9df5cd08bfb435fb53",
+      "entity": "agent-toolbelt",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "customization",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The chips and buttons on the CLI agent toolbelt can be reordered, hidden, or moved between the left and right sides. Your layout is saved and persists across app restarts.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/overview.mdx",
+        "content_sha256": "93b50268c6abf80be127cec334703653cac1d248e6c41b71739aafe3a1d68bb7",
+        "heading": "Customizing the toolbelt",
+        "heading_anchor": "customizing-the-toolbelt",
+        "line_end": 82,
+        "line_start": 82,
+        "path": "src/content/docs/agents/cli-agents/overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli-agents",
+      "value": {
+        "normalized": "Reorder, hide or move controls; layout persists across app restarts",
+        "raw": "Reorder, hide or move controls; layout persists across app restarts",
+        "type": "free-text"
       }
     }
   ],
-  "page_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
+  "page_sha256": "93b50268c6abf80be127cec334703653cac1d248e6c41b71739aafe3a1d68bb7",
   "path": "src/content/docs/agents/cli-agents/overview.mdx",
   "schema_version": 1
 }

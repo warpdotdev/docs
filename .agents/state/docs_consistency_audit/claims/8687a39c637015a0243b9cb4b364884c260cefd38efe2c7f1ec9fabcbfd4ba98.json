@@ -1,102 +1,12 @@
 {
   "claims": [
     {
-      "claim_content_fingerprint": "sha256:0d7a8f739acc3b00c52273dd092b9af5c52d762a8b7163c0c694a90c90004a3f",
-      "claim_id": "sha256:d82f615c297ec9ea18a61e262b59be7da2a73c77506bc96e77cf978bdbd4554f",
-      "entity": "new-factory",
+      "claim_content_fingerprint": "sha256:55560cccb39f4c27aa4347ba063958dfd84b669a515b08518c4c23dd4eeca2b3",
+      "claim_id": "sha256:e2f87c919d9bc1012ba703a3dd5b11e22d55c3dd6ca5f866190e107d330cdab2",
+      "entity": "github-label-and-assignment",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "default-blueprint",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "When you [create a factory from scratch](/factories/quickstart/), it starts with Warp\u2019s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides clarification, implementation, adversarial self-review, and handoff.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
-        "content_sha256": "e66485aff6a4ced836e6bc0288ddf5baf75c111bd4c101694c9e6b19f9b35f14",
-        "heading": "",
-        "heading_anchor": "",
-        "line_end": 14,
-        "line_start": 14,
-        "path": "src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/guides/github-issue-to-pull-request/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": [
-          "warp/core@^1"
-        ],
-        "raw": [
-          "warp/core@^1"
-        ],
-        "type": "enum"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:844e4f6868725f402120835dfecce3a7068d133e0089afbc37ac5b761320066e",
-      "claim_id": "sha256:8a045212e67fe48536c9da9e2a1529e549d282eb4f0b9c9194929465e574d089",
-      "entity": "github-assignment-intake",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "requires-routing-label",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "documented-guide-example"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Assignment-based** - Assign the factory when deciding who will implement an issue. The example also requires the factory's routing label, so an assignment alone does not start work.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
-        "content_sha256": "e66485aff6a4ced836e6bc0288ddf5baf75c111bd4c101694c9e6b19f9b35f14",
-        "heading": "Choose the intake signal",
-        "heading_anchor": "choose-the-intake-signal",
-        "line_end": 32,
-        "line_start": 32,
-        "path": "src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/guides/github-issue-to-pull-request/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:c9465c936ff6aa9f76f3b613e9b9b9446c165caeb0c932e50093be79e54ad7a3",
-      "claim_id": "sha256:1b9b4e866d8289ab6d976be3c6c6e8358421efc6e55f7cb29c5eae20e2c7c5b2",
-      "entity": "github-dual-intake-exclusion-example",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "both-labels-matches",
+      "predicate": "mutual-exclusions",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -114,7 +24,7 @@
       "quote": "If you keep both paths, exclude the assignment path's label from the label-based trigger and the readiness label from the assignment trigger. Preserve existing exclusions. An issue carrying both labels then matches neither path. See [matchers and defaults](/factories/automation-triggers/#matchers-and-defaults).",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
-        "content_sha256": "e66485aff6a4ced836e6bc0288ddf5baf75c111bd4c101694c9e6b19f9b35f14",
+        "content_sha256": "b8fd21fa2b0af7214cfbde92f01332feab5126b65ebdba2fa3f109e33a509461",
         "heading": "Choose the intake signal",
         "heading_anchor": "choose-the-intake-signal",
         "line_end": 36,
@@ -125,7 +35,217 @@
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "factory",
+      "value": {
+        "normalized": "Using each trigger's label exclusion for the other means an issue with both labels matches neither",
+        "raw": "Using each trigger's label exclusion for the other means an issue with both labels matches neither",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7e95dd17986221a70f52969c1eb858ab0c36036c7e9985e8a1d6d5eeaa5533ce",
+      "claim_id": "sha256:0910db8c0d0467bbbea4bb03cded02e49b06f75b6ea77ce58ae51c02c1e645a0",
+      "entity": "github-intake",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "repository-scope",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Each example targets one repository, and all filter conditions must match. Replace `acme/api-service` with your repository in the trigger and in `factory.yaml`. GitHub events are routed only for repositories included in the factory.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
+        "content_sha256": "b8fd21fa2b0af7214cfbde92f01332feab5126b65ebdba2fa3f109e33a509461",
+        "heading": "Configure the issue trigger",
+        "heading_anchor": "configure-the-issue-trigger",
+        "line_end": 40,
+        "line_start": 40,
+        "path": "src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/github-issue-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "Only repositories included in the factory; all filters must match",
+        "raw": "Only repositories included in the factory; all filters must match",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c31706cc590f5f2fecce2eb6a16d09feef01ab4624312e5a57d5f5230e02f4f8",
+      "claim_id": "sha256:e75f3c388ddb927ee84ed01447f26dfaba701d3345af0c700f0f8ad163b0ba55",
+      "entity": "github-label-intake",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "event",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Configure a `github` / `issue_labeled` trigger with your readiness label in `labels`. Replace `factory-ready` below.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
+        "content_sha256": "b8fd21fa2b0af7214cfbde92f01332feab5126b65ebdba2fa3f109e33a509461",
+        "heading": "Label-based intake",
+        "heading_anchor": "label-based-intake",
+        "line_end": 44,
+        "line_start": 44,
+        "path": "src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/github-issue-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "github issue_labeled with readiness label",
+        "raw": "github issue_labeled with readiness label",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:dfed78c3f62493ac635e3275952f35e8eda5bcb0b52f512925fbbaea6f7c99db",
+      "claim_id": "sha256:22bf84963f239100378db5685956dabec5c7b778a4e4afc71b81c8a82fbb8dc7",
+      "entity": "github-assignment-intake",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "event",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Configure a `github` / `issue_assigned` trigger matching the repository, assigned login, and factory routing label when assignment occurs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
+        "content_sha256": "b8fd21fa2b0af7214cfbde92f01332feab5126b65ebdba2fa3f109e33a509461",
+        "heading": "Assignment-based intake",
+        "heading_anchor": "assignment-based-intake",
+        "line_end": 66,
+        "line_start": 66,
+        "path": "src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/github-issue-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "github issue_assigned with repository, assignee and routing label at assignment time",
+        "raw": "github issue_assigned with repository, assignee and routing label at assignment time",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:606fa0b5fdc7d38fe8e58c4320dc0f5322c094e1a168cfe661ea15c423b9819d",
+      "claim_id": "sha256:c028729c73523feb07c7f2b308dc9f2340e98618bd0d74c6b08c4d14173c4170",
+      "entity": "github-assignment-intake",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "filter-removal-behavior",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Removing `labels` allows any matching factory assignment in the repository to start work. Removing `assignees` also allows assignments to other users when the remaining filters match. Keep both unless you intend broader intake. See [GitHub events and filters](/factories/automation-triggers/#github) for all options.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
+        "content_sha256": "b8fd21fa2b0af7214cfbde92f01332feab5126b65ebdba2fa3f109e33a509461",
+        "heading": "Assignment-based intake",
+        "heading_anchor": "assignment-based-intake",
+        "line_end": 93,
+        "line_start": 93,
+        "path": "src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/github-issue-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "Removing labels broadens matching assignments; removing assignees permits assignments to others",
+        "raw": "Removing labels broadens matching assignments; removing assignees permits assignments to others",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:24b56cd6abd70dfba322b387c3ab3bc9a0361d3491b523dadc8228c245d52bf2",
+      "claim_id": "sha256:67ad63c042dc6b99643356807af46213cae7a2cb1db769480e6543d28bb080dd",
+      "entity": "definition-validation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "provider-access-verified",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Validation does not confirm repository access or assignment availability. Test the configured trigger with a real issue event before relying on it.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
+        "content_sha256": "b8fd21fa2b0af7214cfbde92f01332feab5126b65ebdba2fa3f109e33a509461",
+        "heading": "Assignment-based intake",
+        "heading_anchor": "assignment-based-intake",
+        "line_end": 102,
+        "line_start": 102,
+        "path": "src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/github-issue-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
       "value": {
         "normalized": false,
         "raw": false,
@@ -133,12 +253,12 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:742446257c8b11714adb65326ac4db44b005a1abeb87268124ed8656865c0499",
-      "claim_id": "sha256:38db0c3d088800a856ed85406d26aa9902c988157380d9f6cbe9de21ed038b51",
-      "entity": "github-issue-assigned-filter",
+      "claim_content_fingerprint": "sha256:ed3f8a32c971ede0f6804931f1618bac080122d5675113943a7002229c1d4996",
+      "claim_id": "sha256:cd12bcd11d32131dcdf8a5d94bc9966f93ce3a5e7157d6219406503a8fb996ae",
+      "entity": "github-intake",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "checks-event-assignee",
+      "predicate": "review-default",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -153,76 +273,34 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "* **`assignees`** - Keep `warp` and the earlier `warp-factory` login. The filter checks the login assigned by this event, not the issue's full assignee list.",
+      "quote": "A person reviews and merges. Repository branch protection and required reviews still apply. Issues and pull requests the factory opens or adopts carry its `factory:<alias>` label. See [how the factory responds on GitHub](/factories/integrations/github/#how-the-factory-responds-on-github).",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
-        "content_sha256": "e66485aff6a4ced836e6bc0288ddf5baf75c111bd4c101694c9e6b19f9b35f14",
-        "heading": "Assignment-based intake",
-        "heading_anchor": "assignment-based-intake",
-        "line_end": 89,
-        "line_start": 89,
+        "content_sha256": "b8fd21fa2b0af7214cfbde92f01332feab5126b65ebdba2fa3f109e33a509461",
+        "heading": "What comes back",
+        "heading_anchor": "what-comes-back",
+        "line_end": 136,
+        "line_start": 136,
         "path": "src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
         "repository": "warpdotdev/docs",
         "route": "/factories/guides/github-issue-to-pull-request/",
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "factory",
       "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
+        "normalized": "Human review and merge; repository protection still applies; factory marks adopted/opened issues and PRs",
+        "raw": "Human review and merge; repository protection still applies; factory marks adopted/opened issues and PRs",
+        "type": "free-text"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:dedcbe7836d4a21c722f2527a8f9b5ad94f8255b7d788745086d55cc0df32d13",
-      "claim_id": "sha256:ff683eaa9146af2d8fa91bad323f4599ff15ecabdfec663c3cd6e54e339cda8a",
-      "entity": "github-issue-intake",
+      "claim_content_fingerprint": "sha256:7a099b654487fd3000a26745fa2699a8831563e763be1673318ad14dcfc70973",
+      "claim_id": "sha256:a6a926dc8d6fa9a7d9156e5220817331aaab241b02cf74f3ed804dec2e70ba04",
+      "entity": "github-intake",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "matching-followup-continues-existing-work",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Matching activity on an issue with an existing work item continues that work item. If you keep both intake paths with the exclusions above, test an issue carrying both labels: neither path should handle it.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
-        "content_sha256": "e66485aff6a4ced836e6bc0288ddf5baf75c111bd4c101694c9e6b19f9b35f14",
-        "heading": "Delegate from GitHub",
-        "heading_anchor": "delegate-from-github",
-        "line_end": 125,
-        "line_start": 125,
-        "path": "src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/guides/github-issue-to-pull-request/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:4601d12af3c43909fc8daa56670f99ebd16596920486fc718f4ae6f282c957fd",
-      "claim_id": "sha256:19273ff09e8319f6761deb7731afcb9d6546870d71a0ef75ee36212e3fba9b31",
-      "entity": "github-triggers",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "bot-senders-skipped-by-default",
+      "predicate": "bot-senders-default",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -240,7 +318,7 @@
       "quote": "An event that fails a filter starts no run through this automation. This includes assigning the factory before applying its label or assigning another user. GitHub triggers also skip bot senders by default.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
-        "content_sha256": "e66485aff6a4ced836e6bc0288ddf5baf75c111bd4c101694c9e6b19f9b35f14",
+        "content_sha256": "b8fd21fa2b0af7214cfbde92f01332feab5126b65ebdba2fa3f109e33a509461",
         "heading": "Unmatched and vague requests",
         "heading_anchor": "unmatched-and-vague-requests",
         "line_end": 140,
@@ -251,62 +329,24 @@
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "permissions",
+      "topic": "factory",
       "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:5c78d250957e0b6f571664a0ed8434c1b50ea3068c0706998f45418d97d5fb6e",
-      "claim_id": "sha256:1e1ce94e672876170a18d7f2e9d8034e1879a8ceddb63530cf930ae7293e9a7c",
-      "entity": "github-trigger-skip-bots-self",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "admits-other-bots",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "To allow other bots, set `skip_bots: self`; `skip_bots: none` also admits Warp-owned bots and can create feedback loops. See [bot-event policy](/factories/integrations/github/#events-from-bots-dont-start-work). Other automations may still match. Unlabeled `@warp` mentions have a [routing fallback](/factories/integrations/github/#mention-the-factory); assignments do not.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
-        "content_sha256": "e66485aff6a4ced836e6bc0288ddf5baf75c111bd4c101694c9e6b19f9b35f14",
-        "heading": "Unmatched and vague requests",
-        "heading_anchor": "unmatched-and-vague-requests",
-        "line_end": 142,
-        "line_start": 142,
-        "path": "src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/guides/github-issue-to-pull-request/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "permissions",
-      "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
+        "normalized": [
+          "skip"
+        ],
+        "raw": [
+          "skip"
+        ],
+        "type": "enum"
       }
     },
     {
       "claim_content_fingerprint": "sha256:20124797932735686137699a0fd8041621c7a938c1f0cc0cc0b7cd3dd6a37cb3",
-      "claim_id": "sha256:df7a946c5f10bad33f40984eec063eb66636cbc7ebf3523a30926bb1fd153282",
-      "entity": "github-unmatched-event",
+      "claim_id": "sha256:f23829d8789bd07507981ba6b4664e9202374f0db0d820f7a3b046fbe6fe809d",
+      "entity": "github-intake",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "automatically-replayed",
+      "predicate": "replays-unmatched-event",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -324,7 +364,7 @@
       "quote": "To retry an unmatched event, fix the cause, then unassign and reassign the factory, or remove and reapply the readiness label. The original event is not replayed.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
-        "content_sha256": "e66485aff6a4ced836e6bc0288ddf5baf75c111bd4c101694c9e6b19f9b35f14",
+        "content_sha256": "b8fd21fa2b0af7214cfbde92f01332feab5126b65ebdba2fa3f109e33a509461",
         "heading": "Unmatched and vague requests",
         "heading_anchor": "unmatched-and-vague-requests",
         "line_end": 144,
@@ -335,7 +375,7 @@
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "factory",
       "value": {
         "normalized": false,
         "raw": false,
@@ -343,7 +383,7 @@
       }
     }
   ],
-  "page_sha256": "e66485aff6a4ced836e6bc0288ddf5baf75c111bd4c101694c9e6b19f9b35f14",
+  "page_sha256": "b8fd21fa2b0af7214cfbde92f01332feab5126b65ebdba2fa3f109e33a509461",
   "path": "src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
   "schema_version": 1
 }

@@ -1,12 +1,12 @@
 {
   "claims": [
     {
-      "claim_content_fingerprint": "sha256:101134cdaf6311d2ce78b9f8f41da099a00fb78ece19b31fd6a9fc8e1bce3c06",
-      "claim_id": "sha256:46b5281b2dea29b77e6013d2df329b5b4b04a29c30cd27276e9afd7ab99d2b95",
+      "claim_content_fingerprint": "sha256:5bc55f57f8ea5eae0ada718639470c0e2055592ea86b9e4e844c733bbbace05b",
+      "claim_id": "sha256:83ef78b8bc590150050e16ddbca86b560db39e1fd43974b8899d51a043c43091",
       "entity": "web-search",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "automatic-invocation",
+      "predicate": "availability",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -21,35 +21,35 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Web searches are triggered automatically when the model considers them useful. You don\u2019t need special syntax.",
+      "quote": "Warp includes built-in web search for supported models. When enabled, agents can look up information in real time, consult documentation, retrieve current version numbers, and cite the sources used to generate responses.",
       "source": {
         "canonical_identity": "route:/agents/capabilities/web-search",
         "canonical_route": "/agents/capabilities/web-search",
-        "content_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
-        "heading": "When agents use web search",
-        "heading_anchor": "when-agents-use-web-search",
-        "line_end": 25,
-        "line_start": 25,
+        "content_sha256": "cf5853bbe701a0f65abf153720119788f62850f7113be43bf592b9be443653e5",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 11,
+        "line_start": 11,
         "path": "src/content/docs/agents/capabilities/web-search.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/web-search/",
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "agent-tools",
       "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
+        "normalized": "Built in for supported models when enabled",
+        "raw": "Built in for supported models when enabled",
+        "type": "free-text"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:c23265f0a3788214399e99c390fe60ead54c80880706b874f7c9ad2acc74cf95",
-      "claim_id": "sha256:cbea85576e9884f618bbe551bbe3dfbf25f1c56fb7189315c08e240fefce5201",
+      "claim_content_fingerprint": "sha256:396962c9b560a35dd92c70d64b8ea11b522c76c10c6b0170b29cbed9611407cd",
+      "claim_id": "sha256:11aabc6b2a9c2cecf8db07833f69a37fb6c8edcc14d16e748f17efe7367a4824",
       "entity": "web-search",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "control-scope",
+      "predicate": "search-feedback",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -64,11 +64,140 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Web search is controlled per [Profiles & Permissions]",
+      "quote": "1. Warp shows a \u201cSearching the web\u2026\u201d indicator inside the conversation.\n2. You can expand the search result to view the query issued and the pages retrieved.\n3. The model reads the retrieved results and produces a grounded response with source references.",
       "source": {
         "canonical_identity": "route:/agents/capabilities/web-search",
         "canonical_route": "/agents/capabilities/web-search",
-        "content_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
+        "content_sha256": "cf5853bbe701a0f65abf153720119788f62850f7113be43bf592b9be443653e5",
+        "heading": "How web search works in Warp",
+        "heading_anchor": "how-web-search-works-in-warp",
+        "line_end": 33,
+        "line_start": 31,
+        "path": "src/content/docs/agents/capabilities/web-search.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/web-search/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "agent-tools",
+      "value": {
+        "normalized": "Shows search indicator, query, retrieved pages, and source references",
+        "raw": "Shows search indicator, query, retrieved pages, and source references",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b2b7199d50c569ac56d1fc738ed955564656095378efa8d27a0b19456b108cd3",
+      "claim_id": "sha256:2cb562595bc91f88d12da5143a29d7aeed8dee951a74dba3d66c26d40ef3ec70",
+      "entity": "web-search",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-model-families",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Anthropic** - `Claude 5.6 Series` (`Opus 5.6`, `Sonnet 5.6`), `Claude 5.5 Series` (`Opus 5.5`, `Sonnet 5.5`, `Haiku 5.5`), `Claude 5 Series` (`Opus 5`, `Sonnet 5`), `Claude Fable 5 Series` (`5.2`, `5.1`, `5`), `Claude Opus 4.8`, `Claude Opus 4.7`, `Claude 4.6 Series`, `Claude 4.5 Series`\n* **OpenAI** - `GPT-6.2 Astra`, `GPT-6.2 Sol`, `GPT-6.1 Sol`, `GPT-6.1 Terra`, `GPT-6 Astra`, `GPT-6 Sol`, `GPT-6 Luna`, `GPT-5.6 Sol`, `GPT-5.6 Terra`, `GPT-5.6 Luna`, `GPT-5.5`, `GPT-5.4`",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/web-search",
+        "canonical_route": "/agents/capabilities/web-search",
+        "content_sha256": "cf5853bbe701a0f65abf153720119788f62850f7113be43bf592b9be443653e5",
+        "heading": "Supported models",
+        "heading_anchor": "supported-models",
+        "line_end": 40,
+        "line_start": 39,
+        "path": "src/content/docs/agents/capabilities/web-search.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/web-search/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "model-support",
+      "value": {
+        "normalized": "Listed Anthropic Claude and OpenAI GPT model families",
+        "raw": "Listed Anthropic Claude and OpenAI GPT model families",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bc55380fb4cfff8726b121f8630171eb4df5dfeb25d9db86b674ff455e708b4d",
+      "claim_id": "sha256:1c95132272806d8a63aedd94864f6e8dd322f12842be1f6fd7ddd6b086436ae5",
+      "entity": "web-search",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "result-details",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* Expand the **Web Search** section in the agent response\n* You can see:\n  * The list of pages fetched\n  * The text used to answer your question\n  * Citations and reference metadata",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/web-search",
+        "canonical_route": "/agents/capabilities/web-search",
+        "content_sha256": "cf5853bbe701a0f65abf153720119788f62850f7113be43bf592b9be443653e5",
+        "heading": "Viewing search results",
+        "heading_anchor": "viewing-search-results",
+        "line_end": 52,
+        "line_start": 48,
+        "path": "src/content/docs/agents/capabilities/web-search.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/web-search/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "agent-tools",
+      "value": {
+        "normalized": "Shows fetched pages, text, citations, and reference metadata",
+        "raw": "Shows fetched pages, text, citations, and reference metadata",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:63ce7fc20a6a9fd763f730e25f06f42a95b6e293892be44f71f9f9d1ea57e85e",
+      "claim_id": "sha256:b04257d54ef1cead794ff479449e029db9ffe2f9e37ae6bb7ea9398b4105cb15",
+      "entity": "web-search",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "configuration-scope",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Web search is controlled per [Profiles & Permissions](/agents/capabilities/agent-profiles-permissions/).",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/web-search",
+        "canonical_route": "/agents/capabilities/web-search",
+        "content_sha256": "cf5853bbe701a0f65abf153720119788f62850f7113be43bf592b9be443653e5",
         "heading": "Enabling or disabling web search",
         "heading_anchor": "enabling-or-disabling-web-search",
         "line_end": 62,
@@ -82,26 +211,28 @@
       "topic": "permissions",
       "value": {
         "normalized": [
-          "profile"
+          "agent-profile"
         ],
         "raw": [
-          "profile"
+          "agent-profile"
         ],
         "type": "enum"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:7a92f426c198b2dfaac385f0156f93d43ac8798d087a800687f00ec8ebfb71b2",
-      "claim_id": "sha256:f1bc7bcf39cdfb5b014714a695a9ecc4049a0d806c2d7e1d5996a95e8b0e4e4e",
+      "claim_content_fingerprint": "sha256:852ed0c58b0d0943f3d9d99ccd63c00ab14286b700b16aa6d32c5cedbba57542",
+      "claim_id": "sha256:4e62361da1b015f6128533336b7f48ca06b5d5e746ffe07a5c413a70e82beb30",
       "entity": "web-search",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "disabled-setting-enforced",
+      "predicate": "available",
       "qualifiers": {
         "actors": [],
         "architectures": [],
         "environments": [],
-        "exceptions": [],
+        "exceptions": [
+          "web-tools-enabled"
+        ],
         "install_methods": [],
         "legacy": false,
         "operating_systems": [],
@@ -115,7 +246,7 @@
       "source": {
         "canonical_identity": "route:/agents/capabilities/web-search",
         "canonical_route": "/agents/capabilities/web-search",
-        "content_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
+        "content_sha256": "cf5853bbe701a0f65abf153720119788f62850f7113be43bf592b9be443653e5",
         "heading": "Enabling or disabling web search",
         "heading_anchor": "enabling-or-disabling-web-search",
         "line_end": 74,
@@ -128,18 +259,18 @@
       "source_class": "docs-prose",
       "topic": "permissions",
       "value": {
-        "normalized": true,
-        "raw": true,
+        "normalized": false,
+        "raw": false,
         "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:0039b32e4c6b84cdf7738a703116c7dea839c48e51582a4eb2a28963f8e16661",
-      "claim_id": "sha256:4cdfcd330df910fcdbd30aaee8a1ed8ed77ecd2d20bff745ac6475b64ce7a643",
+      "claim_content_fingerprint": "sha256:96bab87bf6574a71fd4edbeaea780a29e5958bed7ea9aa21ec8cd5d83d2f107c",
+      "claim_id": "sha256:8f2085effeb1559ae9bba692a7022192ac745873b441c306a326158cba9c3ce2",
       "entity": "web-search",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "tool-call-charge",
+      "predicate": "charge-components",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -154,14 +285,14 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "A per-search or per-fetched-page charge for each web tool call",
+      "quote": "1. A per-search or per-fetched-page charge for each web tool call\n2. Token usage for retrieved page content passed to the model",
       "source": {
         "canonical_identity": "route:/agents/capabilities/web-search",
         "canonical_route": "/agents/capabilities/web-search",
-        "content_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
+        "content_sha256": "cf5853bbe701a0f65abf153720119788f62850f7113be43bf592b9be443653e5",
         "heading": "Usage and billing",
         "heading_anchor": "usage-and-billing",
-        "line_end": 80,
+        "line_end": 81,
         "line_start": 80,
         "path": "src/content/docs/agents/capabilities/web-search.mdx",
         "repository": "warpdotdev/docs",
@@ -171,18 +302,18 @@
       "source_class": "docs-prose",
       "topic": "billing",
       "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
+        "normalized": "Per-search or per-fetched-page charge plus token usage",
+        "raw": "Per-search or per-fetched-page charge plus token usage",
+        "type": "free-text"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:20fc68ccf61a62b35052b2c5de7d66445f4d6ea56fd21ec4bc5bfb0836b94b1c",
-      "claim_id": "sha256:51ca9afc02c08d6b414e25011c96d09e66874cf1f62e13c74d73df40182328f9",
+      "claim_content_fingerprint": "sha256:c35962c184deea2b0a1a54205a4e9b2662dec53d1bd0ebd69dfac9f108554f89",
+      "claim_id": "sha256:a8c3375ef3e4d888f8b2a99c6e13749b566708f2a0bef8213d4bbe1f5051d12f",
       "entity": "web-search",
       "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "content-token-charge",
+      "predicate": "itemization",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -197,15 +328,15 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Token usage for retrieved page content passed to the model",
+      "quote": "You'll see these charges itemized in the conversation's usage breakdown alongside model calls, planning calls, and other tool usage, billed in dollars or credits depending on your plan. See [usage and billing](/support-and-community/plans-and-billing/usage-and-billing/) for details.",
       "source": {
         "canonical_identity": "route:/agents/capabilities/web-search",
         "canonical_route": "/agents/capabilities/web-search",
-        "content_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
+        "content_sha256": "cf5853bbe701a0f65abf153720119788f62850f7113be43bf592b9be443653e5",
         "heading": "Usage and billing",
         "heading_anchor": "usage-and-billing",
-        "line_end": 81,
-        "line_start": 81,
+        "line_end": 83,
+        "line_start": 83,
         "path": "src/content/docs/agents/capabilities/web-search.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/web-search/",
@@ -214,99 +345,13 @@
       "source_class": "docs-prose",
       "topic": "billing",
       "value": {
-        "normalized": true,
-        "raw": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:e8c468312754aba085fab96375f838e62159aaa9447a6a917cc6b17ab8c30fc5",
-      "claim_id": "sha256:c13847c80c890e635e1b83115c82bbef08da7ae5f9eb383dca77c1baf4e00594",
-      "entity": "web-search",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "supported-anthropic-model-families",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **Anthropic** - `Claude 5.5 Series` (`Opus 5.5`, `Sonnet 5.5`, `Haiku 5.5`), `Claude 5 Series` (`Opus 5`, `Sonnet 5`), `Claude Fable 5 Series` (`5.2`, `5.1`, `5`), `Claude Opus 4.8`, `Claude Opus 4.7`, `Claude 4.6 Series`, `Claude 4.5 Series`",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/web-search",
-        "canonical_route": "/agents/capabilities/web-search",
-        "content_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
-        "heading": "Supported models",
-        "heading_anchor": "supported-models",
-        "line_end": 39,
-        "line_start": 39,
-        "path": "src/content/docs/agents/capabilities/web-search.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/web-search/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": "Claude 5.5, 5, Fable 5, Opus 4.8, Opus 4.7, 4.6, 4.5",
-        "raw": "Claude 5.5, 5, Fable 5, Opus 4.8, Opus 4.7, 4.6, 4.5",
-        "type": "free-text"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:5b8d46b298260dbaeb0732d1c778afed0fe5de4a7850113e2f07a3357265c381",
-      "claim_id": "sha256:b31b737554e244f87789b445b5641fa8f4f665d2025e93a6e8f51a15b1ed85ce",
-      "entity": "web-search",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "supported-openai-models",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "* **OpenAI** - `GPT-6.2 Astra`, `GPT-6.2 Sol`, `GPT-6.1 Sol`, `GPT-6.1 Terra`, `GPT-6 Astra`, `GPT-6 Sol`, `GPT-6 Luna`, `GPT-5.6 Sol`, `GPT-5.6 Terra`, `GPT-5.6 Luna`, `GPT-5.5`, `GPT-5.4`",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/web-search",
-        "canonical_route": "/agents/capabilities/web-search",
-        "content_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
-        "heading": "Supported models",
-        "heading_anchor": "supported-models",
-        "line_end": 40,
-        "line_start": 40,
-        "path": "src/content/docs/agents/capabilities/web-search.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/web-search/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": "GPT-6.2 Astra and Sol; GPT-6.1 Sol and Terra; GPT-6 Astra, Sol, Luna; GPT-5.6 Sol, Terra, Luna; GPT-5.5 and GPT-5.4",
-        "raw": "GPT-6.2 Astra and Sol; GPT-6.1 Sol and Terra; GPT-6 Astra, Sol, Luna; GPT-5.6 Sol, Terra, Luna; GPT-5.5 and GPT-5.4",
+        "normalized": "Conversation usage breakdown shows charges in dollars or credits according to plan",
+        "raw": "Conversation usage breakdown shows charges in dollars or credits according to plan",
         "type": "free-text"
       }
     }
   ],
-  "page_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
+  "page_sha256": "cf5853bbe701a0f65abf153720119788f62850f7113be43bf592b9be443653e5",
   "path": "src/content/docs/agents/capabilities/web-search.mdx",
   "schema_version": 1
 }

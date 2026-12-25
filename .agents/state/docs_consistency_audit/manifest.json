@@ -1,14 +1,11 @@
 {
   "authority_rules_version": 1,
   "backlog_pages": [
-    "src/content/docs/agents/capabilities/web-search.mdx",
-    "src/content/docs/agents/cli-agents/overview.mdx",
-    "src/content/docs/agents/inference/model-choice.mdx",
-    "src/content/docs/agents/local-agents/code-diffs.mdx",
-    "src/content/docs/factories/automation-triggers.mdx",
-    "src/content/docs/factories/factory-dashboard.mdx",
-    "src/content/docs/factories/factory-mcp.mdx",
-    "src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
+    "src/content/docs/agents/cli/models-and-usage.mdx",
+    "src/content/docs/factories/automations.mdx",
+    "src/content/docs/factories/connect-your-factory.mdx",
+    "src/content/docs/factories/environments.mdx",
+    "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
     "src/content/docs/factories/guides/index.mdx",
     "src/content/docs/factories/guides/jira-to-pull-request.mdx",
     "src/content/docs/factories/guides/linear-to-pull-request.mdx",
@@ -19,6 +16,8 @@
     "src/content/docs/factories/guides/structuring-your-factory.mdx",
     "src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
     "src/content/docs/factories/guides/web-application-factory.mdx",
+    "src/content/docs/factories/harnesses/claude-code.mdx",
+    "src/content/docs/factories/harnesses/codex.mdx",
     "src/content/docs/factories/how-factories-work.mdx",
     "src/content/docs/factories/index.mdx",
     "src/content/docs/factories/integrations/jira.mdx",
@@ -26,7 +25,10 @@
     "src/content/docs/factories/integrations/slack.mdx",
     "src/content/docs/factories/quickstart.mdx",
     "src/content/docs/factories/secrets.mdx",
+    "src/content/docs/factories/self-hosting/data-storage.mdx",
+    "src/content/docs/factories/self-hosting/security-and-networking.mdx",
     "src/content/docs/factories/shared-components/hosting-your-own.mdx",
+    "src/content/docs/factories/use-cases/end-to-end-sdlc-automation.mdx",
     "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-macos-terminal.mdx",
     "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-vs-code-terminal.mdx",
     "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-windows-terminal.mdx",
@@ -237,7 +239,7 @@
   "extractor_version": "1.0.0",
   "last_completed_run": null,
   "model_contract_version": "1.0.0",
-  "model_identifier": "gpt-6.2-sol",
+  "model_identifier": "gpt-6.2-sol (medium)",
   "page_shards": {
     "src/content/docs/agents/agent-memory/index.mdx": "claims/890e532fcdfb3d00c52652e89196b2aa0118d75e0ac46eb81e62382a11801ea3.json",
     "src/content/docs/agents/capabilities/agent-notifications.mdx": "claims/ea798ce15afa4696283d45dbfc4b22973ddae662e4c5bcb7393a171180583d50.json",
@@ -439,6 +441,7 @@
     "src/content/docs/factories/self-hosting/security-and-networking.mdx": "claims/27f805c9f638332d7c1f2602110a41ec567f0ee304acd9f58ca70cae7a71f491.json",
     "src/content/docs/factories/self-hosting/troubleshooting.mdx": "claims/72a013467981cdb777c99d510a89d6073a8a43f4d9cd5eba53094435dc17c35b.json",
     "src/content/docs/factories/shared-components.mdx": "claims/59c9e95a9a21e97ff4fc13aa7f21389da88ed8ec057e5b99f759b7f0f5f7494e.json",
+    "src/content/docs/factories/shared-components/hosting-your-own.mdx": "claims/63080a7c58f6c34b853da9d68ad01c81d997499f11a0031deee9c88aeb01bf8b.json",
     "src/content/docs/factories/teams-and-admin-controls.mdx": "claims/f49ed5e9afe00270f437a27d76df698bc07a5b3eb51c02c22077670786d6c6d0.json",
     "src/content/docs/factories/troubleshooting.mdx": "claims/518223dff2ff745470f9138a7b10a734572ec595e5c0c6ed0904e124387f93d5.json",
     "src/content/docs/factories/use-cases/code-review.mdx": "claims/391a5b8d53ca953b8b5a4cb2fd85b01e7e979afd23cf9471c816e1c6ad6378a5.json",
@@ -3115,7 +3118,7 @@
         },
         {
           "anchor": "supported-models",
-          "character_count": 625,
+          "character_count": 673,
           "heading": "Supported models",
           "line_end": 43,
           "line_start": 35
@@ -3149,7 +3152,7 @@
           "line_start": 85
         }
       ],
-      "character_count": 4193,
+      "character_count": 4241,
       "extraction_status": "changed",
       "headings": [
         {
@@ -3196,7 +3199,7 @@
       "path": "src/content/docs/agents/capabilities/web-search.mdx",
       "role": "docs-prose",
       "route": "/agents/capabilities/web-search/",
-      "source_sha256": "f69118437ff094f536abc559697e1abf00a71d5f41c1b47cbf27adc3761613cf",
+      "source_sha256": "cf5853bbe701a0f65abf153720119788f62850f7113be43bf592b9be443653e5",
       "title": "Agent web search"
     },
     "src/content/docs/agents/cli-agents/claude-code.mdx": {
@@ -3436,7 +3439,7 @@
         },
         {
           "anchor": "feature-support",
-          "character_count": 1628,
+          "character_count": 1569,
           "heading": "Feature support",
           "line_end": 79,
           "line_start": 60
@@ -3463,8 +3466,8 @@
           "line_start": 101
         }
       ],
-      "character_count": 6644,
-      "extraction_status": "unchanged",
+      "character_count": 6585,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -3505,7 +3508,7 @@
       "path": "src/content/docs/agents/cli-agents/overview.mdx",
       "role": "docs-prose",
       "route": "/agents/cli-agents/overview/",
-      "source_sha256": "c6afeefaee79d1fcd79c5c42c2a512768709fda37c18b40e2083f75661c284db",
+      "source_sha256": "93b50268c6abf80be127cec334703653cac1d248e6c41b71739aafe3a1d68bb7",
       "title": "Third-party CLI agents overview"
     },
     "src/content/docs/agents/cli-agents/remote-control.mdx": {
@@ -8210,91 +8213,91 @@
         },
         {
           "anchor": "anthropic",
-          "character_count": 2627,
+          "character_count": 2979,
           "heading": "Anthropic",
-          "line_end": 82,
+          "line_end": 84,
           "line_start": 56
         },
         {
           "anchor": "google",
           "character_count": 647,
           "heading": "Google",
-          "line_end": 96,
-          "line_start": 83
+          "line_end": 98,
+          "line_start": 85
         },
         {
           "anchor": "xai",
           "character_count": 870,
           "heading": "xAI",
-          "line_end": 118,
-          "line_start": 97
+          "line_end": 120,
+          "line_start": 99
         },
         {
           "anchor": "hosted-models-via-fireworks-aihttpsfireworksai",
           "character_count": 563,
           "heading": "Hosted models (via [Fireworks AI](https://fireworks.ai))",
-          "line_end": 132,
-          "line_start": 119
+          "line_end": 134,
+          "line_start": 121
         },
         {
           "anchor": "how-to-change-models",
           "character_count": 669,
           "heading": "How to change models",
-          "line_end": 143,
-          "line_start": 133
+          "line_end": 145,
+          "line_start": 135
         },
         {
           "anchor": "custom-routers",
           "character_count": 456,
           "heading": "Custom routers",
-          "line_end": 149,
-          "line_start": 144
+          "line_end": 151,
+          "line_start": 146
         },
         {
           "anchor": "model-fallback",
           "character_count": 572,
           "heading": "Model fallback",
-          "line_end": 159,
-          "line_start": 150
+          "line_end": 161,
+          "line_start": 152
         },
         {
           "anchor": "configuring-models-per-agent-profile",
           "character_count": 397,
           "heading": "Configuring models per Agent Profile",
-          "line_end": 165,
-          "line_start": 160
+          "line_end": 167,
+          "line_start": 162
         },
         {
           "anchor": "reviewing-inference-and-privacy-in-terminal",
           "character_count": 1211,
           "heading": "Reviewing inference and privacy in Terminal",
-          "line_end": 176,
-          "line_start": 166
+          "line_end": 178,
+          "line_start": 168
         },
         {
           "anchor": "reviewing-inference-and-privacy-for-factories",
           "character_count": 725,
           "heading": "Reviewing inference and privacy for factories",
-          "line_end": 184,
-          "line_start": 177
+          "line_end": 186,
+          "line_start": 179
         },
         {
           "anchor": "zero-data-retention-zdr",
           "character_count": 426,
           "heading": "Zero data retention (ZDR)",
-          "line_end": 192,
-          "line_start": 185
+          "line_end": 194,
+          "line_start": 187
         },
         {
           "anchor": "models-that-require-data-retention",
-          "character_count": 992,
+          "character_count": 1010,
           "heading": "Models that require data retention",
-          "line_end": 209,
-          "line_start": 193
+          "line_end": 212,
+          "line_start": 195
         }
       ],
-      "character_count": 13884,
-      "extraction_status": "unchanged",
+      "character_count": 14254,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -8323,64 +8326,64 @@
         },
         {
           "anchor": "google",
-          "line_start": 83,
+          "line_start": 85,
           "text": "Google"
         },
         {
           "anchor": "xai",
-          "line_start": 97,
+          "line_start": 99,
           "text": "xAI"
         },
         {
           "anchor": "hosted-models-via-fireworks-aihttpsfireworksai",
-          "line_start": 119,
+          "line_start": 121,
           "text": "Hosted models (via [Fireworks AI](https://fireworks.ai))"
         },
         {
           "anchor": "how-to-change-models",
-          "line_start": 133,
+          "line_start": 135,
           "text": "How to change models"
         },
         {
           "anchor": "custom-routers",
-          "line_start": 144,
+          "line_start": 146,
           "text": "Custom routers"
         },
         {
           "anchor": "model-fallback",
-          "line_start": 150,
+          "line_start": 152,
           "text": "Model fallback"
         },
         {
           "anchor": "configuring-models-per-agent-profile",
-          "line_start": 160,
+          "line_start": 162,
           "text": "Configuring models per Agent Profile"
         },
         {
           "anchor": "reviewing-inference-and-privacy-in-terminal",
-          "line_start": 166,
+          "line_start": 168,
           "text": "Reviewing inference and privacy in Terminal"
         },
         {
           "anchor": "reviewing-inference-and-privacy-for-factories",
-          "line_start": 177,
+          "line_start": 179,
           "text": "Reviewing inference and privacy for factories"
         },
         {
           "anchor": "zero-data-retention-zdr",
-          "line_start": 185,
+          "line_start": 187,
           "text": "Zero data retention (ZDR)"
         },
         {
           "anchor": "models-that-require-data-retention",
-          "line_start": 193,
+          "line_start": 195,
           "text": "Models that require data retention"
         }
       ],
       "path": "src/content/docs/agents/inference/model-choice.mdx",
       "role": "docs-prose",
       "route": "/agents/inference/model-choice/",
-      "source_sha256": "e4ac6f070c04bea45f30adff76de8cf9b48c045af19d956b4d5bee74a0e35253",
+      "source_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
       "title": "Agent model choice"
     },
     "src/content/docs/agents/local-agents/active-ai.mdx": {
@@ -9004,7 +9007,7 @@
         },
         {
           "anchor": "reviewing-code-diffs",
-          "character_count": 1349,
+          "character_count": 1471,
           "heading": "Reviewing code diffs",
           "line_end": 31,
           "line_start": 13
@@ -9024,8 +9027,8 @@
           "line_start": 63
         }
       ],
-      "character_count": 4071,
-      "extraction_status": "unchanged",
+      "character_count": 4193,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -9061,7 +9064,7 @@
       "path": "src/content/docs/agents/local-agents/code-diffs.mdx",
       "role": "docs-prose",
       "route": "/agents/local-agents/code-diffs/",
-      "source_sha256": "578747c87d212fdbc1dafae7e3f64ec28661ec5c812bbac582b18dd00e0ea4cf",
+      "source_sha256": "30918b9f8331720d4ef39cf8249f58dde0a218b6393f710f3da8968fa1ba315b",
       "title": "Agent code diffs and review"
     },
     "src/content/docs/agents/local-agents/generate.mdx": {
@@ -13105,7 +13108,7 @@
         }
       ],
       "character_count": 14714,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -13255,7 +13258,7 @@
         }
       ],
       "character_count": 2696,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "login-and-sso",
@@ -13455,7 +13458,7 @@
         }
       ],
       "character_count": 10901,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -13720,7 +13723,7 @@
         }
       ],
       "character_count": 9458,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -14051,7 +14054,7 @@
         }
       ],
       "character_count": 8650,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -14522,7 +14525,7 @@
         }
       ],
       "character_count": 5306,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -15115,7 +15118,7 @@
         }
       ],
       "character_count": 12982,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -15319,7 +15322,7 @@
         }
       ],
       "character_count": 6148,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -15421,7 +15424,7 @@
         }
       ],
       "character_count": 6068,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -15567,7 +15570,7 @@
         }
       ],
       "character_count": 9290,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -15730,7 +15733,7 @@
         }
       ],
       "character_count": 11854,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -15824,7 +15827,7 @@
         }
       ],
       "character_count": 2275,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -16075,7 +16078,7 @@
         }
       ],
       "character_count": 4801,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -16307,7 +16310,7 @@
         }
       ],
       "character_count": 1712,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -16781,7 +16784,7 @@
         }
       ],
       "character_count": 1651,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -16873,7 +16876,7 @@
         }
       ],
       "character_count": 5712,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -17046,7 +17049,7 @@
         }
       ],
       "character_count": 3566,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -17465,7 +17468,7 @@
         }
       ],
       "character_count": 1637,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -17908,14 +17911,14 @@
         },
         {
           "anchor": "slack",
-          "character_count": 2350,
+          "character_count": 2583,
           "heading": "Slack",
           "line_end": 135,
           "line_start": 110
         },
         {
           "anchor": "github",
-          "character_count": 3586,
+          "character_count": 3599,
           "heading": "GitHub",
           "line_end": 163,
           "line_start": 136
@@ -17977,8 +17980,8 @@
           "line_start": 267
         }
       ],
-      "character_count": 21038,
-      "extraction_status": "unchanged",
+      "character_count": 21284,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -18064,7 +18067,7 @@
       "path": "src/content/docs/factories/automation-triggers.mdx",
       "role": "docs-prose",
       "route": "/factories/automation-triggers/",
-      "source_sha256": "72aaa311b49e6feb594959a0068d1dcda548a71852d6cb0d39f7626b3b6fd378",
+      "source_sha256": "8f97d5f60067d4202ac6057320cd74ca983a13081752b1ec92d087a84dfe39a0",
       "title": "Events and filters for factory automations"
     },
     "src/content/docs/factories/automations.mdx": {
@@ -18279,7 +18282,7 @@
         }
       ],
       "character_count": 12886,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -18391,7 +18394,7 @@
         }
       ],
       "character_count": 7380,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -18479,7 +18482,7 @@
         }
       ],
       "character_count": 4901,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -18552,7 +18555,7 @@
         }
       ],
       "character_count": 6611,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -18649,7 +18652,7 @@
         }
       ],
       "character_count": 8271,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -19244,7 +19247,7 @@
         }
       ],
       "character_count": 11007,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -19431,7 +19434,7 @@
         }
       ],
       "character_count": 4130,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -19556,7 +19559,7 @@
         }
       ],
       "character_count": 7448,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -19706,7 +19709,7 @@
         }
       ],
       "character_count": 11037,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -20686,7 +20689,7 @@
         }
       ],
       "character_count": 95178,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -21188,7 +21191,7 @@
         },
         {
           "anchor": "shared-blueprint-and-worker-updates",
-          "character_count": 932,
+          "character_count": 1167,
           "heading": "Shared blueprint and worker updates",
           "line_end": 86,
           "line_start": 77
@@ -21230,21 +21233,21 @@
         },
         {
           "anchor": "change-factory-settings",
-          "character_count": 1246,
+          "character_count": 1704,
           "heading": "Change factory settings",
-          "line_end": 157,
+          "line_end": 159,
           "line_start": 141
         },
         {
           "anchor": "related-pages",
           "character_count": 995,
           "heading": "Related pages",
-          "line_end": 167,
-          "line_start": 158
+          "line_end": 169,
+          "line_start": 160
         }
       ],
-      "character_count": 13930,
-      "extraction_status": "unchanged",
+      "character_count": 14623,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -21318,14 +21321,14 @@
         },
         {
           "anchor": "related-pages",
-          "line_start": 158,
+          "line_start": 160,
           "text": "Related pages"
         }
       ],
       "path": "src/content/docs/factories/factory-dashboard.mdx",
       "role": "docs-prose",
       "route": "/factories/factory-dashboard/",
-      "source_sha256": "7b6fc006a20d786f0b75dda5a0b5b6f473ca1f8b6698df965b0168b214126536",
+      "source_sha256": "6d33ee881e5ea053ec897bcc6d581c11d7cebee5136ee9b19d62140c042c265e",
       "title": "Factory dashboard"
     },
     "src/content/docs/factories/factory-home.mdx": {
@@ -21461,28 +21464,28 @@
         },
         {
           "anchor": "tool-reference",
-          "character_count": 4920,
+          "character_count": 5553,
           "heading": "Tool reference",
-          "line_end": 168,
+          "line_end": 170,
           "line_start": 136
         },
         {
           "anchor": "migrate-from-the-legacy-task-tools",
           "character_count": 1048,
           "heading": "Migrate from the legacy task tools",
-          "line_end": 183,
-          "line_start": 169
+          "line_end": 185,
+          "line_start": 171
         },
         {
           "anchor": "related-pages",
-          "character_count": 618,
+          "character_count": 841,
           "heading": "Related pages",
-          "line_end": 190,
-          "line_start": 184
+          "line_end": 193,
+          "line_start": 186
         }
       ],
-      "character_count": 14777,
-      "extraction_status": "unchanged",
+      "character_count": 15633,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -21541,19 +21544,19 @@
         },
         {
           "anchor": "migrate-from-the-legacy-task-tools",
-          "line_start": 169,
+          "line_start": 171,
           "text": "Migrate from the legacy task tools"
         },
         {
           "anchor": "related-pages",
-          "line_start": 184,
+          "line_start": 186,
           "text": "Related pages"
         }
       ],
       "path": "src/content/docs/factories/factory-mcp.mdx",
       "role": "docs-prose",
       "route": "/factories/factory-mcp/",
-      "source_sha256": "a99ef3aabfdbd98c93f90ce03461946af92496f4ed2a6aa040476be3f525d1f6",
+      "source_sha256": "3fa82ca8fc20cd3ccf873d007411153c20bf59b2494a9c9dbac15062e1265bc9",
       "title": "Factory MCP for coding agents"
     },
     "src/content/docs/factories/factory-skills.mdx": {
@@ -21753,14 +21756,14 @@
         },
         {
           "anchor": "related-pages",
-          "character_count": 503,
+          "character_count": 496,
           "heading": "Related pages",
           "line_end": 194,
           "line_start": 189
         }
       ],
-      "character_count": 13516,
-      "extraction_status": "unchanged",
+      "character_count": 13509,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -21831,7 +21834,7 @@
       "path": "src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
       "role": "docs-prose",
       "route": "/factories/guides/github-issue-to-pull-request/",
-      "source_sha256": "e66485aff6a4ced836e6bc0288ddf5baf75c111bd4c101694c9e6b19f9b35f14",
+      "source_sha256": "b8fd21fa2b0af7214cfbde92f01332feab5126b65ebdba2fa3f109e33a509461",
       "title": "Turning a GitHub issue into a pull request"
     },
     "src/content/docs/factories/guides/index.mdx": {
@@ -23906,7 +23909,7 @@
         }
       ],
       "character_count": 6238,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -26078,7 +26081,7 @@
         }
       ],
       "character_count": 7036,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -27032,7 +27035,7 @@
         }
       ],
       "character_count": 13628,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -27363,7 +27366,7 @@
         }
       ],
       "character_count": 8086,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -27470,7 +27473,7 @@
         }
       ],
       "character_count": 8514,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -27579,7 +27582,7 @@
         }
       ],
       "character_count": 10169,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -27695,7 +27698,7 @@
         }
       ],
       "character_count": 6703,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -27868,7 +27871,7 @@
         }
       ],
       "character_count": 11297,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -28113,7 +28116,7 @@
         }
       ],
       "character_count": 19491,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -28320,7 +28323,7 @@
         }
       ],
       "character_count": 9400,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -28442,7 +28445,7 @@
         }
       ],
       "character_count": 14787,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -28568,7 +28571,7 @@
         }
       ],
       "character_count": 5286,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -28724,7 +28727,7 @@
         }
       ],
       "character_count": 22761,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -29133,7 +29136,7 @@
         }
       ],
       "character_count": 13731,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -29352,7 +29355,7 @@
         }
       ],
       "character_count": 14756,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -29545,7 +29548,7 @@
         }
       ],
       "character_count": 11656,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -29757,7 +29760,7 @@
         }
       ],
       "character_count": 14631,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -29926,7 +29929,7 @@
         }
       ],
       "character_count": 17058,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -30045,7 +30048,7 @@
         }
       ],
       "character_count": 15942,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -30288,7 +30291,7 @@
         }
       ],
       "character_count": 4940,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -30384,7 +30387,7 @@
         }
       ],
       "character_count": 18705,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -30505,7 +30508,7 @@
         }
       ],
       "character_count": 17969,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -30605,7 +30608,7 @@
         }
       ],
       "character_count": 13404,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -30700,7 +30703,7 @@
         }
       ],
       "character_count": 2652,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -30839,7 +30842,7 @@
         }
       ],
       "character_count": 15628,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -30976,7 +30979,7 @@
         }
       ],
       "character_count": 5289,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -31066,7 +31069,7 @@
         }
       ],
       "character_count": 4803,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -31135,7 +31138,7 @@
         }
       ],
       "character_count": 49789,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -31177,7 +31180,7 @@
         }
       ],
       "character_count": 2524,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -31263,7 +31266,7 @@
         }
       ],
       "character_count": 8061,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -31377,7 +31380,7 @@
         }
       ],
       "character_count": 5313,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -31506,7 +31509,7 @@
         }
       ],
       "character_count": 4859,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -31604,7 +31607,7 @@
         }
       ],
       "character_count": 5122,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -31689,7 +31692,7 @@
         }
       ],
       "character_count": 1986,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -31731,7 +31734,7 @@
     "src/content/docs/terminal/appearance/index.mdx": {
       "candidate_sections": [],
       "character_count": 197,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -31748,6 +31751,6 @@
   },
   "schema_version": 1,
   "source_repositories": {
-    "docs": "63eb40f894ac907cf53255c72a33a58b3def07cf"
+    "docs": "d9a61d57d14eaf991c841324abb406642472a136"
   }
 }
