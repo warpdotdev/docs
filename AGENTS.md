@@ -1018,7 +1018,7 @@ The platform is not something you address — it runs and coordinates agents, an
 
 Sentence-initial capitals are positional, not proper nouns — a heading or sidebar label may begin "Factory agents" for the same reason it would begin "Cloud agents." The rule governs mid-sentence prose. `style_lint` enforces it with the `factory-proper-noun` check.
 
-**Approved feature names:** **Factory Blueprints**, **Factory Workers**, **Factory Skills**, **Factory Automations**, and **Factory MCP** retain their capitalization in prose and headings. Use lowercase "blueprint," "worker," "skill," and "automation" for individual resources, including plurals: "Use Factory Automations" but "edit your factory's automations." The general **Skills** feature keeps its name outside factory-specific contexts. The MCP server registers as `warp-factory`.
+**Approved feature names:** **Factory Blueprints**, **Factory Workers**, **Factory Skills**, **Factory Automations**, **Factory Components**, and **Factory MCP** retain their capitalization in prose and headings. Use plural agreement for **Factory Components**: "Factory Components give," not "Factory Components gives." Use lowercase "blueprint," "worker," "skill," "automation," and "component" for individual resources, including plurals: "Use Factory Automations" but "edit your factory's automations." The general **Skills** feature keeps its name outside factory-specific contexts. The MCP server registers as `warp-factory`.
 
 Keep contextual sidebar labels short: **Blueprints**, **Workers**, **Skills**, and **Automations**. These labels do not rename the features. Headings and labels use sentence case; their leading capital does not make a generic resource a proper noun.
 

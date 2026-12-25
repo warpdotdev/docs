@@ -430,11 +430,13 @@ For each gap to address (prioritize high → medium → low):
    hygiene catches the corruption on the next audit, but only after it has shipped in a
    PR. Change the entries you mean to change, then re-run `--category map` to confirm
    nothing else moved.
-9. Classify every current `--diff` delta. Run `--update-snapshot` and commit the
-   refreshed `surface_snapshot.json` in that same bookkeeping PR only when every
-   delta has a completed disposition. If any delta remains owner- or
-   policy-blocked, keep the snapshot unchanged and report the blocker. Never
-   split the snapshot across multiple PRs.
+9. Classify every current `--diff` delta (and any resolved items from
+   `references/deferred_surfaces.json`) in `references/surface_snapshot_dispositions.json`.
+   For items that are Gate-0-deferred, owner-blocked, or waiting on an open PR, record
+   `"disposition": "deferred"` with evidence. Run `--update-snapshot` and commit the
+   refreshed `surface_snapshot.json`, `surface_snapshot_dispositions.json`, and
+   `deferred_surfaces.json` together in that same bookkeeping PR so the snapshot
+   advances without dropping deferred items. Never split the snapshot across multiple PRs.
 
 ### Resolution patterns
 
@@ -514,6 +516,21 @@ their area. Do NOT bundle unrelated features into a single mega PR.
   target page to exist on the base branch, so the bookkeeping PR merges independently of
   those feature PRs, in any order. If a run documents exactly one feature, fold its map +
   snapshot changes into that single PR and skip the companion.
+- **Deduplicate against open PRs by exact surface/finding before opening any feature PR.**
+  List open PRs (`GH_PAGER=cat gh pr list --repo warpdotdev/docs --state open --limit 100 --json number,title,headRefName,body,files`)
+  and inspect the PR's actual change (title, body, and diff when needed):
+  - **Content overlap (same surface/finding):** Skip opening a duplicate PR and record the
+    open PR number in the run summary or as `"disposition": "deferred"` in `deferred_surfaces.json`.
+  - **Shared-file merge conflict (different finding on the same page):** Do not silently drop
+    an unrelated finding just because an open PR touches the same file. Either note the
+    dependency/conflict risk and sequence it in `deferred_surfaces.json` until the open PR
+    merges, or open an independent PR on a non-overlapping section if it merges cleanly.
+- **Advance the snapshot without losing deferred items.** When a surface change is
+  blocked or deferred (for example, Gate 0 staging-only deferral or waiting on an open PR),
+  record `"disposition": "deferred"` with evidence in `references/surface_snapshot_dispositions.json`.
+  `audit_docs.py --update-snapshot` persists deferred items in `references/deferred_surfaces.json`
+  and clears them automatically once re-dispositioned, so `surface_snapshot.json` can advance
+  without freezing or dropping pending items.
 - **Keep at most one bookkeeping PR open. Extend the open one rather than opening a
   second.** The independence above holds against *feature* PRs; it does not hold against
   another bookkeeping PR. Two of those edit the same shared files, and
@@ -533,9 +550,13 @@ their area. Do NOT bundle unrelated features into a single mega PR.
   bookkeeping PR.
 
   If one exists and `reviewDecision` is not `APPROVED`, check out its branch and add this
-  run's map entries and ledger rows on top, then re-run `check_new_release.py --commit` and
-  `--update-snapshot` there so the marker and snapshot stay a single regen covering every
-  release the PR now carries. Update its title and body to name them all. The one
+  run's map entries and dispositions on top, then re-run `--update-snapshot` and stage the
+  refreshed `surface_snapshot.json`, `surface_snapshot_dispositions.json`, and
+  `deferred_surfaces.json` there so the snapshot and sidecars stay a single regen. Run
+  `check_new_release.py --commit` and append `changelog_decisions.md` **only on exit-0
+  client-release runs** — never touch `last_release_processed.json` or client release
+  markers when extending a bookkeeping PR during an exit-10 non-client-release run. Update
+  its title and body to name every release or surface-drift sweep it carries. The one
   exception: if `reviewDecision` is already `APPROVED` (it's about to merge), wait for the
   merge and branch from the result instead of extending it.
 
@@ -566,8 +587,21 @@ with the product. Each run:
    ```bash
    python3 .agents/skills/missing_docs/scripts/check_new_release.py
    ```
-   Exit `0` means a new stable release is available — continue. Exit `10` means no new
-   release; record the no-op outcome in run output and **stop**. Exit `1` is a fetch or
+   Exit `0` means a new stable release is available — continue with full release triage.
+   Exit `10` means no new desktop client release shipped since the last run; when running
+   in **non-client-release drift mode** (for scheduled runs that watch code flags, CLI
+   commands/flags, API routes, settings, slash commands, server tools, managed MCP tools,
+   and bundled skills between weekly client releases — Factory JSON schema drift is covered
+   separately by the `Factory Schema Docs Drift` automation), proceed to step 2
+   (`audit_docs.py --diff`) using the **non-client-release branch** below:
+   - In step 3 (Triage), recheck `references/deferred_surfaces.json` alongside
+     `surface_changes` and standing coverage findings; do **not** re-triage
+     `changelog_review` or client release notes.
+   - In step 5 (Update references), do **not** run `check_new_release.py --commit` or edit
+     `references/last_release_processed.json` / `references/changelog_decisions.md`; update
+     only `feature_surface_map.md`, `surface_snapshot_dispositions.json`,
+     `deferred_surfaces.json`, and `surface_snapshot.json` via `--update-snapshot`.
+   Otherwise record the no-op outcome and **stop**. Exit `1` is a fetch or
    parse failure; report it and stop rather than proceeding as if nothing shipped. Exit
    `2` with `can't open file` is not a gate outcome at all — it is `python3` reporting the
    wrong working directory. `cd` to the docs repo root and re-run.
@@ -589,7 +623,7 @@ with the product. Each run:
    already decided. Read the ledger and surface map as they stand on any open bookkeeping
    PR too, not only the copies on `main` — a verdict recorded in an unmerged PR is still a
    verdict, and re-triaging it burns the run and produces duplicate map entries. Then work
-   through `surface_changes` and `changelog_review` (what changed since last run), then
+   through `deferred_surfaces` (recheck pending deferred items), `surface_changes`, and `changelog_review` (skip `changelog_review` on exit-10 non-client-release runs), then
    standing coverage findings (high → medium → low) across all categories:
    consistency findings and blockers, features, CLI, API, slash commands,
    settings, stale doc references, unlisted pages, map hygiene, and staleness.
@@ -641,10 +675,14 @@ with the product. Each run:
 8. **Open one PR per feature** following the PR strategy above (not a single mega PR):
    one focused PR per documented feature (grouping only features that share a doc file or
    owner), each carrying its content design plan as a section in the PR body, plus the
-   run's bookkeeping changes to `feature_surface_map.md`, `changelog_decisions.md`,
-   `last_release_processed.json`, and `surface_snapshot.json`. Extend the open bookkeeping
-   PR if there is one; open a new one titled `chore(missing_docs): bookkeeping for
-   <version>` only if there is not. Use the `create_pr` skill: every drafting PR body
+   run's mode-aware bookkeeping changes: `feature_surface_map.md`,
+   `surface_snapshot_dispositions.json`, `deferred_surfaces.json`, and
+   `surface_snapshot.json` on every run, plus `changelog_decisions.md` and
+   `last_release_processed.json` **only on exit-0 client-release runs** (never touch client
+   release markers on exit-10 non-client-release runs). Extend the open bookkeeping PR if
+   there is one; open a new one titled `chore(missing_docs): bookkeeping for <version>` (or
+   `chore(missing_docs): bookkeeping for surface drift YYYY-MM-DD` on exit-10 runs) only if
+   there is not. Use the `create_pr` skill: every drafting PR body
    opens with the required `## What this feature does` summary, and every PR goes
    through the reviewer routing in step 7 before the run is done (which may
    legitimately end with no requested reviewer). Summarize remaining (deferred)

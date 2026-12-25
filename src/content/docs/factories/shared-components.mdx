@@ -1,13 +1,32 @@
 ---
-title: Using shared factory components
+title: Using Factory Components
 description: >-
-  Extend Warp-hosted shared blueprints and workers in your factory, customize
-  their instructions with parameters, and manage automatic updates.
+  Use Factory Components to extend Warp-hosted blueprints and workers or host
+  your own shared components in a Git repo, customize them with parameters and
+  overrides, and manage updates.
 sidebar:
-  label: "Shared components"
+  label: "Overview & Warp-hosted"
 ---
 
-Shared factory components are reusable blueprints and workers hosted by Warp and published in the [`warpdotdev/factory-components`](https://github.com/warpdotdev/factory-components) repository. You can start from a published component, adapt it with named parameters and overlays, and receive compatible updates automatically. For full control, you can [eject](#ejecting-to-local-files) the component to edit it directly.
+Factory Components give you reusable factory configuration across multiple factories instead of copying files by hand. Factory Components can be hosted by Warp or in your own Git repositories:
+
+* **Warp-hosted components** - Blueprints and workers maintained by Warp in [`warpdotdev/factory-components`](https://github.com/warpdotdev/factory-components), available on Start, Scale, and Enterprise plans.
+* **Your own components** - Reusable blueprints, workers, settings, runners, automations, scorers, routers, and skills hosted in your own GitHub, GitLab, or Azure DevOps repositories, available on the **Enterprise** plan. See [Hosting your own Factory Components](/factories/shared-components/hosting-your-own/).
+
+## Warp-hosted vs. hosting your own
+
+Choose Warp-hosted components to start from Warp's maintained workflows, or host your own Factory Components to standardize your organization's configuration across factories.
+
+| Dimension | Warp-hosted | Hosting your own |
+| --- | --- | --- |
+| **Hosting location** | [`warpdotdev/factory-components`](https://github.com/warpdotdev/factory-components) | Your GitHub, GitLab, or Azure DevOps repository |
+| **Plan availability** | Start, Scale, and Enterprise | Enterprise only |
+| **Supported kinds** | `blueprint`, `worker` | `blueprints`, `workers`, `settings`, `runners`, `automations`, `scorers`, `routers`, `skills` |
+| **Reference syntax** | `warp/<name>@<constraint>`, `warp/<roster>/<name>@<constraint>` | `<alias>/<name>`, `@<alias>/<name>` |
+| **Versioning** | Semantic version ranges (`^`, `~`), exact version, or `latest` | Git branch, tag, or 40-character commit SHA |
+| **Automatic updates** | Re-syncs on admitted semver releases; holds updates on conflict | Push-triggered rollouts on GitHub, GitLab, and Azure DevOps when tracking a branch |
+| **Customization** | `extends`, `params`, overlays, and dashboard **Eject** (Warp-managed definitions) | `extends`, local `@<alias>/<name>` overrides, and `factory.yaml` settings overrides (no dashboard **Eject**) |
+| **Factory MCP tools** | `list_warp_shared_factory_components`, `get_warp_shared_factory_component_definition` | `list_applied_shared_factory_components`, `get_shared_factory_component_definition` |
 
 ## Key features
 
@@ -134,13 +153,13 @@ In the factory dashboard, the "Warp Factory update blocked" dialog shows the cur
 
 ### Ejecting to local files
 
-Eject a shared component to edit its stages, transitions, or worker prompts directly. For Warp-managed definitions, eject components in the factory dashboard:
+Eject a Warp-hosted shared component to edit its stages, transitions, or worker prompts directly. For Warp-managed definitions, eject components in the factory dashboard:
 
 * **Blueprint or hosted stage** - On the **Blueprint** page, open the blueprint or stage menu and click **Eject**, then confirm. Ejecting a blueprint detaches the blueprint and makes its stages local while leaving hosted workers connected. Ejecting a stage detaches only that stage.
 * **Worker** - On the **Workers** page, open the worker with the **Warp default** badge, click **Eject**, and confirm. Only that worker stops receiving updates.
 
 :::note
-Ejecting stops automatic updates from Warp for the ejected component. Eject is available for Warp-managed factory definitions only. It is not currently supported for externally managed GitHub, GitLab, or Azure DevOps factories.
+Ejecting applies to Warp-hosted components in Warp-managed factory definitions only. It is not supported for externally managed GitHub, GitLab, or Azure DevOps factories or for shared components hosted in your own repositories.
 :::
 
 ### Browsing and validating with Factory MCP
@@ -160,6 +179,7 @@ Copyable definitions in [`warpdotdev/warp-factory-examples`](https://github.com/
 
 ## Related pages
 
+* [Hosting your own Factory Components](/factories/shared-components/hosting-your-own/) - Publish and import reusable factory components from your own Git repositories
 * [Factory Blueprints](/factories/blueprints/) - Understand blueprint stages, transitions, and gates
 * [Factory Workers](/factories/factory-agents/) - Learn how workers run stages and retain context
 * [Factory definition as code](/factories/factory-as-code/) - Look up the `blueprint` and worker frontmatter schema

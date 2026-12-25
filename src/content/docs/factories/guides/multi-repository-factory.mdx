@@ -65,7 +65,7 @@ List every repository a coordinated change can touch. This selects the checkouts
 
 2. Confirm the GitHub App installation grants access to every repository. The worker can push only to repositories covered by the installation. See [GitHub permissions](/factories/integrations/github/#permissions).
 
-   Every run checks out the factory's repositories under `/workspace`.
+   Runs using the factory-managed workspace check out the factory's non-deferred repositories under `/workspace` (an explicit `environmentId` override retains its own repository preparation). To attach secondary repositories without cloning them on every run, set `deferred: true` on those entries in `factory.yaml` and list them in `requiredRepos` only on workers or automations that need them eagerly. See [`repositories`](/factories/factory-as-code/#repositories).
 3. Create the `factory-ready` label in each repository. GitHub labels are configured separately for each repository.
 4. Configure the intake automation to match all of the factory's repositories and the `factory-ready` label:
 
@@ -94,7 +94,7 @@ Configure planning, implementation, and review to follow the instructions below.
 
 Where you configure these instructions depends on your blueprint:
 
-* **Shared blueprint (`warp/core@^1`)** - Use stage `params` in `factory.yaml` to add instructions, reference the shared skill, and supply repository checks. See [Using shared factory components](/factories/shared-components/) for the available parameters.
+* **Shared blueprint (`warp/core@^1`)** - Use stage `params` in `factory.yaml` to add instructions, reference the shared skill, and supply repository checks. See [Using Factory Components](/factories/shared-components/) for the available parameters.
 * **Stages defined directly in `factory.yaml`** - Put the instructions in each stage's `prompt`. Declare the information passed between stages in their `inputs` and `outputs`, and configure their [transitions](/factories/blueprints/routes/).
 
 1. Define repository roles and compatibility rules in a shared skill. Require the planning stage to use it:
@@ -206,7 +206,7 @@ label in each repository, and registering the definition.
 
 ## Related pages
 
-* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` or eject it to edit stages directly
+* [Using Factory Components](/factories/shared-components/) - Customize `warp/core@^1` or eject it to edit stages directly
 * [Setting up a factory for microservices](/factories/guides/microservices-factory/) - The runtime context and contract checks behind each pull request
 * [Factory definition as code](/factories/factory-as-code/#repositories) - The `repositories` and `codeForges` fields
 * [Connect GitHub to your factory](/factories/integrations/github/) - Installation scope, permissions, and label routing

@@ -10,7 +10,7 @@ import { VARS } from '@data/vars';
 
 Test your factory on small changes from your backlog before expanding its workload. Record output quality and cost as a baseline. Change one setting and compare a fresh trial using the same requirements and starting commit.
 
-The example adds a "Copy link" button to an existing app. If you do not have an app to test, use [the committed-spec exercise](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/product-change-implementation#exercise-edit-a-committed-spec) to document helper tests in a disposable fork. That draft exercise still needs setup and runtime verification.
+The example adds a "Copy link" button to an existing app. If you do not have an app to test, adapt the [`product-change-implementation` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/product-change-implementation) in a disposable repository.
 
 When you [create a factory from scratch](/factories/quickstart/), it starts with Warp’s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides planning, implementation, adversarial self-review, and a plan-review gate. For the independent review required by this test, use `staffing` to assign the `review` stage to a separate worker.
 
@@ -184,7 +184,7 @@ missing tool or permission rather than claiming an unrun check passed.
 
 ## Related pages
 
-* [Using shared factory components](/factories/shared-components/) - Tune `warp/core@^1` with parameters, gate overrides, and worker overlays
+* [Using Factory Components](/factories/shared-components/) - Tune `warp/core@^1` with parameters, gate overrides, and worker overlays
 * [Configuring factory workers](/factories/factory-agents/configuration/) - Change one worker's instructions or model
 * [Measure and improve a factory](/factories/measure-and-improve/) - Move from manual checks to sampled evaluation
 * [Benchmarks](/factories/benchmarks/) - Compare configurations on fixed tasks

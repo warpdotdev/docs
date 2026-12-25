@@ -1,0 +1,179 @@
+---
+title: Hosting your own Factory Components
+description: >-
+  Host reusable blueprints, workers, settings, runners, automations, scorers,
+  routers, and skills in your own Git repository and import them across
+  factories.
+sidebar:
+  label: "Hosting your own"
+---
+
+Enterprise teams can host their own Factory Components in GitHub, GitLab, or Azure DevOps repositories and import them into multiple factories. Update a component once in its shared-source repository and roll changes out automatically to factories tracking that branch, or pin a tag or commit SHA for manual control.
+
+:::note
+Hosting your own Factory Components requires an **Enterprise** plan for Warp Factories. [Contact sales](https://www.warp.dev/contact-sales) to learn more, or see [Using Factory Components](/factories/shared-components/) for Warp-hosted blueprints and workers on Start, Scale, and Enterprise.
+:::
+
+## Prerequisites
+
+* An Enterprise plan for Warp Factories (see [plan eligibility](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding)).
+* A connected [GitHub](/factories/integrations/github/), [GitLab](/factories/integrations/gitlab/), or [Azure DevOps](/factories/integrations/azure-devops/) integration that can read the shared-source repository.
+* Each shared-source repository listed under [`repositories`](/factories/factory-as-code/#repositories) in the consuming factory's `factory.yaml`.
+
+## Hosting a shared-source repository
+
+A shared-source directory holds reusable components and a root manifest named `warp-factory-component-exports.yaml`. You can place the shared source at the repository root or inside a subdirectory. Consuming factories select a subdirectory with the `path` field in their import file. A shared-source directory cannot contain `factory.yaml`.
+
+### Directory layout
+
+Organize exported components into per-kind directories under the shared-source root:
+
+```text
+warp-factory-component-exports.yaml
+blueprints/
+  standard-sdlc/
+    blueprint.yaml
+    stages/
+      implement.md
+workers/
+  reviewer/
+    worker.md
+settings/
+  org-defaults.yaml
+runners/
+  linux-build.yaml
+automations/
+  triage-labeled-issue/
+    automation.md
+scorers/
+  tests-run/
+    scorer.md
+routers/
+  by-task.yaml
+skills/
+  code-review/
+    SKILL.md
+```
+
+Workers can also use the legacy `agents/<name>/agent.md` layout, but a single shared-source directory cannot combine `workers/` and `agents/`.
+
+Shared `settings/<name>.yaml` files hold sparse `factory.yaml` settings blocks. They can set shared keys such as `workerDefaults`, `scorerDefaults`, `credentialStrategy`, `networkPolicy`, `hooks`, `mcpServers`, and `selfImprovement`, and can extend other settings blocks with `extends`. They cannot set factory-identity or structural keys: `schemaVersion`, `name`, `alias`, `repositories`, `codeForges`, `blueprint`, or `coordinatorAgent`.
+
+### Export manifest (`warp-factory-component-exports.yaml`)
+
+Create `warp-factory-component-exports.yaml` at the root of the shared-source directory. `schemaVersion: v1alpha1` is required. `displayName` and named `bundles` are optional.
+
+```yaml title="warp-factory-component-exports.yaml"
+schemaVersion: v1alpha1
+displayName: Platform shared components
+bundles:
+  standard-review:
+    workers: [reviewer]
+    runners: [linux-build]
+    skills: [code-review]
+  org-baseline:
+    settings: [org-defaults]
+    blueprints: [standard-sdlc]
+```
+
+Bundles let consuming factories import a curated group of components by name instead of listing each item individually.
+
+## Importing components into a factory
+
+To consume a shared-source repository, add an import file at `imports/<alias>.yaml` in your factory definition. The file name without `.yaml` becomes the `<alias>` used to reference components from that source. The aliases `warp` and `team` are reserved.
+
+```yaml title="imports/platform.yaml"
+source: github.com:acme/factory-components@main
+path: platform
+bundles:
+  - standard-review
+  - org-baseline
+workers:
+  include: [foreman, reviewer]
+  exclude: [experimental-worker]
+```
+
+Import file fields:
+
+* **`source`** - Required. Accepts shorthand `[<host>:]<owner>/<repo>[@<ref>]` (hosts: `github.com`, `gitlab.com`, `dev.azure.com`) or a mapping with `owner`, `repo`, optional `codeForge` (`GITHUB`, `GITLAB`, `AZURE_DEVOPS`), and optional `ref`. Omit the host or `codeForge` only when the factory uses a single code forge. For GitLab subgroups or Azure DevOps `org/project`, `owner` can contain `/`.
+* **`path`** - Optional relative subdirectory inside the source repository containing `warp-factory-component-exports.yaml`.
+* **`bundles`** - Optional list of bundle names declared in the source's `warp-factory-component-exports.yaml`.
+* **Per-kind selectors** - Optional `blueprints`, `workers`, `settings`, `runners`, `automations`, `scorers`, `routers`, and `skills` blocks, each requiring `include` and accepting optional `exclude`.
+
+Selected `workers`, `runners`, `automations`, `scorers`, `routers`, and `skills` apply to the factory directly. Selected `blueprints` and `settings` apply when referenced with `extends` in `factory.yaml`.
+
+### Git ref resolution
+
+* **Branch or tag name** - Resolves to the matching branch or tag. If a new ref matches both a branch and a tag, validation rejects the ambiguous name; disambiguate it with `heads/<name>` or `tags/<name>`. Already-applied refs retain their established branch or tag kind.
+* **Commit SHA** - Pin a 40-character lowercase hexadecimal commit SHA. 64-character SHAs are not supported.
+* **Omitted `ref`** - Tracks the latest commit on the repository's default branch.
+
+## Referencing, extending, and overriding components
+
+Reference imported components as `<alias>/<name>` in `extends` and resource fields such as `runner`, `worker`, or `blueprint.extends`.
+
+### Extending blueprints, settings, and other kinds
+
+In `factory.yaml`, use top-level `extends` (a single `<alias>/<name>` or a list) to inherit shared `settings` blocks, and `blueprint.extends` (or `blueprint.stages.<stage>.extends`) to inherit a shared blueprint:
+
+```yaml title="factory.yaml"
+schemaVersion: v1alpha1
+name: payments-factory
+extends: platform/org-defaults
+repositories:
+  - owner: acme
+    name: payments-service
+  - owner: acme
+    name: factory-components
+blueprint:
+  extends: platform/standard-sdlc
+```
+
+Each top-level setting authored in `factory.yaml` replaces the entire inherited value for that key. Remove the overridden key from `factory.yaml` to restore the shared default.
+
+Workers, runners, automations, scorers, and routers also accept `extends: <alias>/<name>` to inherit and customize an imported component under a local name.
+
+### Overriding directly imported components (`@<alias>/<name>`)
+
+To customize a directly imported component in place without creating a separate local name, place an override file at its `@<alias>/<name>` path and set `extends: <alias>/<name>` in that file:
+
+```markdown title="workers/@platform/reviewer/worker.md"
+---
+extends: platform/reviewer
+model: claude-5-5-opus-high
+---
+```
+
+Override paths follow the same convention for other directly imported kinds, such as `runners/@platform/linux-build.yaml` or `automations/@platform/triage-labeled-issue/automation.md`.
+
+### Inheritance rules
+
+* **Depth limit** - Up to two `extends` steps are supported below the factory, or three steps when a local `@<alias>/<name>` override directly extends `<alias>/<name>`.
+* **Mutually exclusive fields** - Setting one field in a mutually exclusive group replaces the inherited alternative. For example, setting `model` in a worker override replaces an inherited `harness` block.
+* **Prompt customization** - Shared blueprints and workers can declare structured `<slot>` and `<choice>` parameters that consumers fill through `params`.
+
+For full schema details, cross-source references, and `<slot>`/`<choice>` syntax, see [Factory definition as code](/factories/factory-as-code/).
+
+## Rollouts and version pinning
+
+* **Track a branch** - When `source` names a branch or omits `ref` (tracking the default branch), pushes to that branch in GitHub, GitLab, or Azure DevOps trigger automatic rollouts to every factory following that shared source.
+* **Pin a tag or commit SHA** - Tags do not trigger branch-push rollouts, though a moved tag can resolve to a new commit on a later factory sync. For an immutable revision pin, use a full 40-character lowercase commit SHA.
+
+:::caution
+Ejecting in the factory dashboard applies only to Warp-hosted components. Add a local `@<alias>/<name>` or `factory.yaml` override to customize one factory, or edit the shared-source repository to update all consuming factories.
+:::
+
+## Inspecting applied components with Factory MCP
+
+When working with a coding agent, use [Factory MCP](/factories/factory-mcp/) to inspect the shared components from your own repositories applied to a factory's production configuration:
+
+1. Call `list_applied_shared_factory_components` with `factory_uid` to list each applied object's `kind`, `name`, and `shared_component_sources` (including provenance and `definition_id`). If `next_offset` is returned, pass it as `offset` to fetch the next page.
+2. Call `get_shared_factory_component_definition` with `factory_uid` and a returned `definition_id` to read the shared component's base definition. The returned definition excludes local factory overrides.
+
+## Related pages
+
+* [Using Factory Components](/factories/shared-components/) - Compare Warp-hosted components with hosting your own, and extend Warp's maintained workflows
+* [Factory definition as code](/factories/factory-as-code/) - Look up the `imports/<alias>.yaml` schema, cross-source references, and `<slot>`/`<choice>` parameters
+* [Factory MCP](/factories/factory-mcp/) - Inspect applied shared components and validate definition files from a coding agent
+* [Factory dashboard](/factories/factory-dashboard/) - Check inherited settings status and reset local overrides on Warp-managed definitions
+* [Factory billing](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding) - Review Enterprise plan eligibility for Warp Factories
