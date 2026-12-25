@@ -217,10 +217,10 @@ Add your Workflow’s `.yaml` file to this directory; if the file format is vali
 
 You can add a repository Workflow similarly to how you added a local Workflow. Create a Workflows folder in a repository’s root directory and save your `.yaml` file like so:
 
-```
+```bash
 cd {{repository_path}}
 mkdir -p .warp/workflows/
-cp ~/path/to/my_awesome_workflow.yaml {{path_to_local_workflow_folder}}
+cp ~/path/to/my_awesome_workflow.yaml .warp/workflows/
 ```
 
 #### Global Workflows
