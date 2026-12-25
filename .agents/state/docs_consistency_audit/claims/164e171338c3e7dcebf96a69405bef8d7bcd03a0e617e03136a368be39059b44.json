@@ -1,0 +1,48 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:b3b3d071c0f2147fb40c88d94324667e6a5ae723d5c462a87984793308c80bba",
+      "claim_id": "sha256:28b7ac1af3b64f9169213a5aaa21c06fbd20f27c547fccc2bf8f607808a22d1a",
+      "entity": "mcp-worker-dispatch",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "uses-configured-settings-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The `name` field only labels the child run. By default, the run uses the environment, runner, host, harness, and model of the selected worker. To change these settings for one dispatch, see [Change settings for one dispatch](#change-settings-for-one-dispatch).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "content_sha256": "3727fcf2b70b16f2e92a7436e90d9bb43800904ae7075ad57977757e6e4c1f67",
+        "heading": "Dispatch a configured worker",
+        "heading_anchor": "dispatch-a-configured-worker",
+        "line_end": 74,
+        "line_start": 74,
+        "path": "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/creating-custom-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "3727fcf2b70b16f2e92a7436e90d9bb43800904ae7075ad57977757e6e4c1f67",
+  "path": "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+  "schema_version": 1
+}

@@ -1,0 +1,397 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:0d7a8f739acc3b00c52273dd092b9af5c52d762a8b7163c0c694a90c90004a3f",
+      "claim_id": "sha256:43b6d387af6b185730753840923b1419fc460dca5d6c0145359030c7d2f5f565",
+      "entity": "new-factory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-blueprint",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When you [create a factory from scratch](/factories/quickstart/), it starts with Warp\u2019s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides clarification, implementation, adversarial self-review, and handoff.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "content_sha256": "09c941854817ef02f184f15b757add941df2bb3d77584f0daf624f16c8f30b11",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/jira-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp/core@^1"
+        ],
+        "raw": [
+          "warp/core@^1"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8f5e762ff719c1e42ec8a4285956aa17b31899d5490e2522ed443031e1e7a7ed",
+      "claim_id": "sha256:b5efcfe2e0431515bc89e95567d93906b37ed3e566fa65fce0b5318ff1b0a567",
+      "entity": "factory-jira-integration",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-deployments",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "This guide applies to Jira Cloud. Jira Server and Data Center are not supported.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "content_sha256": "09c941854817ef02f184f15b757add941df2bb3d77584f0daf624f16c8f30b11",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/jira-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "jira-cloud"
+        ],
+        "raw": [
+          "jira-cloud"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:91c4651ed68caca3907e5c2b44ed6abd21ed46e99d5f112a1d721c8d7f263a8b",
+      "claim_id": "sha256:50b717d97a2a65815ee83413d93c09635fa961376cde5bcfcc74d2ce00a9cf14",
+      "entity": "factory-automation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-worker",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   This example omits `worker`, so requests go to the foreman. Its project filter matches every agent session in that project.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "content_sha256": "09c941854817ef02f184f15b757add941df2bb3d77584f0daf624f16c8f30b11",
+        "heading": "Configure the agent-session trigger",
+        "heading_anchor": "configure-the-agent-session-trigger",
+        "line_end": 65,
+        "line_start": 65,
+        "path": "src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/jira-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "foreman"
+        ],
+        "raw": [
+          "foreman"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3724064421ee9c5ae78f9e9dcc59fabfd5ab66e3248a6761a833370dbbd58f2d",
+      "claim_id": "sha256:92acdb3cbc98ad947f69b8b233cba90bfe59807e59a355a2e552e27555cab486",
+      "entity": "jira-agent-session-created-filter",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "keywords-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   For opt-in intake, add `labels: [factory-ready]` and apply the label before assigning Warp. The filter reads the work item's current labels when the session starts. Jira label names are case-sensitive. `keywords` does not restrict `agent_session_created`; use `project_keys` and `labels`, or use `jql` instead. Because `jql` replaces `project_keys` and current-label filters and cannot be combined with them, move all project, label, and exclusion conditions into the query. See [Jira queries](/factories/automation-triggers/#jira-queries).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "content_sha256": "09c941854817ef02f184f15b757add941df2bb3d77584f0daf624f16c8f30b11",
+        "heading": "Configure the agent-session trigger",
+        "heading_anchor": "configure-the-agent-session-trigger",
+        "line_end": 67,
+        "line_start": 67,
+        "path": "src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/jira-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:088b46ebbaa8c6bd26bafd1fe28bc1f79cd73a04edf6f0fda750332f1309c919",
+      "claim_id": "sha256:037d04eb02c6af4a81dce50b1fc9f866df225a5cc62566375d7a2ae0f18a4541",
+      "entity": "jira-jql-filter",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "replaces-project-and-label-filters",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   For opt-in intake, add `labels: [factory-ready]` and apply the label before assigning Warp. The filter reads the work item's current labels when the session starts. Jira label names are case-sensitive. `keywords` does not restrict `agent_session_created`; use `project_keys` and `labels`, or use `jql` instead. Because `jql` replaces `project_keys` and current-label filters and cannot be combined with them, move all project, label, and exclusion conditions into the query. See [Jira queries](/factories/automation-triggers/#jira-queries).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "content_sha256": "09c941854817ef02f184f15b757add941df2bb3d77584f0daf624f16c8f30b11",
+        "heading": "Configure the agent-session trigger",
+        "heading_anchor": "configure-the-agent-session-trigger",
+        "line_end": 67,
+        "line_start": 67,
+        "path": "src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/jira-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2655269d7640511e257a1907e390f74a285fca1296034f73ecc03dd00997ffca",
+      "claim_id": "sha256:0e4ee39ff1814786c8755cc41ad8743b6cab5a06c50a47c8057689dab03a627a",
+      "entity": "jira-overlapping-factory-filters",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "both-handle-session",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Avoid overlapping project filters across factories. If two factories match the same project's session, both handle that work item.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "content_sha256": "09c941854817ef02f184f15b757add941df2bb3d77584f0daf624f16c8f30b11",
+        "heading": "Configure the agent-session trigger",
+        "heading_anchor": "configure-the-agent-session-trigger",
+        "line_end": 69,
+        "line_start": 69,
+        "path": "src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/jira-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2a602fc7d7df45bd66531ede03f67d5d3ffcd83f89eb5dbfe2525c777bf63a44",
+      "claim_id": "sha256:0c4c605c730c58992e3ed2e1caebf9f98701f2c3d987db8f60ee12c0d468ad64",
+      "entity": "jira-warp-agent-label",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "starts-factory-work",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The `warp-agent` label starts a standalone cloud agent run, not factory work.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "content_sha256": "09c941854817ef02f184f15b757add941df2bb3d77584f0daf624f16c8f30b11",
+        "heading": "Delegate from Jira",
+        "heading_anchor": "delegate-from-jira",
+        "line_end": 82,
+        "line_start": 82,
+        "path": "src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/jira-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e49f7617c97fc61a82080676045cc3a9467dc6a8289cad7b044d52adbdfa29c4",
+      "claim_id": "sha256:488b9db2cf80a57f900d32710f51eb3cc3772cc2c816ac688fd01d33d096d842",
+      "entity": "jira-agent-session-replies",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "continue-same-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Replies in the agent session continue the same run, even after the worker finishes a turn, so answer the foreman's questions there instead of starting another session.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "content_sha256": "09c941854817ef02f184f15b757add941df2bb3d77584f0daf624f16c8f30b11",
+        "heading": "Delegate from Jira",
+        "heading_anchor": "delegate-from-jira",
+        "line_end": 96,
+        "line_start": 96,
+        "path": "src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/jira-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6d877241a3661a0db1118613aea498f8cf48e58d533b09b501cc5f64b1bf789a",
+      "claim_id": "sha256:0fefdf2f30132644962e1aafd807039fdcf475d1c295b72f9fb876099d631f92",
+      "entity": "jira-guide-example",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "changes-issue-status-or-assignee",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The instructions leave the work item's status and assignee unchanged. A person reviews and merges the pull request. To request a state change, such as In Review, add it to the blueprint's handoff procedure. Jira permissions and valid project transitions still apply.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "content_sha256": "09c941854817ef02f184f15b757add941df2bb3d77584f0daf624f16c8f30b11",
+        "heading": "What comes back",
+        "heading_anchor": "what-comes-back",
+        "line_end": 108,
+        "line_start": 108,
+        "path": "src/content/docs/factories/guides/jira-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/jira-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "09c941854817ef02f184f15b757add941df2bb3d77584f0daf624f16c8f30b11",
+  "path": "src/content/docs/factories/guides/jira-to-pull-request.mdx",
+  "schema_version": 1
+}

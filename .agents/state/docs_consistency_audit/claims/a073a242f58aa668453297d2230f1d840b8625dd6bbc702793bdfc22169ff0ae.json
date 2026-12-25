@@ -1,6 +1,187 @@
 {
-  "claims": [],
-  "page_sha256": "9fa66c10f2a84e5d99642ce8eb1497ee405aca9bda466adaba09bba52c34541b",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:0e982462243219861be013fb8f861c12a01fa0b5aa833d4efe4e2e7680678c86",
+      "claim_id": "sha256:e9d436a9ce83e8c5a6c714b25eeaf59184e96cd9c8fafa54f6bc562a7412b63f",
+      "entity": "team-managed-inference",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "eligible-plans",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-agent"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| Warp Agent | Business and Enterprise |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "content_sha256": "43464c078f55670c01d8d7ced6434e01eaba3bf7452039150f72d7183cd8de2d",
+        "heading": "Plan eligibility",
+        "heading_anchor": "plan-eligibility",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "BUSINESS",
+          "ENTERPRISE"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:26f9f67cd60275ecd7a7aa0225d0652d38658bb7dcc4fd0846f0f44248224121",
+      "claim_id": "sha256:e422481c8b3a78a2a7cc23925625b6a7c44380aad0cc6a5197373162a8ba7f56",
+      "entity": "team-managed-inference",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "eligible-plans",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "factory"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| Warp Factories | Scale and Enterprise |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "content_sha256": "43464c078f55670c01d8d7ced6434e01eaba3bf7452039150f72d7183cd8de2d",
+        "heading": "Plan eligibility",
+        "heading_anchor": "plan-eligibility",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "Scale",
+          "ENTERPRISE"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1a629b3512460f3219b89bed4d49036cfd7127fb4effa1f8c8ebd74a81f067ac",
+      "claim_id": "sha256:932d38c5962568dd048cb544e2ce47524243657725a0de1fcf719e8063a42451",
+      "entity": "team-managed-inference",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "member-key-precedence",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "local"
+        ],
+        "exceptions": [
+          "member-managed-configuration-disabled"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For local runs, when the admin allows member-managed keys and endpoints, a member's own key for a provider takes precedence over the team's. Custom endpoints don't require precedence, because a member's endpoint and a team endpoint are always distinct:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "content_sha256": "43464c078f55670c01d8d7ced6434e01eaba3bf7452039150f72d7183cd8de2d",
+        "heading": "Member key precedence",
+        "heading_anchor": "member-key-precedence",
+        "line_end": 69,
+        "line_start": 69,
+        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:917f23272df7f922f25938a34e3367824cc591d0a6b10866f85d328605859bdc",
+      "claim_id": "sha256:d107151e02c5805f92dbd4b6ba7835f177458ecec53468901275c1febe95dfcf",
+      "entity": "team-managed-inference",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "private-networking-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "third-party-harness"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Third-party harnesses** - The endpoint must use a public HTTPS URL without query strings or fragments and be reachable from the run's execution environment. Private networking isn't supported for this path.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "content_sha256": "43464c078f55670c01d8d7ced6434e01eaba3bf7452039150f72d7183cd8de2d",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 90,
+        "line_start": 90,
+        "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "43464c078f55670c01d8d7ced6434e01eaba3bf7452039150f72d7183cd8de2d",
   "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
   "schema_version": 1
 }

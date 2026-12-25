@@ -1,6 +1,401 @@
 {
-  "claims": [],
-  "page_sha256": "1d145cf3c741d11ffff0a1beaba74896022ef2be5379f0875953ee457bd95a5c",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:b68153d95ef32cb637bdfff80ce6179bdec14ca7e1ddc530ed8a41e6c39109d7",
+      "claim_id": "sha256:9caddfe296200c94a7ea92c49cd46aef786e095ae9c87cead390afddff0e66fa",
+      "entity": "external-factory-integration",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "api-key-scope",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For ad hoc requests, use a short-lived personal API key so requests respect your visibility and access controls. For an external service that submits work, use an agent API key scoped to the target factory's foreman. See [Creating and managing API keys](/agents/cli/oz-cli/api-keys/#personal-vs-agent-keys) for key creation and how to identify that foreman.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-api.mdx",
+        "content_sha256": "8057c1080d32562350effa1f8c73d300e478fcc97aed119ed609bc04952a3427",
+        "heading": "Authentication",
+        "heading_anchor": "authentication",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/factory-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "factory-foreman-agent"
+        ],
+        "raw": [
+          "factory-foreman-agent"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d1aad938e464fb6aaa21a8c85602f345a7ded0e33f0deea8dc28c747a99bd997",
+      "claim_id": "sha256:05eaa50c27e32d50108d4967f7098d959cc35bbcce9ff6960227e1574a943755",
+      "entity": "factory-search",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "case-sensitive",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* `GET /factory` - list factories your account can access. Add `search` to filter by name or alias, case-insensitive.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-api.mdx",
+        "content_sha256": "8057c1080d32562350effa1f8c73d300e478fcc97aed119ed609bc04952a3427",
+        "heading": "Core endpoints",
+        "heading_anchor": "core-endpoints",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/factories/factory-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:556ee1bf1c802835076846461a5010a8580f28762454e238c4f5372049cbe2bb",
+      "claim_id": "sha256:e7b02738a5e95a9b2790449dc6416a68b2a1e7673f4f0bee507f491735ec5388",
+      "entity": "factory-dispatch",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "target",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* `POST /factory/{uid}/runs` - dispatch a run to the factory's foreman agent. Pass a `prompt`; the server resolves the foreman for you.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-api.mdx",
+        "content_sha256": "8057c1080d32562350effa1f8c73d300e478fcc97aed119ed609bc04952a3427",
+        "heading": "Core endpoints",
+        "heading_anchor": "core-endpoints",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/factories/factory-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": [
+          "foreman"
+        ],
+        "raw": [
+          "foreman"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:64eacd5488d6447e900075bac3b61901906a562af6f5877713cc27143254bec3",
+      "claim_id": "sha256:9e6d23c6a365d51ee7483813e44edd71b7de040f6bc02fbcd3ab64fcb6c81afd",
+      "entity": "factory-creation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "rest-or-sdk-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "There is no REST or SDK method that **creates** a factory. Create one\nin the [Warp Factories web app](/factories/quickstart/#set-up-your-factory)\nor with the Factory MCP `create_factory` tool after browser sign-in. See\n[Factory MCP](/factories/factory-mcp/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-api.mdx",
+        "content_sha256": "8057c1080d32562350effa1f8c73d300e478fcc97aed119ed609bc04952a3427",
+        "heading": "Core endpoints",
+        "heading_anchor": "core-endpoints",
+        "line_end": 30,
+        "line_start": 27,
+        "path": "src/content/docs/factories/factory-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b9c0b8c56e7eca4a4e4a8d9d29a84f972d16904e990c296268019bf8dc2c7228",
+      "claim_id": "sha256:573894fa8abe8e8fbca5e883add1e0318638c578592d3500ce8044949b911ee7",
+      "entity": "factory-run-management",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "uses-agent-run-endpoints",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Every factory run is still an ordinary run, so Agent & run endpoints handle status, follow-ups, and cancellation no matter which endpoint family started it.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-api.mdx",
+        "content_sha256": "8057c1080d32562350effa1f8c73d300e478fcc97aed119ed609bc04952a3427",
+        "heading": "Choosing an endpoint family",
+        "heading_anchor": "choosing-an-endpoint-family",
+        "line_end": 55,
+        "line_start": 55,
+        "path": "src/content/docs/factories/factory-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1621842c53fcb13a187fff6860f2fc29a67e5b6c18ed9c45c89dce5879cd6f4b",
+      "claim_id": "sha256:a94514be6b9f9fdf9fc4e2476e412b0db8356f19d536113b2cb3a496876e21ad",
+      "entity": "factory-dispatch",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "only-required-body-field",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Every field except `prompt` is optional. Omit `title` and the server derives one from the prompt. `ticket_ref` identifies the originating ticket in `<source>:<id>` form (for example `linear:PAY-123` or `jira:PROJ-456`); pass `ticket_url` to link the factory's task record back to it, or omit both for an adhoc reference.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-api.mdx",
+        "content_sha256": "8057c1080d32562350effa1f8c73d300e478fcc97aed119ed609bc04952a3427",
+        "heading": "Dispatch a run to a factory",
+        "heading_anchor": "dispatch-a-run-to-a-factory",
+        "line_end": 120,
+        "line_start": 120,
+        "path": "src/content/docs/factories/factory-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": [
+          "prompt"
+        ],
+        "raw": [
+          "prompt"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9ac15de44a26e2b70841ec4b3017bc977250486f125ddc1fad51dc9e76f8129f",
+      "claim_id": "sha256:a06a394239d5517623e466cd5e13c874ca70eba6ce72dc70fe7999403dab2a9f",
+      "entity": "factory-foreman-key",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "lists-other-users-factory-work",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* List that factory's work items with `GET /factory/{uid}/tasks`, including work created by other users. The optional `created_by` filter takes an email address to narrow the list; requests are not implicitly limited to work created by the key's owner.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-api.mdx",
+        "content_sha256": "8057c1080d32562350effa1f8c73d300e478fcc97aed119ed609bc04952a3427",
+        "heading": "Permissions and attribution",
+        "heading_anchor": "permissions-and-attribution",
+        "line_end": 127,
+        "line_start": 127,
+        "path": "src/content/docs/factories/factory-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0c74769e7444b959c5af7d21f5d13a319034557182fe4ddb6970b7d8e1355a33",
+      "claim_id": "sha256:e362a6ac115e3488f43318a5c35255a2cc9fcdac0ed53997ce018efdf00dc266",
+      "entity": "factory-foreman-key-run",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "creator",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The run's creator and the work item's author reflect the key's authenticated user or agent. A foreman key records the foreman, not the human who minted the key. This is separate from the GitHub credentials and commit authorship used during execution.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-api.mdx",
+        "content_sha256": "8057c1080d32562350effa1f8c73d300e478fcc97aed119ed609bc04952a3427",
+        "heading": "Permissions and attribution",
+        "heading_anchor": "permissions-and-attribution",
+        "line_end": 131,
+        "line_start": 131,
+        "path": "src/content/docs/factories/factory-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "foreman"
+        ],
+        "raw": [
+          "foreman"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0f0637dc250bb4fbfede7cd1f009b1c89291c6558100abbb43ea5600a2a42da1",
+      "claim_id": "sha256:9fd4453fc467f3de3997a84fb981bba404132bd02b6156645bdc1ead4dba4015",
+      "entity": "post-factory-tasks",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "starts-new-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Use `POST /factory/{uid}/runs` to submit new work. `POST /factory/{uid}/tasks` instead binds an existing conversation to a work item; it does not start a new foreman run.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-api.mdx",
+        "content_sha256": "8057c1080d32562350effa1f8c73d300e478fcc97aed119ed609bc04952a3427",
+        "heading": "Permissions and attribution",
+        "heading_anchor": "permissions-and-attribution",
+        "line_end": 133,
+        "line_start": 133,
+        "path": "src/content/docs/factories/factory-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "8057c1080d32562350effa1f8c73d300e478fcc97aed119ed609bc04952a3427",
   "path": "src/content/docs/factories/factory-api.mdx",
   "schema_version": 1
 }

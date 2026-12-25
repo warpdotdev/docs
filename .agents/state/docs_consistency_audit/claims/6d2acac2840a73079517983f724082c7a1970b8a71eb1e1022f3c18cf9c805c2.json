@@ -1,6 +1,485 @@
 {
-  "claims": [],
-  "page_sha256": "92674649aa7bc549523c9adbf38d0f77c2e2c76c0d7c80db1656e6e4edc737a9",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:926d799e15c3d993fd329435b8abc9c5c6e5c300a2f7d774f7950552598c1179",
+      "claim_id": "sha256:2651eae7163f19bb7fde6f59094eb02429c5d7aa2e967c69cf1328601db90d16",
+      "entity": "factory-blueprint",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "takes-precedence-over-worker-stage-lists",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The foreman drives the workflow and communicates through the tool where work started, such as Slack or Linear. [Factory Blueprints](/factories/blueprints/) define a factory's stages, worker assignments, procedures, transitions, and gates. Those workflow instructions take precedence over stage lists in worker prompts.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/how-factories-work.mdx",
+        "content_sha256": "14dc8c738170b1ce4dc4fbf43c63d33b72d4d5a3bbb2fb79f55a3a9602589cc8",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 12,
+        "line_start": 12,
+        "path": "src/content/docs/factories/how-factories-work.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/how-factories-work/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:10f3e632f2b13b889873f230002f96e3529beaefc92c266bf661105951daa837",
+      "claim_id": "sha256:02bf65ba8c2d9046e3c2a7150cca54d2d6860998ba6f2e0d1c91c4d53ef6ea49",
+      "entity": "factory-work-item",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "identity-retained-across-workers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A work item is a single request the factory acts on, such as an issue, support request, pull request, or Factory MCP task. It keeps its identity from intake to handoff, however many workers contribute to it along the way.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/how-factories-work.mdx",
+        "content_sha256": "14dc8c738170b1ce4dc4fbf43c63d33b72d4d5a3bbb2fb79f55a3a9602589cc8",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/factories/how-factories-work.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/how-factories-work/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8af22d5d0656f311b402bb4f9532988715446748baa085643fb4b444e34ad1d9",
+      "claim_id": "sha256:8ae213d1f2628bef0fa70af797e725a73228f44a051f48bc99dce6f9ccfb00c7",
+      "entity": "new-factory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-blueprint",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "New factories start from Warp's maintained [`warp/core@^1` shared blueprint](/factories/shared-components/). The diagram below shows a typical issue-to-PR workflow. Your blueprint chooses which stages run and when work returns for revision.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/how-factories-work.mdx",
+        "content_sha256": "14dc8c738170b1ce4dc4fbf43c63d33b72d4d5a3bbb2fb79f55a3a9602589cc8",
+        "heading": "Stages",
+        "heading_anchor": "stages",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/factories/how-factories-work.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/how-factories-work/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp/core@^1"
+        ],
+        "raw": [
+          "warp/core@^1"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:19319637152eaeb42597d8651bbd73c396210a500d8650db3bf5eb71f8927d87",
+      "claim_id": "sha256:347a1f1a1cc7d5df2a8b5374383ddf84a6a5fad241597a59ec946545653e8637",
+      "entity": "factory-direct-request",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-worker",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Intake** - A work item enters from a [connected integration](/factories/connect-your-factory/), an automation, a direct run, or the [Factory MCP](/factories/factory-mcp/). [Automations](/factories/automations/) filter events and schedules and select a worker or blueprint entry stage. Direct requests go to the foreman. The work item keeps its source context as it moves through later stages.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/how-factories-work.mdx",
+        "content_sha256": "14dc8c738170b1ce4dc4fbf43c63d33b72d4d5a3bbb2fb79f55a3a9602589cc8",
+        "heading": "Stages",
+        "heading_anchor": "stages",
+        "line_end": 45,
+        "line_start": 45,
+        "path": "src/content/docs/factories/how-factories-work.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/how-factories-work/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "foreman"
+        ],
+        "raw": [
+          "foreman"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5ec1d66dba06a3bae7449bf250bf6a0b51296a55ada606414bc9bcbc9879adb3",
+      "claim_id": "sha256:ab22e2e56b711efdbc88a283e9906d30596ecc760f78dc2672bc3d03b307d4db",
+      "entity": "factory-review-verdict",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "advisory",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Reviewing** - The assigned worker checks the change against the requirements, tests, and security expectations, then returns findings for another pass. Its verdict is advisory.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/how-factories-work.mdx",
+        "content_sha256": "14dc8c738170b1ce4dc4fbf43c63d33b72d4d5a3bbb2fb79f55a3a9602589cc8",
+        "heading": "Stages",
+        "heading_anchor": "stages",
+        "line_end": 49,
+        "line_start": 49,
+        "path": "src/content/docs/factories/how-factories-work.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/how-factories-work/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e3ca46f38e5baa7cc3ccd9360fbcb4d86690fa92b151016822a953128bd1231d",
+      "claim_id": "sha256:67d6f4a127ddc43023b1e56fba71c9d03db40b9b4956c037a2bf395cbc5ce6ff",
+      "entity": "factory-human-handoff",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-completes-work-item",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "default-workflow"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Complete or Cancelled** - By default, the foreman completes the work item after a merge notification or confirmation that the pull request landed. Handoff alone doesn't complete it. A cancellation stops the work early.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/how-factories-work.mdx",
+        "content_sha256": "14dc8c738170b1ce4dc4fbf43c63d33b72d4d5a3bbb2fb79f55a3a9602589cc8",
+        "heading": "Stages",
+        "heading_anchor": "stages",
+        "line_end": 51,
+        "line_start": 51,
+        "path": "src/content/docs/factories/how-factories-work.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/how-factories-work/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b74d41e973312332410a7854b38ce693a09f362a4cec1200271f475f446d9ec5",
+      "claim_id": "sha256:5e565eef1941877fb14a68bf6148c80ab5f5809544915e17da48030a282a3696",
+      "entity": "factory-blueprint",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "existing-work-updated",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "These lifecycle names describe the default workflow, not a required sequence or a list of blueprint stage identifiers. A blueprint's stage names come from its definition. Existing work retains the blueprint selected when its run started, even after you apply a definition change.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/how-factories-work.mdx",
+        "content_sha256": "14dc8c738170b1ce4dc4fbf43c63d33b72d4d5a3bbb2fb79f55a3a9602589cc8",
+        "heading": "Stages",
+        "heading_anchor": "stages",
+        "line_end": 55,
+        "line_start": 55,
+        "path": "src/content/docs/factories/how-factories-work.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/how-factories-work/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2626b2f98fae92b83603097b3db415df11ce6d179c6418fec08c4d3121c5d08b",
+      "claim_id": "sha256:b24009ae06a8730ab747323493cc7598c5075ef71aab3a31c59cf9f178acde66",
+      "entity": "factory-worker-run",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "cloud-agent-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Each worker's run is a [cloud agent run](/platform/) on Warp-hosted or [managed self-hosted](/factories/self-hosting/) compute, using the factory's repositories and the worker's configured model and [harness](/factories/harnesses/). Watch and steer runs from the factory's [Runs page](/factories/factory-dashboard/#inspect-runs). Work that needs your input appears in the **Waiting on you** status filter on [Home](/factories/factory-home/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/how-factories-work.mdx",
+        "content_sha256": "14dc8c738170b1ce4dc4fbf43c63d33b72d4d5a3bbb2fb79f55a3a9602589cc8",
+        "heading": "Stages",
+        "heading_anchor": "stages",
+        "line_end": 57,
+        "line_start": 57,
+        "path": "src/content/docs/factories/how-factories-work.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/how-factories-work/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:98dc3c1af365fb7ac47df8ff5a6ee102cb76cea215ba8b73c4296e719e9ca2c1",
+      "claim_id": "sha256:5e60fac910fea12bdb0deae71ede2c95d34ff01c1ceec446b0038a6b003da84a",
+      "entity": "factory-workflow-policy",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "grants-merge-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Merging** - The factory opens the pull request and hands it off. Whether and when it merges is your team's call.\n\n[Add gates](/factories/blueprints/gates/) for the first two decisions. Answer them in the original conversation with the foreman. A gate waits for your answer; outgoing transitions distinguish approval from requested changes. Use branch protection and repository permissions to enforce human-only merges.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/how-factories-work.mdx",
+        "content_sha256": "14dc8c738170b1ce4dc4fbf43c63d33b72d4d5a3bbb2fb79f55a3a9602589cc8",
+        "heading": "Where your team stays in charge",
+        "heading_anchor": "where-your-team-stays-in-charge",
+        "line_end": 67,
+        "line_start": 65,
+        "path": "src/content/docs/factories/how-factories-work.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/how-factories-work/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ab1077a7cfc6943c5905797188bc796c4997a8395f64e6c57fac97ef21b50984",
+      "claim_id": "sha256:bfc27f0038c3fd572f09027ec4a4a9c27e511db0178eaeff0b33b7ce5b5a5e62",
+      "entity": "self-improvement-proposal",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-adopted",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "[Scorers](/factories/measure-and-improve/scorers/) classify completed runs against criteria you write, and [Self-improvement](/factories/measure-and-improve/self-improvement/) groups the failures they flag into follow-up runs that propose fixes to the application code or to the factory's own definition. Every proposal arrives as a pull request for your review; nothing is adopted on its own.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/how-factories-work.mdx",
+        "content_sha256": "14dc8c738170b1ce4dc4fbf43c63d33b72d4d5a3bbb2fb79f55a3a9602589cc8",
+        "heading": "How the factory improves itself",
+        "heading_anchor": "how-the-factory-improves-itself",
+        "line_end": 80,
+        "line_start": 80,
+        "path": "src/content/docs/factories/how-factories-work.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/how-factories-work/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4c4207f820676ea98421e09e62a6b35beddc4449cebc789091b80f8f46eec3d5",
+      "claim_id": "sha256:6e975f19f53d5b93e2caee9af8479911b594216d72b66dad6c20189ca9b1b985",
+      "entity": "factory-definition",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-hosts",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A factory's workers, automations, runners, scorers, skills, and webhooks are configured in [definition files](/factories/factory-as-code/), either managed by Warp or stored in a GitHub repository your team owns. Anyone on the team, or a worker, can propose changes to the definition, including its instructions, skills, and models. Definitions stored in GitHub go through pull request review and [configuration checks](/factories/factory-as-code/#pull-request-checks) before a change reaches the production branch.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/how-factories-work.mdx",
+        "content_sha256": "14dc8c738170b1ce4dc4fbf43c63d33b72d4d5a3bbb2fb79f55a3a9602589cc8",
+        "heading": "How the factory improves itself",
+        "heading_anchor": "how-the-factory-improves-itself",
+        "line_end": 84,
+        "line_start": 84,
+        "path": "src/content/docs/factories/how-factories-work.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/how-factories-work/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp-managed",
+          "github"
+        ],
+        "raw": [
+          "warp-managed",
+          "github"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "14dc8c738170b1ce4dc4fbf43c63d33b72d4d5a3bbb2fb79f55a3a9602589cc8",
   "path": "src/content/docs/factories/how-factories-work.mdx",
   "schema_version": 1
 }

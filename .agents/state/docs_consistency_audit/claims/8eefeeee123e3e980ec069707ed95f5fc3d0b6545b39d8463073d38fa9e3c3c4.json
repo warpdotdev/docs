@@ -1,6 +1,89 @@
 {
-  "claims": [],
-  "page_sha256": "c966e4d36c3ed6934596db99b75651c522b6a42711afb5e9ea2b97ff0da052ea",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:868d3f43751d3d9d1167269fba92a92bac9f95c5aff37ca69db03dcecdeb6b50",
+      "claim_id": "sha256:92acdf086d851ab3f09b77d2380f95db35567610a46144ac3959e3ad83b98f5e",
+      "entity": "feature_not_available",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "http-status",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **HTTP Status:** `403 Forbidden`",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/feature-not-available.mdx",
+        "content_sha256": "b24d52dea19f5309467b5d5c8d027d0b007916d7b202e556b9039e9d1115d0e4",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/feature-not-available.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/feature-not-available/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": 403,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7ae779e59c6f49515d1ac4e75f87d5509e2acb111691ccbaea57e8900a24c02f",
+      "claim_id": "sha256:bdacf5bc7bb07efee27247ad76e42181994352ad1e6aecee9090c101d2f8a566",
+      "entity": "feature_not_available",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "retryable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "\"retryable\": false",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/feature-not-available.mdx",
+        "content_sha256": "b24d52dea19f5309467b5d5c8d027d0b007916d7b202e556b9039e9d1115d0e4",
+        "heading": "Example response",
+        "heading_anchor": "example-response",
+        "line_end": 41,
+        "line_start": 41,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/feature-not-available.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/feature-not-available/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "b24d52dea19f5309467b5d5c8d027d0b007916d7b202e556b9039e9d1115d0e4",
   "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/feature-not-available.mdx",
   "schema_version": 1
 }

@@ -1,0 +1,395 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:3a2e1362027dfea23b8e98f2f5c0c4e3e116310009e7c1c812090662cef01f74",
+      "claim_id": "sha256:440a84419f266800a4ba83c8cba7e74c05aeca1bce3b80dd906cb18228310f48",
+      "entity": "factory-repositories",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "all-listed-repos-eagerly-cloned",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The factory checks out the repositories it lists on every run, so list every repository the app ships from.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/web-application-factory.mdx",
+        "content_sha256": "3bcdd6b22ed85ab7f0b5a6c610d693cfe891ef2795a69fe269aa8d52f1ab4857",
+        "heading": "Connect the repositories",
+        "heading_anchor": "connect-the-repositories",
+        "line_end": 41,
+        "line_start": 41,
+        "path": "src/content/docs/factories/guides/web-application-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/web-application-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f1637233320809fc35aaf95ea6041e252c3fef927b0614f7adc7901d3917212d",
+      "claim_id": "sha256:6f07724269e8a3ce45022ce2ad658d003ec7b7419c28971d3256c0d4c85fea8d",
+      "entity": "cross-repository-changes",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "pull-requests-per-changed-repository",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   A change spanning separate frontend and backend repositories produces one pull request per repository. See [coordinating changes across multiple repositories](/factories/guides/multi-repository-factory/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/web-application-factory.mdx",
+        "content_sha256": "3bcdd6b22ed85ab7f0b5a6c610d693cfe891ef2795a69fe269aa8d52f1ab4857",
+        "heading": "Connect the repositories",
+        "heading_anchor": "connect-the-repositories",
+        "line_end": 60,
+        "line_start": 60,
+        "path": "src/content/docs/factories/guides/web-application-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/web-application-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 1,
+        "raw": 1,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:569357b7ece2226a7e9ad4e2141ffb3befe5c93eb13e553720d5013a81f5b89c",
+      "claim_id": "sha256:6599c3152d78bc1e5105d901fdecd47012535a7796d6543a46b25b107b2e140e",
+      "entity": "shared-blueprint",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "extends-and-inline-stages-compatible",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "2. If your factory uses `blueprint.extends: warp/core@^1`, you can stop after step 1 and pass test commands through `params.implement.verification_instructions` and browser checks through `visual_verification`. Because inline `stages` cannot coexist with `extends` in the same `blueprint` block, switch to an editable stage graph before completing steps 3\u20135 below or adding a custom `verify` stage:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/web-application-factory.mdx",
+        "content_sha256": "3bcdd6b22ed85ab7f0b5a6c610d693cfe891ef2795a69fe269aa8d52f1ab4857",
+        "heading": "Organize frontend and backend work",
+        "heading_anchor": "organize-frontend-and-backend-work",
+        "line_end": 94,
+        "line_start": 94,
+        "path": "src/content/docs/factories/guides/web-application-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/web-application-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4c8dd4ed361e059150dd8812b972772b41c18cf63376c0676f2c986d97b7633e",
+      "claim_id": "sha256:ad746654838f14efffc7d9af70833e6c4a646930d6fe709820a8cebaaaaeeaa8",
+      "entity": "shared-component-ejection",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "receives-warp-updates",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-managed-definition"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   * **Warp-managed definition** - [Eject the blueprint](/factories/shared-components/#ejecting-to-local-files) from the **Blueprint** page in the factory dashboard. Ejecting makes the stages local and stops automatic Warp updates for that blueprint.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/web-application-factory.mdx",
+        "content_sha256": "3bcdd6b22ed85ab7f0b5a6c610d693cfe891ef2795a69fe269aa8d52f1ab4857",
+        "heading": "Organize frontend and backend work",
+        "heading_anchor": "organize-frontend-and-backend-work",
+        "line_end": 95,
+        "line_start": 95,
+        "path": "src/content/docs/factories/guides/web-application-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/web-application-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cfe78e4599ffe79e659517ff3491d9ad0ef60f7d82c79e07b72805f60a3950e5",
+      "claim_id": "sha256:2532b24f3bcaefe3f4cd1e6e6ae345ea27454b5a82b1f3b7a7d9ebe78a1e2124",
+      "entity": "computer-use-browser",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "available-on-any-base-image",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   The `ui-verification` example uses `node:22-bookworm-slim`, 4 vCPUs, and 8 GB of memory. The sandbox provides the browser regardless of image.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/web-application-factory.mdx",
+        "content_sha256": "3bcdd6b22ed85ab7f0b5a6c610d693cfe891ef2795a69fe269aa8d52f1ab4857",
+        "heading": "Set up the app and tests for verification",
+        "heading_anchor": "set-up-the-app-and-tests-for-verification",
+        "line_end": 116,
+        "line_start": 116,
+        "path": "src/content/docs/factories/guides/web-application-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/web-application-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6711447b4c2cd0437b8abaf1e1dcd8a77d60cfa7b369dbedb519a41e95250428",
+      "claim_id": "sha256:518f1474468bc966e184de161ec09f9fe47c3ef9a62203dbefd2307d1a86f7ce",
+      "entity": "runner-setup-command",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "working-directory",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Setup commands start in `/workspace`, where the factory checks out its repositories. Each command has a 30-minute limit, and a nonzero exit status fails setup before the worker starts. The warning handler lets the worker retry a failed install. See [runners](/factories/runners/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/web-application-factory.mdx",
+        "content_sha256": "3bcdd6b22ed85ab7f0b5a6c610d693cfe891ef2795a69fe269aa8d52f1ab4857",
+        "heading": "Set up the app and tests for verification",
+        "heading_anchor": "set-up-the-app-and-tests-for-verification",
+        "line_end": 133,
+        "line_start": 133,
+        "path": "src/content/docs/factories/guides/web-application-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/web-application-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "/workspace",
+        "raw": "/workspace",
+        "type": "path"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:091c7d6f08340af29be9d7dfc862322395f64c95de4f140b3471e4c8d0087682",
+      "claim_id": "sha256:ac931386b494c917ffb3e99beffe395e76cf19e8189793f963ab43dd3102b4ec",
+      "entity": "runner-setup-command",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "maximum-duration-seconds",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Setup commands start in `/workspace`, where the factory checks out its repositories. Each command has a 30-minute limit, and a nonzero exit status fails setup before the worker starts. The warning handler lets the worker retry a failed install. See [runners](/factories/runners/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/web-application-factory.mdx",
+        "content_sha256": "3bcdd6b22ed85ab7f0b5a6c610d693cfe891ef2795a69fe269aa8d52f1ab4857",
+        "heading": "Set up the app and tests for verification",
+        "heading_anchor": "set-up-the-app-and-tests-for-verification",
+        "line_end": 133,
+        "line_start": 133,
+        "path": "src/content/docs/factories/guides/web-application-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/web-application-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 1800,
+        "raw": 1800,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5e48a486837d3746767ba364fd652597d45035a3c5dbcaa24528d505d5c922d8",
+      "claim_id": "sha256:0686b78e87712629eac8dd98b67c9edd791bf6c0707911b319f8834a1756fa5a",
+      "entity": "runner-setup-command",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "nonzero-exit-fails-setup",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Setup commands start in `/workspace`, where the factory checks out its repositories. Each command has a 30-minute limit, and a nonzero exit status fails setup before the worker starts. The warning handler lets the worker retry a failed install. See [runners](/factories/runners/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/web-application-factory.mdx",
+        "content_sha256": "3bcdd6b22ed85ab7f0b5a6c610d693cfe891ef2795a69fe269aa8d52f1ab4857",
+        "heading": "Set up the app and tests for verification",
+        "heading_anchor": "set-up-the-app-and-tests-for-verification",
+        "line_end": 133,
+        "line_start": 133,
+        "path": "src/content/docs/factories/guides/web-application-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/web-application-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3bcd60b86026dd8aa72a64daaaf30a22155b33689eb15f9d268a298eb311113d",
+      "claim_id": "sha256:778ee42935128ec7d0e317e528ec4a16b1ecdfb049f471ddd015cfe4a56b1960",
+      "entity": "computer-use",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "third-party-harnesses-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   `model: auto` runs this verifier on the Warp Agent. A verifier on Claude Code, Codex, or Pi can also use [Computer Use](/agents/capabilities/computer-use/#computer-use-with-third-party-harnesses). The foreman can use a different harness and delegate browser verification to this worker.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/web-application-factory.mdx",
+        "content_sha256": "3bcdd6b22ed85ab7f0b5a6c610d693cfe891ef2795a69fe269aa8d52f1ab4857",
+        "heading": "Set up the app and tests for verification",
+        "heading_anchor": "set-up-the-app-and-tests-for-verification",
+        "line_end": 145,
+        "line_start": 145,
+        "path": "src/content/docs/factories/guides/web-application-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/web-application-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "claude-code",
+          "codex",
+          "pi"
+        ],
+        "raw": [
+          "claude-code",
+          "codex",
+          "pi"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "3bcdd6b22ed85ab7f0b5a6c610d693cfe891ef2795a69fe269aa8d52f1ab4857",
+  "path": "src/content/docs/factories/guides/web-application-factory.mdx",
+  "schema_version": 1
+}

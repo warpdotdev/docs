@@ -32,7 +32,7 @@
       "quote": "The [file tree sidebar](/code/code-editor/file-tree/) reflects the remote project structure",
       "source": {
         "canonical_identity": "path:src/content/docs/code/ssh-feature-support.mdx",
-        "content_sha256": "6f53390fd33368d52ad8cc178d30f7f5c3a17140da06a1f04c787cf8be77f8f3",
+        "content_sha256": "ef8333e37e719379e5371d74112bae10ac2853f53103e8e1659678661e4fdd90",
         "heading": "Features that work over SSH",
         "heading_anchor": "features-that-work-over-ssh",
         "line_end": 26,
@@ -76,7 +76,7 @@
       "quote": "LSP features](/code/code-editor/language-server-protocol/) such as hover info, go-to-definition, and inline diagnostics are not available for remote files.",
       "source": {
         "canonical_identity": "path:src/content/docs/code/ssh-feature-support.mdx",
-        "content_sha256": "6f53390fd33368d52ad8cc178d30f7f5c3a17140da06a1f04c787cf8be77f8f3",
+        "content_sha256": "ef8333e37e719379e5371d74112bae10ac2853f53103e8e1659678661e4fdd90",
         "heading": "Features not yet available over SSH",
         "heading_anchor": "features-not-yet-available-over-ssh",
         "line_end": 40,
@@ -92,9 +92,190 @@
         "normalized": false,
         "type": "boolean"
       }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0508a0ef1975586ac2077d4e09521d200b1f43fcc89fc5062598d57b6cfbb1f0",
+      "claim_id": "sha256:cf3745801c8fc9b313588491cdeb86266c15789a438af5ba32a5a303fa349809",
+      "entity": "native-code-diffs",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "available-over-ssh",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "ssh"
+        ],
+        "exceptions": [],
+        "install_methods": [
+          "ssh-extension"
+        ],
+        "legacy": false,
+        "operating_systems": [
+          "linux",
+          "macos"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The Agent applies edits as inline [code diffs](/agents/local-agents/code-diffs/) you can review and approve, instead of using `sed` or other shell commands.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/ssh-feature-support.mdx",
+        "content_sha256": "ef8333e37e719379e5371d74112bae10ac2853f53103e8e1659678661e4fdd90",
+        "heading": "Features that work over SSH",
+        "heading_anchor": "features-that-work-over-ssh",
+        "line_end": 33,
+        "line_start": 33,
+        "path": "src/content/docs/code/ssh-feature-support.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/ssh-feature-support/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:19f08bd7fe3deed1b664d09b6cb6f9a38c9cdf5460227b60280229b4ef9731f5",
+      "claim_id": "sha256:07b15689f5c007a56cc8cdbf1b248e45fa91ede0a32c712a2e176dca5e11b923",
+      "entity": "agent-orchestration",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "available-over-ssh",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "ssh"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "cannot be launched from a remote session; the Agent works as a single agent on the remote host.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/ssh-feature-support.mdx",
+        "content_sha256": "ef8333e37e719379e5371d74112bae10ac2853f53103e8e1659678661e4fdd90",
+        "heading": "Features not yet available over SSH",
+        "heading_anchor": "features-not-yet-available-over-ssh",
+        "line_end": 41,
+        "line_start": 41,
+        "path": "src/content/docs/code/ssh-feature-support.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/ssh-feature-support/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4ed3d63f40217c8e3d45501f53d4f1954856e3ebec5a1415b3bb64f4cb137bc8",
+      "claim_id": "sha256:aa6a35d26a98f4f0aa5bb0f7da8ab59990e4043b950c8df0f138f1757191765c",
+      "entity": "computer-use",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "available-over-ssh",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "ssh"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The Agent cannot take screenshots or interact with the remote machine's desktop.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/ssh-feature-support.mdx",
+        "content_sha256": "ef8333e37e719379e5371d74112bae10ac2853f53103e8e1659678661e4fdd90",
+        "heading": "Features not yet available over SSH",
+        "heading_anchor": "features-not-yet-available-over-ssh",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/code/ssh-feature-support.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/ssh-feature-support/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d091a8fcde6db0edcc07bd577d994387875f95dcf93178d62955a85da5a7417e",
+      "claim_id": "sha256:8b2e8f8d5e64c7f9845158267113f203d0ebaa49a7c1ff3cfc37b3b49e17023b",
+      "entity": "ssh-extension",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "available-in-wsl",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "wsl"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "WSL sessions have the same limitations as SSH and are not currently covered by the SSH extension.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/ssh-feature-support.mdx",
+        "content_sha256": "ef8333e37e719379e5371d74112bae10ac2853f53103e8e1659678661e4fdd90",
+        "heading": "Features not yet available over SSH",
+        "heading_anchor": "features-not-yet-available-over-ssh",
+        "line_end": 45,
+        "line_start": 45,
+        "path": "src/content/docs/code/ssh-feature-support.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/ssh-feature-support/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
     }
   ],
-  "page_sha256": "6f53390fd33368d52ad8cc178d30f7f5c3a17140da06a1f04c787cf8be77f8f3",
+  "page_sha256": "ef8333e37e719379e5371d74112bae10ac2853f53103e8e1659678661e4fdd90",
   "path": "src/content/docs/code/ssh-feature-support.mdx",
   "schema_version": 1
 }

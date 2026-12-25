@@ -1,0 +1,89 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:22f92e7395d0da405623d4bdfe9d00affe684ad4f452f9caf66902306f5a26b2",
+      "claim_id": "sha256:2ca96683fbb6eaae19a67617a625fabfc71e9e9fd5db9d20410b04cac0848560",
+      "entity": "blueprint-gate-when",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "requires-executable-expression",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Write `when` as a plain-language condition the worker can assess from the task and its results, not a code expression. The worker checks it during the work and again before finishing the stage. Other conditions can ask for clarification or a choice, not only approval:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints/gates.mdx",
+        "content_sha256": "7123edc5981a183932e17a254c1523e752336c033a7fdcf67a31a577366a6b4a",
+        "heading": "Ask when a condition arises",
+        "heading_anchor": "ask-when-a-condition-arises",
+        "line_end": 47,
+        "line_start": 47,
+        "path": "src/content/docs/factories/blueprints/gates.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/gates/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:059fa73fd47aa4a3f550c5bd1d74aaff2a80642afd7574ff149d6b160c918936",
+      "claim_id": "sha256:a983fd4a805c0bdc2e149f012ad65580b87ff2376b29e33632dee190f285a894",
+      "entity": "blueprint-gate",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "all-open-questions-required-before-finish",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Include the material and context a person needs to answer in the gate's `prompt`. If several gates open together, the worker asks them together; every open question must be answered before the stage finishes.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints/gates.mdx",
+        "content_sha256": "7123edc5981a183932e17a254c1523e752336c033a7fdcf67a31a577366a6b4a",
+        "heading": "Ask when a condition arises",
+        "heading_anchor": "ask-when-a-condition-arises",
+        "line_end": 55,
+        "line_start": 55,
+        "path": "src/content/docs/factories/blueprints/gates.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/gates/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "7123edc5981a183932e17a254c1523e752336c033a7fdcf67a31a577366a6b4a",
+  "path": "src/content/docs/factories/blueprints/gates.mdx",
+  "schema_version": 1
+}

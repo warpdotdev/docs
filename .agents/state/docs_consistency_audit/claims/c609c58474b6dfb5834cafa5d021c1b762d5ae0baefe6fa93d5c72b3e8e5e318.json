@@ -1,6 +1,130 @@
 {
-  "claims": [],
-  "page_sha256": "736cd629011a4d157428fa32f1e180a10da39efc4fc81b25f69ae5795908203c",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:086d3e1667fab1cc1bb3c1d27b1fe488ab0172abc3ac8eddf50b89606e7748e4",
+      "claim_id": "sha256:101c7697f7fc44a42de7e43a3ddf9c17e3cb5a0773019895eeea52320fee2ab9",
+      "entity": "self-hosted-worker-log-level",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-value",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* `--log-level` \u2014 Log verbosity. One of `debug`, `info`, `warn`, `error`. Defaults to `info`. CLI-only (no YAML equivalent).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/reference.mdx",
+        "content_sha256": "d3ac7bfc5273a0aa9d3842090128863f536edb7a46863774fab84f21c8c5a23c",
+        "heading": "Optional",
+        "heading_anchor": "optional",
+        "line_end": 25,
+        "line_start": 25,
+        "path": "src/content/docs/factories/self-hosting/reference.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/reference/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "info",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f65cc1728e104621f572b0fcd5ae700e7c1fe49c1fda106e166f48ea99168b74",
+      "claim_id": "sha256:9d738b708001e39393680e2fedfbe42b8ef9e97dba00efa2175f96b266ec6552",
+      "entity": "self-hosted-worker-max-concurrent-tasks",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-value",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* `--max-concurrent-tasks` \u2014 Maximum number of tasks to run concurrently. Defaults to `0` (unlimited). Overrides YAML `max_concurrent_tasks` only when nonzero.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/reference.mdx",
+        "content_sha256": "d3ac7bfc5273a0aa9d3842090128863f536edb7a46863774fab84f21c8c5a23c",
+        "heading": "Optional",
+        "heading_anchor": "optional",
+        "line_end": 30,
+        "line_start": 30,
+        "path": "src/content/docs/factories/self-hosting/reference.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/reference/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 0,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f1fb6cf6ac042d364aec403eba36b7b116ebb2b0c9411970aec83f4bed75c856",
+      "claim_id": "sha256:694471ea1d83c62123c805b667d00370a7190a0399bbd3e267a95c2467cafecc",
+      "entity": "self-hosted-worker-prewarm",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "requires-nonnegative-standby-limit",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* `--max-prewarmed-sandboxes` \u2014 Maximum number of standby sandboxes to hold at once. Must be non-negative. Defaults to `0` (shares the `max_concurrent_tasks` limit). Overrides YAML `max_prewarmed_sandboxes` only when nonzero.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/reference.mdx",
+        "content_sha256": "d3ac7bfc5273a0aa9d3842090128863f536edb7a46863774fab84f21c8c5a23c",
+        "heading": "Optional",
+        "heading_anchor": "optional",
+        "line_end": 31,
+        "line_start": 31,
+        "path": "src/content/docs/factories/self-hosting/reference.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/reference/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "d3ac7bfc5273a0aa9d3842090128863f536edb7a46863774fab84f21c8c5a23c",
   "path": "src/content/docs/factories/self-hosting/reference.mdx",
   "schema_version": 1
 }

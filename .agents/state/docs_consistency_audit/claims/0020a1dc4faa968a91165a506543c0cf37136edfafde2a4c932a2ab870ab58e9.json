@@ -1,6 +1,137 @@
 {
-  "claims": [],
-  "page_sha256": "9d7f50af514537e108a42a8c3bf1cdc674ab7cb584011f3ad1ede223883b4cd2",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:7846980047a8831a903f8f0c9ad61a9bb7c1de90ecbccb860733508149fb9155",
+      "claim_id": "sha256:e412c9cee39019483bfdb5987b6e755fe5c49faa61c6110c38686a6ec8130afa",
+      "entity": "docker-backend",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "container-platform-support",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* A `linux/amd64` or `linux/arm64` Docker daemon running Linux containers. Windows containers are not supported.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/managed-docker.mdx",
+        "content_sha256": "db53cc829ab395773fcd1dd1daa8985851eb676449f5576f05785f8ad0fef6f8",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 25,
+        "line_start": 25,
+        "path": "src/content/docs/factories/self-hosting/managed-docker.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/managed-docker/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6e5a3d13364d698d0bebfc688c20142672d83852feb1a4126a5426874265f3d9",
+      "claim_id": "sha256:e71a697fba0757904bd06ec16f31d6f3d2e5c44c206fff8eb29e7da36e47709d",
+      "entity": "self-hosted-task-images",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "musl-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "docker"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* A glibc-based task image with the required tools and dependencies. See [custom environment images](/factories/environments/). Musl-based images such as Alpine Linux are not supported.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/managed-docker.mdx",
+        "content_sha256": "db53cc829ab395773fcd1dd1daa8985851eb676449f5576f05785f8ad0fef6f8",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 26,
+        "line_start": 26,
+        "path": "src/content/docs/factories/self-hosting/managed-docker.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/managed-docker/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4ea409a32e82153ba06aa59e44dbe79d63a0f556caebf633b4c4855b7ebf9e1e",
+      "claim_id": "sha256:8bf521aef2c1a960b312e433eaa91529be2c0ab8f70386056a579c2a82e57011",
+      "entity": "self-hosted-harnesses",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "claude-code-and-codex-use-acp",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "docker"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Claude Code and Codex runs on a Docker worker use the Agent Client Protocol (ACP), which gives follow-ups native streaming and file attachments. The worker mounts the `warpdotdev/warp-<harness>-acp-sidecar` image for such a run. Pi runs over ACP only, using `warpdotdev/warp-pi-cli-sidecar:latest`. Mounting the assigned ACP image does not require a worker upgrade.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/managed-docker.mdx",
+        "content_sha256": "db53cc829ab395773fcd1dd1daa8985851eb676449f5576f05785f8ad0fef6f8",
+        "heading": "Harness transport",
+        "heading_anchor": "harness-transport",
+        "line_end": 161,
+        "line_start": 161,
+        "path": "src/content/docs/factories/self-hosting/managed-docker.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/managed-docker/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "db53cc829ab395773fcd1dd1daa8985851eb676449f5576f05785f8ad0fef6f8",
   "path": "src/content/docs/factories/self-hosting/managed-docker.mdx",
   "schema_version": 1
 }

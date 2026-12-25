@@ -1,6 +1,533 @@
 {
-  "claims": [],
-  "page_sha256": "521d8c61b8a46eefcf5ffe07fedd1bb280e22af144b4f55871ddfd02ff31e9e4",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:9321dd48c97ac990551dcaccdccd9eaee27e4a580011840e1753926451178375",
+      "claim_id": "sha256:84bf7985d6050dc53b35e030b00c61b4ac8520f647bf69f4fe29ff4821a155ed",
+      "entity": "agent-profiles",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "new-profiles-copy-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Default profile**: Every user starts with a default profile, you can edit it at any time, and new profiles will copy its settings as a starting point.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/agent-profiles-permissions",
+        "canonical_route": "/agents/capabilities/agent-profiles-permissions",
+        "content_sha256": "85a1ae0151791ca18cb400d8a9fbb41e5981aac1eace9618709491e0d242e90e",
+        "heading": "Agent Profiles",
+        "heading_anchor": "agent-profiles",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/agents/capabilities/agent-profiles-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-profiles-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9d5d4dd5930af876e12f7888db4c625b89f3f9a949857e912e857dfefd999817",
+      "claim_id": "sha256:27bb95d26b3190d723bf8b80bf440169f61034f4335c585a32c0ae6ac6251b56",
+      "entity": "apply-code-diffs",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "agent-decides-requires-approval",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For **Apply code diffs**, `Agent decides` currently behaves the same as `Always ask` \u2014 the Agent always prompts you to review diffs before applying them. Only `Always allow` skips the review prompt.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/agent-profiles-permissions",
+        "canonical_route": "/agents/capabilities/agent-profiles-permissions",
+        "content_sha256": "85a1ae0151791ca18cb400d8a9fbb41e5981aac1eace9618709491e0d242e90e",
+        "heading": "Agent Permissions",
+        "heading_anchor": "agent-permissions",
+        "line_end": 60,
+        "line_start": 60,
+        "path": "src/content/docs/agents/capabilities/agent-profiles-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-profiles-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b8d98bce77bb82a28fbc626f0cdacf88e7823a200a14bb09e912e97f1689d5f0",
+      "claim_id": "sha256:890709a2796e0cabfc58cb37a36d93d99c92d88c05797ad73255746ebe3bb9e5",
+      "entity": "command-denylist",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "overrides-always-allow",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When all Agent permissions are set to **Always allow**, the Agent gains full autonomy (\u201cYOLO mode\u201d); however, any denylist rules will still override these settings.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/agent-profiles-permissions",
+        "canonical_route": "/agents/capabilities/agent-profiles-permissions",
+        "content_sha256": "85a1ae0151791ca18cb400d8a9fbb41e5981aac1eace9618709491e0d242e90e",
+        "heading": "Agent Permissions",
+        "heading_anchor": "agent-permissions",
+        "line_end": 62,
+        "line_start": 62,
+        "path": "src/content/docs/agents/capabilities/agent-profiles-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-profiles-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0b0373be24961062a95f8ee78829aa550eb2a297415a4c6b32c1bd182d87f64d",
+      "claim_id": "sha256:e071cd5df4ca473ca0acf9062d7f6cdc5e77587ff835af101c10c2c2f9c751c7",
+      "entity": "agent-questions",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "pauses-for-questions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "never-ask"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Never ask** - The Agent does not pause for clarifying questions and continues with its best judgment.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/agent-profiles-permissions",
+        "canonical_route": "/agents/capabilities/agent-profiles-permissions",
+        "content_sha256": "85a1ae0151791ca18cb400d8a9fbb41e5981aac1eace9618709491e0d242e90e",
+        "heading": "Ask questions",
+        "heading_anchor": "ask-questions",
+        "line_end": 71,
+        "line_start": 71,
+        "path": "src/content/docs/agents/capabilities/agent-profiles-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-profiles-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c876e0e2d71fab282124cdc8e57e920ff424375068313f7fed6171c55561371c",
+      "claim_id": "sha256:17dbd8a81cd54b1e37574537f86912e9f90cd3d3fe42a983be60451df985a3d6",
+      "entity": "agent-questions",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "pauses-for-questions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "ask-unless-auto-approve",
+          "auto-approve"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Ask unless auto-approve** - The Agent can ask during normal conversations, but questions are skipped while auto-approve is on.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/agent-profiles-permissions",
+        "canonical_route": "/agents/capabilities/agent-profiles-permissions",
+        "content_sha256": "85a1ae0151791ca18cb400d8a9fbb41e5981aac1eace9618709491e0d242e90e",
+        "heading": "Ask questions",
+        "heading_anchor": "ask-questions",
+        "line_end": 72,
+        "line_start": 72,
+        "path": "src/content/docs/agents/capabilities/agent-profiles-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-profiles-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:39e04b6b0dcd3a54eddd95d13bbd4fb8bbef298821f8e162c6385ce18178f56b",
+      "claim_id": "sha256:5fd0516f0e00e9d27ca3d9c4e628cf951c4166e9e37bec1864ef7bf1bc94188e",
+      "entity": "agent-questions",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "pauses-for-questions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "always-ask",
+          "auto-approve"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Always ask** - The Agent can pause for your answer even when auto-approve is on.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/agent-profiles-permissions",
+        "canonical_route": "/agents/capabilities/agent-profiles-permissions",
+        "content_sha256": "85a1ae0151791ca18cb400d8a9fbb41e5981aac1eace9618709491e0d242e90e",
+        "heading": "Ask questions",
+        "heading_anchor": "ask-questions",
+        "line_end": 73,
+        "line_start": 73,
+        "path": "src/content/docs/agents/capabilities/agent-profiles-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-profiles-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3ab81e9c9791a8e82acc0000831dbd9eb94f4a090897919cbb790b05226e950c",
+      "claim_id": "sha256:3175eaa618031d08a3f8e705b939992683c5c13de2b9eac0ae9ad3eeee09ee83",
+      "entity": "agents.execution_profiles.command_execution_allowlist",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The Agent lets you define an allowlist of commands that run automatically without confirmation. Active profiles (`agents.execution_profiles`) start with an empty allowlist by default (the legacy `agents.profiles.agent_mode_command_execution_allowlist` setting retains 6 read-only defaults for older configurations). Users often add read-only commands such as:",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/agent-profiles-permissions",
+        "canonical_route": "/agents/capabilities/agent-profiles-permissions",
+        "content_sha256": "85a1ae0151791ca18cb400d8a9fbb41e5981aac1eace9618709491e0d242e90e",
+        "heading": "Command allowlist",
+        "heading_anchor": "command-allowlist",
+        "line_end": 79,
+        "line_start": 79,
+        "path": "src/content/docs/agents/capabilities/agent-profiles-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-profiles-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "settings-default",
+      "value": {
+        "normalized": [],
+        "raw": [],
+        "type": "ordered-list"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f012ef04ff663df5752f803348cc094251cf7170b287bd3256bce56f35120b44",
+      "claim_id": "sha256:28488f38d2b08116344bb462e02bb3a80e9822d32e8c18c2ba7cf93eb7047a77",
+      "entity": "legacy-command-allowlist",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "default-count",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": true,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The Agent lets you define an allowlist of commands that run automatically without confirmation. Active profiles (`agents.execution_profiles`) start with an empty allowlist by default (the legacy `agents.profiles.agent_mode_command_execution_allowlist` setting retains 6 read-only defaults for older configurations). Users often add read-only commands such as:",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/agent-profiles-permissions",
+        "canonical_route": "/agents/capabilities/agent-profiles-permissions",
+        "content_sha256": "85a1ae0151791ca18cb400d8a9fbb41e5981aac1eace9618709491e0d242e90e",
+        "heading": "Command allowlist",
+        "heading_anchor": "command-allowlist",
+        "line_end": 79,
+        "line_start": 79,
+        "path": "src/content/docs/agents/capabilities/agent-profiles-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-profiles-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 6,
+        "raw": 6,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4aaf23ff9441519354f05340bca2f7786318c2e15fabc2c13d8afc74f8f6b5f7",
+      "claim_id": "sha256:d703d621e7d6c3e90c34229e333a0135bd7ef553e426b8455c766babbc5fed61",
+      "entity": "command-denylist",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "overrides-command-allowlist",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "run-until-completion"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The denylist takes precedence over both the allowlist and `Agent decides`: if a command matches the denylist, the Agent asks for permission even when that action type is set to **Always allow**. Add your own regular expressions to this list in **Settings** > **Agents** > **Profiles** > **Command denylist**. The one exception is [Run until completion](#run-until-completion), which bypasses your denylist by default.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/agent-profiles-permissions",
+        "canonical_route": "/agents/capabilities/agent-profiles-permissions",
+        "content_sha256": "85a1ae0151791ca18cb400d8a9fbb41e5981aac1eace9618709491e0d242e90e",
+        "heading": "Command denylist",
+        "heading_anchor": "command-denylist",
+        "line_end": 103,
+        "line_start": 103,
+        "path": "src/content/docs/agents/capabilities/agent-profiles-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-profiles-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e79bc125cac478c1d443b3ee0f42e060bcc3375335529f683f3ff05957bc0d93",
+      "claim_id": "sha256:0ecce6e8728aa665c998d0511bdef8cd62a9a9c905df05c273478ec28d4d388d",
+      "entity": "mcp-denylist",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "overrides-mcp-allowlist",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* Use the\u202fMCP denylist\u202fto require approval before calling certain servers, even if they\u2019re also in the allowlist.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/agent-profiles-permissions",
+        "canonical_route": "/agents/capabilities/agent-profiles-permissions",
+        "content_sha256": "85a1ae0151791ca18cb400d8a9fbb41e5981aac1eace9618709491e0d242e90e",
+        "heading": "MCP permissions",
+        "heading_anchor": "mcp-permissions",
+        "line_end": 112,
+        "line_start": 112,
+        "path": "src/content/docs/agents/capabilities/agent-profiles-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-profiles-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d397531ddb7fd0f57b0b6313234b73cfd4a5913c182cb899ecdcbe0d4f136d9c",
+      "claim_id": "sha256:0b2b941462cb0f47063983d0320cd4e894c34566017f15385b5eb9faf8d27719",
+      "entity": "run-until-completion",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "bypasses-command-denylist-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "_Run until completion_ is the purest form of \u201cYOLO\u201d mode: the Agent proceeds without asking for confirmation, and by default it also runs commands that match your command denylist.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/agent-profiles-permissions",
+        "canonical_route": "/agents/capabilities/agent-profiles-permissions",
+        "content_sha256": "85a1ae0151791ca18cb400d8a9fbb41e5981aac1eace9618709491e0d242e90e",
+        "heading": "Run until completion",
+        "heading_anchor": "run-until-completion",
+        "line_end": 146,
+        "line_start": 146,
+        "path": "src/content/docs/agents/capabilities/agent-profiles-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-profiles-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5270d08d1b6766edafef2f4a3bcad097d57cf10c061280e2c1e2e65427b11b98",
+      "claim_id": "sha256:9f27771d43e979818ee96e89d2e61b3840b57cbfb427964a2682c338ff070194",
+      "entity": "team-command-denylist",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "bypassed-by-auto-approve",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "To keep your denylist in force during _Run until completion_, open **Settings** > **Agents** > **Warp Agent** > **Input** in the Warp app. Turn off **Allow auto-approve to bypass command denylist**. Denylist rules your team enforces through the [Admin Panel](/knowledge-and-collaboration/admin-panel/) always require approval and are never bypassed.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/agent-profiles-permissions",
+        "canonical_route": "/agents/capabilities/agent-profiles-permissions",
+        "content_sha256": "85a1ae0151791ca18cb400d8a9fbb41e5981aac1eace9618709491e0d242e90e",
+        "heading": "Run until completion",
+        "heading_anchor": "run-until-completion",
+        "line_end": 148,
+        "line_start": 148,
+        "path": "src/content/docs/agents/capabilities/agent-profiles-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-profiles-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "85a1ae0151791ca18cb400d8a9fbb41e5981aac1eace9618709491e0d242e90e",
   "path": "src/content/docs/agents/capabilities/agent-profiles-permissions.mdx",
   "schema_version": 1
 }

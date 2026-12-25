@@ -1,6 +1,89 @@
 {
-  "claims": [],
-  "page_sha256": "464582025d333b890bdef137c7940cd8f13ca9da91c91b6b7b0626e8ece2b676",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:9539c45529b47ed94802687098ee0be3adf0e24b07d9103b7a95556f6f5c7455",
+      "claim_id": "sha256:f9b48bb13958b0bd5e28a2acf30063aa9936204f510b6a644a72e56fdf7f64aa",
+      "entity": "external-orchestrator",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "requires-unique-worker-id-per-job",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Use a unique worker ID for every job so another worker cannot claim the run.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/external-orchestrators.mdx",
+        "content_sha256": "3028dcbde79acdfaeaa3c918d1fcd39898e47a15542f683ccd6f90a6206e2f42",
+        "heading": "Using one-shot Direct",
+        "heading_anchor": "using-one-shot-direct",
+        "line_end": 31,
+        "line_start": 31,
+        "path": "src/content/docs/factories/self-hosting/external-orchestrators.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/external-orchestrators/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ccefdd709fbe4b1778412797aac638f0baba3bffe656e04d81b0e36a129e0257",
+      "claim_id": "sha256:a0730231e724a8745de68e9f3f812830b692d7c2afa8ef94207284cac3fd9531",
+      "entity": "worker-idle-timeout",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "task-option-precedence",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For a job created directly through the Agent API that must exit immediately, set `config.idle_timeout_minutes` to `0`. If the task reaches the worker without this field, start the worker with `--idle-on-complete 0s`. A task-level value overrides `--idle-on-complete 0s`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/external-orchestrators.mdx",
+        "content_sha256": "3028dcbde79acdfaeaa3c918d1fcd39898e47a15542f683ccd6f90a6206e2f42",
+        "heading": "Configure the completion timeout",
+        "heading_anchor": "configure-the-completion-timeout",
+        "line_end": 41,
+        "line_start": 41,
+        "path": "src/content/docs/factories/self-hosting/external-orchestrators.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/external-orchestrators/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "3028dcbde79acdfaeaa3c918d1fcd39898e47a15542f683ccd6f90a6206e2f42",
   "path": "src/content/docs/factories/self-hosting/external-orchestrators.mdx",
   "schema_version": 1
 }

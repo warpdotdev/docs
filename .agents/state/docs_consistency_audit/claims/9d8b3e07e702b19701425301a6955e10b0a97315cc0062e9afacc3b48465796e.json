@@ -1,6 +1,137 @@
 {
-  "claims": [],
-  "page_sha256": "442346e12a84663ba5c89166af5f688ac73018307458560c45bc6ebd17f5c4f0",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:9b6394d86f8cc5a843719d4e7549400ff9e4653fdb9725d3f81f33e8d2ba039f",
+      "claim_id": "sha256:558c9523339e4e22480bde7ff66cd27254919b80a3f507c507b930bbf2a0a365",
+      "entity": "infrastructure_timeout",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "http-status",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **HTTP Status:** `500 Internal Server Error`",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/infrastructure-timeout.mdx",
+        "content_sha256": "483d3c650a8bbe80c3b18b2ed5c6b592dacd98ca926a409f421b62e85448422f",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/infrastructure-timeout.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/infrastructure-timeout/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": 500,
+        "raw": 500,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4dfb359e9df094988e5a883ac5c004cd1a2695f39c21ce272b82284855adabf7",
+      "claim_id": "sha256:a94ac3f6208fe7cbf689757c8120b1ea67efab4261824b69b70c472105333d55",
+      "entity": "infrastructure_timeout",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-retryable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Retryable:** No",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/infrastructure-timeout.mdx",
+        "content_sha256": "483d3c650a8bbe80c3b18b2ed5c6b592dacd98ca926a409f421b62e85448422f",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/infrastructure-timeout.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/infrastructure-timeout/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:358f4dee82bd83cfe5c1a94985a96297bfdd21caee6175628cee50c49eb55d8c",
+      "claim_id": "sha256:0394dd0e0ca708412e4d91b848682a2469a52410f7d228a298d0a12eb0232eee",
+      "entity": "infrastructure_timeout",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "task-state",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Task State:** ERROR",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/infrastructure-timeout.mdx",
+        "content_sha256": "483d3c650a8bbe80c3b18b2ed5c6b592dacd98ca926a409f421b62e85448422f",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/infrastructure-timeout.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/infrastructure-timeout/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": [
+          "ERROR"
+        ],
+        "raw": [
+          "ERROR"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "483d3c650a8bbe80c3b18b2ed5c6b592dacd98ca926a409f421b62e85448422f",
   "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/infrastructure-timeout.mdx",
   "schema_version": 1
 }

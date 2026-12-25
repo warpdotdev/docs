@@ -1,11 +1,144 @@
 {
   "claims": [
     {
-      "category": "privacy",
-      "claim_content_fingerprint": "sha256:ca2c4c2dc2ef51df48ceafe8d7b10d9ab5a090aba57152f94967c1db455c59b1",
-      "claim_id": "sha256:05766e8aa6349b98035d6a9dd9ba9a722c4d0c5ee8c024bc43e393abd3e2eb97",
-      "entity": "generated-code-diffs",
-      "extraction_confidence": 0.95,
+      "claim_content_fingerprint": "sha256:4796bbd75bd7ff15c0430bbaddf315c8728a435e15079551c6dfcfda379aa4d3",
+      "claim_id": "sha256:23fb7fe8b1727bf95c9fece717f2b5274a1f751e6951685b503bc3690a6b5543",
+      "entity": "warp-agent",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "review-capabilities",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When the Warp Agent generates code changes, they appear as visual diffs in a built-in editor. Review proposed changes line by line, refine them with natural language, make manual edits, or accept them to apply the modifications to your files.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/code-diffs.mdx",
+        "content_sha256": "30918b9f8331720d4ef39cf8249f58dde0a218b6393f710f3da8968fa1ba315b",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 11,
+        "line_start": 11,
+        "path": "src/content/docs/agents/local-agents/code-diffs.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/code-diffs/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "code-diffs",
+      "value": {
+        "normalized": "Review, refine with natural language, edit, or accept changes in a built-in editor",
+        "raw": "Review, refine with natural language, edit, or accept changes in a built-in editor",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0e913fcf5a55e35238d8ff86bf9b90ea47b0d3eead79a5b2c7facaea83400b6d",
+      "claim_id": "sha256:9c318cefd605fe944519327cf3562444ef83afe44589911d8c004a5ae4088371",
+      "entity": "apply-code-diffs",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "always-allow-behavior",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If the `Apply Code Diffs` permission is set to `Always allow` in [Agent Profiles & Permissions](/agents/capabilities/agent-profiles-permissions/), code diffs are applied automatically without being surfaced for review. If it's set to `Agent decides` or `Always ask`, you'll always be prompted to review diffs before they're applied.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/code-diffs.mdx",
+        "content_sha256": "30918b9f8331720d4ef39cf8249f58dde0a218b6393f710f3da8968fa1ba315b",
+        "heading": "Reviewing code diffs",
+        "heading_anchor": "reviewing-code-diffs",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/agents/local-agents/code-diffs.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/code-diffs/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "apply-automatically-without-review"
+        ],
+        "raw": [
+          "apply-automatically-without-review"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b6ad0939f9e47a3a9808f331b208ebcecb36c2ca3c5766943c37986eba2075ea",
+      "claim_id": "sha256:85a6d576c0ebc7bab9f0233b3eb9a5cb13c40d28df6bf1f1d0fb03e993f2783b",
+      "entity": "apply-code-diffs",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "agent-decides-and-always-ask-behavior",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If the `Apply Code Diffs` permission is set to `Always allow` in [Agent Profiles & Permissions](/agents/capabilities/agent-profiles-permissions/), code diffs are applied automatically without being surfaced for review. If it's set to `Agent decides` or `Always ask`, you'll always be prompted to review diffs before they're applied.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/code-diffs.mdx",
+        "content_sha256": "30918b9f8331720d4ef39cf8249f58dde0a218b6393f710f3da8968fa1ba315b",
+        "heading": "Reviewing code diffs",
+        "heading_anchor": "reviewing-code-diffs",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/agents/local-agents/code-diffs.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/code-diffs/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "prompt-for-review-before-applying"
+        ],
+        "raw": [
+          "prompt-for-review-before-applying"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3947331447a36b3098e3c5ef8dd342444c2f57f6650514bc2b8a0a285d5c4ff8",
+      "claim_id": "sha256:07af36693c390d52ab94e40f93641bf446899baf0f796b3be9796f5a9ad99ace",
+      "entity": "warp-generated-code-diffs",
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "stored-on-warp-servers",
       "qualifiers": {
@@ -22,29 +155,113 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Code diffs generated by Warp are never stored on our servers.",
+      "quote": "Code diffs generated by Warp are never stored on our servers. Native code diffs work on local repositories and on remote macOS or Linux hosts with the [SSH extension](/terminal/warpify/ssh/#installing-the-ssh-extension) installed. On remote hosts without the SSH extension or in Docker containers, the agent falls back to terminal commands (such as `sed` and `grep`) to make changes.",
       "source": {
-        "canonical_identity": "route:/agents/local-agents/code-diffs",
-        "canonical_route": "/agents/local-agents/code-diffs",
-        "content_sha256": "e72c63ed9a6d4c8367126ee38283b4d605d45ad24506802bacf04863fef2645b",
+        "canonical_identity": "path:src/content/docs/agents/local-agents/code-diffs.mdx",
+        "content_sha256": "30918b9f8331720d4ef39cf8249f58dde0a218b6393f710f3da8968fa1ba315b",
         "heading": "Reviewing code diffs",
         "heading_anchor": "reviewing-code-diffs",
-        "line_end": 24,
-        "line_start": 24,
+        "line_end": 23,
+        "line_start": 23,
         "path": "src/content/docs/agents/local-agents/code-diffs.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/local-agents/code-diffs/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "privacy",
       "value": {
         "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0d45e4b89c89271adb92cc666d0576149e984266eae098fd871d30183abaad9f",
+      "claim_id": "sha256:33be23cb439480fca0e67449391ed49f9f55c3a17a7f29e2efd279607b2b4298",
+      "entity": "native-code-diffs",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-environments",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Code diffs generated by Warp are never stored on our servers. Native code diffs work on local repositories and on remote macOS or Linux hosts with the [SSH extension](/terminal/warpify/ssh/#installing-the-ssh-extension) installed. On remote hosts without the SSH extension or in Docker containers, the agent falls back to terminal commands (such as `sed` and `grep`) to make changes.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/code-diffs.mdx",
+        "content_sha256": "30918b9f8331720d4ef39cf8249f58dde0a218b6393f710f3da8968fa1ba315b",
+        "heading": "Reviewing code diffs",
+        "heading_anchor": "reviewing-code-diffs",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/agents/local-agents/code-diffs.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/code-diffs/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "code-diffs",
+      "value": {
+        "normalized": "Local repositories and remote macOS or Linux with SSH extension; terminal-command fallback without extension or in Docker",
+        "raw": "Local repositories and remote macOS or Linux with SSH extension; terminal-command fallback without extension or in Docker",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:91473187322c231eae9972cef2ac18c85de74f004314768af0150ae118b9baaa",
+      "claim_id": "sha256:9b7fa7f8df6a87a28d34b12aca4c5341dc3851da766b5392935a4742a402dcc6",
+      "entity": "code-review-panel",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatic-open-configurable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can also choose whether Warp automatically opens the [Code Review](/code/code-review/) panel the first time you accept a diff in a conversation.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/code-diffs.mdx",
+        "content_sha256": "30918b9f8331720d4ef39cf8249f58dde0a218b6393f710f3da8968fa1ba315b",
+        "heading": "Reviewing code diffs",
+        "heading_anchor": "reviewing-code-diffs",
+        "line_end": 30,
+        "line_start": 30,
+        "path": "src/content/docs/agents/local-agents/code-diffs.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/code-diffs/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "code-diffs",
+      "value": {
+        "normalized": true,
+        "raw": true,
         "type": "boolean"
       }
     }
   ],
-  "page_sha256": "e72c63ed9a6d4c8367126ee38283b4d605d45ad24506802bacf04863fef2645b",
+  "page_sha256": "30918b9f8331720d4ef39cf8249f58dde0a218b6393f710f3da8968fa1ba315b",
   "path": "src/content/docs/agents/local-agents/code-diffs.mdx",
   "schema_version": 1
 }

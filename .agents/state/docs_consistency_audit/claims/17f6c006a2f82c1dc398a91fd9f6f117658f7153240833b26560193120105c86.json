@@ -1,0 +1,48 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:1a76d6c96af5208600267216ac852b1fff7406b6d85d5dba38a71ea5809ca1b1",
+      "claim_id": "sha256:fff461c6abcc4640d119fca4e22d3bea8e198747f17bf886af66a77b9d087cf4",
+      "entity": "blueprint-gate",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "pauses-stage-for-answer",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Gate** - Pauses a stage for a person's answer. A plan-review gate can require approval before implementation, with different transitions for approval and requested changes. See [Adding gates to a blueprint](/factories/blueprints/gates/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "f9e3668c678db9e7046d4b6d0f064d7dc5dfa6b32a1974ca52bbee38236e5f61",
+        "heading": "Stages, workers, and transitions",
+        "heading_anchor": "stages-workers-and-transitions",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "f9e3668c678db9e7046d4b6d0f064d7dc5dfa6b32a1974ca52bbee38236e5f61",
+  "path": "src/content/docs/factories/blueprints.mdx",
+  "schema_version": 1
+}

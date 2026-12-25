@@ -1,6 +1,495 @@
 {
-  "claims": [],
-  "page_sha256": "ff4bb63b039dd84e040752910cc8eab7b5a198f91f364d5bb472e928952ed672",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:8401b21f0da6df56ad0e4f6f1af22fc406cb452ee5a04d9a9348bf61549be318",
+      "claim_id": "sha256:ea8e5a0b9e4e093e186b8b4200175c670f0f9141399b2131863186fade6aa4ad",
+      "entity": "agent-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "notification-types",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Complete** - the agent finished its task successfully. You can review the output and continue working.\n* **Request** - the agent is blocked and needs your input. This includes command approval, permission requests, and idle prompts where the agent is waiting for you.\n* **Error** - the agent encountered an error that requires your attention.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "content_sha256": "720a851c59914ca72bea42ba043e206e098538c7d18e1192d7867e85f4bd7fbb",
+        "heading": "Notification types",
+        "heading_anchor": "notification-types",
+        "line_end": 20,
+        "line_start": 18,
+        "path": "src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-notifications/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "complete",
+          "request",
+          "error"
+        ],
+        "raw": [
+          "complete",
+          "request",
+          "error"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:935d28d8d5deccf8b51c41dd31dee48e1b82d21d2844f514e5ea0f7e4de83d88",
+      "claim_id": "sha256:d7c6d3a32ace4429007889b69f6e2b7125b43e9a1733cf191ac40f3683daeb1c",
+      "entity": "agent-notification-toasts",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "auto-dismiss",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Floating toast notifications appear in the corner of the Warp window when an agent in another tab needs attention. Toasts auto-dismiss after a few seconds. Hover over a toast to pause the timer, or click it to jump directly to the agent's session.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "content_sha256": "720a851c59914ca72bea42ba043e206e098538c7d18e1192d7867e85f4bd7fbb",
+        "heading": "Toast notifications",
+        "heading_anchor": "toast-notifications",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-notifications/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1682469cb1db64a380e64ba10d30a7825bf330ffb3501db510c074443839d850",
+      "claim_id": "sha256:54384038d1b891303606acb44d544d6049546317a0871d979d6c4c0e1b07e179",
+      "entity": "agent-notification-toasts",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "maximum-visible",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Up to two toasts are visible at a time. If additional notifications arrive, the oldest toast is replaced.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "content_sha256": "720a851c59914ca72bea42ba043e206e098538c7d18e1192d7867e85f4bd7fbb",
+        "heading": "Toast notifications",
+        "heading_anchor": "toast-notifications",
+        "line_end": 30,
+        "line_start": 30,
+        "path": "src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-notifications/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 2,
+        "raw": 2,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bb7c8edba91376f80cc308d6c81793ca1e01ff533dcc9fb066f132e40f67533c",
+      "claim_id": "sha256:ce4d644280d49be4711e0eb932181e1844ffcce1e7eca1a38a94347e18713c6f",
+      "entity": "agent-notification-mailbox",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "hides-empty-filters",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Filter tabs** - switch between **All tabs**, **Unread**, and **Errors** to find what needs attention. If there are no unreads or errors, those filters don't appear.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "content_sha256": "720a851c59914ca72bea42ba043e206e098538c7d18e1192d7867e85f4bd7fbb",
+        "heading": "Notification mailbox",
+        "heading_anchor": "notification-mailbox",
+        "line_end": 48,
+        "line_start": 48,
+        "path": "src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-notifications/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a8e46477c5c3d6a373478ae35cd6a52bd46e57b8440907bf73e7e562e2ecbda8",
+      "claim_id": "sha256:a38adc96105ead0cbb09c87d877ff83c19bd3849dda120b71c190394b10ad438",
+      "entity": "agent-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "read-on-tab-navigation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Notifications are automatically marked as read when you navigate to the agent's tab.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "content_sha256": "720a851c59914ca72bea42ba043e206e098538c7d18e1192d7867e85f4bd7fbb",
+        "heading": "Tab status indicators",
+        "heading_anchor": "tab-status-indicators",
+        "line_end": 65,
+        "line_start": 65,
+        "path": "src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-notifications/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e886e28297839c3cc3afa53a35e96ff6df92c2d9e1ccc0eba3d8a170e2966c8b",
+      "claim_id": "sha256:7ad9f31494c47b67f6cdc28f191551bcba1a4857a87a4fe0b4c01a8c2194ae8f",
+      "entity": "agent-desktop-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-system-permission",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Desktop notifications require system permissions. If you're not receiving them, check your OS notification settings for Warp. See [Desktop Notifications](/terminal/more-features/notifications/) for setup and troubleshooting.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "content_sha256": "720a851c59914ca72bea42ba043e206e098538c7d18e1192d7867e85f4bd7fbb",
+        "heading": "Desktop notifications",
+        "heading_anchor": "desktop-notifications",
+        "line_end": 74,
+        "line_start": 74,
+        "path": "src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-notifications/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5f242b59a361eeec2e11c4d3ef5c8d3e686b6fab232ddbec8180b56f94dcd450",
+      "claim_id": "sha256:a5c73adb1664f4f70a195c01ab68bdf24afb512033ee95b8a3b9fb967493a8c5",
+      "entity": "warp-agent-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-setup",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Warp Agent** - supported out of the box. No setup required.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "content_sha256": "720a851c59914ca72bea42ba043e206e098538c7d18e1192d7867e85f4bd7fbb",
+        "heading": "Supported agents",
+        "heading_anchor": "supported-agents",
+        "line_end": 81,
+        "line_start": 81,
+        "path": "src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-notifications/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:65216c456c0f85a7d0f1c922c82cd671d12bd1484bc123bb4d889773d91fe7a6",
+      "claim_id": "sha256:9969222d97bad4030e9412f9f1ccd8e71e8999ace86c36f14fcfd6d7da0d6924",
+      "entity": "third-party-agent-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-setup",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For **third-party CLI agents**, each agent requires a one-time setup. The process varies by agent:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "content_sha256": "720a851c59914ca72bea42ba043e206e098538c7d18e1192d7867e85f4bd7fbb",
+        "heading": "Setting up notifications",
+        "heading_anchor": "setting-up-notifications",
+        "line_end": 90,
+        "line_start": 90,
+        "path": "src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-notifications/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:71c785c82d3dbea7974dac33a035165ace252e2503737a185526ee51db5147db",
+      "claim_id": "sha256:ed4ca48d99a999a23ca62b51c1bace3e714ff1b42f38dbef10d84f1b10d7e80f",
+      "entity": "codex-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "notification-condition",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Codex** - add `notification_condition = \"always\"` under `[tui]` in `~/.codex/config.toml`, then restart Codex. See [Codex setup](/agents/cli-agents/codex/#setting-up-notifications).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "content_sha256": "720a851c59914ca72bea42ba043e206e098538c7d18e1192d7867e85f4bd7fbb",
+        "heading": "Setting up notifications",
+        "heading_anchor": "setting-up-notifications",
+        "line_end": 93,
+        "line_start": 93,
+        "path": "src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-notifications/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "always"
+        ],
+        "raw": [
+          "always"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:68a70759dfe97e30065c34a239df02327515e7ab1e137832ee19babcc1c5d461",
+      "claim_id": "sha256:0670113fc7ac907cbd75ae8d2c6b02f24fa519e7e77a5ed220a9b5255be63ebb",
+      "entity": "orchestration-child-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "in-app-delivery",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "In a [multi-agent orchestration](/platform/orchestration/), the parent agent and each child agent are separate conversations. Today, in-app notifications fire on the parent's conversation only: child agent conversations are excluded from the toast stream and the notification mailbox so the mailbox doesn't get cluttered with per-child status churn.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "content_sha256": "720a851c59914ca72bea42ba043e206e098538c7d18e1192d7867e85f4bd7fbb",
+        "heading": "Notifications in orchestrated runs",
+        "heading_anchor": "notifications-in-orchestrated-runs",
+        "line_end": 105,
+        "line_start": 105,
+        "path": "src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-notifications/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:33c8620c4a0dc867547dc630f558b590ac2c464f2206762f40c8a8746d5e4890",
+      "claim_id": "sha256:080263050512045b2ecd416831451450bed9f301ae5495f4540f529e30c9123d",
+      "entity": "orchestration-child-state",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "visible-statuses",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Per-child state** - use the orchestration pill bar above the agent view header (in the Warp app) or the parent's **Sub-agents** tab on the <a href={`${VARS.WEB_APP_URL}/runs`}>Runs page</a> (in the {VARS.WEB_APP}) to see each child's live status. Both surfaces update as children transition through `INPROGRESS`, `SUCCEEDED`, `BLOCKED`, `FAILED`, `ERROR`, and `CANCELLED`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "content_sha256": "720a851c59914ca72bea42ba043e206e098538c7d18e1192d7867e85f4bd7fbb",
+        "heading": "Notifications in orchestrated runs",
+        "heading_anchor": "notifications-in-orchestrated-runs",
+        "line_end": 110,
+        "line_start": 110,
+        "path": "src/content/docs/agents/capabilities/agent-notifications.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/agent-notifications/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "inprogress",
+          "succeeded",
+          "blocked",
+          "failed",
+          "error",
+          "cancelled"
+        ],
+        "raw": [
+          "inprogress",
+          "succeeded",
+          "blocked",
+          "failed",
+          "error",
+          "cancelled"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "720a851c59914ca72bea42ba043e206e098538c7d18e1192d7867e85f4bd7fbb",
   "path": "src/content/docs/agents/capabilities/agent-notifications.mdx",
   "schema_version": 1
 }

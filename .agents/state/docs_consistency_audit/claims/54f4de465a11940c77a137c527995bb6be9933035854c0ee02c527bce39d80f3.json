@@ -1,11 +1,458 @@
 {
   "claims": [
     {
-      "category": "privacy",
-      "claim_content_fingerprint": "sha256:c789ac694d1d74d12f7e241a4ce3a02f3021f02f71b9447ec32aeceb5eecc8e7",
-      "claim_id": "sha256:f3b3a3e0768fd1bb7b9571141c40bedf7b522b24862c821845c2e8d787bc1f8c",
-      "entity": "computer-use-recording",
-      "extraction_confidence": 0.95,
+      "claim_content_fingerprint": "sha256:0901d101ab6a09859145ac14ea7ead2abf25890d3042a141219a6daadf1983ba",
+      "claim_id": "sha256:2f5221b887a2a3113f691a27f03cc96761acd0ab86dc32b1f6fef5c936fb0ee5",
+      "entity": "computer-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "cloud-sandbox"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Computer Use is only available in Warp's sandboxed cloud environments, not in local interactive terminal sessions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "content_sha256": "e0aef072a28775223982d60960d98c87e969cb8f1728d68529bc4c94375edbe5",
+        "heading": "Capabilities",
+        "heading_anchor": "capabilities",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d861c3bf76c6ff3202f7119ee1ca0b97f9b16220ce604ef997dd475aedf5fdd0",
+      "claim_id": "sha256:873f3adbb42eccd9853ac66b11162222b14592fdaa524ad556ef607edc93a6b6",
+      "entity": "computer-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "local"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Computer Use is only available in Warp's sandboxed cloud environments, not in local interactive terminal sessions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "content_sha256": "e0aef072a28775223982d60960d98c87e969cb8f1728d68529bc4c94375edbe5",
+        "heading": "Capabilities",
+        "heading_anchor": "capabilities",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b747ad7fa61331dfae3923b891f88110f9fbdda903ef17dd84174fd3c3b22ac2",
+      "claim_id": "sha256:a4a53ea54e9b5b95c92065c426626c5d131044deaec9e984c68b292832b1f4c1",
+      "entity": "computer-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "enabled-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "cloud"
+        ],
+        "exceptions": [
+          "warp-app-warp-agent"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Computer Use is enabled by default for cloud agent runs, including [runs on a third-party harness](#computer-use-with-third-party-harnesses): when a run's configuration doesn't specify a Computer Use setting, the agent runs with Computer Use available. You can control Computer Use per run or per configuration through several entry points:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "content_sha256": "e0aef072a28775223982d60960d98c87e969cb8f1728d68529bc4c94375edbe5",
+        "heading": "Enabling Computer Use",
+        "heading_anchor": "enabling-computer-use",
+        "line_end": 39,
+        "line_start": 39,
+        "path": "src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:12adcf40bdf30d0d99bb7eb3c24b382914fda3ab4b234001fa0583aa19e54653",
+      "claim_id": "sha256:d0a12acb7097d45bfbb23d9d5aa9ac3e0a9aa0697748a6cccec04e05f7ba4763",
+      "entity": "cloud_agent_computer_use_enabled",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Runs on the Warp Agent started from the Warp app don't use the server default: they always follow the app's **Computer use in Cloud Agents** setting ([`cloud_agent_computer_use_enabled`](/terminal/settings/all-settings/)), which is off by default. To control Computer Use for [Cloud Agents](/platform/) started from the Warp app, navigate to **Settings** > **Agents** > **Warp Agent** > **Experimental** > **Computer use in Cloud Agents**.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "content_sha256": "e0aef072a28775223982d60960d98c87e969cb8f1728d68529bc4c94375edbe5",
+        "heading": "Warp app settings",
+        "heading_anchor": "warp-app-settings",
+        "line_end": 43,
+        "line_start": 43,
+        "path": "src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "settings-default",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3cdaa6116041be30fc3895136a29570c5a2c3500c852251c9b5b7f67351d5729",
+      "claim_id": "sha256:b85a3cffddaff32b6793266f24ac5274c9d684c62cc76601da769ea5b91533ef",
+      "entity": "computer-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "enabled-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app-warp-agent"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Runs on the Warp Agent started from the Warp app don't use the server default: they always follow the app's **Computer use in Cloud Agents** setting ([`cloud_agent_computer_use_enabled`](/terminal/settings/all-settings/)), which is off by default. To control Computer Use for [Cloud Agents](/platform/) started from the Warp app, navigate to **Settings** > **Agents** > **Warp Agent** > **Experimental** > **Computer use in Cloud Agents**.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "content_sha256": "e0aef072a28775223982d60960d98c87e969cb8f1728d68529bc4c94375edbe5",
+        "heading": "Warp app settings",
+        "heading_anchor": "warp-app-settings",
+        "line_end": 43,
+        "line_start": 43,
+        "path": "src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:619a30a839fdd44038d1ad595708fd3ca8118ffb38e94d15646b73c4a674185e",
+      "claim_id": "sha256:2134bf06b2de51733d93813f3923c409f01f52d9a9100562312764ba817a10da",
+      "entity": "computer-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "enabled-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "api"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When creating a cloud agent run with the [{VARS.WARP_PLATFORM_API}](/factories/api-and-sdk/), the optional `config.computer_use_enabled` field controls Computer Use. When omitted, it defaults to `true`. Set it to `false` to disable Computer Use for the run:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "content_sha256": "e0aef072a28775223982d60960d98c87e969cb8f1728d68529bc4c94375edbe5",
+        "heading": "API",
+        "heading_anchor": "api",
+        "line_end": 58,
+        "line_start": 58,
+        "path": "src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7ef37d38afdecee9f46d014569cfd1f4e65aac263a8e64162dc8f89ee0ba79f9",
+      "claim_id": "sha256:94c93fff48495f4c541a4330d23b52bf3fd5bd9d9f460564af8aaf5f3b824baa",
+      "entity": "computer-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "supported-third-party-harnesses",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Cloud agent runs on the Claude Code, Codex, and Pi [harnesses](/factories/harnesses/) can use Computer Use. During the run, Warp attaches a built-in `warp-computer-use` MCP server to the harness. The harness's model calls the server's tools to take screenshots, control the mouse and keyboard, and record the screen.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "content_sha256": "e0aef072a28775223982d60960d98c87e969cb8f1728d68529bc4c94375edbe5",
+        "heading": "Computer Use with third-party harnesses",
+        "heading_anchor": "computer-use-with-third-party-harnesses",
+        "line_end": 84,
+        "line_start": 84,
+        "path": "src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "claude-code",
+          "codex",
+          "pi"
+        ],
+        "raw": [
+          "claude-code",
+          "codex",
+          "pi"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:52057a76a56761f511b410b50b14246baadc333e7b0fae3f663e0e349ab7254c",
+      "claim_id": "sha256:e80daf3b572bc0e18cc7cd10c99d843e3b9d027c567d018394cd43c7dfd1ccab",
+      "entity": "computer-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "browser-included",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Your cloud environment must include any desktop applications you want the agent to control in your [environment configuration](/factories/environments/). Browser-based tasks need no extra setup: every Computer Use environment includes a bundled Chromium browser. Learn more in [Browser use](/agents/capabilities/computer-use/browser-use/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "content_sha256": "e0aef072a28775223982d60960d98c87e969cb8f1728d68529bc4c94375edbe5",
+        "heading": "Setup and requirements",
+        "heading_anchor": "setup-and-requirements",
+        "line_end": 103,
+        "line_start": 103,
+        "path": "src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:891c591693a0b508859b88fe68deb7977a2eb26c96a13d6a13d3b2fcdfb2432f",
+      "claim_id": "sha256:4c6b8e31dbc5d7bcb756a490913a9a085217bd92e22b1d7fb0728f252e7115f9",
+      "entity": "computer-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "model-provider",
+      "qualifiers": {
+        "actors": [
+          "warp-agent"
+        ],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "On the Warp Agent, Computer Use currently supports Anthropic Claude models. Warp uses an auto model selector to choose the best-suited model for each Computer Use task.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "content_sha256": "e0aef072a28775223982d60960d98c87e969cb8f1728d68529bc4c94375edbe5",
+        "heading": "Model selection",
+        "heading_anchor": "model-selection",
+        "line_end": 107,
+        "line_start": 107,
+        "path": "src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "anthropic"
+        ],
+        "raw": [
+          "anthropic"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f0f9476e855341b67f812bb85c0cd8033ba6f25a15f070fc9cea310f18bade90",
+      "claim_id": "sha256:fe1667ce3661a63f5af7462d5826ca2e32da306adc4d5aed0a42f7304b4e7ea6",
+      "entity": "computer-use",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "model-selection",
+      "qualifiers": {
+        "actors": [
+          "third-party-harness"
+        ],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "On a third-party harness, the model selected for the harness operates Computer Use.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "content_sha256": "e0aef072a28775223982d60960d98c87e969cb8f1728d68529bc4c94375edbe5",
+        "heading": "Model selection",
+        "heading_anchor": "model-selection",
+        "line_end": 109,
+        "line_start": 109,
+        "path": "src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "harness-selected-model",
+        "raw": "harness-selected-model",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5a113a0fa439c472221dce098f2d15b53bf91a65be7e87566855d443e0fd6be0",
+      "claim_id": "sha256:50d542fbe94abbb171353be2800a135a529166132b5cef7858bee2a44715e47b",
+      "entity": "computer-use-recordings",
+      "extraction_confidence": 1.0,
       "polarity": "affirmative",
       "predicate": "captures-local-desktop",
       "qualifiers": {
@@ -22,15 +469,14 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "never include your local desktop or credentials.",
+      "quote": "Agents can record their Computer Use sessions as annotated video artifacts \u2014 capturing clicks, key presses, and cursor movement alongside the interaction, with idle time trimmed out. Recordings are captured entirely inside the sandbox and never include your local desktop or credentials.",
       "source": {
-        "canonical_identity": "route:/agents/capabilities/computer-use",
-        "canonical_route": "/agents/capabilities/computer-use",
-        "content_sha256": "1dd51d1f3820997c49ba80255b85b5730bbb124b8e0ecd2a29c992b574c900ac",
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/index.mdx",
+        "content_sha256": "e0aef072a28775223982d60960d98c87e969cb8f1728d68529bc4c94375edbe5",
         "heading": "Recording sessions",
         "heading_anchor": "recording-sessions",
-        "line_end": 96,
-        "line_start": 96,
+        "line_end": 115,
+        "line_start": 115,
         "path": "src/content/docs/agents/capabilities/computer-use/index.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/capabilities/computer-use/",
@@ -40,109 +486,12 @@
       "topic": "privacy",
       "value": {
         "normalized": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "category": "product-behavior",
-      "claim_content_fingerprint": "sha256:31583da4f52f6e61a0f42f6dd84108f34961db1c70056a62700e57d46dce99b9",
-      "claim_id": "sha256:485ce9d4dd26eab3ed3a9ad45409d586bcb661d2293d54b1d05886af9f19f335",
-      "entity": "computer-use",
-      "extraction_confidence": 0.95,
-      "polarity": "affirmative",
-      "predicate": "enabled-by-default",
-      "qualifiers": {
-        "actors": [
-          "server-default"
-        ],
-        "architectures": [],
-        "environments": [
-          "cloud"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [
-          "ga"
-        ],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Computer Use is **enabled by default** for cloud agent runs on Warp's built-in harness",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/computer-use",
-        "canonical_route": "/agents/capabilities/computer-use",
-        "content_sha256": "1dd51d1f3820997c49ba80255b85b5730bbb124b8e0ecd2a29c992b574c900ac",
-        "heading": "Enabling Computer Use",
-        "heading_anchor": "enabling-computer-use",
-        "line_end": 39,
-        "line_start": 39,
-        "path": "src/content/docs/agents/capabilities/computer-use/index.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/computer-use/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "category": "product-behavior",
-      "claim_content_fingerprint": "sha256:18354fe4b5dbbe650902c9867a5b3c9e823e8cf32cfb3d8ee7c6de6a9d297e22",
-      "claim_id": "sha256:d2f6b1e0b072969104bd4b89667353a0e9b1d9c45afcbf7b043022622a51a465",
-      "entity": "computer-use",
-      "extraction_confidence": 0.95,
-      "polarity": "affirmative",
-      "predicate": "enabled-by-default",
-      "qualifiers": {
-        "actors": [
-          "warp-app"
-        ],
-        "architectures": [],
-        "environments": [
-          "cloud"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [
-          "ga"
-        ],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "the app's **Computer use in Cloud Agents** setting ([`cloud_agent_computer_use_enabled`](/terminal/settings/all-settings/)), which is off by default.",
-      "source": {
-        "canonical_identity": "route:/agents/capabilities/computer-use",
-        "canonical_route": "/agents/capabilities/computer-use",
-        "content_sha256": "1dd51d1f3820997c49ba80255b85b5730bbb124b8e0ecd2a29c992b574c900ac",
-        "heading": "Warp app settings",
-        "heading_anchor": "warp-app-settings",
-        "line_end": 43,
-        "line_start": 43,
-        "path": "src/content/docs/agents/capabilities/computer-use/index.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/capabilities/computer-use/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": false,
+        "raw": false,
         "type": "boolean"
       }
     }
   ],
-  "page_sha256": "1dd51d1f3820997c49ba80255b85b5730bbb124b8e0ecd2a29c992b574c900ac",
+  "page_sha256": "e0aef072a28775223982d60960d98c87e969cb8f1728d68529bc4c94375edbe5",
   "path": "src/content/docs/agents/capabilities/computer-use/index.mdx",
   "schema_version": 1
 }

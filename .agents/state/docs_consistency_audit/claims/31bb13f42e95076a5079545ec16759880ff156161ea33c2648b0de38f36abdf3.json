@@ -1,6 +1,130 @@
 {
-  "claims": [],
-  "page_sha256": "7b2331b1482899749aafe5060b4175afe71f826146a45f8b1dfe46dd271f81d6",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:318f3d477a68f9da17ceccf8f3703b34291f6e706e936cdaf998054046d85aca",
+      "claim_id": "sha256:b5b6057684ce65b87913cf9ea2e6225d8a4b90fa060f7cca40b50f37d0bc6fcb",
+      "entity": "enterprise-team-creation",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "requires-workspace-admin",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You must be a workspace admin to create a team.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/teams.mdx",
+        "content_sha256": "1ab887854b9090b292b8e73225545fff0717c025c39acf73eac750db0b00ccaf",
+        "heading": "Creating teams and choosing visibility",
+        "heading_anchor": "creating-teams-and-choosing-visibility",
+        "line_end": 22,
+        "line_start": 22,
+        "path": "src/content/docs/enterprise/team-management/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e70ff1ca92877274ed98c791fd9e0e5ab38f1f6169099f838712fbb7d355790c",
+      "claim_id": "sha256:576f802bbcbe29cb5358b873ab99e0645c6cad9c5f8576eaf768a2f319da30f4",
+      "entity": "enterprise-team-removal",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "retains-workspace-membership",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You must be a team or workspace admin to remove a team member. Removing someone from one team keeps their workspace membership and their other team memberships. To remove access across the workspace instead, follow [Removing a workspace member](/enterprise/team-management/workspaces/#removing-a-workspace-member).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/teams.mdx",
+        "content_sha256": "1ab887854b9090b292b8e73225545fff0717c025c39acf73eac750db0b00ccaf",
+        "heading": "Removing members from a team",
+        "heading_anchor": "removing-members-from-a-team",
+        "line_end": 79,
+        "line_start": 79,
+        "path": "src/content/docs/enterprise/team-management/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:afaf487ae509ce7ffc7759281fe159867794ad982de2990a7a8dd9717b06a4a8",
+      "claim_id": "sha256:9ab6c58904d3c68a03062884bd62741e85f0d6d6dc8ea9aa8f15a3384d8e6a7b",
+      "entity": "workspace-ownership-transfer",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "requires-workspace-owner",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Only the workspace owner can transfer ownership. The previous owner becomes an Admin, and existing team roles do not change. Follow [Transferring workspace ownership](/enterprise/team-management/workspaces/#transferring-workspace-ownership), rather than the self-serve team-ownership procedure.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/teams.mdx",
+        "content_sha256": "1ab887854b9090b292b8e73225545fff0717c025c39acf73eac750db0b00ccaf",
+        "heading": "Transferring workspace ownership",
+        "heading_anchor": "transferring-workspace-ownership",
+        "line_end": 93,
+        "line_start": 93,
+        "path": "src/content/docs/enterprise/team-management/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "1ab887854b9090b292b8e73225545fff0717c025c39acf73eac750db0b00ccaf",
   "path": "src/content/docs/enterprise/team-management/teams.mdx",
   "schema_version": 1
 }

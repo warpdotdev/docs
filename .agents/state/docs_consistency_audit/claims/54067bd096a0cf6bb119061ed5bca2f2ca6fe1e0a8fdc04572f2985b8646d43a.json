@@ -1,65 +1,14 @@
 {
   "claims": [
     {
-      "category": "privacy",
-      "claim_content_fingerprint": "sha256:032e4bc65a25f585678ddcf5a3d0f8e96ec662b77fea94e961f6c47d6e2fe153",
-      "claim_id": "sha256:a57ee70be66d981fe317dcbcc9b3384d469e74ff18b28c5ccdb99d9a5481e105",
-      "entity": "customer-ai-data",
-      "extraction_confidence": 0.95,
+      "claim_content_fingerprint": "sha256:0aefb88b73797b976bc97257d18c4092e2d08ead3d5ebc0e77ad11d0a6b7e63c",
+      "claim_id": "sha256:01defd3d367d9eb4741a51f28b179151b043373caffe40dac9e45886a102af1e",
+      "entity": "warp-agent",
+      "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "retained-by-model-provider",
+      "predicate": "selection-options",
       "qualifiers": {
-        "actors": [
-          "anthropic"
-        ],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": [
-          "claude-fable-5",
-          "claude-fable-5.1"
-        ]
-      },
-      "quote": "Anthropic requires data retention for Claude Fable 5 and Claude Fable 5.1",
-      "source": {
-        "canonical_identity": "route:/agents/inference/model-choice",
-        "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "6745d88e9577fa4a92188ceb7643e7e52b3b27503e336bcf0f07e92c13c86e31",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 71,
-        "line_start": 71,
-        "path": "src/content/docs/agents/inference/model-choice.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/inference/model-choice/",
-        "visibility": "public"
-      },
-      "source_class": "canonical-doc",
-      "topic": "privacy",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "category": "privacy",
-      "claim_content_fingerprint": "sha256:328ccc87c1472bb743afdbba6f9557ba3b4efb6dba759e92fe7173820c5f6660",
-      "claim_id": "sha256:ef95c96ed2b53d4a26f1cd2c1f792188b32098d947bd3d1a1cb735ec47217a00",
-      "entity": "customer-ai-data",
-      "extraction_confidence": 0.95,
-      "polarity": "affirmative",
-      "predicate": "retained-by-model-provider",
-      "qualifiers": {
-        "actors": [
-          "llm-providers"
-        ],
+        "actors": [],
         "architectures": [],
         "environments": [],
         "exceptions": [],
@@ -72,39 +21,37 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "LLM providers commit to delete inputs and outputs after generating the relevant output, within a fixed time period.",
+      "quote": "Warp lets you choose from a curated set of large language models to power your agents, or let Warp auto-select the best model for each task. Models from OpenAI, Anthropic, Google, and open source providers are available, with configurable reasoning levels and per-profile defaults. You can also define [custom routers](/agents/inference/custom-routers/) that pick a model for each task using your own logic.",
       "source": {
         "canonical_identity": "route:/agents/inference/model-choice",
         "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "6745d88e9577fa4a92188ceb7643e7e52b3b27503e336bcf0f07e92c13c86e31",
-        "heading": "Zero data retention policies",
-        "heading_anchor": "zero-data-retention-policies",
-        "line_end": 167,
-        "line_start": 167,
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 11,
+        "line_start": 11,
         "path": "src/content/docs/agents/inference/model-choice.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/inference/model-choice/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
-      "topic": "privacy",
+      "source_class": "docs-prose",
+      "topic": "models",
       "value": {
-        "normalized": false,
-        "type": "boolean"
+        "normalized": "Manual or automatic selection, configurable reasoning and per-profile defaults, and custom routing",
+        "raw": "Manual or automatic selection, configurable reasoning and per-profile defaults, and custom routing",
+        "type": "free-text"
       }
     },
     {
-      "category": "privacy",
-      "claim_content_fingerprint": "sha256:3be1e793c1c825bb568172be7a3b9788230afb390d29b01c67bd7434b72f1ec2",
-      "claim_id": "sha256:971d8c6f8a25e559acefd472bd18ee00e7f1dae531963c4363b83398889cd64a",
-      "entity": "warp-managed-inference",
-      "extraction_confidence": 0.95,
+      "claim_content_fingerprint": "sha256:655875ad3564d6149c7c617144d6afa3170af51d09e7e73f0b13374e279a7636",
+      "claim_id": "sha256:11b5ab32da6850a6514d02f1f3f84bed2f7102c0cfe5df7d762051c14673b4df",
+      "entity": "warp-auto",
+      "extraction_confidence": "high",
       "polarity": "affirmative",
-      "predicate": "zero-data-retention-available",
+      "predicate": "model-ids",
       "qualifiers": {
-        "actors": [
-          "anthropic"
-        ],
+        "actors": [],
         "architectures": [],
         "environments": [],
         "exceptions": [],
@@ -115,34 +62,445 @@
         "release_statuses": [],
         "shells": [],
         "time_scope": null,
-        "versions": [
-          "claude-fable-5",
-          "claude-fable-5.1"
-        ]
+        "versions": []
       },
-      "quote": "these models are **not available under Zero Data Retention (ZDR)**",
+      "quote": "| Auto (Responsive) | `auto` | Selects the highest-quality, fastest available model. Can cost more than cost-efficient options. |\n| Auto (Cost-efficient) | `auto-efficient` | Optimizes for lower inference cost while maintaining output quality. |\n| Auto (Genius) | `auto-genius` | Adapts to task complexity and selects Warp's most capable model when it's worth it. Best for deep debugging, architecture decisions, and `/plan` sessions. |\n| Auto (Open-weights) | `auto-open` | Routes between the best open-source models available in Warp. Optimizes for low cost and fast speed using open-weights models. |",
       "source": {
         "canonical_identity": "route:/agents/inference/model-choice",
         "canonical_route": "/agents/inference/model-choice",
-        "content_sha256": "6745d88e9577fa4a92188ceb7643e7e52b3b27503e336bcf0f07e92c13c86e31",
-        "heading": "Anthropic",
-        "heading_anchor": "anthropic",
-        "line_end": 71,
-        "line_start": 71,
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "Auto models",
+        "heading_anchor": "auto-models",
+        "line_end": 30,
+        "line_start": 27,
         "path": "src/content/docs/agents/inference/model-choice.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/inference/model-choice/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
+      "topic": "models",
+      "value": {
+        "normalized": [
+          "auto",
+          "auto-efficient",
+          "auto-genius",
+          "auto-open"
+        ],
+        "raw": [
+          "auto",
+          "auto-efficient",
+          "auto-genius",
+          "auto-open"
+        ],
+        "type": "ordered-list"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4d045de2d847523131c53e0e1d6ef0ff33d4ab906f4be452848146ed6a6c31c8",
+      "claim_id": "sha256:9f1f89aa0323a6ce7692499bca7696c4407a2edf73732f1106f0133ac77acf65",
+      "entity": "model-picker",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "selection-persists",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "To change models, click the dropdown showing the current model name (for example, _Claude Sonnet 5_) and select a model. The dropdown lists all supported options. Your selection will automatically persist for future prompts.",
+      "source": {
+        "canonical_identity": "route:/agents/inference/model-choice",
+        "canonical_route": "/agents/inference/model-choice",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "How to change models",
+        "heading_anchor": "how-to-change-models",
+        "line_end": 144,
+        "line_start": 144,
+        "path": "src/content/docs/agents/inference/model-choice.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/model-choice/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "models",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5e5cf13331d746bb61be0eb3e81204a110eb0e3c83337a84539bdfc40ce0d23a",
+      "claim_id": "sha256:f9622d725ce800c2f9432e1ca88a8cfa22faa845e3146b1bbb5833d492a1f7d4",
+      "entity": "custom-router",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "model-picker-availability",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Beyond the built-in Auto models, you can define your own custom routers that automatically route each task to a concrete model based on task complexity or rules you write. Custom routers appear in the model picker alongside Auto and individual models.",
+      "source": {
+        "canonical_identity": "route:/agents/inference/model-choice",
+        "canonical_route": "/agents/inference/model-choice",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "Custom routers",
+        "heading_anchor": "custom-routers",
+        "line_end": 148,
+        "line_start": 148,
+        "path": "src/content/docs/agents/inference/model-choice.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/model-choice/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "models",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2a9fa94657b5119ffa8cb9c3ad8347828bb8f6b79a7893414f37dc808c407855",
+      "claim_id": "sha256:da20eacf2e661f6f7ddc390f516a5c989fb3176a3b631ccf48b3a69af9760582",
+      "entity": "warp-agent",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "unavailable-model-behavior",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* If your selected model isn't available, Warp automatically uses a fallback model from a predefined chain to continue your conversation without errors.",
+      "source": {
+        "canonical_identity": "route:/agents/inference/model-choice",
+        "canonical_route": "/agents/inference/model-choice",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "Model fallback",
+        "heading_anchor": "model-fallback",
+        "line_end": 158,
+        "line_start": 158,
+        "path": "src/content/docs/agents/inference/model-choice.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/model-choice/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "models",
+      "value": {
+        "normalized": [
+          "automatic-predefined-fallback"
+        ],
+        "raw": [
+          "automatic-predefined-fallback"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:07ec71782a44bb9bc7f0235ca0b5f0a5973ab59bd6c987d7ab3dc8707f6bda81",
+      "claim_id": "sha256:29a2ea3b9d00da62fc9e01eff2d0ce847b911392a2ec64c80d38264b075a2042",
+      "entity": "warp-agent",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "restore-original-model",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* As soon as your originally selected model becomes available again, Warp automatically switches back to it.",
+      "source": {
+        "canonical_identity": "route:/agents/inference/model-choice",
+        "canonical_route": "/agents/inference/model-choice",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "Model fallback",
+        "heading_anchor": "model-fallback",
+        "line_end": 159,
+        "line_start": 159,
+        "path": "src/content/docs/agents/inference/model-choice.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/model-choice/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "models",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:72a6e0f051a8d080a02c7ea692bd8e4d4e6eda92cbea7cf4aefe3d53b7b5f231",
+      "claim_id": "sha256:e75e0b9c9c8a1570e18b2392600a88f41e24acae6faae5982d484a086cb7f16f",
+      "entity": "provider-zero-data-retention",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "plan-scope",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp's provider Zero Data Retention (ZDR) agreements apply to supported models on every plan when Warp supplies the provider account. See [Privacy and data control](/support-and-community/privacy-and-security/privacy/#zero-data-retention-zdr) for the policy.",
+      "source": {
+        "canonical_identity": "route:/agents/inference/model-choice",
+        "canonical_route": "/agents/inference/model-choice",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "Zero data retention (ZDR)",
+        "heading_anchor": "zero-data-retention-zdr",
+        "line_end": 189,
+        "line_start": 189,
+        "path": "src/content/docs/agents/inference/model-choice.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/model-choice/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
       "topic": "privacy",
       "value": {
+        "normalized": "Supported models on every plan using Warp-managed provider accounts",
+        "raw": "Supported models on every plan using Warp-managed provider accounts",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6207c36f020ebf19c4c6a14a2eaac8c471101ab721e6c985391ee28653bdcffb",
+      "claim_id": "sha256:99fe2319301ef356662ccf883cd9217cf2e69723864a3fe220ff0c382bda1d9d",
+      "entity": "anthropic",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-provider-retention",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "This list applies to Warp-managed inference in both Warp Terminal and factory runs.\n\nAnthropic requires data retention for safety, abuse monitoring, and compliance. This requirement applies to the following models at every effort level:\n\n* Claude Fable 5\n* Claude Fable 5.1\n* Claude Fable 5.2\n* Claude Opus 5.6",
+      "source": {
+        "canonical_identity": "route:/agents/inference/model-choice",
+        "canonical_route": "/agents/inference/model-choice",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "Models that require data retention",
+        "heading_anchor": "models-that-require-data-retention",
+        "line_end": 204,
+        "line_start": 197,
+        "path": "src/content/docs/agents/inference/model-choice.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/model-choice/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "retention",
+      "value": {
+        "normalized": [
+          "Claude Fable 5",
+          "Claude Fable 5.1",
+          "Claude Fable 5.2",
+          "Claude Opus 5.6"
+        ],
+        "raw": [
+          "Claude Fable 5",
+          "Claude Fable 5.1",
+          "Claude Fable 5.2",
+          "Claude Opus 5.6"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3354227824db3dfc27a8fe53a99515cbe62a2ac8996296e7bc4ed5497a26095b",
+      "claim_id": "sha256:76e85121baafe01669b333f8b72f5bfd6f861595b012cc551a1738bb4153deeb",
+      "entity": "anthropic",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "help-improve-warp-overrides-retention",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Turning off the **Help improve Warp** toggle doesn't remove these retention requirements.",
+      "source": {
+        "canonical_identity": "route:/agents/inference/model-choice",
+        "canonical_route": "/agents/inference/model-choice",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "Models that require data retention",
+        "heading_anchor": "models-that-require-data-retention",
+        "line_end": 206,
+        "line_start": 206,
+        "path": "src/content/docs/agents/inference/model-choice.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/model-choice/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "retention",
+      "value": {
         "normalized": false,
+        "raw": false,
         "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:11f6e64fca3656efa3d471d0a837bb4461aa6c4b4b327b78a3540339a57caa04",
+      "claim_id": "sha256:89dd4308a923258c41a616c0239748e2037407eb201fe9e6dcd3a4025e3027a8",
+      "entity": "anthropic-retention-models",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-enabled",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For Enterprise teams, these models are disabled by default and a workspace admin must enable them in the [Admin Panel](/enterprise/team-management/admin-panel/#models-settings).",
+      "source": {
+        "canonical_identity": "route:/agents/inference/model-choice",
+        "canonical_route": "/agents/inference/model-choice",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "Models that require data retention",
+        "heading_anchor": "models-that-require-data-retention",
+        "line_end": 208,
+        "line_start": 208,
+        "path": "src/content/docs/agents/inference/model-choice.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/model-choice/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:82be00a1be5dacdaaba9ae8e524afc9b668baca12bf1bf8c406207da48f064f9",
+      "claim_id": "sha256:2431aca73ba87e6ed3bc28b280c1c79a8266ff25565630f3ec550784c2e11e49",
+      "entity": "provider-zero-data-retention",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "customer-account-coverage",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If you use your own provider account, [verify retention with your provider](/support-and-community/privacy-and-security/privacy/#zero-data-retention-zdr). Choosing a model outside this list doesn't establish ZDR coverage for requests through your own provider account.",
+      "source": {
+        "canonical_identity": "route:/agents/inference/model-choice",
+        "canonical_route": "/agents/inference/model-choice",
+        "content_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
+        "heading": "Models that require data retention",
+        "heading_anchor": "models-that-require-data-retention",
+        "line_end": 210,
+        "line_start": 210,
+        "path": "src/content/docs/agents/inference/model-choice.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/inference/model-choice/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": "Verify retention with provider; absence from Warp retention list does not establish coverage",
+        "raw": "Verify retention with provider; absence from Warp retention list does not establish coverage",
+        "type": "free-text"
       }
     }
   ],
-  "page_sha256": "6745d88e9577fa4a92188ceb7643e7e52b3b27503e336bcf0f07e92c13c86e31",
+  "page_sha256": "e91be5b287197cf53f159f31df6435b46f1c77ae5563b9e08711adb5dd426864",
   "path": "src/content/docs/agents/inference/model-choice.mdx",
   "schema_version": 1
 }

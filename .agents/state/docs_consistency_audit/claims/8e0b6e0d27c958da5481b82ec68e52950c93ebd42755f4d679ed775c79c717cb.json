@@ -1,6 +1,89 @@
 {
-  "claims": [],
-  "page_sha256": "8f2fc93fd4180a97088c58f4eef37a28ff9118c71d15ad5f3bec3d916c1bc59d",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:691a04f520298c2f16f41dc837cdcde11a285524ac56f8552476143c7dfe8351",
+      "claim_id": "sha256:3b0e2ed41c41e0b5b1c16762ca47ca9e42be1a7ccf7f731b0c58ba6ed0b1d66c",
+      "entity": "automation-filters",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "all-conditions-must-match",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Every filter must match** - A trigger that sets both a team and a label matches only events carrying both.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automations.mdx",
+        "content_sha256": "6f5a2c41f557b0fb77260c7265ebc543fb5537210645cc2c9eba1e79b48cb016",
+        "heading": "How matching works",
+        "heading_anchor": "how-matching-works",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/factories/automations.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automations/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9cb194190a7fc97e645db2fa667d7fea46945ae01e7594c1440c1d96a3d85a34",
+      "claim_id": "sha256:d0a70609432b9d3413130d973fcc1f019b3ee7b5fb485fa6038f9d585261935b",
+      "entity": "github-trigger",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "skip-bots-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Empty optional list filters don't restrict matching** - Provider defaults still apply: [GitHub triggers skip bot events by default](/factories/integrations/github/#events-from-bots-dont-start-work), with `skip_bots` set to `all` when omitted.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automations.mdx",
+        "content_sha256": "6f5a2c41f557b0fb77260c7265ebc543fb5537210645cc2c9eba1e79b48cb016",
+        "heading": "How matching works",
+        "heading_anchor": "how-matching-works",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/automations.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automations/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "all",
+        "type": "free-text"
+      }
+    }
+  ],
+  "page_sha256": "6f5a2c41f557b0fb77260c7265ebc543fb5537210645cc2c9eba1e79b48cb016",
   "path": "src/content/docs/factories/automations.mdx",
   "schema_version": 1
 }

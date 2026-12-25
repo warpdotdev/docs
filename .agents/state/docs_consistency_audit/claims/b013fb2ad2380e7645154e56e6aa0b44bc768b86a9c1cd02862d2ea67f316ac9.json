@@ -1,6 +1,89 @@
 {
-  "claims": [],
-  "page_sha256": "6140ef4b752853779d6933004e647b3e4b0aa7c423f32d5712e93a6d60ebc85b",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:868d3f43751d3d9d1167269fba92a92bac9f95c5aff37ca69db03dcecdeb6b50",
+      "claim_id": "sha256:1088c7a24e0529736f4b1c5376e3b5535999eb4f2479714a1d51a594984e1627",
+      "entity": "budget_exceeded",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "http-status",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **HTTP Status:** `403 Forbidden`",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/budget-exceeded.mdx",
+        "content_sha256": "d82984ebe7e7bd55a1c96cb23c50ad50de1066315beee9e279327a12c10429ea",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/budget-exceeded.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/budget-exceeded/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": 403,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7ae779e59c6f49515d1ac4e75f87d5509e2acb111691ccbaea57e8900a24c02f",
+      "claim_id": "sha256:701c7c79125c1abaa3a49b059fefb2cb128fe0981f7c84a9cabb06e703cf3ea4",
+      "entity": "budget_exceeded",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "retryable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "\"retryable\": false",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/budget-exceeded.mdx",
+        "content_sha256": "d82984ebe7e7bd55a1c96cb23c50ad50de1066315beee9e279327a12c10429ea",
+        "heading": "Example response",
+        "heading_anchor": "example-response",
+        "line_end": 41,
+        "line_start": 41,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/budget-exceeded.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/budget-exceeded/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "d82984ebe7e7bd55a1c96cb23c50ad50de1066315beee9e279327a12c10429ea",
   "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/budget-exceeded.mdx",
   "schema_version": 1
 }

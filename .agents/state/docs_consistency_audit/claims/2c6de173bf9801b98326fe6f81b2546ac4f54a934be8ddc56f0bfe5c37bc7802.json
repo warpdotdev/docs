@@ -1,6 +1,179 @@
 {
-  "claims": [],
-  "page_sha256": "ba108b20332fd566ae0837fabacb278f57708500a7ff6599bd2d97fc01307251",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:f7ce5413be7782587ce5c48a5bb1466fcd4aeafd89df7acc822fc8277f2727cc",
+      "claim_id": "sha256:a9b76d0283f8e725e2a8b6b2e6d2a7308529d6a383d08b7370bcc8c83b93746a",
+      "entity": "codex-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "setup-mechanism",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "This is powered by the Warp plugin for Codex, published from the [warpdotdev/codex-warp](https://github.com/warpdotdev/codex-warp) plugin marketplace.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/codex.mdx",
+        "content_sha256": "c67f3e2d4f543c43a8a764d33eb336eecc7a283b25a12f89188e89b85b13a66c",
+        "heading": "Setting up notifications",
+        "heading_anchor": "setting-up-notifications",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/agents/cli-agents/codex.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/codex/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp-plugin"
+        ],
+        "raw": [
+          "warp-plugin"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:78c16e153d36430bed1dafe8402e392b77de6ad1f509ee0552f982ef3cad5ff3",
+      "claim_id": "sha256:45a78fcdec778afad6396f91c43ed4ad49e9c805b6eb7369d86ec088ccdcc286",
+      "entity": "codex-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "plugin-install-chip",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When Warp detects a Codex session without the plugin, it shows an install chip in the terminal.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/codex.mdx",
+        "content_sha256": "c67f3e2d4f543c43a8a764d33eb336eecc7a283b25a12f89188e89b85b13a66c",
+        "heading": "Setting up notifications",
+        "heading_anchor": "setting-up-notifications",
+        "line_end": 25,
+        "line_start": 25,
+        "path": "src/content/docs/agents/cli-agents/codex.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/codex/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:16c0d66a465fdc1286f6a3239135b82d65dc98f46cf2985da4aaa74f34334832",
+      "claim_id": "sha256:9f0969ae4c1634da3315c175d5d2043d56d45b3cae2191fea9f0ab9136569115",
+      "entity": "codex-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-restart",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Restart Codex to activate the plugin.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/codex.mdx",
+        "content_sha256": "c67f3e2d4f543c43a8a764d33eb336eecc7a283b25a12f89188e89b85b13a66c",
+        "heading": "Setting up notifications",
+        "heading_anchor": "setting-up-notifications",
+        "line_end": 34,
+        "line_start": 34,
+        "path": "src/content/docs/agents/cli-agents/codex.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/codex/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d49e8d826bf6d74e7cd35a3d862cb11975d31b66cd921b34e2e9fe32fd7e98ed",
+      "claim_id": "sha256:6742748e20c837a8592d4f095ecffb468d4946a6ee99934fe562f5841e9da6cf",
+      "entity": "codex-notifications",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "local-marketplace-auto-updated",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp leaves that override alone and doesn't offer plugin updates for it.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/codex.mdx",
+        "content_sha256": "c67f3e2d4f543c43a8a764d33eb336eecc7a283b25a12f89188e89b85b13a66c",
+        "heading": "Setting up notifications",
+        "heading_anchor": "setting-up-notifications",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/agents/cli-agents/codex.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/codex/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "c67f3e2d4f543c43a8a764d33eb336eecc7a283b25a12f89188e89b85b13a66c",
   "path": "src/content/docs/agents/cli-agents/codex.mdx",
   "schema_version": 1
 }

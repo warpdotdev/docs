@@ -25,7 +25,7 @@
       "quote": "the API defaults to a 1-day window ending at the current time.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
-        "content_sha256": "9fd7dfc0a1184ee35bd53d6bb1a4fe7dbac01adbdf0845fc7981fec8f9deb015",
+        "content_sha256": "7299fe5bb03e379f5a318a9728dc9053a402d1163ea208781ca141e2636f4caf",
         "heading": "Endpoints",
         "heading_anchor": "endpoints",
         "line_end": 62,
@@ -67,7 +67,7 @@
       "quote": "Defaults to one day before `end_date`.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
-        "content_sha256": "9fd7dfc0a1184ee35bd53d6bb1a4fe7dbac01adbdf0845fc7981fec8f9deb015",
+        "content_sha256": "7299fe5bb03e379f5a318a9728dc9053a402d1163ea208781ca141e2636f4caf",
         "heading": "`GET /api/v1/enterprises/analytics/summary`",
         "heading_anchor": "get-apiv1enterprisesanalyticssummary",
         "line_end": 71,
@@ -109,11 +109,11 @@
       "quote": "Defaults to one day before `end_date`.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
-        "content_sha256": "9fd7dfc0a1184ee35bd53d6bb1a4fe7dbac01adbdf0845fc7981fec8f9deb015",
+        "content_sha256": "7299fe5bb03e379f5a318a9728dc9053a402d1163ea208781ca141e2636f4caf",
         "heading": "`GET /api/v1/enterprises/analytics/users`",
         "heading_anchor": "get-apiv1enterprisesanalyticsusers",
-        "line_end": 144,
-        "line_start": 144,
+        "line_end": 71,
+        "line_start": 71,
         "path": "src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/analytics-api/",
@@ -151,11 +151,11 @@
       "quote": "Defaults to one day before `end_date`.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
-        "content_sha256": "9fd7dfc0a1184ee35bd53d6bb1a4fe7dbac01adbdf0845fc7981fec8f9deb015",
+        "content_sha256": "7299fe5bb03e379f5a318a9728dc9053a402d1163ea208781ca141e2636f4caf",
         "heading": "`GET /api/v1/enterprises/analytics/events`",
         "heading_anchor": "get-apiv1enterprisesanalyticsevents",
-        "line_end": 199,
-        "line_start": 199,
+        "line_end": 71,
+        "line_start": 71,
         "path": "src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
         "repository": "warpdotdev/docs",
         "route": "/enterprise/enterprise-features/analytics-api/",
@@ -193,7 +193,7 @@
       "quote": "`period_list` is capped at 365 periods",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
-        "content_sha256": "9fd7dfc0a1184ee35bd53d6bb1a4fe7dbac01adbdf0845fc7981fec8f9deb015",
+        "content_sha256": "7299fe5bb03e379f5a318a9728dc9053a402d1163ea208781ca141e2636f4caf",
         "heading": "`GET /api/v1/enterprises/analytics/summary`",
         "heading_anchor": "get-apiv1enterprisesanalyticssummary",
         "line_end": 73,
@@ -235,7 +235,7 @@
       "quote": "Maximum `100`.",
       "source": {
         "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
-        "content_sha256": "9fd7dfc0a1184ee35bd53d6bb1a4fe7dbac01adbdf0845fc7981fec8f9deb015",
+        "content_sha256": "7299fe5bb03e379f5a318a9728dc9053a402d1163ea208781ca141e2636f4caf",
         "heading": "`GET /api/v1/enterprises/analytics/events`",
         "heading_anchor": "get-apiv1enterprisesanalyticsevents",
         "line_end": 202,
@@ -251,9 +251,361 @@
         "normalized": 100,
         "type": "integer"
       }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5508bb5473eaa0341a142d32df363caa558a9f0245d5946edcbc8665c5fabfd3",
+      "claim_id": "sha256:95500eb23ac6e4e0b8c3b0544fb456aad8978de35c981acbd7ec56cef52fe756",
+      "entity": "enterprise-analytics-api",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "accepts-agent-api-keys",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [
+          "early-access"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Agent API keys (including legacy team keys) are not accepted by these endpoints \u2014 only personal API keys belonging to a team admin work.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
+        "content_sha256": "7299fe5bb03e379f5a318a9728dc9053a402d1163ea208781ca141e2636f4caf",
+        "heading": "Prerequisites and access",
+        "heading_anchor": "prerequisites-and-access",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/analytics-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:99800b44c7b329e0c2f590a4b74e3ce87bd021744efec8358f6bd8fa12706fd5",
+      "claim_id": "sha256:b3b3f0a87c4a9f25e64354812a3178f0010a82d76d0af3f0763f45d3721ba507",
+      "entity": "enterprise-analytics-api",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "requires-admin",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [
+          "early-access"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Calls are rejected unless the authenticated user has admin-level permissions on the enterprise team.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
+        "content_sha256": "7299fe5bb03e379f5a318a9728dc9053a402d1163ea208781ca141e2636f4caf",
+        "heading": "Prerequisites and access",
+        "heading_anchor": "prerequisites-and-access",
+        "line_end": 31,
+        "line_start": 31,
+        "path": "src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/analytics-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a3d62749c31b9d8d6e1e9fc96a04fd3d4565dd16de912645cd1b3ac38c651a69",
+      "claim_id": "sha256:d463dbbed311d4b057725f4298d495cb3cb45c8d27bf70188a19f164e065cc8f",
+      "entity": "enterprise-analytics-api",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "returns-raw-conversation-text",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [
+          "early-access"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "It does not return the raw text of agent conversations.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
+        "content_sha256": "7299fe5bb03e379f5a318a9728dc9053a402d1163ea208781ca141e2636f4caf",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/analytics-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:70017244d6a4bd831fecc7c0dbe890f4642573ec3561dc7c8034823955e94afc",
+      "claim_id": "sha256:7f2f62ca66be039a1280d1581b200b661fdc01a11a936cfd891f99d7b14f9331",
+      "entity": "enterprise-analytics-api",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "recording-requires-opt-in",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [
+          "early-access"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "no usage data is recorded until that toggle is on.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
+        "content_sha256": "7299fe5bb03e379f5a318a9728dc9053a402d1163ea208781ca141e2636f4caf",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/analytics-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:369ea95e3caf73213ecd2df291a79f6b2688881a0c303e6e052efb65718111b4",
+      "claim_id": "sha256:b47f00d64aa5c28b2a73a6f243ae4e4b08a5528432c3025ba5265749e98b7034",
+      "entity": "enterprise-analytics-api",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "consumes-warp-credits",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [
+          "early-access"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Analytics API calls don't consume Warp credits.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
+        "content_sha256": "7299fe5bb03e379f5a318a9728dc9053a402d1163ea208781ca141e2636f4caf",
+        "heading": "Enterprise Analytics API",
+        "heading_anchor": "enterprise-analytics-api",
+        "line_end": 304,
+        "line_start": 304,
+        "path": "src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/analytics-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing-policy",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3005c8b1d3c9563cac20348fb94c8c1062cd18aead5e3ad6155f54e224a620e6",
+      "claim_id": "sha256:a91939b1d83e969d6abaf3bb0ae9243c3e4a71495a34a8c22d130915d886d9d5",
+      "entity": "enterprise-analytics-events",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "maximum-date-window",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [
+          "early-access"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The window between `start_date` and `end_date` cannot exceed 365 days.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
+        "content_sha256": "7299fe5bb03e379f5a318a9728dc9053a402d1163ea208781ca141e2636f4caf",
+        "heading": "`GET /api/v1/enterprises/analytics/events`",
+        "heading_anchor": "get-apiv1enterprisesanalyticsevents",
+        "line_end": 199,
+        "line_start": 199,
+        "path": "src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/analytics-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": 31536000,
+        "raw": "365 days",
+        "type": "duration"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1eff39110ef5521a658859a7e68ea427a0245e82cb3cf39fded73c55bddc0b14",
+      "claim_id": "sha256:c5f050383becc841d1b572f52400d2886796b3a00d80687693053fd85dffb33f",
+      "entity": "enterprise-analytics-events",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-page-size",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [
+          "early-access"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`page_size` (optional) - Items per page. Default `10`. Maximum `100`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
+        "content_sha256": "7299fe5bb03e379f5a318a9728dc9053a402d1163ea208781ca141e2636f4caf",
+        "heading": "`GET /api/v1/enterprises/analytics/events`",
+        "heading_anchor": "get-apiv1enterprisesanalyticsevents",
+        "line_end": 202,
+        "line_start": 202,
+        "path": "src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/analytics-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": 10,
+        "raw": 10,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c9129e40e35ae7656f0155c979695e2c187a35552b43c0df85d2536eb427f28b",
+      "claim_id": "sha256:f936f2c451d628059313c11dcd3ee528a8d57d64f6c3c49d594a206c1240ec79",
+      "entity": "enterprise-analytics-events",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "sort-order",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [
+          "early-access"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Events are returned newest-first, ordered by `message_end_timestamp DESC, message_id DESC`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
+        "content_sha256": "7299fe5bb03e379f5a318a9728dc9053a402d1163ea208781ca141e2636f4caf",
+        "heading": "`GET /api/v1/enterprises/analytics/events`",
+        "heading_anchor": "get-apiv1enterprisesanalyticsevents",
+        "line_end": 209,
+        "line_start": 209,
+        "path": "src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/enterprise-features/analytics-api/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": "message_end_timestamp DESC, message_id DESC",
+        "raw": "message_end_timestamp DESC, message_id DESC",
+        "type": "free-text"
+      }
     }
   ],
-  "page_sha256": "9fd7dfc0a1184ee35bd53d6bb1a4fe7dbac01adbdf0845fc7981fec8f9deb015",
+  "page_sha256": "7299fe5bb03e379f5a318a9728dc9053a402d1163ea208781ca141e2636f4caf",
   "path": "src/content/docs/enterprise/enterprise-features/analytics-api.mdx",
   "schema_version": 1
 }

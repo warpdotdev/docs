@@ -1,0 +1,395 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:f64f70395a29b960e9ae6cadb92397eef4fee95838bfec4a60b7102919996d17",
+      "claim_id": "sha256:97452b3cd68d0781c2f0f55e376c4d053295a69b58eb81438749b13ab0a4fc29",
+      "entity": "factory-definition-repository",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "always-included-in-factory-repositories",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The factory takes its name, description, alias, credential strategy, and repositories from `factory.yaml`. The repository that holds the definition is always one of the factory's repositories, even if `repositories` doesn't list it.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/link-existing-definition.mdx",
+        "content_sha256": "873b183b2a81ab69f5b0be6cee9a25985ee1abfb52d0567ade1f98a71e985a0d",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/factories/link-existing-definition.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/link-existing-definition/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4b55623ab69e82cc3a467ae34430e3eb5b5ee308905fb48ab8a7c9fc50472713",
+      "claim_id": "sha256:3e4a22f7bf4e328356504dadd369c11d69502c3b1bc819081d3606cbf6116ab2",
+      "entity": "external-factory-definitions",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "included-plans",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* The Scale or Enterprise [Warp Factories plan](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding). Definitions hosted in your own repository aren't available on the Start plan.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/link-existing-definition.mdx",
+        "content_sha256": "873b183b2a81ab69f5b0be6cee9a25985ee1abfb52d0567ade1f98a71e985a0d",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/link-existing-definition.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/link-existing-definition/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": [
+          "scale",
+          "ENTERPRISE"
+        ],
+        "raw": [
+          "scale",
+          "enterprise"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c4d8e767768b6dc227edf411f474cc9cfb7de99368fe1fe8cb91c9fcb9fc8d25",
+      "claim_id": "sha256:ac29528257ebd20a88ecf656312b0f0acd73c4421997c56d97d62de2b5e2368d",
+      "entity": "gitlab-definition-hosting",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* Access to a GitHub, GitLab, or Azure DevOps repository containing a valid `factory.yaml`. [Validate the definition](/factories/factory-as-code/#validate-a-definition) before linking it.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/link-existing-definition.mdx",
+        "content_sha256": "873b183b2a81ab69f5b0be6cee9a25985ee1abfb52d0567ade1f98a71e985a0d",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/factories/link-existing-definition.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/link-existing-definition/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c4d8e767768b6dc227edf411f474cc9cfb7de99368fe1fe8cb91c9fcb9fc8d25",
+      "claim_id": "sha256:825142f9c1643a58aa77afe32caa8592c59d35f22fe869f96f320f2736f0775d",
+      "entity": "azure-devops-definition-hosting",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* Access to a GitHub, GitLab, or Azure DevOps repository containing a valid `factory.yaml`. [Validate the definition](/factories/factory-as-code/#validate-a-definition) before linking it.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/link-existing-definition.mdx",
+        "content_sha256": "873b183b2a81ab69f5b0be6cee9a25985ee1abfb52d0567ade1f98a71e985a0d",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/factories/link-existing-definition.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/link-existing-definition/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5d9be78b016421c57dd7e40bcb4705cce3dddc57e15a24ce36075ab42c238f48",
+      "claim_id": "sha256:f6429f4764eece410a95b3dc9b06a552feba9b617708056e828e20735bceaa5a",
+      "entity": "factory-alias",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-be-added-after-creation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* A top-level [`alias`](/factories/factory-as-code/#alias) in `factory.yaml` that no other factory in your workspace uses. You can't add it after the factory is created.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/link-existing-definition.mdx",
+        "content_sha256": "873b183b2a81ab69f5b0be6cee9a25985ee1abfb52d0567ade1f98a71e985a0d",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 22,
+        "line_start": 22,
+        "path": "src/content/docs/factories/link-existing-definition.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/link-existing-definition/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c6c846355c9523f7223f3eee6b73bdf35dff1f0a76675d503e40982f949239fa",
+      "claim_id": "sha256:f3d9f106f72d9e01d1c0ed612df2c57181d705e65b4e91a2d05190315ac818cc",
+      "entity": "link-existing-factory-definition",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "first-time-onboarding-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Start from the {VARS.FACTORY_WEB_APP} sidebar. Linking an existing definition isn't available during first-time onboarding.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/link-existing-definition.mdx",
+        "content_sha256": "873b183b2a81ab69f5b0be6cee9a25985ee1abfb52d0567ade1f98a71e985a0d",
+        "heading": "Creating the factory",
+        "heading_anchor": "creating-the-factory",
+        "line_end": 26,
+        "line_start": 26,
+        "path": "src/content/docs/factories/link-existing-definition.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/link-existing-definition/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e730c2cd086b0b3f161e69b27ae51adde63e3b6a3e6d33d48a67e1d5d1a8dc5e",
+      "claim_id": "sha256:7f739c5a01da79ad2c4a98fc67728330820fe7702ff267549555e3c5454d562d",
+      "entity": "linked-factory-definition",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-linked-branch",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   * In \"Branch,\" enter the branch containing the definition. Leave this blank to use the repository's default branch. Merges to the selected branch update the factory.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/link-existing-definition.mdx",
+        "content_sha256": "873b183b2a81ab69f5b0be6cee9a25985ee1abfb52d0567ade1f98a71e985a0d",
+        "heading": "Creating the factory",
+        "heading_anchor": "creating-the-factory",
+        "line_end": 34,
+        "line_start": 34,
+        "path": "src/content/docs/factories/link-existing-definition.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/link-existing-definition/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "repository-default-branch"
+        ],
+        "raw": [
+          "repository-default-branch"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:996ec2da737554e29f00d6791e9824fef673a8eb09c650bd9e78db4b71cbbdae",
+      "claim_id": "sha256:5383a96a4d0072c85a25a651861cecfd8fcc46d649dc7bf8acb05db1ae6c68ce",
+      "entity": "link-factory-validation-failure",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "creates-factory",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If validation fails, Warp displays errors on the form without creating a factory. If the first sync fails, the factory exists, but its workers aren't available until a sync succeeds. See [Troubleshooting](#troubleshooting).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/link-existing-definition.mdx",
+        "content_sha256": "873b183b2a81ab69f5b0be6cee9a25985ee1abfb52d0567ade1f98a71e985a0d",
+        "heading": "Creating the factory",
+        "heading_anchor": "creating-the-factory",
+        "line_end": 39,
+        "line_start": 39,
+        "path": "src/content/docs/factories/link-existing-definition.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/link-existing-definition/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2a50195853e34b71098105a5399fa1e110f93bf193183a844d6d81cae19edf9f",
+      "claim_id": "sha256:f1ae922799a5a4e81f1f43572402037cf27e014f7f250fd0cd837aa5562e7af1",
+      "entity": "link-factory-first-sync-failure",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "factory-already-exists",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If validation fails, Warp displays errors on the form without creating a factory. If the first sync fails, the factory exists, but its workers aren't available until a sync succeeds. See [Troubleshooting](#troubleshooting).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/link-existing-definition.mdx",
+        "content_sha256": "873b183b2a81ab69f5b0be6cee9a25985ee1abfb52d0567ade1f98a71e985a0d",
+        "heading": "Creating the factory",
+        "heading_anchor": "creating-the-factory",
+        "line_end": 39,
+        "line_start": 39,
+        "path": "src/content/docs/factories/link-existing-definition.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/link-existing-definition/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "873b183b2a81ab69f5b0be6cee9a25985ee1abfb52d0567ade1f98a71e985a0d",
+  "path": "src/content/docs/factories/link-existing-definition.mdx",
+  "schema_version": 1
+}

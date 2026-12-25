@@ -1,0 +1,89 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:9ec299aaef82b4ff4baaed1d1c90ed2f7ef61e16485e877acd98ac68826244da",
+      "claim_id": "sha256:c45c958cf039e7ff48c342070a8fd5c02259810a493be18c9d4789b648591ffe",
+      "entity": "factory-editor",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "can-attach-existing-shared-integrations",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Editors can attach existing team secrets, MCP servers, and integrations to a factory. Connecting new team-wide integrations and managing shared runners require separate team or workspace permissions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/permissions.mdx",
+        "content_sha256": "61304592a36428fb8e77e035bb959b698135faa881858273836d3598a90a5728",
+        "heading": "Roles and capabilities",
+        "heading_anchor": "roles-and-capabilities",
+        "line_end": 47,
+        "line_start": 47,
+        "path": "src/content/docs/factories/permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d55442d76fce4d4b7bf1867aae9d29475ef08542edd9df7f9612e87f2e0a0547",
+      "claim_id": "sha256:50babc797afab1afcb6a4c8b8d01d64c2896dbb882841680cd3d114e6b31afd3",
+      "entity": "default-factory-role",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "replaces-explicit-or-inherited-assignments",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You must be a team or workspace admin, and your account must include factory role management. The default affects new and existing members without an assigned role. It does not replace explicit assignments or inherited Admin access.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/permissions.mdx",
+        "content_sha256": "61304592a36428fb8e77e035bb959b698135faa881858273836d3598a90a5728",
+        "heading": "Changing the default factory role",
+        "heading_anchor": "changing-the-default-factory-role",
+        "line_end": 65,
+        "line_start": 65,
+        "path": "src/content/docs/factories/permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "61304592a36428fb8e77e035bb959b698135faa881858273836d3598a90a5728",
+  "path": "src/content/docs/factories/permissions.mdx",
+  "schema_version": 1
+}

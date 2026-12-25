@@ -1,0 +1,48 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:85fc08242a3f03918f60cf8e26f443482cb7feff7ebe0abf0a282dbadddb86b3",
+      "claim_id": "sha256:3de8f94ef6483a14ac54ec4cba1912562919277abe4db1702a37a0aa1bc4255b",
+      "entity": "blueprint-stage-name",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "must-be-unique-within-blueprint",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Use a group when one worker needs to coordinate a subworkflow, such as implementation and review, before returning a single result. Stage names must be unique across the blueprint. See [blueprint syntax](/factories/factory-as-code/#blueprint) for the fields and constraints.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints/stages.mdx",
+        "content_sha256": "e0049cb0220d002b31bb0b4f79440f73bab98c6a2a8f71f458a1ccfd670bc78f",
+        "heading": "Group related stages",
+        "heading_anchor": "group-related-stages",
+        "line_end": 76,
+        "line_start": 76,
+        "path": "src/content/docs/factories/blueprints/stages.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/stages/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "e0049cb0220d002b31bb0b4f79440f73bab98c6a2a8f71f458a1ccfd670bc78f",
+  "path": "src/content/docs/factories/blueprints/stages.mdx",
+  "schema_version": 1
+}

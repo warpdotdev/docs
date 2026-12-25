@@ -1,0 +1,176 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:f7523187a572787a27032c9f73663b6aa6710f307a46380305d20a53291784e4",
+      "claim_id": "sha256:5cbcdf7706b0276e0ac754b0e7a898d73a3761b1e8ab3f23cc908045322b58d7",
+      "entity": "self-hosting-compute",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "automatically-moves-agent-data-storage",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Self-hosting compute doesn't change storage automatically. Configure transcripts, artifacts, and prompt attachments independently through [self-hosted agent data storage](/factories/self-hosting/data-storage/); unmapped categories remain in Warp-managed storage. Warp still retains control-plane data, including configuration, lifecycle metadata, operational logs, and usage and billing records.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "c392c247cf1b9c18584ec8a909cef4df266eeb7a6590ea42852443209e89c02c",
+        "heading": "Control plane and execution plane",
+        "heading_anchor": "control-plane-and-execution-plane",
+        "line_end": 29,
+        "line_start": 29,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:53a92a360b891e654866d36a14d52cc2fbfd4d44774e6d797b3c765968009b84",
+      "claim_id": "sha256:aa5d43a75fb94defbf0254c1d8528b0b6f5f2fc341d29a6f126f80a00e8b914a",
+      "entity": "team-managed-inference",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "eligible-plans",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "factory"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| **[Team-managed keys and endpoints](/enterprise/enterprise-features/team-managed-keys-and-endpoints/)** | Supported on Scale and Enterprise plans for Warp Factories; see [other product eligibility](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#plan-eligibility) | Shared OpenAI, Anthropic, or Google keys (Warp Agent), or custom endpoints (Warp Agent, Claude Code, Codex, and Pi by compatible schema) | For the Warp Agent, Warp uses stored credentials only at Warp's inference boundary, and they never enter the runner or sandbox. For third-party harnesses on a custom endpoint, Warp delivers the gateway URL and API key to the authorized sandbox at startup. |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "c392c247cf1b9c18584ec8a909cef4df266eeb7a6590ea42852443209e89c02c",
+        "heading": "Inference options for factory runs",
+        "heading_anchor": "inference-options-for-factory-runs",
+        "line_end": 62,
+        "line_start": 62,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "Scale",
+          "ENTERPRISE"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:829782e77e95c776ace92d3ef20bab96b55032c88d4a9fd3170cbd9893df7d78",
+      "claim_id": "sha256:b4f050009e7d346cd33de24a0a96910654682df4e295ccf64f79074cc54cebcf",
+      "entity": "gemini-enterprise-byollm",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "factory-run-availability",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| **[BYOLLM: Gemini Enterprise](/enterprise/enterprise-features/byollm-gemini-enterprise/)** | Not supported for factory runs | Interactive inference in your Google Cloud project | Gemini Enterprise BYOLLM currently supports interactive agent requests only |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "c392c247cf1b9c18584ec8a909cef4df266eeb7a6590ea42852443209e89c02c",
+        "heading": "Inference options for factory runs",
+        "heading_anchor": "inference-options-for-factory-runs",
+        "line_end": 64,
+        "line_start": 64,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:615d68b0d8b6a9c4fa70aed74cb52daef707de977100fb6bb22afa35af4f2757",
+      "claim_id": "sha256:14256ca6a8f900db5a9780ae374310e5d66dac2c2476dba1859cba7c8e050d51",
+      "entity": "self-hosted-runner-warp-connection",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "requires-inbound-runner-port",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "These addresses identify Warp's servers, not connections from your self-hosted runners. The self-hosted runner's outbound connection to Warp doesn't require inbound ports on its host.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/security.mdx",
+        "content_sha256": "c392c247cf1b9c18584ec8a909cef4df266eeb7a6590ea42852443209e89c02c",
+        "heading": "Warp Agent",
+        "heading_anchor": "warp-agent",
+        "line_end": 95,
+        "line_start": 95,
+        "path": "src/content/docs/factories/security.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/security/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "c392c247cf1b9c18584ec8a909cef4df266eeb7a6590ea42852443209e89c02c",
+  "path": "src/content/docs/factories/security.mdx",
+  "schema_version": 1
+}

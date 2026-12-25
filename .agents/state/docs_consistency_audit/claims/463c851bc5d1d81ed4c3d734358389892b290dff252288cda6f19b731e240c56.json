@@ -1,6 +1,48 @@
 {
-  "claims": [],
-  "page_sha256": "3e076ed492a77e50c48b9c8f760e5640508f5a2eb4bbc39d0b9bdf301d91a67f",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:e45bb3288e4f10268187279ff678e4955d65b10e39d53bbf8bc1a2c3399616fc",
+      "claim_id": "sha256:6789e91cfe5415ac0afd89c43ab2eb1fcdbaaa97dcc0abec52cf7b2b98fafb92",
+      "entity": "linear-issue-comment",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "unconditionally-resumes-original-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Eligible follow-ups can continue a linked work item, but a reply doesn't always resume the original run. For example, [Linear issue comments need a matching automation](/factories/automation-triggers/#label-intake-and-comment-handling), and an unlinked comment can start separate work. See [How Warp Factories work](/factories/how-factories-work/) for the lifecycle and human review points.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/connect-your-factory.mdx",
+        "content_sha256": "e72be517469661430a278fdec472a6b4ef2daf5a1afed1e582906d69fb687cce",
+        "heading": "How work reaches your factory",
+        "heading_anchor": "how-work-reaches-your-factory",
+        "line_end": 63,
+        "line_start": 63,
+        "path": "src/content/docs/factories/connect-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/connect-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "e72be517469661430a278fdec472a6b4ef2daf5a1afed1e582906d69fb687cce",
   "path": "src/content/docs/factories/connect-your-factory.mdx",
   "schema_version": 1
 }

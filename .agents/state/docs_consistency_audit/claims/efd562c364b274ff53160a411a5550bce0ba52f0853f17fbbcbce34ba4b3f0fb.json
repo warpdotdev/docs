@@ -1,6 +1,137 @@
 {
-  "claims": [],
-  "page_sha256": "01971b06e7f02374f21f83591db05a79d837e23b97f3dd9940b6f17bb76ee52a",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:778c930d1d86f2e74d0b37b23f1f77f90172b2909115673993e379d6b38ec845",
+      "claim_id": "sha256:09f771ecd446834ff0add82534a1f4bea8acb5baf2e20bc15061b872d292e068",
+      "entity": "factory-definition",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "customer-hosting-supported-forges",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise",
+          "scale"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Your own repository (GitHub, GitLab, or Azure DevOps)** - On the Scale and Enterprise plans for Warp Factories, keep the definition in your own GitHub, GitLab, or Azure DevOps repository (the Start plan uses Warp-hosted definitions). The web app links to the files in a read-only view. Merges to the production branch (`main` by default) update the factory. See [plan eligibility](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "5ba92a6034bc0cf9fd50fb2fafb6559e1e1645a122ed68f28e83b992625128ea",
+        "heading": "Where the definition lives",
+        "heading_anchor": "where-the-definition-lives",
+        "line_end": 22,
+        "line_start": 22,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "GitHub",
+          "GitLab",
+          "Azure DevOps"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:33f71fd17665f7b13119f3d775c56a5bcf4b74dbf889e368427289eb6d59290e",
+      "claim_id": "sha256:5c4f94a29b74a351ee5eaea475780740572b95e3e0fda8245fae65cace4e1fd1",
+      "entity": "github-backed-factory-validation",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-pr-target",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp validates syntax, required fields, and resource access before applying a definition. A Warp-managed factory validates on save; a GitHub-backed factory validates in pull requests to its production branch by default. Use [`github.factoryConfigChecks`](#github) to extend checks to other branches. Warp applies the definition as one unit and keeps the last valid definition if validation fails.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "5ba92a6034bc0cf9fd50fb2fafb6559e1e1645a122ed68f28e83b992625128ea",
+        "heading": "Validate a definition",
+        "heading_anchor": "validate-a-definition",
+        "line_end": 104,
+        "line_start": 104,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "production branch",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f3d0d3b0e4f9cf222beda3d6927b6d656c92cfc9e8fc88c6b139a6ac88f6a8f6",
+      "claim_id": "sha256:ce3044b0dae448e512fb99df8fc4a552c9a9c1b269520cd71dd80cd121ab5a8b",
+      "entity": "warp-core-hosted-workers",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "installs-default-skill-files",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Hosted `warp/core` workers do not install skill files. Any definition that extends `warp/core@^1` must also provide `pre-work-checks`, `code-quality`, `code-review`, and `ui-verification` under `skills/` (either as local skill folders or via a `skills/*.yaml` skill reference file, as shown in [`core-blueprint-minimal`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-minimal)).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "5ba92a6034bc0cf9fd50fb2fafb6559e1e1645a122ed68f28e83b992625128ea",
+        "heading": "Extending a shared blueprint",
+        "heading_anchor": "extending-a-shared-blueprint",
+        "line_end": 216,
+        "line_start": 216,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "5ba92a6034bc0cf9fd50fb2fafb6559e1e1645a122ed68f28e83b992625128ea",
   "path": "src/content/docs/factories/factory-as-code.mdx",
   "schema_version": 1
 }

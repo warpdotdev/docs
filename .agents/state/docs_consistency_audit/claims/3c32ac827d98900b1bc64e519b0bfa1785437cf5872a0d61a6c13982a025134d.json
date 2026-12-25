@@ -1,6 +1,225 @@
 {
-  "claims": [],
-  "page_sha256": "94c522ff0a97ff1b91ade75ed383e4fc2e6ac4e2c88079e91c4d771e8e18ac40",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:c9f9fce20eeca745bebc6b0bb6d872be69eb9cf338b6ef9362f661da26f8918e",
+      "claim_id": "sha256:d71fd6713a5ff3948f3148b8ca5b1c30813df212c6c2485730356448bd62d4d7",
+      "entity": "factory-wide-skills",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "available-to-custom-workers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Built-in skills** - Default factory definitions include shared procedures and skills for their declared code hosts, chat tools, and issue trackers. These are files under the definition's factory-wide `skills/` directory, available to every worker, including custom workers.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-skills.mdx",
+        "content_sha256": "7c7103cfc6db2b53dd85b0ca65f41c9e4a81a38220c0aaf26bfd255213e2ca46",
+        "heading": "Skill sources in a factory",
+        "heading_anchor": "skill-sources-in-a-factory",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/factories/factory-skills.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-skills/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b6c03a803c4f28fee3e280e72943a35352ffa567d95254562899c8285775d040",
+      "claim_id": "sha256:bba7f2179a2275935dcc5d7951f45c5bdf1f7404746bfcc310c6041f7473df2b",
+      "entity": "factory-skills",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "external-references-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Custom skills** - Team-owned `SKILL.md` files live in the factory definition or are referenced from another location in the same repository or an external repository. They are shared across the factory or scoped to one worker and extend the built-in skills rather than replacing them.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-skills.mdx",
+        "content_sha256": "7c7103cfc6db2b53dd85b0ca65f41c9e4a81a38220c0aaf26bfd255213e2ca46",
+        "heading": "Skill sources in a factory",
+        "heading_anchor": "skill-sources-in-a-factory",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/factories/factory-skills.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-skills/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:48421bf48a6dbb5d8851b15887ebb91271f25d00161a80f7dd27def22a36e51b",
+      "claim_id": "sha256:d8086d53dc6bcbc266f585da7a041a295c9e498ff41203a0dd2b9c599d97f417",
+      "entity": "factory-skills",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "grant-tool-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Skills provide instructions, not access to tools or repositories. If a procedure requires credentials or an MCP connection, configure the worker's [secrets](/factories/secrets/) and [MCP servers](/factories/mcp/) through its [settings](/factories/factory-agents/configuration/#edit-agent-settings-and-instructions). For how that access is limited, see [credential boundaries](/factories/security/#credential-boundaries).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-skills.mdx",
+        "content_sha256": "7c7103cfc6db2b53dd85b0ca65f41c9e4a81a38220c0aaf26bfd255213e2ca46",
+        "heading": "When to add a custom skill",
+        "heading_anchor": "when-to-add-a-custom-skill",
+        "line_end": 46,
+        "line_start": 46,
+        "path": "src/content/docs/factories/factory-skills.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-skills/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cf9297528482d19b63ddfc81cee06fb444fce0eaa562f0c1ea89474058b3df40",
+      "claim_id": "sha256:0a49364acb22c8f4d5837407bdd2bc244fc76b79144bc33ba9737573ecc96942",
+      "entity": "factory-skills",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "scope-paths",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   * **Every worker** - `skills/<skill-name>/SKILL.md`, for shared procedures such as repository conventions.\n   * **One worker** - `workers/<worker-name>/skills/<skill-name>/SKILL.md`, for a role-specific procedure such as a security review. If the definition uses `agents/`, use `agents/<worker-name>/skills/<skill-name>/SKILL.md` instead. Keep the existing root, even when adding a skill.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-skills.mdx",
+        "content_sha256": "7c7103cfc6db2b53dd85b0ca65f41c9e4a81a38220c0aaf26bfd255213e2ca46",
+        "heading": "Add or edit a skill",
+        "heading_anchor": "add-or-edit-a-skill",
+        "line_end": 61,
+        "line_start": 60,
+        "path": "src/content/docs/factories/factory-skills.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-skills/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "skills/<skill-name>/SKILL.md",
+          "workers/<worker-name>/skills/<skill-name>/SKILL.md",
+          "agents/<worker-name>/skills/<skill-name>/SKILL.md"
+        ],
+        "raw": [
+          "skills/<skill-name>/SKILL.md",
+          "workers/<worker-name>/skills/<skill-name>/SKILL.md",
+          "agents/<worker-name>/skills/<skill-name>/SKILL.md"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6088911c72d9fbdcec2e3d3470497cfde63967213e36f2cebe1ff64ae76f86ef",
+      "claim_id": "sha256:2a7f1ed6c50d67ad2d10a099eb3d63cf076a1f30d152c3bd05681a92cb861175",
+      "entity": "factory-skill-reference",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supports-commit-pinning",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The source can be the repository containing your definition or an external repository. Pin it to a full commit SHA to keep using a particular version of the skill and its supporting files. See [Skill reference files](/factories/factory-as-code/#skill-reference-files) for same-repository, external-repository, and SHA-pinned examples.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-skills.mdx",
+        "content_sha256": "7c7103cfc6db2b53dd85b0ca65f41c9e4a81a38220c0aaf26bfd255213e2ca46",
+        "heading": "Reference existing skills",
+        "heading_anchor": "reference-existing-skills",
+        "line_end": 88,
+        "line_start": 88,
+        "path": "src/content/docs/factories/factory-skills.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-skills/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "7c7103cfc6db2b53dd85b0ca65f41c9e4a81a38220c0aaf26bfd255213e2ca46",
   "path": "src/content/docs/factories/factory-skills.mdx",
   "schema_version": 1
 }

@@ -1,6 +1,133 @@
 {
-  "claims": [],
-  "page_sha256": "3f44898b5913707252fa6ddbd333ee727dc9b719e6aa86b466e0092da985d44a",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:34c342ee2ca1b3e635508d18c24b374d5fc0d65cc2653c58e3fbee0eeb04b5f1",
+      "claim_id": "sha256:2517a2b52d419c85a4d87452c6e18f983e7b264221387654d3004f0fda18df77",
+      "entity": "saml-sso",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "identity-provider-initiated-launch",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp cannot be launched directly from your SSO provider's app portal (e.g., Okta dashboard). Users must log in through the [Warp login page](https://app.warp.dev/login) and select **Continue with SSO**.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/sso.mdx",
+        "content_sha256": "396457f80265fe79027e5994aef47a14925d87c308b141cbdff1782c302a102c",
+        "heading": "Testing SSO",
+        "heading_anchor": "testing-sso",
+        "line_end": 51,
+        "line_start": 51,
+        "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/sso/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6c392893918bbbd0559313f3e31b6f09266e79f384fd256c6ca28b87d22c1047",
+      "claim_id": "sha256:b19c3bd48bb327a06385a4bcffc9df5573a01a8188b41ed41ec914a861b9d40b",
+      "entity": "saml-sso",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "eligible-plans",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For Warp Terminal and local agents, SAML SSO is included with Business and Enterprise plans. For Warp Factories, it is included with Scale and Enterprise plans. See [plans and pricing](/support-and-community/plans-and-billing/plans-and-funding/) for the separate offerings.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/sso.mdx",
+        "content_sha256": "396457f80265fe79027e5994aef47a14925d87c308b141cbdff1782c302a102c",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 10,
+        "line_start": 10,
+        "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/sso/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "Warp Terminal and local agents: Business, Enterprise",
+          "Warp Factories: Scale, Enterprise"
+        ],
+        "type": "support-matrix"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:94d1469d811159e375fc9e3553d1d8149a6fca0f00929f2bd46df5d88aaff528",
+      "claim_id": "sha256:ceff447580b4930b453d103b494cc8221d45ee2e91b8e657657291c6c86d9172",
+      "entity": "saml-sso",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "workspace-admin-can-enforce",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **SSO enforcement** - Workspace admins can require SSO for all workspace members, preventing login via other methods.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/sso.mdx",
+        "content_sha256": "396457f80265fe79027e5994aef47a14925d87c308b141cbdff1782c302a102c",
+        "heading": "SSO enforcement and session management",
+        "heading_anchor": "sso-enforcement-and-session-management",
+        "line_end": 24,
+        "line_start": 24,
+        "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/sso/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "396457f80265fe79027e5994aef47a14925d87c308b141cbdff1782c302a102c",
   "path": "src/content/docs/enterprise/security-and-compliance/sso.mdx",
   "schema_version": 1
 }

@@ -1,6 +1,48 @@
 {
-  "claims": [],
-  "page_sha256": "df49a0038cf1a8313a13d3d706c9fe6e2db6d2447e1897fed15c0666647b2377",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:a0009ac2a69e9bde9b1915d630d8d4ef8cb5459d6061378882e26cf3bb091d58",
+      "claim_id": "sha256:726321a3b0f37c62d5354ed5b360d89d73c37c54aa5d4ab0e86eead52ee0e9cd",
+      "entity": "failed-run",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "status-detail-field",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* `FAILED` - The run encountered an error. Check the `status_message` field in the response for details, then use the [API error reference](/factories/api-and-sdk/troubleshooting/errors/) to interpret the error code.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/quickstart.mdx",
+        "content_sha256": "b15fbd040bcc94155e13c97a5765d7f077b43167a2d0643195f818697041cc74",
+        "heading": "3. Check run status",
+        "heading_anchor": "3-check-run-status",
+        "line_end": 71,
+        "line_start": 71,
+        "path": "src/content/docs/factories/api-and-sdk/quickstart.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/quickstart/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": "status_message",
+        "type": "parameter"
+      }
+    }
+  ],
+  "page_sha256": "b15fbd040bcc94155e13c97a5765d7f077b43167a2d0643195f818697041cc74",
   "path": "src/content/docs/factories/api-and-sdk/quickstart.mdx",
   "schema_version": 1
 }

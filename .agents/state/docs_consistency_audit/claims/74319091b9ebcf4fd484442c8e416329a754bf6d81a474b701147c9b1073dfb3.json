@@ -1,6 +1,91 @@
 {
-  "claims": [],
-  "page_sha256": "d85a5259800baaf1c27cc608059966e0dc6767b19e3331e75ef4ab2c3b3f815d",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:f3d08ef8232429cd24ad400c0abc1ec58e0b3884aeba7bff44f9fcafdfc9c91c",
+      "claim_id": "sha256:c88aaa551060c530f731f56a10412eed34424baf6f4de3387f5ac0c1c01661e6",
+      "entity": "resource_not_found",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "http-status",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **HTTP Status:** `404 Not Found`",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-not-found.mdx",
+        "content_sha256": "9e825a770d61a0f45128eedb1c8c9e43126ec99132c161248df81f3977cb010e",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-not-found.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/resource-not-found/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": 404,
+        "raw": 404,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4dfb359e9df094988e5a883ac5c004cd1a2695f39c21ce272b82284855adabf7",
+      "claim_id": "sha256:dbc4c234a7366e7781348f929c7693d1da43028ca1c201a14ab070fcf9a82239",
+      "entity": "resource_not_found",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-retryable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Retryable:** No",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-not-found.mdx",
+        "content_sha256": "9e825a770d61a0f45128eedb1c8c9e43126ec99132c161248df81f3977cb010e",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-not-found.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/resource-not-found/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "9e825a770d61a0f45128eedb1c8c9e43126ec99132c161248df81f3977cb010e",
   "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-not-found.mdx",
   "schema_version": 1
 }

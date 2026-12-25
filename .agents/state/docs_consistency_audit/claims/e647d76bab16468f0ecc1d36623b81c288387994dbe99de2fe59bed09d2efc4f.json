@@ -1,6 +1,130 @@
 {
-  "claims": [],
-  "page_sha256": "df1d05d8a5b7405642018f0080eb6b3c46a08f22492fc6ab966951a1283547d0",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:25502dbb3b82258fa6f11c7cc63261a12260dde01130502bfcb396761deaeee6",
+      "claim_id": "sha256:e64f87b564b785160194c15c773b82d480c8eaa12ff5235d635b8df1acf9018a",
+      "entity": "api-error-retryable",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "may-trigger-automatic-retry",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **`retryable`** \u2014 Whether this request can be retried. If `true`, the platform may automatically retry the operation.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/index.mdx",
+        "content_sha256": "ecb967d5a31ffcf0d40b1c9b56c48844969658566a227a0cc0cfd3427897813a",
+        "heading": "Field reference",
+        "heading_anchor": "field-reference",
+        "line_end": 40,
+        "line_start": 40,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-overview",
+      "topic": "api",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:82985529bb331e5404668a3d7f9064d785e40cc29f9ef2dbe3b7bb87fb263469",
+      "claim_id": "sha256:7a4bb7b9cf0475b85a990487fbe1ab6be63a33825c8ab92b7faa6b281ee72183",
+      "entity": "user-error",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "terminal-task-state",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "These indicate something the caller needs to fix. When a cloud agent task encounters a user error, the task transitions to the **FAILED** state.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/index.mdx",
+        "content_sha256": "ecb967d5a31ffcf0d40b1c9b56c48844969658566a227a0cc0cfd3427897813a",
+        "heading": "User errors",
+        "heading_anchor": "user-errors",
+        "line_end": 51,
+        "line_start": 51,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-overview",
+      "topic": "api",
+      "value": {
+        "normalized": "FAILED",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8e17565e044d6cbdd4cb8779434ed605517a01b4f5b9118a38fb09f1ab6de77b",
+      "claim_id": "sha256:e76c53949acc5dc87b0e961b19b8b0eaed96739df587db3ff8ebfe1ee5d846a9",
+      "entity": "platform-error",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "terminal-task-state",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "These indicate a Warp-side issue. When a cloud agent task encounters a platform error, the task transitions to the **ERROR** state. Retryable errors are automatically retried before the task is marked as failed.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/index.mdx",
+        "content_sha256": "ecb967d5a31ffcf0d40b1c9b56c48844969658566a227a0cc0cfd3427897813a",
+        "heading": "Platform errors",
+        "heading_anchor": "platform-errors",
+        "line_end": 69,
+        "line_start": 69,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-overview",
+      "topic": "api",
+      "value": {
+        "normalized": "ERROR",
+        "type": "free-text"
+      }
+    }
+  ],
+  "page_sha256": "ecb967d5a31ffcf0d40b1c9b56c48844969658566a227a0cc0cfd3427897813a",
   "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/index.mdx",
   "schema_version": 1
 }

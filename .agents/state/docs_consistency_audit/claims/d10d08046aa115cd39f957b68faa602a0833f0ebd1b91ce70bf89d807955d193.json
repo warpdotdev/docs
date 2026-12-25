@@ -1,0 +1,481 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:4b86516bbef18e1968f992a38b77212bbd3f0a7e1a24730c894264252ee3d4ff",
+      "claim_id": "sha256:edb7c57e3026dcd10f43a2fc98a97d18c0cbc404a254816b494cac5a0e0297cc",
+      "entity": "factory-execution",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-host",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Choose an execution model for your factory based on where its code must run and who operates the compute. Warp-hosted execution is the default. Managed self-hosting keeps checkout and command execution in your network while Warp coordinates the work.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/infrastructure.mdx",
+        "content_sha256": "9bfc2302ad5ebdb48fe055b321c8b81412d0fdc0d5b9d20f5ffd42e675397809",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 11,
+        "line_start": 11,
+        "path": "src/content/docs/factories/infrastructure.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/infrastructure/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp-hosted"
+        ],
+        "raw": [
+          "warp-hosted"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c5ab2aa4bfbadc9036b4be06145d5ebef39d8b6e1eafcb2ad42f396ccebd9090",
+      "claim_id": "sha256:e88ec04c72a425d4661819a336c03639ca3fc4fc33b3b0ed72312f0930a0ea44",
+      "entity": "managed-self-hosting",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "required-plan",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Managed self-hosting runs factory checkout and execution on your infrastructure while the {VARS.WARP_AUTOMATION_PLATFORM} coordinates the work and records its results. It requires an Enterprise plan; see [managed prerequisites](/factories/self-hosting/#managed-prerequisites) before setup.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/infrastructure.mdx",
+        "content_sha256": "9bfc2302ad5ebdb48fe055b321c8b81412d0fdc0d5b9d20f5ffd42e675397809",
+        "heading": "Managed self-hosting",
+        "heading_anchor": "managed-self-hosting",
+        "line_end": 57,
+        "line_start": 57,
+        "path": "src/content/docs/factories/infrastructure.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/infrastructure/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": "ENTERPRISE",
+        "raw": "enterprise",
+        "type": "plan"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c89397324b9940bde1522a5d2f7928ab1ec386a947e723e3af3d6a1d304e56fd",
+      "claim_id": "sha256:5f23584356dfb1874a0e3f69e2cd380e3e3830e5cf4908d7c4897db2cfe6ad71",
+      "entity": "managed-self-hosted-runner",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-backend",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| [Docker](/factories/self-hosting/managed-docker/) (default) | In a separate Docker container on the self-hosted runner's host |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/infrastructure.mdx",
+        "content_sha256": "9bfc2302ad5ebdb48fe055b321c8b81412d0fdc0d5b9d20f5ffd42e675397809",
+        "heading": "Managed self-hosting structures",
+        "heading_anchor": "managed-self-hosting-structures",
+        "line_end": 65,
+        "line_start": 65,
+        "path": "src/content/docs/factories/infrastructure.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/infrastructure/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "docker"
+        ],
+        "raw": [
+          "docker"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9a30a633844f56db4dde9f948b3f04f4de05e5ac3f54f1ea48dcc5200a7aa895",
+      "claim_id": "sha256:21358600635c23787ddb0ff47e94489ddcc86be96d8cd9c74f3977ccceba50b9",
+      "entity": "direct-backend",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "shares-host-os-and-kernel",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| [Direct](/factories/self-hosting/managed-direct/) | In a separate workspace on the self-hosted runner's host, sharing its OS and kernel |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/infrastructure.mdx",
+        "content_sha256": "9bfc2302ad5ebdb48fe055b321c8b81412d0fdc0d5b9d20f5ffd42e675397809",
+        "heading": "Managed self-hosting structures",
+        "heading_anchor": "managed-self-hosting-structures",
+        "line_end": 67,
+        "line_start": 67,
+        "path": "src/content/docs/factories/infrastructure.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/infrastructure/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3785fe06071eaa76912dce5120445d65f263ac71ced0615f2bb7e278ac565d26",
+      "claim_id": "sha256:a89efed185dfba4bae6a528fa30b6fefda151fcb0aeca94d8c1f1a520559b29b",
+      "entity": "docker-backend",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "task-operating-system",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Task platforms depend on the backend: Docker uses a `linux/amd64` or `linux/arm64` daemon, Kubernetes uses Linux task nodes, and Direct uses the OS and architecture of the self-hosted runner's host. A native self-hosted runner on macOS or Windows can connect to a Linux Docker daemon; the task still runs on Linux. See [Runner settings by execution host](/factories/runners/#runner-settings-by-execution-host).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/infrastructure.mdx",
+        "content_sha256": "9bfc2302ad5ebdb48fe055b321c8b81412d0fdc0d5b9d20f5ffd42e675397809",
+        "heading": "Managed self-hosting structures",
+        "heading_anchor": "managed-self-hosting-structures",
+        "line_end": 71,
+        "line_start": 71,
+        "path": "src/content/docs/factories/infrastructure.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/infrastructure/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "linux"
+        ],
+        "raw": [
+          "linux"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d76f5b99806a747a80c66af211b65b879ef50b171bb83b61eed19f1b7321cfd7",
+      "claim_id": "sha256:9a5a16ee92ebf03511295e641f507d422c3f1393265299507d390c36c0adfbc3",
+      "entity": "unmanaged-self-hosted-agent",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "factory-execution-host-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Unmanaged self-hosted agents and other CLI agents can't serve as a factory's execution host, but they can exchange work with a factory through [Factory MCP](/factories/factory-mcp/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/infrastructure.mdx",
+        "content_sha256": "9bfc2302ad5ebdb48fe055b321c8b81412d0fdc0d5b9d20f5ffd42e675397809",
+        "heading": "Managed self-hosting structures",
+        "heading_anchor": "managed-self-hosting-structures",
+        "line_end": 75,
+        "line_start": 75,
+        "path": "src/content/docs/factories/infrastructure.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/infrastructure/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f1496ed2d91165f36cda996b657b6e5c008d08fca5cf9b0f8698a765536b82d0",
+      "claim_id": "sha256:bf2f34a8181ac13954f9c03bd495a78dc85e1ba2518470f61fdd7b37ff24ea99",
+      "entity": "factory-default-runner",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "worker-overrides-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A runner compute configuration selects the operating system, architecture, sandbox image, and vCPU and memory shape. The factory's [definition](/factories/factory-as-code/) supplies repositories, setup commands, and secrets. The factory definition sets the default runner with [`workerDefaults.runner`](/factories/factory-as-code/#agentdefaultsrunner), or its legacy `agentDefaults.runner` spelling. Individual workers and automations can override that default.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/infrastructure.mdx",
+        "content_sha256": "9bfc2302ad5ebdb48fe055b321c8b81412d0fdc0d5b9d20f5ffd42e675397809",
+        "heading": "Runners",
+        "heading_anchor": "runners",
+        "line_end": 79,
+        "line_start": 79,
+        "path": "src/content/docs/factories/infrastructure.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/infrastructure/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f1496ed2d91165f36cda996b657b6e5c008d08fca5cf9b0f8698a765536b82d0",
+      "claim_id": "sha256:9a5f764a7c6f772c12ceea96cbe73f09511047a57b914e22693bc3c9b334cdc6",
+      "entity": "factory-default-runner",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automation-overrides-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A runner compute configuration selects the operating system, architecture, sandbox image, and vCPU and memory shape. The factory's [definition](/factories/factory-as-code/) supplies repositories, setup commands, and secrets. The factory definition sets the default runner with [`workerDefaults.runner`](/factories/factory-as-code/#agentdefaultsrunner), or its legacy `agentDefaults.runner` spelling. Individual workers and automations can override that default.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/infrastructure.mdx",
+        "content_sha256": "9bfc2302ad5ebdb48fe055b321c8b81412d0fdc0d5b9d20f5ffd42e675397809",
+        "heading": "Runners",
+        "heading_anchor": "runners",
+        "line_end": 79,
+        "line_start": 79,
+        "path": "src/content/docs/factories/infrastructure.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/infrastructure/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:519ac51a7888682b767de44c52ce2ba308d49a28c17dfd588d87cc0780f33f32",
+      "claim_id": "sha256:4afaee87530d556863d7784492d7c4dc6319862524612de2b65d593b573d1f07",
+      "entity": "self-hosted-runner-compute-settings",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "provision-capacity",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The execution host determines how runner compute settings apply. These settings don't provision capacity for self-hosted execution. See [Runner settings by execution host](/factories/runners/#runner-settings-by-execution-host) for a settings comparison.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/infrastructure.mdx",
+        "content_sha256": "9bfc2302ad5ebdb48fe055b321c8b81412d0fdc0d5b9d20f5ffd42e675397809",
+        "heading": "Runners",
+        "heading_anchor": "runners",
+        "line_end": 81,
+        "line_start": 81,
+        "path": "src/content/docs/factories/infrastructure.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/infrastructure/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6b543179736d346a40bb70556b36aa8a60cc6f81035e71753d7d80911d54d3d1",
+      "claim_id": "sha256:dfb7983beb62bc2c62a209962b5d6c1c2801cb891992e4db7bc70c063a7780be",
+      "entity": "self-hosting",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "warp-hosted-compute-charged",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For a breakdown of inference, compute, and platform charges, see [Usage and billing](/support-and-community/plans-and-billing/usage-and-billing/). Self-hosting removes Warp-hosted compute charges, and customer-supplied inference is billed directly by your provider. Platform charges still apply in both cases, and Warp's totals don't fully reflect external inference costs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/infrastructure.mdx",
+        "content_sha256": "9bfc2302ad5ebdb48fe055b321c8b81412d0fdc0d5b9d20f5ffd42e675397809",
+        "heading": "Metering",
+        "heading_anchor": "metering",
+        "line_end": 85,
+        "line_start": 85,
+        "path": "src/content/docs/factories/infrastructure.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/infrastructure/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5767c6b6e5d5956e18ca8f9d4c4faf5924217386fe8aa4ff6f8e0de535cee842",
+      "claim_id": "sha256:eb08c12bbcddda3670606b49e0e2b04c2de49cfc5eee8f8727b6278b272c2348",
+      "entity": "self-hosting",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "platform-charges-apply",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For a breakdown of inference, compute, and platform charges, see [Usage and billing](/support-and-community/plans-and-billing/usage-and-billing/). Self-hosting removes Warp-hosted compute charges, and customer-supplied inference is billed directly by your provider. Platform charges still apply in both cases, and Warp's totals don't fully reflect external inference costs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/infrastructure.mdx",
+        "content_sha256": "9bfc2302ad5ebdb48fe055b321c8b81412d0fdc0d5b9d20f5ffd42e675397809",
+        "heading": "Metering",
+        "heading_anchor": "metering",
+        "line_end": 85,
+        "line_start": 85,
+        "path": "src/content/docs/factories/infrastructure.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/infrastructure/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "9bfc2302ad5ebdb48fe055b321c8b81412d0fdc0d5b9d20f5ffd42e675397809",
+  "path": "src/content/docs/factories/infrastructure.mdx",
+  "schema_version": 1
+}

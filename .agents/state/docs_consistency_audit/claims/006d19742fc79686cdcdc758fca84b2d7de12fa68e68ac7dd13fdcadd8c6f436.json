@@ -1,0 +1,91 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:48fd57bc023a1a1e464c8a9a1db034c79bcc053c99a15716c828d5ad87667925",
+      "claim_id": "sha256:60f2ace49b615e65581ebdae4a42767b9ba56969653e9ccff5e4a7a162e107cf",
+      "entity": "factory-workspace",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "requires-standalone-environment",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factories manage their workspace by default. Configure repositories in the [factory definition](/factories/factory-as-code/#repositories) and compute in [runners](/factories/runners/); creating a standalone environment is not a prerequisite.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/configuring-environments.mdx",
+        "content_sha256": "b9aa4da4a545685f9fce3aa20a1d761b30850702af3315d9a6b908826702d587",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 8,
+        "line_start": 8,
+        "path": "src/content/docs/factories/environments/configuring-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/configuring-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5c6db80d3e6789c83a6433f189d30ee26919490c3ab68c0cc8be0b26aae681b5",
+      "claim_id": "sha256:c769c70a981ca3d282d9fc0825ba6833f5eaf964f120a1e512fef26142b1c3d3",
+      "entity": "cloud-agent-container",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-root-user",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "linux"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Linux container runs use a non-root user by default. Configure your image and setup commands for the selected user.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/configuring-environments.mdx",
+        "content_sha256": "b9aa4da4a545685f9fce3aa20a1d761b30850702af3315d9a6b908826702d587",
+        "heading": "Configure container users",
+        "heading_anchor": "configure-container-users",
+        "line_end": 116,
+        "line_start": 116,
+        "path": "src/content/docs/factories/environments/configuring-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/configuring-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "b9aa4da4a545685f9fce3aa20a1d761b30850702af3315d9a6b908826702d587",
+  "path": "src/content/docs/factories/environments/configuring-environments.mdx",
+  "schema_version": 1
+}

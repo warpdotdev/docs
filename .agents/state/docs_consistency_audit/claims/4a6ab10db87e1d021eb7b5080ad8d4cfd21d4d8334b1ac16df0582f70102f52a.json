@@ -1,0 +1,130 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:ceeebb3a63074079c78a9bed25e14831a437f7b9f4d333220e8b819a2e3ec38e",
+      "claim_id": "sha256:0e3578ec8abce1a650d03210ca8da8b38ab74c187298138eef74d2d6d76734f8",
+      "entity": "agent-hooks",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "warp-agent-factory-runs-only",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Agent hooks apply only to factory runs using the Warp Agent harness (`harness.type: oz` or `model: ...`) and are configured only through [factory definition files](/factories/factory-as-code/). There is no web UI form for hooks.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/agent-hooks.mdx",
+        "content_sha256": "7534fdf24e85f2d1276ddf353322fd2fd7c010e5cc4a495e762a3f3cb58b0d97",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/factories/agent-hooks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/agent-hooks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:852350080b187ea9c440b60d8499c083f4d48b98b179135b2935976e0b599a56",
+      "claim_id": "sha256:3ba17e317f6718f1c196a57f941075e66e55c4ed0ae8e7beaa60612d16cb5599",
+      "entity": "agent-hooks",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "allow-overrides-warp-denylists",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Tightening-only permissions** - Hooks can deny an action or require confirmation, but a hook `allow` never bypasses Warp's own permission rules or denylists.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/agent-hooks.mdx",
+        "content_sha256": "7534fdf24e85f2d1276ddf353322fd2fd7c010e5cc4a495e762a3f3cb58b0d97",
+        "heading": "How agent hooks work",
+        "heading_anchor": "how-agent-hooks-work",
+        "line_end": 22,
+        "line_start": 22,
+        "path": "src/content/docs/factories/agent-hooks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/agent-hooks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d9ee214d752b090ff7a7e6192a73ea67fb1d3a11be8185564418c7a6392897b2",
+      "claim_id": "sha256:9cfe502df22539cb5f7543478d98892c25af2c7db18e7f03daf099a7bef96d60",
+      "entity": "agent-hooks",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "deferred-hooks-load-on-checkout",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| `allowDeferred` | No | `false` | When `true`, allows `repository` to name a [deferred factory repository](/factories/factory-as-code/#repositories) whose hooks load only if and when the repository is checked out. Valid only with `repository`. |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/agent-hooks.mdx",
+        "content_sha256": "7534fdf24e85f2d1276ddf353322fd2fd7c010e5cc4a495e762a3f3cb58b0d97",
+        "heading": "Hook source fields",
+        "heading_anchor": "hook-source-fields",
+        "line_end": 55,
+        "line_start": 55,
+        "path": "src/content/docs/factories/agent-hooks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/agent-hooks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "7534fdf24e85f2d1276ddf353322fd2fd7c010e5cc4a495e762a3f3cb58b0d97",
+  "path": "src/content/docs/factories/agent-hooks.mdx",
+  "schema_version": 1
+}

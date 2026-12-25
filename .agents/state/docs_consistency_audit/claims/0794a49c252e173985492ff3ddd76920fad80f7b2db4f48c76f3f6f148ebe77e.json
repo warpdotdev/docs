@@ -1,6 +1,91 @@
 {
-  "claims": [],
-  "page_sha256": "321ba4655788bc3a7c8dbdfbbc452faa8e913f11eafa9766bc9a6e988ef6dedd",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:1dd42d68b65895c1ee8405be57dd7a9807e416e270ff405c2718d31989fda0a1",
+      "claim_id": "sha256:e6ecf12ddf6493bdd6e4af2afd4af4d7e0584252524838f1510509cd21858e99",
+      "entity": "warp-shortcuts",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "file-remapping-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Remap the keyboard shortcuts using a file. See our [keysets repository](https://github.com/warpdotdev/keysets/tree/main) for instructions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/keyboard-shortcuts.mdx",
+        "content_sha256": "bd3dc28d7989e032304ba93e761d73064c619a389cc893122711e11be8fa4dc0",
+        "heading": "Custom keyboard shortcuts",
+        "heading_anchor": "custom-keyboard-shortcuts",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/getting-started/keyboard-shortcuts.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/keyboard-shortcuts/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "keyboard-shortcut",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:210d66a023a0b52e8f31cabf68823030faccf13b55bf8cb194dbb279d2e34b8a",
+      "claim_id": "sha256:6f69608100f8de9a6dc6845cd48b071265a719c264b6ea980b07c2f49fc2927d",
+      "entity": "macos-system-shortcuts",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "requires-unbinding-before-remapping",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "macos"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "On macOS, [system keyboard shortcuts](https://support.apple.com/en-us/HT201236) like `\u2318+Esc`, `` \u2318+` ``, `\u2318+Tab`, `\u2318+.`, and `\u2318+~` need to be [unbound](https://support.apple.com/guide/mac-help/keyboard-shortcuts-mchlp2262/mac) before you can use them in Warp.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/keyboard-shortcuts.mdx",
+        "content_sha256": "bd3dc28d7989e032304ba93e761d73064c619a389cc893122711e11be8fa4dc0",
+        "heading": "Custom keyboard shortcuts",
+        "heading_anchor": "custom-keyboard-shortcuts",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/getting-started/keyboard-shortcuts.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/keyboard-shortcuts/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "keyboard-shortcut",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "bd3dc28d7989e032304ba93e761d73064c619a389cc893122711e11be8fa4dc0",
   "path": "src/content/docs/getting-started/keyboard-shortcuts.mdx",
   "schema_version": 1
 }

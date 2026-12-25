@@ -1,0 +1,89 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:b9340e9b6c4201f37c4acc3189fb63552c358e8ddc3d297535433b53d44a4da4",
+      "claim_id": "sha256:651a17b57fd6fe17dd266dc03e8cbf208b9d9960aee5d4c17b090093a8e37728",
+      "entity": "github-hosted-factory-definition",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "worker-editable-in-web-app",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If your factory definition is hosted by Warp, edit worker settings in the factory web app. If the definition is hosted by GitHub, settings are read-only in the app; edit the [definition files in your repository](/factories/factory-as-code/#where-the-definition-lives) instead.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/configuration.mdx",
+        "content_sha256": "c378908b62b3f6b8d5114d3ed9386300682d6a908107d9c1ce707cdca606749f",
+        "heading": "Edit worker settings and instructions",
+        "heading_anchor": "edit-worker-settings-and-instructions",
+        "line_end": 40,
+        "line_start": 40,
+        "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/configuration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2c0a52b5769d9e897d887c52ba80939008a7160a1e322658bab12204141f2409",
+      "claim_id": "sha256:0b1e6e7ba7821112090191df46d88e1d8c60cced8862bc73d2c9b0ae069452b1",
+      "entity": "warp-hosted-shared-worker",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "inherits-settings-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Workers that extend a Warp-hosted [shared worker](/factories/shared-components/#extending-a-shared-worker) inherit its prompt and settings by default. Tune policies with `params` or override models and harnesses in thin local overlays without losing Warp updates (see [`core-blueprint-params`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-params) and [`multi-harness`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/multi-harness)).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/configuration.mdx",
+        "content_sha256": "c378908b62b3f6b8d5114d3ed9386300682d6a908107d9c1ce707cdca606749f",
+        "heading": "Edit worker settings and instructions",
+        "heading_anchor": "edit-worker-settings-and-instructions",
+        "line_end": 52,
+        "line_start": 52,
+        "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/configuration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "c378908b62b3f6b8d5114d3ed9386300682d6a908107d9c1ce707cdca606749f",
+  "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+  "schema_version": 1
+}

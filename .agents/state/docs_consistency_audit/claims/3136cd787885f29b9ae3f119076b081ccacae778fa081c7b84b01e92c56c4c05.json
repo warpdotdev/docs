@@ -1,6 +1,89 @@
 {
-  "claims": [],
-  "page_sha256": "e387dd06e5aa3b5243e7a0b953d77196f3145538ceb3a99d6400aa83c0bb07f1",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:6409c81fd1de26edfc1eab7d48207ccf2b21f4bd1dbae7140c7a8b4c9d2c37a4",
+      "claim_id": "sha256:782fb021ed7090592670f159d7a2948871c46d1639d5f535f38aaff10714c2ba",
+      "entity": "workspace-setting",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "delegation-requires-respect-team-setting",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Only controls offering **Respect Team Setting** support delegation.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "ae660bc355fc5cdab10176ea691d4daa92d684b31dd9beb3c73ad0e9063286bd",
+        "heading": "Setting enforcement levels",
+        "heading_anchor": "setting-enforcement-levels",
+        "line_end": 55,
+        "line_start": 55,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c46c682792898b0d874832e2afcb6463566c19ee65dd31009eb4da5fc63a8e63",
+      "claim_id": "sha256:056fc601858c6db0aef7d41ae73678ccef281ac4437b5be2c0693d0adea2bf7e",
+      "entity": "autonomy-settings",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "applies-to-sandboxed-agents",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Autonomy denylist matches require explicit approval. The separate \"Sandboxed Agents\" denylist blocks matching commands. Autonomy settings do not apply to sandboxed agents.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "content_sha256": "ae660bc355fc5cdab10176ea691d4daa92d684b31dd9beb3c73ad0e9063286bd",
+        "heading": "Directory and command control",
+        "heading_anchor": "directory-and-command-control",
+        "line_end": 102,
+        "line_start": 102,
+        "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/admin-panel/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "ae660bc355fc5cdab10176ea691d4daa92d684b31dd9beb3c73ad0e9063286bd",
   "path": "src/content/docs/enterprise/team-management/admin-panel.mdx",
   "schema_version": 1
 }

@@ -1,6 +1,92 @@
 {
-  "claims": [],
-  "page_sha256": "2a301b73c444675d9bad26ed2c4d6762641ddb046d42bf5479f3761786ab3676",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:a9ff932db29c5eb96f2816dcf7bc52a5301e4e8f5ac9688de89f31ec2fde8fec",
+      "claim_id": "sha256:18503ddaa1577a0b0cf7ccbef49d89507a70a442ad2487ef72b02f977a35b482",
+      "entity": "foreman-default-completion",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "completion-trigger",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "After implementation and review, the foreman returns the pull request and supporting evidence, then waits for your team to merge. By default, the foreman marks the work item complete on a later merge notification or your confirmation that the pull request landed.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents.mdx",
+        "content_sha256": "9fb9e5d73cb7d2398a644d4c091e6c482222e5935d2b4fdd8b8929a78eaa20aa",
+        "heading": "Foreman",
+        "heading_anchor": "foreman",
+        "line_end": 36,
+        "line_start": 36,
+        "path": "src/content/docs/factories/factory-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "merge notification",
+          "user confirms merge"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:112e8ed304c2e9e37648ac5e72a6a5581a113a7a3bd9d4484dfdf48ec6feda64",
+      "claim_id": "sha256:3c71d0d5d30428d912b4f8c7b5dcbaefb49441faa754cb188fbcf82f22ee9743",
+      "entity": "default-lifecycle-worker",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "reviews-own-change",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The assigned worker checks requirements, code conventions, tests, security, and supporting evidence. The default lifecycle worker reviews its own change; assign a separate worker when your workflow requires independent review. The worker can rerun validation and recommend revisions, but it doesn't approve or merge the pull request.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents.mdx",
+        "content_sha256": "9fb9e5d73cb7d2398a644d4c091e6c482222e5935d2b4fdd8b8929a78eaa20aa",
+        "heading": "Review",
+        "heading_anchor": "review",
+        "line_end": 68,
+        "line_start": 68,
+        "path": "src/content/docs/factories/factory-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "9fb9e5d73cb7d2398a644d4c091e6c482222e5935d2b4fdd8b8929a78eaa20aa",
   "path": "src/content/docs/factories/factory-agents.mdx",
   "schema_version": 1
 }
