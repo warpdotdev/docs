@@ -11,7 +11,7 @@ Scheduled and manual runs prepend one compact entry through the standing state b
 - Cost: 94322 extraction characters; 109 candidates; 4 bounded model passes, no separate model API calls
 - Sources unavailable / blocker: none; 5 style issues delegated, 0 UI-reference issues; 33 receipts preserved
 - State PR: https://github.com/warpdotdev/docs/pull/876 (state only)
-- Fix PR: pending post-persistence planning
+- Fix PR: none; no findings met automated fix criteria
 
 ## 2026-12-23 — partial
 - Run: https://staging.warp.dev/conversation/344b39ce-e4e0-463e-8132-ff44aa764ef1
