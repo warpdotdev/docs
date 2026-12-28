@@ -25,7 +25,7 @@ Choose Warp-hosted components to start from Warp's maintained workflows, or host
 | **Reference syntax** | `warp/<name>@<constraint>`, `warp/<roster>/<name>@<constraint>` | `<alias>/<name>`, `@<alias>/<name>` |
 | **Versioning** | Semantic version ranges (`^`, `~`), exact version, or `latest` | Git branch, tag, or 40-character commit SHA |
 | **Automatic updates** | Re-syncs on admitted semver releases; holds updates on conflict | Push-triggered rollouts on GitHub, GitLab, and Azure DevOps when tracking a branch |
-| **Customization** | `extends`, `params`, overlays, and dashboard **Eject** (Warp-managed definitions) | `extends`, local `@<alias>/<name>` overrides, and `factory.yaml` settings overrides (no dashboard **Eject**) |
+| **Customization** | `extends`, `params`, overlays, and dashboard **Eject** (Warp-managed definitions) | `extends`, local `@<alias>/<name>` overrides, `factory.yaml` settings overrides, and dashboard **Eject** (Warp-managed definitions) |
 | **Factory MCP tools** | `list_warp_shared_factory_components`, `get_warp_shared_factory_component_definition` | `list_applied_shared_factory_components`, `get_shared_factory_component_definition` |
 
 ## Key features
@@ -153,13 +153,14 @@ In the factory dashboard, the "Warp Factory update blocked" dialog shows the cur
 
 ### Ejecting to local files
 
-Eject a Warp-hosted shared component to edit its stages, transitions, or worker prompts directly. For Warp-managed definitions, eject components in the factory dashboard:
+Eject a shared component to edit its configuration directly in local factory files. For Warp-managed definitions, you can eject both Warp-hosted and customer-hosted components in the factory dashboard:
 
-* **Blueprint or hosted stage** - On the **Blueprint** page, open the blueprint or stage menu and click **Eject**, then confirm. Ejecting a blueprint detaches the blueprint and makes its stages local while leaving hosted workers connected. Ejecting a stage detaches only that stage.
-* **Worker** - On the **Workers** page, open the worker with the **Warp default** badge, click **Eject**, and confirm. Only that worker stops receiving updates.
+* **Blueprint or shared stage** - On the **Blueprint** page, open the blueprint or stage menu and click **Eject**, then confirm. Ejecting a blueprint detaches the blueprint and makes its stages local while leaving shared workers connected. Ejecting a stage detaches only that stage.
+* **Worker** - On the **Workers** page, open the shared worker, click **Eject**, and confirm. Only that worker stops receiving updates.
+* **Other customer-hosted components** - Open a shared runner, model router, automation, Scorer, or settings block and click **Eject**, then confirm. Ejecting a settings block moves its inherited settings into `factory.yaml`. Other shared components stay connected.
 
 :::note
-Ejecting applies to Warp-hosted components in Warp-managed factory definitions only. It is not supported for externally managed GitHub, GitLab, or Azure DevOps factories or for shared components hosted in your own repositories.
+Dashboard **Eject** applies to Warp-managed factory definitions only. It is not supported for factory definitions managed in an external GitHub, GitLab, or Azure DevOps repository.
 :::
 
 ### Browsing and validating with Factory MCP

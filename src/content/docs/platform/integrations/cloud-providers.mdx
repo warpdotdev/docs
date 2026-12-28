@@ -118,18 +118,24 @@ To allow multiple specific principals, use a list of subjects:
 
 ---
 
-### Step 3: Enable AWS federation in your cloud agent environment
+### Step 3: Enable AWS federation in Warp
 
-Finally, configure the cloud agent environment to use your new AWS role.
+Configure your factory or standalone cloud agent environment to assume your new AWS role.
+
+#### For a factory
+
+1. Open your factory in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> and open **Settings**, then click **Integrations** > **Amazon Web Services**.
+2. Click **Set up** (or open the three-dot menu and click **Connection Settings** to update an existing connection).
+3. In the "Role ARN" field, enter the AWS role ARN from Step 2, then click **Save**.
+
+For file-managed factories, you can also declare [`cloudProviders.aws`](/factories/factory-as-code/#cloudproviders) in `factory.yaml`.
+
+#### For a standalone cloud agent environment
 
 1. Open the <a href={VARS.WEB_APP_URL}>{VARS.WEB_APP}</a>.
 2. Create or edit an environment. See [Environments](/platform/oz-web-app/#environments) for instructions.
 3. Expand the **AWS** section and enter the AWS role ARN from Step 2.
 4. Save the environment.
-
-:::caution
-Currently, AWS federation can only be configured in the {VARS.WEB_APP}, not the CLI.
-:::
 
 Agents running in this environment will now automatically assume the configured role when using
 the `aws` CLI or a compatible SDK.
@@ -200,16 +206,25 @@ gcloud projects add-iam-policy-binding <project-id> \
 See [Workload Identity Federation principal types](https://docs.cloud.google.com/iam/docs/workload-identity-federation#principal-types)
 for the full syntax supported.
 
-### Step 3: Enable Workload Identity Federation in your cloud agent environment
+### Step 3: Enable Workload Identity Federation in Warp
 
-Finally, configure the cloud agent environment to use your Workload Identity Federation provider.
+Configure your factory or standalone cloud agent environment to use your Workload Identity Federation provider.
+
+#### For a factory
+
+1. Open your factory in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> and open **Settings**, then click **Integrations** > **Google Cloud**.
+2. Click **Set up** (or open the three-dot menu and click **Connection Settings** to update an existing connection).
+3. Enter the "Project number", "Workload Identity Federation pool ID", and "Workload Identity Federation provider ID" from Step 1, and optionally enter "Service account to impersonate (optional)".
+4. Click **Save**.
+
+For file-managed factories, you can also declare [`cloudProviders.gcp`](/factories/factory-as-code/#cloudproviders) in `factory.yaml`.
+
+#### For a standalone cloud agent environment
 
 1. Open the <a href={VARS.WEB_APP_URL}>{VARS.WEB_APP}</a>.
 2. Create or edit an environment. See [Environments](/platform/oz-web-app/#environments) for instructions.
 3. Expand the **GCP** section and enter the project number, pool ID, and provider ID from Step 1.
 4. Save the environment.
-
-Currently, Workload Identity Federation can only be configured in the {VARS.WEB_APP}, not the CLI.
 
 Agents running in this environment will now automatically configure
 [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials)

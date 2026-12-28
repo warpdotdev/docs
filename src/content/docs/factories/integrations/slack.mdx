@@ -147,7 +147,26 @@ Mention the app in a channel or thread, or send it a direct message, to start wo
 
 A plain reply in a thread continues work only if that thread already has a factory work item; to start new work in a channel, mention the app instead. Slack activity that matches an automation starts work the same way, without a mention, using the event details and the automation's assigned agent.
 
+To control how the factory handles follow-up replies in threads where it was previously mentioned, open the factory's **Settings** > **Integrations** > **Slack** and choose a "Thread reply mode":
+
+* **Mentions only** - Respond only to messages that `@mention` the agent.
+* **Auto-respond** - Default. Respond to follow-up messages meant for the agent, even without another `@mention`.
+* **Always respond** - Respond to every message in threads where the agent was previously mentioned.
+
+You can also configure these options in `factory.yaml` with [`autoRespondToThreadReplies` and `bypassThreadReplyClassification`](/factories/factory-as-code/#integrations).
+
 You can attach files to a request or a follow-up. The factory includes the files it supports, and a file it can't include doesn't stop the text of your request from going through.
+
+## Customize Slack reactions
+
+Customize the emoji reactions your factory adds in Slack as work progresses.
+
+1. In the factory dashboard, open **Settings** > **Integrations** > **Slack** and scroll to "Reactions".
+2. For any "General" event ("Message received", "Reply acknowledged", "Succeeded", or "Cancelled") or "Blueprint stages" slot, open the emoji picker to search standard emoji or enter a custom emoji name from your Slack workspace (up to 256 characters).
+3. To restore a default emoji, open the picker and click **Reset**. To suppress reactions for a slot, click **Don't react**.
+4. Click **Save changes** to commit the updates to `factory.yaml`.
+
+Inline editing is available for Warp-managed factory definitions. For externally hosted definitions, edit [`slack.reactions` in `factory.yaml`](/factories/factory-as-code/#integrations) in your repository.
 
 ## Follow work and review outputs
 

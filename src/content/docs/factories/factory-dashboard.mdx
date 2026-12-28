@@ -78,9 +78,9 @@ Existing work keeps the blueprint selected when its run started.
 
 When a factory extends Warp-hosted [Factory Components](/factories/shared-components/), the **Blueprint** page shows the "Hosted Blueprint and worker updates" card with release notes for newly applied versions. If a new release conflicts with your local customizations, Warp keeps your factory on its last applied version and opens the "Warp Factory update blocked" dialog, where you can keep the current version or launch an automated repair run.
 
-For full control over a Warp-hosted component on a Warp-managed definition, click **Eject** in the blueprint or stage menu, or on the worker's detail page, then confirm. You can then edit that component directly, and it no longer receives Warp updates.
+For full control over a shared component on a Warp-managed definition, click **Eject** in the blueprint or stage menu, or on the detail page of a shared worker, runner, model router, automation, Scorer, or settings block, then confirm. You can then edit that component directly in local factory files, and it stops receiving updates from its shared source.
 
-Update holds and **Eject** apply only to Warp-hosted components (and **Eject** is not supported for factory definitions managed in GitHub, GitLab, or Azure DevOps). For [Factory Components hosted in your own repositories](/factories/shared-components/hosting-your-own/), pushes to a tracked branch trigger automatic rollouts, and per-factory customizations use local overrides.
+Update holds apply only to Warp-hosted components, and dashboard **Eject** is supported for both Warp-hosted and [customer-hosted Factory Components](/factories/shared-components/hosting-your-own/) on Warp-managed definitions (not for factory definitions managed in GitHub, GitLab, or Azure DevOps). For customer-hosted components, pushes to a tracked branch trigger automatic rollouts, and per-factory customizations can use local overrides or **Eject**.
 
 <span id="manage-agents-and-automations" />
 
