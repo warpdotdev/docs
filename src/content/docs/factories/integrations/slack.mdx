@@ -76,9 +76,7 @@ Managed setup needs a shared Slack manager connection before it can create the f
 3. **Invite the app to each channel it should listen in.** Private channels always need an invitation.
 4. **Confirm the connection.** Mention the app in one of those channels. It reacts with 👀 to show it picked up the request.
 
-Delegated approval connects the shared Slack workspace manager. It doesn't transfer the approver's personal permission to create and install per-factory apps.
-
-{/* VERIFY: Confirm the handback with a restricted Slack requester: which additional personal consent and per-factory app approval or installation steps remain after delegated workspace authorization. */}
+Delegated approval connects only the shared Slack workspace manager. When you resume factory setup, Warp still prompts for your own Slack app-provisioning authorization, and your workspace's Slack app-approval policy still applies to the per-factory app install.
 
 ## Configure factory automations for Slack
 
