@@ -362,6 +362,19 @@ github:
 
 See [GitHub MCP](/factories/integrations/github/#github-mcp) for setup, the Integrations toggle, and run behavior.
 
+#### `github.verifiedCommits`
+
+**Optional.** Boolean; defaults to `false` when omitted from the definition.
+Set to `true` to sign commits created by Warp's GitHub App so they appear as Verified on GitHub. Requires [`github.mcpEnabled`](#githubmcpenabled) to be `true`.
+
+```yaml title="factory.yaml"
+github:
+  mcpEnabled: true
+  verifiedCommits: true
+```
+
+See [Signed commits](/factories/integrations/github/#signed-commits) for the Integrations toggle and requirements.
+
 ### `codeForges`
 
 **Optional.**

@@ -20,7 +20,7 @@ Use the [`single-repo-quickstart` example](https://github.com/warpdotdev/warp-fa
 
 ## How a change spans repositories
 
-The factory's [`repositories`](/factories/factory-as-code/#repositories) list selects the checkouts for every run. A change touching two repositories produces two pull requests. To keep them compatible between merges, change the provider first in ways deployed consumers tolerate. A person merges in that order and reverts in reverse.
+The factory's [`repositories`](/factories/factory-as-code/#repositories) list defines the repositories available to the factory. Non-deferred entries are checked out at startup for runs using the factory-managed workspace, while entries with `deferred: true` are checked out on demand. A change touching two repositories produces two pull requests. To keep them compatible between merges, change the provider first in ways deployed consumers tolerate. A person merges in that order and reverts in reverse.
 
 The example repositories share an API contract, so the provider changes first and additively. The same shape covers a frontend and backend in separate repositories, a library and the services that pin it, or a schema repository and its consumers. For what to verify inside each service, see [setting up a factory for microservices](/factories/guides/microservices-factory/).
 

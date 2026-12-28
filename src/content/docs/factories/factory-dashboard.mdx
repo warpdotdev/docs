@@ -16,7 +16,7 @@ Select a factory in the sidebar to open its pages. **Metrics**, **Runs**, **MCPs
 
 To send work to a factory's foreman, click **New Chat** in the sidebar. In the dropdown below the prompt input, choose your factory, enter a request, then click the send arrow.
 
-Use **Factory definition** to edit a definition hosted by Warp; edit a definition hosted by GitHub in its repository instead. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
+Use **Factory definition** to edit a definition hosted by Warp; edit a definition hosted in your own GitHub, GitLab, or Azure DevOps repository there instead. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
 
 To create credentials or grant workers access, see [managing secrets for factory workers](/factories/secrets/).
 
@@ -26,14 +26,15 @@ To create credentials or grant workers access, see [managing secrets for factory
 
 **Metrics** is a factory's landing page. It shows the same view as the team-wide **Metrics** page in the sidebar, locked to the selected factory and adding the **Scorers** tab.
 
-Choose a date range (**Last 7 days**, **Last 30 days**, **Last 90 days**, or **Custom…**) and switch between category tabs:
+Choose a date range (**Last 7 days**, **Last 30 days**, **Last 90 days**, or **Custom…**) and switch between category tabs (**Productivity** opens by default):
 
-* **Spend** - Total, inference, compute, and platform spend, agent hours, and breakdowns by model, harness, and background activity.
-* **Efficiency** - Cost per merged PR, PRs merged per $1K, agent hours per merged PR, breakdowns by automation and user, and the Most expensive PRs table.
-* **Productivity** - PRs opened, shipped, and abandoned, median first review wait, PR throughput, Cycle time (DORA), and revert rate.
-* **Scorers** - Overall pass rate, runs evaluated, lowest and improving Scorers, pass-rate trends, and per-Scorer cards (available in a factory's **Metrics** page only).
+* **Productivity** - PRs opened, shipped, and abandoned, median first review wait, PR throughput, merged PR code throughput (lines added and deleted), Cycle time (DORA), revert rate, and an expandable user breakdown table.
+* **Efficiency** - Cost per merged PR, PRs merged per $1K, agent hours per merged PR, breakdowns by automation and user (including an expandable user table), and the Most expensive PRs table.
 * **Autonomy** - Human touchpoints per merged PR across PR activity and human follow-ups on linked factory tasks.
-* **Adoption** - Share of merged PRs attributed to factories, factory versus non-factory merged PRs, active factories, and top contributors of merged non-factory PRs by repository and by user.
+* **Spend** - Total, inference, compute, and platform spend, agent hours, breakdowns by model, harness, and background activity, and an expandable user breakdown table.
+* **Scorers** - Overall pass rate, runs evaluated, lowest and improving Scorers, pass-rate trends, and per-Scorer cards (available in a factory's **Metrics** page only).
+* **Adoption** - Share of merged PRs attributed to factories, factory versus non-factory merged PRs, active factories, top contributors of merged non-factory PRs by repository and by user, and an expandable user breakdown table (available on the team-wide **Metrics** page).
+* **Health** - Execution start latency (p50 and p95), median execution time, p50 time to first token, execution error rate and breakdown by type (Warp, user config, and integration), webhook delivery success, top errors, and slowest executions.
 
 Use the **User** and **Automation** filters on **Spend**, **Efficiency**, **Productivity**, and **Scorers**. See [Read metrics on the Metrics page](/factories/measure-and-improve/#read-metrics-on-the-dashboard-page) for metric definitions, attribution rules, and code-host requirements.
 
@@ -70,7 +71,7 @@ Run pages don't include a chat input. **View worker** opens the worker's [shared
 
 Select **Blueprint** in the factory dashboard's sidebar to view your [Factory Blueprints](/factories/blueprints/) workflow diagram. Select a stage to inspect its worker and instructions, or select a transition to read its condition.
 
-Edit the diagram to change the blueprint, or edit it in the [definition files](#edit-definitions-in-the-factory-definition-tab). Definitions hosted by GitHub are read-only in the app; propose those changes in the repository instead. To change a worker's model, harness, or tools, edit its [worker configuration](/factories/factory-agents/configuration/).
+Edit the diagram to change the blueprint, or edit it in the [definition files](#edit-definitions-in-the-factory-definition-tab). Definitions hosted in your own GitHub, GitLab, or Azure DevOps repository are read-only in the app; propose those changes in the repository instead. To change a worker's model, harness, or tools, edit its [worker configuration](/factories/factory-agents/configuration/).
 
 Existing work keeps the blueprint selected when its run started.
 
@@ -95,7 +96,7 @@ The automation editor doesn't change execution settings. Worker-targeted automat
 **Factory definition** is the factory dashboard's view of the definition files described in [Factory definition as code](/factories/factory-as-code/). Where the definition lives decides what you get:
 
 * **Hosted by Warp** - Browse and edit the definition files, or clone the repository to work locally. Saving in the editor commits changes to the branch you selected.
-* **Hosted by GitHub** - Edit the definition through pull requests in your repository; **Settings** links back to it.
+* **Hosted in your own repository (GitHub, GitLab, or Azure DevOps)** - Edit the definition through pull requests or merge requests in your repository; **Settings** links back to it.
 * **Live-managed** - The factory is managed through the API, so there are no definition files to browse.
 
 When a worker proposes a change to a definition hosted by Warp, a spec review for the branch appears on [Home](/factories/factory-home/) when the **Waiting on you** filter is selected. Open the spec review to comment on the diff, select **Request changes** to send feedback to the worker, or select **Approve & merge** to merge the change.
