@@ -118,19 +118,24 @@ To allow multiple specific principals, use a list of subjects:
 
 ---
 
+<span id="step-3-enable-aws-federation-in-your-cloud-agent-environment" />
+
 ### Step 3: Enable AWS federation in Warp
 
-Configure your factory or standalone cloud agent environment to assume your new AWS role.
+Configure your factory's default environment or a standalone cloud agent environment to assume your new AWS role.
 
-#### For a factory
+#### Configure AWS for a factory
 
-1. Open your factory in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> and open **Settings**, then click **Integrations** > **Amazon Web Services**.
+This connection applies to the factory's default environment.
+
+1. Open your factory in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open **Settings**, then click **Integrations** > **Amazon Web Services**.
 2. Click **Set up** (or open the three-dot menu and click **Connection Settings** to update an existing connection).
 3. In the "Role ARN" field, enter the AWS role ARN from Step 2, then click **Save**.
+4. Confirm **Amazon Web Services** shows the **Connected** status badge. To verify access, run `aws sts get-caller-identity` from a factory run using the default environment and confirm it returns the configured role ARN.
 
-For file-managed factories, you can also declare [`cloudProviders.aws`](/factories/factory-as-code/#cloudproviders) in `factory.yaml`.
+For file-managed factories, declare [`cloudProviders.aws`](/factories/factory-as-code/#cloudproviders) in `factory.yaml` instead.
 
-#### For a standalone cloud agent environment
+#### Configure AWS for a standalone cloud agent environment
 
 1. Open the <a href={VARS.WEB_APP_URL}>{VARS.WEB_APP}</a>.
 2. Create or edit an environment. See [Environments](/platform/oz-web-app/#environments) for instructions.
@@ -206,20 +211,24 @@ gcloud projects add-iam-policy-binding <project-id> \
 See [Workload Identity Federation principal types](https://docs.cloud.google.com/iam/docs/workload-identity-federation#principal-types)
 for the full syntax supported.
 
+<span id="step-3-enable-workload-identity-federation-in-your-cloud-agent-environment" />
+
 ### Step 3: Enable Workload Identity Federation in Warp
 
-Configure your factory or standalone cloud agent environment to use your Workload Identity Federation provider.
+Configure your factory's default environment or a standalone cloud agent environment to use your Workload Identity Federation provider.
 
-#### For a factory
+#### Configure GCP for a factory
 
-1. Open your factory in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> and open **Settings**, then click **Integrations** > **Google Cloud**.
+This connection applies to the factory's default environment.
+
+1. Open your factory in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open **Settings**, then click **Integrations** > **Google Cloud**.
 2. Click **Set up** (or open the three-dot menu and click **Connection Settings** to update an existing connection).
-3. Enter the "Project number", "Workload Identity Federation pool ID", and "Workload Identity Federation provider ID" from Step 1, and optionally enter "Service account to impersonate (optional)".
-4. Click **Save**.
+3. Enter "Project number", "Workload Identity Federation pool ID", and "Workload Identity Federation provider ID" from Step 1, and optionally enter "Service account to impersonate (optional)".
+4. Click **Save** and confirm **Google Cloud** shows the **Connected** status badge. To verify access, run `gcloud auth list` (or a read-only `gcloud` query allowed by your IAM policy) from a factory run using the default environment.
 
-For file-managed factories, you can also declare [`cloudProviders.gcp`](/factories/factory-as-code/#cloudproviders) in `factory.yaml`.
+For file-managed factories, declare [`cloudProviders.gcp`](/factories/factory-as-code/#cloudproviders) in `factory.yaml` instead.
 
-#### For a standalone cloud agent environment
+#### Configure GCP for a standalone cloud agent environment
 
 1. Open the <a href={VARS.WEB_APP_URL}>{VARS.WEB_APP}</a>.
 2. Create or edit an environment. See [Environments](/platform/oz-web-app/#environments) for instructions.

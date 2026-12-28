@@ -119,11 +119,12 @@ Definition files accept `source_repos` for pull request events. Use it to match 
 
 **Cause:** Microsoft rejected a token request (HTTP 400 or 401) for the factory's Azure DevOps identity. Warp marks the identity with an **Identity needs repair** alert in the factory dashboard, keeps the "Factory identity needs repair" panel expanded in settings, and reports `Microsoft rejected the Azure DevOps identity of this Factory. Select Repair identity under "Factory identity needs repair" in the Factory settings.` on affected runs.
 
-**Solution:**
+**Solution:** Repair requires permission to manage the factory's Azure DevOps identity (factory **Editor** or inherited **Admin** access) and an active Azure DevOps Manager for the organization.
 
 1. In the factory dashboard, open **Settings**, then click **Integrations** > **Azure DevOps**.
 2. Under "Factory identity needs repair", click **Repair identity**. Warp creates a new Microsoft Entra application and service principal for the factory and removes the Azure DevOps access of the old identity.
-3. Wait for provisioning to finish, then confirm the **Identity needs repair** alert clears on the next Azure DevOps run.
+3. Wait until the panel shows "Factory identity is ready" and the **Identity needs repair** alert clears.
+4. Start a new Azure DevOps run to verify Git and pull request authentication succeeds.
 
 ### An event doesn't start a run
 

@@ -151,7 +151,7 @@ To control how the factory handles follow-up replies in threads where it was pre
 
 * **Mentions only** - Respond only to messages that `@mention` the agent.
 * **Auto-respond** - Default. Respond to follow-up messages meant for the agent, even without another `@mention`.
-* **Always respond** - Respond to every message in threads where the agent was previously mentioned.
+* **Always respond** - Deliver eligible replies in an existing factory thread without checking whether they are meant for the agent. Plain replies prefixed with `#` are still skipped.
 
 You can also configure these options in `factory.yaml` with [`autoRespondToThreadReplies` and `bypassThreadReplyClassification`](/factories/factory-as-code/#integrations).
 
