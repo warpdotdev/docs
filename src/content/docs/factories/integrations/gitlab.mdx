@@ -13,15 +13,15 @@ When you connect a factory to GitLab, project activity starts work in your facto
 ## Prerequisites
 
 * A GitLab.com account. Self-managed GitLab instances require [another code-forge setup](/factories/code-forges/other-code-forges/).
-* Owner access to a top-level GitLab group (or eligible subgroup) for a new shared connection. If you aren't the Owner, [send them a setup request](/factories/connect-your-factory/#request-setup-from-an-administrator).
+* Owner access to a top-level GitLab group or an eligible subgroup for a new shared connection. Subgroups require a non-trial GitLab Premium or Ultimate plan with group access tokens enabled. If you aren't the Owner, [send them a setup request](/factories/connect-your-factory/#request-setup-from-an-administrator).
 * A Warp team owner or admin on self-serve, or workspace owner or admin on Enterprise, to establish the shared connection. A factory Editor can use an already connected group.
-* A GitLab Premium or Ultimate plan with service accounts and group webhooks.
+* A GitLab Premium or Ultimate plan with group webhooks (plus service accounts for top-level groups, or group access tokens for subgroups).
 
 ## Service accounts and access
 
-Warp manages GitLab access through service accounts it creates in your connected group rather than a marketplace app:
+Warp manages GitLab access through group-scoped manager and factory credentials rather than a marketplace app:
 
-* **One manager account per workspace** - Created when you connect the group and granted the Owner role on it. Warp uses it to provision factory accounts, mint their run credentials, and maintain the group webhook.
+* **One manager per workspace** - Created when you connect the group and granted the Owner role on it (a service account for top-level groups, or a subgroup-scoped group access token for subgroups). Warp uses it to provision factory accounts, mint their run credentials, and maintain the group webhook.
 * **One bot account per factory** - Each factory gets its own service account, named from the factory's alias plus a `-warp-` suffix and a short unique ID (for example, `acme-support-warp-01k2x3y4z5`). The bot holds the Developer role on exactly the projects you select for the factory. It is the factory's identity on GitLab. Runs authenticate as the bot, and its username is the handle you mention.
 
 The connected group's webhook delivers merge request and comment events to Warp, and matching automations turn them into factory work.
@@ -30,18 +30,18 @@ On a plan without group webhooks, factory credentials still work, but GitLab can
 
 ## Connect GitLab to a factory
 
-Connecting GitLab links one top-level group to your Warp workspace, one-to-one.
+Connecting GitLab links one group (a top-level group or an eligible subgroup) to your Warp workspace, one-to-one.
 
 1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, click **+** next to **Factories** to open the setup wizard.
 2. Choose **I want to use repos from GitLab** under **Connect your code host**, then authorize with GitLab when prompted.
-3. Under **Connect a GitLab group**, pick a top-level group you own and click **Next**. Warp creates the manager service account and installs the group webhook. A group that is already connected shows a **Connected** badge, and the selection is locked to it.
+3. Under **Connect a GitLab group**, pick an eligible group you own and click **Next**. Warp creates the manager credential and installs the group webhook. A group that is already connected shows a **Connected** badge, and the selection is locked to it.
 4. Under **Select your repos**, choose the projects to provide code and context for the factory. Projects anywhere under the connected group, including subgroups, are available.
 5. In the factory's [dashboard](/factories/factory-dashboard/), click **Automations**. GitLab factories start with an editable default automation, **gitlab-bot-mentions**, that fires when the factory's bot is mentioned.
 6. To route merge request events too, create an automation and click **Add trigger**.
 7. Choose **GitLab**, then choose **Merge request**.
 8. To confirm the connection works, comment on a merge request in a selected project and mention the factory's bot. A work item starts in the factory dashboard, and the factory replies in the same thread.
 
-For delegated setup, the group Owner authorizes GitLab.com and selects the group (or an eligible non-trial Premium or Ultimate subgroup with group access tokens enabled) from the approval link. After Warp creates the manager account, the requester resumes factory setup to select projects and create the factory's bot. Confirm that your GitLab plan includes group webhooks before testing events. A connected manager account alone doesn't prove event delivery works.
+For delegated setup, the group Owner authorizes GitLab.com and selects the eligible group from the approval link. After Warp creates the manager and emails you, resume factory setup to select projects and create the factory's bot. Confirm that your GitLab plan includes group webhooks before testing events. A connected manager alone doesn't prove event delivery works.
 
 ## Supported triggers
 
