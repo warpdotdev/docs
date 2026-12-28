@@ -2477,6 +2477,52 @@ class AutoFixPlannerTests(unittest.TestCase):
         self.assertEqual(reasons["f-private"], "private_reference")
         self.assertNotIn("f-resolved", reasons)
 
+    def test_doc_vs_doc_contradiction_with_clear_canonical_source_is_eligible(self):
+        findings = {
+            "f-doc-clear": self.make_finding(
+                "f-doc-clear",
+                category="product-behavior",
+                auth_source_class="docs-prose",
+                auth_repo="warpdotdev/docs",
+                auth_path="src/content/docs/factories/guides/structuring-your-factory.mdx",
+                doc_source_class="docs-prose",
+                doc_path="src/content/docs/factories/guides/web-application-factory.mdx",
+                canonical_source="src/content/docs/factories/guides/structuring-your-factory.mdx",
+            ),
+            "f-doc-tie-policy": self.make_finding(
+                "f-doc-tie-policy",
+                category="plan-gating",
+                auth_source_class="docs-prose",
+                auth_repo="warpdotdev/docs",
+                auth_path="src/content/docs/a.mdx",
+                doc_source_class="docs-prose",
+                doc_path="src/content/docs/b.mdx",
+                canonical_source="src/content/docs/a.mdx",
+            ),
+            "f-doc-ambiguous": self.make_finding(
+                "f-doc-ambiguous",
+                category="product-behavior",
+                auth_source_class="docs-prose",
+                auth_repo="warpdotdev/docs",
+                auth_path="src/content/docs/c.mdx",
+                doc_source_class="docs-prose",
+                doc_path="src/content/docs/d.mdx",
+                canonical_source="docs-prose",
+            ),
+        }
+        plan = audit.plan_auto_fixes(findings, self.rules, [], "2026-12-28", [])
+        self.assertEqual(
+            [item["finding_id"] for item in plan["selected_findings"]],
+            ["f-doc-clear"],
+        )
+        self.assertEqual(
+            plan["selected_findings"][0]["target_files"],
+            ["src/content/docs/factories/guides/web-application-factory.mdx"],
+        )
+        reasons = {item["finding_id"]: item["reason"] for item in plan["skipped_ineligible"]}
+        self.assertEqual(reasons["f-doc-tie-policy"], "no_clear_public_authority")
+        self.assertEqual(reasons["f-doc-ambiguous"], "no_clear_public_authority")
+
     def test_deduplication_ignores_state_pr_and_skips_covered_findings_and_files(self):
         findings = {
             "f-in-body": self.make_finding("f-in-body", doc_path="src/content/docs/a.mdx"),
@@ -2821,6 +2867,78 @@ class NotificationAutoFixTests(unittest.TestCase):
         )
         self.assertIn("Draft fix PR opened", result["message"])
         self.assertNotIn("Update docs manually.", result["message"])
+
+    def test_notification_keeps_action_untruncated_and_adds_action_needed_line(self):
+        long_action = (
+            "Qualify the repository checkout sentence in web-application-factory.mdx to explain "
+            "that listed repositories are checked out by default in the factory-managed workspace "
+            "unless marked deferred: true for on-demand checkout, and link to factory-as-code."
+        )
+        self.assertGreater(len(long_action), 200)
+        fid1 = "sha256:" + "c" * 64
+        item1 = finding(
+            claim(path="src/content/docs/factories/guides/structuring-your-factory.mdx"),
+            claim(path="src/content/docs/factories/guides/web-application-factory.mdx", value=3000),
+        )
+        item1.update({
+            "finding_id": fid1,
+            "lifecycle": "new",
+            "title": "Repository checkout contradiction",
+            "rationale": "One guide says every run checks out all listed repositories.",
+            "suggested_resolution": long_action,
+        })
+        artifact_single = {
+            "coverage": "complete",
+            "summary": {"new": 1, "changed": 0, "resolved": 0, "existing": 0, "active": 1},
+            "report_context": {"pages_extracted": 2, "total_pages": 400},
+            "lifecycle_changes": [item1],
+        }
+        single_res = audit.render_notification(artifact_single)
+        self.assertIn(long_action, single_res["message"])
+        self.assertIn(f"*Action needed:* {long_action}", single_res["message"])
+        self.assertNotIn("…", single_res["message"].split("*Action needed:*", 1)[1])
+
+        fid2 = "sha256:" + "d" * 64
+        item2 = copy.deepcopy(item1)
+        item2.update({"finding_id": fid2, "title": "Second conflict"})
+        artifact_multi = {
+            "coverage": "complete",
+            "summary": {"new": 2, "changed": 0, "resolved": 0, "existing": 0, "active": 2},
+            "report_context": {"pages_extracted": 2, "total_pages": 400},
+            "lifecycle_changes": [item1, item2],
+        }
+        multi_res = audit.render_notification(artifact_multi)
+        self.assertIn("*Action needed:* Review the 2 unfixed findings above", multi_res["message"])
+
+        opened_res = audit.render_notification(
+            artifact_single,
+            fix_pr_url="https://github.com/warpdotdev/docs/pull/1299",
+            fix_summary={"status": "opened", "fixed_finding_ids": [fid1], "fixed_titles": ["Repository checkout contradiction"]},
+        )
+        self.assertIn(
+            "*Action needed:* Review and merge <https://github.com/warpdotdev/docs/pull/1299|Draft fix PR> once checks pass.",
+            opened_res["message"],
+        )
+
+        opened_with_remaining = audit.render_notification(
+            artifact_multi,
+            fix_pr_url="https://github.com/warpdotdev/docs/pull/1299",
+            fix_summary={"status": "opened", "fixed_finding_ids": [fid1], "fixed_titles": ["Repository checkout contradiction"]},
+        )
+        self.assertIn(
+            "*Action needed:* Review <https://github.com/warpdotdev/docs/pull/1299|Draft fix PR> and decide how to resolve the remaining unfixed findings.",
+            opened_with_remaining["message"],
+        )
+
+        resolved_item = copy.deepcopy(item1)
+        resolved_item["lifecycle"] = "resolved"
+        resolved_res = audit.render_notification({
+            "coverage": "complete",
+            "summary": {"new": 0, "changed": 0, "resolved": 1, "existing": 0, "active": 0},
+            "report_context": {"pages_extracted": 2, "total_pages": 400},
+            "lifecycle_changes": [resolved_item],
+        })
+        self.assertIn("*Action needed:* None — all reported findings are resolved.", resolved_res["message"])
 
     def test_failed_fix_posts_public_safe_error_and_rejects_private_ref(self):
         result = audit.render_notification(

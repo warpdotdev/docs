@@ -3134,10 +3134,10 @@ def blocked_report_command(args: argparse.Namespace) -> int:
     return 0
 
 
-def slack_text(value: str, limit: int = 300) -> str:
-    """Keep evidence on one line, truncate cleanly, and escape Slack markup."""
+def slack_text(value: str, limit: int | None = 300) -> str:
+    """Keep evidence on one line, optionally truncate cleanly, and escape Slack markup."""
     value = " ".join(value.split())
-    if len(value) > limit:
+    if limit is not None and len(value) > limit:
         cut = value[:limit - 1]
         sentence_end = cut.rfind(". ")
         if sentence_end >= limit // 2:
@@ -3301,25 +3301,37 @@ def plan_auto_fixes(
         authoritative_claims = [claim for rank, claim in ranked_claims if rank == best_rank]
         non_authoritative_claims = [claim for rank, claim in ranked_claims if rank > best_rank]
         raw_canonical_source = finding.get("canonical_source")
+        auto_fix_classes = AUTO_FIX_AUTHORITY_CLASSES | {"docs-prose"}
         matching_authoritative_claims = [
             claim for claim in authoritative_claims
-            if claim.get("source_class") in AUTO_FIX_AUTHORITY_CLASSES
+            if claim.get("source_class") in auto_fix_classes
             and source_visibility(claim.get("source", {})) == "public"
             and canonical_source_matches_claim(raw_canonical_source, claim)
         ]
 
-        has_public_authority = (
-            bool(non_authoritative_claims)
-            and bool(matching_authoritative_claims)
-            and not (len(authoritative_claims) > 1 and category_rule.get("authority_tie") == "human-review")
-        )
+        if non_authoritative_claims:
+            target_claims = non_authoritative_claims
+            has_public_authority = (
+                bool(matching_authoritative_claims)
+                and not (len(authoritative_claims) > 1 and category_rule.get("authority_tie") == "human-review")
+            )
+        elif category_rule.get("authority_tie") != "human-review":
+            target_claims = [
+                claim for claim in authoritative_claims
+                if not canonical_source_matches_claim(raw_canonical_source, claim)
+            ]
+            has_public_authority = bool(matching_authoritative_claims) and bool(target_claims)
+        else:
+            target_claims = []
+            has_public_authority = False
+
         if not has_public_authority:
             skipped_ineligible.append({"finding_id": finding_id, "reason": "no_clear_public_authority"})
             continue
 
         target_files = sorted({
             str(claim.get("source", {}).get("path", ""))
-            for claim in non_authoritative_claims
+            for claim in target_claims
             if claim.get("source", {}).get("repository") == "warpdotdev/docs"
             and str(claim.get("source", {}).get("path", "")).startswith("src/content/docs/")
         })
@@ -3499,7 +3511,7 @@ def finding_message(
     else:
         action = slack_text(
             finding.get("suggested_resolution") or "Review conflicting claims",
-            140,
+            limit=None,
         )
     if public_pages:
         line += f"\n  {' · '.join(public_pages[:3])} — {action}"
@@ -3719,6 +3731,43 @@ def render_notification(
                 lines.append(f"• *{title}* ({' · '.join(item_tags)})")
             if hr_count > 3:
                 lines.append(f"+{hr_count - 3} more in audit history.")
+        unfixed_actionable = [
+            item for item in actionable
+            if item.get("lifecycle") != "resolved"
+            and item.get("finding_id") not in fixed_finding_ids
+        ]
+        if fix_status == "opened" and fix_pr_url:
+            pr_ref = slack_link(fix_pr_url, "Draft fix PR")
+            if unfixed_actionable or active_human_review:
+                action_needed = (
+                    f"Review {pr_ref} and decide how to resolve the remaining unfixed findings."
+                )
+            else:
+                action_needed = f"Review and merge {pr_ref} once checks pass."
+        elif fix_failed:
+            action_needed = (
+                "Inspect the auto-fix error in run details and apply or fix the docs change manually."
+            )
+        elif len(unfixed_actionable) == 1:
+            only_item = unfixed_actionable[0]
+            if is_human_review_finding(only_item):
+                action_needed = (
+                    "Review this policy conflict and confirm the intended wording before editing."
+                )
+            else:
+                action_needed = slack_text(
+                    only_item.get("suggested_resolution")
+                    or "Decide which page is canonical and update the conflicting docs.",
+                    limit=None,
+                )
+        elif len(unfixed_actionable) > 1:
+            action_needed = (
+                f"Review the {len(unfixed_actionable)} unfixed findings above, decide the intended "
+                "wording or canonical page for each, and open a docs PR or add a suppression."
+            )
+        else:
+            action_needed = "None — all reported findings are resolved."
+        lines.extend(["", f"*Action needed:* {action_needed}"])
     links = []
     if fix_status == "opened" and fix_pr_url:
         links.append(slack_link(fix_pr_url, "Draft fix PR"))
