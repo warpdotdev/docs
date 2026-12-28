@@ -9900,6 +9900,12 @@ components:
             Whether the run's type is eligible for cancellation via the API. State-independent:
             false for GitHub Action and local runs; true for all other run types (including
             self-hosted). Clients should still gate the control on the run's current state.
+        can_receive_follow_up_attachments:
+          type: boolean
+          description: |
+            Whether this run's harness can receive files attached to follow-up messages.
+            Determined by the server's transport configuration and the runner's operating
+            system. True for Warp-native and ACP transports; false for text-only PTY hosts.
         debug_agent_available:
           type: boolean
           description: |
