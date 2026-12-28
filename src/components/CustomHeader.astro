@@ -20,6 +20,7 @@ import DocsHubPrototypeHeader from './DocsHubPrototypeHeader.astro';
 import { isHubPrototypePath } from '../lib/docs-hub-prototype.mjs';
 import DocsHubTransitionHeader from './DocsHubTransitionHeader.astro';
 import { hubTransitionEnabled } from '../lib/docs-hub-transition.mjs';
+import SearchEnhancements from './SearchEnhancements.astro';
 
 const transition = hubTransitionEnabled(import.meta.env.DEV, process.env.DOCS_HUB_PROTOTYPES, process.env.VERCEL_ENV, Astro.url.pathname);
 ---
@@ -47,6 +48,7 @@ const transition = hubTransitionEnabled(import.meta.env.DEV, process.env.DOCS_HU
 </div>
 </>
 )}
+{transition && <SearchEnhancements />}
 
 <style>
 	@layer starlight.core {

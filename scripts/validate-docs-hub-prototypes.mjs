@@ -50,6 +50,7 @@ for (const variant of hubVariants) {
 	assert.equal(document.querySelector('.warp-topic-nav'), null, 'No selected product navigation');
 	assert.equal(document.querySelectorAll('[data-hub-prototype] article[data-product] h3').length, 3);
 	if (isDirectory) {
+		assert.equal(document.querySelectorAll('script[data-warp-search-enhancements]').length, 1, 'Sidebar-free hubs initialize shared search once');
 		assert.ok(document.querySelector('[data-hub-transition]'), 'A uses the shared global header');
 		assert.equal(document.querySelector('[data-hub-home]').getAttribute('href'), `${HUB_PROTOTYPE_PREFIX}${variant.id}/`);
 		assert.equal(document.querySelectorAll('[data-hub-resources-menu] a').length, 6);
@@ -119,6 +120,7 @@ for (const variant of hubVariants) {
 		assert.equal(document.querySelectorAll('[data-hub-prototype] details').length, 0, 'Selected A has no bottom review dropdowns');
 	} else {
 		assert.equal(document.querySelector('[data-hub-starter], [data-hub-next-step]'), null, 'B/C keep their original content');
+		assert.equal(document.querySelector('script[data-warp-search-enhancements]'), null, 'B/C retain their historical search presentation');
 		assert.equal(document.querySelector('[data-hub-transition]'), null, 'B/C keep their historical header');
 		assert.equal(document.querySelectorAll('[aria-label="Compare landing-page prototypes"] a[aria-current="page"]').length, 1);
 		assert.equal(document.querySelectorAll('[data-hub-prototype] details').length, 2, 'Reference layouts keep their review controls');
@@ -149,6 +151,7 @@ for (const variant of hubVariants) {
 for (const href of ['/', '/factories/', '/factories/quickstart/', '/quickstart/', '/agents/', '/agents/cli/', '/guides/', '/support-and-community/plans-and-billing/']) {
 	const { document } = parseHTML(await readFile(new URL(`.${href}index.html`, output), 'utf8'));
 	const hasSidebar = document.querySelector('html').hasAttribute('data-has-sidebar');
+	assert.equal(document.querySelectorAll('script[data-warp-search-enhancements]').length, disabled ? Number(hasSidebar) : 1, `One shared-search owner for the active shell: ${href}`);
 	assert.equal(document.querySelectorAll('[data-hub-transition]').length, disabled ? 0 : 1, href);
 	assert.equal(document.querySelectorAll('[data-hub-home]').length, disabled ? 0 : 1, href);
 	if (disabled) {
@@ -177,6 +180,7 @@ assert.equal(api.querySelectorAll('[data-hub-home]').length, disabled ? 0 : 1);
 assert.equal(api.querySelector('[data-hub-transition]'), null, 'Scalar keeps its specialized shell');
 assert.equal(api.querySelector('site-search'), null, 'Do not inject Starlight search into Scalar');
 assert.equal(api.querySelector('.warp-kapa-button'), null, 'Scalar keeps its specialized controls');
+assert.equal(api.querySelector('script[data-warp-search-enhancements]'), null, 'Scalar does not load Starlight search enhancements');
 assert.equal(api.querySelector('link[rel="canonical"]').getAttribute('href'), 'https://docs.warp.dev/api/');
 
 for (const href of destinations) {
