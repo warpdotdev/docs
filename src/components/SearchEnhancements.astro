@@ -280,11 +280,18 @@
 			clearSelection();
 		});
 
-		dialog.addEventListener('close', function () {
+		dialog.addEventListener('close', function (event) {
+			// Native close events are queued. Search may already have reopened
+			// after an Ask handoff; do not let that stale event tear down either
+			// our footer or Starlight's active modal/backdrop state.
+			if (dialog.open) {
+				event.stopImmediatePropagation();
+				return;
+			}
 			observer.disconnect();
 			removeFooter();
 			clearSelection();
-		});
+		}, { capture: true });
 
 		// Wire the input listener at the dialog level (delegated) so it
 		// catches the Pagefind input even though that input is mounted after

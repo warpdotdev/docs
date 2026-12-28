@@ -171,6 +171,25 @@ test('initialization before markup waits for parsing and repeated installation s
 	expect(await page.evaluate(() => window.__searchTest)).toMatchObject({ askOpens: 1, submissions: 0 });
 });
 
+test('a queued close event cannot tear down a newly reopened search dialog', async ({ page }) => {
+	await mount(page);
+	await page.locator('site-search dialog').evaluate((dialog: HTMLDialogElement) => {
+		dialog.close();
+		document.querySelector<HTMLButtonElement>('site-search [data-open-modal]')!.click();
+	});
+	await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+	await expect(page.locator('site-search dialog')).toBeVisible();
+	await expect(page.locator('body')).toHaveAttribute('data-search-modal-open', '');
+	await expect(page.locator('#warp-search-footer')).toHaveCount(1);
+	await page.getByRole('textbox', { name: 'Search docs' }).focus();
+	await page.keyboard.press('ArrowDown');
+	await expect(page.getByRole('link', { name: 'First guide' }).locator('..')).toHaveClass(/warp-search-selected/);
+	await page.getByRole('link', { name: 'First guide' }).click();
+	await expect(page).toHaveURL(`${fixtureUrl}#first`);
+	await expect(page.locator('site-search dialog')).not.toBeVisible();
+	await expect(page.locator('#warp-search-footer')).toHaveCount(0);
+});
+
 test('Tab and Shift+Tab preserve native Clear and Cancel activation', async ({ page }) => {
 	const blocked = await mount(page);
 	await page.keyboard.press('ArrowDown');
