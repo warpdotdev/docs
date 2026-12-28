@@ -62,6 +62,7 @@ CASES = [
     ("Verify before merging. {/* internal reviewer note, strips to nothing */}Factory definitions sync the same way.", False,
      "sentence-initial after a stripped JSX/MDX comment"),
     # --- sanctioned exceptions ---
+    ("Configure stages in Factory Blueprints.", False, "Factory Blueprints is a public feature name"),
     ("Send work through the Factory MCP.", False, "Factory MCP is the shipped feature name"),
     ("Send work through the Warp Factory MCP.", False,
      "Warp Factory MCP is the shipped feature name, singular exemption still applies"),
@@ -71,6 +72,10 @@ CASES = [
      "verbatim UI string, allowlisted as a phrase"),
     ("* **Droid** — Factory's CLI coding agent", False,
      "Factory.ai, an unrelated company"),
+    ("Warp's format implements the Open Factory Spec.", False,
+     "Open Factory Spec is the open specification name"),
+    ("The Open Factory Spec defines the Factory format.", True,
+     "Open Factory Spec does not exempt another bare Factory on the same line"),
     # --- non-prose ---
     ("Fetch `/api/v1/Factory/source` for the definition.", False, "inline code"),
     ('<img alt="Factory settings page" src="x.png" />', False, "HTML attribute"),

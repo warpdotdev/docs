@@ -62,7 +62,7 @@ PATH_REMAPPING = {
     '/code/codebase-context': '/agent-platform/capabilities/codebase-context',
     '/getting-started/installation-and-setup': '/getting-started/quickstart/installation-and-setup',
     '/getting-started/keyboard-shortcuts.md': '/getting-started/keyboard-shortcuts',
-    '/support-and-community/plans-and-billing/plans-and-pricing': '/support-and-community/plans-and-billing/plans-pricing-refunds',
+    '/support-and-community/plans-and-billing/plans-and-pricing': '/support-and-community/plans-and-billing/plans-and-funding',
     '/reference/api-and-sdk/agent': '/reference/api-and-sdk',
     '/reference/cli/cli': '/reference/cli',
     '/reference/cli/mcp-for-cloud-agents': '/reference/cli/mcp-servers',

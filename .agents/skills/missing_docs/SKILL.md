@@ -26,6 +26,13 @@ contract in `.agents/references/doc-quality-policy.md`: apply the
 `## Unverified claims` (step 9.5 of `draft_docs`) current. A newly-drafted
 feature page is `engineering-review-required` by default per the allowlist.
 
+## Usability validation
+
+For substantive public drafts, run `.agents/skills/validate_docs_usability/SKILL.md`
+after mechanical checks and before readiness for review. Include the record
+and apply reduced scope for bookkeeping-only changes as defined in
+`.agents/references/docs-usability-validation.md`.
+
 ## Requirements
 
 The audit compares docs against code, so both source repos must be available:
@@ -94,9 +101,12 @@ Only document surfaces that are **publicly released**. This is the most importan
 2. **Rollout status.** Even for public-repo surfaces, only document **GA** features. Never document dogfood, preview, or research-preview surfaces (for example, Agent Memory is research preview, so its `oz memory*` CLI and `/memory_stores` API must not be documented yet).
 
 Rules of thumb:
-- A `warp-server` API endpoint that is **not already in the OpenAPI spec** is treated as not-yet-public: do NOT hand-write docs for it. Either confirm it has been publicly released and let the `sync-openapi-spec` skill bring it into the spec, or map it `-> internal` / defer it. When unsure, defer — never expose an unreleased endpoint or feature in public docs.
+- A `warp-server` API endpoint that is **not already in the OpenAPI spec** is treated as not-yet-public: do NOT hand-write docs for it. Either confirm public release and report the publication gap to the server workflow owner (see `.agents/references/openapi-publication.md`), or map it `-> internal` / defer it. When unsure, defer — never expose an unreleased endpoint or feature in public docs.
 - A CLI command or API route gated by a **non-GA feature flag** should be mapped `-> gated:<Flag>` (for example, `gated:AIMemories`) rather than `-> internal`: the audit auto-defers it while the flag is non-GA and auto-surfaces it for docs once the flag goes GA. (Feature flags and settings already auto-defer by rollout status; `gated:` extends that to CLI/API.)
-- **A published docs page is not evidence that an API is released.** Early Access features routinely have public pages describing what the product does while their REST routes stay out of the released spec, so "we already document this feature" does not clear Gate 0 for an endpoint. For API surfaces the released OpenAPI spec is the only test. The Factory pages describe dispatching a run, yet no `/factory` path appears in `developers/agent-api-openapi.yaml` — those routes are Gate 0 deferrals despite the prose.
+- **A published docs page is not evidence that an API is released.** Early Access features routinely have public pages describing what the product does while their REST routes stay out of the released spec, so "we already document this feature" does not clear Gate 0 for an endpoint. For API surfaces the released OpenAPI spec is the only test. When factory routes such as `/factory`, `/factory-inbox`, nested `/factory/{uid}/...` paths, or `/factory-files/schemas` are already listed in `developers/agent-api-openapi.yaml`, treat those listed routes as the released public surface. Routes that still appear only in warp-server and not in that file remain Gate 0 deferrals despite factories prose elsewhere in the docs.
+- **Server-side behavior follows `config/prod.yaml`, not the code.** warp-server ships code to production with the feature flag off, and staging runs with different values. Before treating any server-backed field, behavior, or error as released, run `python3 .agents/skills/doc_quality_policy/server_rollout.py check <user-facing names>`. A related flag that is off in production is a Gate 0 deferral. Record the blocking condition as "a server flag is off in production" and the `warp-server` revision; this repo is public, so keep the flag name and the script output out of the ledger, map, and PR body.
+- **Use rollout search terms of at least four characters.** For the ACP transport, search `harness-transport`, not `acp`; use `flag NAME` only when you know the exact server flag. Exit 1 is a normal Gate 0 result, not an invocation failure. Inspect code-only matches before deciding whether the flag gates the candidate or an unrelated branch.
+- **A schema field is not a released field.** The Factory file JSON schemas (`warp-server/logic/factoryfile/schema/`, served at `app.warp.dev/api/v1/factory-files/schemas`) are generated from source and published regardless of flag state, so they advertise fields the runtime ignores in production. Treat a schema field as a candidate and clear it with the server-flag check above.
 - The audit still *detects* these as gaps (useful signal), but detection is not permission to document. Every resolution must respect this boundary.
 
 This section is the source of truth for **Gate 0** in
@@ -158,29 +168,26 @@ The script performs these coverage audits:
    `crates/warp_cli/src/` (recursive subcommands like `oz run message send`, skipping
    `hide = true`) and checks the CLI reference docs. Per-module `--long` flags are
    additionally tracked in the snapshot for change detection.
-4. **API endpoint coverage** — extracts public routes from warp-server
+4. **API endpoint and query parameter coverage** — extracts public routes from warp-server
    `router/handlers/public_api/*.go` (nested gin groups resolved, caller-passed group
-   prefixes matched positionally) and checks them against
+   prefixes matched positionally), checks them against
    `developers/agent-api-openapi.yaml` (param-name-insensitive: `{runId}` matches
-   `{run_id}`) and the API reference docs. For spec drift, run the docs
-   `sync-openapi-spec` skill (or warp-server's `update-open-api-spec`) instead of
-   hand-editing the YAML. **warp-server is private** (see Public vs. private
-   surfaces): a flagged endpoint is documentable only once it is part of the
-   released public Oz Agent API. Never hand-draft API docs or reveal an unreleased
-   endpoint — resolve released endpoints via `sync-openapi-spec`, and `-> internal`/
-   defer the rest.
-5. **Slash command coverage** — parses the static registry in the warp client repo's
-   `app/src/search/slash_command_menu/static_commands/` and checks each `/command`
-   is mentioned in docs.
-
-   **Known limitation: this check is repo-wide, not surface-scoped.** A command counts as
-   covered when *any* page mentions it (`audit_slash_commands` in `scripts/audit_docs.py`
-   searches every docs page), so a command documented on the GUI slash-commands page reads
-   as covered even when the CLI reference omits it. That is how `/usage` reached a release
-   undocumented for CLI users — only the changelog cross-check caught it. The CLI and
-   settings audits scope their search to the pages that own those surfaces; this one does
-   not. Until that is fixed, do not read a slash command's `doc_covered` bucket as
-   "documented in the right place."
+   `{run_id}`) and the API reference docs, and verifies documented query filter parameter
+   names in `src/content/docs/factories/api-and-sdk/` match released OpenAPI query
+   parameters (catching unknown or renamed parameters such as `config_name` vs `name`).
+   Report publication drift through
+   `.agents/references/openapi-publication.md`; fix canonical contract errors
+   with warp-server's `update-open-api-spec`. **warp-server is private** (see
+   Public vs. private surfaces): a flagged endpoint is documentable only once it
+   is part of the released public Oz Agent API. Never hand-draft API docs or reveal an unreleased
+   endpoint — route released endpoint gaps to the server workflow owner, and
+   map the rest `-> internal` or defer them.
+5. **Slash command coverage (surface-scoped)** — parses the static registry in the warp
+   client repo's `app/src/search/slash_command_menu/static_commands/` along with each
+   command's `SlashCommandSurfaces` (`GuiOnly`, `TuiOnly`, `GuiAndTui`) and checks that
+   each `/command` is documented in its owning GUI (`agents/capabilities/slash-commands.mdx`,
+   `agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx`) and/or CLI
+   (`agents/cli/reference.mdx`, `agents/cli/input-and-shell-commands.mdx`) reference pages.
 6. **Settings coverage** — parses every `toml_path: "section.key"` setting
    registration in the warp client repo (the same registry the JSON-schema generator uses)
    and checks the all-settings reference page documents it. Private and
@@ -203,9 +210,11 @@ The script performs these coverage audits:
 
 Snapshot-only surfaces (no standing coverage audit, but added/removed/changed items
 are reported by `--diff`): Oz web app routes (`AgentsApp.tsx`), server-side agent
-tools (multi_agent tool registries), bundled + channel-gated skills
-(`resources/bundled/skills`, `resources/channel-gated-skills`), and per-module CLI
-flags.
+tools (`multi_agent` tool registries), built-in managed MCP server tools
+(`logic/ai/ambient_agents/managed_mcp/warp_*_mcp` catalogs — `warp-server` surfaces
+subject to Gate 0 / `server_rollout.py` before documenting publicly), bundled +
+channel-gated skills (`resources/bundled/skills`, `resources/channel-gated-skills`),
+and per-module CLI flags.
 
 Present the report to the user, grouped by category and sorted by severity.
 
@@ -273,8 +282,8 @@ findings force pruning when code moves underneath the map.
 
 The snapshot at `references/surface_snapshot.json` records all extracted surfaces
 (flags + rollout status, CLI commands and per-module flags, API routes, slash
-commands, settings + status, Oz web app routes, server-side agent tools, bundled
-skills) plus the last-seen docs-changelog version. It makes change detection
+commands, settings + status, Oz web app routes, server-side agent tools, built-in
+managed MCP server tools, bundled skills) plus the last-seen docs-changelog version. It makes change detection
 possible: a feature flag that is deleted after stabilizing (per the warp repo's
 remove-feature-flag policy) would otherwise vanish from the audit's universe
 silently. When a new surface type is introduced, diffing against an older snapshot
@@ -288,8 +297,8 @@ Diff mode reports, since the snapshot was last updated:
 - **Added / removed / promoted surfaces** — e.g. a new GA flag (high), a flag promoted
   dogfood→ga (high), a removed flag ("feature stabilized or killed — verify docs and
   map entry"), new/removed CLI commands and `--flags`, API routes, slash commands,
-  settings (with status promotions), Oz web app routes, server-side agent tools, and
-  bundled skills.
+  settings (with status promotions), Oz web app routes, server-side agent tools,
+  built-in managed MCP server tools, and bundled skills.
 - **Changelog items to verify** — "New features", "Improvements", and "Oz updates"
   bullets from `src/content/docs/changelog/<year>.mdx` entries newer than the
   snapshot's last-seen version. This is the best signal for launches no static code
@@ -319,14 +328,16 @@ them through these three layers instead, in order of preference:
    the gate's output, or `--json` for the full array. `oz_updates` is the API's field
    name and stays as-is regardless of product naming.
 2. **The public Agent API surface** — already covered by audit category 4 and
-   `sync-openapi-spec`. No new machinery; just confirm the release run actually triages
+   the server publication workflow. Confirm the release run actually triages
    these findings rather than deferring them by habit. A released endpoint reaches docs
    through the spec, never through hand-drafting.
 3. **`warp-server` product specs** — the last resort, and the most conservative layer.
    Apply a hard rollout check *before* the worthiness gates: only consider a spec whose
-   feature is verifiably enabled for users. A merged spec is not a shipped feature. If
-   you cannot confirm the rollout from code or the changelog, defer it and record the
-   blocking condition — do not draft against the spec text.
+   feature is verifiably enabled for users. A merged spec is not a shipped feature, and
+   neither is a merged implementation PR. Run `server_rollout.py check` with the
+   feature's user-facing names; any related flag off in production is a deferral. If
+   you cannot confirm the rollout from production config or the changelog, defer it and
+   record the blocking condition — do not draft against the spec text.
 
 Layer 3 is where the old pipeline went wrong: it treated spec merge as the trigger, so it
 drafted for features that had not shipped and sometimes never would. Reach for it only
@@ -374,7 +385,7 @@ For each gap to address (prioritize high → medium → low):
 4. Research the relevant source code:
    - **Feature gaps** → read the implementation in the warp client repo's `app/src/`, check UI code, settings, user-facing strings
    - **CLI gaps** → read command definition in `crates/warp_cli/src/`, extract flags, arguments, help text
-   - **API gaps** → read handler in warp-server `router/handlers/public_api/`, route definition, request/response types; prefer fixing the OpenAPI spec via the `sync-openapi-spec` skill. Only act on endpoints already publicly released (see Public vs. private surfaces); never draft docs for unreleased warp-server endpoints.
+   - **API gaps** → read handler in warp-server `router/handlers/public_api/`, route definition, request/response types; report publication drift to the server workflow owner and fix canonical contract errors upstream. Only act on endpoints already publicly released (see Public vs. private surfaces); never draft docs for unreleased warp-server endpoints.
    - **Slash command gaps** → read the registry entry and gating flags in `app/src/search/slash_command_menu/`
 
    **Then look for a product spec.** Code tells you what a surface does; it never tells you who
@@ -419,11 +430,13 @@ For each gap to address (prioritize high → medium → low):
    hygiene catches the corruption on the next audit, but only after it has shipped in a
    PR. Change the entries you mean to change, then re-run `--category map` to confirm
    nothing else moved.
-9. Classify every current `--diff` delta. Run `--update-snapshot` and commit the
-   refreshed `surface_snapshot.json` in that same bookkeeping PR only when every
-   delta has a completed disposition. If any delta remains owner- or
-   policy-blocked, keep the snapshot unchanged and report the blocker. Never
-   split the snapshot across multiple PRs.
+9. Classify every current `--diff` delta (and any resolved items from
+   `references/deferred_surfaces.json`) in `references/surface_snapshot_dispositions.json`.
+   For items that are Gate-0-deferred, owner-blocked, or waiting on an open PR, record
+   `"disposition": "deferred"` with evidence. Run `--update-snapshot` and commit the
+   refreshed `surface_snapshot.json`, `surface_snapshot_dispositions.json`, and
+   `deferred_surfaces.json` together in that same bookkeeping PR so the snapshot
+   advances without dropping deferred items. Never split the snapshot across multiple PRs.
 
 ### Resolution patterns
 
@@ -445,7 +458,7 @@ Not every finding needs a new doc page — pick the lightest correct fix and ver
 - **Feature flag whose only user-facing surface is an already-documented setting** — map the flag to that setting's doc page rather than writing a new page (for example, a tab-bar visibility flag maps to the all-settings reference).
 - **Preview or pre-launch feature with no docs yet** — add it to the surface-map ignore list with a comment; the snapshot diff re-flags it when it promotes to GA.
 - **Stale map entry or doc reference** (map hygiene) — confirm the surface is gone from code, then prune the dead entry.
-- **warp-server API endpoint not in the released OpenAPI spec** — do not hand-document it (warp-server is private). If it is part of the released public Oz Agent API, hand it to the `sync-openapi-spec` skill; if it is unreleased or internal, map it `-> internal` with a comment. Never expose an unreleased endpoint or feature in public docs.
+- **warp-server API endpoint not in the released OpenAPI spec** — do not hand-document it (warp-server is private). If it is part of the released public Oz Agent API, report the gap to the server workflow owner; if it is unreleased or internal, map it `-> internal` with a comment. Never expose an unreleased endpoint or feature in public docs.
 - **CLI command or API route gated by a non-GA feature flag** — map it `-> gated:<Flag>` so it auto-defers while the flag is non-GA and auto-surfaces for docs when it GAs (e.g. Agent Memory's `oz memory*` and `/memory_stores/*` use `gated:AIMemories`). Prefer this over `-> internal`, which never re-surfaces.
 
 ### Reviewer routing
@@ -461,7 +474,7 @@ For each addressed finding, note the defining source file you already consulted 
 - **Slash command** → `app/src/search/slash_command_menu/static_commands/`.
 - **Feature flag** → the flag's primary usage site in `app/src/` (grep the flag name); fall back to `crates/warp_features/src/lib.rs`.
 - **CLI command** → `crates/warp_cli/src/`.
-- **API route** → warp-server `router/handlers/public_api/` (API gaps usually go to `sync-openapi-spec`).
+- **API route** → warp-server `router/handlers/public_api/` (publication gaps go to the server workflow owner).
 
 Resolve owners (the script prints a ready-to-run command only when a single owner resolves):
 
@@ -503,6 +516,21 @@ their area. Do NOT bundle unrelated features into a single mega PR.
   target page to exist on the base branch, so the bookkeeping PR merges independently of
   those feature PRs, in any order. If a run documents exactly one feature, fold its map +
   snapshot changes into that single PR and skip the companion.
+- **Deduplicate against open PRs by exact surface/finding before opening any feature PR.**
+  List open PRs (`GH_PAGER=cat gh pr list --repo warpdotdev/docs --state open --limit 100 --json number,title,headRefName,body,files`)
+  and inspect the PR's actual change (title, body, and diff when needed):
+  - **Content overlap (same surface/finding):** Skip opening a duplicate PR and record the
+    open PR number in the run summary or as `"disposition": "deferred"` in `deferred_surfaces.json`.
+  - **Shared-file merge conflict (different finding on the same page):** Do not silently drop
+    an unrelated finding just because an open PR touches the same file. Either note the
+    dependency/conflict risk and sequence it in `deferred_surfaces.json` until the open PR
+    merges, or open an independent PR on a non-overlapping section if it merges cleanly.
+- **Advance the snapshot without losing deferred items.** When a surface change is
+  blocked or deferred (for example, Gate 0 staging-only deferral or waiting on an open PR),
+  record `"disposition": "deferred"` with evidence in `references/surface_snapshot_dispositions.json`.
+  `audit_docs.py --update-snapshot` persists deferred items in `references/deferred_surfaces.json`
+  and clears them automatically once re-dispositioned, so `surface_snapshot.json` can advance
+  without freezing or dropping pending items.
 - **Keep at most one bookkeeping PR open. Extend the open one rather than opening a
   second.** The independence above holds against *feature* PRs; it does not hold against
   another bookkeeping PR. Two of those edit the same shared files, and
@@ -522,9 +550,13 @@ their area. Do NOT bundle unrelated features into a single mega PR.
   bookkeeping PR.
 
   If one exists and `reviewDecision` is not `APPROVED`, check out its branch and add this
-  run's map entries and ledger rows on top, then re-run `check_new_release.py --commit` and
-  `--update-snapshot` there so the marker and snapshot stay a single regen covering every
-  release the PR now carries. Update its title and body to name them all. The one
+  run's map entries and dispositions on top, then re-run `--update-snapshot` and stage the
+  refreshed `surface_snapshot.json`, `surface_snapshot_dispositions.json`, and
+  `deferred_surfaces.json` there so the snapshot and sidecars stay a single regen. Run
+  `check_new_release.py --commit` and append `changelog_decisions.md` **only on exit-0
+  client-release runs** — never touch `last_release_processed.json` or client release
+  markers when extending a bookkeeping PR during an exit-10 non-client-release run. Update
+  its title and body to name every release or surface-drift sweep it carries. The one
   exception: if `reviewDecision` is already `APPROVED` (it's about to merge), wait for the
   merge and branch from the result instead of extending it.
 
@@ -534,8 +566,8 @@ their area. Do NOT bundle unrelated features into a single mega PR.
   `bookkeeping for` phrase the search matches on. #614 and #624 used two different naming
   schemes and neither run looked for the other's PR, which is how both ended up adding the
   same two `/factory` map entries.
-- **API spec gaps stay separate** — released endpoints go through the `sync-openapi-spec`
-  skill as their own change, never bundled into a feature PR.
+- **API spec gaps stay separate** — released endpoint gaps go to the server workflow
+  owner, never into an agent-authored sync or feature PR.
 - **Validate once, then split.** Run the ordered validation commands in `AGENTS.md` on
   the combined working tree (all features together) — `npm ci` first if the sandbox has
   no `node_modules` — then peel each feature onto its own branch off `main` (e.g.
@@ -555,8 +587,21 @@ with the product. Each run:
    ```bash
    python3 .agents/skills/missing_docs/scripts/check_new_release.py
    ```
-   Exit `0` means a new stable release is available — continue. Exit `10` means no new
-   release; record the no-op outcome in run output and **stop**. Exit `1` is a fetch or
+   Exit `0` means a new stable release is available — continue with full release triage.
+   Exit `10` means no new desktop client release shipped since the last run; when running
+   in **non-client-release drift mode** (for scheduled runs that watch code flags, CLI
+   commands/flags, API routes, settings, slash commands, server tools, managed MCP tools,
+   and bundled skills between weekly client releases — Factory JSON schema drift is covered
+   separately by the `Factory Schema Docs Drift` automation), proceed to step 2
+   (`audit_docs.py --diff`) using the **non-client-release branch** below:
+   - In step 3 (Triage), recheck `references/deferred_surfaces.json` alongside
+     `surface_changes` and standing coverage findings; do **not** re-triage
+     `changelog_review` or client release notes.
+   - In step 5 (Update references), do **not** run `check_new_release.py --commit` or edit
+     `references/last_release_processed.json` / `references/changelog_decisions.md`; update
+     only `feature_surface_map.md`, `surface_snapshot_dispositions.json`,
+     `deferred_surfaces.json`, and `surface_snapshot.json` via `--update-snapshot`.
+   Otherwise record the no-op outcome and **stop**. Exit `1` is a fetch or
    parse failure; report it and stop rather than proceeding as if nothing shipped. Exit
    `2` with `can't open file` is not a gate outcome at all — it is `python3` reporting the
    wrong working directory. `cd` to the docs repo root and re-run.
@@ -578,7 +623,7 @@ with the product. Each run:
    already decided. Read the ledger and surface map as they stand on any open bookkeeping
    PR too, not only the copies on `main` — a verdict recorded in an unmerged PR is still a
    verdict, and re-triaging it burns the run and produces duplicate map entries. Then work
-   through `surface_changes` and `changelog_review` (what changed since last run), then
+   through `deferred_surfaces` (recheck pending deferred items), `surface_changes`, and `changelog_review` (skip `changelog_review` on exit-10 non-client-release runs), then
    standing coverage findings (high → medium → low) across all categories:
    consistency findings and blockers, features, CLI, API, slash commands,
    settings, stale doc references, unlisted pages, map hygiene, and staleness.
@@ -592,9 +637,10 @@ with the product. Each run:
    everything it looked at has not applied the gate.
 
    For each item that passes, decide: update an existing page (preferred), draft a new
-   page, or update the OpenAPI spec via `sync-openapi-spec`. For each item that does not,
-   decide: no docs needed, deferred with a blocking condition, a surface-map entry
-   (documented elsewhere), or an ignore/`internal`/allowlist entry with a comment.
+   page, or report API publication drift to the server workflow owner. For each
+   item that does not, decide: no docs needed, deferred with a blocking condition,
+   a surface-map entry (documented elsewhere), or an ignore/`internal`/allowlist
+   entry with a comment.
 4. **Draft**: follow Phase 3 for every item that needs docs. Every drafted page or
    substantive page update needs a content design plan first, carried into its PR body.
 5. **Update references**: append every verdict from step 3 to
@@ -629,10 +675,14 @@ with the product. Each run:
 8. **Open one PR per feature** following the PR strategy above (not a single mega PR):
    one focused PR per documented feature (grouping only features that share a doc file or
    owner), each carrying its content design plan as a section in the PR body, plus the
-   run's bookkeeping changes to `feature_surface_map.md`, `changelog_decisions.md`,
-   `last_release_processed.json`, and `surface_snapshot.json`. Extend the open bookkeeping
-   PR if there is one; open a new one titled `chore(missing_docs): bookkeeping for
-   <version>` only if there is not. Use the `create_pr` skill: every drafting PR body
+   run's mode-aware bookkeeping changes: `feature_surface_map.md`,
+   `surface_snapshot_dispositions.json`, `deferred_surfaces.json`, and
+   `surface_snapshot.json` on every run, plus `changelog_decisions.md` and
+   `last_release_processed.json` **only on exit-0 client-release runs** (never touch client
+   release markers on exit-10 non-client-release runs). Extend the open bookkeeping PR if
+   there is one; open a new one titled `chore(missing_docs): bookkeeping for <version>` (or
+   `chore(missing_docs): bookkeeping for surface drift YYYY-MM-DD` on exit-10 runs) only if
+   there is not. Use the `create_pr` skill: every drafting PR body
    opens with the required `## What this feature does` summary, and every PR goes
    through the reviewer routing in step 7 before the run is done (which may
    legitimately end with no requested reviewer). Summarize remaining (deferred)
@@ -675,7 +725,7 @@ Recommended scheduled-agent prompt (copy when setting up the agent):
 > The default is no docs: record a verdict and concrete evidence for every item, and
 > expect most to fail. For items that pass, write a content design plan per
 > .agents/references/content-design-plan.md before drafting, prefer updating an existing
-> page over creating a new one, and use the sync-openapi-spec skill for API spec gaps.
+> page over creating a new one, and report API spec gaps to the server workflow owner.
 > Update the surface map for every triaged flag, append every verdict to
 > changelog_decisions.md, and regenerate the surface snapshot with --update-snapshot.
 > Resolve reviewers by running

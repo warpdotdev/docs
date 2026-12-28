@@ -350,7 +350,7 @@ The following choices are pending requester approval:
 5. Require at least 90% precision among high-confidence findings, at least 80% precision among all surfaced findings, and zero incorrect high-confidence security, privacy, or billing-policy conclusions.
 6. Run three manual incremental audits and verify stable finding IDs, no duplicate notifications, and correct new, existing, changed, and resolved transitions.
 7. Enable the factory automation only after the bootstrap state PR exists, the state can be fetched in a fresh environment, and the precision gate passes.
-8. Keep detection-only shadow mode for four weeks. Review suppressions and cost counters before proposing any auto-fix phase.
+8. Superseded by `specs/docs-consistency-audit-auto-fix/SPEC.md`: bounded automated draft fix PRs replace V1's four-week detection-only shadow mode once the auto-fix PRs merge and sync to the live factory.
 ## Validation criteria
 The implementation is complete only when all checks below pass.
 

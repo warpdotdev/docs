@@ -1054,6 +1054,7 @@ site-search #starlight__search {
   --sl-search-result-pad-inline-start: 0.875rem;
   --sl-search-result-pad-inline-end: 0.875rem;
   --sl-search-result-nested-pad-block: 0.375rem;
+  --sl-search-cancel-space: 0px;
   /* Intra-card spacing pinned to 0 so the per-row left border on
      `.pagefind-ui__result-nested` forms one continuous vertical rail
      across all sub-results inside a card. Inter-card spacing comes from
@@ -1238,13 +1239,16 @@ site-search #starlight__search .pagefind-ui__search-clear::before {
    text node alongside the `::before` icon, which renders as visible copy
    stacked under the X. Collapse the label to zero size so only the icon
    shows; the text node stays in the DOM so screen readers still announce
-   the button as "Clear". `inset-inline-end` pushes the button away from
-   the input's right edge so the X has the same breathing room as the
-   magnifier on the left (~20px from the form edge). */
+   the button as "Clear". Center the `::before` icon inside Starlight's
+   48px button box flush with the input's end edge so its center mirrors
+   the magnifier on the left. */
 site-search #starlight__search .pagefind-ui__search-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 0;
   line-height: 0;
-  inset-inline-end: 18px;
+  inset-inline-end: var(--sl-search-cancel-space);
 }
 
 /* Hover + keyboard focus: brighten just the icon. The form's `:focus-within`

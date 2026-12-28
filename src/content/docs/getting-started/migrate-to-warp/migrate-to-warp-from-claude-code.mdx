@@ -50,13 +50,13 @@ If you're ready to replace Claude Code with Warp's built-in Agent, the core work
 2. From terminal mode, press `⌘+Enter` (macOS) or `Ctrl+Shift+Enter` (Linux/Windows) to switch to [Agent Mode](/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/).
 3. Describe what you want in natural language.
 
-Warp's Agent reads your codebase, runs commands, and edits files the same way Claude Code does.
+The Warp Agent reads your codebase, runs commands, and edits files the same way Claude Code does.
 
 ### What transfers: context and rules
 
-A recurring question from Claude Code users: **what files and context does Warp's Agent read automatically?** Warp picks up project rules from an `AGENTS.md` (or `WARP.md`) at your repo root — the direct equivalent of Claude Code's `CLAUDE.md`. Run `/init` in Agent Mode to generate one, or rename your existing rules file and you're done — no rewriting needed.
+A recurring question from Claude Code users: **what files and context does the Warp Agent read automatically?** Warp picks up project rules from an `AGENTS.md` (or `WARP.md`) at your repo root — the direct equivalent of Claude Code's `CLAUDE.md`. Run `/init` in Agent Mode to generate one, or rename your existing rules file and you're done — no rewriting needed.
 
-Warp's Agent also pulls context from several other explicit sources:
+The Warp Agent also pulls context from several other explicit sources:
 
 * **[Codebase Context](/agents/capabilities/codebase-context/)** - when you open a directory, Warp indexes your Git-tracked files so the Agent can search and reference your code without you pasting snippets.
 * **[Rules](/agents/capabilities/rules/)** - global and project-scoped rules. `AGENTS.md` and `WARP.md` are automatically picked up at the project root; additional rules live in Warp Drive.

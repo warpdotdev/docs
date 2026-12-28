@@ -28,9 +28,12 @@ oz agent run-cloud -e <ENV_ID> --skill "warpdotdev/warp-server:.warp/skills/depl
 
 Supported formats:
 
-* `owner/repo:skill-name` — skill by name in a specific repository (recommended)
-* `owner/repo:path/to/SKILL.md` — skill by full path in a repository
-* `repo:skill-name` — skill by name (only works when the repo is configured in your environment)
+* `owner/repo:skill-name` - Skill by name in a specific repository (recommended for cloud runs)
+* `owner/repo:path/to/SKILL.md` - Skill by full path in a specific repository
+* `repo:skill-name` - Skill by name in a repository configured in your environment or local directory
+* `repo:path/to/SKILL.md` - Skill by full path in a repository configured in your environment or local directory
+* `skill-name` - Skill by name in your current directory
+* `path/to/SKILL.md` - Skill by full path in your current directory
 
 ## Using skills with cloud agents
 
@@ -58,9 +61,14 @@ When you run an agent from a skill, the run `name` is automatically set to the s
 
 ## Using skills with local agents
 
-For local agent runs, skills from your current repository are automatically discovered. You can also explicitly specify a skill:
+For local agent runs, skills from your current repository are automatically discovered. You can also pass a skill by name, path, or repository qualifier:
 
 ```sh
+# By name or path in the current directory
+oz agent run --skill "code-review" --prompt "additional context"
+oz agent run --skill ".agents/skills/code-review/SKILL.md" --prompt "additional context"
+
+# Qualified by repository
 oz agent run --skill "owner/repo:skill-name" --prompt "additional context"
 ```
 

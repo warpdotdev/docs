@@ -1,0 +1,191 @@
+---
+title: Testing and tuning your factory
+description: >-
+  Evaluate your factory's output and cost with small test changes, then tune
+  one setting at a time before expanding its workload.
+prev: false
+next: false
+---
+import { VARS } from '@data/vars';
+
+Test your factory on small changes from your backlog before expanding its workload. Record output quality and cost as a baseline. Change one setting and compare a fresh trial using the same requirements and starting commit.
+
+The example adds a "Copy link" button to an existing app. If you do not have an app to test, adapt the [`product-change-implementation` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/product-change-implementation) in a disposable repository.
+
+When you [create a factory from scratch](/factories/quickstart/), it starts with Warp’s [`warp/core@^1` shared blueprint](/factories/shared-components/), which provides planning, implementation, adversarial self-review, and a plan-review gate. For the independent review required by this test, use `staffing` to assign the `review` stage to a separate worker.
+
+## Prerequisites
+
+* A [factory](/factories/quickstart/) connected to your repository, with workers assigned to planning, implementation, and independent review.
+* A [runner](/factories/runners/) with your project's toolchain and access to the repository's documented checks.
+* [Permission to edit the factory](/factories/security/#factory-roles-and-permissions).
+* A [blueprint](/factories/blueprints/) with planning, implementation, independent review, and a [plan-review gate](/factories/blueprints/gates/) that waits for approval.
+
+## Test with a small change
+
+Leave the test pull requests unmerged.
+
+1. Choose two or three changes, each small enough for one pull request. Use agreed requirements or reproducible bugs. Resolve major product questions before testing.
+2. Record the starting commit, current behavior, requested behavior, and acceptance criteria for the first change.
+
+   For example, if your app has a share dialog with a URL field, request a "Copy link" button. Require it to copy the displayed URL, show confirmation for two seconds, and work with the keyboard. Ask the planning worker to specify behavior for copy failures and accessibility before implementation.
+3. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, click **New Chat**. Click the dropdown below the prompt input and select your factory. Send the [test prompt](#start-a-test-with-a-prompt), adapted to your change.
+
+   Check for a draft pull request containing the spec and a request for your approval. Implementation must wait.
+4. Review the committed spec. Ask for revisions or edit its branch if needed.
+5. In the same conversation, explicitly approve the spec's current committed revision, including any direct edits you made. Check that the implementation worker reuses the spec's branch and pull request and reports the requested checks and independent review.
+6. Request a revision on that pull request. Confirm the changes stay on the same pull request and another independent review covers its latest commit.
+
+## Evaluate the run
+
+### Inspect the worker runs
+
+1. In the web app sidebar, click **Runs**. Related worker runs group under their parent.
+2. Check that the planning worker wrote the spec before implementation and the implementation worker waited for your approval. Workers can answer questions while waiting, but must not start implementation.
+3. Open each worker's run to inspect its timeline, cost, and conversation. Check which files the planning worker read, whether the implementation worker ran the reported checks, and whether the review worker examined the diff.
+
+### Check the outputs
+
+#### Spec
+
+* Describes behavior, scope, assumptions, and decisions needing your approval.
+* Gives an executable check for each acceptance criterion.
+* Scales to the change rather than prescribing unnecessary implementation detail.
+
+For the button example, "copies the URL" needs a test of the exact copied value. "Works with the keyboard" needs evidence of keyboard activation, not only a screenshot.
+
+#### Pull request
+
+* Uses the approved spec's branch and pull request.
+* Meets the acceptance criteria without unrelated changes.
+* Lists actual verification commands and results, including visual evidence for UI behavior.
+
+#### Review
+
+* Findings identify the problem, location, severity, and correction.
+* Defects are distinguished from product decisions requiring your judgment.
+* The reviewed commit SHA matches the final pull request commit after corrections. Changes to agreed behavior return to the spec for revision and fresh approval.
+
+For example, a missing assertion for a required fallback is a test gap. Choosing behavior the spec never defined needs a product decision, not an automatic correction.
+
+#### Handoff
+
+* The foreman returns the pull request, verification evidence, review summary, and remaining questions.
+* The handoff includes a [merge-risk assessment](/factories/use-cases/end-to-end-sdlc-automation/#assess-risk-before-handoff) explaining remaining verification gaps, potential impact, and what recovery would require.
+* The pull request remains unmerged.
+
+### Check cost and quality
+
+1. Record each worker run's cost alongside its timeline. Compare the same stage across trials.
+2. In the factory dashboard, open **Metrics** and select the view for your comparison:
+   * To inspect individual test pull requests, open **Efficiency** and find them in Most expensive PRs.
+   * To compare total charges and cost components across trials, open **Spend**.
+
+   Use Cost per merged PR for production work with merged pull requests, not these unmerged tests. These metrics are not invoice totals. See [factory metrics](/factories/measure-and-improve/#read-metrics-on-the-dashboard-page).
+3. Record gaps against your team's standards for scope, tests, and description quality.
+
+A [Scorer](/factories/measure-and-improve/scorers/) classifies completed runs against criteria you write, such as whether the worker ran tests before opening the PR. To try a Scorer, open a completed run's page. Compare its reasoning with your review before using it on a sample of runs.
+
+## Tune one setting
+
+Choose an adjustment based on a gap you found in the output. Keep required approvals and review in place. Test prompt and model changes separately.
+
+| Observation | Adjustment to test | Stage or worker |
+| --- | --- | --- |
+| Implementation made an unresolved product decision | Require the spec to surface that decision for approval | Planning stage |
+| The spec is too detailed | Shorten its template for small changes | Planning stage |
+| Implementation costs too much | Compare another supported model on the same task | Implementation worker |
+| Review reports irrelevant style findings | Narrow the blocking criteria without removing correctness checks | Review stage |
+| Review misses defects | Add the missed failure mode to the instructions | Review stage |
+| A worker skips a required check | Name the repository's exact check command | The worker that skipped it |
+| A UI result is described but not demonstrated | Require a capture of the changed interaction, not only the final screen | Verification stage |
+| A PR omits how to recover if the change fails | Require rollback cost and unresolved recovery decisions in the risk assessment | Implementation handoff |
+
+For a model comparison, change one worker's model. Do not change `workerDefaults.model` or legacy `agentDefaults.model`, which also affect workers inheriting that default. Use a [benchmark](/factories/benchmarks/) before changing production. You can create a benchmark task from a completed run's page.
+
+1. Edit the configuration for the change you want to test:
+   * **Stage instructions** - For `warp/core@^1`, edit stage `params` in `factory.yaml`. For stages defined directly in that file, edit the stage's `prompt`.
+   * **Human checkpoints** - For `warp/core@^1`, edit `gateOverrides` in `factory.yaml`. For stages defined directly in that file, edit their gates. Keep the approval requirements for this test in place.
+   * **Stages and transitions** - If your stages are defined directly in `factory.yaml`, edit their definitions there. For a Warp-managed shared blueprint, first [eject the blueprint or stage](/factories/shared-components/#ejecting-to-local-files) to edit it directly. The ejected component no longer receives automatic updates from Warp. For a shared blueprint in a GitHub-backed factory, [replace the shared blueprint or embed it inside a custom workflow](/factories/shared-components/#extending-a-shared-blueprint).
+   * **Shared procedures** - Edit the skill under `skills/` that the stage or worker uses.
+   * **Worker settings and shared instructions** - For a Warp-managed definition, open **Workers** in the factory dashboard and select the worker. Edit its "Model" setting or **Prompt**. For a GitHub-backed definition, edit the existing worker file under [`workers/` or `agents/`](/factories/factory-as-code/#directory-structure). Keep its directory and filename.
+
+   To customize a shared worker's model, harness, or instructions, use a local worker definition that extends the shared worker. Map that definition to the blueprint through `workers` or `staffing` in `factory.yaml`. See [extending a shared worker](/factories/shared-components/#extending-a-shared-worker).
+2. Validate and apply the definition changes:
+   * **Warp-managed factory** - Save the edits in **Factory definition** and resolve any validation errors.
+   * **GitHub-backed factory** - Open a pull request for the definition changes. Confirm validation passes before merging into the factory's production branch.
+
+   Confirm the updated definition is applied before starting another trial. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
+3. In the factory web app, click **New Chat** and start a trial using the same requirements and recorded starting commit. Ask for a new test branch and pull request, with no commits from the earlier trial. If you track tests in issues, use a separate test issue rather than continuing the old work item.
+4. Review the new spec and approve it separately. Compare outputs and the same stage's cost with the baseline.
+
+Existing work keeps its selected blueprint after a definition change. Closing a pull request or reapplying a trigger label does not reset that work. Check the new branch's starting commit and diff before comparing trials.
+
+## Repeat, then widen the scope
+
+Repeat a test with unchanged settings before attributing a difference to tuning. Two or three small changes are a starting sample, not proof of reliability. Expand only when the results consistently include:
+
+* A spec you can approve without edits.
+* An implementation meeting the acceptance criteria.
+* Review findings that match the checks you would make yourself.
+
+Increase task size, add a task type, or connect another work source one at a time. Choose workers for the task rather than sending every request through the same stages. See [factory use cases](/factories/use-cases/).
+
+As volume grows, use sampled Scorers and the [practical improvement loop](/factories/measure-and-improve/#run-a-practical-improvement-loop), while keeping human review.
+
+## Start a test with a prompt
+
+1. Replace `OWNER/REPO` with your repository and `BASE_COMMIT` with the starting commit. Fill in `CHANGE_DESCRIPTION`, `ACCEPTANCE_CRITERIA`, and `CHECK_COMMANDS` with the requested change, its acceptance criteria, and your repository's checks.
+2. In the factory web app, click **New Chat**, select your factory, and send the completed prompt. Alternatively, send it through a coding agent connected through [Factory MCP](/factories/factory-mcp/).
+
+```text title="Test a small change"
+Run a test change in OWNER/REPO from BASE_COMMIT.
+Requested change: CHANGE_DESCRIPTION.
+Acceptance criteria: ACCEPTANCE_CRITERIA.
+Documented checks: CHECK_COMMANDS.
+
+Use a new test branch and pull request, without changes from earlier trials.
+Run the planning stage to write a short spec in a draft pull request.
+Ask me about unresolved behavior. Name a check for each acceptance criterion.
+Stop for my explicit approval. Do not start implementation before I approve
+this spec, even if a previous test was approved.
+
+After approval, implement on the spec's branch and pull request.
+Run the documented checks and independent review. Correct actionable findings
+on the same PR, then independently review its latest commit. Ask me about
+changes to agreed behavior and get fresh approval of the revised spec.
+Before handoff, assess alignment, impact, verification, rollback cost,
+and error detection for the delivered head. Mitigate gaps within the
+approved scope. Ask me about changes to behavior or rollout.
+Return the pull request, verification results, risk assessment, and
+unresolved questions. Never merge. Report a
+missing tool or permission rather than claiming an unrun check passed.
+```
+
+## Troubleshooting
+
+**Implementation starts before approval.** Stop the run and inspect its blueprint. Check that the stage that writes the spec has an approval gate and that the route into implementation requires approval of the current committed spec. Also check [overlapping automations](/factories/troubleshooting/#one-action-starts-two-runs) before starting a fresh test.
+
+**The new trial continues earlier work.** A follow-up retains context. Start through **New Chat**, remove references to the earlier work item, and verify the requested baseline and new branch before approving.
+
+**Results vary with unchanged settings.** Repeat the test before tuning. For model comparisons, use a [benchmark](/factories/benchmarks/) with repetitions and review individual trials.
+
+**A run costs more than expected.** Inspect cost by stage and look for repeated validation or revision rounds. Test one adjustment rather than assuming the model caused the increase.
+
+## Guide navigation
+
+* Previous stage: [Configure your factory](/factories/guides/#configure-your-factory) - Revisit the complementary setup options
+* Next stage: Connect work intake through the tools your team uses:
+  * [Turning a Slack mention into a pull request](/factories/guides/slack-to-pull-request/)
+  * [Turning a Jira issue into a pull request](/factories/guides/jira-to-pull-request/)
+  * [Turning a Linear issue into a pull request](/factories/guides/linear-to-pull-request/)
+  * [Turning a GitHub issue into a pull request](/factories/guides/github-issue-to-pull-request/)
+* All stages: [Factory guides](/factories/guides/)
+
+## Related pages
+
+* [Using Factory Components](/factories/shared-components/) - Tune `warp/core@^1` with parameters, gate overrides, and worker overlays
+* [Configuring factory workers](/factories/factory-agents/configuration/) - Change one worker's instructions or model
+* [Measure and improve a factory](/factories/measure-and-improve/) - Move from manual checks to sampled evaluation
+* [Benchmarks](/factories/benchmarks/) - Compare configurations on fixed tasks
+* [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Look up the specification for factory definitions

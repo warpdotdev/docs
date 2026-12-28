@@ -1,0 +1,61 @@
+---
+title: Configuring the Pi harness
+description: >-
+  Run Pi as a Warp Factories agent with a provider API key or authentication
+  from your self-hosted worker.
+sidebar:
+  label: "Pi"
+---
+import { VARS } from '@data/vars';
+
+Pi is a coding agent that supports multiple model providers. Use it as a factory agent's harness for tasks such as implementing changes through your team's OpenAI account.
+
+## Models and credentials
+
+Choose a model from Pi's catalog or from a [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#harness-compatibility) in the agent's "Model" dropdown. Native Pi models use `provider/model` identifiers. Team endpoint models appear labeled `(Custom)` and use the endpoint's stored API key without a separate provider auth secret.
+
+For native catalog models on Warp-hosted runs, Pi uses the selected model provider's configured team default unless you select a different team-owned provider secret. Pi accepts compatible Anthropic and OpenAI API key secrets, as well as LLM provider API key secrets for other providers in its catalog. A personal key stored on your device is not a factory credential.
+
+Your provider bills inference. Warp's [platform and hosted-compute charges](/factories/harnesses/#billing) still apply. Selecting Pi does not make every local Pi extension or feature available in a factory run.
+
+## Configuring a factory agent
+
+You need [editor or admin access](/factories/security/#factory-roles-and-permissions) to a factory, an [existing factory agent](/factories/factory-agents/), and either a funded API account with a provider listed in Pi's catalog or an enabled [team-managed custom endpoint](/enterprise/enterprise-features/team-managed-keys-and-endpoints/). Follow [harness plan requirements](/factories/harnesses/#plan-requirements) for access.
+
+For a Warp-managed factory:
+
+1. Open the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>. Expand your factory in the sidebar, click **Workers**, then open the agent's **Settings** tab.
+2. Click the "Harness" dropdown and select **Pi**.
+3. For a team custom endpoint model or a native catalog model with a team default, skip to step 6 without adding an auth secret. Otherwise, click the "Auth" dropdown. If a compatible team-owned provider secret is available, select it and skip to step 6.
+4. To add a new secret, click **New LLM provider API key**. Complete the provider, name, and API key fields.
+5. In the new-secret dialog, click **Create secret**.
+6. Click the "Model" dropdown and select a model from the provider's catalog or an enabled team custom endpoint (labeled `(Custom)`). If you use a native catalog model with a team default, "Auth" displays **Team default** with the provider's secret name.
+7. Click **Save**.
+
+The saved settings show Pi, the selected model, and its authentication. Start a new task for this agent and inspect its run in the [factory dashboard](/factories/factory-dashboard/) to confirm that the intended harness and model were used and that the provider accepted the credential.
+
+For a GitHub-backed factory, edit the agent's definition files instead. Set `harness.type` to `pi`. For a native catalog model, set `harness.model` to a `provider/model` identifier and select the credential with `harness.auth.source: managedSecret` and `harness.auth.secretName`. For a team custom endpoint model, set `harness.model` to `<endpoint-name>:<model-slug>` or `custom:<model-slug>` and omit `harness.auth`. See [`workerDefaults.harness`](/factories/factory-as-code/#agentdefaultsharness) (or legacy `agentDefaults.harness`) for factory defaults and per-worker overrides.
+
+## Using authentication from a self-hosted worker
+
+If your self-hosted worker already has Pi's provider authentication configured, use it without storing a provider secret in Warp.
+
+1. In the agent's **Settings** tab, choose your self-hosted host in the "Host" dropdown.
+2. In the "Auth" dropdown, choose **From worker environment**.
+3. In the "Model" field, enter the worker's model identifier in `provider/model` form, then click **Save**.
+
+Start a new task for the agent to confirm the worker can authenticate to that provider. This option is available only with a self-hosted host; see [self-hosting](/factories/self-hosting/) for worker setup.
+
+## Troubleshooting
+
+If no models appear, confirm that the selected secret belongs to the team and matches a provider in Pi's catalog, or that the intended provider has a configured team default. Changing to a different provider's credential clears an incompatible model selection; choose the model again before saving.
+
+If a run fails to authenticate, check the provider account's funding and key permissions. For **From worker environment**, check authentication on the selected worker rather than creating a personal device key.
+
+## Related pages
+
+* [Agent harnesses](/factories/harnesses/)
+* [Configuring factory workers](/factories/factory-agents/configuration/)
+* [Configuring harness authentication](/factories/harnesses/authentication/)
+* [Factory definition as code](/factories/factory-as-code/)
+* [Self-hosting overview](/factories/self-hosting/)

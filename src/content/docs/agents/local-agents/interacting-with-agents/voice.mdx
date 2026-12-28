@@ -9,7 +9,7 @@ description: >-
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import VideoEmbed from '@components/VideoEmbed.astro';
 
-Warp's Voice feature transforms how you interact with your terminal, letting you naturally speak commands and questions instead of typing them. This is especially powerful when combined with Agent Mode for complex operations or when you need to explain longer scenarios.
+Warp's Voice feature lets you speak commands and questions instead of typing them. Combining Voice with Agent Mode works well for multi-step operations or longer problem descriptions.
 
 :::note
 Voice input functionality can be configured in **Settings** > **Agents** > **Warp Agent** > **Voice**. You can toggle voice input and select your preferred activation hotkey from pre-defined options.
@@ -55,7 +55,7 @@ There are two ways to activate Voice:
   </TabItem>
 </Tabs>
 
-<figure>
+<figure style={{ maxWidth: "736px" }}>
 ![Voice settings panel showing hotkey configuration and voice input toggle options](../../../../../assets/agent-platform/voice-settings.png)
 <figcaption>Voice input settings.</figcaption>
 </figure>
@@ -68,7 +68,7 @@ You can also describe multi-step system tasks like "Find all log files in my pro
 
 Voice input is not limited to just Agent Mode - it works across all of Warp's input interfaces. Whether you're using the Find dialog to search through text, entering commands in the terminal, or working with other input editors, you can use voice commands to quickly input your text.
 
-<figure>
+<figure style={{ maxWidth: "736px" }}>
 ![Voice input works across Warp's editor interfaces, including the Find dialog and other input editors](../../../../../assets/agent-platform/voice-in-find.png)
 <figcaption>Voice input in a Warp editor.</figcaption>
 </figure>
@@ -87,6 +87,6 @@ Voice features have anti-abuse limits in place to ensure fair usage. These limit
 
 1. **Microphone not detected** If your microphone isn't being detected, first check your system permissions to ensure Warp has access. You should also verify that your microphone is properly connected to your system. If issues persist, try restarting Warp to reset the connection.
 2. **Poor transcription quality** To improve transcription quality, try to minimize background noise in your environment. Position yourself closer to the microphone while speaking, and verify that your microphone input levels are properly adjusted in your system settings. For best results, speak clearly at a natural pace and use complete sentences to provide better context. When referring to specific file names or commands, enunciate them clearly. It's also recommended to review the transcription before sending to ensure accuracy.
-3.  **Feature not activating** If the Voice feature isn't activating, confirm that your hotkey settings are correctly configured in Warp. Check for any conflicting keyboard shortcuts that might interfere with Voice activation. Also ensure that you're running the latest version of Warp, as older versions can have compatibility issues.
+3.  **Feature not activating** If the Voice feature isn't activating, confirm that your hotkey settings are correctly configured in Warp. Check for any conflicting keyboard shortcuts that might interfere with Voice activation. Also confirm you're running the latest version of Warp, as older versions can have compatibility issues.
 
     If you are on an Enterprise plan, your administrator may have disabled Voice functionality, or it may be pending approval.

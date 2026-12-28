@@ -33,7 +33,9 @@ async function generateMarkdownFiles(outputRoot) {
 
 		const markdownPath = getMarkdownOutputPath(outputRoot, relativeHtmlPath);
 		const html = await readFile(htmlFile, 'utf8');
-		const markdown = convertHtmlToMarkdown(html);
+		const markdown = convertHtmlToMarkdown(html, {
+			canonicalUrl: getCanonicalUrl(relativeHtmlPath),
+		});
 		if (!markdown) continue;
 
 		await mkdir(path.dirname(markdownPath), { recursive: true });
@@ -72,6 +74,15 @@ function isDocHtmlFile(relativeHtmlPath) {
 	return relativeHtmlPath === 'index.html' || relativeHtmlPath.endsWith('/index.html');
 }
 
+// The HTML page a twin was generated from: `factories/index.html` ->
+// https://docs.warp.dev/factories/, `index.html` -> https://docs.warp.dev/.
+// scripts/build-markdown-canonical-routes.mjs sends the same URL as a
+// `Link: <...>; rel="canonical"` header on each twin's response.
+function getCanonicalUrl(relativeHtmlPath) {
+	const htmlDir = path.dirname(relativeHtmlPath).split(path.sep).join('/');
+	return htmlDir === '.' ? `${DOCS_ORIGIN}/` : `${DOCS_ORIGIN}/${htmlDir}/`;
+}
+
 function getMarkdownOutputPath(outputRoot, relativeHtmlPath) {
 	if (relativeHtmlPath === 'index.html') {
 		return path.join(outputRoot, 'index.md');
@@ -81,15 +92,23 @@ function getMarkdownOutputPath(outputRoot, relativeHtmlPath) {
 	return path.join(outputRoot, `${htmlDir}.md`);
 }
 
-function convertHtmlToMarkdown(html) {
+/**
+ * @param {string} html
+ * @param {{ canonicalUrl?: string }} [options] `canonicalUrl` is the HTML page
+ *   the twin duplicates; it falls back to the page's `<link rel="canonical">`.
+ */
+function convertHtmlToMarkdown(html, { canonicalUrl } = {}) {
 	const { document } = parseHTML(html);
 	const title = document.querySelector('h1[data-page-title], main h1')?.textContent?.trim();
 	const description = document.querySelector('meta[name="description"]')?.getAttribute('content')?.trim();
 	const contentRoot = document.querySelector('main .sl-markdown-content');
 	if (!title || !contentRoot) return '';
+	const canonical =
+		canonicalUrl ?? document.querySelector('link[rel="canonical"]')?.getAttribute('href')?.trim();
 
 	const clone = /** @type {HTMLElement} */ (contentRoot.cloneNode(true));
 	expandAgentOnlyTemplates(clone);
+	normalizeTabPanels(clone);
 	sanitizeRoot(clone);
 	absolutizeInternalLinks(clone);
 	const markdownBody = turndown.turndown(clone.innerHTML).trim();
@@ -106,7 +125,28 @@ function convertHtmlToMarkdown(html) {
 		sections.push(markdownBody);
 	}
 
-	return `${sections.join('\n\n').trim()}\n`;
+	const frontmatter = buildFrontmatter({
+		title: normalizeWhitespace(title),
+		description: description ? normalizeWhitespace(description) : undefined,
+		canonical,
+	});
+	return `${frontmatter}${sections.join('\n\n').trim()}\n`;
+}
+
+/**
+ * YAML frontmatter as the first bytes of the twin, so tools that read
+ * Markdown metadata get the page title, summary, and the HTML page to cite.
+ * Values are written as JSON strings, which are valid YAML double-quoted
+ * scalars, so colons, quotes, `#`, and leading symbols cannot change the
+ * meaning of the YAML. Empty values are omitted.
+ *
+ * @param {Record<string, string | undefined>} fields
+ */
+function buildFrontmatter(fields) {
+	const lines = Object.entries(fields)
+		.filter(([, value]) => value)
+		.map(([key, value]) => `${key}: ${JSON.stringify(value)}`);
+	return `---\n${lines.join('\n')}\n---\n\n`;
 }
 
 /**
@@ -142,7 +182,90 @@ function expandAgentOnlyTemplates(root) {
 		template.replaceWith(content.cloneNode(true));
 	}
 }
+
+// Tabs are interactive navigation in HTML, but every panel must be readable in
+// Markdown. Work on the clone, before sanitization can remove accessible labels.
+function normalizeTabPanels(root) {
+	const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+	const controls = Array.from(root.querySelectorAll('[role="tab"]'));
+	const elementsById = new Map(
+		Array.from(root.querySelectorAll('[id]')).map((node) => [node.id, node]),
+	);
+	const usedIds = new Set(elementsById.keys());
+	const fragmentTargets = new Map();
+
+	for (const [index, panel] of panels.entries()) {
+		const labelledBy = (panel.getAttribute('aria-labelledby') ?? '').split(/\s+/);
+		const control = controls.find((node) =>
+			panel.id && (node.getAttribute('href') === `#${panel.id}` ||
+				node.getAttribute('aria-controls')?.split(/\s+/).includes(panel.id)),
+		);
+		const label = [
+			panel.getAttribute('aria-label'),
+			labelledBy.map((id) => elementsById.get(id)?.textContent ?? '').join(' '),
+			control?.textContent,
+		].map((value) => normalizeWhitespace(value ?? '')).find(Boolean) || `Tab ${index + 1}`;
+		const slug = label.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '')
+			.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'panel';
+		const baseId = `tabs-${slug}`;
+		let id = baseId;
+		let suffix = 2;
+		while (usedIds.has(id)) id = `${baseId}-${suffix++}`;
+		usedIds.add(id);
+
+		if (panel.id) fragmentTargets.set(panel.id, id);
+		for (const node of controls) {
+			if (node.id && (labelledBy.includes(node.id) || node === control)) {
+				fragmentTargets.set(node.id, id);
+			}
+		}
+		const heading = root.ownerDocument.createElement('h2');
+		heading.id = id;
+		heading.setAttribute('data-markdown-tab', '');
+		heading.textContent = label;
+		panel.prepend(heading);
+	}
+
+	// Panel headings inherit the surrounding section depth. A sibling panel's
+	// headings must not change the depth of the next panel or the following prose.
+	function setHeadingLevels(container, level) {
+		for (const node of Array.from(container.children)) {
+			if (node.getAttribute('role') === 'tabpanel') {
+				const heading = node.firstElementChild;
+				const depth = Math.min(level + 1, 6);
+				const replacement = root.ownerDocument.createElement(`h${depth}`);
+				for (const attribute of Array.from(heading.attributes)) {
+					replacement.setAttribute(attribute.name, attribute.value);
+				}
+				replacement.textContent = heading.textContent;
+				heading.replaceWith(replacement);
+				setHeadingLevels(node, depth);
+			} else if (/^H[1-6]$/.test(node.tagName)) {
+				level = Number(node.tagName.slice(1));
+			} else {
+				level = setHeadingLevels(node, level);
+			}
+		}
+		return level;
+	}
+	setHeadingLevels(root, 1);
+
+	root.querySelectorAll('[role="tablist"], [role="tab"]').forEach((node) => node.remove());
+	for (const anchor of root.querySelectorAll('a[href^="#"]')) {
+		const target = fragmentTargets.get(anchor.getAttribute('href').slice(1));
+		if (target) anchor.setAttribute('href', `#${target}`);
+		else if (controls.some((node) => `#${node.id}` === anchor.getAttribute('href'))) {
+			anchor.replaceWith(...anchor.childNodes);
+		}
+	}
+}
+
 function sanitizeRoot(root) {
+	// Starlight excludes file trees from search, but their examples belong in Markdown.
+	for (const tree of root.querySelectorAll('starlight-file-tree')) {
+		tree.removeAttribute('data-pagefind-ignore');
+	}
+
 	for (const selector of [
 		'script',
 		'style',
@@ -166,6 +289,16 @@ function createMarkdownConverter() {
 	});
 
 	service.use(gfm);
+
+	service.addRule('tabPanelHeading', {
+		filter: (node) => isElement(node) && node.hasAttribute('data-markdown-tab'),
+		replacement(content, node) {
+			// Explicit targets avoid renderer-dependent heading slugs, particularly
+			// for repeated labels and nested groups.
+			const prefix = '#'.repeat(Number(node.nodeName.slice(1)));
+			return `\n\n<a id="${node.id}"></a>\n\n${prefix} ${content.trim()}\n\n`;
+		},
+	});
 
 	service.addRule('expressiveCodeBlock', {
 		filter: (node) => isElement(node) && node.classList.contains('expressive-code'),

@@ -9,66 +9,93 @@ description: >-
 import { VARS } from '@data/vars';
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-Runners define the compute a [cloud agent](/platform/) runs on: the operating system, CPU architecture, instance size, and sandbox image used to execute a run. Factory agents select runners through the [factory definition](/factories/factory-as-code/) or the [factory dashboard](/factories/factory-dashboard/).
+Runners are reusable compute configurations for [cloud agent runs](/platform/). Each runner selects an operating system, CPU architecture, instance size, and sandbox image.
 
-A runner is a reusable compute configuration. Where an [environment](/platform/environments/) defines _what_ an agent works on (the repos, setup commands, and toolchain), a runner defines _where and on what hardware_ that work executes. This lets any cloud-agent workflow use different machine shapes for different workloads.
+An [environment](/factories/environments/) supplies the repositories, toolchain, and workspace setup. The execution host determines whether the work runs on [Warp-hosted](/factories/warp-hosting/) infrastructure or a [self-hosted worker](/factories/self-hosting/).
+
+<span id="key-features" />
+
+Reuse a runner across workflows, or choose different instance sizes for lightweight checks and resource-intensive builds.
+
+## Defaults and overrides
+
+Factory workers inherit the factory's default runner unless a worker or automation selects another. The factory default (`workerDefaults.runner`, or legacy `agentDefaults.runner`) must be Linux because it supplies the factory-managed environment. Individual workers and automations can select other supported operating systems.
+
+When the foreman starts a configured worker, it can select a different runner for that dispatch. The saved worker configuration does not change. See [Select a runner for a task](/factories/factory-agents/creating-custom-agents/#select-a-runner-for-a-task).
+
+Factories manage their repositories and workspace by default, so you don't need to create a separate environment. To use an existing one, set [`workerDefaults.environmentId`](/factories/factory-as-code/#agentdefaultsenvironmentid) (or legacy `agentDefaults.environmentId`).
+
+A runner can also set `workerHost` to `warp` or a connected self-hosted worker ID. Runner-level `workerHost` overrides `workerDefaults.workerHost`, while an explicit worker, automation, or run `workerHost` takes precedence over the runner.
+
+For standalone cloud runs, a run-level runner overrides the environment's default runner for that run only. Omitting `instanceShape` uses the workspace's default size.
 
 ## Configure runners for a factory
 
-Set a factory's default runner in `agentDefaults.runner`, then override it per agent or automation when the work needs different compute. For file-managed factories, edit `runners/*.yaml` in the factory definition. For Warp-managed factories, edit runner files in the factory dashboard.
+In the [factory definition](/factories/factory-as-code/), `runners/*.yaml` files define runners. Set `workerDefaults.runner` (or legacy `agentDefaults.runner`) to the default runner's name, or set `runner` on a worker or automation to override it.
 
-:::note
-Most runs don't need a custom runner. Every environment has a default runner, and Warp picks a sensible default shape when you don't specify one. Create a runner when you need a specific OS, architecture, instance size, or sandbox image.
-:::
+For Warp-managed factories, edit runner files in the [factory dashboard](/factories/factory-dashboard/#edit-definitions-in-the-factory-definition-tab). For GitHub-backed factories, edit them through pull requests in the definition repository. See [runner file syntax](/factories/factory-as-code/#runnersnameyaml) for fields and a complete example.
 
-## Key features
-
-What runners give you:
-
-* **Reusable compute configs** – Define an OS, architecture, instance size, and sandbox image once, then reuse the runner across cloud agent runs and orchestration without repeating the configuration.
-* **Right-sized hardware** – Choose the number of vCPUs and amount of memory a run needs, so lightweight tasks stay cheap and heavy builds get enough resources.
-* **Operating systems** – Run agents on Linux, macOS, or Windows.
-* **Independent of environments** – Override an environment's default runner per run without changing the environment itself.
+To make additional CLI harnesses or Computer Use tools available in a Linux sandbox, set the runner's [`capabilities`](/factories/factory-as-code/#capabilities).
 
 ## How runners fit into cloud agent runs
 
-A runner is the compute layer for a cloud agent run. When a run starts, Warp provisions a sandbox, clones the repositories, runs the runner's `setupCommands` in order, and then runs the environment's setup commands before the agent begins. A setup command that exits with a nonzero status or runs longer than 30 minutes fails the run during environment setup.
+For Warp-hosted runs, Warp provisions a sandbox and clones the repositories before setup. The runner's `setupCommands` run in order, followed by the environment's setup commands, before the agent begins. A setup command that exits with a nonzero status or runs longer than 30 minutes fails the run during environment setup.
 
-* **Environment** – Defines the workspace: Docker image, repositories, and setup commands. See [Environments](/platform/environments/).
-* **Runner** – Defines the OS, architecture, instance shape (vCPUs and memory), and sandbox image.
-* **Host** – Determines where execution happens (Warp-hosted or [self-hosted](/factories/self-hosting/) infrastructure).
+To pass variables computed in runner or environment `setupCommands` to the agent, harnesses, MCP servers, and follow-ups, append `KEY=VALUE` lines to `$WARP_VARS_FILE`. See [Preserve variables after setup](/factories/environments/configuring-environments/#preserve-variables-after-setup) for syntax and reserved prefixes. Self-hosted worker `setup_command` hooks use `$OZ_ENVIRONMENT_FILE` instead.
 
-Each environment has a default runner. Specifying a runner for a run overrides that default for that run only.
+Self-hosted backends apply runner settings differently, as described below.
+
+## Runner settings by execution host
+
+The execution host determines how each runner setting is used:
+
+| Setting | Warp-hosted | Direct | Kubernetes | Docker |
+| --- | --- | --- | --- | --- |
+| `platform.os`, `platform.arch`, `platform.mac.version` | Selects the sandbox OS, architecture, and macOS VM version | Does not configure the host. The worker host determines the platform. | Use Linux. The cluster and `pod_template` schedule nodes. | Use Linux. The Docker daemon determines the architecture. |
+| `platform.strict` | Ignored (Warp-hosted always honors `platform.os` and `platform.arch`) | Ignored | Defaults to `false`, forwarding only explicitly set OS and architecture axes as scheduling preferences. `true` makes the effective OS and architecture (defaults included) a hard scheduling requirement. | Ignored |
+| `platform.linux.dockerImage` | Linux sandbox image | Ignored | Task and setup container image | Task container image |
+| `platform.linux.registryCredentialSecretName` | Warp-managed private-registry credential | Ignored | Ignored. Use `imagePullSecrets`. | Ignored. Configure registry credentials on the worker, such as in its Docker config. |
+| `instanceShape` | Sandbox size, subject to plan limits. Omitted uses the workspace default. | Ignored. The task uses host resources. | Task-container requests and limits. Overrides matching `pod_template` resources. Omitted keeps template or cluster defaults. | Task-container limits. Omitted adds no limits. |
+| `workerHost` | `warp` routes to Warp-hosted compute | Worker ID routes to this worker | Worker ID routes to this worker | Worker ID routes to this worker |
+
+Self-hosted runner settings don't provision capacity. Worker configuration controls resources, [private-registry authentication](/factories/self-hosting/private-container-registry/), volumes, placement, and backend policy. See [choosing a managed backend](/factories/self-hosting/#choosing-a-managed-backend) for execution options and [runner file syntax](/factories/factory-as-code/#runnersnameyaml) for configuration fields.
 
 ## Operating systems
 
+For Warp-hosted Windows and macOS VMs, check [preinstalled software](#preinstalled-software) before writing `setupCommands`.
+
 <Tabs>
   <TabItem label="Linux">
-    Linux runners execute the agent in a fresh Docker container. Warp uses the Docker image you select to provide the agent's base filesystem and toolchains.
+    Warp-hosted Linux runners execute the agent in a fresh Docker container. The selected image provides the agent's base filesystem and toolchain.
 
-    Warp-hosted Linux runners support any public x86-64 or aarch64 image, and private images with a team credential. By default, runners use [`warpdotdev/dev-base:latest`](https://hub.docker.com/r/warpdotdev/dev-base).
+    Warp-hosted Linux runners support x86-64 and aarch64 images. Use a public image, or a private image with a team credential. The default image is [`warpdotdev/dev-base:latest`](https://hub.docker.com/r/warpdotdev/dev-base).
 
-    To pull a private image, choose a team-owned credential for the image's registry in the "Private image credential" dropdown when you create or edit the runner. See [AWS ECR credentials](/platform/secrets/#aws-ecr-credentials) for Amazon ECR.
+    The image must match the runner's architecture and include `bash` and core utilities such as `ls` and `mkdir`. See [image and container-user requirements](/factories/environments/configuring-environments/) for runtime compatibility.
+
+    To pull a private image, choose a team-owned credential for the image's registry in the "Private image credential" dropdown when you create or edit the runner. See [creating and attaching a private image credential](/factories/secrets/#creating-a-private-image-credential), or [Configuring AWS ECR credentials](/factories/secrets/aws-ecr/) for Amazon ECR.
 
     Linux supports any combination of CPU and memory as long as both are a power of two and within your plan's maximum resource limit.
 
     Warp-hosted Linux runners can also run Docker containers and KVM-based virtual machines, such as the Android emulator.
   </TabItem>
   <TabItem label="macOS">
-    macOS runners execute the agent in a fresh VM on Apple Silicon. You can choose from macOS 14, 15, 26, or 27. If not specified, Warp uses the current macOS release.
+    Warp-hosted macOS runners execute the agent in a fresh VM on Apple Silicon. Choose macOS 14, 15, 26, or 27. If no version is specified, Warp uses macOS 26.
 
     The VM has Xcode and standard system tools installed, along with simulators for iOS, watchOS, and tvOS. Use setup commands to install additional dependencies.
     Downloads from Homebrew and popular language package managers are cached automatically.
 
-    The following resource configurations are supported:
-    * 4 vCPUs, 7 GB memory
-    * 6 vCPUs, 14 GB memory
-    * 8 vCPUs, 14 GB memory
-    * 12 vCPUs, 28 GB memory
-    * 12 vCPUs, 56 GB memory
+    Supported resource configurations:
+
+    | vCPUs | Memory |
+    | --- | --- |
+    | 4 | 7 GB |
+    | 6 | 14 GB |
+    | 8 | 14 GB |
+    | 12 | 28 GB |
+    | 12 | 56 GB |
   </TabItem>
   <TabItem label="Windows">
-    Windows runners are available for Warp-hosted execution and run each agent in a fresh Windows VM. They support x86-64 architecture only and don't use Docker images or expose a custom Windows image setting.
+    Windows runners are available for Warp-hosted execution and run each agent in a fresh Windows VM. They support x86-64 architecture only and don't accept a Docker image as the runner's base image or expose a custom Windows image setting.
 
     Use PowerShell-compatible setup commands to install dependencies and prepare the workspace:
 
@@ -86,11 +113,93 @@ Each environment has a default runner. Specifying a runner for a run overrides t
 
     Both `vcpus` and `memoryGb` must be positive powers of two within your plan's resource limit. Omit `instanceShape` to use the workspace default shape.
 
-    A factory's default runner (`agentDefaults.runner`) must be Linux because it supplies the factory-managed environment. Select a Windows runner on an individual agent or automation with `runner`.
+    Select a Windows runner on an individual agent or automation with `runner`. The factory's default runner remains Linux.
 
-    Managed self-hosted workers currently run on Linux. Use [Warp-hosted execution](/factories/warp-hosting/) for Windows runners.
+    Self-hosted Docker and Kubernetes backends run Linux tasks, even when the worker process runs on another OS. Use [Warp-hosted execution](/factories/warp-hosting/) for Windows runners.
   </TabItem>
 </Tabs>
+
+## Preinstalled software
+
+Warp-hosted Windows and macOS VMs include common build tools, language runtimes, and SDKs so you can limit `setupCommands` to project-specific dependencies. Linux runners use the toolchain from your Docker image, and self-hosted workers use your own host or container environment.
+
+Preinstalled versions change as Warp updates VM images. If your build depends on a specific version, install or pin it in `setupCommands`.
+
+### Windows
+
+Warp-hosted Windows runners run Windows Server 2022 Standard (x86-64, build `20348.5761`).
+
+| Category | Software |
+| --- | --- |
+| Shells | PowerShell 7.6.8, Windows PowerShell 5.1, Git Bash 5.3.15 |
+| Source control and utilities | Git 2.56.0, GitHub CLI 2.103.0, jq 1.8.2 |
+| Containers | Docker Engine |
+| Package managers | Chocolatey 2.7.4, npm 10.9.9, Yarn 1.22.22 |
+| Visual Studio | Visual Studio Enterprise 2022 (17.14.42) |
+| Native build tools | MSVC toolsets 14.29 and 14.44, MSBuild 17.14, CMake 3.31.6, Ninja 1.13.2, LLVM 20.1.8 |
+| Windows SDKs | 10.0.17763.0, 10.0.19041.0, 10.0.22621.0, 10.0.26100.0 |
+| .NET SDKs | 8.0, 9.0, and 10.0 SDK families |
+| .NET runtimes | .NET, ASP.NET Core, and Windows Desktop 8.0, 9.0, and 10.0 |
+| Rust | Rust and Cargo 1.99.1 (MSVC toolchain) |
+| Node.js | 22.23.4 on `PATH`; 24.22.1 installed |
+| Python | 3.12.10 on `PATH`; 3.11, 3.13, 3.14, and 3.15 installed |
+| Java | Temurin JDK 8 on `PATH`; JDKs 11, 17, 21, and 25 installed |
+| Other language tools | Go 1.24.13 and Ruby 3.3.12 on `PATH`; Maven 3.9.16, Gradle 9.8.2 |
+| Cloud tools | AWS CLI, Azure CLI |
+| Browsers | Chrome, Edge, Firefox |
+
+MSVC (`cl.exe`) and MSBuild aren't on the default `PATH`. Initialize the Visual Studio developer environment in your setup script before calling them by name, and use `vswhere` to locate Visual Studio instead of hardcoding a path.
+
+Common tools that aren't preinstalled include `winget`, Scoop, pnpm, `protoc`, `cargo-nextest`, and `gcloud`. Install them in `setupCommands` if your workflow needs them.
+
+To check what's available in your Windows runner at runtime:
+
+```powershell
+Get-Command git, pwsh, dotnet, node, python, cmake
+docker version
+dotnet --list-sdks
+dotnet --list-runtimes
+vswhere -all -products '*' -format json -utf8
+```
+
+### macOS
+
+The default macOS 26 runner image uses macOS 26.6.2 (build `25G83`) on Apple Silicon. macOS 14, 15, and 27 images ship with different versions.
+
+| Category | Software |
+| --- | --- |
+| Shells | zsh 5.9, system Bash 3.2.57, Homebrew Bash 5.3.20 |
+| Source control and utilities | Git 2.56.0, GitHub CLI 2.103.3, jq 1.8.2 |
+| Package managers | Homebrew 7.0.12, npm 11.20.0, Yarn 1.22.22, pnpm 12.16.1, Bundler 4.0.23, CocoaPods 1.17.0 |
+| Xcode | 26.2, 26.3, 26.4.1, 26.5, 26.6, 27.0, 27.1, and 27.2 |
+| Default Apple toolchain | Xcode 26.4.1, Swift 6.3.1, Apple Clang 21.0.0 |
+| Apple SDKs | macOS, iOS, tvOS, watchOS, visionOS, and DriverKit (in the selected Xcode) |
+| Simulator runtimes | iOS, tvOS, watchOS, and visionOS |
+| Build tools | CMake 4.4.5, Homebrew LLVM |
+| Rust | Rust and Cargo 1.99.1 |
+| Node.js | 26.13.0 on `PATH` |
+| Python | Homebrew Python 3.15.2 and 3.14.10; Command Line Tools Python 3.9.6 |
+| Java | Homebrew JDKs 17 and 27 |
+| Other language tools | Go 1.27.3, Ruby 3.4.12 on `PATH`, Maven 3.10.0, Gradle 9.8.2 |
+| Cloud tools | AWS CLI, Azure CLI, Google Cloud CLI |
+| Browsers | Chrome, Safari |
+
+Multiple Xcode versions are installed side by side, and the newest version isn't always active by default. Check or switch the active developer directory with `xcode-select` before building.
+
+Common tools that aren't preinstalled include Ninja, `protoc`, and `cargo-nextest`. Install them with Homebrew in `setupCommands` if your workflow needs them.
+
+To check the OS version, active Xcode toolchain, and available simulator runtimes in your macOS runner:
+
+```bash
+sw_vers
+xcode-select -p
+xcodebuild -version
+xcrun simctl list runtimes
+```
+
+### Warp-supplied CLI tools
+
+Warp bundles GitHub CLI (`gh`), GitLab CLI (`glab` 1.126.0), and `jq` with the runner runtime. On Windows and macOS VMs, the VM's preinstalled `gh` and `jq` appear earlier on `PATH` and take precedence over Warp's bundled copies. Run `gh --version`, `glab --version`, and `jq --version` to confirm the active versions in your runner.
 
 ## Managing runners with the legacy CLI
 
@@ -98,31 +207,32 @@ The legacy [{VARS.WARP_AGENT_CLI}](/agents/cli/oz-cli/) also supports creating, 
 
 ### Create a runner
 
-Create a runner with a name and the compute configuration you need.
+Name the runner and choose its compute configuration:
 
-```sh
+```bash
 oz runner create \
-  --name <name> \
+  --name RUNNER_NAME \
   --os linux \
-  --docker-image <image> \
+  --docker-image IMAGE_REFERENCE \
   --vcpus 4 \
   --memory-gb 8 \
-  --setup-command "<command>" \
+  --setup-command "SETUP_COMMAND" \
   --description "Optional description"
 ```
 
-Key flags:
+Replace `RUNNER_NAME` with a human-readable label, `IMAGE_REFERENCE` with a Linux container image, and `SETUP_COMMAND` with a sandbox setup command.
 
-* `--name` (`-n`) — human-readable label for the runner (required).
-* `--description` (`-d`) — optional description (max 240 characters).
-* `--os` — target operating system: `linux` (default), `macos`, or `windows`.
-* `--arch` — CPU architecture: `auto` (default), `x86-64`, or `aarch64`. `auto` uses the OS default (x86-64 on Linux and Windows, aarch64 on macOS).
-* `--docker-image` — Docker image reference for the sandbox. Linux only.
-* `--macos-version` — macOS version for the sandbox: `14`, `15`, `26`, or `27`. macOS only.
-* `--vcpus` — number of vCPUs for the instance shape. Must be set together with `--memory-gb`.
-* `--memory-gb` — memory in GB for the instance shape. Must be set together with `--vcpus`.
-* `--setup-command` (`-c`) — command to run when initializing the sandbox. Repeatable.
-* `--team` / `--personal` — create the runner at the team level or private to your account.
+| Flag | Description |
+| --- | --- |
+| `--name` (`-n`) | Required human-readable label. |
+| `--description` (`-d`) | Optional description, up to 240 characters. |
+| `--os` | `linux` (default), `macos`, or `windows`. |
+| `--arch` | `auto` (default), `x86-64`, or `aarch64`. Auto uses x86-64 on Linux and Windows, or aarch64 on macOS. |
+| `--docker-image` | Sandbox image reference. Linux only. |
+| `--macos-version` | `14`, `15`, `26`, or `27`. macOS only. |
+| `--vcpus`, `--memory-gb` | Instance size in vCPUs and GB of memory. Set both together when creating a runner. |
+| `--setup-command` (`-c`) | Command to run during sandbox setup. Repeat for additional commands. |
+| `--team`, `--personal` | Create a team runner or one private to your account. |
 
 :::caution
 OS-specific options must match `--os`. Use `--docker-image` only with `--os linux`, and `--macos-version` only with `--os macos`. Windows doesn't have an OS-specific option.
@@ -130,7 +240,7 @@ OS-specific options must match `--os`. Use `--docker-image` only with `--os linu
 
 ### List runners
 
-```sh
+```bash
 oz runner list
 ```
 
@@ -138,43 +248,45 @@ Add `--sort-by name` or `--sort-by last-updated` to order the results.
 
 ### Update a runner
 
-Change a runner's name, description, compute shape, or sandbox image without recreating it. Identify the runner by its UID, or by `--name` when you don't have the UID.
+Identify the runner by UID or name. Replace `RUNNER_UID` with its UID, `RUNNER_NAME` with its current name, and `NEW_RUNNER_NAME` with the new name:
 
-```sh
+```bash
 # Update by UID
-oz runner update <UID> --vcpus 8 --memory-gb 16
+oz runner update RUNNER_UID --vcpus 8 --memory-gb 16
 
 # Rename a runner (UID identifies it, --name sets the new name)
-oz runner update <UID> --name "new name"
+oz runner update RUNNER_UID --name "NEW_RUNNER_NAME"
 
 # Update by name when you don't have the UID
-oz runner update --name <name> --docker-image node:22
+oz runner update --name RUNNER_NAME --docker-image node:22
 ```
 
-When updating by UID, `--vcpus` and `--memory-gb` can be set independently—the value you don't pass is preserved.
+You can set `--vcpus` and `--memory-gb` independently whether you identify the runner by UID or `--name`; the value you don't pass is preserved. Passing `--setup-command` (`-c`) replaces the runner's existing setup commands instead of appending to them, so repeat `--setup-command` for every command you want to keep. Updates can change the name, description, setup commands, compute size, or sandbox image without recreating the runner.
 
 ### Delete a runner
 
-```sh
-oz runner delete <UID>
+Replace `RUNNER_UID` with the runner's UID:
+
+```bash
+oz runner delete RUNNER_UID
 ```
 
 Add `--force` to skip the confirmation prompt.
 
 ## Using a runner for a run
 
-Pass a runner's ID to `oz agent run-cloud` to run a cloud agent on that runner. This overrides the environment's default runner for that run.
+For a standalone cloud task, pass a runner UID with `--runner`. Replace `RUNNER_UID` with the UID and `TASK_PROMPT` with the agent's instructions:
 
-```sh
-oz agent run-cloud --runner <ID> --prompt "<task>"
+```bash
+oz agent run-cloud --runner RUNNER_UID --prompt "TASK_PROMPT"
 ```
 
 You can also select a runner when [running orchestrated agents](/platform/orchestration/multi-agent-runs/), so child agents run on the compute shape their work requires.
 
 ## Related pages
 
-* [Environments](/platform/environments/) – Define the repos, image, and setup commands an agent works with.
-* [Warp-hosted execution](/factories/warp-hosting/) – Run factory work on Warp-managed infrastructure.
-* [Managed self-hosting](/factories/self-hosting/) – Run factory work on Linux infrastructure you manage.
-* [Managing cloud agents](/platform/managing-cloud-agents/) – Start, monitor, and manage cloud agent runs.
-* [{VARS.WARP_AGENT_CLI} reference](/agents/cli/oz-cli/) – Full command-line reference for runners and every other cloud agent command.
+* [Environments for factory agents](/factories/environments/) - Define repositories, images, and workspace setup
+* [Warp-hosted execution for Warp Factories](/factories/warp-hosting/) - Review hosted capacity and networking
+* [Self-hosting overview](/factories/self-hosting/) - Choose a managed backend
+* [Managing cloud agents](/platform/managing-cloud-agents/) - Start and monitor standalone runs
+* [{VARS.WARP_AGENT_CLI} reference](/agents/cli/oz-cli/) - Install and authenticate the supported legacy CLI

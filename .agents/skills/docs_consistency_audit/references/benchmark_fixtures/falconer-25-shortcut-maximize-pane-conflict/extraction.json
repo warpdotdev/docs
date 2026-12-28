@@ -1,0 +1,127 @@
+{
+  "adjudicated_findings": [
+    {
+      "authority_reason": "Reviewed Nov 24 Falconer benchmark authority precedence.",
+      "candidate_id": "sha256:dfee5dc4c4cc11e274804fb85033bb7b64935d0e73436332e2986ea7c1b6fe21",
+      "canonical_source": "public-source-derived",
+      "claim_ids": [
+        "sha256:74dca446b012d64593472fd1231b3ffdb7fc869c806f42d6c41497ec6abfc07b",
+        "sha256:29bd2fb5e0192d953744a6d73857185d597157de8425632d80b9219d042e8589"
+      ],
+      "confidence": "high",
+      "context_complete": true,
+      "qualifier_status": "complete",
+      "rationale": "Reviewed Nov 24 Falconer benchmark context adjudication.",
+      "rationale_class": "benchmark-context",
+      "scope_quotes": [
+        {
+          "quote": "Start new agent conversation on Windows/Linux uses Ctrl+Shift+Enter",
+          "source": {
+            "content_sha256": "5ec41cb46052d094cb7cad516c96103b80d70a21be397ed41c158bc2d6f62160",
+            "heading": "Claim",
+            "heading_anchor": "claim",
+            "line_end": 5,
+            "line_start": 5,
+            "path": "left.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/benchmark/falconer-25-shortcut-maximize-pane-conflict-left",
+            "visibility": "public"
+          }
+        },
+        {
+          "quote": "Toggle Maximize Active Pane on Windows/Linux uses Ctrl+Shift+Enter",
+          "source": {
+            "content_sha256": "a6837b3c42f1d64f34c5fc5993cbb0fb214ef6b1c3cd10c6a2e8df18c6a6b3cc",
+            "heading": "Claim",
+            "heading_anchor": "claim",
+            "line_end": 5,
+            "line_start": 5,
+            "path": "right.mdx",
+            "repository": "warpdotdev/docs",
+            "route": "/benchmark/falconer-25-shortcut-maximize-pane-conflict-right",
+            "visibility": "public"
+          }
+        }
+      ],
+      "severity": "high",
+      "suggested_resolution": "Review the conflicting public claims.",
+      "suggested_resolution_class": "human-review",
+      "title": "falconer-25-shortcut-maximize-pane-conflict",
+      "verdict": "contradiction"
+    }
+  ],
+  "claims": [
+    {
+      "category": "keyboard-shortcut",
+      "entity": "ctrl-shift-enter-windows-linux",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "bound-action",
+      "qualifiers": {
+        "operating_systems": [
+          "windows",
+          "linux"
+        ]
+      },
+      "quote": "Start new agent conversation on Windows/Linux uses Ctrl+Shift+Enter",
+      "source": {
+        "content_sha256": "5ec41cb46052d094cb7cad516c96103b80d70a21be397ed41c158bc2d6f62160",
+        "heading": "Claim",
+        "heading_anchor": "claim",
+        "line_end": 5,
+        "line_start": 5,
+        "path": "left.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/benchmark/falconer-25-shortcut-maximize-pane-conflict-left",
+        "visibility": "public"
+      },
+      "source_class": "public-source-derived",
+      "topic": "keyboard-shortcut",
+      "value": {
+        "normalized": "start-agent-conversation",
+        "type": "free-text"
+      }
+    },
+    {
+      "category": "keyboard-shortcut",
+      "entity": "ctrl-shift-enter-windows-linux",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "bound-action",
+      "qualifiers": {
+        "operating_systems": [
+          "windows",
+          "linux"
+        ]
+      },
+      "quote": "Toggle Maximize Active Pane on Windows/Linux uses Ctrl+Shift+Enter",
+      "source": {
+        "content_sha256": "a6837b3c42f1d64f34c5fc5993cbb0fb214ef6b1c3cd10c6a2e8df18c6a6b3cc",
+        "heading": "Claim",
+        "heading_anchor": "claim",
+        "line_end": 5,
+        "line_start": 5,
+        "path": "right.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/benchmark/falconer-25-shortcut-maximize-pane-conflict-right",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "keyboard-shortcut",
+      "value": {
+        "normalized": "toggle-maximize-pane",
+        "type": "free-text"
+      }
+    }
+  ],
+  "evidence_manifest": {
+    "left.mdx": "5ec41cb46052d094cb7cad516c96103b80d70a21be397ed41c158bc2d6f62160",
+    "right.mdx": "a6837b3c42f1d64f34c5fc5993cbb0fb214ef6b1c3cd10c6a2e8df18c6a6b3cc"
+  },
+  "extraction_failures": [],
+  "processed_pages": [
+    "left.mdx",
+    "right.mdx"
+  ],
+  "schema_version": 1
+}

@@ -149,13 +149,15 @@ import KapaLauncher from './KapaLauncher.astro';
 				+ '</svg>'
 				+ '<span class="warp-search-ask-ai-row__label">Ask AI</span>'
 				+ '<kbd class="warp-search-ask-ai-row__kbd" aria-hidden="true">' + modKey + '<span class="warp-search-ask-ai-row__kbd-plus">+</span>I</kbd>';
-askAi.addEventListener('click', function () {
+			askAi.addEventListener('click', function () {
 				// KapaLauncher reads the live search input and closes the search
 				// dialog itself, then opens the widget with that query prefilled.
 				var kapaBtn = document.querySelector('.warp-kapa-button');
 				if (kapaBtn) kapaBtn.click();
 			});
-			footer.appendChild(askAi);
+			// Kapa renders no launcher when its integration is unconfigured.
+			// Check on each open so the footer never offers a no-op action.
+			if (document.querySelector('.warp-kapa-button')) footer.appendChild(askAi);
 
 			var hints = document.createElement('div');
 			hints.className = 'warp-search-keyboard-hints';
@@ -259,8 +261,20 @@ askAi.addEventListener('click', function () {
 			if (selectedIndex >= 0) clearSelection();
 		}, { passive: true });
 
+		// Tabbed controls and links own their native keyboard activation.
+		// Discard the input's virtual selection when focus moves to them.
+		dialog.addEventListener('focusin', function (e) {
+			if (!e.target.classList?.contains('pagefind-ui__search-input')) clearSelection();
+		});
+
 		// --- Keyboard handler ---
 		dialog.addEventListener('keydown', function (e) {
+			// Virtual result navigation belongs to the search input only.
+			// Leave focused links/buttons, text selection, IME, and shortcuts alone.
+			// Pagefind already prevents Enter's form submission on this input;
+			// that must not suppress our result/Ask activation.
+			if (e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+			if (!e.target.classList?.contains('pagefind-ui__search-input')) return;
 			var items = getNavigableItems();
 			if (items.length === 0) return;
 
@@ -324,19 +338,8 @@ askAi.addEventListener('click', function () {
 	})();
 </script>
 
-<!-- Scroll the active sidebar link into view after page load.
-     Starlight's SidebarPersister restores scrollTop from sessionStorage,
-     but when navigating via crosslink to a different section, the restored
-     position is stale and the active link ends up off-screen. This script
-     runs after Starlight's inline restoration (which fires synchronously
-     before DOMContentLoaded) and uses `block: 'center'` to place the
-     active link in the middle of the sidebar viewport for orientation.
-     Desktop only -- on mobile the sidebar is a drawer that scrolls
-     independently. -->
-<script is:inline>
-	(() => {
-		if (!matchMedia('(min-width: 50em)').matches) return;
-		const active = document.querySelector('.sidebar-content a[aria-current="page"]');
-	if (active) active.scrollIntoView({ block: 'center' });
-	})();
+<script>
+	import { installCurrentSidebarPage } from '../lib/sidebar-current-page.mjs';
+
+	installCurrentSidebarPage();
 </script>

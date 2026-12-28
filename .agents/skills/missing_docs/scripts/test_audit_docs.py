@@ -301,6 +301,39 @@ class TestSnapshotDispositions(unittest.TestCase):
 
 
 class TestConsistencyAudit(unittest.TestCase):
+    def test_team_deletion_seed_uses_consolidated_membership_page(self):
+        store = (
+            _DOCS_ROOT
+            / ".agents"
+            / "skills"
+            / "missing_docs"
+            / "references"
+            / "consistency_seeds.json"
+        )
+        seed = next(
+            item
+            for item in json.loads(store.read_text(encoding="utf-8"))["seeds"]
+            if item["id"] == "team-deletion-addon-credits"
+        )
+        canonical = "src/content/docs/knowledge-and-collaboration/teams.mdx"
+        retired_paths = (
+            "src/content/docs/enterprise/team-management/teams.mdx",
+            "src/content/docs/factories/teams.mdx",
+        )
+        self.assertIn(canonical, seed["affected_surfaces"])
+        self.assertEqual(seed["surface_dispositions"][canonical], "fixed")
+        self.assertTrue(any(
+            canonical in rule["paths"]
+            for rule in seed["deterministic_rules"]
+        ))
+        for retired in retired_paths:
+            self.assertNotIn(retired, seed["affected_surfaces"])
+            self.assertNotIn(retired, seed["surface_dispositions"])
+            self.assertTrue(all(
+                retired not in rule["paths"]
+                for rule in seed["deterministic_rules"]
+            ))
+
     def test_approved_seed_store_partitions_all_24_findings(self):
         result = audit_docs.audit_consistency(_DOCS_ROOT)
         self.assertEqual(result["total_seeds"], 24)
@@ -311,16 +344,26 @@ class TestConsistencyAudit(unittest.TestCase):
         )
         self.assertEqual(result["accounting"]["unaccounted"], [])
 
-    def test_current_placeholder_remains_a_deterministic_finding(self):
+    def test_removed_placeholder_keeps_owner_confirmation_at_canonical_owner(self):
         result = audit_docs.audit_consistency(_DOCS_ROOT)
         findings = [
             item
             for item in result["findings"]
             if item["seed_id"] == "cloud-concurrency-placeholder"
         ]
-        self.assertEqual(len(findings), 1)
-        self.assertEqual(findings[0]["rule_id"], "no-finalizing-concurrency-placeholder")
-        self.assertEqual(findings[0]["path"], "src/content/docs/platform/faqs.mdx")
+        self.assertEqual(findings, [])
+        blockers = [
+            item for item in result["blockers"]
+            if item["seed_id"] == "cloud-concurrency-placeholder"
+        ]
+        self.assertEqual(len(blockers), 1)
+        self.assertEqual(blockers[0]["status"], "owner_confirmation")
+        self.assertEqual(blockers[0]["owner"], "Product and Billing")
+        self.assertEqual(blockers[0]["inconsistent_surfaces"], [
+            "src/content/docs/platform/access-and-identity.mdx"
+        ])
+        self.assertTrue(blockers[0]["unresolved_question"])
+        self.assertTrue(blockers[0]["recheck_condition"])
 
     def test_resolved_statements_pass_their_rules(self):
         result = audit_docs.audit_consistency(_DOCS_ROOT)
@@ -328,7 +371,7 @@ class TestConsistencyAudit(unittest.TestCase):
         self.assertIn("no-singular-create-run-example", passed)
         self.assertIn("no-five-file-cli-limit", passed)
         self.assertIn("no-old-session-sharing-links", passed)
-        self.assertNotIn("no-finalizing-concurrency-placeholder", passed)
+        self.assertIn("no-finalizing-concurrency-placeholder", passed)
 
     def test_policy_blockers_remain_visible_with_owner_metadata(self):
         result = audit_docs.audit_consistency(_DOCS_ROOT)
@@ -463,6 +506,31 @@ class TestConsistencyAudit(unittest.TestCase):
                     item["severity"] == "high"
                     for item in report["consistency_findings"]
                 )
+            )
+
+
+class TestSlashCommandExtraction(unittest.TestCase):
+    def test_literal_and_constant_backed_names_are_extracted(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            registry = root / "app/src/search/slash_command_menu/static_commands"
+            registry.mkdir(parents=True)
+            registry.joinpath("commands.rs").write_text(
+                'pub const PLAN_NAME: &str = "/plan";\n'
+                'pub const ORCHESTRATE_NAME: &\'static str = "/orchestrate";\n'
+                'pub const UNUSED_NAME: &str = "/unused";\n'
+                'StaticCommand { name: PLAN_NAME }\n'
+                'StaticCommand { name: ORCHESTRATE_NAME }\n'
+                'StaticCommand { name: "/agent" }\n'
+                'StaticCommand { name: UNKNOWN_NAME }\n',
+                encoding="utf-8",
+            )
+            registry.joinpath("commands_tests.rs").write_text(
+                'StaticCommand { name: "/test-only" }\n', encoding="utf-8",
+            )
+            self.assertEqual(
+                audit_docs.parse_slash_commands(root),
+                ["/agent", "/orchestrate", "/plan"],
             )
 
 
@@ -721,6 +789,334 @@ class TestChangelogTriage(unittest.TestCase):
                 audit_docs.read_last_processed_release(
                     refs / "surface_snapshot.json"),
                 "2026.08.18")
+
+
+class TestSurfaceScopedSlashAndOpenAPIQueryParams(unittest.TestCase):
+    def test_missing_required_slash_owners_are_not_covered(self):
+        cases = [
+            ({"gui"}, {}, {"cli": "CLI reference"}, ["GUI"]),
+            ({"gui", "cli"}, {"gui": "Use /usage"}, {}, ["CLI"]),
+            ({"gui", "cli"}, {}, {}, ["GUI", "CLI"]),
+        ]
+        for required, gui_docs, cli_docs, expected in cases:
+            with self.subTest(required=required, gui=gui_docs, cli=cli_docs):
+                self.assertEqual(audit_docs._slash_command_missing_surfaces(
+                    "/usage", required, gui_docs, cli_docs,
+                ), expected)
+
+    def test_gui_command_missing_when_only_cli_owner_exists(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            docs_root = root / "docs/src/content/docs"
+            cli_doc = docs_root / "agents/cli/reference.mdx"
+            cli_doc.parent.mkdir(parents=True)
+            cli_doc.write_text("CLI reference.\n")
+            findings = audit_docs.audit_slash_commands(
+                root / "warp", docs_root, {}, {"changelog": "Use /brand-new"},
+                slash_commands=["/brand-new"],
+            )
+            self.assertEqual(len(findings), 1)
+            self.assertEqual(findings[0]["missing_surfaces"], ["GUI"])
+
+    def test_slash_commands_scoped_to_owning_gui_and_cli_docs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            warp_repo = root / "warp"
+            sc_dir = warp_repo / "app/src/search/slash_command_menu/static_commands"
+            sc_dir.mkdir(parents=True)
+            (sc_dir / "commands.rs").write_text(
+                'pub const USAGE: StaticCommand = StaticCommand {\n'
+                '    name: "/usage",\n'
+                '    supported_surfaces: SlashCommandSurfaces::GuiAndTui { icon_path: "a" },\n'
+                '};\n'
+                'pub const FORK_FROM: StaticCommand = StaticCommand {\n'
+                '    name: "/fork-from",\n'
+                '    supported_surfaces: SlashCommandSurfaces::GuiOnly { icon_path: "b" },\n'
+                '};\n',
+                encoding="utf-8",
+            )
+            docs_root = root / "docs/src/content/docs"
+            gui_doc = docs_root / "agents/capabilities/slash-commands.mdx"
+            cli_doc = docs_root / "agents/cli/reference.mdx"
+            gui_doc.parent.mkdir(parents=True)
+            cli_doc.parent.mkdir(parents=True)
+            gui_doc.write_text("Use `/usage` and `/fork-from`.\n", encoding="utf-8")
+            cli_doc.write_text("CLI reference without usage.\n", encoding="utf-8")
+
+            findings = audit_docs.audit_slash_commands(
+                warp_repo, docs_root, {}, {}, slash_commands=["/usage", "/fork-from"]
+            )
+            self.assertEqual(len(findings), 1)
+            self.assertEqual(findings[0]["command"], "/usage")
+            self.assertEqual(findings[0]["missing_surfaces"], ["CLI"])
+
+            cli_doc.write_text("CLI reference includes `/usage`.\n", encoding="utf-8")
+            findings_after = audit_docs.audit_slash_commands(
+                warp_repo, docs_root, {}, {}, slash_commands=["/usage", "/fork-from"]
+            )
+            self.assertEqual(findings_after, [])
+
+    def test_openapi_query_parameter_drift_detection(self):
+        openapi_yaml = (
+            "openapi: 3.0.3\n"
+            "paths:\n"
+            "  /agent/runs:\n"
+            "    get:\n"
+            "      parameters:\n"
+            "        - name: state\n"
+            "          in: query\n"
+            "        - name: name\n"
+            "          in: query\n"
+            "        - name: model_id\n"
+            "          in: query\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            api_dir = Path(tmp) / "api-and-sdk"
+            api_dir.mkdir(parents=True)
+            doc = api_dir / "index.mdx"
+            doc.write_text(
+                "* `GET /agent/runs`\n"
+                "  List runs with pagination and filters for state, config\\_name, model\\_id.\n",
+                encoding="utf-8",
+            )
+            findings = audit_docs.audit_api_query_parameters(openapi_yaml, api_dir)
+            self.assertEqual(len(findings), 1)
+            self.assertEqual(findings[0]["parameter"], "config_name")
+
+            doc.write_text(
+                "* `GET /agent/runs`\n"
+                "  List runs with pagination and filters for state, name, model\\_id.\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(audit_docs.audit_api_query_parameters(openapi_yaml, api_dir), [])
+
+
+class TestManagedMCPTools(unittest.TestCase):
+    def test_parse_managed_mcp_tools_all_registration_styles(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "logic" / "ai" / "ambient_agents" / "managed_mcp"
+            jira = base / "warp_jira_mcp"
+            jira.mkdir(parents=True)
+            (jira / "catalog.go").write_text(
+                'package warp_jira_mcp\n'
+                'const (\n'
+                '\ttoolGetIssue = "get_issue"\n'
+                '\ttoolDownloadAttachment = "download_attachment"\n'
+                ')\n'
+                'func catalogToolDefs() []toolDef {\n'
+                '\treturn []toolDef{\n'
+                '\t\t{tool: mcp.Tool{Name: toolGetIssue, Description: "get"}},\n'
+                '\t\t{tool: mcp.Tool{Name: toolDownloadAttachment, Description: "dl"}},\n'
+                '\t\t{tool: mcp.Tool{Name: "inline_tool", Description: "lit"}},\n'
+                '\t}\n'
+                '}\n',
+                encoding="utf-8",
+            )
+            (jira / "catalog_test.go").write_text(
+                'package warp_jira_mcp\n'
+                'var _ = mcp.Tool{Name: "test_only_tool"}\n',
+                encoding="utf-8",
+            )
+
+            github = base / "warp_github_mcp"
+            github.mkdir(parents=True)
+            (github / "stacks.go").write_text(
+                'package warp_github_mcp\n'
+                'const toolStackRead = "pull_request_stack_read"\n',
+                encoding="utf-8",
+            )
+            (github / "catalog.go").write_text(
+                'package warp_github_mcp\n'
+                'func catalogToolDefs() []toolDef {\n'
+                '\treturn []toolDef{\n'
+                '\t\ttypedToolDef(toolStackRead, "desc", true, validate),\n'
+                '\t}\n'
+                '}\n',
+                encoding="utf-8",
+            )
+
+            sandbox = base / "warp_linear_sandbox_mcp"
+            sandbox.mkdir(parents=True)
+            (sandbox / "catalog.go").write_text(
+                'package warp_linear_sandbox_mcp\n'
+                'func catalogToolDefs() []toolDef {\n'
+                '\treturn []toolDef{\n'
+                '\t\ttool("get_issue", "Get issue.", reg),\n'
+                '\t}\n'
+                '}\n'
+                'func tool(name, desc string, reg func()) toolDef {\n'
+                '\treturn toolDef{tool: mcp.Tool{Name: name}}\n'
+                '}\n',
+                encoding="utf-8",
+            )
+
+            util = base / "mcputil"
+            util.mkdir(parents=True)
+            (util / "helper.go").write_text(
+                'package mcputil\n'
+                'var _ = mcp.Tool{Name: "ignored_helper"}\n',
+                encoding="utf-8",
+            )
+
+            parsed = audit_docs.parse_managed_mcp_tools(Path(tmp))
+            self.assertEqual(
+                parsed,
+                {
+                    "warp_github_mcp": ["pull_request_stack_read"],
+                    "warp_jira_mcp": ["download_attachment", "get_issue", "inline_tool"],
+                    "warp_linear_sandbox_mcp": ["get_issue"],
+                },
+            )
+
+    @unittest.skipUnless(
+        SERVER is not None and SERVER.exists(),
+        "requires sibling warp-server checkout",
+    )
+    def test_parse_managed_mcp_tools_real_server(self):
+        parsed = audit_docs.parse_managed_mcp_tools(SERVER)
+        self.assertIn("warp_jira_mcp", parsed)
+        self.assertIn("download_attachment", parsed["warp_jira_mcp"])
+        self.assertIn("get_issue", parsed["warp_jira_mcp"])
+        total = sum(len(v) for v in parsed.values())
+        self.assertGreaterEqual(
+            total,
+            audit_docs.EXTRACTION_FLOORS["managed MCP tools"],
+        )
+
+    def test_diff_snapshots_managed_mcp_tools(self):
+        base_snap = {
+            "flags": {},
+            "cli_commands": [],
+            "cli_flags": {},
+            "api_routes": [],
+            "slash_commands": [],
+            "settings": {},
+            "web_routes": [],
+            "server_tools": [],
+            "bundled_skills": {},
+        }
+        new_snap = {
+            **base_snap,
+            "managed_mcp_tools": {
+                "warp_jira_mcp": ["download_attachment", "get_issue"],
+                "warp_linear_sandbox_mcp": ["get_issue"],
+            },
+        }
+        first_run = audit_docs.diff_snapshots(base_snap, new_snap)
+        self.assertIn(
+            ("surface_type_added", "managed_mcp_tools", "low"),
+            [(f["change"], f["surface"], f["severity"]) for f in first_run],
+        )
+
+        old_snap = {
+            **base_snap,
+            "managed_mcp_tools": {
+                "warp_jira_mcp": ["get_issue", "legacy_tool"],
+                "warp_linear_sandbox_mcp": ["get_issue"],
+            },
+        }
+        delta = audit_docs.diff_snapshots(old_snap, new_snap)
+        self.assertEqual(
+            [(f["change"], f["surface"], f["severity"]) for f in delta],
+            [
+                ("managed_mcp_tool_added", "warp_jira_mcp: download_attachment", "medium"),
+                ("managed_mcp_tool_removed", "warp_jira_mcp: legacy_tool", "medium"),
+            ],
+        )
+
+
+
+class TestDeferredSurfaceTracking(unittest.TestCase):
+    def test_defer_advance_resolve_cycle_with_no_fresh_delta(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            snap_v1 = {"schema_version": 2, "flags": {}}
+            snap_v2 = {"schema_version": 2, "flags": {"StagingOnlyFlag": "preview"}}
+            fp_v1 = audit_docs.snapshot_fingerprint(snap_v1)
+            fp_v2 = audit_docs.snapshot_fingerprint(snap_v2)
+            disp_path = tmp / audit_docs.SNAPSHOT_DISPOSITIONS_FILENAME
+            deferred_path = tmp / audit_docs.DEFERRED_SURFACES_FILENAME
+
+            # Step 1: Defer a fresh delta and advance snapshot v1 -> v2
+            fresh_changes = [{"change": "flag_added", "surface": "StagingOnlyFlag"}]
+            disp_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": audit_docs.SNAPSHOT_DISPOSITION_SCHEMA_VERSION,
+                        "snapshot_fingerprint": fp_v1,
+                        "dispositions": [
+                            {
+                                "change": "flag_added",
+                                "surface": "StagingOnlyFlag",
+                                "disposition": "deferred",
+                                "evidence": "Gate 0: staging-only in warp-server",
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                audit_docs.snapshot_disposition_errors(
+                    fresh_changes, disp_path, fp_v1, pending_deferred=[]
+                ),
+                [],
+            )
+            tracked = audit_docs.sync_deferred_surfaces(deferred_path, disp_path, fp_v2)
+            self.assertEqual(len(tracked), 1)
+            self.assertEqual(tracked[0]["surface"], "StagingOnlyFlag")
+
+            # Step 2: Subsequent run has NO fresh delta (changes == []), but resolves the deferred item
+            disp_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": audit_docs.SNAPSHOT_DISPOSITION_SCHEMA_VERSION,
+                        "snapshot_fingerprint": fp_v2,
+                        "dispositions": [
+                            {
+                                "change": "flag_added",
+                                "surface": "StagingOnlyFlag",
+                                "disposition": "documented",
+                                "evidence": "Promoted to prod and documented in PR #999",
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            pending = audit_docs.load_deferred_surfaces(deferred_path)
+            self.assertEqual(
+                audit_docs.snapshot_disposition_errors(
+                    [], disp_path, fp_v2, pending_deferred=pending
+                ),
+                [],
+            )
+            tracked_after = audit_docs.sync_deferred_surfaces(deferred_path, disp_path, fp_v2)
+            self.assertEqual(tracked_after, [])
+
+            # Step 3: Unknown extra disposition (neither fresh delta nor pending deferred) is still rejected
+            disp_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": audit_docs.SNAPSHOT_DISPOSITION_SCHEMA_VERSION,
+                        "snapshot_fingerprint": fp_v2,
+                        "dispositions": [
+                            {
+                                "change": "flag_added",
+                                "surface": "UnknownPhantomFlag",
+                                "disposition": "internal",
+                                "evidence": "Not a real delta",
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            errors = audit_docs.snapshot_disposition_errors(
+                [], disp_path, fp_v2, pending_deferred=tracked_after
+            )
+            self.assertEqual(len(errors), 1)
+            self.assertIn("UnknownPhantomFlag", errors[0])
 
 
 if __name__ == "__main__":

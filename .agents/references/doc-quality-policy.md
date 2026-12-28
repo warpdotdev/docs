@@ -3,7 +3,7 @@
 Canonical reference for the agent-authored-content quality program (GROW-6092).
 Every content-generating skill that opens or updates a PR in this repo —
 `draft_docs` and its type-specific skills, `release_updates`, the AEO skills,
-`missing_docs`, `sync_terminology`, `sync-error-docs`, `sync-openapi-spec`,
+`missing_docs`, `sync_terminology`, `sync-error-docs`,
 `docs-seo-audit`, `afdocs-fix`, `update-changelog`, and `improve-drafting-skills`
 — follows this contract before requesting human review. `create_pr` is the
 shared finalization path for skills that hand off to it; skills that open PRs
@@ -14,6 +14,8 @@ and classification) and `check_pr_contract.py` (the CI-callable checker). This
 document is the single source of truth for the *rules*; the code enforces them.
 
 ## Scope
+
+Compliance claims follow `.agents/references/compliance-claims-policy.md`. This is an exception to generic source verification and `VERIFY` handling: source code or existing docs cannot establish Security or Legal approval. Omit unsupported compliance promises from public content, flag them in the PR evidence, and request changes when they remain. A Docs override does not replace the required approval.
 
 This program covers every agent-authored content PR in `warpdotdev/docs` —
 `draft_*`, `release_updates`, AEO, `missing_docs`, and any other recurring
@@ -125,10 +127,10 @@ cannot pass as `low`. Docs resolves or removes the marker before merging.
 
 ## Independent review (`review-docs-pr`)
 
-Every agent-marked PR gets an independent `review-docs-pr` pass, dispatched by
-`.github/workflows/agent-docs-review.yml` on open/label/synchronize/reopen/
-ready-for-review, pinned to the exact head SHA (stale-SHA runs are cancelled).
-The pass:
+Arrange an independent `review-docs-pr` pass for agent-marked PRs, pinned to
+the evaluated head SHA. There is no broad automatic review or approval
+workflow. The bounded advisory usability automation below does not replace
+this pass. Independent review:
 
 - Re-validates the declared risk level against the diff.
 - Verifies technical claims against the cited source files when required.
@@ -148,6 +150,8 @@ All content-generating skills share one compression contract:
   (`~600` words for a quickstart; `<=1500` words for a combined feature page).
 - Run the deletion-only "Cut again" pass (see `draft_docs/SKILL.md` step 6.5 /
   `AGENTS.md` → Voice & tone) before opening the PR.
+- Apply `AGENTS.md` → Procedural → Reader-understanding test before cutting
+  instructional context; budgets do not authorize losing facts or changing page purpose.
 - Keep callouts within the existing linted budget (at most one or two per
   page, never consecutive) and do not duplicate parent-page or reference
   material.
@@ -161,6 +165,33 @@ technical-accuracy checks.
 `.agents/skills/doc_quality_policy/check_compression_contract.py` implements
 the mechanically checkable parts (word budget, callout count) for a given
 content type.
+
+## Usability validation
+
+Every content-generating skill, including direct PR-producing paths, runs
+`.agents/skills/validate_docs_usability/SKILL.md` after drafting and mechanical
+checks and before substantive content is ready for review. Apply
+[the canonical method](docs-usability-validation.md) for scope, evidence,
+readiness, and the `## Usability validation` record. Mechanical and generated
+updates need only affected navigation and link checks; governance-only work
+needs relevant workflow tests.
+
+Independent review repeats representative high-impact journeys at the evaluated
+head. Report primary-task blockers as important findings and minor friction as
+suggestions. Record untested primary journeys and pending human acceptance
+without treating absent browser tooling alone as a blocker. A draft PR may
+remain open to obtain a preview or discuss findings.
+
+This is a workflow requirement, not a new machine-enforced PR-body contract.
+The existing contract checker still validates risk metadata and VERIFY
+accounting only. Usability does not replace source verification, compliance
+approval, shipped-availability checks, or engineering review.
+
+The advisory [usability workflow](../../.github/workflows/docs-usability.yml)
+records scope for human-authored PRs without requiring an agent label.
+Evaluator execution is disabled pending enforced isolation. See
+[prerequisites, outcomes, and retries](docs-usability-automation.md) before
+relying on it. A successful orchestration job is not a completed walkthrough.
 
 ## Feedback tags
 
@@ -185,7 +216,6 @@ for the enforcement test.
 - `aeo_new_guide_recommendations`
 - `sync_terminology`
 - `sync-error-docs`
-- `sync-openapi-spec`
 - `docs-seo-audit`
 - `afdocs-fix`
 - `update-changelog`
