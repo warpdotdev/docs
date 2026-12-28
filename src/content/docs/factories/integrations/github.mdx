@@ -53,6 +53,20 @@ If your factory's GitHub skill still instructs agents to use `gh`, update it usi
 
 Start a new Warp-hosted run and ask the agent to list open pull requests in a connected repository. Confirm the run uses GitHub MCP tools rather than `gh`.
 
+### Signed commits
+
+Warp's GitHub App can sign commits created during factory runs so they appear as **Verified** on GitHub. Commit signing requires [GitHub MCP](#github-mcp) (`github.mcpEnabled: true`).
+
+Set `verifiedCommits: true` alongside `mcpEnabled: true` under `github` in `factory.yaml`:
+
+```yaml title="factory.yaml"
+github:
+  mcpEnabled: true
+  verifiedCommits: true
+```
+
+For a Warp-managed factory, open **Factory definition** in the [factory dashboard](/factories/factory-dashboard/), edit `factory.yaml`, and save. For a definition hosted in your own repository, merge the change into the production branch. See [`github.verifiedCommits`](/factories/factory-as-code/#githubverifiedcommits).
+
 ## Add a custom automation
 
 For events without a default automation, add a GitHub trigger and narrow it with the filters below. See [editing automation filters](/factories/automations/#edit-filters-on-an-automation).
