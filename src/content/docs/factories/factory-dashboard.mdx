@@ -26,15 +26,14 @@ To create credentials or grant workers access, see [managing secrets for factory
 
 **Metrics** is a factory's landing page. It shows the same view as the team-wide **Metrics** page in the sidebar, locked to the selected factory and adding the **Scorers** tab.
 
-Choose a date range (**Last 7 days**, **Last 30 days**, **Last 90 days**, or **Custom…**) and switch between category tabs. The list below covers both the factory and team-wide **Metrics** pages (**Productivity** opens by default):
+Choose a date range (**Last 7 days**, **Last 30 days**, **Last 90 days**, or **Custom…**) and switch between category tabs:
 
-* **Productivity** - PRs opened, shipped, and abandoned, median first review wait, PR throughput, merged PR code throughput (lines added and deleted), Cycle time (DORA), revert rate, and an expandable user breakdown table.
-* **Efficiency** - Cost per merged PR, PRs merged per $1K, agent hours per merged PR, breakdowns by automation and user (including an expandable user table), and the Most expensive PRs table.
+* **Spend** - Total, inference, compute, and platform spend, agent hours, and breakdowns by model, harness, and background activity.
+* **Efficiency** - Cost per merged PR, PRs merged per $1K, agent hours per merged PR, breakdowns by automation and user, and the Most expensive PRs table.
+* **Productivity** - PRs opened, shipped, and abandoned, median first review wait, PR throughput, Cycle time (DORA), and revert rate.
+* **Scorers** - Overall pass rate, runs evaluated, lowest and improving Scorers, pass-rate trends, and per-Scorer cards (available in a factory's **Metrics** page only).
 * **Autonomy** - Human touchpoints per merged PR across PR activity and human follow-ups on linked factory tasks.
-* **Spend** - Total, inference, compute, and platform spend, agent hours, breakdowns by model, harness, and background activity, and an expandable user breakdown table.
-* **Scorers** *(factory view only)* - Overall pass rate, runs evaluated, lowest and improving Scorers, pass-rate trends, and per-Scorer cards.
-* **Adoption** *(team-wide view only)* - Share of merged PRs attributed to factories, factory versus non-factory merged PRs, active factories, top contributors of merged non-factory PRs by repository and by user, and an expandable user breakdown table.
-* **Health** - Execution start latency (p50 and p95), median execution time, p50 time to first token, execution error rate and breakdown by type (Warp, user config, and integration), webhook delivery success, top errors, and slowest executions.
+* **Adoption** - Share of merged PRs attributed to factories, factory versus non-factory merged PRs, active factories, and top contributors of merged non-factory PRs by repository and by user.
 
 Use the **User** and **Automation** filters on **Spend**, **Efficiency**, **Productivity**, and **Scorers**. See [Read metrics on the Metrics page](/factories/measure-and-improve/#read-metrics-on-the-dashboard-page) for metric definitions, attribution rules, and code-host requirements.
 
