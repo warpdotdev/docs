@@ -57,12 +57,12 @@ Estimated inference costs apply to runs starting on December 17, 2026 and do not
 
 A run is a single worker execution. A request can span several runs as different workers pick it up, and related runs group under their parent in the list. In the sidebar, click **Runs** to see the runs you have access to across your team.
 
-Open a run to see its timeline, cost, and child runs. When a parent run has active child workers, a running-workers chip above the chat composer shows how many workers are running (or need attention); click it to open an active worker's transcript. For supported customer-paid inference, run costs include [estimated inference costs](#estimated-inference-costs). From there you can view the worker's full session, stop or score the run, or turn it into a benchmark task.
+Open a run to see its timeline, cost, and child runs. For supported customer-paid inference, run costs include [estimated inference costs](#estimated-inference-costs). From there you can view the worker's full session, stop or score the run, or turn it into a benchmark task.
 
 To retrieve a report or share a plan, screenshot, or recording, see [Finding and sharing artifacts](/factories/artifacts/). Alternatively, you can use [preview URLs](/factories/preview-urls/) to open a running sandbox server in your browser. A work item's results can come from several workers, not only the foreman's conversation.
 
 :::note
-Run pages don't include a chat input. **View worker** opens the worker's [shared agent session](/platform/viewing-cloud-agent-runs/), the conversation where you can inspect commands, outputs, and follow-up messages. You can send instructions while the sandbox is active; after it shuts down, the link opens the transcript.
+Run pages don't include a chat input. **View worker** opens the worker's [shared agent session](/platform/viewing-cloud-agent-runs/), the conversation where you can inspect commands, outputs, and follow-up messages. You can send instructions while the sandbox is active; after it shuts down, the link opens the transcript. When a parent session has active child workers, a running-workers chip above its chat composer shows how many workers are running (or need attention). Click the chip to open the list of active workers, then select a worker to open its session (or its run page when no conversation exists yet).
 :::
 
 ## View and edit a blueprint

@@ -40,9 +40,11 @@ oz secret update --team --value VERCEL_DEPLOYS_WEBHOOK_SECRET
 
 Then open the webhook on the **Webhooks** tab inside **Automations** and toggle **Enabled** on. Enabling it applies the webhook's definition again, which reads the new value.
 
-## Creating the webhook in a definition that lives in GitHub
+<span id="creating-the-webhook-in-a-definition-that-lives-in-github" />
 
-A GitHub-backed factory has no dashboard editing, and a change applies only when it lands on the production branch. Order the steps so the change that enables the webhook is also the one that applies the secret:
+## Creating the webhook in a definition hosted in your own repository
+
+A factory whose definition lives in your own GitHub, GitLab, or Azure DevOps repository has no dashboard editing, and a change applies only when it lands on the production branch. Order the steps so the change that enables the webhook is also the one that applies the secret:
 
 1. On the team's **Secrets** page, create a secret such as `VERCEL_WEBHOOK_SECRET` with a temporary placeholder value that isn't used anywhere else. A webhook file must name a secret that already exists.
 2. Add `webhooks/vercel.yaml` with the webhook disabled, and merge it to the production branch:
@@ -68,7 +70,7 @@ Creating the webhook with `enabled: true` from the start rejects every delivery 
 ## Troubleshooting
 
 **Vercel deliveries get `401`**\
-The secret Warp verifies with doesn't match the one Vercel signs with: the placeholder is still in place, or you updated the secret but the webhook's definition hasn't applied since. Confirm the value against the webhook's settings in Vercel, then toggle **Enabled** off and on in the factory dashboard, or on a GitHub-backed factory merge a change to the production branch.
+The secret Warp verifies with doesn't match the one Vercel signs with: the placeholder is still in place, or you updated the secret but the webhook's definition hasn't applied since. Confirm the value against the webhook's settings in Vercel, then toggle **Enabled** off and on in the factory dashboard, or on a definition hosted in your own repository merge a change to the production branch.
 
 ## Related pages
 
