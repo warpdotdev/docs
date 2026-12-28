@@ -1056,7 +1056,7 @@ The compute size. Set both `vcpus` and `memoryGb`, or omit `instanceShape` for t
 
 ### `platform`
 
-Required for a standalone runner. To inherit the platform from an imported runner, set `extends` and omit `platform`.
+Set `platform` to configure the runner's operating system and architecture. This field is required unless the runner file uses `extends`. To keep the imported runner's platform settings, omit `platform`.
 
 | `platform.os` | `platform.arch` | OS-specific settings |
 | --- | --- | --- |
