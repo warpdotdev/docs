@@ -37,7 +37,7 @@ If any changes fail to apply, the agent reports which changes failed and continu
 * **Access to the run** - You need permission to submit follow-ups for the run. For team runs, this is typically any team member. Cloud runs that originated from a local-to-cloud handoff can be continued only by the user who created them, not by other team members.
 
 :::caution
-Cloud-to-cloud handoff relies on a snapshot from the prior session. Older cloud runs that don't have a snapshot on file can't be handed off; start a new run instead.
+Workspace state restoration relies on a snapshot from the prior session. Older cloud runs without a snapshot on file still continue with the same conversation, but start from a clean workspace without restored uncommitted changes.
 :::
 
 ## Sending a follow-up
