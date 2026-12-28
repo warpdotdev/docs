@@ -16,7 +16,7 @@ When the factory needs an answer, reply in Linear, or open the live run to steer
 
 * A factory with the workers and repositories needed for Linear work. See the [Warp Factories quickstart](/factories/quickstart/).
 * A Warp team owner or admin on self-serve, or workspace owner or admin on Enterprise, to establish a new shared Linear connection. Once Linear is connected, a factory [Editor](/factories/permissions/) can attach it to a factory.
-* A Linear workspace admin to authorize the Warp app for the workspace.
+* A Linear workspace admin to authorize the Warp app for the workspace, or [a setup request to someone who can](/factories/connect-your-factory/#request-setup-from-an-administrator).
 * A Warp account linked to your Linear user to start agent sessions.
 * Repository access through the factory's connected code host for code changes and pull requests, separate from Linear authorization. Follow the [GitHub](/factories/integrations/github/), [GitLab](/factories/integrations/gitlab/), [Azure DevOps](/factories/integrations/azure-devops/), or [other code-forge](/factories/code-forges/other-code-forges/) setup for your repositories.
 
@@ -24,8 +24,8 @@ When the factory needs an answer, reply in Linear, or open the live run to steer
 
 Authorize the workspace connection once, then select the Linear teams each factory handles. You don't need a separate environment for factory routing.
 
-1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open the top-level **Integrations** page and select **Linear**. If it already shows "Connected", continue with [factory team selection](#connect-linear).
-2. Click **Connect**. In the Linear authorization tab, choose your workspace, review the requested access, and authorize Warp.
+1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open Linear setup during factory creation, from the factory's **Settings**, or from workspace or team admin integration settings. If it already shows "Connected", continue with [factory team selection](#connect-linear).
+2. Click **Connect** to authorize Warp in Linear, or [send a setup request](/factories/connect-your-factory/#request-setup-from-an-administrator) so a Linear workspace admin can authorize it from the approval link.
 3. Return to Warp and confirm Linear shows "Connected". If it doesn't, finish authorization in the Linear tab and return to Warp.
 4. [Connect Linear to the factory](#connect-linear) and select the teams whose requests it handles. Workspace authorization alone doesn't select those teams.
 
@@ -191,7 +191,7 @@ After reconnecting, open the factory's **Settings**, click **Integrations**, and
 
 Removing the shared connection affects every factory using it, not only the factory you are viewing. You need permission to manage workspace integrations.
 
-1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open the top-level **Integrations** page and select **Linear**.
+1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open workspace or team admin integration settings and select **Linear**.
 2. Click **Remove Linear**, review the scope in the confirmation, then click **Delete**.
 3. Confirm Warp reports that the Linear integration was removed and the connection no longer shows "Connected".
 

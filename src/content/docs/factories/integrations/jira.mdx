@@ -22,13 +22,13 @@ For a new shared Jira connection, involve your Warp team owner or admin on self-
 
 Connect your Jira Cloud site to your Warp team or workspace before selecting projects for a factory.
 
-1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open the top-level **Integrations** page, select **Jira**, and click **Connect**. You can also start Jira setup while creating a factory. Reuse an already connected site instead of reinstalling it.
+1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, start Jira setup while creating a factory, from the factory's **Settings**, or from workspace or team admin integration settings. Reuse an already connected site instead of reinstalling it.
 2. Open the installation link, choose your Jira Cloud site, review the requested permissions, and install the Warp app.
 3. In Jira, open **Apps** > **Manage apps**, find **Warp**, and click **Configure** or **Get Started**.
 4. Click **Connect to Warp**, sign in to Warp if prompted, and finish connecting the site to your workspace.
 5. Return to the Jira configuration page and confirm it says "Connected to Warp", then continue with [factory project selection](#connect-jira-and-add-an-automation).
 
-If you aren't a Jira site admin, choose **Someone else** during setup and email the request or copy the approval link to a site admin. The link expires after seven days. You can resend or revoke it while the request is pending. The site admin installs the app, opens its **Configure** or **Get Started** page, verifies the workspace and requester, and clicks **Approve**. Once the site is connected, return to Warp to select the factory's projects.
+If you aren't a Jira site admin, enter the Atlassian site and [send a setup request](/factories/connect-your-factory/#request-setup-from-an-administrator). The site admin installs the app, opens its **Configure** or **Get Started** page, verifies the workspace and requester, and approves the named setup request instead of starting a separate **Connect to Warp** flow. Once the site is connected, return to Warp to select the factory's projects.
 
 ## Connect Jira and add an automation
 
@@ -182,7 +182,7 @@ To withdraw the app's site access, a site admin manages or uninstalls it in [Atl
 
 ## Troubleshooting
 
-* **Warp is unavailable in Jira** - Confirm the Warp app is installed on the Jira Cloud site. On the app's **Configure** page, click **Connect to Warp** if the installation isn't connected to a workspace. If someone else is completing setup, confirm that their setup link is still active.
+* **Warp is unavailable in Jira** - Confirm the Warp app is installed on the intended Jira Cloud site. On the app's **Configure** page, click **Connect to Warp** for direct setup, or approve the named request for delegated setup. For an inactive link, see [managing pending requests](/factories/connect-your-factory/#manage-pending-requests).
 * **No run starts** - Confirm an enabled automation exists for the event you're testing, its agent is available, and its project and label filters, or JQL query, match the work item. For `app_mentioned`, also check any keyword filter against the comment text.
 * **Jira asks you to connect an account** - [Link your own Jira account to Warp](#connecting-your-jira-account-to-warp), then retry the assignment or mention. Installing the app and connecting the site doesn't link every teammate's account.
 * **Jira tools say the automation's creator needs to connect** - The automation creator must link their Jira account to Warp using the tool response's **Connect Warp** link.
