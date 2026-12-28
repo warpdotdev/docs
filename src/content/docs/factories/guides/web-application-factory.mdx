@@ -38,7 +38,7 @@ For user-facing changes, a verification worker builds and starts the app, exerci
 
 ## Connect the repositories
 
-In the factory-managed workspace, the factory checks out listed repositories on every run by default unless you mark an entry `deferred: true` for on-demand checkout. List every repository the app ships from, and see [`repositories`](/factories/factory-as-code/#repositories) for configuration options.
+In the factory-managed workspace, the factory checks out listed repositories on every run by default. Entries marked `deferred: true` are checked out on demand unless the run requires them at startup. List every repository the app ships from, and see [`repositories`](/factories/factory-as-code/#repositories) for the full configuration rules.
 
 1. Identify the repositories your team uses to maintain and deploy the app, including both frontend and backend code. Exclude services that other teams own and deploy independently.
 2. Add each repository to the existing factory definition, retaining its blueprint. If the frontend and backend share a repository, add it once. If they live in separate repositories, add both.

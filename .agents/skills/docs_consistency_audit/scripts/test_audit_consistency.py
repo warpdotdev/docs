@@ -2509,7 +2509,44 @@ class AutoFixPlannerTests(unittest.TestCase):
                 doc_path="src/content/docs/d.mdx",
                 canonical_source="docs-prose",
             ),
+            "f-generated-tie": self.make_finding(
+                "f-generated-tie",
+                category="api",
+                auth_source_class="generated-reference",
+                auth_repo="warpdotdev/docs",
+                auth_path="src/content/docs/api/a.mdx",
+                doc_source_class="generated-reference",
+                doc_path="src/content/docs/api/b.mdx",
+                canonical_source="src/content/docs/api/a.mdx",
+            ),
+            "f-prose-stale-tie": self.make_finding(
+                "f-prose-stale-tie",
+                category="product-behavior",
+                verdict="stale",
+                auth_source_class="docs-prose",
+                auth_repo="warpdotdev/docs",
+                auth_path="src/content/docs/e.mdx",
+                doc_source_class="docs-prose",
+                doc_path="src/content/docs/f.mdx",
+                canonical_source="src/content/docs/e.mdx",
+            ),
         }
+        # Ambiguous higher-rank selector matching two highest-rank claims must be rejected.
+        f_multi_auth = self.make_finding(
+            "f-multi-auth-ambiguous",
+            category="settings-default",
+            auth_source_class="public-source-derived",
+            auth_repo="warpdotdev/warp",
+            auth_path="app/src/settings/a.rs",
+            doc_path="src/content/docs/g.mdx",
+            canonical_source="public-source-derived",
+        )
+        second_auth = copy.deepcopy(f_multi_auth["claims"][0])
+        second_auth["claim_id"] = "sha256:" + "9" * 64
+        second_auth["source"]["path"] = "app/src/settings/b.rs"
+        f_multi_auth["claims"].insert(1, second_auth)
+        findings["f-multi-auth-ambiguous"] = f_multi_auth
+
         plan = audit.plan_auto_fixes(findings, self.rules, [], "2026-12-28", [])
         self.assertEqual(
             [item["finding_id"] for item in plan["selected_findings"]],
@@ -2520,8 +2557,14 @@ class AutoFixPlannerTests(unittest.TestCase):
             ["src/content/docs/factories/guides/web-application-factory.mdx"],
         )
         reasons = {item["finding_id"]: item["reason"] for item in plan["skipped_ineligible"]}
-        self.assertEqual(reasons["f-doc-tie-policy"], "no_clear_public_authority")
-        self.assertEqual(reasons["f-doc-ambiguous"], "no_clear_public_authority")
+        for fid in (
+            "f-doc-tie-policy",
+            "f-doc-ambiguous",
+            "f-generated-tie",
+            "f-prose-stale-tie",
+            "f-multi-auth-ambiguous",
+        ):
+            self.assertEqual(reasons[fid], "no_clear_public_authority")
 
     def test_deduplication_ignores_state_pr_and_skips_covered_findings_and_files(self):
         findings = {
@@ -2916,9 +2959,10 @@ class NotificationAutoFixTests(unittest.TestCase):
             fix_summary={"status": "opened", "fixed_finding_ids": [fid1], "fixed_titles": ["Repository checkout contradiction"]},
         )
         self.assertIn(
-            "*Action needed:* Review and merge <https://github.com/warpdotdev/docs/pull/1299|Draft fix PR> once checks pass.",
+            "*Action needed:* Review <https://github.com/warpdotdev/docs/pull/1299|Draft fix PR> and confirm the proposed docs edits.",
             opened_res["message"],
         )
+        self.assertNotIn("merge", opened_res["message"].lower())
 
         opened_with_remaining = audit.render_notification(
             artifact_multi,
@@ -2926,8 +2970,41 @@ class NotificationAutoFixTests(unittest.TestCase):
             fix_summary={"status": "opened", "fixed_finding_ids": [fid1], "fixed_titles": ["Repository checkout contradiction"]},
         )
         self.assertIn(
-            "*Action needed:* Review <https://github.com/warpdotdev/docs/pull/1299|Draft fix PR> and decide how to resolve the remaining unfixed findings.",
+            "*Action needed:* Review <https://github.com/warpdotdev/docs/pull/1299|Draft fix PR> for the auto-fixed findings, and decide how to resolve the 1 remaining unfixed finding above.",
             opened_with_remaining["message"],
+        )
+
+        # Overflow (> 3 findings): directs human to shown items + audit history, distinguishing fixed vs unfixed.
+        overflow_items = []
+        for idx in range(4):
+            ov = copy.deepcopy(item1)
+            ov.update({"finding_id": f"sha256:{idx}" + "e" * 63, "title": f"Overflow finding {idx}", "severity": "high"})
+            overflow_items.append(ov)
+        artifact_overflow = {
+            "coverage": "complete",
+            "summary": {"new": 4, "changed": 0, "resolved": 0, "existing": 0, "active": 4},
+            "report_context": {"pages_extracted": 4, "total_pages": 400},
+            "lifecycle_changes": overflow_items,
+        }
+        overflow_res = audit.render_notification(artifact_overflow)
+        self.assertIn("+1 more in audit history.", overflow_res["message"])
+        self.assertIn(
+            "*Action needed:* Review the 3 unfixed findings shown above and 1 more in audit history",
+            overflow_res["message"],
+        )
+
+        mixed_overflow_res = audit.render_notification(
+            artifact_overflow,
+            fix_pr_url="https://github.com/warpdotdev/docs/pull/1300",
+            fix_summary={
+                "status": "opened",
+                "fixed_finding_ids": [overflow_items[0]["finding_id"]],
+                "fixed_titles": [overflow_items[0]["title"]],
+            },
+        )
+        self.assertIn(
+            "*Action needed:* Review <https://github.com/warpdotdev/docs/pull/1300|Draft fix PR> for the auto-fixed findings, and decide how to resolve the 3 remaining unfixed findings (2 shown above, 1 more in audit history).",
+            mixed_overflow_res["message"],
         )
 
         resolved_item = copy.deepcopy(item1)

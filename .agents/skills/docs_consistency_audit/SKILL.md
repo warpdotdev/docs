@@ -42,15 +42,16 @@ A finding is eligible for automated fixing only when all of the following hold:
   and its category rule in `references/authority_rules.json` does not set
   `"automated_resolution": false` or hit an unresolved `"authority_tie": "human-review"`.
 - The edit complies with `.agents/references/compliance-claims-policy.md`.
-- A participating public claim is identified by `canonical_source` as the clear authority:
+- A participating public claim is identified by `canonical_source` as the sole authority:
   either it has a public authoritative `source_class` (`public-source-derived`,
   `generated-visible-help`, `public-cli-source`, `released-openapi`, `generated-reference`,
-  `terminology-glossary`, `content-variables`, `canonical-doc`, or `docs-prose`) that
-  outranks the conflicting docs claim, or—for straightforward non-policy doc-vs-doc
-  contradictions at equal rank where the category does not require `"authority_tie": "human-review"`—
-  `canonical_source` unambiguously names the authoritative public docs page/claim while
-  leaving at least one other editable docs claim as the target to update. Ambiguous
-  doc-vs-doc ties without a clear `canonical_source` stay human-review-only.
+  `terminology-glossary`, `content-variables`, or `canonical-doc`) that strictly outranks
+  the conflicting docs claim and matches `canonical_source` uniquely, or—for straightforward
+  non-policy `contradiction` findings between editable public `docs-prose` pages under
+  `src/content/docs/` where the category does not set `"authority_tie": "human-review"`—
+  `canonical_source` unambiguously matches exactly one canonical claim/page while leaving
+  at least one other editable docs page as the target. Equal-rank generated-reference ties,
+  equal-rank `stale` findings, and ambiguous selectors stay human-review-only.
 - At least one non-authoritative claim targets a `warpdotdev/docs` file under `src/content/docs/`.
 - Neither the `finding_id` (in any open PR body) nor its target docs files (in any open
   `factory/docs-consistency-fixes-*` PR) are already covered by an open PR (ignoring
