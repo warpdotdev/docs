@@ -1,0 +1,6 @@
+issuer: https://token.actions.githubusercontent.com
+subject: repo:warpdotdev/oz-agent-worker:ref:refs/heads/main
+claim_pattern:
+  job_workflow_ref: warpdotdev/oz-agent-worker/\.github/workflows/sync_docs\.yml@refs/heads/main
+permissions:
+  contents: write
