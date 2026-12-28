@@ -10,7 +10,7 @@ next: false
 
 Use Warp Factories to coordinate frontend and backend changes that ship together. Workers run the app's checks and verify user-facing changes in a browser.
 
-Use Warp's [`warp/core@^1` shared blueprint](/factories/shared-components/) to keep its existing stages and customize their instructions for your app. Follow the shared-components instructions for parameters and worker assignments. If you need different stages or outputs, including a separate `verify` stage, define them directly in `factory.yaml` using the setup instructions below. Adapt the verification worker's resources from the [`ui-verification` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/ui-verification).
+Use Warp's [`warp/core@^1` shared blueprint](/factories/shared-components/) to keep its existing stages and customize their instructions for your app. Follow the Factory Components instructions for parameters and worker assignments. If you need different stages or outputs, including a separate `verify` stage, define them directly in `factory.yaml` using the setup instructions below. Adapt the verification worker's resources from the [`ui-verification` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/ui-verification).
 
 ## How a web application factory is organized
 
@@ -232,7 +232,7 @@ which labels, access, and test accounts I still have to create.
 ## Related pages
 
 * [Verifying changes with Computer Use in your factory](/factories/use-cases/computer-use-verification/) - The full verification worker, skill, and evidence-sharing settings
-* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` with parameters and overlays, or eject it to edit stages directly
+* [Using Factory Components](/factories/shared-components/) - Customize `warp/core@^1` with parameters and overlays, or eject it to edit stages directly
 * [Coordinating changes across multiple repositories](/factories/guides/multi-repository-factory/) - When the frontend and backend live in separate repositories
 * [Runners for Warp Factories](/factories/runners/) - Images, instance sizes, and setup command behavior
 * [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Look up the specification for factory definitions

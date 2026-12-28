@@ -94,7 +94,7 @@ Configure planning, implementation, and review to follow the instructions below.
 
 Where you configure these instructions depends on your blueprint:
 
-* **Shared blueprint (`warp/core@^1`)** - Use stage `params` in `factory.yaml` to add instructions, reference the shared skill, and supply repository checks. See [Using shared factory components](/factories/shared-components/) for the available parameters.
+* **Shared blueprint (`warp/core@^1`)** - Use stage `params` in `factory.yaml` to add instructions, reference the shared skill, and supply repository checks. See [Using Factory Components](/factories/shared-components/) for the available parameters.
 * **Stages defined directly in `factory.yaml`** - Put the instructions in each stage's `prompt`. Declare the information passed between stages in their `inputs` and `outputs`, and configure their [transitions](/factories/blueprints/routes/).
 
 1. Define repository roles and compatibility rules in a shared skill. Require the planning stage to use it:
@@ -206,7 +206,7 @@ label in each repository, and registering the definition.
 
 ## Related pages
 
-* [Using shared factory components](/factories/shared-components/) - Customize `warp/core@^1` or eject it to edit stages directly
+* [Using Factory Components](/factories/shared-components/) - Customize `warp/core@^1` or eject it to edit stages directly
 * [Setting up a factory for microservices](/factories/guides/microservices-factory/) - The runtime context and contract checks behind each pull request
 * [Factory definition as code](/factories/factory-as-code/#repositories) - The `repositories` and `codeForges` fields
 * [Connect GitHub to your factory](/factories/integrations/github/) - Installation scope, permissions, and label routing

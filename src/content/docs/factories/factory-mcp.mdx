@@ -142,8 +142,10 @@ The onboarding tools from `list_teams` through `create_factory` require browser 
 | --- | --- |
 | `list_factories` | Lists the factories you can access. |
 | `list_inbox` | Lists unresolved inbox assignments. Defaults to `scope=mine` for a signed-in user; service accounts use `scope=team` within their authorized team scope. Supports factory and recipient filters and pagination. It does not send notifications. |
-| `list_warp_shared_factory_components` | Lists Warp-hosted [shared factory component](/factories/shared-components/) names and available versions, with optional `kind` and `name` filters. |
+| `list_warp_shared_factory_components` | Lists names and available versions of Warp-hosted [Factory Components](/factories/shared-components/), with optional `kind` and `name` filters. |
 | `get_warp_shared_factory_component_definition` | Returns the authored definition, structured prompt parameters, resolved version, and release notes for one Warp-hosted shared blueprint or worker. |
+| `list_applied_shared_factory_components` | Lists objects in a factory's current production configuration that inherit [shared components from your own repositories](/factories/shared-components/hosting-your-own/), returning each object's `kind`, `name`, and `shared_component_sources` (with provenance and `definition_id`). Paginate with `offset` using `next_offset`. |
+| `get_shared_factory_component_definition` | Returns the base definition (excluding local factory overrides) of one applied shared component hosted in your own repository, using `factory_uid` and a `definition_id` from `list_applied_shared_factory_components`. |
 | `get_factory_file_schema` | Returns the JSON Schema documents for factory definition files, as a catalog or one document at a time. |
 | `validate_factory_files` | Validates a complete factory definition tree without saving or applying it, checking Warp-hosted references against the newest versions their constraints admit. |
 | `list_teams` | Lists current memberships and first-time joinable team choices. |
@@ -183,7 +185,8 @@ Use the root `run_id` returned by the runs tools. Do not pass the old `factory_t
 
 ## Related pages
 
-* [Using shared factory components](/factories/shared-components/) - Extend Warp-hosted blueprints and workers
+* [Using Factory Components](/factories/shared-components/) - Compare Warp-hosted components with hosting your own, and extend Warp's maintained workflows
+* [Hosting your own Factory Components](/factories/shared-components/hosting-your-own/) - Publish, import, override, and inspect Factory Components from your own Git repositories
 * [Factory definition as code](/factories/factory-as-code/) - Every file and key in a factory definition, the JSON Schema behind them, and how to validate a change
 * [Factory Workers](/factories/factory-agents/) - Understand the foreman and other factory workers
 * [How Warp Factories work](/factories/how-factories-work/) - The task lifecycle and the agents that move work through it

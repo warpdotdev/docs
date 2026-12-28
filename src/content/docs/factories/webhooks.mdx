@@ -166,7 +166,7 @@ A new fatal issue was created in Sentry. Read the attached event payload,
 find the failing code path, and open a pull request with a fix and a test.
 ```
 
-`webhook_ids` takes a one-item list containing exactly one UID, not a file name. Warp assigns the UID when the webhook file first applies. Add the webhook, let the definition sync, then copy the UID from the webhook's detail pane on the **Webhooks** tab. To listen to multiple webhooks, add a separate trigger for each UID. See [`webhooks/<name>.yaml`](/factories/factory-as-code/#webhooksnameyaml) for every key and its rules.
+`webhook_ids` takes a one-item list containing exactly one UID, not a file name. Warp assigns the UID when the webhook file first applies. Add the webhook, let the definition sync, then copy the UID from the webhook's detail pane on the **Webhooks** tab. To listen to multiple webhooks, add a separate trigger for each UID. See [`webhooks/<name>.yaml`](/factories/factory-as-code/#webhooksnameyaml) for every key and its rules. For an end-to-end Sentry webhook setup that investigates production alerts with read-only credentials before requesting a code fix, see [Resolving production incidents with your factory](/factories/use-cases/production-incident-resolution/).
 
 ## Troubleshooting
 

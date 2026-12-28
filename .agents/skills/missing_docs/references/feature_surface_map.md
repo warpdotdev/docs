@@ -1052,6 +1052,8 @@ factories/api-and-sdk/troubleshooting/errors/resource-not-found
 factories/api-and-sdk/troubleshooting/errors/resource-unavailable
 
 ## Flags to ignore (internal-only, not user-facing)
+# Internal billing display calculation flag (credits * CENTS_PER_CREDIT)
+CreditEquivalentBillingUsage
 
 # These flags are internal implementation details and don't need documentation
 CocoaSentry
