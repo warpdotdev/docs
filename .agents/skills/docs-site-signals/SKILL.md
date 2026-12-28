@@ -15,6 +15,11 @@ Analytics (Vercel MCP) plus **Kapa MCP coverage gaps and top questions**,
 logs them, and proposes bounded doc fixes. **Does not use BigQuery or
 Metabase.**
 
+**Local stopgap (no factory MCP yet):** use
+`.agents/skills/docs-site-signals-local/SKILL.md` from a Warp session with
+local Vercel + Kapa MCP. Factory schedules must keep using this skill once
+managed MCP installs exist.
+
 ## Schedule
 
 Weekly on Monday. Default cron is **fixed 17:00 UTC** (`0 17 * * 1`):
