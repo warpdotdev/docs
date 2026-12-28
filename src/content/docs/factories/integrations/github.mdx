@@ -55,10 +55,17 @@ Start a new Warp-hosted run and ask the agent to list open pull requests in a co
 
 ### Signed commits
 
-Warp's GitHub App can sign commits created during factory runs so they appear as **Verified** on GitHub. Commit signing requires [GitHub MCP](#github-mcp). When GitHub MCP is off, the **Sign commits** toggle is disabled.
+Warp's GitHub App can sign commits created during factory runs so they appear as **Verified** on GitHub. Commit signing requires [GitHub MCP](#github-mcp) (`github.mcpEnabled: true`).
 
-* **Integrations** - For a Warp-managed factory, open **Settings** > **Integrations** > **GitHub** in the [factory dashboard](/factories/factory-dashboard/) and toggle **Sign commits** on.
-* **Definition file** - For a factory whose definition lives in an external repository, set `verifiedCommits: true` alongside `mcpEnabled: true` under `github` in `factory.yaml`, then merge to the production branch. See [`github.verifiedCommits`](/factories/factory-as-code/#githubverifiedcommits).
+Set `verifiedCommits: true` alongside `mcpEnabled: true` under `github` in `factory.yaml`:
+
+```yaml title="factory.yaml"
+github:
+  mcpEnabled: true
+  verifiedCommits: true
+```
+
+For a Warp-managed factory, open **Factory definition** in the [factory dashboard](/factories/factory-dashboard/), edit `factory.yaml`, and save. For a definition hosted in your own repository, merge the change into the production branch. See [`github.verifiedCommits`](/factories/factory-as-code/#githubverifiedcommits).
 
 ## Add a custom automation
 

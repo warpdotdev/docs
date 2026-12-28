@@ -26,14 +26,14 @@ To create credentials or grant workers access, see [managing secrets for factory
 
 **Metrics** is a factory's landing page. It shows the same view as the team-wide **Metrics** page in the sidebar, locked to the selected factory and adding the **Scorers** tab.
 
-Choose a date range (**Last 7 days**, **Last 30 days**, **Last 90 days**, or **Custom…**) and switch between category tabs (**Productivity** opens by default):
+Choose a date range (**Last 7 days**, **Last 30 days**, **Last 90 days**, or **Custom…**) and switch between category tabs. The list below covers both the factory and team-wide **Metrics** pages (**Productivity** opens by default):
 
 * **Productivity** - PRs opened, shipped, and abandoned, median first review wait, PR throughput, merged PR code throughput (lines added and deleted), Cycle time (DORA), revert rate, and an expandable user breakdown table.
 * **Efficiency** - Cost per merged PR, PRs merged per $1K, agent hours per merged PR, breakdowns by automation and user (including an expandable user table), and the Most expensive PRs table.
 * **Autonomy** - Human touchpoints per merged PR across PR activity and human follow-ups on linked factory tasks.
 * **Spend** - Total, inference, compute, and platform spend, agent hours, breakdowns by model, harness, and background activity, and an expandable user breakdown table.
-* **Scorers** - Overall pass rate, runs evaluated, lowest and improving Scorers, pass-rate trends, and per-Scorer cards (available in a factory's **Metrics** page only).
-* **Adoption** - Share of merged PRs attributed to factories, factory versus non-factory merged PRs, active factories, top contributors of merged non-factory PRs by repository and by user, and an expandable user breakdown table (available on the team-wide **Metrics** page).
+* **Scorers** *(factory view only)* - Overall pass rate, runs evaluated, lowest and improving Scorers, pass-rate trends, and per-Scorer cards.
+* **Adoption** *(team-wide view only)* - Share of merged PRs attributed to factories, factory versus non-factory merged PRs, active factories, top contributors of merged non-factory PRs by repository and by user, and an expandable user breakdown table.
 * **Health** - Execution start latency (p50 and p95), median execution time, p50 time to first token, execution error rate and breakdown by type (Warp, user config, and integration), webhook delivery success, top errors, and slowest executions.
 
 Use the **User** and **Automation** filters on **Spend**, **Efficiency**, **Productivity**, and **Scorers**. See [Read metrics on the Metrics page](/factories/measure-and-improve/#read-metrics-on-the-dashboard-page) for metric definitions, attribution rules, and code-host requirements.
@@ -57,7 +57,7 @@ Estimated inference costs apply to runs starting on December 17, 2026 and do not
 
 A run is a single worker execution. A request can span several runs as different workers pick it up, and related runs group under their parent in the list. In the sidebar, click **Runs** to see the runs you have access to across your team.
 
-Open a run to see its timeline, cost, and child runs. For supported customer-paid inference, run costs include [estimated inference costs](#estimated-inference-costs). From there you can view the worker's full session, stop or score the run, or turn it into a benchmark task.
+Open a run to see its timeline, cost, and child runs. When a parent run has active child workers, a running-workers chip above the chat composer shows how many workers are running (or need attention); click it to open an active worker's transcript. For supported customer-paid inference, run costs include [estimated inference costs](#estimated-inference-costs). From there you can view the worker's full session, stop or score the run, or turn it into a benchmark task.
 
 To retrieve a report or share a plan, screenshot, or recording, see [Finding and sharing artifacts](/factories/artifacts/). Alternatively, you can use [preview URLs](/factories/preview-urls/) to open a running sandbox server in your browser. A work item's results can come from several workers, not only the foreman's conversation.
 

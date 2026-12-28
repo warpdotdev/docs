@@ -373,7 +373,7 @@ github:
   verifiedCommits: true
 ```
 
-See [Signed commits](/factories/integrations/github/#signed-commits) for the Integrations toggle and requirements.
+See [Signed commits](/factories/integrations/github/#signed-commits) for setup and requirements.
 
 ### `codeForges`
 
@@ -768,7 +768,7 @@ Review pull requests against the repository's standards.
 
 If the same block already has `harness`, replace it with `model` rather than keeping both. A top-level `model` selects the Warp Agent even when the inherited default uses a third-party harness. To keep a third-party harness on a custom endpoint, set `harness.type` and `harness.model` instead.
 
-For a GitHub-backed factory, merge the change into its connected production branch and wait for a successful definition sync before starting a new run. Existing runs keep their selected model. See [definition validation](#validate-a-definition) if the change isn't applied.
+For a definition hosted in your own repository, merge the change into its connected production branch and wait for a successful definition sync before starting a new run. Existing runs keep their selected model. See [definition validation](#validate-a-definition) if the change isn't applied.
 
 <span id="agentdefaultsharness" />
 

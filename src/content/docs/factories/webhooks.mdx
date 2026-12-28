@@ -23,6 +23,13 @@ flowchart LR
 
 Every delivery is recorded in the webhook's delivery log, whether or not it starts a run. See [Delivery rules](#delivery-rules) for the request and response contract, and [Manage webhooks](#manage-webhooks) to review the log.
 
+### Waking an existing run vs. starting a new run
+
+Automation triggers start a **new** factory run for each matching delivery. Separately, an eligible factory run can register a one-shot filtered custom-webhook wakeup (or a timer wakeup) through Factory MCP (`subscribe_to_event`) to **resume that same run** when a matching delivery arrives, without keeping a sandbox running while waiting.
+
+* **Scope and limits** - Webhook wakeups default to a 24-hour TTL (up to 30 days) and support up to 20 live webhook subscriptions per run.
+* **Agent input only** - A wakeup delivers event input to the agent; it is not a human reply or approval and cannot resolve a human gate.
+
 ## Authentication modes
 
 Choose the mode that fits what the sender can do:
@@ -126,7 +133,7 @@ Open a webhook on the **Webhooks** tab inside **Automations** to inspect and cha
 
 On a Warp-managed factory, the dashboard writes each webhook to a definition file, so two actions work differently: rename isn't supported, and instead of **Rotate secret** you [rotate the managed secret](/factories/secrets/#rotating-a-secret) the webhook references in the {VARS.FACTORY_WEB_APP} (or with `oz secret update --team --value SECRET_NAME` on the legacy {VARS.WARP_AGENT_CLI}). The webhook picks up the new value the next time its definition applies, such as when you toggle **Enabled** off and on.
 
-On a GitHub-backed factory, a managed secret's new value takes effect the next time a change to the production branch applies.
+On a factory whose definition lives in your own repository, a managed secret's new value takes effect the next time a change to the production branch applies.
 
 ## Delivery rules
 
@@ -135,7 +142,7 @@ What a sender can expect from the webhook URL:
 * **Request** - `POST` only, with a valid JSON body (an object, array, or scalar) of at most 256 KB. `Content-Type` isn't enforced.
 * **Responses** - `202` with `{"delivery_id": "..."}` when accepted; `401` when authentication fails; `400` when the body isn't valid JSON; `404` when the webhook is unknown, disabled, or deleted; `413` when the body is too large; `429` with a `Retry-After` header when the sender exceeds 60 deliveries per minute. A `202` means the delivery was accepted for evaluation, not that an automation fired: a delivery that matches nothing is still accepted and logged.
 * **Delivery identity** - Warp identifies each delivery, in order of preference, by the header you name in "Delivery ID header", then the provider's own delivery header for signed webhooks (such as GitHub's `X-GitHub-Delivery`), then an `X-Warp-Delivery-Id` header the sender sets, then a hash of the body. A delivery whose identity was already accepted returns `202`, starts nothing, and appears in the log as a duplicate, so provider retries don't start duplicate runs.
-* **Ordering** - Deliveries are independent: there's no ordering guarantee between them and no reply or thread continuation. Each accepted delivery starts new runs or nothing.
+* **Ordering** - Deliveries are independent with no ordering guarantee between them. Each accepted delivery starts matching automation runs, wakes a run with a matching webhook subscription, or does nothing.
 * **Limits** - Up to 20 webhooks per factory.
 
 ## Webhooks in definitions as code
