@@ -131,7 +131,7 @@ This connection applies to the factory's default environment.
 1. Open your factory in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open **Settings**, then click **Integrations** > **Amazon Web Services**.
 2. Click **Set up** (or open the three-dot menu and click **Connection Settings** to update an existing connection).
 3. In the "Role ARN" field, enter the AWS role ARN from Step 2, then click **Save**.
-4. Confirm **Amazon Web Services** shows the **Connected** status badge. To verify access, run `aws sts get-caller-identity` from a factory run using the default environment and confirm it returns the configured role ARN.
+4. Confirm **Amazon Web Services** shows the **Connected** status badge. To verify identity assumption, run `aws sts get-caller-identity` from a factory run using the default environment and confirm the returned assumed-role ARN (`arn:aws:sts::ACCOUNT_ID:assumed-role/ROLE_NAME/SESSION_NAME`) contains the expected account ID and role name. To verify resource access, run a read-only AWS command allowed by your IAM policy.
 
 For file-managed factories, declare [`cloudProviders.aws`](/factories/factory-as-code/#cloudproviders) in `factory.yaml` instead.
 
@@ -224,7 +224,7 @@ This connection applies to the factory's default environment.
 1. Open your factory in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open **Settings**, then click **Integrations** > **Google Cloud**.
 2. Click **Set up** (or open the three-dot menu and click **Connection Settings** to update an existing connection).
 3. Enter "Project number", "Workload Identity Federation pool ID", and "Workload Identity Federation provider ID" from Step 1, and optionally enter "Service account to impersonate (optional)".
-4. Click **Save** and confirm **Google Cloud** shows the **Connected** status badge. To verify access, run `gcloud auth list` (or a read-only `gcloud` query allowed by your IAM policy) from a factory run using the default environment.
+4. Click **Save** and confirm **Google Cloud** shows the **Connected** status badge. To verify resource access from a factory run using the default environment, run a read-only `gcloud` query permitted by your IAM policy. For example, with the `roles/compute.viewer` binding from Step 2, run `gcloud compute instances list --project PROJECT_ID --limit=1` and confirm it succeeds without an authentication or authorization error (use `gcloud auth list` only if you need to inspect the active account).
 
 For file-managed factories, declare [`cloudProviders.gcp`](/factories/factory-as-code/#cloudproviders) in `factory.yaml` instead.
 
