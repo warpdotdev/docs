@@ -1,6 +1,53 @@
 {
-  "claims": [],
-  "page_sha256": "ad1b28766bfd35f3161133f8f078520b052deeb59e3ecbaa87359658ec26ef14",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:c75f6208338e56f71e250bedc6c322152c0d609bdf79f4e7c38452cf5331838f",
+      "claim_id": "sha256:fae985eb82ec342096394a7bb6f04a11e02221090a6decba7da8223f482ed30e",
+      "confidence": "high",
+      "entity": "startup-shell",
+      "polarity": "affirmed",
+      "predicate": "windows-support",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp on Windows supports PowerShell (`pwsh` and `powershell.exe`), Command Prompt (`cmd`), bash, zsh, and fish. Warp auto-detects your login shell. To override it, open **Settings** > **Features** > **Session** in the Warp app and choose a shell from **Startup shell for new sessions**.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-windows-terminal.mdx",
+        "content_sha256": "0537074d3b8ae3a9bf28e2b90d53f7745cb71571293b51549910a1bd92eb3396",
+        "heading": "Default shell",
+        "heading_anchor": "default-shell",
+        "line_end": 35,
+        "line_start": 35,
+        "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-windows-terminal.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/migrate-to-warp/migrate-to-warp-from-windows-terminal/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": [
+          "powershell-cmd-bash-zsh-fish"
+        ],
+        "raw": [
+          "powershell-cmd-bash-zsh-fish"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "0537074d3b8ae3a9bf28e2b90d53f7745cb71571293b51549910a1bd92eb3396",
   "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-windows-terminal.mdx",
   "schema_version": 1
 }

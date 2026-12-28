@@ -1,6 +1,93 @@
 {
-  "claims": [],
-  "page_sha256": "8919b2e913b9ba065bff68ee7fc68db6a037e17d1fb230b6e839799bf2a11afb",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:a1ec4dd3153131e3b1610f643dc907a7476a25b1a9c684c1cd2f666ea33331b6",
+      "claim_id": "sha256:f71260ea20e3a936399fbd395575b639c2ef9dad3c63ed34233a72de14c565c1",
+      "confidence": "high",
+      "entity": "warp-terminal",
+      "polarity": "affirmed",
+      "predicate": "minimum-macos-version",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "    **Minimum requirements:** Intel or Apple silicon macOS 10.14 or above and hardware that supports [Metal](https://support.apple.com/en-us/HT205073).",
+      "source": {
+        "canonical_identity": "route:/getting-started/quickstart/installation-and-setup",
+        "canonical_route": "/getting-started/quickstart/installation-and-setup",
+        "content_sha256": "107b061c0004bdf3af754063a7a5d6b753527a94267e42f4e5d2785e221074ab",
+        "heading": "Install Warp",
+        "heading_anchor": "install-warp",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/getting-started/quickstart/installation-and-setup.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/quickstart/installation-and-setup/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "installation",
+      "value": {
+        "normalized": "10.14",
+        "raw": "10.14",
+        "type": "version"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:586cd481f94eff9485b118d35e53f97efa09ebe30f73ebdb2c39913c47925b5d",
+      "claim_id": "sha256:522e5ae71fb8c2da5b0725e3214a1bc87de436ede247c40d9911ababba84e3b0",
+      "confidence": "high",
+      "entity": "warp-terminal",
+      "polarity": "affirmed",
+      "predicate": "minimum-windows-client-build",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "    **Minimum requirements:** Warp requires Windows 10 version 1903 (build 18362) or later, and Windows Server 2022 (build 20348) or later. This is a requirement for [Windows Pseudo Console (ConPTY)](https://devblogs.microsoft.com/commandline/windows-command-line-introducing-the-windows-pseudo-console-conpty/).",
+      "source": {
+        "canonical_identity": "route:/getting-started/quickstart/installation-and-setup",
+        "canonical_route": "/getting-started/quickstart/installation-and-setup",
+        "content_sha256": "107b061c0004bdf3af754063a7a5d6b753527a94267e42f4e5d2785e221074ab",
+        "heading": "Install Warp",
+        "heading_anchor": "install-warp",
+        "line_end": 35,
+        "line_start": 35,
+        "path": "src/content/docs/getting-started/quickstart/installation-and-setup.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/quickstart/installation-and-setup/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "installation",
+      "value": {
+        "normalized": 18362,
+        "raw": 18362,
+        "type": "integer"
+      }
+    }
+  ],
+  "page_sha256": "107b061c0004bdf3af754063a7a5d6b753527a94267e42f4e5d2785e221074ab",
   "path": "src/content/docs/getting-started/quickstart/installation-and-setup.mdx",
   "schema_version": 1
 }

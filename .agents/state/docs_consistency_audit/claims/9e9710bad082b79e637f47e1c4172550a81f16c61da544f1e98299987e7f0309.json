@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "757bc9a7342496812098b67c754bd39d552078607533e0fd907479dd106745f2",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:b077aecc96ffed3e4151c0bd139ba3b70e4ca1bb632c9cf05d90af08c8b05d1e",
+      "claim_id": "sha256:cee5d3a9340dbc8970417a02ce2c78f2dbf3af921c3bf4ba208d0e9390984203",
+      "confidence": "high",
+      "entity": "codebase-context",
+      "polarity": "affirmed",
+      "predicate": "uses-semantic-search",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp\u2019s Codebase Context uses semantic search to understand your code.\\",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/understanding-your-codebase.mdx",
+        "content_sha256": "66fccc7b2662d8a067b6a380b93b75b6ac974917a9bdafa71daa156f41b59394",
+        "heading": "2. What is Codebase Context?",
+        "heading_anchor": "2-what-is-codebase-context",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/guides/agent-workflows/understanding-your-codebase.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/understanding-your-codebase/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "66fccc7b2662d8a067b6a380b93b75b6ac974917a9bdafa71daa156f41b59394",
   "path": "src/content/docs/guides/agent-workflows/understanding-your-codebase.mdx",
   "schema_version": 1
 }

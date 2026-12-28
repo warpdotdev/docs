@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "7f9f9a45db8ec4c8c0c3e9c2214e82e42d637a1ac04d303cc18402bed869c52a",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:d76300cb557e747904b9cdc5e1ae55d0436cd4d5a6495115b2979df4786d0460",
+      "claim_id": "sha256:a11564510f896388a214b66cb8ef4be7538d37fcb5edc8391fa64a3581a8e3bc",
+      "confidence": "high",
+      "entity": "skill-discovery",
+      "polarity": "affirmed",
+      "predicate": "project-path",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp automatically discovers any Skill stored under `.agents/skills/` in your repo, so committing the two directories makes them available to every teammate's Agent runs. Clone the public [warpdotdev/oz-skills](https://github.com/warpdotdev/oz-skills) repo and copy the two Skill directories into your own dbt repo:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/configuration/how-to-set-up-self-serve-data-analytics-with-skills.mdx",
+        "content_sha256": "069557d8de7d945840cc1830e740f953d242c1827a63067bd2c2fbd6886e6f36",
+        "heading": "1. Install the two skills",
+        "heading_anchor": "1-install-the-two-skills",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/guides/configuration/how-to-set-up-self-serve-data-analytics-with-skills.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/configuration/how-to-set-up-self-serve-data-analytics-with-skills/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": ".agents/skills/",
+        "raw": ".agents/skills/",
+        "type": "path"
+      }
+    }
+  ],
+  "page_sha256": "069557d8de7d945840cc1830e740f953d242c1827a63067bd2c2fbd6886e6f36",
   "path": "src/content/docs/guides/configuration/how-to-set-up-self-serve-data-analytics-with-skills.mdx",
   "schema_version": 1
 }

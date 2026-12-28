@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "9b368af9b6a35fd2858bf8f89a52fbf9c22fe02e34a144605d288d3bb0df3550",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:f4f4cd666a2ccc7d94fdf52103cbe07bd20ca026f149e219fe610c155d104b00",
+      "claim_id": "sha256:0af96e88c25be99d24ca14fb1f8e43cce8c94d10db127e378ff3ed26d6617c5d",
+      "confidence": "high",
+      "entity": "agent-input",
+      "polarity": "affirmed",
+      "predicate": "supports-image-attachments",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "That\u2019s why Warp supports images as context \u2014 letting you attach screenshots directly to your prompts.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/using-images-as-context-with-warp.mdx",
+        "content_sha256": "ce8fc5c1064d0ac19fb680d294dbf3a455a69d3653f7f8f107013f3e3a445f3e",
+        "heading": "1. Why images matter",
+        "heading_anchor": "1-why-images-matter",
+        "line_end": 22,
+        "line_start": 22,
+        "path": "src/content/docs/guides/agent-workflows/using-images-as-context-with-warp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/using-images-as-context-with-warp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "ce8fc5c1064d0ac19fb680d294dbf3a455a69d3653f7f8f107013f3e3a445f3e",
   "path": "src/content/docs/guides/agent-workflows/using-images-as-context-with-warp.mdx",
   "schema_version": 1
 }

@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "e694086092451594d6e2a6b04bb8ecc3daf9428c0400b5d27ea5e9fd3dce1a9d",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:9d7905dc2abc390d3d464e18d7130c24dc4c6203b4aeddd10c710eb1675a8cda",
+      "claim_id": "sha256:558f5ed0e5261b896e8b65aba2bf12fb0b8bfc3cba77bb2a17813573053a0d71",
+      "confidence": "high",
+      "entity": "agent-profiles",
+      "polarity": "affirmed",
+      "predicate": "can-require-command-approval",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Create or edit a profile for the first run using the [Agent Profiles controls](/agents/capabilities/agent-profiles-permissions/#agent-profiles). Enable planning and require command approval. The video uses GPT-5 as the base model and Claude 4 Opus for planning; choose models available to your account.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/configuration/how-to-configure-yolo-and-strategic-agent-profiles.mdx",
+        "content_sha256": "ae1a0da25ee4d698da238273afd800fe29e6ca2371dcf078d6f196966b745009",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 63,
+        "line_start": 63,
+        "path": "src/content/docs/guides/configuration/how-to-configure-yolo-and-strategic-agent-profiles.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/configuration/how-to-configure-yolo-and-strategic-agent-profiles/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "ae1a0da25ee4d698da238273afd800fe29e6ca2371dcf078d6f196966b745009",
   "path": "src/content/docs/guides/configuration/how-to-configure-yolo-and-strategic-agent-profiles.mdx",
   "schema_version": 1
 }

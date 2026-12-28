@@ -2,7 +2,7 @@
   "claims": [
     {
       "claim_content_fingerprint": "sha256:7298fdc1c546115a49b4118461f83070d4ba97bb2645e221d3231ca29708b046",
-      "claim_id": "sha256:2f8823a86d8d3d9030560d85b91c4652d72ad43bb7c989e578ba9084f15b4837",
+      "claim_id": "sha256:b3f2e427f057d75a2838d7639de7dbd455d5e2bf04dd333b02053fd7f351314f",
       "entity": "integration_disabled",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -23,7 +23,7 @@
       },
       "quote": "* **HTTP Status:** `403 Forbidden`",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/integration-disabled",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/integration-disabled.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/integration-disabled",
         "content_sha256": "059b157ca3e2418051a5da6108312fe1aab5b54706ed995b691879b7dce2cd21",
         "heading": "Details",
@@ -44,7 +44,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:0c5097f507e1e21d10392a0085f6e47016957a00789fbb2036e3d2792c1c6181",
-      "claim_id": "sha256:a880cad9cd65c3984a6b29efd81238c03c5aed743d76a1b6bf75ef0c71850dc0",
+      "claim_id": "sha256:4bf2d667d81a3f05beea8b5b5d9d961b1fc989b9f957d701da3e7bfc6bd24edd",
       "entity": "integration_disabled",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -65,7 +65,7 @@
       },
       "quote": "* **Retryable:** No",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/integration-disabled",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/integration-disabled.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/integration-disabled",
         "content_sha256": "059b157ca3e2418051a5da6108312fe1aab5b54706ed995b691879b7dce2cd21",
         "heading": "Details",
@@ -86,7 +86,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:b0d006a68cd6a7db75afbee0d4d1681dd1e4448b393dbacdb18ea27f8d098189",
-      "claim_id": "sha256:5c737fcd898567691e90f72b0a82267f4c93453be3dfe96f7d749708d4308e17",
+      "claim_id": "sha256:369dcd5e46bfe7d52f282d0c9d3886169029eff2b60dd753b4864178217d0e7a",
       "entity": "integration_disabled",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -107,7 +107,7 @@
       },
       "quote": "* **Task State:** FAILED",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/integration-disabled",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/integration-disabled.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/integration-disabled",
         "content_sha256": "059b157ca3e2418051a5da6108312fe1aab5b54706ed995b691879b7dce2cd21",
         "heading": "Details",
@@ -128,7 +128,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:48fdba6ab3f06c49168f4847c042ce0cae8466cd596ff7c9abd5f1273a97be5d",
-      "claim_id": "sha256:5ce581a269189ebdc0b6587df634a9088b1045a8b4d92428cfac2ba865052b77",
+      "claim_id": "sha256:c1027e29ae6d7cf4a93d92131ca3eca6b9639f600576402f9ada661b60527991",
       "entity": "integration_disabled",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -149,7 +149,7 @@
       },
       "quote": "The `integration_disabled` error occurs when a task targets an integration that is currently disabled",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/integration-disabled",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/integration-disabled.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/integration-disabled",
         "content_sha256": "059b157ca3e2418051a5da6108312fe1aab5b54706ed995b691879b7dce2cd21",
         "heading": "",

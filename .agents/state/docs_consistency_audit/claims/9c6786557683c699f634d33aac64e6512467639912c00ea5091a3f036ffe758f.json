@@ -2,7 +2,7 @@
   "claims": [
     {
       "claim_content_fingerprint": "sha256:f152151cf963a45063b71c9a639247c5f6c64b8eae6ba24f3f79899bd7425a27",
-      "claim_id": "sha256:3ade8034df3626ff87d319787acde97e510581e355350b35acdad449d6e788ee",
+      "claim_id": "sha256:3d1cf3525d4d6d2c31f41fe10b889ef6a60fe844d728e176b9168f925e6a2c09",
       "entity": "external_authentication_required",
       "extraction_confidence": "high",
       "polarity": "positive",
@@ -23,7 +23,7 @@
       },
       "quote": "* **HTTP Status:** `401 Unauthorized`",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/external-authentication-required",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/external-authentication-required.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/external-authentication-required",
         "content_sha256": "c1f099a1151340fdb6a9bb3c397ae7dcdf598fb56896b3c096d73b929bc64639",
         "heading": "Details",
@@ -45,7 +45,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:9458577d69d6492fbac35addcbac8a2da5aa42a8bcadf26a8c5eb4dfc76c2492",
-      "claim_id": "sha256:6e7398722c778f16291f059fdd3b1ec65ac43fa1770f9d00d4a6cb66f2012f40",
+      "claim_id": "sha256:bcf9ec1e97459e67c73082ebb2a36b360f9f67d32600058c970ad1a72b22d3bf",
       "entity": "external_authentication_required",
       "extraction_confidence": "high",
       "polarity": "positive",
@@ -68,7 +68,7 @@
       },
       "quote": "* **Retryable:** No",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/external-authentication-required",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/external-authentication-required.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/external-authentication-required",
         "content_sha256": "c1f099a1151340fdb6a9bb3c397ae7dcdf598fb56896b3c096d73b929bc64639",
         "heading": "Details",
@@ -90,7 +90,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:0dc8ec9523921484ebf3d5bd98475079f2f61e1e98dd361ec5108ab410659f41",
-      "claim_id": "sha256:f5dcdf55c8a45f45d92750e8a949d87e65950853361d3fc49a3fd6d2a70cb62d",
+      "claim_id": "sha256:27071e764c81cd7d14f7918a8067c5ef224cbc88b05cb48c46e668a91c467fff",
       "entity": "external_authentication_required",
       "extraction_confidence": "high",
       "polarity": "positive",
@@ -111,7 +111,7 @@
       },
       "quote": "* **Task State:** FAILED",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/external-authentication-required",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/external-authentication-required.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/external-authentication-required",
         "content_sha256": "c1f099a1151340fdb6a9bb3c397ae7dcdf598fb56896b3c096d73b929bc64639",
         "heading": "Details",
@@ -137,7 +137,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:26143375b63859c448fd4491294a00e91955afc8df53bc3a1b167c34dcc50ff4",
-      "claim_id": "sha256:9f2a4625c1b3e098b68276ce2ac11f4dcb90fc48c605ba581183c48facf09dd1",
+      "claim_id": "sha256:f52100dee199c68d5361802441fc43bf33039e40230ad321914e77c108224774",
       "entity": "external_authentication_required",
       "extraction_confidence": "high",
       "polarity": "positive",
@@ -158,7 +158,7 @@
       },
       "quote": "## Additional metadata fields\n\nThis error includes extra fields beyond the standard response format:\n\n* **`provider`** \u2014 The external service name (for example, `\"github\"`, `\"slack\"`, `\"linear\"`)\n* **`auth_url`** \u2014 A URL to complete the authorization flow (when available)\n* **`inaccessible_repos`** \u2014 A list of repository names the agent cannot access (when applicable)\n\n---\n",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/external-authentication-required",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/external-authentication-required.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/external-authentication-required",
         "content_sha256": "c1f099a1151340fdb6a9bb3c397ae7dcdf598fb56896b3c096d73b929bc64639",
         "heading": "Additional metadata fields",
@@ -188,7 +188,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:7942003fc0eca406070e42755f3d1f063472fa27b3771f2951e8114c75d184ac",
-      "claim_id": "sha256:1e78d8a26ccc5b32ebbf774cc7abad49688a35197e9ef413f4fc0841dd8fe0cd",
+      "claim_id": "sha256:d86a90cd79f6f5ef70b52ded68fbaf2dfcea04b5c5da81d71e914765f3df5714",
       "entity": "slack-linear-account-matching",
       "extraction_confidence": "high",
       "polarity": "positive",
@@ -209,7 +209,7 @@
       },
       "quote": "Ensure your Slack or Linear account is associated with the same email as your Warp account.",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/external-authentication-required",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/external-authentication-required.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/external-authentication-required",
         "content_sha256": "c1f099a1151340fdb6a9bb3c397ae7dcdf598fb56896b3c096d73b929bc64639",
         "heading": "Account matching failed",

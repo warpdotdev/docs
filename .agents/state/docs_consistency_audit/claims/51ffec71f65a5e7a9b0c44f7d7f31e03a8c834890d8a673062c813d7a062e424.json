@@ -1,6 +1,91 @@
 {
-  "claims": [],
-  "page_sha256": "fe0274c7e9d1487efdc9aa466b70de11d4005471bb3c76011e7107dafeb311b7",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:3998a74d90c72b6640ef7836ca4af2135a6b4578467beb21db2b3f36403bce53",
+      "claim_id": "sha256:5637f220fb69c9616720ebe9f5c63b277883e6240d54d5fb4dc865e89d81ada6",
+      "confidence": "high",
+      "entity": "response-usage-details",
+      "polarity": "affirmed",
+      "predicate": "shows-model-token-categories",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Per-turn breakdown** - In the Warp app, expand the usage amount below a response. Where detailed usage is available, compare each model's token categories and cost.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/configuration/how-to-use-tokens-efficiently-with-ai-coding-agents.mdx",
+        "content_sha256": "fbc1f8f516a4caf6f820360805d5ae179580b9be248a450d7219cd35a90b3386",
+        "heading": "Track your usage first",
+        "heading_anchor": "track-your-usage-first",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/guides/configuration/how-to-use-tokens-efficiently-with-ai-coding-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/configuration/how-to-use-tokens-efficiently-with-ai-coding-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b1a6378f371831e221098000bc9de170b5b3cfb2ed7cb9b34fb9a7ef47e5ee15",
+      "claim_id": "sha256:781976c96b9feb935332e54b76ec98499fcf9943421cbe1a690d7b71110333e2",
+      "confidence": "high",
+      "entity": "cli-usage-surfaces",
+      "polarity": "affirmed",
+      "predicate": "always-use-same-unit",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **CLI summaries** - See [CLI usage and cost](/agents/cli/models-and-usage/#usage-and-cost) for `/usage`, `/cost`, and the conversation statusline. These surfaces do not all use the same display unit.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/configuration/how-to-use-tokens-efficiently-with-ai-coding-agents.mdx",
+        "content_sha256": "fbc1f8f516a4caf6f820360805d5ae179580b9be248a450d7219cd35a90b3386",
+        "heading": "Track your usage first",
+        "heading_anchor": "track-your-usage-first",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/guides/configuration/how-to-use-tokens-efficiently-with-ai-coding-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/configuration/how-to-use-tokens-efficiently-with-ai-coding-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "fbc1f8f516a4caf6f820360805d5ae179580b9be248a450d7219cd35a90b3386",
   "path": "src/content/docs/guides/configuration/how-to-use-tokens-efficiently-with-ai-coding-agents.mdx",
   "schema_version": 1
 }

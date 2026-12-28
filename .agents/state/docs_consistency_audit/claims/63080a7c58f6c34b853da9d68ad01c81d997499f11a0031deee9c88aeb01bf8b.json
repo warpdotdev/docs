@@ -1,5 +1,136 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:a56065d4c59d3c016c08d2dd70ca8c97157dbe7cef7fb525711637c41f3e1aa7",
+      "claim_id": "sha256:9cfed932005ea499e27ce4eba34ebde1e89be436b711becba2ced6be38eae535",
+      "confidence": "high",
+      "entity": "customer-hosted-shared-components",
+      "polarity": "affirmed",
+      "predicate": "required-plan",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Hosting your own Factory Components requires an **Enterprise** plan for Warp Factories. [Contact sales](https://www.warp.dev/contact-sales) to learn more, or see [Using Factory Components](/factories/shared-components/) for Warp-hosted blueprints and workers on Start, Scale, and Enterprise.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/shared-components/hosting-your-own.mdx",
+        "content_sha256": "fb9f80ab1f339d4c288334a18ad5ae5e64216cf4adbb4558f0cdcbc04afef88b",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/factories/shared-components/hosting-your-own.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/shared-components/hosting-your-own/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": "ENTERPRISE",
+        "raw": "enterprise",
+        "type": "plan"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:53072d36abf0ae1875b2a5c31f561f5cd5d88ee6336f21eb7806dcfc3cd8931e",
+      "claim_id": "sha256:e7e926c64bf2600beae60e9718d7d555dfb9ae4943e20e4262886bc641a286db",
+      "confidence": "high",
+      "entity": "shared-sources",
+      "polarity": "affirmed",
+      "predicate": "can-combine-worker-directory-layouts",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Workers can also use the legacy `agents/<name>/agent.md` layout, but a single shared-source directory cannot combine `workers/` and `agents/`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/shared-components/hosting-your-own.mdx",
+        "content_sha256": "fb9f80ab1f339d4c288334a18ad5ae5e64216cf4adbb4558f0cdcbc04afef88b",
+        "heading": "Directory layout",
+        "heading_anchor": "directory-layout",
+        "line_end": 58,
+        "line_start": 58,
+        "path": "src/content/docs/factories/shared-components/hosting-your-own.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/shared-components/hosting-your-own/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:14becfc8803b602efdac114c2aa46ebfb54b0290f47d66bd6b1bd59c5bfa8791",
+      "claim_id": "sha256:3379eb9a8ffa4be4825271513ea604f56cfa46fccf5d0258c0be1805e504ace5",
+      "confidence": "high",
+      "entity": "shared-source-imports",
+      "polarity": "affirmed",
+      "predicate": "reserved-aliases",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "To consume a shared-source repository, add an import file at `imports/<alias>.yaml` in your factory definition. The file name without `.yaml` becomes the `<alias>` used to reference components from that source. The aliases `warp` and `team` are reserved.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/shared-components/hosting-your-own.mdx",
+        "content_sha256": "fb9f80ab1f339d4c288334a18ad5ae5e64216cf4adbb4558f0cdcbc04afef88b",
+        "heading": "Importing components into a factory",
+        "heading_anchor": "importing-components-into-a-factory",
+        "line_end": 83,
+        "line_start": 83,
+        "path": "src/content/docs/factories/shared-components/hosting-your-own.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/shared-components/hosting-your-own/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": [
+          "warp-and-team"
+        ],
+        "raw": [
+          "warp-and-team"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
   "page_sha256": "fb9f80ab1f339d4c288334a18ad5ae5e64216cf4adbb4558f0cdcbc04afef88b",
   "path": "src/content/docs/factories/shared-components/hosting-your-own.mdx",
   "schema_version": 1

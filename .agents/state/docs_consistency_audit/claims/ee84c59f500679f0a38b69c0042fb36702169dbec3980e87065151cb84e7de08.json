@@ -2,7 +2,7 @@
   "claims": [
     {
       "claim_content_fingerprint": "sha256:55dc8a16097a1813fa87c50b5f189b83c425182c959db9eac64577b185b6abf5",
-      "claim_id": "sha256:b51fe11a4d0ee19366b1a82e831d59a5bc8facc3455f09c834dca3f313c56b35",
+      "claim_id": "sha256:95221455271c376aef6f841dbf57dbfe87fe3bbe5322f743977d5a6346ea0630",
       "entity": "environment_setup_failed",
       "extraction_confidence": "high",
       "polarity": "positive",
@@ -23,7 +23,7 @@
       },
       "quote": "* **HTTP Status:** `500 Internal Server Error`",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/environment-setup-failed",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/environment-setup-failed.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/environment-setup-failed",
         "content_sha256": "3a655732fb281f71c47a1bc9c0fa63bfbb4dafa287c9222ec8dbf881194ce037",
         "heading": "Details",
@@ -45,7 +45,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:9458577d69d6492fbac35addcbac8a2da5aa42a8bcadf26a8c5eb4dfc76c2492",
-      "claim_id": "sha256:a24fdfdbfa0d9f3ebdbb09558c4d75161c23e41e6851bbc20eba29256c7bc4e7",
+      "claim_id": "sha256:d8b544ea84a3f3569876e6025a2b6a55aecd25a4fd286478aca0b2783870ebdd",
       "entity": "environment_setup_failed",
       "extraction_confidence": "high",
       "polarity": "positive",
@@ -68,7 +68,7 @@
       },
       "quote": "* **Retryable:** No",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/environment-setup-failed",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/environment-setup-failed.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/environment-setup-failed",
         "content_sha256": "3a655732fb281f71c47a1bc9c0fa63bfbb4dafa287c9222ec8dbf881194ce037",
         "heading": "Details",
@@ -90,7 +90,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:0dc8ec9523921484ebf3d5bd98475079f2f61e1e98dd361ec5108ab410659f41",
-      "claim_id": "sha256:cbafd9d0477d0f05d787ee2296925dcc4138da7bad5b4a9659054936fdefd820",
+      "claim_id": "sha256:6c1705bd584a507b3d0f8b8a5d375a857bb4fad40cb05d724dbc1c7b1e061e1c",
       "entity": "environment_setup_failed",
       "extraction_confidence": "high",
       "polarity": "positive",
@@ -111,7 +111,7 @@
       },
       "quote": "* **Task State:** FAILED",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/environment-setup-failed",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/environment-setup-failed.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/environment-setup-failed",
         "content_sha256": "3a655732fb281f71c47a1bc9c0fa63bfbb4dafa287c9222ec8dbf881194ce037",
         "heading": "Details",
@@ -137,7 +137,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:7e8bf3ea3a11a6c72b0f926231a3fa03d66fd15d568276a02aa6b5c4da84455c",
-      "claim_id": "sha256:3e05d24a6137ccac524eb856ea550085d9fea13797e29754feee00e3de53734d",
+      "claim_id": "sha256:38971c8e45dfe8b27f8ab95a85b02b7842a56fee78455d9e9ff1812ddde8becb",
       "entity": "environment_setup_failed",
       "extraction_confidence": "high",
       "polarity": "positive",
@@ -158,7 +158,7 @@
       },
       "quote": "This covers failures during any phase of environment setup, including repository cloning, setup command execution, working directory resolution, and MCP server startup.",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/environment-setup-failed",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/environment-setup-failed.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/environment-setup-failed",
         "content_sha256": "3a655732fb281f71c47a1bc9c0fa63bfbb4dafa287c9222ec8dbf881194ce037",
         "heading": "",

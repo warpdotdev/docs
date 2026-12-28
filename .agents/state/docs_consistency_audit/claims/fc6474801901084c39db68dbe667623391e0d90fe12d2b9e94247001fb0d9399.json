@@ -2,7 +2,7 @@
   "claims": [
     {
       "claim_content_fingerprint": "sha256:c186626041b465381daf13f03fb4ffdc18a846df8c6effe583c7995c0d92e1b6",
-      "claim_id": "sha256:56665f497632340116bf769ac462b0e8e6df49f6cdb3f44f4561ce76a2ffd5a8",
+      "claim_id": "sha256:bd1ec406120e4e26255a5190d2c9398f35ed0c75e4f352d6a1b088b8915799e7",
       "entity": "authentication-required",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -23,7 +23,7 @@
       },
       "quote": "* **HTTP Status:** `401 Unauthorized`",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/authentication-required",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/authentication-required.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/authentication-required",
         "content_sha256": "f67bb2c7246c745f9ad34eac4a4e238a9c5905de434e63f3dcb99b89f5638b8f",
         "heading": "Details",
@@ -45,7 +45,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:4dfb359e9df094988e5a883ac5c004cd1a2695f39c21ce272b82284855adabf7",
-      "claim_id": "sha256:03de449132c61575255997ba377930b0b839ec9c1fd0ea3f915d510af073b5e5",
+      "claim_id": "sha256:0ab60479cf4bc6797d68cae5f659e7252c7faf66eaf99a0af97b21b781b4eb6b",
       "entity": "authentication-required",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -66,7 +66,7 @@
       },
       "quote": "* **Retryable:** No",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/authentication-required",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/authentication-required.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/authentication-required",
         "content_sha256": "f67bb2c7246c745f9ad34eac4a4e238a9c5905de434e63f3dcb99b89f5638b8f",
         "heading": "Details",
@@ -88,7 +88,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:358f4dee82bd83cfe5c1a94985a96297bfdd21caee6175628cee50c49eb55d8c",
-      "claim_id": "sha256:bd3b6b1ba02dfa3eae048b0851413ce924ba7a692ac8d4fb11def1f33ef5e037",
+      "claim_id": "sha256:137c08e9f41b91683ecce23e72c936b0e9ecc25423805f440e4fd840fcb5bb38",
       "entity": "authentication-required",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -109,7 +109,7 @@
       },
       "quote": "* **Task State:** ERROR",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/authentication-required",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/authentication-required.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/authentication-required",
         "content_sha256": "f67bb2c7246c745f9ad34eac4a4e238a9c5905de434e63f3dcb99b89f5638b8f",
         "heading": "Details",
@@ -135,7 +135,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:c92dea60094fc6323d1ce8264fbfafed4bcbf5a878cbfa9599a9d9fe425aecc1",
-      "claim_id": "sha256:5d402b6aee3cd9f2b1f20cdbc778f953bd753af5cfc49fe874286b1c45ef45ea",
+      "claim_id": "sha256:7ad4461695ceac05eff6ade70607b8bd5669c852112a00ac21c5332fbbc57907",
       "entity": "authentication-required",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -156,7 +156,7 @@
       },
       "quote": "This is classified as a **platform error** (task state \u2192 ERROR) rather than a user error",
       "source": {
-        "canonical_identity": "route:/factories/api-and-sdk/troubleshooting/errors/authentication-required",
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/authentication-required.mdx",
         "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/authentication-required",
         "content_sha256": "f67bb2c7246c745f9ad34eac4a4e238a9c5905de434e63f3dcb99b89f5638b8f",
         "heading": "",

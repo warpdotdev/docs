@@ -1,6 +1,53 @@
 {
-  "claims": [],
-  "page_sha256": "5202fd9ca3ceca51c6f50d8b8d87881b5740a154a80bfb07e3574ce499420f10",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:bdccce0b90c98b3022adc1cdcf7e27446609b5a474f84a2f16b69175b5d3f3b3",
+      "claim_id": "sha256:fc4115a3d7d9436ea40b3e8ae4d6268a08a86ef749272693a37adde4f54e8f23",
+      "confidence": "high",
+      "entity": "init",
+      "polarity": "affirmed",
+      "predicate": "default-rules-filename",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* `/init` generates a starter `Warp.md` in your project root.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/configuration/how-to-create-project-rules-for-an-existing-project-astro-typescript-tailwind.mdx",
+        "content_sha256": "9737e1e699c50f34922b8f60ddb7b28ced551ec89ee16ffd071adbde8ad1cd05",
+        "heading": "Generate `Warp.md`",
+        "heading_anchor": "generate-warpmd",
+        "line_end": 41,
+        "line_start": 41,
+        "path": "src/content/docs/guides/configuration/how-to-create-project-rules-for-an-existing-project-astro-typescript-tailwind.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/configuration/how-to-create-project-rules-for-an-existing-project-astro-typescript-tailwind/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "slash-command",
+      "value": {
+        "normalized": [
+          "Warp.md"
+        ],
+        "raw": [
+          "Warp.md"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "9737e1e699c50f34922b8f60ddb7b28ced551ec89ee16ffd071adbde8ad1cd05",
   "path": "src/content/docs/guides/configuration/how-to-create-project-rules-for-an-existing-project-astro-typescript-tailwind.mdx",
   "schema_version": 1
 }

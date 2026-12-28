@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "da0254c4774b477a98ca33bbe34969f161b57acbe4566184a578ae58a15cdc4d",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:8612bc8970ab2455a30a48f94d18f1106e25042d9578aef06a1d6250ba0c32b2",
+      "claim_id": "sha256:c4b48d477f6cd1feaa6577267fd9ac6ba586f1def24881602e148610afbbc20e",
+      "confidence": "high",
+      "entity": "ollama-local-inference",
+      "polarity": "affirmed",
+      "predicate": "sends-data-off-device",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Run AI models locally with no API costs, no data leaving your machine, and your choice of model. Install Ollama, run your first model, connect it to an existing app, and customize model behavior in Warp.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/external-tools/how-to-set-up-ollama.mdx",
+        "content_sha256": "1b0a5c7bfdc99907d1b2151fa00e083295af2ee593beed8bc7e405f524166b8b",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/guides/external-tools/how-to-set-up-ollama.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/external-tools/how-to-set-up-ollama/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "1b0a5c7bfdc99907d1b2151fa00e083295af2ee593beed8bc7e405f524166b8b",
   "path": "src/content/docs/guides/external-tools/how-to-set-up-ollama.mdx",
   "schema_version": 1
 }

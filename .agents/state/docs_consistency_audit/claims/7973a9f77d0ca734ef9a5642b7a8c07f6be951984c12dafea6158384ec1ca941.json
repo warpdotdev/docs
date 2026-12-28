@@ -1,5 +1,48 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:e099dccb343d169c058b4defb3a5c85fb725b0b302b2c438108aafc281706ac6",
+      "claim_id": "sha256:2d1e332e407844ffad09786e2debff3ba0a8b9e96ecae07891de6c47b4a0adbc",
+      "confidence": "high",
+      "entity": "agent-database-work",
+      "polarity": "affirmed",
+      "predicate": "can-assist-with-performance-audit",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   This tutorial teaches you how to prompt Warp to audit and optimize your **database performance** automatically.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/devops/how-to-create-priority-matrix-for-database-optimization.mdx",
+        "content_sha256": "0c7b495ff3f980ba71873c5cb7e636e3e76fd5da802d5eedad39e37bade02a4c",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/guides/devops/how-to-create-priority-matrix-for-database-optimization.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/devops/how-to-create-priority-matrix-for-database-optimization/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "0c7b495ff3f980ba71873c5cb7e636e3e76fd5da802d5eedad39e37bade02a4c",
   "path": "src/content/docs/guides/devops/how-to-create-priority-matrix-for-database-optimization.mdx",
   "schema_version": 1

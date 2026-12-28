@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "7e7842ddb83a8f798f75addf552583fd08fa7595a9e7639e3f3b3ff826b1eecb",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:f6fa6da742c2fc4d9e1397f1acc1f276085ab06fee1f5e1dfcd14015c6421b2f",
+      "claim_id": "sha256:ea957e737bbc16530613c4867f7f907651e8af98687f9cf2160f019c6fafe2bb",
+      "confidence": "high",
+      "entity": "product-and-tech-spec-example",
+      "polarity": "affirmed",
+      "predicate": "draft-artifact-count",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Once your [triage agent](/guides/agent-workflows/build-a-triage-agent/) is labeling issues as `ready-to-spec`, use agents to turn those issues into two spec files: a product spec that describes what the feature should do from the user's perspective, and a tech spec that describes how to implement it.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/write-product-and-tech-specs-with-agents.mdx",
+        "content_sha256": "92de75b929a6ad4690b43793ada01690f57829c4eda8f45fab0ed8a66e564928",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 13,
+        "line_start": 13,
+        "path": "src/content/docs/guides/agent-workflows/write-product-and-tech-specs-with-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/write-product-and-tech-specs-with-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "guide",
+      "value": {
+        "normalized": 2,
+        "raw": 2,
+        "type": "integer"
+      }
+    }
+  ],
+  "page_sha256": "92de75b929a6ad4690b43793ada01690f57829c4eda8f45fab0ed8a66e564928",
   "path": "src/content/docs/guides/agent-workflows/write-product-and-tech-specs-with-agents.mdx",
   "schema_version": 1
 }

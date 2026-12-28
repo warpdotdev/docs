@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "47aad126aeeedabe5b325953b5e27986cd66fbeccb84af962617fdd2242b90e4",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:bd76a4002142d07a7e696c20f4921d298d5488a798a12eb378518b034b793f29",
+      "claim_id": "sha256:4268b6eedd816b7d03386dab9912e106c3810323b2d11c52ba372e0aed12d4f3",
+      "confidence": "high",
+      "entity": "unattended-agents",
+      "polarity": "affirmed",
+      "predicate": "supports-schedules",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp cloud agents can run unattended from schedules, team tools, CI, the {VARS.WARP_AGENT_CLI}, or the API. Use them when you want an agent to keep working after you leave your terminal, react to external events, or run recurring maintenance without a human starting each run.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/how-to-run-unattended-agents.mdx",
+        "content_sha256": "e007e134028a0fde5debc3347b45a92fe3671e8a58741b4e02d6c3858ae4a18c",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/guides/agent-workflows/how-to-run-unattended-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/how-to-run-unattended-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "platform",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "e007e134028a0fde5debc3347b45a92fe3671e8a58741b4e02d6c3858ae4a18c",
   "path": "src/content/docs/guides/agent-workflows/how-to-run-unattended-agents.mdx",
   "schema_version": 1
 }

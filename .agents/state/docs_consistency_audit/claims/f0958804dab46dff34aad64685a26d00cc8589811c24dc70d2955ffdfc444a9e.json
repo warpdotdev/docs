@@ -1,5 +1,48 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:58253d7470b4f616023524723d6e97aba3209212e9c60c2cb4591c86a58ba255",
+      "claim_id": "sha256:9e7c2c168ece1992da096e3ed2d54d505f0a7c7db6bdf7e2554d5e837004cad9",
+      "confidence": "high",
+      "entity": "agent-session-sharing",
+      "polarity": "affirmed",
+      "predicate": "supports-third-party-cli-agents",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* [Agent Session Sharing](/agents/local-agents/session-sharing/) for local Warp agents or third-party CLI agents running in Warp.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/how-to-attach-agent-session-context-to-github-prs.mdx",
+        "content_sha256": "479f24b2a2a92654ed7200cfa8f285dd42d54f4471e03ac8592eb33a9238243c",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/guides/agent-workflows/how-to-attach-agent-session-context-to-github-prs.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/how-to-attach-agent-session-context-to-github-prs/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "sharing",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "479f24b2a2a92654ed7200cfa8f285dd42d54f4471e03ac8592eb33a9238243c",
   "path": "src/content/docs/guides/agent-workflows/how-to-attach-agent-session-context-to-github-prs.mdx",
   "schema_version": 1

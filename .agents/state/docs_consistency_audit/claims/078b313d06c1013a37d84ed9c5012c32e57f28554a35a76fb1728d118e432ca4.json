@@ -1,5 +1,48 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:80ddf8d0098cf4f0523251ef2d81a41b92add70f7ccf3b2e160b4dbc5f7ba69e",
+      "claim_id": "sha256:2c7861a9ccf7e1464acdbb36bf521930c16ace045c16dd888d57fd8b2b7a9593",
+      "confidence": "high",
+      "entity": "pm-workflows",
+      "polarity": "affirmed",
+      "predicate": "supports-third-party-cli-agents",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "These workflows work with the Warp Agent or third-party CLI agents running in Warp, including Claude Code, Codex, OpenCode, and Gemini CLI. See [Third-party CLI agents](https://docs.warp.dev/agents/cli-agents/overview/) for the full list.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/warp-for-product-managers.mdx",
+        "content_sha256": "96f83a2f63d621bd3b524c63bc48c89d7c76782e23dad7df3c05b3814545717e",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/guides/agent-workflows/warp-for-product-managers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/warp-for-product-managers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "guide",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "96f83a2f63d621bd3b524c63bc48c89d7c76782e23dad7df3c05b3814545717e",
   "path": "src/content/docs/guides/agent-workflows/warp-for-product-managers.mdx",
   "schema_version": 1

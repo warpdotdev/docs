@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "188e0abf77e030d9b49dfe2556c63d7f59282687278d0a0547796bbd6ad4f045",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:d3682f25de2ddf76381a2d148339ce632d82cb5037b55199ab84b04e2e841972",
+      "claim_id": "sha256:d2a3e2ce1325dd66f071c5cb84ca6129820b601674a097a7a664861856ee00a3",
+      "confidence": "high",
+      "entity": "local-agents",
+      "polarity": "affirmed",
+      "predicate": "supports-concurrency",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp lets you launch several agents at once, each focused on a separate task.\\",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/how-to-run-3-agents-in-parallel-summarize-logs-analyze-pr-modify-ui.mdx",
+        "content_sha256": "b31d142634fda543f253012d1fe387c7545ee455562948bc4fb3b05f7a0aa998",
+        "heading": "\ud83e\udde0 Overview",
+        "heading_anchor": "overview",
+        "line_end": 26,
+        "line_start": 26,
+        "path": "src/content/docs/guides/agent-workflows/how-to-run-3-agents-in-parallel-summarize-logs-analyze-pr-modify-ui.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/how-to-run-3-agents-in-parallel-summarize-logs-analyze-pr-modify-ui/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "b31d142634fda543f253012d1fe387c7545ee455562948bc4fb3b05f7a0aa998",
   "path": "src/content/docs/guides/agent-workflows/how-to-run-3-agents-in-parallel-summarize-logs-analyze-pr-modify-ui.mdx",
   "schema_version": 1
 }

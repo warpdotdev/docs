@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "676599f49dd3ec4507eff5fbda264ddc0b0ba888ef6c71f9133969d0ddbce32d",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:54cb1db3637e82aa4db7cf51715da6a6368435047c4f35807c2aa7b3884971d3",
+      "claim_id": "sha256:6caaa2fb141b613499b9b71f266e1137feee4476726c5f1c7d724e5e7fbabca3",
+      "confidence": "high",
+      "entity": "cloud-orchestration",
+      "polarity": "affirmed",
+      "predicate": "can-fan-out-to-cloud-children",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **{VARS.WARP_AUTOMATION_PLATFORM} cloud orchestration** - use `/orchestrate`, `/plan`, the {VARS.WARP_AGENT_CLI}, the {VARS.WEB_APP}, or the {VARS.WARP_PLATFORM_API} to fan work out to child agents in cloud environments.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/how-to-run-multiple-ai-coding-agents.mdx",
+        "content_sha256": "67af2aca3ddbe576a3fc979fad06ba2909496181e7edb08a2d9b928c95f731ae",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/guides/agent-workflows/how-to-run-multiple-ai-coding-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/how-to-run-multiple-ai-coding-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "platform",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "67af2aca3ddbe576a3fc979fad06ba2909496181e7edb08a2d9b928c95f731ae",
   "path": "src/content/docs/guides/agent-workflows/how-to-run-multiple-ai-coding-agents.mdx",
   "schema_version": 1
 }

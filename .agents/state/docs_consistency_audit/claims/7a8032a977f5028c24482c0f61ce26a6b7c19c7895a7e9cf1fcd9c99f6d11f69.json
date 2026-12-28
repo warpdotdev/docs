@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "8e5b14ee15b9bf44702e79900490ac8be459ecf44b4581ad2356e3aaf2699e1f",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:f96e96a4507e25733b7323c0d6739806674b7983d0162dfe6390b3179d8d4117",
+      "claim_id": "sha256:fb0db517911b8d71c93bc655dc9f4bc0e0e8498b4b39af3723333cb6e5f20424",
+      "confidence": "high",
+      "entity": "github-mcp",
+      "polarity": "affirmed",
+      "predicate": "endpoints-visible-after-save",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "4. Save \u2014 and you\u2019ll see the available endpoints immediately",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/external-tools/github-mcp-summarizing-open-prs-and-creating-gh-issues.mdx",
+        "content_sha256": "6f77b2a73c04c77b4a5a13e4328273d5cb5e4c258ab758f3a98a8dd1fb9b392e",
+        "heading": "Step 2. Add the server in Warp",
+        "heading_anchor": "step-2-add-the-server-in-warp",
+        "line_end": 37,
+        "line_start": 37,
+        "path": "src/content/docs/guides/external-tools/github-mcp-summarizing-open-prs-and-creating-gh-issues.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/external-tools/github-mcp-summarizing-open-prs-and-creating-gh-issues/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "6f77b2a73c04c77b4a5a13e4328273d5cb5e4c258ab758f3a98a8dd1fb9b392e",
   "path": "src/content/docs/guides/external-tools/github-mcp-summarizing-open-prs-and-creating-gh-issues.mdx",
   "schema_version": 1
 }

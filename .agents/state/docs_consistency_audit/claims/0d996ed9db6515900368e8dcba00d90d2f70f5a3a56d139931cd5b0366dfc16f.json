@@ -1,6 +1,53 @@
 {
-  "claims": [],
-  "page_sha256": "77d6ece4694aba3bbb00152bbc4c3ef0eb07c254bf96685ac08375cf8c6076a1",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:7242f2854f603733eeab636c5d6b3e8d12cdcab36c73374df194e7ed39de7060",
+      "claim_id": "sha256:e2458dd40f4c7ed6294603f1fbb0fc9ace5023fd4eb63485bf5dccf83b4846c9",
+      "confidence": "high",
+      "entity": "agent-voice-input",
+      "polarity": "affirmed",
+      "predicate": "default-key",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can configure the voice input keybinding in the Warp app under **Settings** > **Agents** > **Warp Agent** > **Voice**. The default uses the `fn` key.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/how-to-use-voice-and-images-to-prompt-coding-agents.mdx",
+        "content_sha256": "17725778c58cd101d575de54f7d469fa4e2da878a12337591c00bc3b275af923",
+        "heading": "1. Enable voice input",
+        "heading_anchor": "1-enable-voice-input",
+        "line_end": 38,
+        "line_start": 38,
+        "path": "src/content/docs/guides/agent-workflows/how-to-use-voice-and-images-to-prompt-coding-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/how-to-use-voice-and-images-to-prompt-coding-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": [
+          "fn"
+        ],
+        "raw": [
+          "fn"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "17725778c58cd101d575de54f7d469fa4e2da878a12337591c00bc3b275af923",
   "path": "src/content/docs/guides/agent-workflows/how-to-use-voice-and-images-to-prompt-coding-agents.mdx",
   "schema_version": 1
 }

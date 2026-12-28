@@ -1,12 +1,12 @@
 {
   "claims": [
     {
-      "claim_content_fingerprint": "sha256:b3b3d071c0f2147fb40c88d94324667e6a5ae723d5c462a87984793308c80bba",
-      "claim_id": "sha256:28b7ac1af3b64f9169213a5aaa21c06fbd20f27c547fccc2bf8f607808a22d1a",
-      "entity": "mcp-worker-dispatch",
-      "extraction_confidence": "high",
-      "polarity": "positive",
-      "predicate": "uses-configured-settings-by-default",
+      "claim_content_fingerprint": "sha256:e3c82d510edcedc467ac37f1078f6400f096ed4f25d50643703922fe6c3131a5",
+      "claim_id": "sha256:1ab6133f2d4aa9e8eeebf7c7752105be4912c62e44da7ad1bc9172f514aa79ba",
+      "confidence": "high",
+      "entity": "worker-dispatch",
+      "polarity": "affirmed",
+      "predicate": "default-config-source",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -24,7 +24,7 @@
       "quote": "The `name` field only labels the child run. By default, the run uses the environment, runner, host, harness, and model of the selected worker. To change these settings for one dispatch, see [Change settings for one dispatch](#change-settings-for-one-dispatch).",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
-        "content_sha256": "3727fcf2b70b16f2e92a7436e90d9bb43800904ae7075ad57977757e6e4c1f67",
+        "content_sha256": "596e84e4133f3e9d1cbc4eed0b30c6c4191bc6f999917c147009406db765e505",
         "heading": "Dispatch a configured worker",
         "heading_anchor": "dispatch-a-configured-worker",
         "line_end": 74,
@@ -35,14 +35,61 @@
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "factories",
       "value": {
-        "normalized": true,
+        "normalized": [
+          "selected-worker"
+        ],
+        "raw": [
+          "selected-worker"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:aa07b3dc3f7567943f38f026f71c1eec40d88690a971020ee42344ad25225036",
+      "claim_id": "sha256:b49ff048943becbddd8488919426761874aeef1c415ac3749acc35d6a69acca6",
+      "confidence": "high",
+      "entity": "worker-dispatch",
+      "polarity": "affirmed",
+      "predicate": "environment-override-changes-runner",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The environment and the runner are separate settings. If the call sets only the environment, the child runs keep the runner from the worker configuration. If the worker configuration has no runner, the child runs use the default runner of the environment.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "content_sha256": "596e84e4133f3e9d1cbc4eed0b30c6c4191bc6f999917c147009406db765e505",
+        "heading": "Change settings for one dispatch",
+        "heading_anchor": "change-settings-for-one-dispatch",
+        "line_end": 101,
+        "line_start": 101,
+        "path": "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/creating-custom-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": false,
+        "raw": false,
         "type": "boolean"
       }
     }
   ],
-  "page_sha256": "3727fcf2b70b16f2e92a7436e90d9bb43800904ae7075ad57977757e6e4c1f67",
+  "page_sha256": "596e84e4133f3e9d1cbc4eed0b30c6c4191bc6f999917c147009406db765e505",
   "path": "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
   "schema_version": 1
 }

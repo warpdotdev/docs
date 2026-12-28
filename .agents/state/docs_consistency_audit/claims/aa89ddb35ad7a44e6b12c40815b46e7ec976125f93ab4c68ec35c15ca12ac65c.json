@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "873fb59c2b7f56e1b708e5e10e9425f0b0417188c4501bbf1e3e8c272c1d2738",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:fb31fc2f8c01037a9c909b6ac07810947b615212a0dfd058eebe1eff75be406e",
+      "claim_id": "sha256:4f9e460f6d9b185cd0bca6e859de3e04356c36e2781bfb116062b6e727dd2e31",
+      "confidence": "high",
+      "entity": "voice-input",
+      "polarity": "affirmed",
+      "predicate": "required-for-agent-prompts",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Voice input is optional \u2014 only enable it if you prefer hands-free prompting.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/devops/how-to-analyze-cloud-run-logs-gcloud.mdx",
+        "content_sha256": "87049b7ac8f2ab9dd8d36ee9dd4ed6846da19cf035e5fcad7672260ef5319872",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 26,
+        "line_start": 26,
+        "path": "src/content/docs/guides/devops/how-to-analyze-cloud-run-logs-gcloud.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/devops/how-to-analyze-cloud-run-logs-gcloud/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "87049b7ac8f2ab9dd8d36ee9dd4ed6846da19cf035e5fcad7672260ef5319872",
   "path": "src/content/docs/guides/devops/how-to-analyze-cloud-run-logs-gcloud.mdx",
   "schema_version": 1
 }

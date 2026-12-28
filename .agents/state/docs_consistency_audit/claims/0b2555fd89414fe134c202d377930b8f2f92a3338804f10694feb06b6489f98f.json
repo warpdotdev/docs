@@ -2,7 +2,7 @@
   "claims": [
     {
       "claim_content_fingerprint": "sha256:29e0004e28317a2f9afe68ac0196cd62be2b8822d0647cd20250b12fd7277af8",
-      "claim_id": "sha256:8ede7993f92dc40b42a838e826272ed0fdcf7cf52641772bd91c69fa4f3a68e5",
+      "claim_id": "sha256:1430fa9e4771278d421dc70ba3fe5690238c289ab6998350f37b400deb385ea2",
       "entity": "interactive-cli",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -23,7 +23,7 @@
       },
       "quote": "The CLI doesn't require the Warp app to be installed.",
       "source": {
-        "canonical_identity": "route:/agents/cli",
+        "canonical_identity": "path:src/content/docs/agents/cli/index.mdx",
         "canonical_route": "/agents/cli",
         "content_sha256": "c8111e567e5383bef2e4efab23cd1c8f824cbb24b54e271895fffdadd96ee04d",
         "heading": "How it relates to the Warp app and cloud agents",
@@ -44,7 +44,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:19b61f62e700d2610d14d739f03fdc77a6a141e70a0f11e454948a1984e82485",
-      "claim_id": "sha256:51ad334684b570c6876a763bd2f44e73df8f1e732d8f79c3f16f05dc9d624046",
+      "claim_id": "sha256:2b25d6422b967c06723e143dd8486965a6a0fa6852599ea2e941a549c54f5fea",
       "entity": "interactive-cli",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -65,7 +65,7 @@
       },
       "quote": "it works in any terminal emulator, including over SSH.",
       "source": {
-        "canonical_identity": "route:/agents/cli",
+        "canonical_identity": "path:src/content/docs/agents/cli/index.mdx",
         "canonical_route": "/agents/cli",
         "content_sha256": "c8111e567e5383bef2e4efab23cd1c8f824cbb24b54e271895fffdadd96ee04d",
         "heading": "What is the Warp Agent CLI?",
@@ -86,7 +86,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:1d9cd6b65e828538d2604503ada11a81333500fc8ced80e17465ea2b37f9c758",
-      "claim_id": "sha256:02a24b87f13a42c00ad2d62064b3387640aaf577cedb18e6441c801439446d0e",
+      "claim_id": "sha256:936073a633a540298d1d338172e0e78c5e4b0902f65ec46cd12f763ae9e9e773",
       "entity": "interactive-cli-conversations",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -107,7 +107,7 @@
       },
       "quote": "Conversations save to your Warp account, so you can exit and resume later or switch between them.",
       "source": {
-        "canonical_identity": "route:/agents/cli",
+        "canonical_identity": "path:src/content/docs/agents/cli/index.mdx",
         "canonical_route": "/agents/cli",
         "content_sha256": "c8111e567e5383bef2e4efab23cd1c8f824cbb24b54e271895fffdadd96ee04d",
         "heading": "Key features",
@@ -128,7 +128,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:ab09d5744140add0281fe25ea52309c9c7dfeeb22c4cdfb951fcbb1706c49dba",
-      "claim_id": "sha256:d2e739b33a3e94a1bca231c17c4631f4381a1571975d385b6337e757e8381b45",
+      "claim_id": "sha256:a4ea657af66673e3e36fb34eba5e20b02c9889fdb6829ebc23f13c4a7647a258",
       "entity": "interactive-cli",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -149,7 +149,7 @@
       },
       "quote": "including prompts and full-screen terminal apps.",
       "source": {
-        "canonical_identity": "route:/agents/cli",
+        "canonical_identity": "path:src/content/docs/agents/cli/index.mdx",
         "canonical_route": "/agents/cli",
         "content_sha256": "c8111e567e5383bef2e4efab23cd1c8f824cbb24b54e271895fffdadd96ee04d",
         "heading": "What is the Warp Agent CLI?",
@@ -170,7 +170,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:ad345ed5bdff2e4eab20bfd579ec54f7f909ced1d9dabe4adc6e1520481146ab",
-      "claim_id": "sha256:0661618e439ff7f1b53536635847dd86053ac2748ca18fe067a48e99a762556d",
+      "claim_id": "sha256:5d0942967a624fff21a851d70d365cbd7c9bb4345766b3b01289c12bf68b7304",
       "entity": "interactive-cli-warp-drive",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -191,7 +191,7 @@
       },
       "quote": "your saved Warp Drive prompts are available after you log in (other Warp Drive object types aren't available in the CLI).",
       "source": {
-        "canonical_identity": "route:/agents/cli",
+        "canonical_identity": "path:src/content/docs/agents/cli/index.mdx",
         "canonical_route": "/agents/cli",
         "content_sha256": "c8111e567e5383bef2e4efab23cd1c8f824cbb24b54e271895fffdadd96ee04d",
         "heading": "Coming from the Warp app",
@@ -212,7 +212,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:b441cc67589d7062887b0ccfba09d8b0ab333862b387e307d4aa9c2549ebb3f1",
-      "claim_id": "sha256:d8220879170550386a4c6dbfad2f717de8b663146013fb913d07bb41bc9b47c4",
+      "claim_id": "sha256:f3a662e8ec590b076066aa309519b399684bc5edb54dd55b883e588695a65f77",
       "entity": "interactive-cli-warp-drive",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -233,7 +233,7 @@
       },
       "quote": "other Warp Drive object types aren't available in the CLI",
       "source": {
-        "canonical_identity": "route:/agents/cli",
+        "canonical_identity": "path:src/content/docs/agents/cli/index.mdx",
         "canonical_route": "/agents/cli",
         "content_sha256": "c8111e567e5383bef2e4efab23cd1c8f824cbb24b54e271895fffdadd96ee04d",
         "heading": "Coming from the Warp app",
@@ -254,7 +254,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:f24dba8afce07df47326cdca50beca3b6f37d4b5e8b6ea07d6a0e4f726c8bad3",
-      "claim_id": "sha256:43610db7032a242ce42fa6184c4d6dcc8fee5436c4995f028c4b1b44c26467b1",
+      "claim_id": "sha256:4cd2ca1500c13fa948f758670db42c88264d256fd685a4124ecaeb68e145b9b1",
       "entity": "interactive-cli-migration",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -275,7 +275,7 @@
       },
       "quote": "Credentials are never copied, so MCP servers that require authentication must be reauthenticated in the CLI.",
       "source": {
-        "canonical_identity": "route:/agents/cli",
+        "canonical_identity": "path:src/content/docs/agents/cli/index.mdx",
         "canonical_route": "/agents/cli",
         "content_sha256": "c8111e567e5383bef2e4efab23cd1c8f824cbb24b54e271895fffdadd96ee04d",
         "heading": "Coming from the Warp app",
@@ -296,7 +296,7 @@
     },
     {
       "claim_content_fingerprint": "sha256:af976970d448cf16fead832eddec5353b83467c42276023db02ccb691e67e443",
-      "claim_id": "sha256:1d9bf99d9081119be4f01d0abf73028ff55da4b93e828ed6304b78c71621fb35",
+      "claim_id": "sha256:fadd130e1ff58e0abb127bc7d2241295124fdad0b4b24572544038f41cc63337",
       "entity": "interactive-cli-manage-billing",
       "extraction_confidence": "high",
       "polarity": "affirmative",
@@ -317,7 +317,7 @@
       },
       "quote": "The command is listed only when you administer billing for your team.",
       "source": {
-        "canonical_identity": "route:/agents/cli",
+        "canonical_identity": "path:src/content/docs/agents/cli/index.mdx",
         "canonical_route": "/agents/cli",
         "content_sha256": "c8111e567e5383bef2e4efab23cd1c8f824cbb24b54e271895fffdadd96ee04d",
         "heading": "Checking your account, plan, and billing",

@@ -1,6 +1,53 @@
 {
-  "claims": [],
-  "page_sha256": "e7fae472eee2007d2ebd03650a86395a983ba1b2d79dbcca92c6469a390eef2a",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:9f24aa672149b8cd5dbd83594e8bed85d4a7c76e161defc86572b69e2e171f3c",
+      "claim_id": "sha256:fca801426744f29820c7d8c56271ac65a82c923f0edf388a3eb028c9d5b12d12",
+      "confidence": "high",
+      "entity": "agent-mode",
+      "polarity": "affirmed",
+      "predicate": "macos-toggle-shortcut",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Warp\u2019s **Agent Mode** (`Cmd+I`) lets you run complex Kubernetes operations with plain-English prompts.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/devops/improve-your-kubernetes-workflow-kubectl-helm.mdx",
+        "content_sha256": "6896cd37d0d14a99d05b95d8dc0b7171e0e9785d7136ea94e421801874188bec",
+        "heading": "Overview",
+        "heading_anchor": "overview",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/guides/devops/improve-your-kubernetes-workflow-kubectl-helm.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/devops/improve-your-kubernetes-workflow-kubectl-helm/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": [
+          "cmd+i"
+        ],
+        "raw": [
+          "cmd+i"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "6896cd37d0d14a99d05b95d8dc0b7171e0e9785d7136ea94e421801874188bec",
   "path": "src/content/docs/guides/devops/improve-your-kubernetes-workflow-kubectl-helm.mdx",
   "schema_version": 1
 }

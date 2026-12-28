@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "bb1c168bfba4c1113746aa49a01a201aec076a62b4345a525aa701c473eda543",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:937daeb50ae65a4f04f83f5c56aa2bc9a301ab8c4e5d9532208ee87fc18db449",
+      "claim_id": "sha256:03fc66f51e4f94d3993f9a9be1f7721fe91b75bcbcf39e6787ba06ceb158c903",
+      "confidence": "high",
+      "entity": "auto-approve-agent-actions",
+      "polarity": "affirmed",
+      "predicate": "can-run-without-manual-confirmation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   You can approve actions automatically by enabling **Auto\u2011approve all agent actions** so background updates run without manual confirmation.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/build-an-app-in-warp/building-a-chrome-extension-d3js-javascript-html-css.mdx",
+        "content_sha256": "925d2df647996bd517881e6f407a9ebedf2e91de3b2a4100e88acd499b250908",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 92,
+        "line_start": 92,
+        "path": "src/content/docs/guides/build-an-app-in-warp/building-a-chrome-extension-d3js-javascript-html-css.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/build-an-app-in-warp/building-a-chrome-extension-d3js-javascript-html-css/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "925d2df647996bd517881e6f407a9ebedf2e91de3b2a4100e88acd499b250908",
   "path": "src/content/docs/guides/build-an-app-in-warp/building-a-chrome-extension-d3js-javascript-html-css.mdx",
   "schema_version": 1
 }

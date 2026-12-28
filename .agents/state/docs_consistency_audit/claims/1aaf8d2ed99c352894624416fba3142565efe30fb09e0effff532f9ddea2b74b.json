@@ -1,5 +1,48 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:1f77225b898a1370dc3b01753860e722ed3a17ee870eaf9f6a9bfc33aa177b8d",
+      "claim_id": "sha256:21f22f8f3fbf83f4e7d706032ca3b5b00f7e5dc4580f4ce49e430d2f0a62f112",
+      "confidence": "high",
+      "entity": "codebase-context",
+      "polarity": "affirmed",
+      "predicate": "uses-semantic-search",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp also supports codebase indexing, which creates embeddings for faster semantic search across your repos.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/warp-vs-claude-code.mdx",
+        "content_sha256": "bb9333f08b801a6310d4b715f01189bda9b43c1915f89874a5749ab685496b35",
+        "heading": "6. Configuration",
+        "heading_anchor": "6-configuration",
+        "line_end": 105,
+        "line_start": 105,
+        "path": "src/content/docs/guides/agent-workflows/warp-vs-claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/warp-vs-claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "bb9333f08b801a6310d4b715f01189bda9b43c1915f89874a5749ab685496b35",
   "path": "src/content/docs/guides/agent-workflows/warp-vs-claude-code.mdx",
   "schema_version": 1

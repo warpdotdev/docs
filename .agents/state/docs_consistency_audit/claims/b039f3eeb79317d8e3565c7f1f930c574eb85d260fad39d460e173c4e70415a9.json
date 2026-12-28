@@ -1,6 +1,95 @@
 {
-  "claims": [],
-  "page_sha256": "57029cdc0391d70cb27e256729eaba66b67cfa3634ad70b22d444f37778d2733",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:99678febe615accd208f215b7986be06e2080cc2b23b5537eceea726e0ef2977",
+      "claim_id": "sha256:a4c6b26c8b22ccc54992e028cb64cb7355134f08ed8d0d13b7793ff900e50a59",
+      "confidence": "high",
+      "entity": "codex-cli-npm-install",
+      "polarity": "affirmed",
+      "predicate": "minimum-node-version",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Node.js 18+** (for npm install) or **Homebrew** (for macOS) \u2014 Choose your preferred package manager.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/external-tools/how-to-set-up-codex-cli.mdx",
+        "content_sha256": "69f0c11c70c09d795a913f890872da1daac4b4b0efcc94000298043eebc87a7a",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/guides/external-tools/how-to-set-up-codex-cli.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/external-tools/how-to-set-up-codex-cli/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": 18,
+        "raw": "18",
+        "type": "version"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6ce3a59c49382c592fc6ac88354205338f43e3d4dd42f30a8a583c7056718c8f",
+      "claim_id": "sha256:8aac6f607e05ea5944fff7ce2ce5bf51db55e69f270aeac66ca2f11d31048a6b",
+      "confidence": "high",
+      "entity": "codex-on-windows",
+      "polarity": "affirmed",
+      "predicate": "support-status",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **macOS or Linux** \u2014 Windows support is experimental; for the best Windows experience, use Codex in a WSL workspace.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/external-tools/how-to-set-up-codex-cli.mdx",
+        "content_sha256": "69f0c11c70c09d795a913f890872da1daac4b4b0efcc94000298043eebc87a7a",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/guides/external-tools/how-to-set-up-codex-cli.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/external-tools/how-to-set-up-codex-cli/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": [
+          "experimental"
+        ],
+        "raw": [
+          "experimental"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "69f0c11c70c09d795a913f890872da1daac4b4b0efcc94000298043eebc87a7a",
   "path": "src/content/docs/guides/external-tools/how-to-set-up-codex-cli.mdx",
   "schema_version": 1
 }

@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "9dc83e9ca438797d17329af812e5f26e8c50af835f8e84e877ccfbf63fc1cf0d",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:d5915531d405787b5b06a31c758ed53615e59b1890241d664475b5c3699f4ca5",
+      "claim_id": "sha256:0d47c4af34dec9ea4a703672b5e101944c46ed030966b0b9dcfc2835b0d0de19",
+      "confidence": "high",
+      "entity": "input-git-diff-chip",
+      "polarity": "affirmed",
+      "predicate": "shows-branch-and-changes",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Inside Warp's input, there\u2019s a small Git Diff chip \u2014 it shows your current branch and open changes. It was one pixel too tall. That tiny visual bug drove me nuts, so I used Warp to find where it lived.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/build-an-app-in-warp/building-warps-input-with-warp.mdx",
+        "content_sha256": "463bf145a1bf17b67788e6f2efeb95b5faef18e3be81824a7241b84b6e926d97",
+        "heading": "1. Locating the Git diff chip code",
+        "heading_anchor": "1-locating-the-git-diff-chip-code",
+        "line_end": 33,
+        "line_start": 33,
+        "path": "src/content/docs/guides/build-an-app-in-warp/building-warps-input-with-warp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/build-an-app-in-warp/building-warps-input-with-warp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "463bf145a1bf17b67788e6f2efeb95b5faef18e3be81824a7241b84b6e926d97",
   "path": "src/content/docs/guides/build-an-app-in-warp/building-warps-input-with-warp.mdx",
   "schema_version": 1
 }

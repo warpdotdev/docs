@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "5d317b17716b33d7cfdb3353907d9f3ef352f5b6f145269f2227fd3722d7fa5e",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:4e3ab053432a9efa69a601558f3a6305eff783609557667100b7dd6c7d6be90a",
+      "claim_id": "sha256:1354cb75c99f729b036fd8970276402c23f86eeba35aaf417c73207111c5849b",
+      "confidence": "high",
+      "entity": "self-improving-agent-example",
+      "polarity": "affirmed",
+      "predicate": "requires-working-inner-loop",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* A working inner loop with at least one agent running ([set up your software factory](/guides/agent-workflows/set-up-a-software-factory/))",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/build-a-self-improving-agent.mdx",
+        "content_sha256": "cfd3e8de270889d480414f41daf6f610a644cad5d0ae331ad5e233158e1177f5",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 26,
+        "line_start": 26,
+        "path": "src/content/docs/guides/agent-workflows/build-a-self-improving-agent.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/build-a-self-improving-agent/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "guide",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "cfd3e8de270889d480414f41daf6f610a644cad5d0ae331ad5e233158e1177f5",
   "path": "src/content/docs/guides/agent-workflows/build-a-self-improving-agent.mdx",
   "schema_version": 1
 }
