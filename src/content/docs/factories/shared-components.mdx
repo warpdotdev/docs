@@ -157,7 +157,8 @@ Eject a shared component to copy its configuration into local factory files and 
 
 * **Blueprint or shared stage** - On the **Blueprint** page, open the blueprint or stage menu, click **Eject**, and confirm. Ejecting a blueprint detaches the blueprint and makes its stages local while leaving shared workers connected. Ejecting a stage detaches only that stage.
 * **Worker** - On the **Workers** page, open the shared worker, click **Eject**, and confirm. Only that worker stops receiving updates.
-* **Other customer-hosted components** - Open the detail page of a shared runner, model router, automation, Scorer, or settings block, click **Eject**, and confirm. Ejecting a settings block moves its inherited settings into `factory.yaml`.
+* **Other customer-hosted components** - Open the detail page of a shared runner, model router, automation, or Scorer, click **Eject**, and confirm.
+* **Shared settings** - On the factory's **Settings** page, click **Eject** in the page header and confirm. The button appears only when exactly one shared settings source applies to the factory. Ejecting moves the inherited settings into `factory.yaml`.
 
 :::note
 Dashboard **Eject** applies to Warp-managed factory definitions only. It is not supported for factory definitions managed in an external GitHub, GitLab, or Azure DevOps repository.
