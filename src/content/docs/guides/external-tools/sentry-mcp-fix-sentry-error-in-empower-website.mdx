@@ -27,6 +27,8 @@ You’ll learn how to:
 
 1. #### Set up the Sentry MCP server
 
+   Before adding the server, [install Node.js and verify `npx`](https://docs.warp.dev/agents/capabilities/mcp/#mcp-server-configuration-examples) on the machine running Warp.
+
    Open the MCP panel in Warp:
 
    * macOS: `Cmd+Shift+P`
@@ -41,7 +43,7 @@ You’ll learn how to:
        "command": "npx",
        "args": [
          "-y",
-         "mcp-remote@latest",
+         "mcp-remote@0.19.0",
          "https://mcp.sentry.dev/mcp"
        ],
        "env": {},

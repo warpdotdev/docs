@@ -17,6 +17,7 @@ import WarpTopbar from '../components/WarpTopbar.astro';
 import DocsFeedbackLinks from '../components/DocsFeedbackLinks.astro';
 import PageHelpfulness from '../components/PageHelpfulness.astro';
 import RudderStackAnalytics from '../components/RudderStackAnalytics.astro';
+import VercelAnalyticsBeforeSend from '../components/VercelAnalyticsBeforeSend.astro';
 import Analytics from '@vercel/analytics/astro';
 import { socialImageMeta } from '../lib/social-image.js';
 const yamlContent = fs.readFileSync('developers/agent-api-openapi.yaml', 'utf-8');
@@ -182,6 +183,7 @@ const specBaseUrl = (specObject.servers as Array<{ url?: string }> | undefined)?
       }
     </style>
     <RudderStackAnalytics />
+    <VercelAnalyticsBeforeSend />
     <Analytics />
   </head>
   <body>

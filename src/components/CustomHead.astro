@@ -3,6 +3,7 @@ import Default from '@astrojs/starlight/components/Head.astro';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import RudderStackAnalytics from './RudderStackAnalytics.astro';
+import VercelAnalyticsBeforeSend from './VercelAnalyticsBeforeSend.astro';
 import DocsSearchTracking from './DocsSearchTracking.astro';
 import ArticleImageLightbox from './ArticleImageLightbox.astro';
 import KapaWebMcp from './KapaWebMcp.astro';
@@ -199,6 +200,7 @@ const websiteJsonLd = JSON.stringify({
 {/* WebMCP page tool for in-browser agents; custom Ask chat stays separate. */}
 <KapaWebMcp />
 
+<VercelAnalyticsBeforeSend />
 <Analytics />
 <SpeedInsights />
 <noscript><link rel="stylesheet" href={fontsHref} /></noscript>

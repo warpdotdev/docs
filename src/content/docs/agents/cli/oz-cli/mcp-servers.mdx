@@ -89,7 +89,9 @@ $ oz agent run --mcp '{"github": {"url": "https://api.githubcopilot.com/mcp/"}}'
 $ oz agent run --mcp ./my-mcp-config.json --prompt "list open issues"
 ```
 
-The file must contain a valid MCP JSON object. For example:
+The file must contain a valid MCP JSON object. Before using the Sentry command below, [install Node.js and verify `npx`](/agents/capabilities/mcp/#mcp-server-configuration-examples) on the machine that runs the agent.
+
+For example:
 
 ```json
 {
@@ -98,7 +100,7 @@ The file must contain a valid MCP JSON object. For example:
   },
   "sentry": {
     "command": "npx",
-    "args": ["-y", "mcp-remote@latest", "https://mcp.sentry.dev/mcp"]
+    "args": ["-y", "mcp-remote@0.19.0", "https://mcp.sentry.dev/mcp"]
   }
 }
 ```

@@ -918,11 +918,60 @@ def normalize_finding(finding: dict[str, Any]) -> dict[str, Any]:
     return normalized
 
 
+def docs_finding_quotes_still_present(finding: dict[str, Any], docs_root: Path) -> bool:
+    """Return True if all cited warpdotdev/docs claim quotes still exist in docs_root.
+
+    Checks full file text rather than exact line numbers so harmless line shifts from
+    unrelated edits do not falsely mark an active finding as resolved. Returns False if
+    any cited docs file was deleted or any cited quote was removed or edited away.
+    """
+    docs_claims = [
+        claim
+        for claim in finding.get("claims", [])
+        if isinstance(claim, dict)
+        and isinstance(claim.get("source"), dict)
+        and claim["source"].get("repository") == "warpdotdev/docs"
+    ]
+    if not docs_claims:
+        return True
+    for claim in docs_claims:
+        rel_path = claim["source"].get("path")
+        quote = claim.get("quote")
+        if not isinstance(rel_path, str) or not rel_path:
+            continue
+        target = docs_root / rel_path
+        if not target.exists():
+            return False
+        if isinstance(quote, str) and quote:
+            content = target.read_text(encoding="utf-8")
+            if quote not in content:
+                return False
+    return True
+
+
+def _all_cited_docs_files_deleted(finding: dict[str, Any], docs_root: Path) -> bool:
+    """Return True if the finding cites warpdotdev/docs files and every cited file is deleted."""
+    docs_paths = [
+        claim["source"]["path"]
+        for claim in finding.get("claims", [])
+        if isinstance(claim, dict)
+        and isinstance(claim.get("source"), dict)
+        and claim["source"].get("repository") == "warpdotdev/docs"
+        and isinstance(claim["source"].get("path"), str)
+        and claim["source"]["path"]
+    ]
+    return bool(docs_paths) and all(not (docs_root / rel).exists() for rel in docs_paths)
+
+
 def calculate_lifecycle(
     current_findings: Iterable[dict[str, Any]],
     previous_state: dict[str, Any],
     run_id: str,
     complete: bool,
+    docs_root: Path | None = None,
+    backlog_pages: set[str] | None = None,
+    coverage: str | None = None,
+    resolved_finding_ids: set[str] | None = None,
 ) -> dict[str, Any]:
     previous = previous_state.get("findings", {})
     current = {finding["finding_id"]: finding for finding in map(normalize_finding, current_findings)}
@@ -952,9 +1001,39 @@ def calculate_lifecycle(
             continue
         carried = copy.deepcopy(old)
         if not complete:
+            effective_coverage = coverage or "partial"
+            affirmatively_resolved = bool(
+                effective_coverage == "partial"
+                and (
+                    (resolved_finding_ids is not None and finding_id in resolved_finding_ids)
+                    or (
+                        docs_root is not None
+                        and _all_cited_docs_files_deleted(old, docs_root)
+                    )
+                )
+            )
+            if old.get("status") == "active" and affirmatively_resolved:
+                carried.update({
+                    "lifecycle": "resolved",
+                    "status": "resolved",
+                    "resolved_run": run_id,
+                    "last_seen_run": run_id,
+                    "resolved_by_targeted_reverification": True,
+                })
+                carried.pop("carried_forward_due_to_incomplete_run", None)
+                carried.pop("needs_reverification", None)
+                changes.append(carried)
+                result[finding_id] = carried
+                continue
             carried["lifecycle"] = "existing"
             carried["status"] = old.get("status", "active")
             carried["carried_forward_due_to_incomplete_run"] = True
+            if (
+                old.get("status") == "active"
+                and docs_root is not None
+                and not docs_finding_quotes_still_present(old, docs_root)
+            ):
+                carried["needs_reverification"] = True
             result[finding_id] = carried
             continue
         if old.get("status") == "active":
@@ -2511,7 +2590,34 @@ def run_pipeline(args: argparse.Namespace) -> int:
     if coverage == "complete" and (backlog_pages or unverified_candidate_ids):
         coverage = "partial"
     complete = coverage == "complete"
-    lifecycle = calculate_lifecycle(active, previous_findings, run_id, complete)
+    verified_resolved_finding_ids: set[str] = set()
+    if coverage == "partial":
+        explicit_resolved = claims_document.get("resolved_finding_ids", [])
+        if isinstance(explicit_resolved, list):
+            verified_resolved_finding_ids.update(
+                str(fid) for fid in explicit_resolved if isinstance(fid, str) and fid
+            )
+        adjudicated_non_contradiction_candidates = {
+            cid
+            for cid, verification in verification_by_id.items()
+            if verification.get("context_complete") is True
+            and cid in candidate_by_id
+            and verification.get("verdict") not in {"contradiction", "inconsistency"}
+        }
+        for prev_id, prev_finding in previous_findings.get("findings", {}).items():
+            prev_cid = prev_finding.get("candidate_id")
+            if isinstance(prev_cid, str) and prev_cid in adjudicated_non_contradiction_candidates:
+                verified_resolved_finding_ids.add(prev_id)
+    lifecycle = calculate_lifecycle(
+        active,
+        previous_findings,
+        run_id,
+        complete,
+        docs_root=docs_root,
+        backlog_pages=set(backlog_pages) if backlog_pages else None,
+        coverage=coverage,
+        resolved_finding_ids=verified_resolved_finding_ids if coverage == "partial" else None,
+    )
     active_count = sum(
         finding.get("status") == "active"
         for finding in lifecycle["findings"].values()
@@ -3028,11 +3134,18 @@ def blocked_report_command(args: argparse.Namespace) -> int:
     return 0
 
 
-def slack_text(value: str, limit: int = 300) -> str:
-    """Keep evidence on one line and prevent Slack mentions/link injection."""
+def slack_text(value: str, limit: int | None = 300) -> str:
+    """Keep evidence on one line, optionally truncate cleanly, and escape Slack markup."""
     value = " ".join(value.split())
-    if len(value) > limit:
-        value = value[:limit - 1] + "…"
+    if limit is not None and len(value) > limit:
+        cut = value[:limit - 1]
+        sentence_end = cut.rfind(". ")
+        if sentence_end >= limit // 2:
+            value = cut[:sentence_end + 1]
+        else:
+            if " " in cut and cut.rfind(" ") >= limit // 2:
+                cut = cut[:cut.rfind(" ")]
+            value = cut.rstrip(" ,;:-.") + "…"
     return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
@@ -3114,6 +3227,7 @@ def plan_auto_fixes(
     existing_branches: Iterable[str],
     max_findings: int = 10,
     max_files: int = 10,
+    docs_root: Path | None = None,
 ) -> dict[str, Any]:
     if max_findings < 1 or max_files < 1:
         raise AuditError("max_findings and max_files must be at least 1")
@@ -3187,25 +3301,62 @@ def plan_auto_fixes(
         authoritative_claims = [claim for rank, claim in ranked_claims if rank == best_rank]
         non_authoritative_claims = [claim for rank, claim in ranked_claims if rank > best_rank]
         raw_canonical_source = finding.get("canonical_source")
-        matching_authoritative_claims = [
-            claim for claim in authoritative_claims
-            if claim.get("source_class") in AUTO_FIX_AUTHORITY_CLASSES
-            and source_visibility(claim.get("source", {})) == "public"
-            and canonical_source_matches_claim(raw_canonical_source, claim)
-        ]
+        if non_authoritative_claims:
+            matching_authoritative_claims = [
+                claim for claim in authoritative_claims
+                if claim.get("source_class") in AUTO_FIX_AUTHORITY_CLASSES
+                and source_visibility(claim.get("source", {})) == "public"
+                and canonical_source_matches_claim(raw_canonical_source, claim)
+            ]
+            target_claims = non_authoritative_claims
+            has_public_authority = (
+                len(matching_authoritative_claims) == 1
+                and not (len(authoritative_claims) > 1 and category_rule.get("authority_tie") == "human-review")
+            )
+        elif (
+            finding.get("verdict") == "contradiction"
+            and category_rule.get("authority_tie") != "human-review"
+            and all(
+                claim.get("source_class") == "docs-prose"
+                and source_visibility(claim.get("source", {})) == "public"
+                and (claim.get("source") or {}).get("repository") == "warpdotdev/docs"
+                and str((claim.get("source") or {}).get("path") or "").startswith("src/content/docs/")
+                for claim in authoritative_claims
+            )
+        ):
+            matching_authoritative_claims = [
+                claim for claim in authoritative_claims
+                if canonical_source_matches_claim(raw_canonical_source, claim)
+            ]
+            canonical_paths = {
+                str((claim.get("source") or {}).get("path") or "")
+                for claim in matching_authoritative_claims
+            }
+            target_claims = [
+                claim for claim in authoritative_claims
+                if not canonical_source_matches_claim(raw_canonical_source, claim)
+            ]
+            has_public_authority = (
+                len(matching_authoritative_claims) == 1
+                and len(canonical_paths) == 1
+                and bool(target_claims)
+                and all(
+                    str((claim.get("source") or {}).get("path") or "") not in canonical_paths
+                    for claim in target_claims
+                )
+            )
+        else:
+            matching_authoritative_claims = []
+            target_claims = []
+            has_public_authority = False
 
-        has_public_authority = (
-            bool(non_authoritative_claims)
-            and bool(matching_authoritative_claims)
-            and not (len(authoritative_claims) > 1 and category_rule.get("authority_tie") == "human-review")
-        )
         if not has_public_authority:
             skipped_ineligible.append({"finding_id": finding_id, "reason": "no_clear_public_authority"})
             continue
 
         target_files = sorted({
             str(claim.get("source", {}).get("path", ""))
-            for claim in non_authoritative_claims
+            for claim in target_claims
             if claim.get("source", {}).get("repository") == "warpdotdev/docs"
             and str(claim.get("source", {}).get("path", "")).startswith("src/content/docs/")
         })
@@ -3221,6 +3372,13 @@ def plan_auto_fixes(
             ),
             None,
         )
+        if docs_root is not None and not docs_finding_quotes_still_present(finding, docs_root):
+            skipped_ineligible.append({
+                "finding_id": finding_id,
+                "reason": "stale_evidence_needs_reverification",
+            })
+            continue
+
         if matching_body_pr is not None:
             skipped_open_pr.append({
                 "finding_id": finding_id,
@@ -3331,6 +3489,7 @@ def plan_fixes_command(args: argparse.Namespace) -> int:
         existing_branches=existing_branches,
         max_findings=args.max_findings,
         max_files=args.max_files,
+        docs_root=Path(args.docs_root) if getattr(args, "docs_root", None) else None,
     )
     write_json(Path(args.output), plan)
     print(canonical_json(plan))
@@ -3344,12 +3503,14 @@ def finding_message(
     lifecycle = finding.get("lifecycle", "changed")
     if finding.get("reopened") and lifecycle == "changed":
         lifecycle = "reopened"
-    line = (
-        f"• {slack_text(lifecycle.capitalize())} · "
-        f"{slack_text(finding.get('severity', 'unknown'))} severity · "
-        f"{slack_text(finding.get('confidence', 'unknown'))} confidence: "
-        f"{slack_text(finding.get('title', 'Untitled finding'), 160)}"
-    )
+    tags = [
+        slack_text(lifecycle),
+        slack_text(finding.get("severity", "unknown")),
+    ]
+    confidence = finding.get("confidence", "high")
+    if confidence != "high":
+        tags.append(f"{slack_text(confidence)} confidence")
+    line = f"• *{slack_text(finding.get('title', 'Untitled finding'), 140)}* ({' · '.join(tags)})"
     claims = finding.get("claims", [])
     public_pages = []
     for claim in claims:
@@ -3364,20 +3525,24 @@ def finding_message(
             link = slack_link("https://docs.warp.dev" + route, route)
             if link not in public_pages:
                 public_pages.append(link)
-    # The title/rationale describes the conflict; full quotes belong in the artifact.
     if finding.get("rationale"):
-        line += "\n  " + slack_text(finding["rationale"])
-    if public_pages:
-        line += "\n  Pages: " + " · ".join(public_pages[:3])
+        line += "\n  " + slack_text(finding["rationale"], 180)
     if lifecycle == "resolved":
-        action = "Resolved in this comparison; no documentation edit requested."
+        action = "Resolved — no edit needed"
     elif fixed_finding_ids and finding.get("finding_id") in fixed_finding_ids:
-        action = "Draft fix opened in the linked PR."
+        action = "Draft fix PR opened"
     elif is_human_review_finding(finding):
-        action = "Human policy review required before editing these claims."
+        action = "Needs human policy review"
     else:
-        action = finding.get("suggested_resolution") or "Review the conflicting claims before editing."
-    return line + "\n  Action: " + slack_text(action)
+        action = slack_text(
+            finding.get("suggested_resolution") or "Review conflicting claims",
+            limit=None,
+        )
+    if public_pages:
+        line += f"\n  {' · '.join(public_pages[:3])} — {action}"
+    else:
+        line += f"\n  {action}"
+    return line
 
 
 def render_notification(
@@ -3452,21 +3617,23 @@ def render_notification(
         "partial": "partial audit",
         "blocked": "could not check docs",
     }[coverage]
-    lines = [
-        f"*Docs consistency audit — {outcome}*",
-        "Checks public documentation for conflicting or stale claims and opens draft fix PRs for eligible authority-backed findings.",
-        "",
-    ]
+    lines = [f"*Docs consistency audit — {outcome}*"]
     pages, total = context.get("pages_extracted"), context.get("total_pages")
     coverage_text = (
-        f"{pages}/{total} pages extracted."
+        f"{pages}/{total} pages scanned"
         if pages is not None and total is not None
-        else f"{pages} pages extracted; total unavailable."
+        else f"{pages} pages scanned (total unknown)"
         if pages is not None
-        else "Page coverage was not recorded."
+        else "page coverage unknown"
     )
-    if not blocked and "pages_reused" in context:
-        coverage_text += f" {context['pages_reused']} unchanged pages reused from saved claims."
+    if not blocked and context.get("pages_reused"):
+        coverage_text += f" ({context['pages_reused']} cached)"
+    no_completed_full_audit = (
+        coverage != "complete"
+        and context.get("prior_state_available")
+        and "last_completed_run" in context
+        and context["last_completed_run"] is None
+    )
     if blocked:
         failure = artifact.get("failure", {})
         stage = failure.get("stage", "unknown")
@@ -3475,76 +3642,84 @@ def render_notification(
         explanation, action = FAILURE_MESSAGES.get(
             failure.get("code"), FAILURE_MESSAGES["unknown"],
         )
-        lines.extend([
-            f"*What happened:* {explanation}",
-            f"*Stopped at:* {stage.replace('-', ' ')}. {coverage_text}",
-            "*What changed:* No new results are available from this blocked audit.",
-        ])
+        lines.append(
+            f"Stopped during {stage.replace('-', ' ')} ({coverage_text}): {explanation}"
+        )
         if context.get("prior_state_available") and "active" in summary:
             count = summary["active"]
-            saved_findings = "finding remains" if count == 1 else "findings remain"
-            lines.append(
-                f"{count} previously active {saved_findings} in saved history; "
-                "this run did not verify their current status."
+            history_note = (
+                f"No new results. {count} previously active "
+                f"{'finding' if count == 1 else 'findings'} in saved history "
+                f"{'was' if count == 1 else 'were'} not rechecked."
             )
+            if no_completed_full_audit:
+                history_note += " No completed full audit yet."
+            lines.append(history_note)
         else:
-            lines.append("Saved findings were not loaded; their current count is unknown.")
+            lines.append("No new results. Saved findings were not loaded; their count is unknown.")
         lines.append("*Next action:* " + action)
     else:
-        lines.extend([
-            f"*Coverage:* {coverage_text}",
-            (
-                f"*What changed:* {summary.get('new', 0)} new · "
-                f"{summary.get('changed', 0)} changed · "
-                f"{summary.get('resolved', 0) if coverage == 'complete' else 0} resolved · "
-                f"{summary.get('existing', 0)} unchanged active · {summary.get('active', 0)} active total."
-            ),
-        ])
+        change_parts = []
+        for key, label in (("new", "new"), ("changed", "changed")):
+            if summary.get(key, 0):
+                change_parts.append(f"{summary[key]} {label}")
+        if coverage == "complete" and summary.get("resolved", 0):
+            change_parts.append(f"{summary['resolved']} resolved")
+        if not change_parts:
+            change_parts.append("No new findings")
+        change_parts.append(f"{summary.get('active', 0)} active total")
+        lines.append(f"{' · '.join(change_parts)} | {coverage_text}")
         if coverage == "partial":
-            lines.append(
-                "Coverage is incomplete. Prior findings are not resolved by this run; "
-                f"{context.get('carried_forward', 'an unknown number of')} active findings "
-                "were carried forward without rechecking."
-            )
-        lines.extend(finding_message(item, fixed_finding_ids) for item in titles)
-        if len(actionable) > len(titles):
-            count = len(actionable) - len(titles)
-            remainder = "change is" if count == 1 else "changes are"
-            lines.append(f"{count} more {remainder} in the audit history.")
+            carried = context.get("carried_forward")
+            if isinstance(carried, int):
+                carried_text = f"{carried} older {'finding' if carried == 1 else 'findings'} carried forward without rechecking"
+            else:
+                carried_text = "older findings carried forward without rechecking"
+            caveat = f"Partial run: {carried_text}; none resolved."
+            if no_completed_full_audit:
+                caveat += " No completed full audit yet."
+            lines.append(f"_{caveat}_")
+        if titles:
+            lines.extend(["", "*Changes*"])
+            lines.extend(finding_message(item, fixed_finding_ids) for item in titles)
+            if len(actionable) > len(titles):
+                count = len(actionable) - len(titles)
+                lines.append(f"+{count} more in audit history.")
         if fix_status == "opened" and fix_pr_url:
             fixed_count = len(fixed_finding_ids) or len(fixed_titles)
-            count_label = f"{fixed_count} {'finding' if fixed_count == 1 else 'findings'}" if fixed_count else "eligible findings"
-            fix_line = f"*Draft fix PR:* {slack_link(fix_pr_url, 'Draft fix PR')} ({count_label})."
-            notes = []
+            details = [
+                f"{fixed_count} {'finding' if fixed_count == 1 else 'findings'}"
+                if fixed_count
+                else "eligible findings"
+            ]
             if skipped_open_pr_count:
-                notes.append(f"{skipped_open_pr_count} skipped (covered by open PR)")
+                details.append(f"{skipped_open_pr_count} skipped, open PR")
             if deferred_by_cap_count:
-                notes.append(f"{deferred_by_cap_count} deferred by per-run cap")
+                details.append(f"{deferred_by_cap_count} deferred to next run")
             if failed_validation_count:
-                notes.append(f"{failed_validation_count} dropped after validation failure")
-            if notes:
-                fix_line += " " + "; ".join(notes) + "."
-            lines.append(fix_line)
+                details.append(f"{failed_validation_count} dropped after validation")
+            lines.extend([
+                "",
+                f"*Draft fix PR:* {slack_link(fix_pr_url, 'Draft fix PR')} ({' · '.join(details)})",
+            ])
             for title in fixed_titles[:3]:
-                lines.append(f"• {slack_text(title, 160)}")
+                lines.append(f"• {slack_text(title, 140)}")
         elif fix_failed:
+            fix_word = "fix" if failed_validation_count == 1 else "fixes"
             if failed_validation_count > 0 and fix_error:
-                fix_word = "fix" if failed_validation_count == 1 else "fixes"
-                lines.append(
-                    f"*Auto-fix:* Draft fix PR creation failed ({slack_text(fix_error, 160)}; "
-                    f"{failed_validation_count} {fix_word} failed validation); saved audit state was preserved."
+                fail_line = (
+                    f"*Auto-fix failed:* {slack_text(fix_error, 140)} "
+                    f"({failed_validation_count} {fix_word} failed validation). Audit state preserved."
                 )
             elif failed_validation_count > 0:
-                fix_word = "fix" if failed_validation_count == 1 else "fixes"
-                lines.append(
-                    f"*Auto-fix:* {failed_validation_count} selected {fix_word} failed validation; "
-                    "no draft fix PR was opened and saved audit state was preserved."
+                fail_line = (
+                    f"*Auto-fix failed:* {failed_validation_count} selected {fix_word} failed validation; "
+                    "no draft fix PR opened. Audit state preserved."
                 )
             else:
-                error_suffix = f" ({slack_text(fix_error, 160)})" if fix_error else ""
-                lines.append(
-                    f"*Auto-fix:* Draft fix PR creation failed{error_suffix}; saved audit state was preserved."
-                )
+                error_suffix = f" ({slack_text(fix_error, 140)})" if fix_error else ""
+                fail_line = f"*Auto-fix failed:* Draft fix PR creation failed{error_suffix}. Audit state preserved."
+            lines.extend(["", fail_line])
         active_human_review = sorted(
             [
                 item for item in (artifact.get("active_findings") or [])
@@ -3560,65 +3735,96 @@ def render_notification(
         )
         if active_human_review and (fix_status == "opened" or fix_failed):
             hr_count = len(active_human_review)
-            hr_word = "finding" if hr_count == 1 else "findings"
             carried_count = sum(
                 1 for item in active_human_review
                 if item.get("carried_forward_due_to_incomplete_run")
             )
             if carried_count == hr_count:
-                lines.append(
-                    f"*Remaining human-review findings:* {hr_count} active {hr_word} "
-                    "in saved history (carried forward; not rechecked in this run)."
-                )
+                hr_header = f"*Needs human review ({hr_count}, carried forward — not rechecked):*"
             elif carried_count > 0:
-                lines.append(
-                    f"*Remaining human-review findings:* {hr_count} active {hr_word} "
-                    f"({carried_count} carried forward in saved history; not rechecked in this run)."
-                )
+                hr_header = f"*Needs human review ({hr_count}, {carried_count} carried forward — not rechecked):*"
             else:
-                lines.append(
-                    f"*Remaining human-review findings:* {hr_count} active {hr_word} requiring manual policy review."
-                )
+                hr_header = f"*Needs human review ({hr_count}):*"
+            lines.extend(["", hr_header])
             for item in active_human_review[:3]:
                 cat = slack_text(str(item.get("category") or item.get("topic") or "policy"))
                 sev = slack_text(str(item.get("severity", "unknown")))
                 title = slack_text(str(item.get("title", "Untitled finding")), 140)
-                carried_tag = (
-                    " · saved history, not rechecked"
-                    if item.get("carried_forward_due_to_incomplete_run")
-                    else ""
-                )
-                lines.append(f"• {sev} severity · {cat}{carried_tag}: {title}")
+                item_tags = [sev, cat]
+                if item.get("carried_forward_due_to_incomplete_run"):
+                    item_tags.append("not rechecked")
+                lines.append(f"• *{title}* ({' · '.join(item_tags)})")
             if hr_count > 3:
-                extra = hr_count - 3
-                extra_word = "finding is" if extra == 1 else "findings are"
-                lines.append(f"{extra} more human-review {extra_word} in saved history.")
-        if any(item.get("lifecycle") != "resolved" for item in actionable):
-            lines.append("*Next action:* Review the changes above.")
-        elif fix_status == "opened" and fix_pr_url:
-            lines.append("*Next action:* Review the draft fix PR above.")
+                lines.append(f"+{hr_count - 3} more in audit history.")
+        shown_ids = {item.get("finding_id") for item in titles}
+        unfixed_actionable = [
+            item for item in actionable
+            if item.get("lifecycle") != "resolved"
+            and item.get("finding_id") not in fixed_finding_ids
+        ]
+        unfixed_shown = [item for item in unfixed_actionable if item.get("finding_id") in shown_ids]
+        unfixed_omitted = len(unfixed_actionable) - len(unfixed_shown)
+        if fix_status == "opened" and fix_pr_url:
+            pr_ref = slack_link(fix_pr_url, "Draft fix PR")
+            if unfixed_omitted > 0:
+                action_needed = (
+                    f"Review {pr_ref} for the auto-fixed findings, and decide how to resolve the "
+                    f"{len(unfixed_actionable)} remaining unfixed findings "
+                    f"({len(unfixed_shown)} shown above, {unfixed_omitted} more in audit history)."
+                )
+            elif unfixed_actionable:
+                word = "finding" if len(unfixed_actionable) == 1 else "findings"
+                action_needed = (
+                    f"Review {pr_ref} for the auto-fixed findings, and decide how to resolve the "
+                    f"{len(unfixed_actionable)} remaining unfixed {word} above."
+                )
+            elif active_human_review:
+                action_needed = (
+                    f"Review {pr_ref} for the auto-fixed findings, and review the remaining human-review findings."
+                )
+            else:
+                action_needed = f"Review {pr_ref} and confirm the proposed docs edits."
         elif fix_failed:
-            lines.append("*Next action:* Inspect the run details for the auto-fix failure; saved audit state was preserved.")
+            action_needed = (
+                "Inspect the auto-fix error in run details and apply or fix the docs change manually."
+            )
+        elif len(unfixed_actionable) == 1:
+            only_item = unfixed_actionable[0]
+            if is_human_review_finding(only_item):
+                action_needed = (
+                    "Review this policy conflict and confirm the intended wording before editing."
+                )
+            else:
+                action_needed = slack_text(
+                    only_item.get("suggested_resolution")
+                    or "Decide which page is canonical and update the conflicting docs.",
+                    limit=None,
+                )
+        elif len(unfixed_actionable) > 1:
+            if unfixed_omitted > 0:
+                shown_word = "finding" if len(unfixed_shown) == 1 else "findings"
+                action_needed = (
+                    f"Review the {len(unfixed_shown)} unfixed {shown_word} shown above and "
+                    f"{unfixed_omitted} more in audit history, decide the intended wording or "
+                    "canonical page for each, and open a docs PR or add a suppression."
+                )
+            else:
+                action_needed = (
+                    f"Review the {len(unfixed_actionable)} unfixed findings above, decide the intended "
+                    "wording or canonical page for each, and open a docs PR or add a suppression."
+                )
         else:
-            lines.append("*Next action:* No edits requested for these resolved findings.")
-    if (
-        coverage != "complete"
-        and context.get("prior_state_available")
-        and "last_completed_run" in context
-        and context["last_completed_run"] is None
-    ):
-        lines.append("Saved history records no completed full audit.")
+            action_needed = "None — all reported findings are resolved."
+        lines.extend(["", f"*Action needed:* {action_needed}"])
     links = []
     if fix_status == "opened" and fix_pr_url:
         links.append(slack_link(fix_pr_url, "Draft fix PR"))
     if run_url:
         links.append(slack_link(run_url, "Run details"))
     if state_pr_url:
-        links.append(slack_link(state_pr_url, "Saved findings and audit history"))
+        links.append(slack_link(state_pr_url, "Audit history (state only, no docs fixes)"))
     if links:
         lines.extend(["", " · ".join(links)])
-    if state_pr_url:
-        lines.append("Saved findings and audit history stores audit state; it contains no documentation fixes.")
     return {
         "should_post": should_post,
         "reason": (
@@ -4001,6 +4207,7 @@ def build_parser() -> argparse.ArgumentParser:
     plan_fixes.add_argument("--state-dir", default=str(STATE_PATH))
     plan_fixes.add_argument("--authority-rules", default=str(DEFAULT_AUTHORITY_RULES))
     plan_fixes.add_argument("--open-prs")
+    plan_fixes.add_argument("--docs-root", help="Path to current docs checkout to validate finding quotes before selecting auto-fix targets")
     plan_fixes.add_argument("--business-date")
     plan_fixes.add_argument("--existing-branches")
     plan_fixes.add_argument("--max-findings", type=int, default=10)

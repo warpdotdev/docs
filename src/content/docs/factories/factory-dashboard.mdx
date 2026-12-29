@@ -16,7 +16,7 @@ Select a factory in the sidebar to open its pages. **Metrics**, **Runs**, **MCPs
 
 To send work to a factory's foreman, click **New Chat** in the sidebar. In the dropdown below the prompt input, choose your factory, enter a request, then click the send arrow.
 
-Use **Factory definition** to edit a definition hosted by Warp; edit a definition hosted by GitHub in its repository instead. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
+Use **Factory definition** to edit a definition hosted by Warp; edit a definition hosted in your own GitHub, GitLab, or Azure DevOps repository there instead. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
 
 To create credentials or grant workers access, see [managing secrets for factory workers](/factories/secrets/).
 
@@ -37,6 +37,14 @@ Choose a date range (**Last 7 days**, **Last 30 days**, **Last 90 days**, or **C
 
 Use the **User** and **Automation** filters on **Spend**, **Efficiency**, **Productivity**, and **Scorers**. See [Read metrics on the Metrics page](/factories/measure-and-improve/#read-metrics-on-the-dashboard-page) for metric definitions, attribution rules, and code-host requirements.
 
+### Estimated inference costs
+
+Warp estimates customer-paid inference costs by applying the model provider's public API rates to recorded token usage. Estimates are available for supported bring-your-own-inference setups, including your own API keys (BYOK), AWS Bedrock, and [Claude linked billing](/agents/inference/claude-platform-linked-billing/), as well as supported third-party harnesses.
+
+Your provider bills you directly, so your actual charges may differ from the estimate. Estimates don't represent additional charges from Warp. Warp doesn't yet estimate inference costs for custom endpoints (BYOE), and unavailable external costs aren't zero.
+
+Estimated inference costs apply to runs starting on December 17, 2026 and do not apply retroactively to earlier runs.
+
 <span id="find-what-needs-you-in-inbox" />
 <span id="find-what-needs-you-on-home" />
 
@@ -48,7 +56,7 @@ Use the **User** and **Automation** filters on **Spend**, **Efficiency**, **Prod
 
 A run is a single worker execution. A request can span several runs as different workers pick it up, and related runs group under their parent in the list. In the sidebar, click **Runs** to see the runs you have access to across your team.
 
-Open a run to see its timeline, cost, and child runs. From there you can view the worker's full session, stop or score the run, or turn it into a benchmark task.
+Open a run to see its timeline, cost, and child runs. For supported customer-paid inference, run costs include [estimated inference costs](#estimated-inference-costs). From there you can view the worker's full session, stop or score the run, or turn it into a benchmark task.
 
 To retrieve a report or share a plan, screenshot, or recording, see [Finding and sharing artifacts](/factories/artifacts/). Alternatively, you can use [preview URLs](/factories/preview-urls/) to open a running sandbox server in your browser. A work item's results can come from several workers, not only the foreman's conversation.
 
@@ -62,17 +70,17 @@ Run pages don't include a chat input. **View worker** opens the worker's [shared
 
 Select **Blueprint** in the factory dashboard's sidebar to view your [Factory Blueprints](/factories/blueprints/) workflow diagram. Select a stage to inspect its worker and instructions, or select a transition to read its condition.
 
-Edit the diagram to change the blueprint, or edit it in the [definition files](#edit-definitions-in-the-factory-definition-tab). Definitions hosted by GitHub are read-only in the app; propose those changes in the repository instead. To change a worker's model, harness, or tools, edit its [worker configuration](/factories/factory-agents/configuration/).
+Edit the diagram to change the blueprint, or edit it in the [definition files](#edit-definitions-in-the-factory-definition-tab). Definitions hosted in your own GitHub, GitLab, or Azure DevOps repository are read-only in the app; propose those changes in the repository instead. To change a worker's model, harness, or tools, edit its [worker configuration](/factories/factory-agents/configuration/).
 
 Existing work keeps the blueprint selected when its run started.
 
 ### Shared blueprint and worker updates
 
-When a factory extends Warp-hosted [shared factory components](/factories/shared-components/), the **Blueprint** page shows the "Hosted Blueprint and worker updates" card with release notes for newly applied versions. If a new release conflicts with your local customizations, Warp keeps your factory on its last applied version and opens the "Warp Factory update blocked" dialog, where you can keep the current version or launch an automated repair run.
+When a factory extends Warp-hosted [Factory Components](/factories/shared-components/), the **Blueprint** page shows the "Hosted Blueprint and worker updates" card with release notes for newly applied versions. If a new release conflicts with your local customizations, Warp keeps your factory on its last applied version and opens the "Warp Factory update blocked" dialog, where you can keep the current version or launch an automated repair run.
 
-For full control, eject a shared blueprint, stage, or worker. If your factory definition is managed by Warp, click **Eject** in the blueprint or stage menu, or on the worker's detail page, then confirm. You can then edit that component directly, but it no longer receives Warp updates.
+For full control over a Warp-hosted component on a Warp-managed definition, click **Eject** in the blueprint or stage menu, or on the worker's detail page, then confirm. You can then edit that component directly, and it no longer receives Warp updates.
 
-Ejecting isn't currently supported for factory definitions managed in GitHub, GitLab, or Azure DevOps.
+Update holds and **Eject** apply only to Warp-hosted components (and **Eject** is not supported for factory definitions managed in GitHub, GitLab, or Azure DevOps). For [Factory Components hosted in your own repositories](/factories/shared-components/hosting-your-own/), pushes to a tracked branch trigger automatic rollouts, and per-factory customizations use local overrides.
 
 <span id="manage-agents-and-automations" />
 
@@ -87,7 +95,7 @@ The automation editor doesn't change execution settings. Worker-targeted automat
 **Factory definition** is the factory dashboard's view of the definition files described in [Factory definition as code](/factories/factory-as-code/). Where the definition lives decides what you get:
 
 * **Hosted by Warp** - Browse and edit the definition files, or clone the repository to work locally. Saving in the editor commits changes to the branch you selected.
-* **Hosted by GitHub** - Edit the definition through pull requests in your repository; **Settings** links back to it.
+* **Hosted in your own repository (GitHub, GitLab, or Azure DevOps)** - Edit the definition through pull requests or merge requests in your repository; **Settings** links back to it.
 * **Live-managed** - The factory is managed through the API, so there are no definition files to browse.
 
 When a worker proposes a change to a definition hosted by Warp, a spec review for the branch appears on [Home](/factories/factory-home/) when the **Waiting on you** filter is selected. Open the spec review to comment on the diff, select **Request changes** to send feedback to the worker, or select **Approve & merge** to merge the change.
@@ -146,6 +154,8 @@ To update the factory, push your changes to a separate branch, then review and m
 * **Deletion** - Deletes the factory. This cannot be undone.
 
 For a file-managed factory, `runners/*.yaml` in the repository is the source of truth. Anything managed in an external repository is read-only in Settings.
+
+On Warp-managed definitions that inherit settings from a [shared `settings` block hosted in your own repository](/factories/shared-components/hosting-your-own/), Settings shows whether each inherited section uses the shared default or a local override, and lets you reset customized settings back to their shared defaults before saving. For definitions managed in an external Git repository, inspect `factory.yaml` directly to view or edit local overrides.
 
 ## Related pages
 

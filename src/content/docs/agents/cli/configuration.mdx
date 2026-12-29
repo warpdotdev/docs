@@ -140,7 +140,13 @@ The CLI ships with built-in skills that appear in the skills menu alongside your
 
 [MCP servers](/agents/capabilities/mcp/) extend the agent with external tools and data sources. The CLI keeps its own MCP server configuration, separate from the Warp app's, so each can run its own set of servers.
 
-Servers are defined in a JSON config file using the same `mcpServers` format as [file-based MCP servers](/agents/capabilities/mcp/#file-based-mcp-servers) in the Warp app (on macOS, the file is `~/.warp_cli/.mcp.json`). Edit the file to add or remove servers. The CLI picks up changes automatically. Configured servers start automatically once you're logged in.
+Servers are defined in a `.mcp.json` file alongside `settings.toml`, using the same `mcpServers` format as [file-based MCP servers](/agents/capabilities/mcp/#file-based-mcp-servers) in the Warp app:
+
+* **macOS** - `~/.warp_cli/.mcp.json`
+* **Linux** - `~/.config/warp-terminal/cli/.mcp.json` (respects `$XDG_CONFIG_HOME`)
+* **Windows** - `%LOCALAPPDATA%\warp\Warp\config\cli\.mcp.json`
+
+Edit the file to add or remove servers. The CLI picks up changes automatically. Configured servers start automatically once you're logged in.
 
 :::note
 The CLI reads MCP servers from its global config file only. Project-scoped MCP config files in repositories are not detected. To copy global server definitions from the Warp app, use the `/tui-migrate-setup` bundled skill.

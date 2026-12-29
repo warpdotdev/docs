@@ -1640,6 +1640,18 @@ paths:
                   type: string
           style: form
           explode: true
+        - name: harness
+          in: query
+          description: Filter team runs by harness before pagination.
+          required: false
+          schema:
+            type: string
+            enum:
+              - warp
+              - claude
+              - codex
+              - gemini
+              - pi
         - name: ancestor_run_id
           in: query
           description: Filter runs by ancestor run ID. The referenced run must exist and be accessible to the caller.
@@ -1844,6 +1856,12 @@ paths:
           schema:
             type: boolean
             default: false
+        - name: include_prompt
+          in: query
+          description: Include the stored prompt and any submitted prompt in the response. Pass false to omit prompt text on status polls.
+          schema:
+            type: boolean
+            default: true
       responses:
         '200':
           description: Run details
@@ -3243,6 +3261,8 @@ paths:
       description: |
         Retrieve aggregate outcomes, coverage, and costs for the run.
         Task and tag filters select the trials used to calculate the results.
+        Set `exclude_integrity_flagged=true` to recalculate results without
+        trials with a final failing Integrity verdict. The saved run is unchanged.
         By default, the response contains summary fields without detailed
         metric arrays; use `include` to add those arrays.
         Configuration and scorer filters limit returned metric rows without
@@ -3258,6 +3278,7 @@ paths:
         - $ref: '#/components/parameters/BenchmarkTagSelection'
         - $ref: '#/components/parameters/BenchmarkConfigurationProjection'
         - $ref: '#/components/parameters/BenchmarkScorerProjection'
+        - $ref: '#/components/parameters/BenchmarkExcludeIntegrityFlagged'
         - $ref: '#/components/parameters/BenchmarkFactoryPath'
         - $ref: '#/components/parameters/BenchmarkSuitePath'
         - $ref: '#/components/parameters/BenchmarkRunPath'
@@ -3343,6 +3364,7 @@ paths:
             type: array
             items:
               type: string
+        - $ref: '#/components/parameters/BenchmarkExcludeIntegrityFlagged'
         - name: agent_run_id
           in: query
           schema:
@@ -4361,6 +4383,27 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/FactoryUserRoleResponse'
+        '400':
+          $ref: '#/components/responses/FactoryPermissionInvalidRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/FactoryPermissionDenied'
+        '404':
+          $ref: '#/components/responses/FactoryPermissionNotFound'
+        '500':
+          $ref: '#/components/responses/FactoryPermissionInternalError'
+    delete:
+      summary: Clear a user's Factory-specific permission role
+      description: 'Remove the user''s Factory-specific role. On a standard Factory, the user falls back to their team role. On a private Factory, this removes their access. Requires permission to manage Factory roles.'
+      operationId: clearFactoryRole
+      tags:
+        - factory-permissions
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: The Factory-specific role was cleared
         '400':
           $ref: '#/components/responses/FactoryPermissionInvalidRequest'
         '401':
@@ -6806,6 +6849,16 @@ components:
         type: array
         items:
           type: string
+    BenchmarkExcludeIntegrityFlagged:
+      name: exclude_integrity_flagged
+      in: query
+      description: |
+        Exclude trials with a final failing verdict from the benchmark Integrity scorer.
+        Trials with no Integrity verdict are retained. When omitted or false,
+        trials are not excluded by Integrity.
+      schema:
+        type: boolean
+        default: false
     BenchmarkConfigurationProjection:
       name: configuration_uid
       in: query
@@ -7128,13 +7181,15 @@ components:
             status:
               type: string
               description: |
-                Current state of the pull request as last reported by the code
-                host's webhooks. `unknown` means Warp has no live provider
-                record for this pull request (for example, the repository's
-                code host integration is not connected to the run's team).
+                Last observed status of the pull request. `queued` means GitHub
+                reports that the pull request is in its merge queue. `unknown`
+                means Warp has no live provider record for this pull request
+                (for example, the repository's code host integration is not
+                connected to the run's team).
               enum:
                 - open
                 - draft
+                - queued
                 - merged
                 - closed
                 - unknown
@@ -7805,12 +7860,14 @@ components:
         - codex
         - gemini
         - pi
+        - antigravity
       description: |
         A third-party harness; every harness other than Warp's built-in `oz`.
         - claude: Claude Code
         - codex: Codex CLI
         - gemini: Gemini CLI
         - pi: Pi
+        - antigravity: Antigravity
     HarnessAuthSecrets:
       type: object
       description: |
@@ -7837,6 +7894,13 @@ components:
             must be a credential for the model provider named by the provider
             prefix of harness.model_id.
             Only applicable when harness type is "pi".
+        antigravity_auth_secret_name:
+          type: string
+          description: |
+            Name of a managed secret for Antigravity harness authentication.
+            The secret must exist within the caller's personal or team scope and
+            must be a Google LLM provider API key credential.
+            Only applicable when harness type is "antigravity".
     MCPServerConfig:
       type: object
       description: |
@@ -9014,6 +9078,9 @@ components:
             - 'null'
           description: |
             Optional base model for runs executed by this agent.
+        inference_provider_id:
+          type: string
+          description: 'Optional reusable inference provider UUID. Empty inherits Factory, team, then workspace defaults.'
         inference_providers:
           allOf:
             - $ref: '#/components/schemas/InferenceProvidersConfig'
@@ -9179,6 +9246,11 @@ components:
             unchanged, pass an empty object to clear, or pass a non-empty object
             to replace. Run-level MCP config takes precedence over this agent-level
             default.
+        inference_provider_id:
+          type:
+            - string
+            - 'null'
+          description: Replacement reusable inference provider UUID. Omit or null preserves; empty clears to inheritance.
         inference_providers:
           oneOf:
             - $ref: '#/components/schemas/InferenceProvidersConfig'
@@ -9327,6 +9399,9 @@ components:
                 1. The model specified on the run itself
                 2. The agent's base model
                 3. The team's default model
+            inference_provider_id:
+              type: string
+              description: 'Stored reusable inference provider UUID, or empty when inherited.'
             inference_providers:
               allOf:
                 - $ref: '#/components/schemas/InferenceProvidersConfig'
@@ -9501,12 +9576,14 @@ components:
         - $ref: '#/components/schemas/ClaudeHarnessUsageEnvelope'
         - $ref: '#/components/schemas/CodexHarnessUsageEnvelope'
         - $ref: '#/components/schemas/PiHarnessUsageEnvelope'
+        - $ref: '#/components/schemas/AntigravityHarnessUsageEnvelope'
       discriminator:
         propertyName: harness
         mapping:
           CLAUDE_CODE: '#/components/schemas/ClaudeHarnessUsageEnvelope'
           CODEX: '#/components/schemas/CodexHarnessUsageEnvelope'
           PI: '#/components/schemas/PiHarnessUsageEnvelope'
+          ANTIGRAVITY: '#/components/schemas/AntigravityHarnessUsageEnvelope'
     RetainedHarnessUsageCoverage:
       type: object
       additionalProperties: false
@@ -9533,6 +9610,9 @@ components:
         Either prompt or skill (via skill field, config.skill_spec, or config.skills) is required,
         except for handoff requests that set conversation_id.
       properties:
+        inference_provider_id:
+          type: string
+          description: 'Optional reusable inference provider UUID. Overrides worker, Factory, team and workspace defaults; invalid or inaccessible selections fail closed.'
         prompt:
           type: string
           description: |
@@ -9831,6 +9911,12 @@ components:
             Whether the run's type is eligible for cancellation via the API. State-independent:
             false for GitHub Action and local runs; true for all other run types (including
             self-hosted). Clients should still gate the control on the run's current state.
+        can_receive_follow_up_attachments:
+          type: boolean
+          description: |
+            Whether this run's harness can receive files attached to follow-up messages.
+            Determined by the server's transport configuration and the runner's operating
+            system. True for Warp-native and ACP transports; false for text-only PTY hosts.
         debug_agent_available:
           type: boolean
           description: |
@@ -10432,6 +10518,11 @@ components:
           type: string
         ref:
           type: string
+          description: |
+            For GitHub, an exact case-sensitive branch name or a full 40-character
+            commit SHA in the named repository's default branch history. A branch
+            resolves to one commit at each new launch. Tags and explicit ref
+            namespaces are not supported. Omit the ref to keep checkout defaults.
     BenchmarkSuiteTask:
       type: object
       required:
@@ -12416,6 +12507,7 @@ components:
             - uid
             - team_uid
             - name
+            - is_private
             - description
             - alias
             - avatar_url
@@ -12432,6 +12524,8 @@ components:
             - created_at
             - updated_at
           properties:
+            inference_provider_defaults:
+              $ref: '#/components/schemas/InferenceProviderDefaults'
             uid:
               type: string
               description: Public UID of the factory.
@@ -12441,6 +12535,9 @@ components:
             name:
               type: string
               description: Display name of the factory.
+            is_private:
+              type: boolean
+              description: 'Whether this Factory is private within its team. All Factories are private to their owning team. When true, only added team members can access this Factory.'
             description:
               type:
                 - string
@@ -12955,6 +13052,13 @@ components:
             responses. On update it may be omitted only when the factory has
             exactly one enabled code forge, which it then defaults to; on
             create, omission means the factory's code_forge.
+        code_forge_instance_uid:
+          type: string
+          description: |
+            UID of the connected self-hosted forge instance (for example, a
+            GitHub Enterprise Server instance) that hosts this repository.
+            Omit or leave empty for the forge's default hosted service (such as
+            github.com).
         provider_metadata:
           type: object
           additionalProperties:
@@ -14410,8 +14514,10 @@ components:
           type: string
           description: Public UID of the user.
         effective_role:
-          $ref: '#/components/schemas/FactoryRole'
-          description: The Factory permission role that applies to the user.
+          oneOf:
+            - $ref: '#/components/schemas/FactoryRole'
+            - type: 'null'
+          description: 'The user''s active Factory role, or null if they have a saved private Factory role but no current access.'
         assigned_role:
           oneOf:
             - $ref: '#/components/schemas/FactoryRole'
@@ -14438,12 +14544,18 @@ components:
       properties:
         roles:
           type: array
-          description: Team members and their Factory permission roles.
+          description: 'Members and their Factory roles. On a private Factory, only members added to the Factory are returned.'
           items:
             $ref: '#/components/schemas/FactoryUserRole'
         can_manage:
           type: boolean
           description: Whether the caller can change these roles.
+        can_revoke:
+          type: boolean
+          description: Whether the caller can remove members' access on a private Factory. Stays true even if the team's plan no longer allows assigning roles.
+        is_private:
+          type: boolean
+          description: True when this Factory is private within its team and only added members can access it.
     SetFactoryRoleRequest:
       type: object
       required:
@@ -14553,7 +14665,7 @@ components:
       properties:
         type:
           type: string
-          description: 'Harness identifier, such as oz, claude, codex, or pi.'
+          description: 'Harness identifier, such as oz, claude, codex, pi, or antigravity.'
         model_id:
           type: string
           description: Model for the effective harness. Mutually exclusive with sibling model_id.
@@ -16249,6 +16361,52 @@ components:
           $ref: '#/components/schemas/HarnessUsageCounter'
         totalTokens:
           $ref: '#/components/schemas/HarnessUsageCounter'
+    AntigravityHarnessUsagePayload:
+      type: object
+      additionalProperties: false
+      properties:
+        usage:
+          $ref: '#/components/schemas/AntigravityTokenUsage'
+        attribution:
+          type:
+            - array
+            - 'null'
+          maxItems: 64
+          items:
+            $ref: '#/components/schemas/AntigravityAttributedUsage'
+        toolCalls:
+          $ref: '#/components/schemas/HarnessToolCalls'
+    AntigravityAttributedUsage:
+      type: object
+      additionalProperties: false
+      required:
+        - usage
+      properties:
+        model:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 256
+        usage:
+          $ref: '#/components/schemas/AntigravityTokenUsage'
+    AntigravityTokenUsage:
+      type:
+        - object
+        - 'null'
+      additionalProperties: false
+      description: Cumulative Antigravity ACP token counts. inputTokens includes cachedReadTokens; outputTokens includes thoughtTokens.
+      properties:
+        inputTokens:
+          $ref: '#/components/schemas/HarnessUsageCounter'
+        outputTokens:
+          $ref: '#/components/schemas/HarnessUsageCounter'
+        cachedReadTokens:
+          $ref: '#/components/schemas/HarnessUsageCounter'
+        thoughtTokens:
+          $ref: '#/components/schemas/HarnessUsageCounter'
+        totalTokens:
+          $ref: '#/components/schemas/HarnessUsageCounter'
     HarnessUsageCounter:
       type:
         - integer
@@ -16493,3 +16651,50 @@ components:
               $ref: '#/components/schemas/RetainedHarnessUsageCoverage'
             payload:
               $ref: '#/components/schemas/PiHarnessUsagePayload'
+    AntigravityHarnessUsageEnvelope:
+      type: object
+      additionalProperties: false
+      required:
+        - metricsVersion
+        - harness
+        - executionId
+        - captureSequence
+        - capturedAt
+        - snapshot
+      properties:
+        metricsVersion:
+          type: integer
+          enum:
+            - 1
+          description: 'Server-owned storage format metadata, not the producer''s parser version.'
+        harness:
+          type: string
+          enum:
+            - ANTIGRAVITY
+        executionId:
+          type: integer
+          format: int64
+        captureSequence:
+          type: integer
+          format: int64
+        capturedAt:
+          type: string
+          format: date-time
+        snapshot:
+          type: object
+          additionalProperties: false
+          required:
+            - coverage
+            - payload
+          properties:
+            coverage:
+              $ref: '#/components/schemas/RetainedHarnessUsageCoverage'
+            payload:
+              $ref: '#/components/schemas/AntigravityHarnessUsagePayload'
+    InferenceProviderDefaults:
+      type: object
+      propertyNames:
+        pattern: '^(warp|claude|codex|antigravity|pi/[a-z0-9_-]{1,128})$'
+      additionalProperties:
+        type: string
+      description: 'Harness-specific provider UUIDs keyed by warp, claude, codex, antigravity or pi/<provider>. A missing or empty slot inherits from the next scope. An empty object clears all slots.'

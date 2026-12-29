@@ -24,6 +24,8 @@ This tutorial covers how to:
 
 ### 1. Adding the Linear MCP server
 
+Before adding the server, [install Node.js and verify `npx`](https://docs.warp.dev/agents/capabilities/mcp/#mcp-server-configuration-examples) on the machine running Warp.
+
 #### Add a new server in Warp
 
 * In Warp, open **Warp Drive** > **Personal** > **MCP Servers**.\
@@ -35,7 +37,7 @@ This tutorial covers how to:
 {
   "linear": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://mcp.linear.app/mcp"],
+      "args": ["-y", "mcp-remote@0.19.0", "https://mcp.linear.app/mcp"],
       "env": {},
       "working_directory": null
     } 

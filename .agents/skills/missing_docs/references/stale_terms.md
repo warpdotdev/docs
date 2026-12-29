@@ -15,7 +15,6 @@ The audit script reads this file to check existing docs for stale language.
 warp ai -> Renamed to Agent Mode
 ai command -> Legacy term — now Agent Mode
 generate command -> Legacy feature — replaced by Agent Mode
-warp terminal -> Prefer 'Warp' unless distinguishing from Oz
 natural language command -> Legacy term — now Agent Mode
 
 ## Incorrect branding or casing

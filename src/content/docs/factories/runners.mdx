@@ -33,7 +33,7 @@ For standalone cloud runs, a run-level runner overrides the environment's defaul
 
 In the [factory definition](/factories/factory-as-code/), `runners/*.yaml` files define runners. Set `workerDefaults.runner` (or legacy `agentDefaults.runner`) to the default runner's name, or set `runner` on a worker or automation to override it.
 
-For Warp-managed factories, edit runner files in the [factory dashboard](/factories/factory-dashboard/#edit-definitions-in-the-factory-definition-tab). For GitHub-backed factories, edit them through pull requests in the definition repository. See [runner file syntax](/factories/factory-as-code/#runnersnameyaml) for fields and a complete example.
+For Warp-managed factories, edit runner files in the [factory dashboard](/factories/factory-dashboard/#edit-definitions-in-the-factory-definition-tab). For definitions hosted in your own GitHub, GitLab, or Azure DevOps repository, edit them through pull requests or merge requests in the definition repository. See [runner file syntax](/factories/factory-as-code/#runnersnameyaml) for fields and a complete example.
 
 To make additional CLI harnesses or Computer Use tools available in a Linux sandbox, set the runner's [`capabilities`](/factories/factory-as-code/#capabilities).
 
@@ -95,7 +95,7 @@ For Warp-hosted Windows and macOS VMs, check [preinstalled software](#preinstall
     | 12 | 56 GB |
   </TabItem>
   <TabItem label="Windows">
-    Windows runners are available for Warp-hosted execution and run each agent in a fresh Windows VM. They support x86-64 architecture only and don't use Docker images or expose a custom Windows image setting.
+    Windows runners are available for Warp-hosted execution and run each agent in a fresh Windows VM. They support x86-64 architecture only and don't accept a Docker image as the runner's base image or expose a custom Windows image setting.
 
     Use PowerShell-compatible setup commands to install dependencies and prepare the workspace:
 
@@ -133,6 +133,7 @@ Warp-hosted Windows runners run Windows Server 2022 Standard (x86-64, build `203
 | --- | --- |
 | Shells | PowerShell 7.6.8, Windows PowerShell 5.1, Git Bash 5.3.15 |
 | Source control and utilities | Git 2.56.0, GitHub CLI 2.103.0, jq 1.8.2 |
+| Containers | Docker Engine |
 | Package managers | Chocolatey 2.7.4, npm 10.9.9, Yarn 1.22.22 |
 | Visual Studio | Visual Studio Enterprise 2022 (17.14.42) |
 | Native build tools | MSVC toolsets 14.29 and 14.44, MSBuild 17.14, CMake 3.31.6, Ninja 1.13.2, LLVM 20.1.8 |
@@ -155,6 +156,7 @@ To check what's available in your Windows runner at runtime:
 
 ```powershell
 Get-Command git, pwsh, dotnet, node, python, cmake
+docker version
 dotnet --list-sdks
 dotnet --list-runtimes
 vswhere -all -products '*' -format json -utf8
