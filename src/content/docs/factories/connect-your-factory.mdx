@@ -38,15 +38,15 @@ For built-in integrations, a factory Editor can attach a connection your team al
 
 Follow the provider's setup guide and review [provider permissions](/factories/integrations/permissions/) before granting access. Most connections add default [automations](/factories/automations/).
 
-If you don't administer the external service, send a setup request. The recipient approves the workspace connection, and you finish choosing factory resources.
+If you don't have Warp team or workspace owner or admin access, ask a Warp admin to start connecting a missing shared integration. If you have that access but don't administer the external service, send a setup request. The recipient approves the workspace connection, and you finish choosing factory resources.
 
 ### Request setup from an administrator
 
-You need team owner or admin access on self-serve, or workspace owner or admin access on Enterprise, to connect shared integrations. Factory Editor alone doesn't grant it. Azure DevOps Manager setup also permits active workspace members.
+Sending a setup request requires Warp team owner or admin access on self-serve, or workspace owner or admin access on Enterprise. Factory Editor alone doesn't grant it. For [Azure DevOps Manager setup](/factories/integrations/azure-devops/#connect-azure-devops) only, active workspace members can also send a request.
 
 1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open the provider during factory setup, under **Settings** > **Integrations**, or via **Manage team integrations** or **Manage workspace integrations**. For Azure DevOps, connect your account and pick the organization first, then request [Manager approval](/factories/integrations/azure-devops/#connect-azure-devops).
 2. If **Contact admin** is already visible, click it. Otherwise, click **Connect**, then click **Contact admin** or select **Someone else**, whichever appears.
-3. Enter recipient emails (up to 10 per send) and an optional note. For Jira, enter the Atlassian site in the form before sending or copying. Click **Send**, or click **Copy approval link** to share it yourself (copying doesn't email entered addresses).
+3. For Jira, enter the Atlassian site in the form first. To email the request, enter up to 10 email addresses, add a note if needed, and click **Send**. To share the link yourself, click **Copy approval link**. You don't need to enter email addresses.
 
 Recipients don't need a Warp account. Provider guides list required external permissions: [GitHub](/factories/integrations/github/), [GitLab](/factories/integrations/gitlab/), [Slack](/factories/integrations/slack/), [Linear](/factories/integrations/linear/), [Jira](/factories/integrations/jira/), [Microsoft Teams](/factories/integrations/teams/), and [Azure DevOps](/factories/integrations/azure-devops/#required-administrator-permissions).
 
@@ -60,11 +60,11 @@ Treat approval links as sensitive. Anyone with the link and required external pe
 2. Sign in and finish authorization or installation in the same browser, following any on-page steps.
 3. Confirm the page reports that setup is complete. Warp emails the requester and workspace admins when the connection completes.
 
-Delegated OAuth setup binds to the browser that opened the link. If you switch browsers, cancel, or expire a session, reopen the original setup link in that browser.
+Delegated OAuth setup binds to the browser where you opened the approval link. If you switch browsers, cancel, or your authorization attempt expires, reopen the original approval link in the browser you want to use and restart authorization there. If the approval link itself expired (after seven days), ask the requester to send a new request.
 
 ### Resume factory setup
 
-Reopen the provider once it shows connected (Warp emails you as a cue). Select resources, finish remaining installation or identity steps, and click **Enable** where prompted. Workspace approval doesn't link personal accounts. Send a test request and confirm the factory replies.
+Wait for Warp's completion email, then reopen the provider once it shows connected. Select the repositories, projects, teams, or channels for your factory, finish any remaining installation or identity steps, and click **Enable** where prompted. Workspace approval doesn't link personal accounts. Send a test request and confirm the factory replies.
 
 ### Manage pending requests
 

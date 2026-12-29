@@ -40,7 +40,7 @@ Fix problems with factory setup, event routing, and runs. Use the {VARS.FACTORY_
 
 ### An administrator's approval link doesn't work
 
-**Fix:** Use the latest email if the request was resent. For an expired or revoked request, ask the requester to create a new one. If Warp says `Reopen the setup link in this browser to continue.` or the external authorization session expired, reopen the original setup link in the same browser rather than reusing the expired redirect. See [managing pending requests](/factories/connect-your-factory/#manage-pending-requests).
+**Fix:** Use the latest email if the request was resent. If the approval link itself expired (after seven days) or was revoked, ask the requester to send a new request. If Warp says `Reopen the setup link in this browser to continue.` or your external authorization attempt expired, reopen the original approval link in the browser you want to use and restart authorization there rather than reusing the expired redirect. See [managing pending requests](/factories/connect-your-factory/#manage-pending-requests).
 
 ### The web app still shows the setup wizard after your agent created a factory
 

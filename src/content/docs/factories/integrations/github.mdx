@@ -19,11 +19,11 @@ When you connect a factory to GitHub, repository activity starts work in your fa
 
 One GitHub App installation serves both standalone runs and factories.
 
-1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, click **+** next to **Factories** to open the setup wizard, then choose **I want to use repos from GitHub** under **Connect your code host**.
-2. Authorize GitHub and select an existing Warp GitHub App installation, or install the app. For delegated setup, the recipient confirms the account and completes installation from the approval link.
-3. Under **Select your repos**, choose the repositories to provide code and context for the factory.
-
-If GitHub requires organization owner approval for the installation, reopen the original Warp approval link in the same browser after approval, then select repositories.
+1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, click **+** next to **Factories** to open the setup wizard, then select **I want to use repos from GitHub** under **Connect your code host**.
+2. Connect the GitHub App:
+   * **Direct setup** - If you can install GitHub Apps on the account or organization, authorize GitHub and select an existing Warp GitHub App installation, or install the app.
+   * **Delegated setup** - Send a [setup request](/factories/connect-your-factory/#request-setup-from-an-administrator). The recipient opens the approval link, confirms the account, and installs the app in that same browser. If GitHub requires organization owner approval, the recipient reopens the original approval link in the same browser after approval to finish connecting.
+3. Once GitHub shows connected (Warp emails the requester when delegated setup completes), return to Warp and select the repositories under **Select your repos** to provide code and context for the factory.
 
 To add another organization after GitHub is connected without changing existing repository restrictions, a team owner or admin on self-serve (or a workspace owner or admin on Enterprise) can open **Settings** > **Integrations** in a factory, follow **Manage team integrations** or **Manage workspace integrations**, open **GitHub**, and click **Contact admin** under **Installations**. Removing GitHub revokes pending setup requests.
 
