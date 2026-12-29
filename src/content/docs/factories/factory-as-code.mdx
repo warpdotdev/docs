@@ -600,7 +600,7 @@ integrations:
   - type: linear
 ```
 
-For Slack and Microsoft Teams, `autoRespondToThreadReplies` and `bypassThreadReplyClassification` under `slack` or `microsoft-teams` control how the factory handles follow-up replies in threads where it was previously mentioned. These options apply to follow-up thread replies only, not to new messages, direct messages, or independent automations:
+For Slack and Microsoft Teams, `autoRespondToThreadReplies` and `bypassThreadReplyClassification` under `slack` or `microsoft-teams` control how the factory handles eligible follow-up replies in threads that already have a factory work item. These options apply only to eligible follow-up replies in threads with an existing factory work item, not to new messages, direct messages, or independent automations:
 
 * **Mentions only** - Set `autoRespondToThreadReplies: false`.
 * **Auto-respond** - Default. Omit `autoRespondToThreadReplies` (or set it to `true`) and omit `bypassThreadReplyClassification` (or set it to `false`).
