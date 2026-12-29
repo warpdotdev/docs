@@ -69,6 +69,18 @@ MCP server types you can add:
     | --------- | ------ | -------- | -------------------------------------------------------------------------------------- |
     | `url`     | string | Yes      | The HTTP endpoint URL to connect to via Streamable HTTP or Server-Sent Events (SSE).   |
     | `headers` | object | No       | Key-value object of header variables (e.g., Authorization).       |
+
+    To test a Streamable HTTP connection without an API key, paste this configuration for [Bitpont](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) into the JSON editor:
+
+    ```json
+    {
+      "Bitpont": {
+        "url": "https://www.bitpont.com/api/v1/mcp"
+      }
+    }
+    ```
+
+    Click **Save**. When the server is running, look for `bitpont_discoverTools` in its tool list. You can verify discovery without calling a tool.
   </TabItem>
 </Tabs>
 
