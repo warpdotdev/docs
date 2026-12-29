@@ -197,17 +197,17 @@ Identity Federation provider, even if it does not belong to your team.
 
 ### Step 2: Configure IAM policies
 
-You will need to configure IAM policies in GCP that allow agents in the Workload Identity
-Federation pool access to resources.
+Choose whether agents authenticate directly through your Workload Identity Federation pool or impersonate a GCP service account (supported for factory connections):
 
-To give all agents on your team read-only access to all Compute Engine resources in a project,
-for example, you would run:
+* **Direct federation** - Grant resource roles directly to your team's `principalSet://` in the pool. For example, to give all agents on your team read-only access to Compute Engine resources in a project:
 
 ```bash
 gcloud projects add-iam-policy-binding <project-id> \
     --member "principalSet://iam.googleapis.com/projects/<project-number>/locations/global/workloadIdentityPools/<pool-id>/group/<team-uid>" \
     --role "roles/compute.viewer"
 ```
+
+* **Service account impersonation (factories only)** - Follow Google's [service account impersonation setup](https://docs.cloud.google.com/iam/docs/workload-identity-federation#impersonation) to grant your team-scoped `principalSet://iam.googleapis.com/projects/<project-number>/locations/global/workloadIdentityPools/<pool-id>/group/<team-uid>` `roles/iam.workloadIdentityUser` on the service account, then grant resource roles such as `roles/compute.viewer` only to that service account (not to the principal set).
 
 See [Workload Identity Federation principal types](https://docs.cloud.google.com/iam/docs/workload-identity-federation#principal-types)
 for the full syntax supported.
@@ -224,7 +224,7 @@ This connection applies to the factory's default environment.
 
 1. Open your factory in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open **Settings**, then click **Integrations** > **Google Cloud**.
 2. Click **Set up** (or open the three-dot menu and click **Connection Settings** to update an existing connection).
-3. Enter "Project number", "Workload Identity Federation pool ID", and "Workload Identity Federation provider ID" from Step 1. Leave "Service account to impersonate (optional)" blank for direct federation using the `principalSet://` IAM binding from Step 2. To impersonate a service account instead, enter its email, follow Google's [service account impersonation setup](https://docs.cloud.google.com/iam/docs/workload-identity-federation#impersonation) to grant your team-scoped `principalSet://iam.googleapis.com/projects/<project-number>/locations/global/workloadIdentityPools/<pool-id>/group/<team-uid>` from Step 2 `roles/iam.workloadIdentityUser` on that service account, and grant resource roles such as `roles/compute.viewer` to the service account rather than the principal set.
+3. Enter "Project number", "Workload Identity Federation pool ID", and "Workload Identity Federation provider ID" from Step 1. Leave "Service account to impersonate (optional)" blank if you configured direct federation in Step 2, or enter the service account email if you configured service account impersonation.
 4. Click **Save** and confirm **Google Cloud** shows the **Connected** status badge.
 5. From a factory run using the default environment, verify resource access with a read-only `gcloud` command permitted by your IAM policy. For example, with `roles/compute.viewer`, run `gcloud compute instances list --project PROJECT_ID --limit=1` (where `PROJECT_ID` is the target resource project ID, not the Workload Identity Pool's project number) and confirm it succeeds without an authentication or authorization error. Use `gcloud auth list` only if you need to inspect the active account.
 
