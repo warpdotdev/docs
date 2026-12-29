@@ -37,7 +37,7 @@ The blueprint's stage procedures and routing take precedence over workflow instr
 
 ## Edit worker settings and instructions
 
-If your factory definition is hosted by Warp, edit worker settings in the factory web app. If the definition is hosted by GitHub, settings are read-only in the app; edit the [definition files in your repository](/factories/factory-as-code/#where-the-definition-lives) instead.
+If your factory definition is hosted by Warp, edit worker settings in the factory web app. If the definition is hosted in your own GitHub, GitLab, or Azure DevOps repository, settings are read-only in the app; edit the [definition files in your repository](/factories/factory-as-code/#where-the-definition-lives) instead.
 
 1. In the web app sidebar, click your factory to expand it, then click **Workers**.
 
@@ -94,14 +94,15 @@ With [editing access](#prerequisites):
 3. Save any changes, resolve validation errors, and reopen the settings to confirm the intended values before [checking a new run](#checking-new-runs).
 
 <span id="reviewing-a-github-backed-factory" />
+<span id="factory-definition-hosted-by-github" />
 
-### Factory definition hosted by GitHub
+### Factory definition hosted in your own repository
 
 You need permission to propose and merge definition changes. The factory web app shows these files read-only.
 
 1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, expand your factory, open **Settings**, and follow the definition repository link.
-2. In GitHub, propose model changes in the existing definition files. Check factory defaults, workers including the foreman, and any automation or feature overrides.
-3. Confirm the [factory-definition PR checks](/factories/factory-as-code/#pull-request-checks) pass, then merge into the connected production branch. Reopen the changed settings in the factory web app to confirm the values before [checking a new run](#checking-new-runs).
+2. In your GitHub, GitLab, or Azure DevOps repository, propose model changes in the existing definition files. Check factory defaults, workers including the foreman, and any automation or feature overrides.
+3. Merge into the connected production branch (for GitHub-hosted definitions, confirm the [factory-definition PR checks](/factories/factory-as-code/#pull-request-checks) pass first). Reopen the changed settings in the factory web app to confirm the values before [checking a new run](#checking-new-runs).
 
 ### Checking new runs
 
@@ -136,7 +137,7 @@ Choose the model source before configuring authentication. A model from the harn
 6. Click the "Model" dropdown and select a model from that harness's catalog or an enabled team custom endpoint (labeled `(Custom)`).
 7. In the top-right corner, click **Save**.
 
-If your factory definition is hosted by Warp, edit the harness, auth, and model in the factory web app. If the definition is hosted by GitHub, edit [`workerDefaults.harness` (or legacy `agentDefaults.harness`) or a per-worker `harness` override](/factories/factory-as-code/#agentdefaultsharness) in your repository. For an example, see [`multi-harness`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/multi-harness).
+If your factory definition is hosted by Warp, edit the harness, auth, and model in the factory web app. If the definition is hosted in your own repository, edit [`workerDefaults.harness` (or legacy `agentDefaults.harness`) or a per-worker `harness` override](/factories/factory-as-code/#agentdefaultsharness) in your repository. For an example, see [`multi-harness`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/multi-harness).
 
 ## Related pages
 
