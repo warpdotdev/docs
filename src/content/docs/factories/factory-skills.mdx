@@ -32,7 +32,7 @@ For bundled skill IDs and how to attribute team-owned skill usage, see [Skill ac
 
 The default skill set includes code quality (`code-quality`), code review (`code-review`), and UI verification (`ui-verification`). Blueprint definitions also include `pre-work-checks`. Integration skills match the declared providers: `github`, `gitlab`, or `azuredevops` for code hosts; `slack` or `microsoft-teams` for chat; and `linear` or `jira` for issue trackers.
 
-These are editable `SKILL.md` files, not hidden additions to individual roles. Inspect the existing `skills/` directory in **Factory definition** for a Warp-managed factory, or in the definition repository for a GitHub-backed factory. Existing and imported definitions can differ from the current defaults. Adding a custom worker makes the factory-wide skills available to that worker without copying them.
+These are editable `SKILL.md` files, not hidden additions to individual roles. Inspect the existing `skills/` directory in **Factory definition** for a Warp-managed factory, or in the connected repository for a definition hosted in GitHub, GitLab, or Azure DevOps. Existing and imported definitions can differ from the current defaults. Adding a custom worker makes the factory-wide skills available to that worker without copying them.
 
 ## When to add a custom skill
 
@@ -55,7 +55,7 @@ To add or update a custom skill:
 
 1. Open the definition where it's managed:
    * **Warp-managed** - In the web app sidebar, expand your factory and click **Factory definition**.
-   * **GitHub-backed** - Open the connected definition repository. See [Where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
+   * **Your own repository** - Open the connected GitHub, GitLab, or Azure DevOps definition repository. See [Where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
 2. Create or open the skill file for the scope you need:
    * **Every worker** - `skills/<skill-name>/SKILL.md`, for shared procedures such as repository conventions.
    * **One worker** - `workers/<worker-name>/skills/<skill-name>/SKILL.md`, for a role-specific procedure such as a security review. If the definition uses `agents/`, use `agents/<worker-name>/skills/<skill-name>/SKILL.md` instead. Keep the existing root, even when adding a skill.
@@ -77,7 +77,7 @@ To add or update a custom skill:
 3. Write or update the skill's instructions, name, and description. See [Skill file format](/agents/capabilities/skills/#skill-file-format) for frontmatter and [Skill arguments](/agents/capabilities/skills/#skill-arguments) for parameters.
 4. Apply the change:
    * **Warp-managed** - Save the definition. Warp validates and commits it.
-   * **GitHub-backed** - Open a pull request. The factory's [pull request checks](/factories/factory-as-code/#pull-request-checks) validate the change, and merging to the production branch applies it.
+   * **Your own repository** - Open a pull request or merge request and merge to the production branch to apply it (GitHub-hosted definitions also run [pull request checks](/factories/factory-as-code/#pull-request-checks)).
 
 For an example of shared and agent-specific skills, see [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) in [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples).
 
