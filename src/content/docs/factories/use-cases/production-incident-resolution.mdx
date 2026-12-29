@@ -51,7 +51,7 @@ The example uses Sentry [issue webhooks](https://docs.sentry.io/integrations/int
 
    For a Warp-managed factory, follow the [dashboard webhook setup instructions](/factories/webhooks/#create-the-webhook). Choose **Provider signature** authentication and the Sentry scheme, and supply the Client Secret.
 
-   For a GitHub-backed factory, [create a team secret](/factories/secrets/#creating-a-raw-value-secret) named `SENTRY_WEBHOOK_SECRET` with the Client Secret as its value, then add the following file. The file references the secret's name, never its value.
+   For an external repository definition, [create a team secret](/factories/secrets/#creating-a-raw-value-secret) named `SENTRY_WEBHOOK_SECRET` with the Client Secret as its value, then add the following file. The file references the secret's name, never its value.
 
    ```yaml title="webhooks/sentry-alerts.yaml"
    authMode: signature
@@ -61,7 +61,7 @@ The example uses Sentry [issue webhooks](https://docs.sentry.io/integrations/int
 
 6. Validate and apply the webhook changes before adding the automation:
    * **Warp-managed factory** - Save the edits in the factory dashboard and resolve any validation errors.
-   * **GitHub-backed factory** - Open a pull request for the definition changes. Confirm validation passes before merging into the factory's production branch.
+   * **External repository definition** - Open a pull request or merge request for the definition changes and merge into the factory's production branch (confirm `warp/factory-config` validation passes on GitHub).
 
    Confirm the webhook is applied. In its details, copy the UID that identifies it in the automation and the ingress URL where Sentry will send events. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
 
@@ -69,7 +69,7 @@ The example uses Sentry [issue webhooks](https://docs.sentry.io/integrations/int
 
    If your factory uses `blueprint.extends: warp/core@^1`, prepare it before adding stages:
    * **Warp-managed definition** - [Eject the shared blueprint](/factories/shared-components/#ejecting-to-local-files) so you can edit its stages. The ejected blueprint no longer receives automatic updates from Warp.
-   * **GitHub-backed definition** - Replace `blueprint.extends` with your own stage definitions. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block.
+   * **External repository definition** - Replace `blueprint.extends` with your own stage definitions. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block.
 
    To retain the shared workflow within a larger custom workflow, [embed it inside an outer stage](/factories/shared-components/#extending-a-shared-blueprint) instead.
 

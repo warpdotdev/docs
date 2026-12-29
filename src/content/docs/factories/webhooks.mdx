@@ -126,7 +126,7 @@ Open a webhook on the **Webhooks** tab inside **Automations** to inspect and cha
 
 On a Warp-managed factory, the dashboard writes each webhook to a definition file, so two actions work differently: rename isn't supported, and instead of **Rotate secret** you [rotate the managed secret](/factories/secrets/#rotating-a-secret) the webhook references in the {VARS.FACTORY_WEB_APP} (or with `oz secret update --team --value SECRET_NAME` on the legacy {VARS.WARP_AGENT_CLI}). The webhook picks up the new value the next time its definition applies, such as when you toggle **Enabled** off and on.
 
-On a GitHub-backed factory, a managed secret's new value takes effect the next time a change to the production branch applies.
+On a factory whose definition lives in your own repository, a managed secret's new value takes effect the next time a change to the production branch applies.
 
 ## Delivery rules
 
