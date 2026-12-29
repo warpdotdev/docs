@@ -7860,12 +7860,14 @@ components:
         - codex
         - gemini
         - pi
+        - antigravity
       description: |
         A third-party harness; every harness other than Warp's built-in `oz`.
         - claude: Claude Code
         - codex: Codex CLI
         - gemini: Gemini CLI
         - pi: Pi
+        - antigravity: Antigravity
     HarnessAuthSecrets:
       type: object
       description: |
@@ -7892,6 +7894,13 @@ components:
             must be a credential for the model provider named by the provider
             prefix of harness.model_id.
             Only applicable when harness type is "pi".
+        antigravity_auth_secret_name:
+          type: string
+          description: |
+            Name of a managed secret for Antigravity harness authentication.
+            The secret must exist within the caller's personal or team scope and
+            must be a Google LLM provider API key credential.
+            Only applicable when harness type is "antigravity".
     MCPServerConfig:
       type: object
       description: |
@@ -9567,12 +9576,14 @@ components:
         - $ref: '#/components/schemas/ClaudeHarnessUsageEnvelope'
         - $ref: '#/components/schemas/CodexHarnessUsageEnvelope'
         - $ref: '#/components/schemas/PiHarnessUsageEnvelope'
+        - $ref: '#/components/schemas/AntigravityHarnessUsageEnvelope'
       discriminator:
         propertyName: harness
         mapping:
           CLAUDE_CODE: '#/components/schemas/ClaudeHarnessUsageEnvelope'
           CODEX: '#/components/schemas/CodexHarnessUsageEnvelope'
           PI: '#/components/schemas/PiHarnessUsageEnvelope'
+          ANTIGRAVITY: '#/components/schemas/AntigravityHarnessUsageEnvelope'
     RetainedHarnessUsageCoverage:
       type: object
       additionalProperties: false
@@ -13041,6 +13052,13 @@ components:
             responses. On update it may be omitted only when the factory has
             exactly one enabled code forge, which it then defaults to; on
             create, omission means the factory's code_forge.
+        code_forge_instance_uid:
+          type: string
+          description: |
+            UID of the connected self-hosted forge instance (for example, a
+            GitHub Enterprise Server instance) that hosts this repository.
+            Omit or leave empty for the forge's default hosted service (such as
+            github.com).
         provider_metadata:
           type: object
           additionalProperties:
@@ -14647,7 +14665,7 @@ components:
       properties:
         type:
           type: string
-          description: 'Harness identifier, such as oz, claude, codex, or pi.'
+          description: 'Harness identifier, such as oz, claude, codex, pi, or antigravity.'
         model_id:
           type: string
           description: Model for the effective harness. Mutually exclusive with sibling model_id.
@@ -16343,6 +16361,52 @@ components:
           $ref: '#/components/schemas/HarnessUsageCounter'
         totalTokens:
           $ref: '#/components/schemas/HarnessUsageCounter'
+    AntigravityHarnessUsagePayload:
+      type: object
+      additionalProperties: false
+      properties:
+        usage:
+          $ref: '#/components/schemas/AntigravityTokenUsage'
+        attribution:
+          type:
+            - array
+            - 'null'
+          maxItems: 64
+          items:
+            $ref: '#/components/schemas/AntigravityAttributedUsage'
+        toolCalls:
+          $ref: '#/components/schemas/HarnessToolCalls'
+    AntigravityAttributedUsage:
+      type: object
+      additionalProperties: false
+      required:
+        - usage
+      properties:
+        model:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 256
+        usage:
+          $ref: '#/components/schemas/AntigravityTokenUsage'
+    AntigravityTokenUsage:
+      type:
+        - object
+        - 'null'
+      additionalProperties: false
+      description: Cumulative Antigravity ACP token counts. inputTokens includes cachedReadTokens; outputTokens includes thoughtTokens.
+      properties:
+        inputTokens:
+          $ref: '#/components/schemas/HarnessUsageCounter'
+        outputTokens:
+          $ref: '#/components/schemas/HarnessUsageCounter'
+        cachedReadTokens:
+          $ref: '#/components/schemas/HarnessUsageCounter'
+        thoughtTokens:
+          $ref: '#/components/schemas/HarnessUsageCounter'
+        totalTokens:
+          $ref: '#/components/schemas/HarnessUsageCounter'
     HarnessUsageCounter:
       type:
         - integer
@@ -16587,10 +16651,50 @@ components:
               $ref: '#/components/schemas/RetainedHarnessUsageCoverage'
             payload:
               $ref: '#/components/schemas/PiHarnessUsagePayload'
+    AntigravityHarnessUsageEnvelope:
+      type: object
+      additionalProperties: false
+      required:
+        - metricsVersion
+        - harness
+        - executionId
+        - captureSequence
+        - capturedAt
+        - snapshot
+      properties:
+        metricsVersion:
+          type: integer
+          enum:
+            - 1
+          description: 'Server-owned storage format metadata, not the producer''s parser version.'
+        harness:
+          type: string
+          enum:
+            - ANTIGRAVITY
+        executionId:
+          type: integer
+          format: int64
+        captureSequence:
+          type: integer
+          format: int64
+        capturedAt:
+          type: string
+          format: date-time
+        snapshot:
+          type: object
+          additionalProperties: false
+          required:
+            - coverage
+            - payload
+          properties:
+            coverage:
+              $ref: '#/components/schemas/RetainedHarnessUsageCoverage'
+            payload:
+              $ref: '#/components/schemas/AntigravityHarnessUsagePayload'
     InferenceProviderDefaults:
       type: object
       propertyNames:
-        pattern: '^(warp|claude|codex|pi/[a-z0-9_-]{1,128})$'
+        pattern: '^(warp|claude|codex|antigravity|pi/[a-z0-9_-]{1,128})$'
       additionalProperties:
         type: string
-      description: 'Harness-specific provider UUIDs keyed by warp, claude, codex or pi/<provider>. A missing or empty slot inherits from the next scope. An empty object clears all slots.'
+      description: 'Harness-specific provider UUIDs keyed by warp, claude, codex, antigravity or pi/<provider>. A missing or empty slot inherits from the next scope. An empty object clears all slots.'

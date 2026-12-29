@@ -62,7 +62,7 @@ When work needs a specification, require approval of its current revision before
 
    If your factory extends `warp/core@^1` and you need different stages or transitions, first prepare the blueprint for direct editing:
    * **Warp-managed definition** - [Eject the shared blueprint](/factories/shared-components/#ejecting-to-local-files) so you can edit its stages. The ejected blueprint no longer receives automatic updates from Warp.
-   * **GitHub-backed definition** - Replace `blueprint.extends` with your own stage definitions. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block.
+   * **External repository definition** - Replace `blueprint.extends` with your own stage definitions. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block.
 
    To retain the shared workflow within a larger custom workflow, [embed it inside an outer stage](/factories/shared-components/#extending-a-shared-blueprint) instead.
 
@@ -112,7 +112,7 @@ When work needs a specification, require approval of its current revision before
 
 7. Validate and apply the definition changes:
    * **Warp-managed factory** - Save your edits in the factory dashboard and resolve any validation errors.
-   * **GitHub-backed factory** - Open a pull request for the definition changes. Confirm validation passes before merging into the factory's production branch.
+   * **External repository definition** - Open a pull request or merge request for the definition changes and merge into the factory's production branch (confirm `warp/factory-config` validation passes on GitHub).
 
    Confirm the updated definition is applied before testing. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
 
@@ -144,7 +144,7 @@ Put worker-scoped skills in the matching worker's skills directory.
   review. Keep specification approval before implementation.
 - If different stages or transitions are needed, explain the configuration
   change first. For a Warp-managed definition, explain ejecting and the loss
-  of automatic blueprint updates. For a GitHub-backed definition, explain
+  of automatic blueprint updates. For an external repository definition, explain
   replacing blueprint.extends. Offer embedding the shared workflow if I
   need to keep it.
 - Keep stage procedures, worker assignments, transitions, and gates in the
