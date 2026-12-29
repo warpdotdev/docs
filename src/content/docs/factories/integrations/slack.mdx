@@ -147,7 +147,7 @@ Mention the app in a channel or thread, or send it a direct message, to start wo
 
 A plain reply in a thread continues work only if that thread already has a factory work item; to start new work in a channel, mention the app instead. Slack activity that matches an automation starts work the same way, without a mention, using the event details and the automation's assigned agent.
 
-To control how the factory handles eligible follow-up replies in threads that already have a factory work item, in the factory's **Settings**, open **Integrations** > **Slack** and choose a "Thread reply mode". These options apply only to eligible follow-up replies in threads with an existing factory work item, not to new channel messages, direct messages, or independent automations:
+To control how the factory handles eligible follow-up replies in threads that already have a factory work item, open **Integrations** > **Slack** in the factory's **Settings** and choose a "Thread reply mode". These options don't apply to new channel messages, direct messages, or independent automations:
 
 * **Mentions only** - Respond only to thread replies that mention the factory app.
 * **Auto-respond** - Default. Respond to follow-up thread replies meant for the agent without another mention of the factory app.

@@ -61,7 +61,7 @@ Warp creates an enabled **teams-app-mentions** automation for the teams and chan
 ## Start and continue work
 
 * **Start work** - Mention **@Warp** in a configured channel or thread. The factory includes supported attachments and replies in the same thread. Unsupported attachments don't block the request text.
-* **Continue work** - Reply in a thread that already has a factory work item. To control how the factory handles eligible follow-up replies in threads that already have a factory work item, in the factory's **Settings**, open **Integrations** > **Microsoft Teams** and choose a "Thread reply mode". These options apply only to eligible follow-up replies in threads with an existing factory work item, not to new channel messages, direct messages, or independent automations:
+* **Continue work** - Reply in a thread that already has a factory work item. To configure how the factory handles those eligible follow-up replies, open **Integrations** > **Microsoft Teams** in the factory's **Settings** and choose a "Thread reply mode". These options don't apply to new channel messages, direct messages, or independent automations:
   * **Mentions only** - Respond only to thread replies that mention **@Warp**.
   * **Auto-respond** - Default. Respond to follow-up thread replies meant for the agent without another **@Warp** mention.
   * **Always respond** - Deliver eligible replies in an existing factory thread without checking whether they are meant for the agent. Plain replies prefixed with `#` are still skipped.
