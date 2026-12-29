@@ -614,6 +614,23 @@ integrations:
       bypassThreadReplyClassification: true
 ```
 
+For Slack, `slack.reactions` customizes the emoji reactions the factory adds for general events (`messageReceived`, `replyAcknowledged`, `succeeded`, `cancelled`) and per-stage entries under `stages` (keyed by stage name or nested `<parent>/<child>` path). Each value accepts a Unicode emoji, a Slack emoji shortcode or custom workspace emoji name (up to 256 characters), or `false` to disable reactions for that event or stage.
+
+```yaml
+integrations:
+  - type: slack
+    slack:
+      reactions:
+        messageReceived: "👀"
+        replyAcknowledged: "👍"
+        succeeded: "shipit"
+        cancelled: false
+        stages:
+          triage: "🔍"
+          implement: "🔨"
+          review: false
+```
+
 To connect a [custom Linear OAuth app](/factories/integrations/linear/#set-up-a-custom-linear-app) to a factory, add `linear.app` with both `clientId` and `secretName`:
 
 ```yaml
