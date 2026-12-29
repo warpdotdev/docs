@@ -3,6 +3,180 @@
   "snapshot_fingerprint": "79d6027537be854ea0ca16fb0a2037538279924fba275dbeb0af039eeffe5c38",
   "dispositions": [
     {
+      "change": "flag_added",
+      "surface": "AcpHarness",
+      "disposition": "mapped",
+      "evidence": "AcpHarness is already mapped or ignored in feature_surface_map.md (undocumented_features=0)."
+    },
+    {
+      "change": "flag_added",
+      "surface": "AgentPromptSteering",
+      "disposition": "no_docs_needed",
+      "evidence": "Gate 0: AgentPromptSteering is dogfood-only in warp@37ef90c8f; snapshot tracks it until promotion."
+    },
+    {
+      "change": "flag_added",
+      "surface": "CloudAgentExecutionConfig",
+      "disposition": "mapped",
+      "evidence": "CloudAgentExecutionConfig is already mapped or ignored in feature_surface_map.md (undocumented_features=0)."
+    },
+    {
+      "change": "flag_added",
+      "surface": "CloudAgentShellRespawn",
+      "disposition": "mapped",
+      "evidence": "CloudAgentShellRespawn is already mapped or ignored in feature_surface_map.md (undocumented_features=0)."
+    },
+    {
+      "change": "flag_added",
+      "surface": "ComputerUseMcp",
+      "disposition": "mapped",
+      "evidence": "ComputerUseMcp is already mapped or ignored in feature_surface_map.md (undocumented_features=0)."
+    },
+    {
+      "change": "flag_added",
+      "surface": "ComputerUseNarration",
+      "disposition": "no_docs_needed",
+      "evidence": "Gate 0: ComputerUseNarration is dogfood-only in warp@37ef90c8f; snapshot tracks it until promotion."
+    },
+    {
+      "change": "flag_added",
+      "surface": "CreditEquivalentBillingUsage",
+      "disposition": "mapped",
+      "evidence": "CreditEquivalentBillingUsage is already mapped or ignored in feature_surface_map.md (undocumented_features=0)."
+    },
+    {
+      "change": "flag_added",
+      "surface": "CwdScopedCloudSkills",
+      "disposition": "mapped",
+      "evidence": "CwdScopedCloudSkills is already mapped or ignored in feature_surface_map.md (undocumented_features=0)."
+    },
+    {
+      "change": "flag_added",
+      "surface": "FactoryDeferredRepositories",
+      "disposition": "mapped",
+      "evidence": "FactoryDeferredRepositories is already mapped or ignored in feature_surface_map.md (undocumented_features=0)."
+    },
+    {
+      "change": "flag_added",
+      "surface": "FactorySkillReferences",
+      "disposition": "mapped",
+      "evidence": "FactorySkillReferences is already mapped or ignored in feature_surface_map.md (undocumented_features=0)."
+    },
+    {
+      "change": "flag_added",
+      "surface": "GitMirrorCache",
+      "disposition": "mapped",
+      "evidence": "GitMirrorCache is already mapped or ignored in feature_surface_map.md (undocumented_features=0)."
+    },
+    {
+      "change": "flag_added",
+      "surface": "LightboxZoom",
+      "disposition": "no_docs_needed",
+      "evidence": "Gate 0: LightboxZoom is dogfood-only in warp@37ef90c8f; snapshot tracks it until promotion."
+    },
+    {
+      "change": "flag_added",
+      "surface": "ManagedMcpCredentialRefresh",
+      "disposition": "mapped",
+      "evidence": "ManagedMcpCredentialRefresh is already mapped or ignored in feature_surface_map.md (undocumented_features=0)."
+    },
+    {
+      "change": "flag_added",
+      "surface": "PreviewUrlsMcp",
+      "disposition": "mapped",
+      "evidence": "PreviewUrlsMcp is already mapped or ignored in feature_surface_map.md (undocumented_features=0)."
+    },
+    {
+      "change": "flag_added",
+      "surface": "RestoreLocalSubtree",
+      "disposition": "no_docs_needed",
+      "evidence": "Gate 0: RestoreLocalSubtree is dogfood-only in warp@37ef90c8f; snapshot tracks it until promotion."
+    },
+    {
+      "change": "flag_added",
+      "surface": "SessionAgentMessages",
+      "disposition": "mapped",
+      "evidence": "SessionAgentMessages is already mapped or ignored in feature_surface_map.md (undocumented_features=0)."
+    },
+    {
+      "change": "flag_added",
+      "surface": "SessionLifecycleEvents",
+      "disposition": "mapped",
+      "evidence": "SessionLifecycleEvents is already mapped or ignored in feature_surface_map.md (undocumented_features=0)."
+    },
+    {
+      "change": "flag_added",
+      "surface": "VideoRecordingEndCard",
+      "disposition": "no_docs_needed",
+      "evidence": "Gate 0: VideoRecordingEndCard is dogfood-only in warp@37ef90c8f; snapshot tracks it until promotion."
+    },
+    {
+      "change": "flag_removed",
+      "surface": "PricingTransparency",
+      "disposition": "removed",
+      "evidence": "Feature flag PricingTransparency was removed in warp@37ef90c8f after billing docs stabilized (PR #1182); no stale references remain."
+    },
+    {
+      "change": "flag_status_changed",
+      "surface": "LrcActivitySignal",
+      "disposition": "mapped",
+      "evidence": "LrcActivitySignal is already mapped/ignored in feature_surface_map.md (undocumented_features=0)."
+    },
+    {
+      "change": "flag_status_changed",
+      "surface": "PeriodicHandoffCheckpoints",
+      "disposition": "mapped",
+      "evidence": "PeriodicHandoffCheckpoints is already mapped/ignored in feature_surface_map.md (undocumented_features=0)."
+    },
+    {
+      "change": "cli_added",
+      "surface": "oz agent run-cloud-standby",
+      "disposition": "internal",
+      "evidence": "oz agent run-cloud-standby is mapped internal in feature_surface_map.md (internal pre-warmed sandbox bootstrap command)."
+    },
+    {
+      "change": "cli_flag_added",
+      "surface": "agent: --standby-id",
+      "disposition": "internal",
+      "evidence": "Flag --standby-id belongs to internal command oz agent run-cloud-standby (mapped internal in feature_surface_map.md)."
+    },
+    {
+      "change": "cli_flag_added",
+      "surface": "secret: --client-secret",
+      "disposition": "deferred",
+      "evidence": "Open PR #1315 (docs(factories): document GitHub signed commits, webhook wakeups, and Linear app secrets) documents secret: --client-secret; deferring until PR #1315 merges."
+    },
+    {
+      "change": "cli_flag_added",
+      "surface": "secret: --client-secret-file",
+      "disposition": "deferred",
+      "evidence": "Open PR #1315 (docs(factories): document GitHub signed commits, webhook wakeups, and Linear app secrets) documents secret: --client-secret-file; deferring until PR #1315 merges."
+    },
+    {
+      "change": "cli_flag_added",
+      "surface": "secret: --webhook-secret",
+      "disposition": "deferred",
+      "evidence": "Open PR #1315 (docs(factories): document GitHub signed commits, webhook wakeups, and Linear app secrets) documents secret: --webhook-secret; deferring until PR #1315 merges."
+    },
+    {
+      "change": "cli_flag_added",
+      "surface": "secret: --webhook-secret-file",
+      "disposition": "deferred",
+      "evidence": "Open PR #1315 (docs(factories): document GitHub signed commits, webhook wakeups, and Linear app secrets) documents secret: --webhook-secret-file; deferring until PR #1315 merges."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "DELETE /api/v1/agent/runs/{runId}",
+      "disposition": "documented",
+      "evidence": "DELETE /agent/runs/{runId} is covered in developers/agent-api-openapi.yaml or docs."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "DELETE /api/v1/agent/runs/{runId}/previews/{previewId}",
+      "disposition": "internal",
+      "evidence": "Gate 0: DELETE /agent/runs/{runId}/previews/{previewId} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
       "change": "api_routes_added",
       "surface": "DELETE /api/v1/factory/{uid}/benchmarks/{suite_uid}",
       "disposition": "internal",
@@ -13,6 +187,138 @@
       "surface": "DELETE /api/v1/factory/{uid}/benchmarks/{suite_uid}/tasks/{task_uid}",
       "disposition": "internal",
       "evidence": "Gate 0: deleteBenchmarkSuiteTask in warp-server/public_api/openapi.yaml@aa2daf7723 is x-internal and absent from released developers/agent-api-openapi.yaml; router/handlers/public_api/benchmarks.go registers it. Exact surface mapped internal; revisit only on verified public GA release via sync-openapi-spec."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "DELETE /api/v1/factory/{uid}/branches/{branch_uid}",
+      "disposition": "mapped",
+      "evidence": "DELETE /factory/{uid}/branches/{branch_uid} is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "DELETE /api/v1/factory/{uid}/scorers/{scorer_uid}",
+      "disposition": "mapped",
+      "evidence": "DELETE /factory/{uid}/scorers/{scorer_uid} is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "DELETE /api/v1/inference-providers/{owner_type}/{owner_uid}/{uid}",
+      "disposition": "internal",
+      "evidence": "Gate 0: DELETE /inference-providers/{owner_type}/{owner_uid}/{uid} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "DELETE /api/v1/projects/{project_uid}/members/{user_uid}",
+      "disposition": "internal",
+      "evidence": "Gate 0: DELETE /projects/{project_uid}/members/{user_uid} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/agent/artifacts/{uid}/pull-request",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /agent/artifacts/{uid}/pull-request is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/agent/artifacts/{uid}/pull-request/files/{file_id}",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /agent/artifacts/{uid}/pull-request/files/{file_id} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/agent/previews",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /agent/previews is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/agent/previews/{previewId}",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /agent/previews/{previewId} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/agent/runs/{runId}/archive",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /agent/runs/{runId}/archive is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/agent/runs/{runId}/blueprint",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /agent/runs/{runId}/blueprint is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/agent/runs/{runId}/blueprint-routing",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /agent/runs/{runId}/blueprint-routing is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/agent/runs/{runId}/diagnostics",
+      "disposition": "mapped",
+      "evidence": "GET /agent/runs/{runId}/diagnostics is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/agent/runs/{runId}/preferences",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /agent/runs/{runId}/preferences is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/agent/runs/{runId}/previews",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /agent/runs/{runId}/previews is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/compute/active-capacity",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /compute/active-capacity is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/compute/capacity-alert",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /compute/capacity-alert is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory-inbox/push/preferences",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory-inbox/push/preferences is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory-metrics",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory-metrics is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory-setup/default-blueprints/{variant}",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory-setup/default-blueprints/{variant} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory-setup/model-presets",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory-setup/model-presets is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/agents/{agent_uid}/models",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory/{uid}/agents/{agent_uid}/models is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/apply",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory/{uid}/apply is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
     },
     {
       "change": "api_routes_added",
@@ -46,9 +352,267 @@
     },
     {
       "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/trials",
+      "disposition": "mapped",
+      "evidence": "GET /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/trials is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/trials/{trial_uid}",
+      "disposition": "mapped",
+      "evidence": "GET /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/trials/{trial_uid} is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
       "surface": "GET /api/v1/factory/{uid}/benchmarks/{suite_uid}/tasks/{task_uid}",
       "disposition": "internal",
       "evidence": "Gate 0: getBenchmarkSuiteTask in warp-server/public_api/openapi.yaml@aa2daf7723 is x-internal and absent from released developers/agent-api-openapi.yaml; router/handlers/public_api/benchmarks.go registers it. Exact surface mapped internal; revisit only on verified public GA release via sync-openapi-spec."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/blueprint-run-summaries",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory/{uid}/blueprint-run-summaries is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/branches/{branch_uid}",
+      "disposition": "mapped",
+      "evidence": "GET /factory/{uid}/branches/{branch_uid} is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/definition-changes",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory/{uid}/definition-changes is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/definition-changes/{change_id}",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory/{uid}/definition-changes/{change_id} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/definition-changes/{change_id}/file",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory/{uid}/definition-changes/{change_id}/file is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/definition-changes/{change_id}/preview",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory/{uid}/definition-changes/{change_id}/preview is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/definition-changes/{change_id}/tree",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory/{uid}/definition-changes/{change_id}/tree is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/pr-test",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory/{uid}/pr-test is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/projects",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory/{uid}/projects is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/projects/{project_uid}",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory/{uid}/projects/{project_uid} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/scorers",
+      "disposition": "mapped",
+      "evidence": "GET /factory/{uid}/scorers is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/scorers/{scorer_uid}/metrics",
+      "disposition": "mapped",
+      "evidence": "GET /factory/{uid}/scorers/{scorer_uid}/metrics is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/scorers/{scorer_uid}/results",
+      "disposition": "mapped",
+      "evidence": "GET /factory/{uid}/scorers/{scorer_uid}/results is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/self-improvement/config",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory/{uid}/self-improvement/config is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/shared-factory-components/definition",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory/{uid}/shared-factory-components/definition is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/source/branch",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory/{uid}/source/branch is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/factory/{uid}/source/branches",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /factory/{uid}/source/branches is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/harness-support/pending-inputs",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /harness-support/pending-inputs is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/inference-providers/{owner_type}/{owner_uid}",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /inference-providers/{owner_type}/{owner_uid} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/inference-providers/{owner_type}/{owner_uid}/{uid}",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /inference-providers/{owner_type}/{owner_uid}/{uid} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/metrics-prototype/automation-options",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /metrics-prototype/automation-options is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/metrics-prototype/{metric}",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /metrics-prototype/{metric} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/networking/policies",
+      "disposition": "mapped",
+      "evidence": "GET /networking/policies is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/notifications",
+      "disposition": "documented",
+      "evidence": "GET /notifications is covered in developers/agent-api-openapi.yaml or docs."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/projects",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /projects is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/projects/{project_uid}",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /projects/{project_uid} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/projects/{project_uid}/costs",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /projects/{project_uid}/costs is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/projects/{project_uid}/members",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /projects/{project_uid}/members is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/projects/{project_uid}/trace",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /projects/{project_uid}/trace is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/projects/{project_uid}/usage",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /projects/{project_uid}/usage is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/shared-factory-components/warp",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /shared-factory-components/warp is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/shared-factory-components/warp/definition",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /shared-factory-components/warp/definition is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/source/folders",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /source/folders is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/team/{team_uid}/default-factory-role",
+      "disposition": "documented",
+      "evidence": "GET /team/{team_uid}/default-factory-role is covered in developers/agent-api-openapi.yaml or docs."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/team/{team_uid}/factory-roles",
+      "disposition": "documented",
+      "evidence": "GET /team/{team_uid}/factory-roles is covered in developers/agent-api-openapi.yaml or docs."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/team/{team_uid}/factory-roles/{user_uid}",
+      "disposition": "documented",
+      "evidence": "GET /team/{team_uid}/factory-roles/{user_uid} is covered in developers/agent-api-openapi.yaml or docs."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/teams",
+      "disposition": "internal",
+      "evidence": "Gate 0: GET /teams is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "GET /api/v1/webhook-deliveries/events",
+      "disposition": "documented",
+      "evidence": "GET /webhook-deliveries/events is covered in developers/agent-api-openapi.yaml or docs."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "PATCH /api/v1/agent/runs/{runId}/preferences",
+      "disposition": "internal",
+      "evidence": "Gate 0: PATCH /agent/runs/{runId}/preferences is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "PATCH /api/v1/agent/runs/{runId}/previews/{previewId}",
+      "disposition": "internal",
+      "evidence": "Gate 0: PATCH /agent/runs/{runId}/previews/{previewId} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "PATCH /api/v1/factory-inbox/push/preferences",
+      "disposition": "internal",
+      "evidence": "Gate 0: PATCH /factory-inbox/push/preferences is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
     },
     {
       "change": "api_routes_added",
@@ -58,9 +622,81 @@
     },
     {
       "change": "api_routes_added",
+      "surface": "PATCH /api/v1/factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}",
+      "disposition": "internal",
+      "evidence": "Gate 0: PATCH /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "PATCH /api/v1/factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/configurations/{configuration_uid}",
+      "disposition": "internal",
+      "evidence": "Gate 0: PATCH /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/configurations/{configuration_uid} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
       "surface": "PATCH /api/v1/factory/{uid}/benchmarks/{suite_uid}/tasks/{task_uid}",
       "disposition": "internal",
       "evidence": "Gate 0: patchBenchmarkSuiteTask in warp-server/public_api/openapi.yaml@aa2daf7723 is x-internal and absent from released developers/agent-api-openapi.yaml; router/handlers/public_api/benchmarks.go registers it. Exact surface mapped internal; revisit only on verified public GA release via sync-openapi-spec."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "PATCH /api/v1/factory/{uid}/projects/{project_uid}",
+      "disposition": "internal",
+      "evidence": "Gate 0: PATCH /factory/{uid}/projects/{project_uid} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "PATCH /api/v1/factory/{uid}/routers/*slug",
+      "disposition": "internal",
+      "evidence": "Gate 0: PATCH /factory/{uid}/routers/*slug is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "PATCH /api/v1/factory/{uid}/scorers/{scorer_uid}",
+      "disposition": "mapped",
+      "evidence": "PATCH /factory/{uid}/scorers/{scorer_uid} is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "PATCH /api/v1/projects/{project_uid}/preferences",
+      "disposition": "internal",
+      "evidence": "Gate 0: PATCH /projects/{project_uid}/preferences is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "PATCH /api/v1/team/{team_uid}/factory-roles",
+      "disposition": "documented",
+      "evidence": "PATCH /team/{team_uid}/factory-roles is covered in developers/agent-api-openapi.yaml or docs."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/agent/conversations/{conversation_id}/attachments/prepare",
+      "disposition": "documented",
+      "evidence": "POST /agent/conversations/{conversation_id}/attachments/prepare is covered in developers/agent-api-openapi.yaml or docs."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/agent/runs/batch-get",
+      "disposition": "mapped",
+      "evidence": "POST /agent/runs/batch-get is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/agent/runs/mark-all-read",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /agent/runs/mark-all-read is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/agent/runs/{runId}/archive",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /agent/runs/{runId}/archive is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/agent/runs/{runId}/benchmark-tasks",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /agent/runs/{runId}/benchmark-tasks is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
     },
     {
       "change": "api_routes_added",
@@ -70,9 +706,33 @@
     },
     {
       "change": "api_routes_added",
+      "surface": "POST /api/v1/factory-inbox/push/apns/devices",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory-inbox/push/apns/devices is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory-inbox/push/apns/devices/unregister",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory-inbox/push/apns/devices/unregister is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
       "surface": "POST /api/v1/factory-setup/connect-on-slack",
       "disposition": "internal",
       "evidence": "Gate 0: connectFactoryOnSlack in warp-server/public_api/openapi.yaml@aa2daf7723 is x-internal and absent from released developers/agent-api-openapi.yaml; router/handlers/public_api/factories.go registers it. Exact surface mapped internal; revisit only on verified public GA release via sync-openapi-spec."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/automations/matching-triggers",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/automations/matching-triggers is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/validate",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/validate is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
     },
     {
       "change": "api_routes_added",
@@ -82,9 +742,21 @@
     },
     {
       "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/benchmarks/{suite_uid}/compare",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/benchmarks/{suite_uid}/compare is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
       "surface": "POST /api/v1/factory/{uid}/benchmarks/{suite_uid}/runs",
       "disposition": "internal",
       "evidence": "Gate 0: launchBenchmarkRun in warp-server/public_api/openapi.yaml@aa2daf7723 is x-internal and absent from released developers/agent-api-openapi.yaml; router/handlers/public_api/benchmarks.go registers it. Exact surface mapped internal; revisit only on verified public GA release via sync-openapi-spec."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/add-runs",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/add-runs is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
     },
     {
       "change": "api_routes_added",
@@ -100,6 +772,12 @@
     },
     {
       "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/retry-failed",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/benchmarks/{suite_uid}/runs/{run_uid}/retry-failed is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
       "surface": "POST /api/v1/factory/{uid}/benchmarks/{suite_uid}/tasks",
       "disposition": "internal",
       "evidence": "Gate 0: createBenchmarkSuiteTask in warp-server/public_api/openapi.yaml@aa2daf7723 is x-internal and absent from released developers/agent-api-openapi.yaml; router/handlers/public_api/benchmarks.go registers it. Exact surface mapped internal; revisit only on verified public GA release via sync-openapi-spec."
@@ -112,15 +790,291 @@
     },
     {
       "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/blueprint-proposal",
+      "disposition": "mapped",
+      "evidence": "POST /factory/{uid}/blueprint-proposal is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/branches",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/branches is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/branches/{branch_uid}/apply",
+      "disposition": "mapped",
+      "evidence": "POST /factory/{uid}/branches/{branch_uid}/apply is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/definition-changes/refresh",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/definition-changes/refresh is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/definition-changes/refresh/continue",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/definition-changes/refresh/continue is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/definition-changes/{change_id}/merge",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/definition-changes/{change_id}/merge is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/eject",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/eject is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/projects",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/projects is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/projects/{project_uid}/join",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/projects/{project_uid}/join is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/pull-request-metadata",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/pull-request-metadata is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/review",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/review is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
       "surface": "POST /api/v1/factory/{uid}/review/autofix",
       "disposition": "internal",
       "evidence": "Gate 0: autofixFactoryReview in warp-server/public_api/openapi.yaml@aa2daf7723 is x-internal and absent from released developers/agent-api-openapi.yaml; router/handlers/public_api/factory_review.go registers it. Exact surface mapped internal; revisit only on verified public GA release via sync-openapi-spec."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/routers",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/routers is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/runs/{run_id}/scorer_dispatch",
+      "disposition": "mapped",
+      "evidence": "POST /factory/{uid}/runs/{run_id}/scorer_dispatch is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/scorers",
+      "disposition": "mapped",
+      "evidence": "POST /factory/{uid}/scorers is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/scorers/{scorer_uid}/backfill",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/scorers/{scorer_uid}/backfill is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/scorers/{scorer_uid}/backfill/preview",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/scorers/{scorer_uid}/backfill/preview is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/scorers/{scorer_uid}/dispatch",
+      "disposition": "mapped",
+      "evidence": "POST /factory/{uid}/scorers/{scorer_uid}/dispatch is mapped in feature_surface_map.md."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/self-improvement/benchmarks",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/self-improvement/benchmarks is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/source/restore",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/source/restore is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/tasks/{task_uid}/link",
+      "disposition": "documented",
+      "evidence": "POST /factory/{uid}/tasks/{task_uid}/link is covered in developers/agent-api-openapi.yaml or docs."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/tasks/{task_uid}/unlink",
+      "disposition": "documented",
+      "evidence": "POST /factory/{uid}/tasks/{task_uid}/unlink is covered in developers/agent-api-openapi.yaml or docs."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/harness-support/conversation-data",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /harness-support/conversation-data is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/harness-support/inputs/delivered",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /harness-support/inputs/delivered is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/harness-support/media-artifact-links",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /harness-support/media-artifact-links is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/harness-support/publish-pr-media",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /harness-support/publish-pr-media is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/harness-support/screenshot-upload-target",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /harness-support/screenshot-upload-target is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/harness-support/wait-for-events",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /harness-support/wait-for-events is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/inference-providers/{owner_type}/{owner_uid}",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /inference-providers/{owner_type}/{owner_uid} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/notifications/{notification_uid}/respond",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /notifications/{notification_uid}/respond is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/projects/{project_uid}/coordinator-run",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /projects/{project_uid}/coordinator-run is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/projects/{project_uid}/coordinator-run/attachments/prepare",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /projects/{project_uid}/coordinator-run/attachments/prepare is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/projects/{project_uid}/coordinator-run/stop",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /projects/{project_uid}/coordinator-run/stop is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/projects/{project_uid}/join",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /projects/{project_uid}/join is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/projects/{project_uid}/members",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /projects/{project_uid}/members is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "POST /factory/{uid}/git-token",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/git-token is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "PUT /api/v1/agent/runs/{runId}/self-improvement/report",
+      "disposition": "internal",
+      "evidence": "Gate 0: PUT /agent/runs/{runId}/self-improvement/report is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "PUT /api/v1/inference-providers/{owner_type}/{owner_uid}/{uid}",
+      "disposition": "internal",
+      "evidence": "Gate 0: PUT /inference-providers/{owner_type}/{owner_uid}/{uid} is mapped internal in feature_surface_map.md (absent from released developers/agent-api-openapi.yaml at warp-server bbab24a8f9)."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "PUT /api/v1/team/{team_uid}/default-factory-role",
+      "disposition": "documented",
+      "evidence": "PUT /team/{team_uid}/default-factory-role is covered in developers/agent-api-openapi.yaml or docs."
+    },
+    {
+      "change": "api_routes_added",
+      "surface": "PUT /api/v1/team/{team_uid}/factory-roles/{user_uid}",
+      "disposition": "documented",
+      "evidence": "PUT /team/{team_uid}/factory-roles/{user_uid} is covered in developers/agent-api-openapi.yaml or docs."
+    },
+    {
+      "change": "api_routes_removed",
+      "surface": "DELETE /api/v1/factory/scorers/{scorer_id}",
+      "disposition": "removed",
+      "evidence": "Route DELETE /api/v1/factory/scorers/{scorer_id} was removed from warp-server public_api routes and has no stale surface-map references (map_hygiene=0)."
+    },
+    {
+      "change": "api_routes_removed",
+      "surface": "DELETE /api/v1/factory/scorers/{scorer_id}/self-improvement-config",
+      "disposition": "removed",
+      "evidence": "Route DELETE /api/v1/factory/scorers/{scorer_id}/self-improvement-config was removed from warp-server public_api routes and has no stale surface-map references (map_hygiene=0)."
     },
     {
       "change": "api_routes_removed",
       "surface": "DELETE /api/v1/factory/{uid}/benchmarks/suites/{suite_uid}",
       "disposition": "removed",
       "evidence": "warp-server/router/handlers/public_api/benchmarks.go@aa2daf7723:279-317 replaces the old suites/runs hierarchy with suite-scoped routes. This exact old registration is gone and never appeared in released developers/agent-api-openapi.yaml. Dead mapping pruned; no public docs change."
+    },
+    {
+      "change": "api_routes_removed",
+      "surface": "GET /api/v1/factory/scorers",
+      "disposition": "removed",
+      "evidence": "Route GET /api/v1/factory/scorers was removed from warp-server public_api routes and has no stale surface-map references (map_hygiene=0)."
+    },
+    {
+      "change": "api_routes_removed",
+      "surface": "GET /api/v1/factory/scorers/{scorer_id}/metrics/pass-rate",
+      "disposition": "removed",
+      "evidence": "Route GET /api/v1/factory/scorers/{scorer_id}/metrics/pass-rate was removed from warp-server public_api routes and has no stale surface-map references (map_hygiene=0)."
+    },
+    {
+      "change": "api_routes_removed",
+      "surface": "GET /api/v1/factory/scorers/{scorer_id}/results",
+      "disposition": "removed",
+      "evidence": "Route GET /api/v1/factory/scorers/{scorer_id}/results was removed from warp-server public_api routes and has no stale surface-map references (map_hygiene=0)."
+    },
+    {
+      "change": "api_routes_removed",
+      "surface": "GET /api/v1/factory/scorers/{scorer_id}/results/reasons",
+      "disposition": "removed",
+      "evidence": "Route GET /api/v1/factory/scorers/{scorer_id}/results/reasons was removed from warp-server public_api routes and has no stale surface-map references (map_hygiene=0)."
+    },
+    {
+      "change": "api_routes_removed",
+      "surface": "GET /api/v1/factory/scorers/{scorer_id}/self-improvement-config",
+      "disposition": "removed",
+      "evidence": "Route GET /api/v1/factory/scorers/{scorer_id}/self-improvement-config was removed from warp-server public_api routes and has no stale surface-map references (map_hygiene=0)."
     },
     {
       "change": "api_routes_removed",
@@ -154,9 +1108,33 @@
     },
     {
       "change": "api_routes_removed",
+      "surface": "PATCH /api/v1/factory/scorers/{scorer_id}",
+      "disposition": "removed",
+      "evidence": "Route PATCH /api/v1/factory/scorers/{scorer_id} was removed from warp-server public_api routes and has no stale surface-map references (map_hygiene=0)."
+    },
+    {
+      "change": "api_routes_removed",
       "surface": "PATCH /api/v1/factory/{uid}/benchmarks/suites/{suite_uid}",
       "disposition": "removed",
       "evidence": "warp-server/router/handlers/public_api/benchmarks.go@aa2daf7723:279-317 replaces the old suites/runs hierarchy with suite-scoped routes. This exact old registration is gone and never appeared in released developers/agent-api-openapi.yaml. Dead mapping pruned; no public docs change."
+    },
+    {
+      "change": "api_routes_removed",
+      "surface": "POST /api/v1/factory/run-scoring/dispatches",
+      "disposition": "removed",
+      "evidence": "Route POST /api/v1/factory/run-scoring/dispatches was removed from warp-server public_api routes and has no stale surface-map references (map_hygiene=0)."
+    },
+    {
+      "change": "api_routes_removed",
+      "surface": "POST /api/v1/factory/scorers",
+      "disposition": "removed",
+      "evidence": "Route POST /api/v1/factory/scorers was removed from warp-server public_api routes and has no stale surface-map references (map_hygiene=0)."
+    },
+    {
+      "change": "api_routes_removed",
+      "surface": "POST /api/v1/factory/scorers/{scorer_id}/backfill",
+      "disposition": "removed",
+      "evidence": "Route POST /api/v1/factory/scorers/{scorer_id}/backfill was removed from warp-server public_api routes and has no stale surface-map references (map_hygiene=0)."
     },
     {
       "change": "api_routes_removed",
@@ -189,6 +1167,18 @@
       "evidence": "warp-server/router/handlers/public_api/benchmarks.go@aa2daf7723:279-317 replaces the old suites/runs hierarchy with suite-scoped routes. This exact old registration is gone and never appeared in released developers/agent-api-openapi.yaml. Dead mapping pruned; no public docs change."
     },
     {
+      "change": "api_routes_removed",
+      "surface": "PUT /api/v1/factory/scorers/{scorer_id}/self-improvement-config",
+      "disposition": "removed",
+      "evidence": "Route PUT /api/v1/factory/scorers/{scorer_id}/self-improvement-config was removed from warp-server public_api routes and has no stale surface-map references (map_hygiene=0)."
+    },
+    {
+      "change": "slash_commands_added",
+      "surface": "/iap",
+      "disposition": "mapped",
+      "evidence": "/iap is mapped in feature_surface_map.md (undocumented_slash_commands=0)."
+    },
+    {
       "change": "slash_commands_added",
       "surface": "/orchestrate",
       "disposition": "no_docs_needed",
@@ -199,6 +1189,54 @@
       "surface": "/plan",
       "disposition": "no_docs_needed",
       "evidence": "Extractor repair, not a newly launched surface: commands.rs local PLAN_NAME/ORCHESTRATE_NAME constants were omitted by literal-only extraction. Both commands are already documented in agents/capabilities/slash-commands.mdx and agents/cli/reference.mdx; regression test added."
+    },
+    {
+      "change": "server_tools_added",
+      "surface": "narrate",
+      "disposition": "internal",
+      "evidence": "Server-side agent tool 'narrate' in warp-server@bbab24a8f9 is an internal model tool, not a public user-facing CLI/API surface."
+    },
+    {
+      "change": "server_tools_added",
+      "surface": "read_binary_files",
+      "disposition": "internal",
+      "evidence": "Server-side agent tool 'read_binary_files' in warp-server@bbab24a8f9 is an internal model tool, not a public user-facing CLI/API surface."
+    },
+    {
+      "change": "server_tools_added",
+      "surface": "report_self_improvement_diff_metadata",
+      "disposition": "internal",
+      "evidence": "Server-side agent tool 'report_self_improvement_diff_metadata' in warp-server@bbab24a8f9 is an internal model tool, not a public user-facing CLI/API surface."
+    },
+    {
+      "change": "server_tools_added",
+      "surface": "report_self_improvement_reasoning",
+      "disposition": "internal",
+      "evidence": "Server-side agent tool 'report_self_improvement_reasoning' in warp-server@bbab24a8f9 is an internal model tool, not a public user-facing CLI/API surface."
+    },
+    {
+      "change": "server_tools_removed",
+      "surface": "report_self_improvement_metadata",
+      "disposition": "removed",
+      "evidence": "Internal server-side agent tool 'report_self_improvement_metadata' was removed in warp-server@bbab24a8f9; no public docs reference it."
+    },
+    {
+      "change": "surface_type_added",
+      "surface": "managed_mcp_tools",
+      "disposition": "no_docs_needed",
+      "evidence": "One-time baseline establishment for newly tracked managed_mcp_tools surface type."
+    },
+    {
+      "change": "setting_status_changed",
+      "surface": "agents.warp_agent.other.usage_display_unit",
+      "disposition": "documented",
+      "evidence": "Setting agents.warp_agent.other.usage_display_unit is documented in src/content/docs/terminal/settings/all-settings.mdx."
+    },
+    {
+      "change": "bundled_skill_added",
+      "surface": "factory-deferred-repositories",
+      "disposition": "documented",
+      "evidence": "Bundled skill factory-deferred-repositories was documented in PR #1237 (deferred factory repositories and requiredRepos)."
     }
   ]
 }
