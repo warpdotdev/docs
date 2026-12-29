@@ -147,6 +147,14 @@ Mention the app in a channel or thread, or send it a direct message, to start wo
 
 A plain reply in a thread continues work only if that thread already has a factory work item; to start new work in a channel, mention the app instead. Slack activity that matches an automation starts work the same way, without a mention, using the event details and the automation's assigned agent.
 
+To control how the factory handles follow-up replies in threads where it was previously mentioned, in the factory's **Settings**, open **Integrations** > **Slack** and choose a "Thread reply mode". These options apply to follow-up thread replies only, not to new channel messages, direct messages, or independent automations:
+
+* **Mentions only** - Respond only to thread replies that mention the factory app.
+* **Auto-respond** - Default. Respond to follow-up thread replies meant for the agent without another mention of the factory app.
+* **Always respond** - Deliver eligible replies in an existing factory thread without checking whether they are meant for the agent. Plain replies prefixed with `#` are still skipped.
+
+To configure these options in `factory.yaml`, set [`slack.autoRespondToThreadReplies` and `slack.bypassThreadReplyClassification`](/factories/factory-as-code/#integrations).
+
 You can attach files to a request or a follow-up. The factory includes the files it supports, and a file it can't include doesn't stop the text of your request from going through.
 
 ## Follow work and review outputs

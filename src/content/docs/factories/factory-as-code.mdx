@@ -600,13 +600,18 @@ integrations:
   - type: linear
 ```
 
-For Slack and Microsoft Teams, `slack.autoRespondToThreadReplies` and `microsoft-teams.autoRespondToThreadReplies` control whether eligible plain replies in an existing factory thread can continue work without another mention. The Slack setting defaults to `true`. The Microsoft Teams setting defaults to `true` when the shared per-factory reply setting is enabled.
+For Slack and Microsoft Teams, `autoRespondToThreadReplies` and `bypassThreadReplyClassification` under `slack` or `microsoft-teams` control how the factory handles follow-up replies in threads where it was previously mentioned. These options apply to follow-up thread replies only, not to new messages, direct messages, or independent automations:
+
+* **Mentions only** - Set `autoRespondToThreadReplies: false`.
+* **Auto-respond** - Default. Omit `autoRespondToThreadReplies` (or set it to `true`) and omit `bypassThreadReplyClassification` (or set it to `false`).
+* **Always respond** - Set `autoRespondToThreadReplies: true` and `bypassThreadReplyClassification: true` to deliver eligible replies in an existing factory thread without checking whether they are meant for the agent (plain replies prefixed with `#` are still skipped).
 
 ```yaml
 integrations:
   - type: slack
     slack:
-      autoRespondToThreadReplies: false
+      autoRespondToThreadReplies: true
+      bypassThreadReplyClassification: true
 ```
 
 To connect a [custom Linear OAuth app](/factories/integrations/linear/#set-up-a-custom-linear-app) to a factory, add `linear.app` with both `clientId` and `secretName`:
