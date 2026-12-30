@@ -52,7 +52,7 @@ Start from factory setup to connect your account, select repositories, and provi
 1. Sign in to the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>. Next to the factory list, click **+** to create a factory.
 2. In the code host step, find the Azure DevOps row and click **Connect**. Complete the Microsoft sign-in to connect your Azure DevOps user.
 3. Choose an Azure DevOps organization and project, then select the repositories the factory will use. Only resources your connected user can read appear.
-4. If the organization already has an active Azure DevOps Manager, continue setup. Otherwise, involve your Warp team owner or admin on self-serve, or workspace owner or admin on Enterprise, to coordinate the shared connection and approval links.
+4. If the organization already has an active Azure DevOps Manager, continue setup. Otherwise, any active Warp workspace member can start Manager setup from the Azure DevOps Manager card. To delegate approval, select **Someone else** (which creates the Manager request when needed) and email or copy the approval link. To complete it yourself, select **I do**, acknowledge the Basic-seat notice if shown, and click **Connect** ORGANIZATION or **Continue setup** as shown.
 
    Different people can complete the Microsoft Entra and Azure DevOps approvals. Each administrator can use the setup link without a Warp account.
 5. Complete the Manager approval in this order:
@@ -61,6 +61,8 @@ Start from factory setup to connect your account, select repositories, and provi
 6. Continue factory setup. Warp creates the factory identity, adds Azure DevOps Basic access, and grants access to the selected repositories. Microsoft and Azure DevOps can take several minutes to apply these changes.
 
 When setup confirms that the identity is ready, the factory uses that identity for Git and pull request operations. You can retry identity provisioning from the factory's settings if setup is interrupted.
+
+An active Manager doesn't mean the factory identity is ready. Keep your personal Azure DevOps connection active until identity provisioning finishes. See [managing pending requests](/factories/connect-your-factory/#manage-pending-requests) to resend, replace, or revoke approval links.
 
 ## Configure Azure DevOps automations
 
@@ -114,6 +116,19 @@ Definition files accept `source_repos` for pull request events. Use it to match 
 **Cause:** Microsoft Entra and Azure DevOps permission changes can take several minutes to propagate.
 
 **Solution:** Wait, then retry from the factory's settings if setup reports an error.
+
+### Factory identity needs repair
+
+The factory dashboard shows an **Identity needs repair** alert, or a run fails with an Azure DevOps identity rejection error.
+
+**Cause:** Microsoft rejected the factory's Azure DevOps identity, so agent-authored Git and pull request operations can't authenticate until you replace it.
+
+**Solution:** You need factory Editor or Admin access and an active Azure DevOps Manager for the organization.
+
+1. In the factory dashboard, open **Settings**, then click **Integrations** > **Azure DevOps**.
+2. Under "Factory identity needs repair", click **Repair identity**. Warp creates a replacement factory identity and attempts to remove the previous identity's Azure DevOps access.
+3. Wait until the status changes to "Factory identity is ready" and the **Identity needs repair** alert clears. If a "Previous identity cleanup needs attention" warning also appears, use its listed resource IDs and links to remove the remaining permissions manually in Microsoft Entra and Azure DevOps.
+4. Start a factory run that performs a Git or pull request operation using the factory identity, such as pushing a branch or opening a pull request, and confirm the operation succeeds under the factory identity.
 
 ### An event doesn't start a run
 

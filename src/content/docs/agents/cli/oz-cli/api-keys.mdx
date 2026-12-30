@@ -137,8 +137,10 @@ In addition to the web and Warp app surfaces, you can manage API keys directly w
 
 ### List keys
 
-`oz api-key list` prints your active API keys.
+`oz api-key list` prints your active API keys across all scopes by default.
 
+* `--personal` - Show only personal API keys. Mutually exclusive with `--team`.
+* `--team[=<UID>]` - Show only team-scoped API keys. Pass `--team=<UID>` (with `=`) when you belong to multiple teams. Mutually exclusive with `--personal`.
 * `--sort-by <FIELD>` — Sort by `name`, `created-at`, `last-used-at`, `expires-at`, or `scope`.
 * `--sort-order <DIR>` — Sort direction: `asc` or `desc`.
 * `--jq <FILTER>` — Filter the JSON output with a jq expression (for example, `--jq '.[].name'`).
@@ -153,6 +155,7 @@ oz api-key list --sort-by last-used-at --sort-order desc
 
 * `<NAME>` — A name to identify the key (required).
 * `--agent <UID>` — Create an agent key that runs as the given cloud agent, instead of a personal key.
+* `--team[=<UID>]` - Create a team-scoped key instead of a personal key. Pass `--team=<UID>` (with `=`) when you belong to multiple teams. When `--agent` is set, the team is resolved from the agent.
 * One expiration choice is required: `--expires-in <DURATION>` (for example, `30d`, `12h`, or `90m`), `--expires-at <RFC3339>` (an exact timestamp), or `--no-expiration`.
 * `--jq <FILTER>` — Filter the JSON output with a jq expression.
 
