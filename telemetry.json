@@ -184,6 +184,7 @@
   "CLI.Execute.Federate.IssueToken": "Issued a federated identity token from the Warp CLI",
   "CLI.Execute.HarnessSupport.FinishTask": "Reported task completion via harness-support from the Warp CLI",
   "CLI.Execute.HarnessSupport.MediaArtifactLinks": "Fetched media artifact links via harness-support from the Warp CLI",
+  "CLI.Execute.HarnessSupport.Narration": "Requested recording narration via harness-support",
   "CLI.Execute.HarnessSupport.NotifyUser": "Sent a user notification via harness-support from the Warp CLI",
   "CLI.Execute.HarnessSupport.Ping": "Pinged harness-support from the Warp CLI",
   "CLI.Execute.HarnessSupport.PrMediaMarkdown": "Rendered pull request media markdown via harness-support from the Warp CLI",
