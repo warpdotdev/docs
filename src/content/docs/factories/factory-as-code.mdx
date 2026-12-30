@@ -1227,7 +1227,7 @@ startingRepoRefs:
 ### `startingRepoRefs`
 
 **Optional.**
-The GitHub or GitLab repositories and commits used as the task's starting state. Each entry accepts `github.com:OWNER/REPO@COMMIT_SHA`, `gitlab.com:OWNER/REPO@COMMIT_SHA`, or an object with `codeForge` (`GITHUB` or `GITLAB`), `owner`, `repo`, and `ref`. All four object fields are required. `COMMIT_SHA` and `ref` must be full 40-character commit SHAs, not branches or tags. Omit the key to use the agent's checkout defaults.
+The GitHub or GitLab repositories and refs used as the task's starting state. Each entry accepts `github.com:OWNER/REPO@REF`, `gitlab.com:OWNER/REPO@COMMIT_SHA`, or an object with `codeForge` (`GITHUB` or `GITLAB`), `owner`, `repo`, and `ref`. All four object fields are required. GitHub refs accept a branch name or a full 40-character commit SHA (a branch resolves to a fixed commit at each launch). GitLab refs require a full 40-character commit SHA. Omit the key to use the agent's checkout defaults.
 
 ## `scorers/<name>/scorer.md`
 
