@@ -25,7 +25,7 @@ Choose Warp-hosted components to start from Warp's maintained workflows, or host
 | **Reference syntax** | `warp/<name>@<constraint>`, `warp/<roster>/<name>@<constraint>` | `<alias>/<name>`, `@<alias>/<name>` |
 | **Versioning** | Semantic version ranges (`^`, `~`), exact version, or `latest` | Git branch, tag, or 40-character commit SHA |
 | **Automatic updates** | Re-syncs on admitted semver releases; holds updates on conflict | Push-triggered rollouts on GitHub, GitLab, and Azure DevOps when tracking a branch |
-| **Customization** | `extends`, `params`, overlays, and dashboard **Eject** (Warp-managed definitions) | `extends`, local `@<alias>/<name>` overrides, `factory.yaml` settings overrides, and dashboard **Eject** (Warp-managed definitions) |
+| **Customization** | `extends`, `params`, overlays, and dashboard **Eject** (Warp-managed definitions) | `extends`, local `@<alias>/<name>` overrides, `factory.yaml` settings overrides, and dashboard **Eject** (Warp-managed definitions, except `skills`) |
 | **Factory MCP tools** | `list_warp_shared_factory_components`, `get_warp_shared_factory_component_definition` | `list_applied_shared_factory_components`, `get_shared_factory_component_definition` |
 
 ## Key features
@@ -153,11 +153,12 @@ In the factory dashboard, the "Warp Factory update blocked" dialog shows the cur
 
 ### Ejecting to local files
 
-Eject a shared component to copy its configuration into local factory files so you can edit it directly. The ejected component stops receiving updates from its source, while your other shared components stay connected. For Warp-managed definitions, you can eject Warp-hosted components and components from your own repositories in the factory dashboard:
+Eject a shared component to copy its configuration into local factory files so you can edit it directly. The ejected component stops receiving updates from its source, while your other shared components stay connected. For Warp-managed definitions, you can eject Warp-hosted components and supported components from your own repositories (blueprints, stages, workers, runners, model routers, automations, Scorers, and settings) in the factory dashboard. Shared skills are not ejectable from the dashboard.
 
 * **Blueprint or shared stage** - On the **Blueprint** page, open the blueprint or stage menu, click **Eject**, and confirm. Ejecting a blueprint copies the blueprint and its stages into local files while leaving shared workers connected. Ejecting a stage detaches only that stage.
 * **Worker** - On the **Workers** page, open the shared worker, click **Eject**, and confirm. Only that worker stops receiving updates.
-* **Runners, routers, automations, and Scorers** - Open the component's detail page, click **Eject**, and confirm.
+* **Runners and model routers** - Open the runner in the **Edit runner** dialog or the router in the **Edit model router** dialog, click **Eject** in the dialog header, and confirm.
+* **Automations and Scorers** - Open the automation or Scorer editor, click **Eject**, and confirm.
 * **Shared settings** - On the factory's **Settings** page, click **Eject** in the page header and confirm. This option appears when your factory inherits settings from a single shared source. Ejecting copies the inherited settings into `factory.yaml`.
 
 :::note
