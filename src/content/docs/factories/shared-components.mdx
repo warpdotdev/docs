@@ -153,15 +153,15 @@ In the factory dashboard, the "Warp Factory update blocked" dialog shows the cur
 
 ### Ejecting to local files
 
-Eject a shared component to copy its configuration into local factory files and edit it directly. The ejected component stops receiving updates from its shared source, while other shared components stay connected. For Warp-managed definitions, you can eject both Warp-hosted and customer-hosted components in the factory dashboard:
+Eject a shared component to copy its configuration into local factory files so you can edit it directly. The ejected component stops receiving updates from its source, while your other shared components stay connected. For Warp-managed definitions, you can eject Warp-hosted components and components from your own repositories in the factory dashboard:
 
-* **Blueprint or shared stage** - On the **Blueprint** page, open the blueprint or stage menu, click **Eject**, and confirm. Ejecting a blueprint detaches the blueprint and makes its stages local while leaving shared workers connected. Ejecting a stage detaches only that stage.
+* **Blueprint or shared stage** - On the **Blueprint** page, open the blueprint or stage menu, click **Eject**, and confirm. Ejecting a blueprint copies the blueprint and its stages into local files while leaving shared workers connected. Ejecting a stage detaches only that stage.
 * **Worker** - On the **Workers** page, open the shared worker, click **Eject**, and confirm. Only that worker stops receiving updates.
-* **Other customer-hosted components** - Open the detail page of a shared runner, model router, automation, or Scorer, click **Eject**, and confirm.
-* **Shared settings** - On the factory's **Settings** page, click **Eject** in the page header and confirm. The button appears only when exactly one shared settings source applies to the factory. Ejecting moves the inherited settings into `factory.yaml`.
+* **Runners, routers, automations, and Scorers** - Open the component's detail page, click **Eject**, and confirm.
+* **Shared settings** - On the factory's **Settings** page, click **Eject** in the page header and confirm. This option appears when your factory inherits settings from a single shared source. Ejecting copies the inherited settings into `factory.yaml`.
 
 :::note
-Dashboard **Eject** applies to Warp-managed factory definitions only. It is not supported for factory definitions managed in an external GitHub, GitLab, or Azure DevOps repository.
+Ejecting from the dashboard is available only for Warp-managed factory definitions. If your factory definition lives in GitHub, GitLab, or Azure DevOps, copy the component into your definition repository directly.
 :::
 
 ### Browsing and validating with Factory MCP
