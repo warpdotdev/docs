@@ -51,9 +51,16 @@ for (const file of aggregates) {
 	}
 }
 
-// The closed Copy page menu must ship with `hidden` so crawlers and reader-mode
-// extractors (which ignore stylesheet visibility) don't read its labels as page text.
-for (const page of ['index.html', 'quickstart/index.html']) {
+const homepageHtml = await readFile(new URL('index.html', output), 'utf8');
+assert.doesNotMatch(
+	homepageHtml,
+	/\sid="(?:copy-dropdown-wrapper|copy-dropdown-panel|copy-toast)"/,
+	'The documentation homepage must omit article copy controls',
+);
+
+// The closed Copy page menu on articles must ship with `hidden` so crawlers and
+// reader-mode extractors (which ignore stylesheet visibility) don't read its labels.
+for (const page of ['factories/index.html', 'quickstart/index.html']) {
 	const html = await readFile(new URL(page, output), 'utf8');
 	const panel = html.match(/<div[^>]*id="copy-dropdown-panel"[^>]*>/);
 	assert.ok(panel, `${page} must render the Copy page menu`);

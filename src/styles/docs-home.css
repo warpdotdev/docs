@@ -63,6 +63,12 @@ main:has(.docs-home) .content-panel + .content-panel {
   margin: 0;
 }
 
+/* Starlight's inline headings reserve space for article anchor links. */
+.docs-home .sl-heading-wrapper :is(h2, h3) {
+  display: block;
+  padding-inline-end: 0;
+}
+
 .docs-home ul {
   padding: 0;
   list-style: none;
