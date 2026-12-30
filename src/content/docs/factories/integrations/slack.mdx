@@ -149,6 +149,19 @@ A plain reply in a thread continues work only if that thread already has a facto
 
 You can attach files to a request or a follow-up. The factory includes the files it supports, and a file it can't include doesn't stop the text of your request from going through.
 
+## Customize Slack reactions
+
+Customize the emoji reactions your factory adds in Slack as work progresses.
+
+* **Warp-managed definitions** - If you have edit access to the factory, edit reactions in the factory dashboard using the steps below.
+* **Externally hosted definitions** - Edit [`slack.reactions` in `factory.yaml`](/factories/factory-as-code/#integrations) in your repository instead.
+
+1. In the factory dashboard, open **Settings**, then click **Integrations** > **Slack** and scroll to "Reactions".
+2. Click the emoji slot for a "General" event ("Message received", "Reply acknowledged", "Succeeded", or "Cancelled") or a "Blueprint stages" slot to open the emoji picker.
+3. Search for and select a standard emoji, or enter a custom emoji name from your Slack workspace (up to 256 characters). To restore a default emoji, click **Reset**. To suppress reactions for that slot, click **Don't react**.
+4. Click **Save changes** to commit the updates to `factory.yaml`.
+5. Trigger one of the configured events in Slack (for example, mention the factory app or reply in a thread) and confirm the expected emoji appears or stays absent.
+
 ## Follow work and review outputs
 
 The Slack thread where work started is also where you follow it: the factory posts progress and the final response there. Reply in the thread to add information or attachments while work is active, or to pick the same work item back up later.
