@@ -19,7 +19,7 @@ For copyable `workers/` definitions, see the [`blueprint` example](#blueprint) a
 Choose where to host the definition when you create a factory:
 
 * **Warp-managed (default)** - Edit the definition in the [{VARS.FACTORY_WEB_APP}](/factories/factory-dashboard/) or [clone its Git repository](/factories/factory-dashboard/#clone-a-warp-hosted-definition) to work locally. Push local changes to a separate branch, then review and merge them in the factory dashboard.
-* **Your own repository (GitHub, GitLab, or Azure DevOps)** - On the Scale and Enterprise plans for Warp Factories, keep the definition in your own GitHub, GitLab, or Azure DevOps repository (the Start plan uses Warp-hosted definitions). The web app links to the files in a read-only view. Merges to the production branch (`main` by default) update the factory. See [plan eligibility](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding).
+* **Your own repository (GitHub, GitLab, or Azure DevOps)** - On the Scale and Enterprise plans for Warp Factories, keep the definition in your own GitHub, GitLab, or Azure DevOps repository (the Start plan uses Warp-hosted definitions). The web app links to the files in a read-only view. Merges to the branch linked to the factory update its definition. See [plan eligibility](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding).
 
 Both modes share the file format. You can link a Warp-managed factory to GitHub later. If the definition is already stored in a GitHub, GitLab, or Azure DevOps repository, [create the factory from that definition](/factories/link-existing-definition/).
 
@@ -155,12 +155,15 @@ Warp publishes unauthenticated JSON Schemas for editor completion and validation
 | `skill_reference.schema.json` | Shared or worker-specific skill reference YAML files |
 | `common.schema.json` | Shared field definitions |
 
-For completion and inline validation in the VS Code YAML extension, add the document URL on the first line:
+For completion and inline validation in the VS Code YAML extension, add the document URL on the first line. Use the same version in the URL as in `schemaVersion` in `factory.yaml`:
 
 ```yaml title="factory.yaml"
 # yaml-language-server: $schema=https://app.warp.dev/api/v1/factory-files/schemas/v1alpha1/factory.schema.json
 schemaVersion: v1alpha1
 name: payments-factory
+repositories: []
+workerDefaults:
+  model: auto
 ```
 
 This YAML-extension configuration doesn't validate Markdown frontmatter. Use one of the [definition validators](#validate-a-definition) for Markdown files.
@@ -361,6 +364,19 @@ github:
 ```
 
 See [GitHub MCP](/factories/integrations/github/#github-mcp) for setup, the Integrations toggle, and run behavior.
+
+#### `github.verifiedCommits`
+
+**Optional.** Boolean; defaults to `false` when omitted from the definition.
+Set to `true` to sign commits created by Warp's GitHub App so they appear as Verified on GitHub. Requires [`github.mcpEnabled`](#githubmcpenabled) to be `true`.
+
+```yaml title="factory.yaml"
+github:
+  mcpEnabled: true
+  verifiedCommits: true
+```
+
+See [Signed commits](/factories/integrations/github/#signed-commits) for setup and requirements.
 
 ### `codeForges`
 
@@ -596,6 +612,23 @@ integrations:
       autoRespondToThreadReplies: false
 ```
 
+For Slack, `slack.reactions` customizes the emoji reactions the factory adds for general events (`messageReceived`, `replyAcknowledged`, `succeeded`, `cancelled`) and per-stage entries under `stages` (keyed by stage name or nested `<parent>/<child>` path). Each value accepts a Unicode emoji, a Slack emoji shortcode or custom workspace emoji name (up to 256 characters), or `false` to disable reactions for that event or stage.
+
+```yaml
+integrations:
+  - type: slack
+    slack:
+      reactions:
+        messageReceived: "👀"
+        replyAcknowledged: "👍"
+        succeeded: "shipit"
+        cancelled: false
+        stages:
+          triage: "🔍"
+          implement: "🔨"
+          review: false
+```
+
 To connect a [custom Linear OAuth app](/factories/integrations/linear/#set-up-a-custom-linear-app) to a factory, add `linear.app` with both `clientId` and `secretName`:
 
 ```yaml
@@ -755,7 +788,7 @@ Review pull requests against the repository's standards.
 
 If the same block already has `harness`, replace it with `model` rather than keeping both. A top-level `model` selects the Warp Agent even when the inherited default uses a third-party harness. To keep a third-party harness on a custom endpoint, set `harness.type` and `harness.model` instead.
 
-For a GitHub-backed factory, merge the change into its connected production branch and wait for a successful definition sync before starting a new run. Existing runs keep their selected model. See [definition validation](#validate-a-definition) if the change isn't applied.
+For a definition hosted in your own repository, merge the change into its connected production branch and wait for a successful definition sync before starting a new run. Existing runs keep their selected model. See [definition validation](#validate-a-definition) if the change isn't applied.
 
 <span id="agentdefaultsharness" />
 
@@ -1097,7 +1130,7 @@ routing:
 The optional `routing` field takes a different shape for each type:
 
 * **Complexity** - For `type: complexity`, `routing.easy`, `routing.medium`, and `routing.hard` optionally map complexity levels to concrete models.
-* **Prompt** - For `type: prompt`, `routing` is an ordered list of objects, each requiring `description` and `model`.
+* **Prompt** - For `type: prompt`, `routing` is an ordered list. Each entry requires two non-empty strings: `routing.description` describes the work to match, and `routing.model` names the model to use.
 
 Targets must be concrete supported models, not Auto models or other routers. See [custom model routers](/agents/inference/custom-routers/) for routing behavior.
 

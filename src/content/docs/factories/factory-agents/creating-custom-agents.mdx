@@ -17,7 +17,7 @@ A custom worker is an agent configured for your factory. Create one when work ne
 
 ## Create a worker in the web app
 
-For a Warp-managed factory, create the worker in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>. For a GitHub-backed factory, use [definition files](#define-an-agent-in-code) instead.
+For a Warp-managed factory, create the worker in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>. For a definition hosted in your own GitHub, GitLab, or Azure DevOps repository, use [definition files](#define-an-agent-in-code) instead.
 
 1. In the web app sidebar, click your factory to expand it, then click **Workers**.
 2. Click **New**.
@@ -34,7 +34,7 @@ The new worker appears on the factory's **Workers** page. Worker names can't be 
 
 ## Define a worker in code
 
-For a GitHub-backed factory, preserve the definition's [existing root](/factories/factory-as-code/#directory-structure): add `workers/<name>/worker.md` for a `workers/` tree or `agents/<name>/agent.md` for an `agents/` tree. Replace `<name>` with the worker's directory name. To edit an existing worker, keep its filename. Use the [worker configuration keys](/factories/factory-as-code/#workersnameworkermd), then apply the change through a pull request.
+For a definition hosted in your own repository, preserve the definition's [existing root](/factories/factory-as-code/#directory-structure): add `workers/<name>/worker.md` for a `workers/` tree or `agents/<name>/agent.md` for an `agents/` tree. Replace `<name>` with the worker's directory name. To edit an existing worker, keep its filename. Use the [worker configuration keys](/factories/factory-as-code/#workersnameworkermd), then apply the change through a pull request or merge request.
 
 When you only need custom parameters, a different model, or another harness on top of Warp's maintained worker behavior, set `extends: warp/core/task-worker@^1` (or `warp/core/foreman@^1` or `warp/core/researcher@^1`) in frontmatter instead of writing a prompt from scratch. See [Extending a shared worker](/factories/shared-components/#extending-a-shared-worker), [`custom-blueprint-shared-workers`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/custom-blueprint-shared-workers), and [`multi-harness`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/multi-harness).
 
