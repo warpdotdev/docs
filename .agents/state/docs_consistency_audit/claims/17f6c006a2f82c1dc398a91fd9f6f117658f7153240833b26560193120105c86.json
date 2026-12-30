@@ -1,12 +1,12 @@
 {
   "claims": [
     {
-      "claim_content_fingerprint": "sha256:1a76d6c96af5208600267216ac852b1fff7406b6d85d5dba38a71ea5809ca1b1",
-      "claim_id": "sha256:fff461c6abcc4640d119fca4e22d3bea8e198747f17bf886af66a77b9d087cf4",
-      "entity": "blueprint-gate",
+      "claim_content_fingerprint": "sha256:caa6ec1868c9b3ad726e5bade1c2403d734d37fb269b873528f886061412c897",
+      "claim_id": "sha256:98c7ec4f5ea896ec47fe431080f3e88a16e5c6becb0998f315a9100c043f3659",
+      "entity": "blueprint-stage",
       "extraction_confidence": "high",
       "polarity": "positive",
-      "predicate": "pauses-stage-for-answer",
+      "predicate": "configuration",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -21,10 +21,94 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "* **Gate** - Pauses a stage for a person's answer. A plan-review gate can require approval before implementation, with different transitions for approval and requested changes. See [Adding gates to a blueprint](/factories/blueprints/gates/).",
+      "quote": "Each stage in a blueprint has its own instructions and assigned worker.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
-        "content_sha256": "f9e3668c678db9e7046d4b6d0f064d7dc5dfa6b32a1974ca52bbee38236e5f61",
+        "content_sha256": "c23af6491c8b4dbb1dfbe2a28eadd2a4aa66b58621e27ef529a696695d88f84b",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 9,
+        "line_start": 9,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "stage instructions and assigned worker",
+        "raw": "stage instructions and assigned worker",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:60309f5922ea3cde436d81dc19a31f0a3c822f3f953c421a995b9ed991faa4aa",
+      "claim_id": "sha256:b383146065a2ae575b20dabd4c1b83481a6d12be06f7fdda865c85e423e65636",
+      "entity": "blueprint-worker",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "conversation-continuity",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "keeps its conversation for later stages or revisions on the same work item",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "c23af6491c8b4dbb1dfbe2a28eadd2a4aa66b58621e27ef529a696695d88f84b",
+        "heading": "Stages, workers, and transitions",
+        "heading_anchor": "stages-workers-and-transitions",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "retains conversation on same work item",
+        "raw": "retains conversation on same work item",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:88e1773f999948e8ef2102cfe79c0b71457ac9ad2c682e0feb27a30460a31745",
+      "claim_id": "sha256:f20e3781b9af4e2daf0bd4dd10dd477129198d58d17e6ae28417455988c0fbad",
+      "entity": "blueprint-gate",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "behavior",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Pauses a stage for a person's answer.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "c23af6491c8b4dbb1dfbe2a28eadd2a4aa66b58621e27ef529a696695d88f84b",
         "heading": "Stages, workers, and transitions",
         "heading_anchor": "stages-workers-and-transitions",
         "line_end": 20,
@@ -35,14 +119,435 @@
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "factory",
+      "value": {
+        "normalized": "pauses stage for human answer",
+        "raw": "pauses stage for human answer",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ed6c55a5f4029f6fcf553ee939e449dd39ba28a9d9bee6770ccf89c2b5d2e4af",
+      "claim_id": "sha256:f7f72bd203ea602c1a417717ba99b2cf0733e2b7c7f20689b0b61754573bab2c",
+      "entity": "blueprint",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "config-path",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The blueprint lives in `factory.yaml`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "c23af6491c8b4dbb1dfbe2a28eadd2a4aa66b58621e27ef529a696695d88f84b",
+        "heading": "Stages, workers, and transitions",
+        "heading_anchor": "stages-workers-and-transitions",
+        "line_end": 22,
+        "line_start": 22,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "factory.yaml",
+        "raw": "factory.yaml",
+        "type": "path"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:49d255d489ffddf2cde999ff9cc7b7921029476e9c2a362f4c9ef11e9cff06f8",
+      "claim_id": "sha256:aec75697a5db881693c7cc2e9f7514d09a67ab9a9a8e8410f4dcb699fa50c851",
+      "entity": "ejected-warp-component",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "receives-updates",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Ejecting stops Warp updates for that blueprint or stage.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "c23af6491c8b4dbb1dfbe2a28eadd2a4aa66b58621e27ef529a696695d88f84b",
+        "heading": "Stages, workers, and transitions",
+        "heading_anchor": "stages-workers-and-transitions",
+        "line_end": 24,
+        "line_start": 24,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ec1356e689cc48181825d4ef5c9b8cf9dab789ab333a9331d3bc4de58176e484",
+      "claim_id": "sha256:57d49539979a6fc53b67bb2083c70e7e384e2aa8e1dcd615b6847336c0ee2fe5",
+      "entity": "blueprint-workflow",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "takes-precedence",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The blueprint's workflow takes precedence over competing stage lists or delegation orders in other prompts.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "c23af6491c8b4dbb1dfbe2a28eadd2a4aa66b58621e27ef529a696695d88f84b",
+        "heading": "Blueprints and worker definitions",
+        "heading_anchor": "blueprints-and-worker-definitions",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
       "value": {
         "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:21711a3cf2ee5c2a35645fc0ce2240f193dc32ddcf4efcefb73f52b76f2c118d",
+      "claim_id": "sha256:20dcaf3b7c2f7e1578d53a038cb5d416a1e486d0e661890baa046ccbd2af45e2",
+      "entity": "foreman",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "stage-dispatch",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "runs its own stages in its conversation, and dispatches other stages to their workers",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "c23af6491c8b4dbb1dfbe2a28eadd2a4aa66b58621e27ef529a696695d88f84b",
+        "heading": "Blueprints and worker definitions",
+        "heading_anchor": "blueprints-and-worker-definitions",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "runs own stages and dispatches others",
+        "raw": "runs own stages and dispatches others",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4d40223e282270e10b1e4c857d742e992631cf812047d346f983d39d0e52f3ed",
+      "claim_id": "sha256:31a865365af3b78097721a64bafe0ca52a7d576491b620d31359614d924b7082",
+      "entity": "blueprint-stage-group",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "coordinator",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A stage can also contain a group of stages, driven by its assigned worker.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "c23af6491c8b4dbb1dfbe2a28eadd2a4aa66b58621e27ef529a696695d88f84b",
+        "heading": "Blueprints and worker definitions",
+        "heading_anchor": "blueprints-and-worker-definitions",
+        "line_end": 34,
+        "line_start": 34,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "stage's assigned worker",
+        "raw": "stage's assigned worker",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0b3007ad564e717a58b9745a6ad1123583df2e245d18d891b45be064d21e3b52",
+      "claim_id": "sha256:2ec1571c67ce4427dfc2e778e8fe135d221146fcad0bd24354ada83576c41d87",
+      "entity": "blueprint-entry-routing",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "evaluation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "evaluates its entry conditions in order and takes the first match",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "c23af6491c8b4dbb1dfbe2a28eadd2a4aa66b58621e27ef529a696695d88f84b",
+        "heading": "How a request moves through a blueprint",
+        "heading_anchor": "how-a-request-moves-through-a-blueprint",
+        "line_end": 38,
+        "line_start": 38,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "first matching condition in order",
+        "raw": "first matching condition in order",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:37e984091afbdbfc069f6e85fccfc095c0c55b48942021e90d79fde57e73c89c",
+      "claim_id": "sha256:6d087d1751ff890cdc2dde02b6ac9355bdd94f972e6457945dedc67cdefadc12",
+      "entity": "blueprint-transition",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "on-no-match",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If no condition fits, the worker asks for the missing decision instead of silently finishing.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "c23af6491c8b4dbb1dfbe2a28eadd2a4aa66b58621e27ef529a696695d88f84b",
+        "heading": "How a request moves through a blueprint",
+        "heading_anchor": "how-a-request-moves-through-a-blueprint",
+        "line_end": 55,
+        "line_start": 55,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "asks for missing decision",
+        "raw": "asks for missing decision",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0054ae8c9bf45ce9e26b4726ac55d4e66a02a955c31311b1de71f9773b820c95",
+      "claim_id": "sha256:1fe854d7b435b73b4ed632e00ea7e542fec9e068bd43c9a07a8daa6abaebcf2e",
+      "entity": "blueprint-follow-up",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "stage-resume",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A follow-up resumes the stage it concerns rather than repeating intake.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "c23af6491c8b4dbb1dfbe2a28eadd2a4aa66b58621e27ef529a696695d88f84b",
+        "heading": "How a request moves through a blueprint",
+        "heading_anchor": "how-a-request-moves-through-a-blueprint",
+        "line_end": 55,
+        "line_start": 55,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d27ef406f9b06c828a4a14143739aab3b9fde9cf7dda563db6c7e636187c135f",
+      "claim_id": "sha256:54348a5ccb3df37b7a53cdd813b607dce67d0295ae2dc2d64b91d4402591f8e8",
+      "entity": "blueprint-gate",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "unanswered-behavior",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "An unanswered question keeps the stage open.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "c23af6491c8b4dbb1dfbe2a28eadd2a4aa66b58621e27ef529a696695d88f84b",
+        "heading": "Human decisions at gates",
+        "heading_anchor": "human-decisions-at-gates",
+        "line_end": 63,
+        "line_start": 63,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "stage remains open",
+        "raw": "stage remains open",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8cbd81b218cee3d9e78046396b74e300bcb0358ecf66c7c7808fbf175432cc68",
+      "claim_id": "sha256:216d0fcd4374556636c149c93d42f3e35db85819f1a1b9cd6d61cc7e5c8fb83d",
+      "entity": "blueprint-gate",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "enforces-repository-permissions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "They do not enforce repository permissions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints.mdx",
+        "content_sha256": "c23af6491c8b4dbb1dfbe2a28eadd2a4aa66b58621e27ef529a696695d88f84b",
+        "heading": "Human decisions at gates",
+        "heading_anchor": "human-decisions-at-gates",
+        "line_end": 65,
+        "line_start": 65,
+        "path": "src/content/docs/factories/blueprints.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
         "type": "boolean"
       }
     }
   ],
-  "page_sha256": "f9e3668c678db9e7046d4b6d0f064d7dc5dfa6b32a1974ca52bbee38236e5f61",
+  "page_sha256": "c23af6491c8b4dbb1dfbe2a28eadd2a4aa66b58621e27ef529a696695d88f84b",
   "path": "src/content/docs/factories/blueprints.mdx",
   "schema_version": 1
 }

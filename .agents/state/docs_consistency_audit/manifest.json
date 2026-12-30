@@ -1,11 +1,43 @@
 {
   "authority_rules_version": 1,
   "backlog_pages": [
-    "src/content/docs/factories/blueprints.mdx",
-    "src/content/docs/factories/factory-as-code.mdx",
-    "src/content/docs/factories/integrations/github.mdx",
-    "src/content/docs/factories/integrations/gitlab.mdx",
+    "src/content/docs/agents/cli/oz-cli/index.mdx",
+    "src/content/docs/code/code-editor/code-editor-vim-keybindings.mdx",
+    "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
+    "src/content/docs/factories/agent-hooks.mdx",
+    "src/content/docs/factories/factory-agents/configuration.mdx",
+    "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+    "src/content/docs/factories/factory-dashboard.mdx",
+    "src/content/docs/factories/factory-skills.mdx",
+    "src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
+    "src/content/docs/factories/guides/jira-to-pull-request.mdx",
+    "src/content/docs/factories/guides/linear-to-pull-request.mdx",
+    "src/content/docs/factories/guides/microservices-factory.mdx",
+    "src/content/docs/factories/guides/monorepo-factory.mdx",
+    "src/content/docs/factories/guides/multi-repository-factory.mdx",
+    "src/content/docs/factories/guides/slack-to-pull-request.mdx",
+    "src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+    "src/content/docs/factories/guides/web-application-factory.mdx",
+    "src/content/docs/factories/harnesses/pi.mdx",
+    "src/content/docs/factories/how-factories-work.mdx",
+    "src/content/docs/factories/index.mdx",
+    "src/content/docs/factories/integrations/slack.mdx",
+    "src/content/docs/factories/mcp.mdx",
+    "src/content/docs/factories/measure-and-improve/self-improvement.mdx",
+    "src/content/docs/factories/runners.mdx",
+    "src/content/docs/factories/secrets.mdx",
     "src/content/docs/factories/shared-components.mdx",
+    "src/content/docs/factories/troubleshooting.mdx",
+    "src/content/docs/factories/use-cases/code-review.mdx",
+    "src/content/docs/factories/use-cases/computer-use-verification.mdx",
+    "src/content/docs/factories/use-cases/end-to-end-sdlc-automation.mdx",
+    "src/content/docs/factories/use-cases/issue-implementation.mdx",
+    "src/content/docs/factories/use-cases/issue-triage.mdx",
+    "src/content/docs/factories/use-cases/production-incident-resolution.mdx",
+    "src/content/docs/factories/warp-hosting.mdx",
+    "src/content/docs/factories/webhooks.mdx",
+    "src/content/docs/factories/webhooks/vercel.mdx",
+    "src/content/docs/factories/zero-data-retention.mdx",
     "src/content/docs/guides/external-tools/how-to-set-up-opencode.mdx",
     "src/content/docs/guides/external-tools/linear-mcp-retrieve-issue-data.mdx",
     "src/content/docs/guides/external-tools/linear-mcp-updating-tickets-with-a-lean-build-approach.mdx",
@@ -164,7 +196,7 @@
   "extractor_version": "1.0.0",
   "last_completed_run": null,
   "model_contract_version": "1.0.0",
-  "model_identifier": "gpt-6.2-sol",
+  "model_identifier": "gpt-6.2-sol (medium)",
   "page_shards": {
     "src/content/docs/agents/agent-memory/index.mdx": "claims/890e532fcdfb3d00c52652e89196b2aa0118d75e0ac46eb81e62382a11801ea3.json",
     "src/content/docs/agents/capabilities/agent-notifications.mdx": "claims/ea798ce15afa4696283d45dbfc4b22973ddae662e4c5bcb7393a171180583d50.json",
@@ -4410,7 +4442,7 @@
         }
       ],
       "character_count": 5746,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -18083,7 +18115,7 @@
         }
       ],
       "character_count": 12868,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -18324,14 +18356,14 @@
         },
         {
           "anchor": "related-pages",
-          "character_count": 707,
+          "character_count": 879,
           "heading": "Related pages",
-          "line_end": 83,
+          "line_end": 84,
           "line_start": 77
         }
       ],
-      "character_count": 7380,
-      "extraction_status": "unchanged",
+      "character_count": 7552,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -18377,7 +18409,7 @@
       "path": "src/content/docs/factories/blueprints.mdx",
       "role": "docs-prose",
       "route": "/factories/blueprints/",
-      "source_sha256": "f9e3668c678db9e7046d4b6d0f064d7dc5dfa6b32a1974ca52bbee38236e5f61",
+      "source_sha256": "c23af6491c8b4dbb1dfbe2a28eadd2a4aa66b58621e27ef529a696695d88f84b",
       "title": "Factory Blueprints"
     },
     "src/content/docs/factories/blueprints/gates.mdx": {
@@ -18828,7 +18860,7 @@
         }
       ],
       "character_count": 11139,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -18994,7 +19026,7 @@
         }
       ],
       "character_count": 5046,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -20052,7 +20084,7 @@
         },
         {
           "anchor": "where-the-definition-lives",
-          "character_count": 1447,
+          "character_count": 1441,
           "heading": "Where the definition lives",
           "line_end": 29,
           "line_start": 17
@@ -20087,7 +20119,7 @@
         },
         {
           "anchor": "validate-locally-or-in-ci",
-          "character_count": 1651,
+          "character_count": 1703,
           "heading": "Validate locally or in CI",
           "line_end": 125,
           "line_start": 110
@@ -20101,532 +20133,539 @@
         },
         {
           "anchor": "json-schema",
-          "character_count": 1716,
+          "character_count": 1789,
           "heading": "JSON Schema",
           "line_end": 160,
           "line_start": 132
         },
         {
           "anchor": "yaml-language-server-schemahttpsappwarpdevapiv1factory-filesschemasv1alpha1factoryschemajson",
-          "character_count": 463,
+          "character_count": 510,
           "heading": "yaml-language-server: $schema=https://app.warp.dev/api/v1/factory-files/schemas/v1alpha1/factory.schema.json",
-          "line_end": 169,
+          "line_end": 172,
           "line_start": 161
         },
         {
           "anchor": "factoryyaml",
           "character_count": 1177,
           "heading": "`factory.yaml`",
-          "line_end": 191,
-          "line_start": 170
+          "line_end": 194,
+          "line_start": 173
         },
         {
           "anchor": "blueprint",
           "character_count": 788,
           "heading": "`blueprint`",
-          "line_end": 199,
-          "line_start": 192
+          "line_end": 202,
+          "line_start": 195
         },
         {
           "anchor": "extending-a-shared-blueprint",
           "character_count": 3182,
           "heading": "Extending a shared blueprint",
-          "line_end": 231,
-          "line_start": 200
+          "line_end": 234,
+          "line_start": 203
         },
         {
           "anchor": "defining-an-inline-blueprint",
           "character_count": 3496,
           "heading": "Defining an inline blueprint",
-          "line_end": 284,
-          "line_start": 232
+          "line_end": 287,
+          "line_start": 235
         },
         {
           "anchor": "alias",
           "character_count": 926,
           "heading": "`alias`",
-          "line_end": 304,
-          "line_start": 285
+          "line_end": 307,
+          "line_start": 288
         },
         {
           "anchor": "credentialstrategy",
           "character_count": 313,
           "heading": "`credentialStrategy`",
-          "line_end": 309,
-          "line_start": 305
+          "line_end": 312,
+          "line_start": 308
         },
         {
           "anchor": "github",
           "character_count": 739,
           "heading": "`github`",
-          "line_end": 352,
-          "line_start": 341
+          "line_end": 355,
+          "line_start": 344
         },
         {
           "anchor": "githubmcpenabled",
           "character_count": 481,
           "heading": "`github.mcpEnabled`",
-          "line_end": 364,
-          "line_start": 353
+          "line_end": 367,
+          "line_start": 356
+        },
+        {
+          "anchor": "githubverifiedcommits",
+          "character_count": 452,
+          "heading": "`github.verifiedCommits`",
+          "line_end": 380,
+          "line_start": 368
         },
         {
           "anchor": "codeforges",
           "character_count": 271,
           "heading": "`codeForges`",
-          "line_end": 369,
-          "line_start": 365
+          "line_end": 385,
+          "line_start": 381
         },
         {
           "anchor": "repositories",
           "character_count": 1369,
           "heading": "`repositories`",
-          "line_end": 392,
-          "line_start": 370
+          "line_end": 408,
+          "line_start": 386
         },
         {
           "anchor": "benchmarkreposubstitutions",
           "character_count": 305,
           "heading": "`benchmarkRepoSubstitutions`",
-          "line_end": 397,
-          "line_start": 393
+          "line_end": 413,
+          "line_start": 409
         },
         {
           "anchor": "secrets",
           "character_count": 146,
           "heading": "`secrets`",
-          "line_end": 402,
-          "line_start": 398
+          "line_end": 418,
+          "line_start": 414
         },
         {
           "anchor": "networkpolicy",
           "character_count": 1611,
           "heading": "`networkPolicy`",
-          "line_end": 439,
-          "line_start": 403
+          "line_end": 455,
+          "line_start": 419
         },
         {
           "anchor": "factory-and-worker-scope",
           "character_count": 582,
           "heading": "Factory and worker scope",
-          "line_end": 457,
-          "line_start": 440
+          "line_end": 473,
+          "line_start": 456
         },
         {
           "anchor": "always-allowed-platform-services",
           "character_count": 1773,
           "heading": "Always-allowed platform services",
-          "line_end": 474,
-          "line_start": 458
+          "line_end": 490,
+          "line_start": 474
         },
         {
           "anchor": "built-in-policies-and-versions",
           "character_count": 1229,
           "heading": "Built-in policies and versions",
-          "line_end": 513,
-          "line_start": 485
+          "line_end": 529,
+          "line_start": 501
         },
         {
           "anchor": "kubernetes-support",
           "character_count": 158,
           "heading": "Kubernetes support",
-          "line_end": 517,
-          "line_start": 514
+          "line_end": 533,
+          "line_start": 530
         },
         {
           "anchor": "mcpservers",
           "character_count": 698,
           "heading": "`mcpServers`",
-          "line_end": 534,
-          "line_start": 518
+          "line_end": 550,
+          "line_start": 534
         },
         {
           "anchor": "hooks",
           "character_count": 1941,
           "heading": "`hooks`",
-          "line_end": 557,
-          "line_start": 535
+          "line_end": 573,
+          "line_start": 551
         },
         {
           "anchor": "cloudproviders",
           "character_count": 687,
           "heading": "`cloudProviders`",
-          "line_end": 576,
-          "line_start": 558
+          "line_end": 592,
+          "line_start": 574
         },
         {
           "anchor": "integrations",
-          "character_count": 2024,
+          "character_count": 2725,
           "heading": "`integrations`",
-          "line_end": 616,
-          "line_start": 577
+          "line_end": 649,
+          "line_start": 593
         },
         {
           "anchor": "compatibility-fields",
           "character_count": 444,
           "heading": "Compatibility fields",
-          "line_end": 623,
-          "line_start": 617
+          "line_end": 656,
+          "line_start": 650
         },
         {
           "anchor": "scorerdefaults",
           "character_count": 1342,
           "heading": "`scorerDefaults`",
-          "line_end": 646,
-          "line_start": 624
+          "line_end": 679,
+          "line_start": 657
         },
         {
           "anchor": "selfimprovement",
           "character_count": 801,
           "heading": "`selfImprovement`",
-          "line_end": 659,
-          "line_start": 647
+          "line_end": 692,
+          "line_start": 680
         },
         {
           "anchor": "workerdefaults",
           "character_count": 1723,
           "heading": "`workerDefaults`",
-          "line_end": 681,
-          "line_start": 660
+          "line_end": 714,
+          "line_start": 693
         },
         {
           "anchor": "workerdefaultsassignmentcommands",
           "character_count": 733,
           "heading": "`workerDefaults.assignmentCommands`",
-          "line_end": 700,
-          "line_start": 682
+          "line_end": 733,
+          "line_start": 715
         },
         {
           "anchor": "workerdefaultsmodel",
           "character_count": 402,
           "heading": "`workerDefaults.model`",
-          "line_end": 719,
-          "line_start": 701
+          "line_end": 752,
+          "line_start": 734
         },
         {
           "anchor": "custom-inference-endpoints-and-byok",
-          "character_count": 3205,
+          "character_count": 3224,
           "heading": "Custom inference endpoints and BYOK",
-          "line_end": 761,
-          "line_start": 720
+          "line_end": 794,
+          "line_start": 753
         },
         {
           "anchor": "workerdefaultsharness",
           "character_count": 1928,
           "heading": "`workerDefaults.harness`",
-          "line_end": 791,
-          "line_start": 762
+          "line_end": 824,
+          "line_start": 795
         },
         {
           "anchor": "workerdefaultsworkerhost",
           "character_count": 587,
           "heading": "`workerDefaults.workerHost`",
-          "line_end": 798,
-          "line_start": 792
+          "line_end": 831,
+          "line_start": 825
         },
         {
           "anchor": "workerdefaultscomputerusemodel",
           "character_count": 3069,
           "heading": "`workerDefaults.computerUseModel`",
-          "line_end": 835,
-          "line_start": 799
+          "line_end": 868,
+          "line_start": 832
         },
         {
           "anchor": "workersnameworkermd",
           "character_count": 4216,
           "heading": "`workers/<name>/worker.md`",
-          "line_end": 878,
-          "line_start": 836
+          "line_end": 911,
+          "line_start": 869
         },
         {
           "anchor": "workerrole",
           "character_count": 346,
           "heading": "`workerRole`",
-          "line_end": 883,
-          "line_start": 879
+          "line_end": 916,
+          "line_start": 912
         },
         {
           "anchor": "spawnableby",
           "character_count": 1679,
           "heading": "`spawnableBy`",
-          "line_end": 907,
-          "line_start": 884
+          "line_end": 940,
+          "line_start": 917
         },
         {
           "anchor": "agentsnameagentmd",
           "character_count": 435,
           "heading": "`agents/<name>/agent.md`",
-          "line_end": 911,
-          "line_start": 908
+          "line_end": 944,
+          "line_start": 941
         },
         {
           "anchor": "automationsnameautomationmd",
           "character_count": 1601,
           "heading": "`automations/<name>/automation.md`",
-          "line_end": 940,
-          "line_start": 912
+          "line_end": 973,
+          "line_start": 945
         },
         {
           "anchor": "triggers",
           "character_count": 931,
           "heading": "`triggers`",
-          "line_end": 948,
-          "line_start": 941
+          "line_end": 981,
+          "line_start": 974
         },
         {
           "anchor": "triggersfilter",
           "character_count": 1378,
           "heading": "`triggers[].filter`",
-          "line_end": 967,
-          "line_start": 949
+          "line_end": 1000,
+          "line_start": 982
         },
         {
           "anchor": "triggersschedule",
           "character_count": 805,
           "heading": "`triggers[].schedule`",
-          "line_end": 983,
-          "line_start": 968
+          "line_end": 1016,
+          "line_start": 1001
         },
         {
           "anchor": "execution-overrides",
           "character_count": 928,
           "heading": "Execution overrides",
-          "line_end": 990,
-          "line_start": 984
+          "line_end": 1023,
+          "line_start": 1017
         },
         {
           "anchor": "runnersnameyaml",
           "character_count": 2006,
           "heading": "`runners/<name>.yaml`",
-          "line_end": 1019,
-          "line_start": 991
+          "line_end": 1052,
+          "line_start": 1024
         },
         {
           "anchor": "capabilities",
           "character_count": 994,
           "heading": "`capabilities`",
-          "line_end": 1046,
-          "line_start": 1020
+          "line_end": 1079,
+          "line_start": 1053
         },
         {
           "anchor": "instanceshape",
           "character_count": 373,
           "heading": "`instanceShape`",
-          "line_end": 1056,
-          "line_start": 1047
+          "line_end": 1089,
+          "line_start": 1080
         },
         {
           "anchor": "platform",
-          "character_count": 1037,
+          "character_count": 1188,
           "heading": "`platform`",
-          "line_end": 1071,
-          "line_start": 1057
+          "line_end": 1103,
+          "line_start": 1090
         },
         {
           "anchor": "routersnameyaml",
-          "character_count": 1731,
+          "character_count": 1816,
           "heading": "`routers/<name>.yaml`",
-          "line_end": 1106,
-          "line_start": 1072
+          "line_end": 1138,
+          "line_start": 1104
         },
         {
           "anchor": "benchmarkssuite-slugsuiteyaml",
           "character_count": 1821,
           "heading": "`benchmarks/<suite-slug>/suite.yaml`",
-          "line_end": 1138,
-          "line_start": 1107
+          "line_end": 1170,
+          "line_start": 1139
         },
         {
           "anchor": "correctnessscorer",
           "character_count": 372,
           "heading": "`correctnessScorer`",
-          "line_end": 1148,
-          "line_start": 1139
+          "line_end": 1180,
+          "line_start": 1171
         },
         {
           "anchor": "configurations",
           "character_count": 1071,
           "heading": "`configurations`",
-          "line_end": 1164,
-          "line_start": 1149
+          "line_end": 1196,
+          "line_start": 1181
         },
         {
           "anchor": "deprecated-metadata",
           "character_count": 142,
           "heading": "Deprecated metadata",
-          "line_end": 1168,
-          "line_start": 1165
+          "line_end": 1200,
+          "line_start": 1197
         },
         {
           "anchor": "tasks",
           "character_count": 214,
           "heading": "`tasks`",
-          "line_end": 1173,
-          "line_start": 1169
+          "line_end": 1205,
+          "line_start": 1201
         },
         {
           "anchor": "benchmarkssuite-slugtaskstask-slugyaml",
           "character_count": 1153,
           "heading": "`benchmarks/<suite-slug>/tasks/<task-slug>.yaml`",
-          "line_end": 1194,
-          "line_start": 1174
+          "line_end": 1226,
+          "line_start": 1206
         },
         {
           "anchor": "startingreporefs",
           "character_count": 464,
           "heading": "`startingRepoRefs`",
-          "line_end": 1199,
-          "line_start": 1195
+          "line_end": 1231,
+          "line_start": 1227
         },
         {
           "anchor": "scorersnamescorermd",
           "character_count": 2673,
           "heading": "`scorers/<name>/scorer.md`",
-          "line_end": 1241,
-          "line_start": 1200
+          "line_end": 1273,
+          "line_start": 1232
         },
         {
           "anchor": "workers",
           "character_count": 539,
           "heading": "`workers`",
-          "line_end": 1253,
-          "line_start": 1242
+          "line_end": 1285,
+          "line_start": 1274
         },
         {
           "anchor": "labels",
           "character_count": 233,
           "heading": "`labels`",
-          "line_end": 1265,
-          "line_start": 1261
+          "line_end": 1297,
+          "line_start": 1293
         },
         {
           "anchor": "self-improvementagentmd",
           "character_count": 1919,
           "heading": "`self-improvement/agent.md`",
-          "line_end": 1292,
-          "line_start": 1266
+          "line_end": 1324,
+          "line_start": 1298
         },
         {
           "anchor": "self-improvement-skills",
           "character_count": 374,
           "heading": "Self-improvement skills",
-          "line_end": 1296,
-          "line_start": 1293
+          "line_end": 1328,
+          "line_start": 1325
         },
         {
           "anchor": "webhooksnameyaml",
           "character_count": 1111,
           "heading": "`webhooks/<name>.yaml`",
-          "line_end": 1314,
-          "line_start": 1297
+          "line_end": 1346,
+          "line_start": 1329
         },
         {
           "anchor": "authmode",
           "character_count": 286,
           "heading": "`authMode`",
-          "line_end": 1319,
-          "line_start": 1315
+          "line_end": 1351,
+          "line_start": 1347
         },
         {
           "anchor": "signaturescheme",
           "character_count": 220,
           "heading": "`signatureScheme`",
-          "line_end": 1324,
-          "line_start": 1320
+          "line_end": 1356,
+          "line_start": 1352
         },
         {
           "anchor": "secretname",
           "character_count": 230,
           "heading": "`secretName`",
-          "line_end": 1329,
-          "line_start": 1325
+          "line_end": 1361,
+          "line_start": 1357
         },
         {
           "anchor": "deliveryidheader",
           "character_count": 440,
           "heading": "`deliveryIdHeader`",
-          "line_end": 1336,
-          "line_start": 1330
+          "line_end": 1368,
+          "line_start": 1362
         },
         {
           "anchor": "skills",
           "character_count": 678,
           "heading": "Skills",
-          "line_end": 1341,
-          "line_start": 1337
+          "line_end": 1373,
+          "line_start": 1369
         },
         {
           "anchor": "skill-reference-files",
           "character_count": 1025,
           "heading": "Skill reference files",
-          "line_end": 1353,
-          "line_start": 1342
+          "line_end": 1385,
+          "line_start": 1374
         },
         {
           "anchor": "shared-skills-in-the-same-repository",
           "character_count": 577,
           "heading": "Shared skills in the same repository",
-          "line_end": 1365,
-          "line_start": 1354
+          "line_end": 1397,
+          "line_start": 1386
         },
         {
           "anchor": "skills-in-an-external-repository",
           "character_count": 1034,
           "heading": "Skills in an external repository",
-          "line_end": 1383,
-          "line_start": 1366
+          "line_end": 1415,
+          "line_start": 1398
         },
         {
           "anchor": "pin-skills-to-a-commit",
           "character_count": 1023,
           "heading": "Pin skills to a commit",
-          "line_end": 1409,
-          "line_start": 1384
+          "line_end": 1441,
+          "line_start": 1416
         },
         {
           "anchor": "importsaliasyaml",
-          "character_count": 2508,
+          "character_count": 2568,
           "heading": "`imports/<alias>.yaml`",
-          "line_end": 1437,
-          "line_start": 1410
+          "line_end": 1469,
+          "line_start": 1442
         },
         {
           "anchor": "cross-source-references",
           "character_count": 475,
           "heading": "Cross-source references",
-          "line_end": 1450,
-          "line_start": 1438
+          "line_end": 1482,
+          "line_start": 1470
         },
         {
           "anchor": "structured-prompt-parameters",
           "character_count": 1050,
           "heading": "Structured prompt parameters",
-          "line_end": 1475,
-          "line_start": 1451
+          "line_end": 1507,
+          "line_start": 1483
         },
         {
           "anchor": "example-factory-definition",
           "character_count": 2152,
           "heading": "Example factory definition",
-          "line_end": 1552,
-          "line_start": 1476
+          "line_end": 1584,
+          "line_start": 1508
         },
         {
           "anchor": "routing-to-a-self-hosted-worker",
           "character_count": 559,
           "heading": "Routing to a self-hosted worker",
-          "line_end": 1565,
-          "line_start": 1553
+          "line_end": 1597,
+          "line_start": 1585
         },
         {
           "anchor": "related-pages",
           "character_count": 722,
           "heading": "Related pages",
-          "line_end": 1572,
-          "line_start": 1566
+          "line_end": 1604,
+          "line_start": 1598
         }
       ],
-      "character_count": 95178,
-      "extraction_status": "unchanged",
+      "character_count": 96813,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -20680,399 +20719,404 @@
         },
         {
           "anchor": "factoryyaml",
-          "line_start": 170,
+          "line_start": 173,
           "text": "`factory.yaml`"
         },
         {
           "anchor": "blueprint",
-          "line_start": 192,
+          "line_start": 195,
           "text": "`blueprint`"
         },
         {
           "anchor": "extending-a-shared-blueprint",
-          "line_start": 200,
+          "line_start": 203,
           "text": "Extending a shared blueprint"
         },
         {
           "anchor": "defining-an-inline-blueprint",
-          "line_start": 232,
+          "line_start": 235,
           "text": "Defining an inline blueprint"
         },
         {
           "anchor": "alias",
-          "line_start": 285,
+          "line_start": 288,
           "text": "`alias`"
         },
         {
           "anchor": "credentialstrategy",
-          "line_start": 305,
+          "line_start": 308,
           "text": "`credentialStrategy`"
         },
         {
           "anchor": "restrictfollowupstostarter",
-          "line_start": 310,
+          "line_start": 313,
           "text": "`restrictFollowupsToStarter`"
         },
         {
           "anchor": "allowserviceaccountfollowups",
-          "line_start": 326,
+          "line_start": 329,
           "text": "`allowServiceAccountFollowups`"
         },
         {
           "anchor": "automations",
-          "line_start": 331,
+          "line_start": 334,
           "text": "`automations`"
         },
         {
           "anchor": "github",
-          "line_start": 341,
+          "line_start": 344,
           "text": "`github`"
         },
         {
           "anchor": "githubmcpenabled",
-          "line_start": 353,
+          "line_start": 356,
           "text": "`github.mcpEnabled`"
         },
         {
+          "anchor": "githubverifiedcommits",
+          "line_start": 368,
+          "text": "`github.verifiedCommits`"
+        },
+        {
           "anchor": "codeforges",
-          "line_start": 365,
+          "line_start": 381,
           "text": "`codeForges`"
         },
         {
           "anchor": "repositories",
-          "line_start": 370,
+          "line_start": 386,
           "text": "`repositories`"
         },
         {
           "anchor": "benchmarkreposubstitutions",
-          "line_start": 393,
+          "line_start": 409,
           "text": "`benchmarkRepoSubstitutions`"
         },
         {
           "anchor": "secrets",
-          "line_start": 398,
+          "line_start": 414,
           "text": "`secrets`"
         },
         {
           "anchor": "networkpolicy",
-          "line_start": 403,
+          "line_start": 419,
           "text": "`networkPolicy`"
         },
         {
           "anchor": "factory-and-worker-scope",
-          "line_start": 440,
+          "line_start": 456,
           "text": "Factory and worker scope"
         },
         {
           "anchor": "always-allowed-platform-services",
-          "line_start": 458,
+          "line_start": 474,
           "text": "Always-allowed platform services"
         },
         {
           "anchor": "denying-all-outbound-access",
-          "line_start": 475,
+          "line_start": 491,
           "text": "Denying all outbound access"
         },
         {
           "anchor": "built-in-policies-and-versions",
-          "line_start": 485,
+          "line_start": 501,
           "text": "Built-in policies and versions"
         },
         {
           "anchor": "kubernetes-support",
-          "line_start": 514,
+          "line_start": 530,
           "text": "Kubernetes support"
         },
         {
           "anchor": "mcpservers",
-          "line_start": 518,
+          "line_start": 534,
           "text": "`mcpServers`"
         },
         {
           "anchor": "hooks",
-          "line_start": 535,
+          "line_start": 551,
           "text": "`hooks`"
         },
         {
           "anchor": "cloudproviders",
-          "line_start": 558,
+          "line_start": 574,
           "text": "`cloudProviders`"
         },
         {
           "anchor": "integrations",
-          "line_start": 577,
+          "line_start": 593,
           "text": "`integrations`"
         },
         {
           "anchor": "compatibility-fields",
-          "line_start": 617,
+          "line_start": 650,
           "text": "Compatibility fields"
         },
         {
           "anchor": "scorerdefaults",
-          "line_start": 624,
+          "line_start": 657,
           "text": "`scorerDefaults`"
         },
         {
           "anchor": "selfimprovement",
-          "line_start": 647,
+          "line_start": 680,
           "text": "`selfImprovement`"
         },
         {
           "anchor": "workerdefaults",
-          "line_start": 660,
+          "line_start": 693,
           "text": "`workerDefaults`"
         },
         {
           "anchor": "workerdefaultsassignmentcommands",
-          "line_start": 682,
+          "line_start": 715,
           "text": "`workerDefaults.assignmentCommands`"
         },
         {
           "anchor": "workerdefaultsmodel",
-          "line_start": 701,
+          "line_start": 734,
           "text": "`workerDefaults.model`"
         },
         {
           "anchor": "custom-inference-endpoints-and-byok",
-          "line_start": 720,
+          "line_start": 753,
           "text": "Custom inference endpoints and BYOK"
         },
         {
           "anchor": "workerdefaultsharness",
-          "line_start": 762,
+          "line_start": 795,
           "text": "`workerDefaults.harness`"
         },
         {
           "anchor": "workerdefaultsworkerhost",
-          "line_start": 792,
+          "line_start": 825,
           "text": "`workerDefaults.workerHost`"
         },
         {
           "anchor": "workerdefaultscomputerusemodel",
-          "line_start": 799,
+          "line_start": 832,
           "text": "`workerDefaults.computerUseModel`"
         },
         {
           "anchor": "workersnameworkermd",
-          "line_start": 836,
+          "line_start": 869,
           "text": "`workers/<name>/worker.md`"
         },
         {
           "anchor": "workerrole",
-          "line_start": 879,
+          "line_start": 912,
           "text": "`workerRole`"
         },
         {
           "anchor": "spawnableby",
-          "line_start": 884,
+          "line_start": 917,
           "text": "`spawnableBy`"
         },
         {
           "anchor": "agentsnameagentmd",
-          "line_start": 908,
+          "line_start": 941,
           "text": "`agents/<name>/agent.md`"
         },
         {
           "anchor": "automationsnameautomationmd",
-          "line_start": 912,
+          "line_start": 945,
           "text": "`automations/<name>/automation.md`"
         },
         {
           "anchor": "triggers",
-          "line_start": 941,
+          "line_start": 974,
           "text": "`triggers`"
         },
         {
           "anchor": "triggersfilter",
-          "line_start": 949,
+          "line_start": 982,
           "text": "`triggers[].filter`"
         },
         {
           "anchor": "triggersschedule",
-          "line_start": 968,
+          "line_start": 1001,
           "text": "`triggers[].schedule`"
         },
         {
           "anchor": "execution-overrides",
-          "line_start": 984,
+          "line_start": 1017,
           "text": "Execution overrides"
         },
         {
           "anchor": "runnersnameyaml",
-          "line_start": 991,
+          "line_start": 1024,
           "text": "`runners/<name>.yaml`"
         },
         {
           "anchor": "capabilities",
-          "line_start": 1020,
+          "line_start": 1053,
           "text": "`capabilities`"
         },
         {
           "anchor": "instanceshape",
-          "line_start": 1047,
+          "line_start": 1080,
           "text": "`instanceShape`"
         },
         {
           "anchor": "platform",
-          "line_start": 1057,
+          "line_start": 1090,
           "text": "`platform`"
         },
         {
           "anchor": "routersnameyaml",
-          "line_start": 1072,
+          "line_start": 1104,
           "text": "`routers/<name>.yaml`"
         },
         {
           "anchor": "benchmarkssuite-slugsuiteyaml",
-          "line_start": 1107,
+          "line_start": 1139,
           "text": "`benchmarks/<suite-slug>/suite.yaml`"
         },
         {
           "anchor": "correctnessscorer",
-          "line_start": 1139,
+          "line_start": 1171,
           "text": "`correctnessScorer`"
         },
         {
           "anchor": "configurations",
-          "line_start": 1149,
+          "line_start": 1181,
           "text": "`configurations`"
         },
         {
           "anchor": "deprecated-metadata",
-          "line_start": 1165,
+          "line_start": 1197,
           "text": "Deprecated metadata"
         },
         {
           "anchor": "tasks",
-          "line_start": 1169,
+          "line_start": 1201,
           "text": "`tasks`"
         },
         {
           "anchor": "benchmarkssuite-slugtaskstask-slugyaml",
-          "line_start": 1174,
+          "line_start": 1206,
           "text": "`benchmarks/<suite-slug>/tasks/<task-slug>.yaml`"
         },
         {
           "anchor": "startingreporefs",
-          "line_start": 1195,
+          "line_start": 1227,
           "text": "`startingRepoRefs`"
         },
         {
           "anchor": "scorersnamescorermd",
-          "line_start": 1200,
+          "line_start": 1232,
           "text": "`scorers/<name>/scorer.md`"
         },
         {
           "anchor": "workers",
-          "line_start": 1242,
+          "line_start": 1274,
           "text": "`workers`"
         },
         {
           "anchor": "scorer-execution-settings",
-          "line_start": 1254,
+          "line_start": 1286,
           "text": "Scorer execution settings"
         },
         {
           "anchor": "labels",
-          "line_start": 1261,
+          "line_start": 1293,
           "text": "`labels`"
         },
         {
           "anchor": "self-improvementagentmd",
-          "line_start": 1266,
+          "line_start": 1298,
           "text": "`self-improvement/agent.md`"
         },
         {
           "anchor": "self-improvement-skills",
-          "line_start": 1293,
+          "line_start": 1325,
           "text": "Self-improvement skills"
         },
         {
           "anchor": "webhooksnameyaml",
-          "line_start": 1297,
+          "line_start": 1329,
           "text": "`webhooks/<name>.yaml`"
         },
         {
           "anchor": "authmode",
-          "line_start": 1315,
+          "line_start": 1347,
           "text": "`authMode`"
         },
         {
           "anchor": "signaturescheme",
-          "line_start": 1320,
+          "line_start": 1352,
           "text": "`signatureScheme`"
         },
         {
           "anchor": "secretname",
-          "line_start": 1325,
+          "line_start": 1357,
           "text": "`secretName`"
         },
         {
           "anchor": "deliveryidheader",
-          "line_start": 1330,
+          "line_start": 1362,
           "text": "`deliveryIdHeader`"
         },
         {
           "anchor": "skills",
-          "line_start": 1337,
+          "line_start": 1369,
           "text": "Skills"
         },
         {
           "anchor": "skill-reference-files",
-          "line_start": 1342,
+          "line_start": 1374,
           "text": "Skill reference files"
         },
         {
           "anchor": "shared-skills-in-the-same-repository",
-          "line_start": 1354,
+          "line_start": 1386,
           "text": "Shared skills in the same repository"
         },
         {
           "anchor": "skills-in-an-external-repository",
-          "line_start": 1366,
+          "line_start": 1398,
           "text": "Skills in an external repository"
         },
         {
           "anchor": "pin-skills-to-a-commit",
-          "line_start": 1384,
+          "line_start": 1416,
           "text": "Pin skills to a commit"
         },
         {
           "anchor": "importsaliasyaml",
-          "line_start": 1410,
+          "line_start": 1442,
           "text": "`imports/<alias>.yaml`"
         },
         {
           "anchor": "cross-source-references",
-          "line_start": 1438,
+          "line_start": 1470,
           "text": "Cross-source references"
         },
         {
           "anchor": "structured-prompt-parameters",
-          "line_start": 1451,
+          "line_start": 1483,
           "text": "Structured prompt parameters"
         },
         {
           "anchor": "example-factory-definition",
-          "line_start": 1476,
+          "line_start": 1508,
           "text": "Example factory definition"
         },
         {
           "anchor": "routing-to-a-self-hosted-worker",
-          "line_start": 1553,
+          "line_start": 1585,
           "text": "Routing to a self-hosted worker"
         },
         {
           "anchor": "related-pages",
-          "line_start": 1566,
+          "line_start": 1598,
           "text": "Related pages"
         }
       ],
       "path": "src/content/docs/factories/factory-as-code.mdx",
       "role": "docs-prose",
       "route": "/factories/factory-as-code/",
-      "source_sha256": "5ba92a6034bc0cf9fd50fb2fafb6559e1e1645a122ed68f28e83b992625128ea",
+      "source_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
       "title": "Factory definition as code"
     },
     "src/content/docs/factories/factory-dashboard.mdx": {
@@ -21827,7 +21871,7 @@
         }
       ],
       "character_count": 3758,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -22763,7 +22807,7 @@
         }
       ],
       "character_count": 9000,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -23441,7 +23485,7 @@
         }
       ],
       "character_count": 6344,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -23531,7 +23575,7 @@
         }
       ],
       "character_count": 5444,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -24445,99 +24489,106 @@
           "line_start": 40
         },
         {
+          "anchor": "signed-commits",
+          "character_count": 704,
+          "heading": "Signed commits",
+          "line_end": 69,
+          "line_start": 56
+        },
+        {
           "anchor": "add-a-custom-automation",
           "character_count": 1046,
           "heading": "Add a custom automation",
-          "line_end": 80,
-          "line_start": 56
+          "line_end": 94,
+          "line_start": 70
         },
         {
           "anchor": "supported-triggers",
           "character_count": 781,
           "heading": "Supported triggers",
-          "line_end": 101,
-          "line_start": 81
+          "line_end": 115,
+          "line_start": 95
         },
         {
           "anchor": "automation-filters",
           "character_count": 2097,
           "heading": "Automation filters",
-          "line_end": 126,
-          "line_start": 102
+          "line_end": 140,
+          "line_start": 116
         },
         {
           "anchor": "mention-the-factory",
           "character_count": 1146,
           "heading": "Mention the factory",
-          "line_end": 142,
-          "line_start": 127
+          "line_end": 156,
+          "line_start": 141
         },
         {
           "anchor": "how-the-factory-responds-on-github",
-          "character_count": 822,
+          "character_count": 996,
           "heading": "How the factory responds on GitHub",
-          "line_end": 156,
-          "line_start": 143
+          "line_end": 170,
+          "line_start": 157
         },
         {
           "anchor": "permissions",
           "character_count": 3340,
           "heading": "Permissions",
-          "line_end": 191,
-          "line_start": 157
+          "line_end": 205,
+          "line_start": 171
         },
         {
           "anchor": "factory-definition-pull-request-checks",
           "character_count": 1537,
           "heading": "Factory-definition pull request checks",
-          "line_end": 199,
-          "line_start": 192
+          "line_end": 213,
+          "line_start": 206
         },
         {
           "anchor": "a-mention-doesnt-start-work",
           "character_count": 624,
           "heading": "A mention doesn't start work",
-          "line_end": 211,
-          "line_start": 202
+          "line_end": 225,
+          "line_start": 216
         },
         {
           "anchor": "events-from-bots-dont-start-work",
           "character_count": 811,
           "heading": "Events from bots don't start work",
-          "line_end": 225,
-          "line_start": 216
+          "line_end": 239,
+          "line_start": 230
         },
         {
           "anchor": "filter-options-dont-load",
           "character_count": 217,
           "heading": "Filter options don't load",
-          "line_end": 229,
-          "line_start": 226
+          "line_end": 243,
+          "line_start": 240
         },
         {
           "anchor": "an-agent-cant-push-a-branch-or-open-a-pull-request",
           "character_count": 217,
           "heading": "An agent can't push a branch or open a pull request",
-          "line_end": 233,
-          "line_start": 230
+          "line_end": 247,
+          "line_start": 244
         },
         {
           "anchor": "a-factory-definition-check-doesnt-appear",
           "character_count": 364,
           "heading": "A factory-definition check doesn't appear",
-          "line_end": 237,
-          "line_start": 234
+          "line_end": 251,
+          "line_start": 248
         },
         {
           "anchor": "related-pages",
           "character_count": 340,
           "heading": "Related pages",
-          "line_end": 242,
-          "line_start": 238
+          "line_end": 256,
+          "line_start": 252
         }
       ],
-      "character_count": 17224,
-      "extraction_status": "unchanged",
+      "character_count": 18103,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -24565,85 +24616,90 @@
           "text": "Enable GitHub MCP for an existing factory"
         },
         {
-          "anchor": "add-a-custom-automation",
+          "anchor": "signed-commits",
           "line_start": 56,
+          "text": "Signed commits"
+        },
+        {
+          "anchor": "add-a-custom-automation",
+          "line_start": 70,
           "text": "Add a custom automation"
         },
         {
           "anchor": "supported-triggers",
-          "line_start": 81,
+          "line_start": 95,
           "text": "Supported triggers"
         },
         {
           "anchor": "automation-filters",
-          "line_start": 102,
+          "line_start": 116,
           "text": "Automation filters"
         },
         {
           "anchor": "mention-the-factory",
-          "line_start": 127,
+          "line_start": 141,
           "text": "Mention the factory"
         },
         {
           "anchor": "how-the-factory-responds-on-github",
-          "line_start": 143,
+          "line_start": 157,
           "text": "How the factory responds on GitHub"
         },
         {
           "anchor": "permissions",
-          "line_start": 157,
+          "line_start": 171,
           "text": "Permissions"
         },
         {
           "anchor": "factory-definition-pull-request-checks",
-          "line_start": 192,
+          "line_start": 206,
           "text": "Factory-definition pull request checks"
         },
         {
           "anchor": "troubleshooting",
-          "line_start": 200,
+          "line_start": 214,
           "text": "Troubleshooting"
         },
         {
           "anchor": "a-mention-doesnt-start-work",
-          "line_start": 202,
+          "line_start": 216,
           "text": "A mention doesn't start work"
         },
         {
           "anchor": "a-github-event-doesnt-start-work",
-          "line_start": 212,
+          "line_start": 226,
           "text": "A GitHub event doesn't start work"
         },
         {
           "anchor": "events-from-bots-dont-start-work",
-          "line_start": 216,
+          "line_start": 230,
           "text": "Events from bots don't start work"
         },
         {
           "anchor": "filter-options-dont-load",
-          "line_start": 226,
+          "line_start": 240,
           "text": "Filter options don't load"
         },
         {
           "anchor": "an-agent-cant-push-a-branch-or-open-a-pull-request",
-          "line_start": 230,
+          "line_start": 244,
           "text": "An agent can't push a branch or open a pull request"
         },
         {
           "anchor": "a-factory-definition-check-doesnt-appear",
-          "line_start": 234,
+          "line_start": 248,
           "text": "A factory-definition check doesn't appear"
         },
         {
           "anchor": "related-pages",
-          "line_start": 238,
+          "line_start": 252,
           "text": "Related pages"
         }
       ],
       "path": "src/content/docs/factories/integrations/github.mdx",
       "role": "docs-prose",
       "route": "/factories/integrations/github/",
-      "source_sha256": "7b750893586da3dab560dd23a610c30c419f981779e51ca97cf87bbb6c18ae1f",
+      "source_sha256": "b0c49a00736474f7d8e15fbab76fdec7ea413b7c259c2286b5c3cb93486fabef",
       "title": "Connect GitHub to your factory"
     },
     "src/content/docs/factories/integrations/gitlab.mdx": {
@@ -24692,7 +24748,7 @@
         },
         {
           "anchor": "how-the-factory-responds-on-gitlab",
-          "character_count": 1134,
+          "character_count": 1285,
           "heading": "How the factory responds on GitLab",
           "line_end": 93,
           "line_start": 83
@@ -24706,7 +24762,7 @@
         },
         {
           "anchor": "definitions-as-code",
-          "character_count": 902,
+          "character_count": 739,
           "heading": "Definitions as code",
           "line_end": 136,
           "line_start": 116
@@ -24726,8 +24782,8 @@
           "line_start": 159
         }
       ],
-      "character_count": 11192,
-      "extraction_status": "unchanged",
+      "character_count": 11180,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -24818,7 +24874,7 @@
       "path": "src/content/docs/factories/integrations/gitlab.mdx",
       "role": "docs-prose",
       "route": "/factories/integrations/gitlab/",
-      "source_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
+      "source_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
       "title": "Connect GitLab to your factory"
     },
     "src/content/docs/factories/integrations/jira.mdx": {
@@ -24923,7 +24979,7 @@
         }
       ],
       "character_count": 19673,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -25123,7 +25179,7 @@
         }
       ],
       "character_count": 20622,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -26362,7 +26418,7 @@
         }
       ],
       "character_count": 6429,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -27289,7 +27345,7 @@
         }
       ],
       "character_count": 12237,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -28985,7 +29041,7 @@
         }
       ],
       "character_count": 12589,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -29604,7 +29660,7 @@
         }
       ],
       "character_count": 10118,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -31950,7 +32006,7 @@
         }
       ],
       "character_count": 4881,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -32062,7 +32118,7 @@
         }
       ],
       "character_count": 5132,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -32184,7 +32240,7 @@
         }
       ],
       "character_count": 5250,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -32275,7 +32331,7 @@
         }
       ],
       "character_count": 4305,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -32374,7 +32430,7 @@
         }
       ],
       "character_count": 6586,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -32476,7 +32532,7 @@
         }
       ],
       "character_count": 10622,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -32655,7 +32711,7 @@
         }
       ],
       "character_count": 8096,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -32849,7 +32905,7 @@
         }
       ],
       "character_count": 7544,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -32963,7 +33019,7 @@
         }
       ],
       "character_count": 7254,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -33093,7 +33149,7 @@
         }
       ],
       "character_count": 6791,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -33265,7 +33321,7 @@
         }
       ],
       "character_count": 1811,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -33365,7 +33421,7 @@
         }
       ],
       "character_count": 7680,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -33541,7 +33597,7 @@
         }
       ],
       "character_count": 6446,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -33650,7 +33706,7 @@
         }
       ],
       "character_count": 4065,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -33790,7 +33846,7 @@
         }
       ],
       "character_count": 15027,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -33960,7 +34016,7 @@
         }
       ],
       "character_count": 9395,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -34096,7 +34152,7 @@
         }
       ],
       "character_count": 6889,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -34231,7 +34287,7 @@
         }
       ],
       "character_count": 13995,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -34369,7 +34425,7 @@
         }
       ],
       "character_count": 9283,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -34479,7 +34535,7 @@
         }
       ],
       "character_count": 2082,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -34585,7 +34641,7 @@
         }
       ],
       "character_count": 2620,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -34706,7 +34762,7 @@
         }
       ],
       "character_count": 9529,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -34841,7 +34897,7 @@
         }
       ],
       "character_count": 4725,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "unlisted-not-in-the-guides-sidebar-yet-pending-team-feedback-the-topic",
@@ -34966,7 +35022,7 @@
         }
       ],
       "character_count": 4588,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -35016,7 +35072,7 @@
         }
       ],
       "character_count": 5634,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -35060,7 +35116,7 @@
         }
       ],
       "character_count": 7670,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -35116,7 +35172,7 @@
         }
       ],
       "character_count": 1979,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -35189,7 +35245,7 @@
         }
       ],
       "character_count": 1771,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -35248,7 +35304,7 @@
         }
       ],
       "character_count": 7458,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -35430,7 +35486,7 @@
         }
       ],
       "character_count": 8484,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -35662,7 +35718,7 @@
         }
       ],
       "character_count": 1866,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -35692,7 +35748,7 @@
         }
       ],
       "character_count": 2098,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -35724,7 +35780,7 @@
         }
       ],
       "character_count": 1926,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -35879,7 +35935,7 @@
         }
       ],
       "character_count": 10193,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -36001,7 +36057,7 @@
         }
       ],
       "character_count": 2444,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -36109,7 +36165,7 @@
         }
       ],
       "character_count": 7404,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -36207,7 +36263,7 @@
         }
       ],
       "character_count": 1943,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -36252,7 +36308,7 @@
         }
       ],
       "character_count": 2105,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -36277,7 +36333,7 @@
         }
       ],
       "character_count": 3008,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -36302,7 +36358,7 @@
         }
       ],
       "character_count": 8264,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -36327,7 +36383,7 @@
         }
       ],
       "character_count": 4227,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -36352,7 +36408,7 @@
         }
       ],
       "character_count": 1835,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -36384,7 +36440,7 @@
         }
       ],
       "character_count": 4365,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -36426,7 +36482,7 @@
         }
       ],
       "character_count": 2866,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -36512,7 +36568,7 @@
         }
       ],
       "character_count": 9034,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -36584,7 +36640,7 @@
         }
       ],
       "character_count": 2298,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -36621,7 +36677,7 @@
         }
       ],
       "character_count": 4235,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -36693,7 +36749,7 @@
         }
       ],
       "character_count": 1878,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -36825,7 +36881,7 @@
         }
       ],
       "character_count": 6675,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -36978,7 +37034,7 @@
         }
       ],
       "character_count": 5968,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -37121,7 +37177,7 @@
         }
       ],
       "character_count": 6482,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -37269,7 +37325,7 @@
         }
       ],
       "character_count": 8374,
-      "extraction_status": "new",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -37348,6 +37404,6 @@
   },
   "schema_version": 1,
   "source_repositories": {
-    "docs": "860780269e04153baa3b6748e4ebf05deee5bceb"
+    "docs": "0e704130be13424fceb7aea047b705c126da2684"
   }
 }

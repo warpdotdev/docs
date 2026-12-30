@@ -1,12 +1,12 @@
 {
   "claims": [
     {
-      "claim_content_fingerprint": "sha256:ef8eaac14eb5460c5df13f8b49d8a052eb4c571d109db96ae6b9875c94a28404",
-      "claim_id": "sha256:0bbc773bc16ccc5dcc8be62f341920e4b52bc2d65e6727c61c8e778be326b998",
-      "entity": "gitlab-first-class-integration",
+      "claim_content_fingerprint": "sha256:8eb5135c9f155f74aef1a8fa2484310c09f145a9e2070f207c9f03b9f75efad3",
+      "claim_id": "sha256:b1db598cccad846ab5aaf9cafa940bc53c48e6e02c91d322109b8a3e11d12039",
+      "entity": "gitlab-integration",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "self-managed-supported",
+      "polarity": "positive",
+      "predicate": "hosting-scope",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -21,10 +21,10 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "* A GitLab.com account. Self-managed GitLab instances require [another code-forge setup](/factories/code-forges/other-code-forges/).",
+      "quote": "A GitLab.com account. Self-managed GitLab instances require [another code-forge setup](/factories/code-forges/other-code-forges/).",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
-        "content_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
         "heading": "Prerequisites",
         "heading_anchor": "prerequisites",
         "line_end": 15,
@@ -35,20 +35,20 @@
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "factory",
       "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
+        "normalized": "GitLab.com",
+        "raw": "GitLab.com",
+        "type": "free-text"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:e937b1f24116e31e192c9b10c5767bcdc1cea36c197f5e83fefb9c82f3925441",
-      "claim_id": "sha256:e55f7fdce41fd6e06bf21844ed38cb1b49a61e4055d4682d1cd5cf286f8aa459",
-      "entity": "gitlab-factory-run",
+      "claim_content_fingerprint": "sha256:9b60fef516f552caa18d9590c6df74e7022a28a0bc2125867d36bac1a6e3fa73",
+      "claim_id": "sha256:4aded89aa0557c6b4080d3a9e892532811c9ae1a05541ce74f08bb04286435bc",
+      "entity": "gitlab-integration",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "identity",
+      "polarity": "positive",
+      "predicate": "plan-requirements",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -63,38 +63,40 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "* **One manager account per workspace** - Created when you connect the group and granted the Owner role on it. Warp uses it to provision factory accounts, mint their run credentials, and maintain the group webhook.\n* **One bot account per factory** - Each factory gets its own service account, named from the factory's alias plus a `-warp-` suffix and a short unique ID (for example, `acme-support-warp-01k2x3y4z5`). The bot holds the Developer role on exactly the projects you select for the factory. It is the factory's identity on GitLab. Runs authenticate as the bot, and its username is the handle you mention.",
+      "quote": "A GitLab Premium or Ultimate plan with service accounts and group webhooks.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
-        "content_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
-        "heading": "Service accounts and access",
-        "heading_anchor": "service-accounts-and-access",
-        "line_end": 25,
-        "line_start": 24,
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 18,
+        "line_start": 18,
         "path": "src/content/docs/factories/integrations/gitlab.mdx",
         "repository": "warpdotdev/docs",
         "route": "/factories/integrations/gitlab/",
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "permissions",
+      "topic": "factory",
       "value": {
         "normalized": [
-          "factory-bot-service-account"
+          "Premium",
+          "Ultimate"
         ],
         "raw": [
-          "factory-bot-service-account"
+          "Premium",
+          "Ultimate"
         ],
         "type": "enum"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:275a6a1f7833eb2c0b2c7fa8f803b4e8840ec626e90607c0e6d7da6f0adebe1d",
-      "claim_id": "sha256:f2cd463046c4a53d3174e9164cc41fcdb1168741b0887c98ff83bb2f6b1c588c",
+      "claim_content_fingerprint": "sha256:0f7a066745d6bf6daf00af33b7a815e57c1464dc959eb2279b87f191c6813eb2",
+      "claim_id": "sha256:4ea5045a05d7062124f16a29074f7f8dcd716b666a14e7f220d42d3628f64198",
       "entity": "gitlab-factory-bot",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "project-role",
+      "polarity": "positive",
+      "predicate": "scope",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -109,10 +111,10 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "* **One bot account per factory** - Each factory gets its own service account, named from the factory's alias plus a `-warp-` suffix and a short unique ID (for example, `acme-support-warp-01k2x3y4z5`). The bot holds the Developer role on exactly the projects you select for the factory. It is the factory's identity on GitLab. Runs authenticate as the bot, and its username is the handle you mention.",
+      "quote": "The bot holds the Developer role on exactly the projects you select for the factory.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
-        "content_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
         "heading": "Service accounts and access",
         "heading_anchor": "service-accounts-and-access",
         "line_end": 25,
@@ -125,22 +127,18 @@
       "source_class": "docs-prose",
       "topic": "permissions",
       "value": {
-        "normalized": [
-          "developer"
-        ],
-        "raw": [
-          "developer"
-        ],
-        "type": "enum"
+        "normalized": "Developer on selected projects",
+        "raw": "Developer on selected projects",
+        "type": "free-text"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:9cfbe271ec16d6e79c2e3fdaee6ddb297bb2c4f97ee664aeee55a3378a1f8b1a",
-      "claim_id": "sha256:7c77e7a8680f4d9e472c498ec9f2380e652f4e77d67a314bfaab70fae0e0061c",
-      "entity": "gitlab-without-group-webhooks",
+      "claim_content_fingerprint": "sha256:c8b035871d0bb5c519a51e3111dd2949175978efac298a63b144c77eaa38a012",
+      "claim_id": "sha256:8e071e0d14cb6bb68fd4d6247c1ae189050f662a49e174f70d64d45aa8531501",
+      "entity": "gitlab-trigger",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "events-trigger-runs",
+      "polarity": "positive",
+      "predicate": "requires-group-webhook",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -155,10 +153,10 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "On a plan without group webhooks, factory credentials still work, but GitLab cannot trigger runs. For standalone cloud agents, see [GitLab access token setup](/platform/integrations/gitlab/).",
+      "quote": "On a plan without group webhooks, factory credentials still work, but GitLab cannot trigger runs.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
-        "content_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
         "heading": "Service accounts and access",
         "heading_anchor": "service-accounts-and-access",
         "line_end": 29,
@@ -169,20 +167,20 @@
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "factory",
       "value": {
-        "normalized": false,
-        "raw": false,
+        "normalized": true,
+        "raw": true,
         "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:7af227ed1848c7b8923aa7909bab9ad7228b4a11036c8b7e0f6b7e0dc38ad171",
-      "claim_id": "sha256:0dcf91f52700d7afe8aee19a8be581c50bf8a67082543ac150fb6bd720e853df",
-      "entity": "gitlab-connection",
+      "claim_content_fingerprint": "sha256:aa381bd5e04c0b30b3168ba041380103cdb56439172b503714f959099ffece62",
+      "claim_id": "sha256:db6674bfb52019bbed25ed1911f95da99941857f8c00520b66be25e00a5999ed",
+      "entity": "gitlab-workspace-connection",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "top-level-groups-per-workspace",
+      "polarity": "positive",
+      "predicate": "top-level-group-count",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -200,7 +198,7 @@
       "quote": "Connecting GitLab links one top-level group to your Warp workspace, one-to-one.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
-        "content_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
         "heading": "Connect GitLab to a factory",
         "heading_anchor": "connect-gitlab-to-a-factory",
         "line_end": 33,
@@ -211,7 +209,7 @@
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "factory",
       "value": {
         "normalized": 1,
         "raw": 1,
@@ -219,12 +217,12 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:c468f0c7e2fb536d81a24fe29b9ec1d74ba27ee6ce2f5f313adbfa74861a4f97",
-      "claim_id": "sha256:3ca081ae6e28eae22b758687f8b00bf47fc9087e0e5762cbd364ca8b9c83785a",
-      "entity": "gitlab-factory-mention",
+      "claim_content_fingerprint": "sha256:e72d4a7f42f8665e65a3ea4ea757582278304380c392f92b224fdd0fc2a802da",
+      "claim_id": "sha256:c5b7167859451e240656f04527a794320949271f6fa62e4e13c4450444db529b",
+      "entity": "gitlab-default-automation",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "routing-label-required",
+      "polarity": "positive",
+      "predicate": "trigger",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -239,34 +237,34 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Each GitLab factory has its own bot account, so the mention itself routes the request. There is no shared handle or routing label to apply. To mention the factory:",
+      "quote": "GitLab factories start with an editable default automation, **gitlab-bot-mentions**, that fires when the factory's bot is mentioned.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
-        "content_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
-        "heading": "Mention the factory",
-        "heading_anchor": "mention-the-factory",
-        "line_end": 72,
-        "line_start": 72,
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
+        "heading": "Connect GitLab to a factory",
+        "heading_anchor": "connect-gitlab-to-a-factory",
+        "line_end": 39,
+        "line_start": 39,
         "path": "src/content/docs/factories/integrations/gitlab.mdx",
         "repository": "warpdotdev/docs",
         "route": "/factories/integrations/gitlab/",
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "factory",
       "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
+        "normalized": "gitlab bot mention",
+        "raw": "gitlab bot mention",
+        "type": "free-text"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:c2459564f2ec223f6df843bf4a39a32b7ebebcf67a0cfcae9836af3714953a6d",
-      "claim_id": "sha256:d5b57b73c15f1e1bdc0027d21cb0d6c995aa9aefb2c9403374fa94c5e4ccf7bb",
-      "entity": "gitlab-mention",
+      "claim_content_fingerprint": "sha256:c2246035014a02e4597682f53c2440416f539b765ec01b6d2118420e44a80576",
+      "claim_id": "sha256:3dac60a6754c6178a38b8215f801c3cf557286cff78aa475dacbc5def4725ca1",
+      "entity": "gitlab-mention-trigger",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "edits-count-as-new-mention",
+      "polarity": "positive",
+      "predicate": "accepts-edited-comments",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -281,52 +279,10 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Mentions count only in new comments. Edits and activity from Warp's own service accounts never trigger work, so a factory can't re-trigger itself or a sibling factory.",
+      "quote": "Mentions count only in new comments.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
-        "content_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
-        "heading": "Mention the factory",
-        "heading_anchor": "mention-the-factory",
-        "line_end": 81,
-        "line_start": 81,
-        "path": "src/content/docs/factories/integrations/gitlab.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/integrations/gitlab/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:c2459564f2ec223f6df843bf4a39a32b7ebebcf67a0cfcae9836af3714953a6d",
-      "claim_id": "sha256:837d55ff96afefae1ac763eb0ee987d98c650762e015e7440e62be3a331c0158",
-      "entity": "gitlab-warp-service-account-activity",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "triggers-factory-work",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Mentions count only in new comments. Edits and activity from Warp's own service accounts never trigger work, so a factory can't re-trigger itself or a sibling factory.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
-        "content_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
         "heading": "Mention the factory",
         "heading_anchor": "mention-the-factory",
         "line_end": 81,
@@ -337,7 +293,7 @@
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "factory",
       "value": {
         "normalized": false,
         "raw": false,
@@ -345,12 +301,54 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:8e1eae6c3a3c2565a47015f0a596fa1b5966c5a93c9c466bd52edcf877f48eee",
-      "claim_id": "sha256:8b370e1de8cc6e78b2a7ef8f34788ab8a770169aa39bf429973e49bd4ff48a13",
+      "claim_content_fingerprint": "sha256:d4d7baed10fe0099ea69a6c5c96222a12ec62adda36c5dd7c5b360403042c5d3",
+      "claim_id": "sha256:b1d9ee124a53baf09feeb343b4b73de0b95cbc593333c8a4525efe2f34959688",
+      "entity": "gitlab-merge-request-thread",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "continues-work-item",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "New comments on the same merge request continue that work item instead of starting a new one.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
+        "heading": "How the factory responds on GitLab",
+        "heading_anchor": "how-the-factory-responds-on-gitlab",
+        "line_end": 87,
+        "line_start": 87,
+        "path": "src/content/docs/factories/integrations/gitlab.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/gitlab/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c16de66da466f54f647926c26d18fb8e4123d79a5cda089f1db45941545c835b",
+      "claim_id": "sha256:ac5b27bf7b6fd81633e37dcd4a29b71a704cb1d93b8d949a5400c30f29194a70",
       "entity": "gitlab-factory",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "merges-or-approves-merge-requests",
+      "polarity": "positive",
+      "predicate": "merges-or-approves-merge-request",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -365,10 +363,10 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "The factory never merges or approves a merge request; those decisions stay with your team. Branch protection and approval rules apply to everything the bot does.",
+      "quote": "The factory never merges or approves a merge request",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
-        "content_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
         "heading": "How the factory responds on GitLab",
         "heading_anchor": "how-the-factory-responds-on-gitlab",
         "line_end": 92,
@@ -387,12 +385,12 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:6fd71f442f3cc63ba0bfb77c1685aec7a5b7eb1ac2cd6bec86d5ab34ab73db0c",
-      "claim_id": "sha256:f61520f8c861edb42fd9b968b28f4569140c1d14c5ea9b709980ed769818f34e",
+      "claim_content_fingerprint": "sha256:29c56a708a2b10ee6c8b60731162836dc29ff7aa04ccdf11ec5223c5e4a2b594",
+      "claim_id": "sha256:cb8525b8cae5ed950ebb24b7e2063265e608ff6a414c585c5d7d4c04a419e6d8",
       "entity": "gitlab-factory-run",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "uses-connecting-user-oauth-token",
+      "polarity": "positive",
+      "predicate": "credential-source",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -407,10 +405,10 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "GitLab setup uses your OAuth authorization to provision service accounts. Factory runs then use the factory bot's credentials, not your OAuth token. Token scopes and GitLab membership roles are separate controls.",
+      "quote": "Factory runs then use the factory bot's credentials, not your OAuth token.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
-        "content_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
         "heading": "Permissions",
         "heading_anchor": "permissions",
         "line_end": 96,
@@ -423,24 +421,22 @@
       "source_class": "docs-prose",
       "topic": "permissions",
       "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
+        "normalized": "factory bot",
+        "raw": "factory bot",
+        "type": "free-text"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:c17ea1006313dddd52ef746c86e030469c50c20b28c3197472ad373a8f9f4412",
-      "claim_id": "sha256:986a1a992f6cad323fe943a044aea70cc724234efd1505f1e10456cfe5772b62",
+      "claim_content_fingerprint": "sha256:64cbd57c88658c2c922e590a254047dbb634a1c5553f3ff68c3b3b416d532d21",
+      "claim_id": "sha256:d1774abb1fd4196647a6cd8cb21339a80161b01b2c6460fad94b46fa9ec85577",
       "entity": "automation-filters",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
+      "polarity": "positive",
       "predicate": "limit-worker-resource-access",
       "qualifiers": {
         "actors": [],
         "architectures": [],
-        "environments": [
-          "gitlab"
-        ],
+        "environments": [],
         "exceptions": [],
         "install_methods": [],
         "legacy": false,
@@ -451,10 +447,10 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "* **The bot's project membership decides what runs can reach.** Change the factory's selected projects to change that membership. A trigger's project filter only changes when work starts; it doesn't narrow a run's credentials.",
+      "quote": "A trigger's project filter only changes when work starts; it doesn't narrow a run's credentials.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
-        "content_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
         "heading": "Permissions",
         "heading_anchor": "permissions",
         "line_end": 109,
@@ -473,12 +469,12 @@
       }
     },
     {
-      "claim_content_fingerprint": "sha256:817df414550c6af927511e6bc7c7459dc81d92d91eb99572cb9ac117265a49ff",
-      "claim_id": "sha256:a6d7da3e0f40d81d32cf292e21ea729fd7ad430c31303f6085a3861eb3b5acdf",
-      "entity": "factory-gitlab-requester",
+      "claim_content_fingerprint": "sha256:004867822fdc8ad435137a1919df09f1ac9d337997daf039bd75204daf5235bd",
+      "claim_id": "sha256:08cb43c95b8ba72290890d716cd5f78ea1db6fa5b10d659f79bb2b384742e674",
+      "entity": "gitlab-disconnect",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "team-membership-required",
+      "polarity": "positive",
+      "predicate": "retires-service-accounts",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -493,14 +489,14 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "* **Anyone who can create matching activity can start work.** The commenter doesn't need to be a Warp team member. Use project, action, and base-branch filters to control what starts runs.",
+      "quote": "Disconnecting GitLab from the workspace retires the manager and every factory bot it provisioned.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
-        "content_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
         "heading": "Permissions",
         "heading_anchor": "permissions",
-        "line_end": 110,
-        "line_start": 110,
+        "line_end": 112,
+        "line_start": 112,
         "path": "src/content/docs/factories/integrations/gitlab.mdx",
         "repository": "warpdotdev/docs",
         "route": "/factories/integrations/gitlab/",
@@ -509,60 +505,18 @@
       "source_class": "docs-prose",
       "topic": "permissions",
       "value": {
-        "normalized": false,
-        "raw": false,
+        "normalized": true,
+        "raw": true,
         "type": "boolean"
       }
     },
     {
-      "claim_content_fingerprint": "sha256:8749ac773e83c5623951b835cf368b0491c740470ce1eb744ef6ba4f09caecd7",
-      "claim_id": "sha256:164144866ce52b097dab048d0ce471e45fb9eb274a2303b53b42cf497d38e1e2",
-      "entity": "gitlab-definition-hosting",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "supported",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "A `bot_mentioned` trigger takes only a `repos` filter. Leave `mentioned` out. Warp seeds it with the factory's bot username and rejects definitions that set it. GitLab isn't yet supported as a definition-hosting repository, so declare these triggers in a Warp-managed or GitHub-hosted definition even when the factory's automations and mentions run through GitLab; see [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
-        "content_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
-        "heading": "Definitions as code",
-        "heading_anchor": "definitions-as-code",
-        "line_end": 135,
-        "line_start": 135,
-        "path": "src/content/docs/factories/integrations/gitlab.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/integrations/gitlab/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "product-behavior",
-      "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:8749ac773e83c5623951b835cf368b0491c740470ce1eb744ef6ba4f09caecd7",
-      "claim_id": "sha256:591654128a5a27d660b0a5c87a5efdee7f276f32fa9f5cf71d6889a3c959efc8",
+      "claim_content_fingerprint": "sha256:d242abafeea674935990ef0c4451cfde1feb6cec47e78a63b814199593a3e4ce",
+      "claim_id": "sha256:9c59f11bc4f95a955d5cebf2fd6c9855d477b997fd63dfe566fd214b9b20cb34",
       "entity": "gitlab-bot-mentioned-trigger",
       "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "mentioned-filter-allowed",
+      "polarity": "positive",
+      "predicate": "authored-filters",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -577,10 +531,10 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "A `bot_mentioned` trigger takes only a `repos` filter. Leave `mentioned` out. Warp seeds it with the factory's bot username and rejects definitions that set it. GitLab isn't yet supported as a definition-hosting repository, so declare these triggers in a Warp-managed or GitHub-hosted definition even when the factory's automations and mentions run through GitLab; see [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).",
+      "quote": "A `bot_mentioned` trigger takes only a `repos` filter.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
-        "content_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
         "heading": "Definitions as code",
         "heading_anchor": "definitions-as-code",
         "line_end": 135,
@@ -591,15 +545,19 @@
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "product-behavior",
+      "topic": "factory",
       "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
+        "normalized": [
+          "repos"
+        ],
+        "raw": [
+          "repos"
+        ],
+        "type": "enum"
       }
     }
   ],
-  "page_sha256": "1fa6c3197972e6e45dd78a7e42eb795838c2fde41893f3349daa0d468c83adfd",
+  "page_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
   "path": "src/content/docs/factories/integrations/gitlab.mdx",
   "schema_version": 1
 }
