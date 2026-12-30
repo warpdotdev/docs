@@ -34,43 +34,41 @@ Pick the sources that match where work starts for your team. You can connect mul
 
 ## Connect a source
 
-For built-in integrations, a factory Editor can attach a connection your team already uses. If the shared connection is missing, ask your team owner or admin on self-serve, or a workspace owner or admin on Enterprise, to coordinate setup and provider approval. Personal account linking is separate from connecting a shared integration. See [team administration and factory access](https://docs.warp.dev/knowledge-and-collaboration/roles-and-permissions/#factory-roles-and-team-administration).
+A factory Editor can attach an existing shared connection. If it is missing, a Warp team owner or admin on self-serve (or workspace owner or admin on Enterprise) coordinates setup and approval. Personal account linking is separate. See [team administration and factory access](https://docs.warp.dev/knowledge-and-collaboration/roles-and-permissions/#factory-roles-and-team-administration).
 
-Follow the provider's setup guide and review [provider permissions](/factories/integrations/permissions/) before granting access. Most connections add default [automations](/factories/automations/).
-
-If you don't have Warp team or workspace owner or admin access, ask a Warp admin to start connecting a missing shared integration. If you have that access but don't administer the external service, send a setup request. The recipient approves the workspace connection, and you finish choosing factory resources.
+Review [provider permissions](/factories/integrations/permissions/) before granting access. Most connections add default [automations](/factories/automations/).
 
 ### Request setup from an administrator
 
-Sending a setup request requires Warp team owner or admin access on self-serve, or workspace owner or admin access on Enterprise. Factory Editor alone doesn't grant it. For [Azure DevOps Manager setup](/factories/integrations/azure-devops/#connect-azure-devops) only, active workspace members can also send a request.
+If you have the Warp admin access above (or active workspace membership for [Azure DevOps Manager setup](/factories/integrations/azure-devops/#connect-azure-devops)) but don't administer the external service, send a setup request. Factory Editor alone doesn't grant this.
 
-1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open the provider during factory setup, under **Settings** > **Integrations**, or via **Manage team integrations** or **Manage workspace integrations**. For Azure DevOps, connect your account and pick the organization first, then request [Manager approval](/factories/integrations/azure-devops/#connect-azure-devops).
-2. If **Contact admin** is already visible, click it. Otherwise, click **Connect**, then click **Contact admin** or select **Someone else**, whichever appears.
-3. For Jira, enter the Atlassian site in the form first. To email the request, enter up to 10 email addresses, add a note if needed, and click **Send**. To share the link yourself, click **Copy approval link**. You don't need to enter email addresses.
+1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, open the provider during setup, under **Settings** > **Integrations**, or via **Manage team integrations** or **Manage workspace integrations**. For Azure DevOps, connect your account and pick the organization first, then request [Manager approval](/factories/integrations/azure-devops/#connect-azure-devops).
+2. Click **Contact admin** if visible. Otherwise, click **Connect**, then click **Contact admin** or select **Someone else**.
+3. For Jira, enter the Atlassian site first. Enter up to 10 emails, add an optional note, and click **Send**, or click **Copy approval link** to share it yourself.
 
-Recipients don't need a Warp account. Provider guides list required external permissions: [GitHub](/factories/integrations/github/), [GitLab](/factories/integrations/gitlab/), [Slack](/factories/integrations/slack/), [Linear](/factories/integrations/linear/), [Jira](/factories/integrations/jira/), [Microsoft Teams](/factories/integrations/teams/), and [Azure DevOps](/factories/integrations/azure-devops/#required-administrator-permissions).
+Recipients don't need a Warp account. See required external permissions for [GitHub](/factories/integrations/github/), [GitLab](/factories/integrations/gitlab/), [Slack](/factories/integrations/slack/), [Linear](/factories/integrations/linear/), [Jira](/factories/integrations/jira/), [Microsoft Teams](/factories/integrations/teams/), and [Azure DevOps](/factories/integrations/azure-devops/#required-administrator-permissions).
 
 :::caution
-Treat approval links as sensitive. Anyone with the link and required external permissions can complete setup. Links aren't restricted to the recipient's email.
+Treat approval links as sensitive. Anyone with the link and required external permissions can complete setup, regardless of email address.
 :::
 
 ### Complete a setup request
 
 1. Open the approval link and verify the Warp workspace and external service.
-2. Sign in and finish authorization or installation in the same browser, following any on-page steps.
-3. Confirm the page reports that setup is complete. Warp emails the requester and workspace admins when the connection completes.
+2. Sign in and finish authorization or installation in the same browser.
+3. Confirm the page reports that setup is complete.
 
-Delegated OAuth setup binds to the browser where you opened the approval link. If you switch browsers, cancel, or your authorization attempt expires, reopen the original approval link in the browser you want to use and restart authorization there. If the approval link itself expired (after seven days), ask the requester to send a new request.
+Delegated OAuth binds to the browser where you opened the link. If you switch browsers, cancel, or the authorization expires, reopen the original link in your chosen browser to restart. If the link expired (after seven days), ask for a new request.
 
 ### Resume factory setup
 
-Reopen the provider in Warp and continue once it shows connected. Warp emails the requester and workspace admins when approval completes, but you don't need to wait for that email. Select the repositories, projects, teams, or channels for your factory, finish any remaining installation or identity steps, and click **Enable** where prompted. Workspace approval doesn't link personal accounts. Send a test request and confirm the factory replies.
+Reopen the provider in Warp and confirm the requested connection, organization, or installation shows as connected. You may receive a completion email, but verify the requested connection's status in Warp directly. Select repositories, projects, teams, or channels, finish any remaining steps, and click **Enable** where prompted. Workspace approval doesn't link personal accounts. Send a test request and confirm the factory replies.
 
 ### Manage pending requests
 
-Reopen the provider to view recipients, resend (replaces that link after a one-minute cooldown), add recipients, copy or reset your link, or revoke a link or the whole request. Completing a request invalidates its other links.
+Reopen the provider to view recipients, resend (replaces that link after a one-minute cooldown), add recipients, copy or reset your link, or revoke a link or request. Completing a request invalidates its other links.
 
-Requests expire seven days after creation. Resending or adding recipients doesn't extend it. Use the latest email for a replaced link, or send a new request if revoked or expired.
+Requests expire seven days after creation; resending or adding recipients doesn't extend expiry. Use the latest email for a replaced link, or send a new request if revoked or expired.
 
 ## How work reaches your factory
 
