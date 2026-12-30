@@ -115,6 +115,19 @@ Definition files accept `source_repos` for pull request events. Use it to match 
 
 **Solution:** Wait, then retry from the factory's settings if setup reports an error.
 
+### Factory identity needs repair
+
+The factory dashboard shows an **Identity needs repair** alert, or a run fails with an Azure DevOps identity rejection error.
+
+**Cause:** Microsoft rejected the factory's Azure DevOps identity, so agent-authored Git and pull request operations can't authenticate until you replace it.
+
+**Solution:** You need factory Editor or Admin access and an active Azure DevOps Manager for the organization.
+
+1. In the factory dashboard, open **Settings**, then click **Integrations** > **Azure DevOps**.
+2. Under "Factory identity needs repair", click **Repair identity**. Warp creates a replacement factory identity and attempts to remove the previous identity's Azure DevOps access.
+3. Wait until the status changes to "Factory identity is ready" and the **Identity needs repair** alert clears. If a "Previous identity cleanup needs attention" warning also appears, use its listed resource IDs and links to remove the remaining permissions manually in Microsoft Entra and Azure DevOps.
+4. Start a factory run that performs a Git or pull request operation using the factory identity, such as pushing a branch or opening a pull request, and confirm the operation succeeds under the factory identity.
+
 ### An event doesn't start a run
 
 **Cause:** The automation is disabled, a filter doesn't match, or its creator's Azure DevOps OAuth connection is missing, revoked, or under-scoped.
