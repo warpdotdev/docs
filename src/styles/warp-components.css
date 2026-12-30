@@ -557,11 +557,10 @@ header.header {
   }
 }
 
-@media (min-width: 80.0625rem) {
-  /* Apply sidebar-divider alignment only above the <=80rem crowded band,
-     where all top-nav tabs fit on a single row without wrapping. */
+@media (min-width: 50rem) {
+  /* Keep top-nav items left-aligned beside the logo with comfortable spacing. */
   .header .title-wrapper {
-    width: calc(var(--sl-sidebar-width) - var(--sl-nav-pad-x) - var(--sl-nav-gap));
+    margin-inline-end: 0.75rem;
   }
 }
 

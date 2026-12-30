@@ -145,11 +145,9 @@ main:has(.docs-home) .content-panel + .content-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
   align-items: center;
-  gap: clamp(1.25rem, 3cqi, 2.5rem);
-  padding: clamp(1.25rem, 2.5cqi, 1.75rem);
-  border: 1px solid var(--home-line);
-  border-radius: var(--sl-radius-lg);
-  background: var(--home-surface);
+  gap: clamp(1.5rem, 3.5cqi, 3rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--home-line);
 }
 
 .home-showcase__copy {
@@ -421,17 +419,21 @@ main:has(.docs-home) .content-panel + .content-panel {
 .home-related {
   margin-top: 3.5rem;
   padding-top: 2.25rem;
+  padding-bottom: 2.5rem;
   border-top: 1px solid var(--home-line);
 }
 
 .home-related > p {
   margin-top: 0.5rem;
-  color: var(--sl-color-gray-2);
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+  line-height: 1.55;
 }
 
 .home-related > p a {
   color: var(--sl-color-text-accent);
   text-decoration: none;
+  font-weight: 500;
 }
 
 .home-related > p a:hover {
@@ -439,8 +441,49 @@ main:has(.docs-home) .content-panel + .content-panel {
 }
 
 .home-related ul {
-  margin-top: 1rem;
-  row-gap: 0.125rem;
+  margin-top: 1.25rem;
+  gap: 0.75rem var(--home-gap);
+}
+
+.home-related li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--home-line);
+  border-radius: var(--sl-radius-md);
+  background: var(--home-surface);
+  color: var(--sl-color-white);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.home-related li a::after {
+  content: '';
+  flex: none;
+  width: 0.42em;
+  height: 0.42em;
+  border-block-start: 1.5px solid var(--sl-color-gray-3);
+  border-inline-end: 1.5px solid var(--sl-color-gray-3);
+  transform: translateX(-0.125rem) rotate(45deg);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.sl-markdown-content .docs-home .home-related li a:hover {
+  border-color: var(--home-line-hover);
+  background: var(--home-surface-hover);
+  color: var(--sl-color-text-accent);
+  text-decoration: none;
+}
+
+.home-related li a:hover::after {
+  border-color: var(--sl-color-text-accent);
+  transform: translateX(0.0625rem) rotate(45deg);
 }
 
 .docs-home a:focus-visible,
@@ -473,7 +516,7 @@ main:has(.docs-home) .content-panel + .content-panel {
   }
 
   .home-related ul {
-    row-gap: 0;
+    row-gap: 0.625rem;
   }
 
   .docs-home li a {
