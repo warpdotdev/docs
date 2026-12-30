@@ -1,0 +1,117 @@
+---
+title: Editing and previewing factory definitions
+description: >-
+  Propose changes to externally managed factory definitions from the web app,
+  preview pending branch changes before merging, and test or merge pull requests.
+sidebar:
+  label: "Edit and preview changes"
+---
+import { VARS } from '@data/vars';
+
+In Warp Factories, you can edit externally managed factory definitions directly from the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> by opening pull requests or merge requests, and you can preview pending branch changes across both externally managed and Warp-managed factories before merging them into production.
+
+## Editing externally managed definitions
+
+When your factory definition lives in a GitHub, GitLab, or Azure DevOps repository, saving changes in supported dashboard pages opens a pull request or merge request against the factory's production branch instead of overwriting production directly.
+
+Supported dashboard surfaces for proposal edits:
+
+* **Blueprint** - Edit stages, transitions, and gates.
+* **Workers** - Edit worker prompts, models, harnesses, runners, MCP servers, and secrets.
+* **Automations** and **Webhooks** - Create or edit triggers, filters, schedules, and custom webhooks.
+* **Scorers** - Create or edit Scorers and sampling settings.
+* **Benchmarks** - Create or edit benchmark suites and tasks.
+* **Self-improvement** - Configure self-improvement settings.
+* **Settings** - Edit factory settings and runner configurations.
+* **Metrics** - Create or edit custom metrics dashboards.
+
+Each save creates a new branch with the prefix `warp/factory-change-` and opens a separate pull request or merge request. Consecutive saves do not append commits to an earlier proposal. A factory can have up to 25 active tracked proposal branches at once. If you reach the limit, merge or close open proposals before creating more.
+
+The raw file browser in **Factory definition** stays read-only for externally managed factories (`Read-only. Edit in <forge>.`). You can still browse files on non-default branches in **Factory definition**, or edit files directly in your code host.
+
+### Propose a change from the factory dashboard
+
+Prerequisites:
+
+* Editor or admin access on the factory. See [Managing factory permissions](/factories/permissions/).
+* A factory linked to a GitHub, GitLab, or Azure DevOps repository whose connected Warp app has permission to push branches and open pull requests or merge requests.
+
+1. Open the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> and select your factory in the sidebar.
+2. Open any supported configuration page, such as **Workers**, **Automations**, **Blueprint**, or **Settings**, and make your edits.
+3. Click **Save**.
+
+Warp commits your changes to a new `warp/factory-change-*` branch, opens a pull request or merge request targeting the production branch, and queues a preview sync. Your production factory stays unchanged until the pull request or merge request merges.
+
+## Previewing branch changes
+
+Both externally managed and Warp-managed factories support read-only previews of pending branches, pull requests, and merge requests directly in the factory dashboard. Previewing lets you inspect how a branch changes workers, automations, blueprints, and settings before merging.
+
+When a factory has open branches or pull requests, **Pending config changes** appears in the factory sidebar. Selecting a change switches the sidebar header to a preview chip labeled "Preview" (or "Preview · Draft" for draft pull requests) and "Read-only", with controls to open **View changes** or click **Exit preview**.
+
+While a preview is active:
+
+* **Configuration tabs** - **Blueprint**, **Workers**, **Automations**, **Scorers**, **Benchmarks**, **Self-improvement**, and **Settings** render the previewed branch's configuration in read-only mode. Fields that cannot be displayed on a page link directly to their file diff with **View diff**.
+* **Production-only pages** - **Metrics**, **Projects**, **Runs**, and creating a new run or project always reflect production. Opening one while previewing shows a preview-unavailable state with an **Exit preview** button.
+* **View changes** - Replaces **Factory definition** in the sidebar while a preview is active.
+
+### Preview a pending change
+
+1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, select your factory in the sidebar.
+2. Click **Pending config changes** in the sidebar, then search for and select an open pull request, merge request, or branch.
+3. Navigate across configuration tabs such as **Blueprint**, **Workers**, and **Automations** to inspect the proposed configuration.
+4. Click **Exit preview** in the sidebar preview chip, or select **Production** in the picker, to return to the live factory configuration.
+
+## Reviewing diffs, validation errors, and files
+
+While previewing a change, click **View changes** in the sidebar to inspect the branch in two views:
+
+* **Changes** - Shows the file-by-file diff against the production branch along with validation diagnostics.
+* **Files** - Shows the full definition file tree at the branch's head commit.
+
+For GitHub pull requests that target the production branch and modify factory definition files, the **warp/factory-config** status check links directly to **View changes** in the factory dashboard. Authorized users automatically see full validation diagnostics above the diff, including shared-component import errors that Warp redacts on GitHub to protect private repository details. Click **View in diff** on a diagnostic to jump to the affected file, and click **Revalidate** after pushing fixes to refresh the check.
+
+:::note
+If you do not have permission to run definition validation on the factory, **View changes** shows a permission notice instead of validation details while keeping the file diff accessible.
+:::
+
+### Edit files on a Warp-managed branch
+
+For open changes on Warp-managed definitions, you can edit definition files directly on the previewed branch without leaving the dashboard. This control is not available for externally managed factories.
+
+1. Select the branch from **Pending config changes** in the sidebar.
+2. Click **View changes**, then switch to the **Files** tab.
+3. Click **Edit files** to open the file editor on that branch.
+4. Make your edits and click **Save** to commit them to the branch.
+5. Click **Done editing** to return to the read-only preview.
+
+## Testing changes before merging
+
+Use **Test changes** to run a test against a branch or pull request's configuration before merging it into production. Warp resolves the branch's current definition snapshot so you can verify worker behavior on real inputs without affecting live factory traffic.
+
+**Test changes** is available for GitHub-hosted and Warp-hosted factories. Pull-request testing is not currently available for GitLab or Azure DevOps definitions.
+
+## Merging pull requests from the dashboard
+
+For externally managed factories on GitHub, GitLab, or Azure DevOps, you can merge an eligible pull request or merge request directly from **View changes** instead of switching to your code host.
+
+To merge from the dashboard, all of the following must hold:
+
+* You have edit permission on the factory.
+* The pull request or merge request is open and not marked as a draft.
+* The target branch matches the factory's production branch.
+* The branch has no merge conflicts and passes repository branch protection, required checks, and required reviews.
+
+### Merge an eligible change
+
+1. Select the pull request or merge request from **Pending config changes** and open **View changes**.
+2. Confirm the diff and validation checks are clean.
+3. Click **Merge PR** (or **Merge MR** for GitLab), review the source and target branches in the confirmation dialog, and confirm.
+
+Warp merges the change using the repository's configured default merge method and queues a production sync so the running factory picks up the updated definition.
+
+## Related pages
+
+* [Factory definition as code](/factories/factory-as-code/) - Look up the `factory.yaml` structure, resource files, and validation rules
+* [Creating a factory from an existing definition](/factories/link-existing-definition/) - Link a GitHub, GitLab, or Azure DevOps repository to a new factory
+* [Factory dashboard](/factories/factory-dashboard/) - Operate runs, metrics, workers, and settings from the web app
+* [GitHub integration](/factories/integrations/github/#factory-definition-pull-request-checks) - Configure `warp/factory-config` pull request checks and branch protection

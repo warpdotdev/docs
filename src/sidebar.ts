@@ -475,6 +475,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							items: [
 								{ slug: 'factories/factory-as-code', label: 'Overview' },
 								{ slug: 'factories/link-existing-definition', label: 'Create from an existing definition' },
+								{ slug: 'factories/editing-and-previewing-definitions', label: 'Edit and preview changes' },
 							],
 						},
 						{ slug: 'factories/permissions', label: 'Permissions' },
