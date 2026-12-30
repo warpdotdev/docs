@@ -8,9 +8,9 @@ sidebar:
 ---
 import { VARS } from '@data/vars';
 
-Pre-warmed sandboxes keep standby compute instances prepared with your factory's environment, repositories, setup commands, and agent harness so eligible runs start in seconds instead of waiting on a cold boot.
+Pre-warmed sandboxes keep standby instances prepared with your factory's environment, repositories, setup commands, and harness so eligible runs start in seconds instead of waiting on a cold boot.
 
-Standby sandboxes incur additional compute usage while waiting in the pool and count toward your [Warp-hosted capacity limits](/factories/warp-hosting/#concurrency). The `auto` scaling strategy tracks recent demand and scales down to zero during idle periods such as nights and weekends.
+Warp-hosted standby sandboxes incur additional compute usage while waiting in the pool and count toward your [Warp-hosted capacity limits](/factories/warp-hosting/#concurrency). The `auto` scaling strategy adjusts standby targets to recent demand and decays to your configured `min` floor (default `0`) during idle periods such as nights and weekends.
 
 :::note
 Setup commands run while a standby sandbox warms, before run assignment. Keep `setupCommands` run-agnostic, and use [`assignmentCommands`](/factories/factory-as-code/#workerdefaultsassignmentcommands) or worker instructions for per-run steps.
@@ -18,18 +18,18 @@ Setup commands run while a standby sandbox warms, before run assignment. Keep `s
 
 ## Configuring pre-warmed sandboxes
 
-Enable pre-warmed sandboxes during factory creation, monitor pools on the **Compute** settings page, and define pool policies in your [factory definition](/factories/factory-as-code/).
+Enable pre-warmed sandboxes during setup, inspect pools on the **Compute** settings page, or define policies in your [factory definition](/factories/factory-as-code/).
 
 ### Enable during factory setup
 
-When creating a Warp-managed factory in the {VARS.FACTORY_WEB_APP}, **Enable pre-warmed sandboxes** is on by default and sets `strategy: auto` on your worker defaults. The card displays an **Additional compute cost** badge noting that standby sandboxes consume compute usage while waiting. Toggle it off to use cold starts with no standby spend.
+In the {VARS.FACTORY_WEB_APP}, **Enable pre-warmed sandboxes** is on by default for Warp-managed factories and sets `strategy: auto` on worker defaults. The card displays an **Additional compute cost** badge; toggle it off to use cold starts with no standby spend.
 
 ### Inspect pools in Compute settings
 
 Open your factory in the {VARS.FACTORY_WEB_APP}, go to **Settings**, and click **Compute**. The **Prewarmed sandboxes** section shows:
 
 * **State counters** - Live counts of `allocating`, `warming`, and `ready` sandboxes.
-* **Pool inventory** - Each **Agent pool** or **Runner pool**, allocated vCPU and memory, workspace capacity share, per-state badges, and **Utilization** (assignments divided by assignments plus expired unassigned sandboxes over the window).
+* **Pool inventory** - Each **Agent pool** or **Runner pool**, allocated vCPU and memory, workspace capacity share, per-state badges, and **Utilization** (assignments divided by all recorded outcomes in the window: assignments plus previously ready sandboxes that ended without assignment; still-waiting sandboxes and preparation failures are excluded).
 * **Filters** - Filter by **Runner**, **Agent type**, or **Target** (**Warp-hosted** or **Self-hosted**).
 * **Health alerts** - Warnings for **Prewarming blocked by configuration**, **Prewarming paused** (after repeated warming failures), or **Allocation retrying**.
 
@@ -38,7 +38,7 @@ Open your factory in the {VARS.FACTORY_WEB_APP}, go to **Settings**, and click *
 Declare `prewarmedPool` at three levels:
 
 * **Factory defaults** - `workerDefaults.prewarmedPool` (or legacy `agentDefaults.prewarmedPool`) in `factory.yaml`, inherited by all workers.
-* **Per-worker override** - `prewarmedPool` in `workers/<name>/worker.md` (or legacy `agents/<name>/agent.md`). Set `prewarmedPool: false` to opt a worker out of an inherited pool.
+* **Per-worker override** - `prewarmedPool` in `workers/<name>/worker.md` (or legacy `agents/<name>/agent.md`). Setting `prewarmedPool: false` disables only the worker-level pool; runs for that worker can still match a compatible runner-scoped pool if one is configured.
 * **Runner-scoped pool** - `prewarmedPool` in `runners/<name>.yaml`. Runner pools cannot pre-warm when a factory network policy is set; use a worker-level pool to keep the policy active.
 
 An explicit `prewarmedPool` declaration replaces the inherited default wholesale rather than merging fields. `prewarmedPool: true` and `prewarmedPool: null` are rejected.
@@ -57,15 +57,17 @@ workerDefaults:
     max: 5
 ```
 
-Opt one worker out of the inherited pool in its frontmatter:
+Opt one worker out of the inherited worker-level pool in its frontmatter:
 
 ```yaml title="workers/nightly-audit/worker.md"
 ---
 description: Runs low-frequency repository audits
-workerRole: worker
+workerRole: CUSTOM
 prewarmedPool: false
 ---
 ```
+
+To apply changes to an existing factory, save edits in the factory dashboard (Warp-managed) or merge a pull or merge request into your production branch (repository-hosted); see [where the factory definition lives](/factories/factory-as-code/#where-the-definition-lives). Confirm the pool appears and warms on the **Compute** settings page.
 
 ### Scaling strategies
 
@@ -73,9 +75,9 @@ If you omit `strategy`, Warp uses `auto` when `max` is omitted and `fixed` when 
 
 | Strategy | Required fields | Optional fields | Behavior |
 | --- | --- | --- | --- |
-| `auto` (recommended) | None | `min`, `max`, `maxAge` | Scales targets from recent demand, decaying to `min` (default `0`) when idle. |
+| `auto` (recommended) | None | `min`, `max`, `maxAge` | Adjusts dynamic standby targets from recent demand, bounded by your configured `min` (default `0`) and `max` (default plan cap). |
 | `scheduled` | `max` (`>= 1`), `schedules` (`1`–`32` windows) | `min`, `maxAge` | Targets `max` during active UTC cron windows and `min` (default `0`) outside them. |
-| `fixed` | `max` (`0`–`50`) | `min` (must equal `max`), `maxAge` | Holds `max` standby sandboxes continuously. `max: 0` disables standby capacity. |
+| `fixed` | `max` (`0`–`50`) | `min` (must equal `max`), `maxAge` | Targets `max` standby sandboxes continuously. `max: 0` disables standby capacity. |
 
 Across all strategies, `min` and `max` must be integers from `0` to `50` (capped by your plan's pool limit, `25` by default), and `min` cannot exceed `max` when `max` is set. Only `scheduled` accepts `schedules`.
 
@@ -86,7 +88,7 @@ Each `schedules` entry defines an active UTC window:
 * `cron` - Five-field UTC cron expression (`minute hour day-of-month month day-of-week`). Descriptors (`@hourly`) and timezone prefixes are not supported.
 * `durationMinutes` - Window length in whole minutes, from `1` to `10080` (7 days).
 
-Keep three standby sandboxes warm during weekday UTC business hours (09:00–17:00) and zero outside them:
+Target three standby sandboxes during weekday UTC business hours (09:00–17:00) and zero outside them:
 
 ```yaml title="factory.yaml"
 workerDefaults:
@@ -128,11 +130,12 @@ workerDefaults:
 
 Configuring `maxAge` requires a sandbox runtime image that supports standby credential renewal.
 
-Pre-warmed sandboxes run on both Warp-hosted and [self-hosted workers](/factories/self-hosting/):
+Pre-warmed sandboxes run on both Warp-hosted and [self-hosted workers](/factories/self-hosting/), with these eligibility boundaries:
 
-* **Warp-hosted** - Supports Linux and macOS runners; Windows is not supported. Standby sandboxes share workspace vCPU and memory limits with active runs.
+* **Operating systems** - Linux and macOS runners are supported. Windows sandboxes are not supported on either Warp-hosted or self-hosted hosts.
+* **Warp-hosted** - Standby sandboxes share workspace vCPU and memory limits with active runs.
 * **Self-hosted** - Supports Docker, Kubernetes, and Direct backends (except Direct `target_dir` and `one_shot` modes); unsupported on Command. Limit standby concurrency with `max_prewarmed_sandboxes` (or `--max-prewarmed-sandboxes`) in the [self-hosted worker reference](/factories/self-hosting/reference/).
-* **Repositories and secrets** - Supports GitHub, GitLab, and Azure DevOps repositories, and requires non-reserved raw-value secrets.
+* **Repositories and secrets** - Supports GitHub, GitLab (requires an active GitLab factory identity), and Azure DevOps (requires a ready Azure DevOps factory identity) repositories. If the pool uses managed secrets, they must be non-reserved raw-value secrets.
 
 ## Sandbox lifecycle
 
@@ -148,7 +151,7 @@ If heartbeats stop for 3 minutes or warming fails, Warp retires the sandbox and 
 
 ### Assignment and compatibility matching
 
-Incoming runs match `ready` sandboxes whose resolved configuration fingerprint matches across:
+When an eligible run starts, Warp checks the worker-level pool first, then falls back to a compatible runner-scoped pool if none is claimed (including when the worker sets `prewarmedPool: false`). Candidate `ready` sandboxes must match the run's resolved configuration fingerprint across:
 
 * Environment, runner platform, and sandbox image
 * Instance shape and worker host
@@ -156,15 +159,15 @@ Incoming runs match `ready` sandboxes whose resolved configuration fingerprint m
 * Agent harness, transport, skills, and MCP servers
 * Network policy, secrets, and repository credentials
 
-On Warp-hosted compute, candidates must also have heartbeated within the last 90 seconds and have at least 30 seconds of remaining lifetime. Once claimed, the sandbox swaps in the run's credentials and starts immediately. If no compatible standby sandbox is ready, the run falls back to a cold start automatically.
+Warp-hosted candidates also require a heartbeat within 90 seconds and at least 30 seconds of remaining lifetime. Claimed sandboxes swap in run credentials and start immediately; otherwise, the run falls back to a cold start.
 
 ### Auto-scaling and capacity pressure
 
 The `auto` strategy tracks eligible run arrivals with two exponentially weighted moving averages (EWMAs): a 5-minute fast half-life and a 25-minute slow half-life.
 
-* **Burst ramp-up and idle decay** - The fast EWMA drives the minimum target (`min`) with a burst buffer for traffic spikes. When expected demand over the warmup and reconcile window drops below the `0.05` allocation cutoff, the target returns to your configured `min` floor (default `0`), scaling pools to zero overnight and on weekends.
-* **Hysteresis** - The slow EWMA keeps the upper target (`max`) elevated after bursts so brief lulls do not immediately retire ready sandboxes.
-* **Capacity-pressure shedding** - On Warp-hosted compute, projected workspace utilization tapers standby capacity linearly from `100%` at `60%` utilization to `0%` at `85%`. Active capacity pressure drops the standby budget to `0` immediately so standby sandboxes never starve live runs.
+* **Burst ramp-up and idle decay** - The fast EWMA drives the dynamic minimum target with a burst buffer for traffic spikes. When expected demand over the warmup and reconcile window drops below the `0.05` allocation cutoff, the dynamic target returns to your configured `min` floor (`0` by default; a nonzero configured `min` does not decay to zero from idle demand alone).
+* **Hysteresis** - The slow EWMA keeps the dynamic upper target elevated after bursts (up to your configured `max` or plan cap) so brief lulls do not immediately retire ready sandboxes.
+* **Capacity-pressure shedding** - On Warp-hosted compute, projected workspace utilization tapers the `auto` standby budget linearly from `100%` at `60%` utilization to `0%` at `85%`, and active capacity pressure drops the `auto` standby budget to `0` immediately to reduce contention with live runs. This taper applies to `auto` pools rather than `fixed` or `scheduled` targets.
 
 ### Retirement
 
@@ -180,6 +183,7 @@ Standby sandboxes transition to `retiring` and leave the pool for these reasons:
 
 These runs skip pre-warmed pools and always cold-start:
 
+* **Non-production factory branch runs** - Runs scoped to a non-production factory branch (including child runs inheriting that branch scope).
 * **Benchmark trials and benchmark creation runs** - Start from a uniform cold baseline.
 * **Scorer runs** - Evaluate completed runs asynchronously outside worker standby pools.
 * **Retries after pre-warmed failure** - Bypass the pool after a failed pre-warmed assignment.
