@@ -1,22 +1,69 @@
 ---
 title: Warp documentation
 description: >-
-  Build a software factory for your team or work directly with coding agents in {{WARP_TERMINAL}}.
+  Open infrastructure to build your own software factory, paired with a modern terminal and built-in coding agent.
 tableOfContents: false
 lastUpdated: false
 ---
 import { VARS } from '@data/vars';
 import ProductWindow from '@components/DocsHomeProductWindow.astro';
+import VideoEmbed from '@components/VideoEmbed.astro';
 import '../../styles/docs-home.css';
 
 <div class="docs-home not-content">
+<div class="home-cta-row">
+  <a class="home-btn home-btn--primary" href={VARS.FACTORY_WEB_APP_URL} target="_blank" rel="noopener noreferrer">
+    Get started with Factories
+    <svg class="home-btn__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+    </svg>
+  </a>
+  <a class="home-btn home-btn--secondary" href="#products">
+    Browse products
+    <svg class="home-btn__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 3.5v9M4.5 9 8 12.5 11.5 9" />
+    </svg>
+  </a>
+</div>
+
+<section class="home-showcase" aria-labelledby="introducing-warp-factories">
+  <div class="home-showcase__copy">
+    <p class="home-eyebrow">Video overview</p>
+
+## Introducing Warp Factories
+
+    <p>
+      Define development workflows as code, connect repositories and team tools, and run supported models and harnesses in the cloud or your own infrastructure. Compare runs with benchmarks while engineers keep review and merge control.
+    </p>
+    <a class="home-inline-link" href="/factories/how-factories-work/">
+      See how factories work
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+      </svg>
+    </a>
+  </div>
+  <div class="home-showcase__media">
+    <VideoEmbed
+      url="https://www.youtube.com/watch?v=0WBk4ai8y1A&t=3s"
+      title="Introducing Warp Factories overview video"
+    />
+  </div>
+</section>
+
+<div class="home-section-head">
+
+## Products
+
+<p class="home-section-lede">Choose cloud infrastructure for team workflows or interactive tools for local development.</p>
+</div>
+
 <div class="home-products">
 <section>
 <ProductWindow product="factories" />
 
 ## [Warp Factories](/factories/)
 
-Infrastructure for workflows your team defines, from triaging issues to reviewing pull requests.
+Open infrastructure for cloud software factories. Define workflows as code, connect repositories and team tools, and compare models with benchmarks.
 
 * [Define a factory as code](/factories/factory-as-code/)
 * [Compare models with benchmarks](/factories/benchmarks/)
@@ -27,7 +74,7 @@ Infrastructure for workflows your team defines, from triaging issues to reviewin
 
 ## [{VARS.WARP_TERMINAL}](/quickstart/)
 
-Run shell commands, edit files, and review changes in one desktop app.
+A desktop terminal built for interactive development alongside coding agents. Run shell commands, edit files, and review diffs in one app.
 
 * [Customize your theme](/terminal/appearance/themes/)
 * [Edit and review code](/code/overview/)
@@ -38,7 +85,7 @@ Run shell commands, edit files, and review changes in one desktop app.
 
 ## [Warp Agent](/agents/)
 
-Ask Warp's built-in agent to trace a bug or implement a fix in your local checkout.
+The built-in coding agent for tracing bugs, implementing fixes, and running commands. Use it in Warp or in any terminal with the {VARS.WARP_CLI}.
 
 * [Install the {VARS.WARP_CLI}](/agents/cli/quickstart/)
 * [Control agent permissions](/agents/capabilities/agent-profiles-permissions/)
@@ -46,7 +93,11 @@ Ask Warp's built-in agent to trace a bug or implement a fix in your local checko
 </section>
 </div>
 
+<div class="home-section-head">
+
 ## Start here
+
+</div>
 
 <div class="home-starters">
 <article>

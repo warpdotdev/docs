@@ -1,34 +1,62 @@
+/* Smooth anchor scrolling for the "Browse products" hero CTA. */
+html:has(.docs-home) {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.docs-home) {
+    scroll-behavior: auto;
+  }
+}
+
 /* Starlight puts the title and Markdown in separate content panels. */
 .main-pane main:has(.docs-home) .sl-container {
-  max-width: 70rem;
+  max-width: 72rem;
 }
 
 main:has(.docs-home) .content-panel {
-  padding-inline: clamp(1.25rem, 4vw, 4rem);
-  padding-block: clamp(2rem, 4vw, 4rem) 2rem;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  padding-block: clamp(2.25rem, 4.5vw, 3.75rem) 1.5rem;
 }
 
 main:has(.docs-home) .content-panel + .content-panel {
   border: 0;
   padding-top: 0;
+  padding-bottom: 3rem;
 }
 
 .main-pane .docs-home-title h1 {
-  font-size: clamp(1.875rem, 3vw, 2.5rem);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
   letter-spacing: -0.035em;
 }
 
 .main-pane .docs-home-title .page-subtitle {
+  margin-top: 0.75rem;
   margin-bottom: 0;
-  max-width: none;
-  text-wrap: balance;
+  max-width: 40rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--sl-color-gray-2);
+  text-wrap: pretty;
 }
 
 .docs-home {
   container-type: inline-size;
   --home-gap: clamp(1rem, 2cqi, 1.5rem);
-  --home-pad: clamp(1rem, 2.2cqi, 1.5rem);
-  --home-line: color-mix(in srgb, var(--sl-color-gray-5) 75%, transparent);
+  --home-pad: clamp(1.125rem, 2.2cqi, 1.5rem);
+  --home-line: var(--sl-color-hairline-light);
+  --home-line-hover: color-mix(in srgb, var(--sl-color-gray-4) 55%, transparent);
+  --home-surface: color-mix(in srgb, var(--sl-color-gray-6) 22%, var(--sl-color-bg));
+  --home-surface-hover: color-mix(in srgb, var(--sl-color-gray-6) 42%, var(--sl-color-bg));
+}
+
+:root[data-theme='light'] .docs-home {
+  --home-line: color-mix(in srgb, var(--sl-color-gray-5) 85%, transparent);
+  --home-line-hover: var(--sl-color-gray-4);
+  --home-surface: var(--sl-color-gray-7);
+  --home-surface-hover: var(--sl-color-gray-6);
 }
 
 .docs-home :is(.sl-heading-wrapper, h2, h3, p, ul) {
@@ -40,6 +68,190 @@ main:has(.docs-home) .content-panel + .content-panel {
   list-style: none;
 }
 
+/* --------------------------------------------------------------------------
+   Hero CTA row
+   -------------------------------------------------------------------------- */
+.home-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.125rem;
+  border-radius: var(--sl-radius-md);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.home-btn__icon {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  flex: none;
+  transition: transform 0.15s ease;
+}
+
+.home-btn--primary {
+  background: var(--sl-color-white);
+  color: var(--sl-color-black);
+  border: 1px solid var(--sl-color-white);
+}
+
+.home-btn--primary:hover {
+  background: color-mix(in srgb, var(--sl-color-white) 88%, var(--sl-color-gray-3));
+  color: var(--sl-color-black);
+  text-decoration: none;
+}
+
+.home-btn--primary:hover .home-btn__icon {
+  transform: translate(1.5px, -1.5px);
+}
+
+.home-btn--secondary {
+  background: transparent;
+  color: var(--sl-color-white);
+  border: 1px solid var(--home-line-hover);
+}
+
+.home-btn--secondary:hover {
+  background: var(--home-surface-hover);
+  border-color: var(--sl-color-gray-3);
+  color: var(--sl-color-white);
+  text-decoration: none;
+}
+
+.home-btn--secondary:hover .home-btn__icon {
+  transform: translateY(2px);
+}
+
+/* --------------------------------------------------------------------------
+   Featured video showcase
+   -------------------------------------------------------------------------- */
+.home-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3cqi, 2.5rem);
+  padding: clamp(1.25rem, 2.5cqi, 1.75rem);
+  border: 1px solid var(--home-line);
+  border-radius: var(--sl-radius-lg);
+  background: var(--home-surface);
+}
+
+.home-showcase__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.home-eyebrow {
+  font-family: var(--sl-font-mono);
+  font-size: var(--sl-text-2xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sl-color-text-accent);
+}
+
+.home-showcase__copy h2 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--sl-color-white);
+}
+
+.home-showcase__copy p:not(.home-eyebrow) {
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.home-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  color: var(--sl-color-text-accent);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.home-inline-link svg {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  transition: transform 0.15s ease;
+}
+
+.home-inline-link:hover {
+  text-decoration: underline;
+}
+
+.home-inline-link:hover svg {
+  transform: translateX(2px);
+}
+
+.home-showcase__media {
+  min-width: 0;
+}
+
+.home-showcase__media .video-embed {
+  margin: 0;
+  border: 1px solid var(--home-line);
+  border-radius: var(--sl-radius-md);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.28);
+}
+
+.home-showcase__media .video-embed__poster img {
+  transform: scale(1.02);
+}
+
+:root[data-theme='light'] .home-showcase__media .video-embed {
+  box-shadow: 0 8px 24px rgb(10 13 18 / 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   Section headers
+   -------------------------------------------------------------------------- */
+.home-section-head {
+  margin-top: 3.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.home-section-head h2 {
+  scroll-margin-top: calc(var(--sl-nav-height) + 1.5rem);
+}
+
+.home-section-head h2,
+.home-related h2 {
+  font-size: var(--sl-text-h2);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--sl-color-white);
+}
+
+.home-section-lede {
+  margin-top: 0.375rem;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Product cards & Start here cards
+   -------------------------------------------------------------------------- */
 .home-products,
 .home-starters,
 .home-related ul {
@@ -54,6 +266,7 @@ main:has(.docs-home) .content-panel + .content-panel {
   border: 1px solid var(--home-line);
   border-radius: var(--sl-radius-lg);
   background: var(--sl-color-bg);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .home-products section {
@@ -61,28 +274,28 @@ main:has(.docs-home) .content-panel + .content-panel {
   grid-template-rows: subgrid;
   grid-row: span 4;
   overflow: hidden;
-  padding-bottom: calc(var(--home-pad) - 0.25rem);
+  padding-bottom: calc(var(--home-pad) - 0.125rem);
 }
 
 .home-products section > :not(.product-visual) {
   margin-inline: var(--home-pad);
 }
 
-.docs-home h2 {
-  font-size: var(--sl-text-h2);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.025em;
-  color: var(--sl-color-white);
+.home-products .sl-heading-wrapper {
+  padding-top: 1.25rem;
 }
 
 .home-products h2 {
-  font-size: var(--sl-text-h3);
-  padding-top: var(--home-pad);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--sl-color-white);
 }
 
 .home-starters article {
   padding: var(--home-pad);
+  background: var(--home-surface);
 }
 
 .home-starters h3 {
@@ -91,34 +304,34 @@ main:has(.docs-home) .content-panel + .content-panel {
   line-height: 1.4;
 }
 
-.docs-home p {
+.home-products p,
+.home-starters p,
+.home-related p {
   margin-top: 0.5rem;
   color: var(--sl-color-gray-3);
   font-size: var(--sl-text-sm);
-  line-height: 1.55;
+  line-height: 1.58;
   text-wrap: pretty;
 }
 
 .home-products ul {
-  padding-top: 1rem;
+  margin-top: 1.125rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--home-line);
 }
 
 .docs-home li a {
   display: inline-flex;
   align-items: center;
-  min-height: 2rem;
+  min-height: 1.875rem;
   color: var(--sl-color-text-accent);
   font-size: var(--sl-text-sm);
   font-weight: 500;
+  text-decoration: none;
 }
 
-.docs-home > .sl-heading-wrapper,
-.home-related {
-  margin-block: 3rem 1.25rem;
-}
-
-.home-related ul {
-  margin-top: 1rem;
+.docs-home li a:hover {
+  text-decoration: underline;
 }
 
 /* The title links cover the window and card, but not the individual task links. */
@@ -130,21 +343,22 @@ main:has(.docs-home) .content-panel + .content-panel {
   display: none;
 }
 
-.docs-home :is(h2, h3) a {
+.docs-home :is(.home-products h2, .home-starters h3) a {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
   color: var(--sl-color-white);
+  text-decoration: none;
 }
 
-.docs-home :is(h2, h3) a::before {
+.docs-home :is(.home-products h2, .home-starters h3) a::before {
   content: '';
   position: absolute;
   inset: 0;
 }
 
-.docs-home :is(h2, h3) a::after {
+.docs-home :is(.home-products h2, .home-starters h3) a::after {
   content: '';
   flex: none;
   width: 0.42em;
@@ -152,6 +366,7 @@ main:has(.docs-home) .content-panel + .content-panel {
   border-block-start: 1.5px solid var(--sl-color-gray-3);
   border-inline-end: 1.5px solid var(--sl-color-gray-3);
   transform: translateX(-0.125rem) rotate(45deg);
+  transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
 .home-products li a {
@@ -160,12 +375,52 @@ main:has(.docs-home) .content-panel + .content-panel {
 
 .home-products section:hover,
 .home-starters article:hover {
-  border-color: var(--sl-color-gray-4);
+  border-color: var(--home-line-hover);
+  background: var(--home-surface-hover);
 }
 
-.docs-home .sl-heading-wrapper :is(h2, h3) a:hover {
+.sl-markdown-content .docs-home .home-btn:hover,
+.sl-markdown-content .docs-home :is(.home-products h2, .home-starters h3) a:hover {
+  text-decoration: none;
+}
+
+.home-products section:hover h2 a,
+.home-starters article:hover h3 a {
+  color: var(--sl-color-text-accent);
+}
+
+.home-products section:hover h2 a::after,
+.home-starters article:hover h3 a::after {
+  border-color: var(--sl-color-text-accent);
+  transform: translateX(0.0625rem) rotate(45deg);
+}
+
+/* --------------------------------------------------------------------------
+   Related pages
+   -------------------------------------------------------------------------- */
+.home-related {
+  margin-top: 3.5rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--home-line);
+}
+
+.home-related > p {
+  margin-top: 0.5rem;
+  color: var(--sl-color-gray-2);
+}
+
+.home-related > p a {
   color: var(--sl-color-text-accent);
   text-decoration: none;
+}
+
+.home-related > p a:hover {
+  text-decoration: underline;
+}
+
+.home-related ul {
+  margin-top: 1rem;
+  row-gap: 0.125rem;
 }
 
 .docs-home a:focus-visible,
@@ -173,6 +428,15 @@ main:has(.docs-home) .content-panel + .content-panel {
   outline: 2px solid var(--sl-color-text-accent);
   outline-offset: 3px;
   border-radius: var(--sl-radius-xs);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive breakpoints (container queries)
+   -------------------------------------------------------------------------- */
+@container (width < 52rem) {
+  .home-showcase {
+    grid-template-columns: 1fr;
+  }
 }
 
 @container (width < 46rem) {
@@ -193,25 +457,7 @@ main:has(.docs-home) .content-panel + .content-panel {
   }
 
   .docs-home li a {
-    min-height: 2.75rem;
-  }
-}
-
-@container (30rem <= width < 46rem) {
-  .home-products section {
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    grid-template-columns: 40% 1fr;
-    padding: 0;
-  }
-
-  .home-products .product-visual {
-    grid-row: span 3;
-    align-self: center;
-  }
-
-  .home-products ul {
-    padding-block: 0.5rem;
+    min-height: 2.5rem;
   }
 }
 

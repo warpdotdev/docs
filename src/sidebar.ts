@@ -28,7 +28,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 				{
 					label: 'Overview',
 					items: [
-						{ label: 'Warp documentation', link: '/' },
+						{ label: 'Overview', link: '/' },
 						{ slug: 'factories', label: 'Warp Factories' },
 						{ slug: 'factories/how-factories-work', label: 'How factories work' },
 						{ slug: 'factories/quickstart', label: 'Quickstart' },

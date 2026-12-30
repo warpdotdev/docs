@@ -557,6 +557,14 @@ header.header {
   }
 }
 
+@media (min-width: 72rem) {
+  /* Align the first top-nav item with the sidebar divider so the header
+     grid mirrors the two-column page shell beneath it. */
+  .header .title-wrapper {
+    width: calc(var(--sl-sidebar-width) - var(--sl-nav-pad-x) - var(--sl-nav-gap));
+  }
+}
+
 /* --------------------------------------------------------------------------
    8. Pagination — lighter, Scalar-style navigation
    -------------------------------------------------------------------------- */

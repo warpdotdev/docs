@@ -70,7 +70,7 @@ const factories = documentAt('factories');
 for (const route of ['', 'factories']) {
 	const links = [...documentAt(route).querySelectorAll('sl-sidebar-state-persist a[href]')];
 	assert.deepEqual(links.slice(0, 2).map((link) => [link.textContent.trim(), link.getAttribute('href')]),
-		[['Warp documentation', '/'], ['Warp Factories', '/factories/']]);
+		[['Overview', '/'], ['Warp Factories', '/factories/']]);
 }
 assert.equal(documentAt('quickstart').querySelector('sl-sidebar-state-persist a[href]')?.getAttribute('href'),
 	'/quickstart/', 'Terminal must start with its quickstart');
