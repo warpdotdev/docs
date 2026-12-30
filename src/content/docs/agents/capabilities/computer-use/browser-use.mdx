@@ -38,6 +38,10 @@ playwright-cli attach --cdp=http://localhost:9222
 
 This is useful when a task needs to set up specific browser state (for example, launching with custom flags) before scripted control takes over.
 
+To reuse a browser running outside the Computer Use environment, use `--cdp` with the complete browser-level WebSocket URL. The environment must be able to reach that endpoint. Keep authenticated URLs private, including any path or query parameters that carry credentials. Keep the output of `attach` out of shared logs because it can include the endpoint. For an example of a provider's browser-level URL, see [the Cloudbrowser connection guide](https://cloudbrowser.tv/docs/connections).
+
+Use `playwright-cli detach` when you're done. This ends the CLI connection and leaves the browser running under its existing lifecycle controls.
+
 :::caution
 Browsing the open internet is where Computer Use risks are highest. Prefer non-root containers, which let Chromium run its own process sandbox properly, and consider restricting your environment's internet access to an allowlist of known-safe domains. See the [security considerations for Computer Use](/agents/capabilities/computer-use/#security-considerations).
 :::
