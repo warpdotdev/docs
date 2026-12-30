@@ -31,6 +31,7 @@ The following flags are available when starting the worker.
 * `--max-prewarmed-sandboxes` — Maximum number of standby sandboxes to hold at once. Must be non-negative. Defaults to `0` (shares the `max_concurrent_tasks` limit). Overrides YAML `max_prewarmed_sandboxes` only when nonzero.
 * `--one-shot` — Exit after one accepted task succeeds, fails, or is cancelled. Supported only by the Direct backend, forces `max_concurrent_tasks` to `1`, and disables standby sandboxes. Omitting this flag does not override YAML `one_shot: true`.
 * `--collect-task-logs` or `OZ_COLLECT_TASK_LOGS` env var — Collect per-task logs when requested by the server. Defaults to `true`. Set `--collect-task-logs=false` or `OZ_COLLECT_TASK_LOGS=false` to opt out. Precedence: `--collect-task-logs` > `OZ_COLLECT_TASK_LOGS` > YAML `collect_task_logs`.
+* `--credential-proxy-url` or `OZ_CREDENTIAL_PROXY_URL` env var — Base URL (`http://host:port` or `https://host:port`, without userinfo, path, query, or fragment) of a self-hosted `warp-credential-proxy` deployment. Precedence: `--credential-proxy-url` > `OZ_CREDENTIAL_PROXY_URL` > YAML `credential_proxy_url`. Loopback hosts are rejected on Docker and Kubernetes. See [Credential proxy](/factories/self-hosting/credential-proxy/).
 * `--idle-on-complete` — How long to keep the `oz` process alive after a task's conversation finishes, allowing follow-up interactions via session sharing. Uses duration format (e.g., `45m`, `10m`, `0s`). Defaults to `45m` when the task has no `config.idle_timeout_minutes` value. A task-level value takes precedence; runs created directly through the Agent API default to 10 minutes. See [Configure the completion timeout](/factories/self-hosting/external-orchestrators/#configure-the-completion-timeout).
 * `--kubernetes-qps` — Kubernetes API requests per second (`float32`, non-negative). Defaults to `0` (uses the client-go default of `5`). Overrides YAML `backend.kubernetes.clientConfig.QPS` only when nonzero.
 * `--kubernetes-burst` — Kubernetes API request burst (`int`, non-negative). Defaults to `0` (uses the client-go default of `10`). Overrides YAML `backend.kubernetes.clientConfig.burst` only when nonzero.
@@ -77,6 +78,7 @@ CLI flags generally override config file values, with these exceptions:
 * Omitting `--no-cleanup` or `--one-shot` does not override YAML `cleanup: false` or `one_shot: true`.
 * Docker `-v` / `--volumes` concatenates with YAML `backend.docker.volumes` instead of replacing it.
 * `--collect-task-logs` overrides `OZ_COLLECT_TASK_LOGS`, which overrides YAML `collect_task_logs`.
+* `--credential-proxy-url` overrides `OZ_CREDENTIAL_PROXY_URL`, which overrides YAML `credential_proxy_url`.
 
 Unknown YAML keys are rejected, except inside the raw Kubernetes `pod_template` and `preflight_resources` blocks.
 
@@ -168,6 +170,7 @@ backend:
 * `max_prewarmed_sandboxes` — Maximum standby sandboxes to hold at once. Non-negative integer; defaults to `0` (shares `max_concurrent_tasks`, or unlimited when both are `0`). Supported by Docker, Kubernetes, and Direct (except in `target_dir` or `one_shot` mode); unsupported by Command.
 * `one_shot` — Exit after one accepted Direct backend task reaches a terminal state. Defaults to `false`, forces `max_concurrent_tasks` to `1`, and disables standby sandboxes.
 * `collect_task_logs` — Whether to collect per-task logs when requested by the server. Defaults to `true`.
+* `credential_proxy_url` — Base URL (`http://host:port` or `https://host:port`, without userinfo, path, query, or fragment) of a self-hosted `warp-credential-proxy` deployment. Loopback hosts are rejected on Docker and Kubernetes. See [Credential proxy](/factories/self-hosting/credential-proxy/).
 * `idle_on_complete` — Duration to keep the `oz` process alive after task completion (e.g., `"45m"`, `"0s"`). Task-level timeout values take precedence; see [Configure the completion timeout](/factories/self-hosting/external-orchestrators/#configure-the-completion-timeout).
 * `backend` — Backend configuration block. Only one backend (`docker`, `kubernetes`, `direct`, or `command`) may be specified.
 
@@ -262,5 +265,6 @@ Once a worker is running, route cloud agent runs to it with the `--host` flag or
 * [Direct backend monorepo worktrees](/factories/self-hosting/direct-monorepo-worktrees/) — Setup and teardown hooks for isolated monorepo worktrees.
 * [Self-hosting overview](/factories/self-hosting/) — Architecture, decision guide, and Enterprise requirements.
 * [Environments](/factories/environments/) — Define the Docker image, repos, and setup commands used by task containers.
+* [Credential proxy](/factories/self-hosting/credential-proxy/) — Deploy `warp-credential-proxy` and connect self-hosted workers for proxied secrets.
 * [Monitoring](/factories/self-hosting/monitoring/) — OpenTelemetry metrics for worker health, task throughput, and capacity.
 * [Troubleshooting](/factories/self-hosting/troubleshooting/) — Worker and task failure diagnostics.
