@@ -24,7 +24,7 @@ Use this reference to configure outbound network access, backend permissions, an
 * Run attachments and artifacts.
 * The Warp Agent's LLM inference requests and responses, which include code context from the agent's interactions.
 
-Code content can appear in transcripts, artifacts, and LLM prompts even though repository checkouts stay on your infrastructure. Run data is stored separately from the execution workspace; see [Self-hosted agent data storage](/factories/self-hosting/data-storage/). For retention and provider boundaries, see [Privacy and data control](/support-and-community/privacy-and-security/privacy/#provider-retention-analytics-and-storage) and [LLM inference and BYOLLM](#llm-inference-and-byollm).
+Code content can appear in transcripts, artifacts, and LLM prompts even though repository checkouts stay on your infrastructure. To keep proxied team secret values out of agent containers and hosts, review [Credential proxy trust boundaries](/factories/self-hosting/credential-proxy/#trust-boundaries). Run data is stored separately from the execution workspace; see [Self-hosted agent data storage](/factories/self-hosting/data-storage/). For retention and provider boundaries, see [Privacy and data control](/support-and-community/privacy-and-security/privacy/#provider-retention-analytics-and-storage) and [LLM inference and BYOLLM](#llm-inference-and-byollm).
 
 ---
 
@@ -134,6 +134,7 @@ Claude Code, Codex, and Pi send inference requests directly to their providers o
 
 * [Self-hosting overview](/factories/self-hosting/) - Review self-hosted runner requirements and choose a backend
 * [Unmanaged execution](/platform/unmanaged-execution/) - Run standalone agents from your own CI or scheduler
+* [Credential proxy](/factories/self-hosting/credential-proxy/) - Review trust boundaries and network placement for `warp-credential-proxy`
 * [Factory security](/factories/security/) - Choose execution, inference, and credential boundaries
 * [Data security and boundaries](/platform/architecture/#data-security-and-boundaries) - Review where each class of data lives and travels
 * [Privacy and data control](/support-and-community/privacy-and-security/privacy/) - Review provider ZDR, analytics, and storage

@@ -106,6 +106,7 @@ See [Monitoring](/factories/self-hosting/monitoring/) for the full setup guide.
 2. Run the worker with `--no-cleanup` to retain the container, Job, or workspace. Kubernetes failed Jobs otherwise stay for 24 hours by default.
 3. Run the worker with `--log-level debug` for detailed execution logs.
 4. Check CPU, memory, and disk capacity on the worker host or cluster.
+5. For proxied-secret failures (`407`, `503`, `403`, TLS trust errors, or proxy env var conflicts), see [Credential proxy troubleshooting](/factories/self-hosting/credential-proxy/#troubleshooting).
 
 ### Docker backend (task failures)
 
@@ -220,5 +221,6 @@ The fix applies to new conversations. A conversation that already ran over a ter
 
 * [Self-hosting overview](/factories/self-hosting/) — Architecture and decision guide.
 * [Self-hosted worker reference](/factories/self-hosting/reference/) — CLI flags and config schema, including every flag mentioned here.
+* [Credential proxy](/factories/self-hosting/credential-proxy/#troubleshooting) — Diagnose proxy, CA-trust, and host-policy failures.
 * [Security and networking](/factories/self-hosting/security-and-networking/) — Outbound endpoints the worker needs.
 * [Agent Session Sharing](/agents/local-agents/session-sharing/) — Attach to running tasks to debug interactively.
