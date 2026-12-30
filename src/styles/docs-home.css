@@ -35,6 +35,12 @@ main:has(.docs-home) .content-panel + .content-panel {
   margin: 0;
 }
 
+/* Starlight's inline headings reserve space for article anchor links. */
+.docs-home .sl-heading-wrapper :is(h2, h3) {
+  display: block;
+  padding-inline-end: 0;
+}
+
 .docs-home ul {
   padding: 0;
   list-style: none;
@@ -91,7 +97,7 @@ main:has(.docs-home) .content-panel + .content-panel {
   line-height: 1.4;
 }
 
-.docs-home p {
+.docs-home .sl-heading-wrapper + p {
   margin-top: 0.5rem;
   color: var(--sl-color-gray-3);
   font-size: var(--sl-text-sm);
@@ -117,8 +123,12 @@ main:has(.docs-home) .content-panel + .content-panel {
   margin-block: 3rem 1.25rem;
 }
 
-.home-related ul {
-  margin-top: 1rem;
+.docs-home .home-related h2 {
+  margin-bottom: 0.5rem;
+}
+
+.docs-home .home-related ul {
+  margin-top: 0.75rem;
 }
 
 /* The title links cover the window and card, but not the individual task links. */
