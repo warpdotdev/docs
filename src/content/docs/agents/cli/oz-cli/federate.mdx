@@ -32,7 +32,7 @@ Issue an OIDC identity token for the current run.
 
 ```bash
 oz federate issue-token \
-  --run-id <RUN_ID> \
+  [--run-id <RUN_ID>] \
   --audience <AUDIENCE> \
   [--duration <DURATION>] \
   [--subject-template <COMPONENT> ...]
@@ -40,8 +40,9 @@ oz federate issue-token \
 
 ### Flags
 
-* **`--run-id <RUN_ID>`** - The ID of the {VARS.PLATFORM_RUN} requesting the token. Cloud agent
-  runs set `OZ_RUN_ID` to the current run ID, but you must still pass this flag.
+* **`--run-id <RUN_ID>`** - The ID of the {VARS.PLATFORM_RUN} requesting the token. Defaults to the
+  `OZ_RUN_ID` environment variable set in cloud agent runs. Pass this flag when `OZ_RUN_ID` is
+  unset or to override it.
 * **`--audience <AUDIENCE>`** - The `aud` claim for the issued token. Set this to the value your cloud provider's identity pool expects (for example, an AWS IAM Identity Center audience or a GCP workload identity pool URL).
 * **`--duration <DURATION>`** - Requested token lifetime from 5 minutes to 3 hours. Accepts
   human-readable durations such as `30m` or `2h30m` and defaults to `1h`.
