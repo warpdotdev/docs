@@ -557,9 +557,9 @@ header.header {
   }
 }
 
-@media (min-width: 72rem) {
-  /* Align the first top-nav item with the sidebar divider so the header
-     grid mirrors the two-column page shell beneath it. */
+@media (min-width: 80.0625rem) {
+  /* Apply sidebar-divider alignment only above the <=80rem crowded band,
+     where all top-nav tabs fit on a single row without wrapping. */
   .header .title-wrapper {
     width: calc(var(--sl-sidebar-width) - var(--sl-nav-pad-x) - var(--sl-nav-gap));
   }
