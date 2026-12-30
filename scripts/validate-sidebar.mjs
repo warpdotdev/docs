@@ -11,8 +11,9 @@ function documentAt(route) {
 	return parseHTML(readFileSync(join(output, route, 'index.html'), 'utf8')).document;
 }
 
-const entries = ['', 'agents', 'factories', 'platform/overview', 'changelog/2026',
+const entries = ['', 'quickstart', 'agents', 'platform/overview', 'changelog/2026',
 	'support-and-community', 'enterprise', 'guides'];
+const topicLinks = entries.map((route) => route ? `/${route}/` : '/');
 let groups = 0;
 const listedRoutes = new Map();
 const billingRoute = 'support-and-community/plans-and-billing/usage-and-billing';
@@ -21,6 +22,17 @@ for (const route of entries) {
 	const sidebar = document.querySelector('.sidebar-pane');
 	assert.ok(sidebar, `missing sidebar: /${route}`);
 	const topic = document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href');
+	assert.equal(topic, route ? `/${route}/` : '/', `wrong active tab: /${route}`);
+	assert.equal(sidebar.querySelector('.starlight-sidebar-topics-current')?.getAttribute('href'), topic,
+		`wrong mobile topic: /${route}`);
+	for (const menu of ['.warp-topic-nav', '.starlight-sidebar-topics']) {
+		const links = [...document.querySelectorAll(`${menu} a[href]`)];
+		assert.deepEqual(links.map((a) => a.getAttribute('href')), topicLinks, `wrong ${menu} order: /${route}`);
+		assert.deepEqual(links.slice(0, 4).map((a) => a.textContent.trim()),
+			['Factories', 'Terminal', 'Agents', 'Automation Platform']);
+	}
+	assert.equal(sidebar.querySelectorAll('sl-sidebar-state-persist a[href="/"]').length, route === '' ? 1 : 0,
+		`only Factories should list the homepage: /${route}`);
 	for (const link of sidebar.querySelectorAll('sl-sidebar-state-persist a[href]')) {
 		const href = link.getAttribute('href');
 		if (!href.startsWith('/') || href.startsWith('//')) continue;
@@ -55,7 +67,14 @@ for (const [route, topic] of listedRoutes) {
 }
 
 const factories = documentAt('factories');
-for (const route of ['', 'agents', 'factories', 'platform/overview']) {
+for (const route of ['', 'factories']) {
+	const links = [...documentAt(route).querySelectorAll('sl-sidebar-state-persist a[href]')];
+	assert.deepEqual(links.slice(0, 2).map((link) => [link.textContent.trim(), link.getAttribute('href')]),
+		[['Warp documentation', '/'], ['Warp Factories', '/factories/']]);
+}
+assert.equal(documentAt('quickstart').querySelector('sl-sidebar-state-persist a[href]')?.getAttribute('href'),
+	'/quickstart/', 'Terminal must start with its quickstart');
+for (const route of ['', 'quickstart', 'agents', 'factories', 'platform/overview']) {
 	const links = documentAt(route).querySelectorAll(
 		`.sidebar-pane a[href^="/${billingRoute}/"]`);
 	assert.equal(links.length, 0, `unexpected shared overview shortcut: /${route}`);
@@ -226,7 +245,7 @@ for (const route of forgeRoutes) {
 	const activeIntegrations = groupNamed(document, 'Integrations');
 	const activeForges = groupNamed(document, 'Code forges');
 	assert.equal(document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'),
-		'/factories/', `forge left Factories topic: ${route}`);
+		'/', `forge left Factories topic: ${route}`);
 	assert.ok(activeIntegrations.hasAttribute('open'), `active Integrations ancestor closed: ${route}`);
 	assert.ok(activeForges.hasAttribute('open'), `active Code forges ancestor closed: ${route}`);
 	assert.equal(activeForges.parentElement.closest('details'), activeIntegrations);
@@ -263,7 +282,7 @@ const hiddenTerminal = [
 for (const route of hiddenTerminal) {
 	const document = documentAt(route);
 	assert.ok(document.querySelector('h1'), `retained page missing: ${route}`);
-	assert.equal(document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'), '/',
+	assert.equal(document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'), '/quickstart/',
 		`retained page left Terminal topic: ${route}`);
 	assert.ok(!document.querySelector(`.sidebar-pane a[href="/${route}/"]`),
 		`hidden page still in sidebar: ${route}`);
@@ -277,7 +296,7 @@ function migrationGroup(document) {
 	return [...document.querySelectorAll('.sidebar-pane details')]
 		.find((group) => group.querySelector(':scope > summary')?.textContent.trim() === 'Migrate to Warp');
 }
-const collapsedMigration = migrationGroup(documentAt(''));
+const collapsedMigration = migrationGroup(documentAt('quickstart'));
 assert.ok(collapsedMigration, 'missing migration subgroup');
 assert.ok(!collapsedMigration.hasAttribute('open'), 'migration subgroup must default to collapsed');
 assert.equal(collapsedMigration.querySelectorAll('a[href]').length, migrationRoutes.length + 1);
@@ -286,7 +305,7 @@ assert.equal(collapsedMigration.querySelector('a[href]')?.getAttribute('href'),
 for (const route of ['getting-started/migrate-to-warp', ...migrationRoutes]) {
 	const document = documentAt(route);
 	assert.ok(document.querySelector('h1'), `migration page missing: ${route}`);
-	assert.equal(document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'), '/',
+	assert.equal(document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'), '/quickstart/',
 		`migration page left Terminal topic: ${route}`);
 	const group = migrationGroup(document);
 	assert.ok(group?.hasAttribute('open'), `active migration subgroup closed: ${route}`);

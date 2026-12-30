@@ -14,13 +14,20 @@ import PageHelpfulness from './PageHelpfulness.astro';
 // for both Starlight and non-Starlight (e.g. /api) callers.
 const { editUrl } = Astro.locals.starlightRoute;
 const pageUrl = Astro.url.href;
+const isHome = Astro.url.pathname === '/';
 ---
 
-<MermaidControls />
-<footer class="sl-flex">
-  <PageHelpfulness pageUrl={pageUrl} />
-  <DocsFeedbackLinks editUrl={editUrl?.toString()} pageUrl={pageUrl} />
-  <Pagination />
+{!isHome && <MermaidControls />}
+<footer class:list={['sl-flex', { 'home-footer': isHome }]}>
+  {isHome ? (
+    <span>© {new Date().getFullYear()} Warp</span>
+  ) : (
+    <>
+      <PageHelpfulness pageUrl={pageUrl} />
+      <DocsFeedbackLinks editUrl={editUrl?.toString()} pageUrl={pageUrl} />
+      <Pagination />
+    </>
+  )}
   {/* Company links for readers, crawlers, and agents verifying the publisher. */}
   <nav class="company-links" aria-label="Warp company pages">
     <a href="https://www.warp.dev/about">About Warp</a>
@@ -30,7 +37,7 @@ const pageUrl = Astro.url.href;
   </nav>
 
   {
-    config.credits && (
+    !isHome && config.credits && (
       <a class="kudos sl-flex" href="https://starlight.astro.build">
         {Astro.locals.t('builtWithStarlight.label')}
       </a>

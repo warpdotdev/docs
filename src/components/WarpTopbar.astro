@@ -14,10 +14,6 @@
  */
 import logoDark from '../assets/warp-logo-dark.svg?raw';
 import logoLight from '../assets/warp-logo-light.svg?raw';
-import DocsHubHomeState from './DocsHubHomeState.astro';
-import { hubHomePath, hubTransitionEnabled } from '../lib/docs-hub-transition.mjs';
-
-const transition = hubTransitionEnabled(import.meta.env.DEV, process.env.DOCS_HUB_PROTOTYPES, process.env.VERCEL_ENV, Astro.url.pathname);
 
 interface NavLink {
   href: string;
@@ -55,8 +51,8 @@ const {
       <span class="warp-topbar__logo warp-topbar__logo--dark" aria-hidden="true" set:html={logoDark} />
       <span class="warp-topbar__logo warp-topbar__logo--light" aria-hidden="true" set:html={logoLight} />
     </a>
-    <a href={transition ? hubHomePath(undefined) : '/'} class="warp-topbar__docs" data-hub-home={transition || undefined}>
-      <span>{transition ? 'Docs home' : 'Docs'}</span>
+    <a href="/" class="warp-topbar__docs">
+      <span>Docs</span>
     </a>
     <span class="warp-topbar__sep" aria-hidden="true">/</span>
     <span class="warp-topbar__crumb">{crumb}</span>
@@ -99,7 +95,6 @@ const {
     </div>
   </div>
 </header>
-{transition && <DocsHubHomeState />}
 
 <style>
   /* A slim brand bar that mirrors the Starlight site nav so standalone pages

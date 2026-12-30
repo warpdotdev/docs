@@ -1,49 +1,89 @@
 ---
-title: Warp overview
+title: Warp documentation
 description: >-
-  Warp combines a modern terminal, coding agents, cloud automation, and
-  software factories for teams that build and ship software.
-sidebar:
-  label: Warp overview
+  Build a software factory for your team or work directly with coding agents in {{WARP_TERMINAL}}.
+tableOfContents: false
+lastUpdated: false
 ---
 import { VARS } from '@data/vars';
+import ProductWindow from '@components/DocsHomeProductWindow.astro';
+import '../../styles/docs-home.css';
 
-Warp is an [open-source](https://github.com/warpdotdev/warp) **Agentic Development Environment**. With Warp, you can run commands in a desktop terminal, use the Warp Agent in a local checkout, and automate background work in the cloud. Warp Factories provides infrastructure for building your own software factory.
+<div class="docs-home not-content">
+<div class="home-products">
+<section>
+<ProductWindow product="factories" />
 
-## Warp
+## [Warp Factories](/factories/)
 
-With the Warp desktop terminal, you can run commands, edit code, and work with agents in a local checkout.
+Infrastructure for workflows your team defines, from triaging issues to reviewing pull requests.
 
-* [Modern terminal editing](/terminal/editor/) - Edit commands, navigate blocks, manage tabs, and customize your terminal.
-* [Code](/code/overview/) - Review agent changes and edit files alongside your terminal.
-* [Agents](/agents/) - Start and steer coding agents in the Warp app.
+* [Define a factory as code](/factories/factory-as-code/)
+* [Compare models with benchmarks](/factories/benchmarks/)
 
-## Warp Agent
+</section>
+<section id="warp">
+<ProductWindow product="terminal" />
 
-The Warp Agent helps you investigate issues, edit code, run commands, and complete multi-step work. Use it in the Warp terminal or from the [Warp Agent CLI](/agents/cli/), which runs the same agent in any terminal.
+## [{VARS.WARP_TERMINAL}](/quickstart/)
 
-## {VARS.WARP_AUTOMATION_PLATFORM}
+Run shell commands, edit files, and review changes in one desktop app.
 
-The {VARS.WARP_AUTOMATION_PLATFORM} runs cloud agents from triggers, schedules, integrations, and APIs. Use it for background work such as issue triage, pull request review, and recurring maintenance.
+* [Customize your theme](/terminal/appearance/themes/)
+* [Edit and review code](/code/overview/)
 
-* [Cloud agents](/platform/) - Run background agent work in the cloud.
-* [The {VARS.WARP_AUTOMATION_PLATFORM}](/platform/overview/) - Configure environments, integrations, orchestration, and shared agent settings.
+</section>
+<section>
+<ProductWindow product="agent" />
 
-## Warp Factories
+## [Warp Agent](/agents/)
 
-Warp Factories is open, flexible infrastructure for building, running, measuring, and improving your own software factory. [Define workflows as code](/factories/factory-as-code/) with the [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec), connect your repositories and existing tools, and use evaluation and benchmarks to compare configuration changes. A workflow can handle one task, such as pull request review, or several stages of development.
+Ask Warp's built-in agent to trace a bug or implement a fix in your local checkout.
 
-* [Warp Factories overview](/factories/) - Learn how a factory receives, routes, and tracks work.
-* [Factory quickstart](/factories/quickstart/) - Create a factory and send it its first work item.
+* [Install the {VARS.WARP_CLI}](/agents/cli/quickstart/)
+* [Control agent permissions](/agents/capabilities/agent-profiles-permissions/)
 
-## How the workflows fit together
+</section>
+</div>
 
-Start and steer interactive work in the Warp terminal with the Warp Agent. For work that starts from a schedule, integration, or API, the {VARS.WARP_AUTOMATION_PLATFORM} runs agents in the cloud. Warp Factories builds on the {VARS.WARP_AUTOMATION_PLATFORM} so teams can route incoming work through repeatable workflows with specialized agents and review stages.
+## Start here
+
+<div class="home-starters">
+<article>
+
+### [Create a factory](/factories/quickstart/)
+
+Connect a repository and send your first task.
+
+</article>
+<article>
+
+### [Install Warp](/getting-started/quickstart/installation-and-setup/)
+
+Set up the desktop app on macOS, Windows, or Linux.
+
+</article>
+<article>
+
+### [Start a conversation](/quickstart/#5-ask-your-first-agent-question)
+
+Ask the Warp Agent a question about your project.
+
+</article>
+</div>
+
+<section class="home-related" id="how-the-workflows-fit-together">
 
 ## Related pages
 
-* [Install Warp](/quickstart/) - Set up Warp and start coding.
-* [Start an agent conversation](/agents/) - Work with the Warp Agent in a local checkout.
-* [Run cloud agents](/platform/quickstart/) - Set up background automation.
-* [Set up a factory](/factories/quickstart/) - Route engineering work through Warp Factories.
-* [Privacy and security](/support-and-community/privacy-and-security/privacy/) - Review Warp's data handling, privacy, and security practices.
+<span id="automation-platform">The [{VARS.WARP_AUTOMATION_PLATFORM}](/platform/overview/) runs factory workflows and [standalone cloud agents](/platform/).</span>
+
+* [Quickstart for cloud agents](/platform/quickstart/)
+* [Third-party CLI agents](/agents/cli-agents/overview/)
+* [MCP servers](/agents/capabilities/mcp/)
+* [Scheduled agents](/platform/triggers/scheduled-agents/)
+* [Agent skills](/agents/capabilities/skills/)
+* [Guides](/guides/)
+
+</section>
+</div>

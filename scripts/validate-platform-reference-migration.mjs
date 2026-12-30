@@ -144,7 +144,7 @@ for (const page of fixture.pages) {
 			}
 			assert.ok(!sitemap.includes(`<loc>${DOCS_ORIGIN}${oldPath}</loc>`), 'old sitemap owner remains');
 			assert.equal(document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'),
-				'/factories/', 'wrong documentation topic');
+				'/', 'migrated references must belong to the Factories tab');
 		} else {
 			assert.ok(body.querySelector('a[href="/factories/quickstart/"]'), 'missing primary factory setup link');
 			assert.ok(body.querySelector('a[href="/platform/transitioning-from-oz/"], a[href="/platform/"]'),

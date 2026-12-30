@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import factories from '../assets/docs-hub/factories-detail.png';
+import terminal from '../assets/docs-hub/terminal-detail.png';
+import agent from '../assets/docs-hub/agent-cli-detail.png';
+
+const windows = {
+  factories: { src: factories, alt: 'A model recommendation in the factory benchmark results.' },
+  terminal: { src: terminal, alt: 'Three coding tasks running side by side in Warp.' },
+  agent: { src: agent, alt: 'The Warp Agent CLI preparing a plan to investigate issues.' },
+};
+
+interface Props {
+  product: keyof typeof windows;
+}
+const { product } = Astro.props;
+---
+
+<div class="product-visual" data-product={product} data-pagefind-ignore>
+  <div class="window">
+    <Image {...windows[product]} loading="eager" format="png" />
+  </div>
+</div>
+
+<style>
+  .product-visual {
+    --ink: #2e5d9e;
+    --frame: #f1f1f1;
+    --dots: #999;
+    aspect-ratio: 1.85;
+    overflow: hidden;
+    padding: 8% 8% 0;
+    background-color: color-mix(in srgb, var(--ink) 15%, var(--sl-color-bg));
+    background-image: radial-gradient(color-mix(in srgb, var(--ink) 25%, transparent) 0.75px, transparent 1px);
+    background-size: 12px 12px;
+    border-bottom: 1px solid var(--sl-color-hairline-light);
+  }
+
+  [data-product='terminal'] {
+    --ink: #754dac;
+    --frame: #2b2438;
+    --dots: #938b9f;
+  }
+
+  [data-product='agent'] {
+    --ink: #4d9989;
+    --frame: #151718;
+    --dots: #808687;
+  }
+
+  .window {
+    position: relative;
+    padding-top: 1.125rem;
+    border-radius: var(--sl-radius-md) var(--sl-radius-md) 0 0;
+    background: var(--frame);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 10%), 0 4px 16px rgb(0 0 0 / 14%);
+  }
+
+  .window::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 8px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--dots);
+    box-shadow: 7px 0 var(--dots), 14px 0 var(--dots);
+  }
+
+  .window :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

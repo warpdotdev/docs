@@ -3,6 +3,7 @@ import CopyPageButton from './CopyPageButton.astro';
 import { isProductDirectoryPath } from '../lib/docs-hub-prototype.mjs';
 
 const title = Astro.locals.starlightRoute.entry.data.title;
+const isHome = Astro.url.pathname === '/';
 // Surface the page's `description` frontmatter as a visible subtitle below
 // the H1. Starlight's default `PageTitle` only uses `description` for the
 // `<meta name="description">` tag and OG/Twitter previews, so without this
@@ -45,18 +46,20 @@ const eyebrow = topicLabel && parentGroup && parentGroup !== topicLabel
 
 {!isProductDirectoryPath(Astro.url.pathname) && (
 <>
-{eyebrow && <p class="page-eyebrow">{eyebrow}</p>}
+{!isHome && eyebrow && <p class="page-eyebrow">{eyebrow}</p>}
 {/* Source order is H1 -> description -> Copy menu so that the text directly
    after `</h1>` in the raw HTML is the page's own summary, not menu labels.
    Search and answer engines anchor snippets on the H1 and the text that
    follows it. The grid below keeps the visual layout unchanged: the Copy
    menu sits to the right of the H1 and the description spans underneath. */}
-<div class="page-title-row">
+<div class:list={['page-title-row', { 'docs-home-title': isHome }]}>
   <h1 id="_top">{title}</h1>
   {description && <p class="page-subtitle">{description}</p>}
-  <div class="page-title-actions" data-nosnippet>
-    <CopyPageButton />
-  </div>
+  {!isHome && (
+    <div class="page-title-actions" data-nosnippet>
+      <CopyPageButton />
+    </div>
+  )}
 </div>
 </>
 )}

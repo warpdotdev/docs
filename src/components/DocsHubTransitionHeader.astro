@@ -3,20 +3,14 @@ import Search from '@astrojs/starlight/components/Search.astro';
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 import SiteTitle from './CustomSiteTitle.astro';
 import KapaLauncher from './KapaLauncher.astro';
-import WarpTopicNav from './WarpTopicNav.astro';
-import DocsHubHomeState from './DocsHubHomeState.astro';
 import { hubResources } from '../data/docs-hub-prototype';
-import { hubHomePath, hubTreatmentForPath } from '../lib/docs-hub-transition.mjs';
-
-const { hasSidebar } = Astro.locals.starlightRoute;
-const home = hubHomePath(hubTreatmentForPath(Astro.url.pathname));
 ---
 
-<div class="hub-transition-shell" data-hub-transition data-hub-secondary={hasSidebar || undefined}>
+<div class="hub-transition-shell" data-hub-transition>
 	<div class="hub-global-header">
 		<nav class="hub-global-navigation" aria-label="Global documentation">
 			<SiteTitle />
-			<a class="hub-home" href={home} data-hub-home>Docs home</a>
+			<a class="hub-home" href={Astro.url.pathname} data-hub-home>Docs home</a>
 			<details class="hub-resources-menu" data-hub-resources-menu>
 				<summary>Resources <span aria-hidden="true">⌄</span></summary>
 				<div class="hub-resource-panel">
@@ -32,9 +26,7 @@ const home = hubHomePath(hubTreatmentForPath(Astro.url.pathname));
 			<ThemeSelect />
 		</div>
 	</div>
-	{hasSidebar && <div class="hub-secondary-navigation sl-hidden md:sl-flex"><WarpTopicNav /></div>}
 </div>
-<DocsHubHomeState />
 
 <script>
 	const resources = document.querySelector<HTMLDetailsElement>('[data-hub-resources-menu]');
@@ -89,10 +81,6 @@ const home = hubHomePath(hubTreatmentForPath(Astro.url.pathname));
 	.hub-resource-panel small { font-size: 0.75rem; color: var(--sl-color-gray-2); }
 	.hub-tools :global(site-search) { display: block; min-width: 0; }
 	.hub-tools :global(button[data-open-modal]) { min-width: 2.5rem; height: 2.25rem; }
-	.hub-secondary-navigation { align-items: stretch; height: var(--hub-secondary-height); flex: none; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; border-top: 1px solid var(--sl-color-hairline-light); }
-	.hub-secondary-navigation :global(.warp-topic-nav) { min-width: max-content; }
-	.hub-secondary-navigation :global(.warp-topic-nav ul) { flex-wrap: nowrap; }
-	.hub-secondary-navigation :global(a[aria-current='page']::after) { bottom: 0; }
 	@media (max-width: 49.999rem) {
 		.hub-global-header { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.125rem; }
 		.hub-global-navigation { gap: 0.625rem; min-height: 2.75rem; }
@@ -105,7 +93,6 @@ const home = hubHomePath(hubTreatmentForPath(Astro.url.pathname));
 <style is:global>
 	html:has([data-hub-transition]) {
 		--hub-primary-height: 6rem;
-		--hub-secondary-height: 2.75rem;
 		--sl-nav-height: var(--hub-primary-height);
 		scroll-padding-top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height, 0rem) + 1rem);
 	}
@@ -113,6 +100,5 @@ const home = hubHomePath(hubTreatmentForPath(Astro.url.pathname));
 	html:has([data-hub-transition]) starlight-menu-button button { top: calc((2.75rem - var(--sl-menu-button-size)) / 2 + 0.25rem); }
 	@media (min-width: 50rem) {
 		html:has([data-hub-transition]) { --hub-primary-height: 4rem; }
-		html:has([data-hub-transition][data-hub-secondary]) { --sl-nav-height: calc(var(--hub-primary-height) + var(--hub-secondary-height)); }
 	}
 </style>
