@@ -159,9 +159,9 @@ For full schema details, cross-source references, and `<slot>`/`<choice>` syntax
 * **Track a branch** - When `source` names a branch or omits `ref` (tracking the default branch), pushes to that branch in GitHub, GitLab, or Azure DevOps trigger automatic rollouts to every factory following that shared source.
 * **Pin a tag or commit SHA** - Tags do not trigger branch-push rollouts, though a moved tag can resolve to a new commit on a later factory sync. For an immutable revision pin, use a full 40-character lowercase commit SHA.
 
-:::caution
-Ejecting in the factory dashboard applies only to Warp-hosted components. Add a local `@<alias>/<name>` or `factory.yaml` override to customize one factory, or edit the shared-source repository to update all consuming factories.
-:::
+### Ejecting to local files
+
+Use a local `@<alias>/<name>` or `factory.yaml` override when you want to customize one factory and keep receiving updates from the shared repository. If you want to stop receiving updates for a component and edit it as local files instead, [eject it from the factory dashboard](/factories/shared-components/#ejecting-to-local-files) (available for Warp-managed definitions). If your factory definition lives in GitHub, GitLab, or Azure DevOps, make those changes in your definition repository directly.
 
 ## Inspecting applied components with Factory MCP
 

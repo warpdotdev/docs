@@ -820,6 +820,11 @@ POST /projects/{project_uid}/join -> internal
 GET /projects/{project_uid}/trace -> internal
 GET /shared-factory-components/warp -> internal
 GET /shared-factory-components/warp/definition -> internal
+# Unreleased public_api routes marked `x-internal: true` in warp-server/public_api/openapi.yaml
+# at warp-server bbab24a8f9 (2026-12-28) and absent from developers/agent-api-openapi.yaml.
+POST /factory/{uid}/benchmarks/{suite_uid}/compare -> internal
+POST /factory/{uid}/definition-changes/{change_id}/merge -> internal
+GET /projects/{project_uid}/costs -> internal
 
 # Conversation steering and history routes marked `x-internal: true` upstream
 # (agent_conversation_steering.go, conversation_replay_history.go, agent_webhooks.go,

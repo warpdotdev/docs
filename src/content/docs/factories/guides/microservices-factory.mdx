@@ -14,7 +14,7 @@ Use Warp’s [`warp/core@^1` shared blueprint](/factories/shared-components/) if
 
 To use the separate scope, implementation, review, correction, and handoff stages described below, define those stages directly in `factory.yaml`. If Warp manages your factory definition, first [eject the shared blueprint](/factories/shared-components/#ejecting-to-local-files) so you can edit its stages. The ejected blueprint no longer receives automatic updates from Warp.
 
-If your definition is stored in GitHub, replace `blueprint.extends` with your own stage definitions. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block. To retain the shared workflow within a larger custom workflow, [embed it inside an outer stage](/factories/shared-components/#extending-a-shared-blueprint) instead.
+If your definition is stored in your own GitHub, GitLab, or Azure DevOps repository, replace `blueprint.extends` with your own stage definitions. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block. To retain the shared workflow within a larger custom workflow, [embed it inside an outer stage](/factories/shared-components/#extending-a-shared-blueprint) instead.
 
 Adapt the complete [Factory Blueprints](/factories/blueprints/) workflow in the [`related-services` example](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/related-services). The examples below use a Go API and a Node web app sharing `openapi.yaml`. Replace their names, paths, and commands with yours.
 
@@ -155,7 +155,7 @@ Keep the example's single advisory contract review. Unambiguous findings go thro
    Leave other judgments to a person.
 5. Apply and validate the factory definition:
    * **Warp-managed factory:** Save the edits in the factory dashboard.
-   * **GitHub-backed factory:** Merge the edits into the production branch.
+   * **External repository definition:** Merge the edits into the production branch.
 
    Confirm validation succeeds before testing. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
 
