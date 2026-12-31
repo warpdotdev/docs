@@ -898,6 +898,7 @@ All frontmatter keys are optional.
 | `model`, `harness` | Override the corresponding [`workerDefaults`](#workerdefaults). Set at most one. |
 | `runner`, `environmentId`, `secrets`, `mcpServers`, `workerHost`, `computerUseModel` | Override the corresponding [`workerDefaults`](#workerdefaults), subject to each field's inheritance rules. |
 | `assignmentCommands` | List of shell-command strings for each assignment. Inherits [`workerDefaults.assignmentCommands`](#workerdefaultsassignmentcommands) when omitted. A declared list replaces the defaults; `[]` clears them. |
+| `prewarmedPool` | Replaces the inherited `workerDefaults.prewarmedPool` policy. Use `false` to disable this worker's pool without disabling compatible runner pools. Omit the field to inherit the policy. See [pre-warmed sandbox configuration](/factories/prewarmed-sandboxes/#configure-in-factory-definition-files). |
 | `hooks` | Overrides [`workerDefaults.hooks`](#agentdefaultshooks) (use `hooks: []` to clear) and takes merge and deduplication priority over factory-level [`hooks`](#hooks) (matching hooks run concurrently). Requires the Warp Agent harness. See [Configuring agent hooks](/factories/agent-hooks/). |
 | `requiredRepos` or `required_repos` | Repositories already attached to the factory that must be cloned eagerly for runs of this worker using the factory-managed workspace, even if marked `deferred: true` in [`repositories`](#repositories). An explicit `environmentId` override retains its own repository preparation instead. Each entry takes `owner`, `name`, and optional `codeForge` (required only when the same `owner` and `name` are attached on more than one code forge). Set only one of `requiredRepos` or `required_repos`. |
 | `idleTimeoutMinutes` | Keeps a completed session available for follow-up for 1 through 60 minutes. Omit it or use `null` to inherit. Without an inherited or run-level value, Warp uses 10 minutes, or 60 minutes for an orchestrated child run. |
@@ -1509,7 +1510,10 @@ Each `<slot>` or `<choice>` declaration must begin a line (after optional whites
 
 ## Example factory definition
 
-This definition includes one repository, a foreman and reviewer under `workers/`, an automation triggered by a GitHub label, and a Linux runner. Replace `PAYMENTS_ENVIRONMENT_ID` and `SENTRY_MCP_SERVER_ID` with existing environment and MCP server IDs. Create a managed secret named `SENTRY_AUTH_TOKEN`, or replace that name with an existing secret.
+This definition includes a GitHub repository, a foreman and reviewer under `workers/`, a label-triggered automation, and a Linux runner.
+
+* [Connect GitHub](/factories/integrations/github/) and replace `acme/payments-service` in `factory.yaml` and `automation.md` with a repository the connection can access.
+* Replace `PAYMENTS_ENVIRONMENT_ID` and `SENTRY_MCP_SERVER_ID` with existing environment and MCP server IDs. Create a managed secret named `SENTRY_AUTH_TOKEN`, or replace that name with an existing secret.
 
 For additional complete definitions, see [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples).
 
@@ -1583,6 +1587,8 @@ platform:
   linux:
     dockerImage: node:22-bookworm
 ```
+
+After the definition applies, add the `factory-ready` label to a test issue in the connected repository. Check the factory dashboard for the resulting run.
 
 ### Routing to a self-hosted worker
 
