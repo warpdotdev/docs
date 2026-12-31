@@ -97,9 +97,10 @@ const topics = Astro.locals.starlightSidebarTopics?.topics ?? [];
 					close();
 					if (restore) trigger.focus();
 				} else if ((event.metaKey || event.ctrlKey) && ['k', 'i'].includes(event.key.toLowerCase())) {
+					if (menu.contains(document.activeElement)) trigger.focus();
 					close();
 				}
-			});
+			}, { capture: true });
 			menu.addEventListener('focusout', () => {
 				requestAnimationFrame(() => {
 					if (menu.open && !menu.contains(document.activeElement)) close();
