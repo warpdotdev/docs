@@ -711,6 +711,7 @@ workerDefaults:
 | <span id="agentdefaultssecrets" />`secrets` | No | No defaults declared here | Managed secrets inherited by workers without their own list. A worker-level list replaces this list; factory-wide [`secrets`](#secrets) still apply. |
 | <span id="agentdefaultsmcpservers" />`mcpServers` | No | No defaults declared here | MCP servers inherited by workers without their own map. A worker-level map replaces this map; factory-wide servers still apply. Uses the [`mcpServers`](#mcpservers) syntax. |
 | <span id="agentdefaultshooks" />`hooks` | No | No defaults declared here | Hook directories inherited by workers without their own list. A worker can replace this list or clear it with `hooks: []`; factory-wide [`hooks`](#hooks) still apply. Uses the [`hooks`](#hooks) syntax. |
+| `prewarmedPool` | No | No standby pool | Standby sandbox pool policy (`strategy`, `min`, `max`, `maxAge`, `schedules`) or `false` to opt out. Inherited by workers unless overridden. See [pre-warmed sandboxes](/factories/prewarmed-sandboxes/). |
 
 #### `workerDefaults.assignmentCommands`
 
@@ -1049,6 +1050,7 @@ The image supplies Node.js; the setup command checks that it's available. Use an
 | <span id="setupcommands" />`setupCommands` | No | No commands declared here | Shell commands that run in order while the sandbox is prepared. |
 | <span id="failuresessionretentionminutes" />`failureSessionRetentionMinutes` | No | Uses the environment setting | Keeps a failed session open for inspection for 1 through 60 minutes. |
 | `workerHost` | No | Uses `workerDefaults.workerHost` or the workspace default | Execution host for runs using this runner: `warp` for Warp-hosted compute, or a connected self-hosted worker ID. Overrides `workerDefaults.workerHost`, while an explicit worker, automation, or run `workerHost` takes precedence over the runner. Values starting with lowercase `warp` other than `warp` are reserved. |
+| `prewarmedPool` | No | No runner standby pool | Runner-scoped standby sandbox pool policy (`strategy`, `min`, `max`, `maxAge`, `schedules`) or `false`. See [pre-warmed sandboxes](/factories/prewarmed-sandboxes/). |
 
 ### `capabilities`
 

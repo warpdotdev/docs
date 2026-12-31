@@ -494,6 +494,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							items: [
 								{ slug: 'factories/warp-hosting', label: 'Warp-hosted execution' },
 								{ slug: 'factories/runners', label: 'Runners' },
+								{ slug: 'factories/prewarmed-sandboxes', label: 'Pre-warmed sandboxes' },
 								{
 									label: 'Environments',
 									collapsed: true,
