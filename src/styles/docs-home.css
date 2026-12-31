@@ -65,7 +65,7 @@ main:has(.docs-home) {
 }
 
 /* Zero-specificity reset so every component's explicit spacing rules apply cleanly. */
-:where(.docs-home) :where(.sl-heading-wrapper, h2, h3, p, ul) {
+.docs-home :where(.sl-heading-wrapper, h2, h3, p, ul) {
   margin: 0;
 }
 
