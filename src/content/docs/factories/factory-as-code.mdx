@@ -29,13 +29,13 @@ Work items, runs, and metrics live in the web app, not in the definition.
 
 ### Editing externally managed definitions
 
-When your factory definition lives in a GitHub, GitLab, or Azure DevOps repository, editors and admins can propose changes from supported pages in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> without overwriting production directly:
+When your factory definition lives in a GitHub, GitLab, or Azure DevOps repository, editors and admins can propose changes from supported pages in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> without overwriting production directly. The connected code-host integration must have permission to create and push branches and open pull requests or merge requests in the repository.
 
 * **Supported pages** - **Blueprint**, **Workers**, **Automations** and **Webhooks**, **Scorers**, **Benchmarks**, **Self-improvement**, **Settings** (including runners), and custom **Metrics** dashboards.
 * **Proposal pull requests and merge requests** - Clicking **Save** (or **Propose changes** on custom **Metrics** dashboards) commits changes to a new `warp/factory-change-*` branch and opens a pull request or merge request targeting the production branch. Each save opens a separate proposal. Consecutive saves do not append to an earlier branch. A factory can have up to 25 active tracked proposal branches at once.
 * **Raw file browser** - **Factory definition** stays read-only (`Read-only. Edit in <forge>.`). Browse tracked branch files in **View changes** > **Files**, or edit files directly in your code host.
 
-To preview pending proposals, inspect validation errors, test changes, or merge eligible pull requests from the dashboard, see [Previewing definition changes](/factories/previewing-definition-changes/).
+To preview pending proposals, inspect validation errors, or merge eligible pull requests from the dashboard, see [Previewing definition changes](/factories/previewing-definition-changes/).
 
 ## Directory structure
 
@@ -1609,7 +1609,7 @@ Replace `SELF_HOSTED_WORKER_ID` with the worker's ID and pair it with a runner w
 
 * [Factory MCP for coding agents](/factories/factory-mcp/) - Read schemas and validate definitions through an agent
 * [Factory-definition pull request checks](/factories/integrations/github/#factory-definition-pull-request-checks) - Review validation results and protect merges
-* [Previewing definition changes](/factories/previewing-definition-changes/) - Preview pending branches, inspect validation errors, test changes, and merge pull requests
+* [Previewing definition changes](/factories/previewing-definition-changes/) - Preview pending branches, inspect validation errors, and merge pull requests
 * [Factory dashboard](/factories/factory-dashboard/#edit-definitions-in-the-factory-definition-tab) - Edit a Warp-managed definition
 * [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples) - Copy complete factory definitions and validation workflows
 * [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Read the MIT-licensed specification, component guides, and portable JSON Schemas

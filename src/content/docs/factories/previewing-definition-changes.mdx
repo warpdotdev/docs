@@ -2,7 +2,7 @@
 title: Previewing definition changes
 description: >-
   Preview pending factory definition branches and pull requests in the web app,
-  inspect diffs and validation errors, test changes, and merge pull requests.
+  inspect diffs and validation errors, and merge eligible pull requests.
 sidebar:
   label: "Preview definition changes"
 ---
@@ -41,28 +41,6 @@ For GitHub pull requests that target the production branch and modify factory de
 :::note
 If you do not have permission to run definition validation on the factory, **View changes** shows a permission notice instead of validation details while keeping the file diff accessible.
 :::
-
-### Edit files on a Warp-managed branch
-
-For open changes on Warp-managed definitions, you can edit definition files directly on the previewed branch without leaving the dashboard. This control is not available for externally managed factories.
-
-1. Open the sidebar branch picker (**Viewing BRANCH**) and select the branch under "Pending config changes".
-2. Click **View changes**, then switch to the **Files** tab.
-3. Click **Edit files** to open the file editor on that branch.
-4. Make your edits and click **Save** to commit them to the branch.
-5. Click **Done editing** to return to the read-only preview.
-
-## Testing changes before merging
-
-You can test a branch or pull request's configuration on a real prompt before merging it into production. **Test changes** is available for GitHub-hosted and Warp-hosted factories. Pull-request testing is not currently available for GitLab or Azure DevOps definitions.
-
-Where to start a test:
-
-* **Warp-managed branch review** - Open the branch's review page (from **Home** or **View PR** in the file editor) and click **Test changes** in the review action bar.
-* **GitHub pull request** - Click **Test changes** in Warp's comment on an eligible unmerged pull request. Warp posts this link only when the pull request modifies files in the factory's definition directory from a non-production branch in the same repository (pull requests from forks do not receive the link).
-* **Self-improvement proposals** - Click **Test changes** on an open proposal row in **Self-improvement**.
-
-In the **Test changes** dialog, confirm the repository and branch, enter a prompt under "Test task", and submit. Warp starts a run using that branch's definition snapshot and opens the run in **Runs** so you can inspect its behavior and output without affecting live factory traffic.
 
 ## Merging pull requests from the dashboard
 
