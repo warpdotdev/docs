@@ -8,27 +8,19 @@ sidebar:
 ---
 import { VARS } from '@data/vars';
 
-Pre-warmed sandboxes prepare compute before a Warp Factories run needs it, reducing cold-start delays.
-
-These Warp-hosted standby sandboxes incur compute usage while waiting in the pool and count toward [Warp-hosted capacity limits](/factories/warp-hosting/#concurrency).
+Pre-warmed sandboxes prepare compute ahead of time to reduce cold starts in Warp Factories. A pool is a group of sandboxes prepared for compatible runs. These Warp-hosted standby sandboxes incur compute usage while waiting in a pool and count toward [Warp-hosted capacity limits](/factories/warp-hosting/#concurrency).
 
 ## Pool preparation
 
-* **Worker pools** - Prepare a worker's environment, repositories, setup commands, harness, skills, and MCP configuration. Factory defaults apply separately to each worker's pool, not to one shared factory pool.
+* **Worker pools** - Prepare a worker's environment, repositories, setup commands, harness, skills, and MCP configuration. Factory defaults configure each worker's pool separately.
 * **Runner pools** - Prepare the runner's image, compute configuration, setup commands, and capabilities for compatible runs. They don't preload the worker's configured repositories, skills, or MCP servers.
-
-### Matching runs and cold-start fallback
-
-Warp tries the worker pool first, then a compatible runner pool. If neither supplies a ready sandbox, the run starts cold.
-
-Worker-pool preparation must match the run's environment, platform, image, instance shape, host, repositories and refs, setup commands, harness, and access configuration. Runner-pool matching checks the runner configuration and required capabilities instead. Worker-specific preparation happens after assignment to a runner pool.
 
 ## Requirements
 
 * [Editor or Admin access](/factories/permissions/) to configure the factory.
 * A Linux or macOS runner. Windows runners don't support pre-warmed sandboxes.
-* For [self-hosted execution](/factories/self-hosting/), a Docker, Kubernetes, or Direct backend. Command and Direct `target_dir` and `one_shot` modes don't support pre-warming. The worker's [`max_prewarmed_sandboxes`](/factories/self-hosting/reference/#config-file-fields) setting limits standby capacity.
-* For GitLab or Azure DevOps repositories in worker pools, a connected [GitLab factory account](/factories/integrations/gitlab/) or [Azure DevOps factory account](/factories/integrations/azure-devops/) authorized for those repositories. GitHub repositories are also supported.
+* For [self-hosted execution](/factories/self-hosting/), a Docker, Kubernetes, or Direct backend. Command and Direct `target_dir` and `one_shot` modes don't support pre-warming. Limit standby capacity with [`max_prewarmed_sandboxes` or `--max-prewarmed-sandboxes`](/factories/self-hosting/reference/#config-file-fields) on the worker.
+* For worker pools using GitLab repositories, an active [GitLab factory account](/factories/integrations/gitlab/). For Azure DevOps repositories, a [factory account ready to access the repositories](/factories/integrations/azure-devops/). GitHub repositories are also supported.
 * Any managed secrets used during worker-pool preparation must be [raw-value secrets](/factories/secrets/#creating-a-raw-value-secret) with non-reserved names.
 
 Runner pools don't support a factory network policy. Use a worker pool to preserve that policy.
@@ -39,36 +31,40 @@ Enable pre-warmed sandboxes during factory setup, inspect active pools on the **
 
 ### Enable during factory setup
 
-During [factory setup](/factories/quickstart/) in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, **Enable pre-warmed sandboxes** is on by default. It sets `strategy: auto` in worker defaults.
+During [factory setup](/factories/quickstart/) in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, **Enable pre-warmed sandboxes** is on by default. It sets `strategy: auto` in worker defaults. The card shows an "Additional compute cost" badge.
 
 To disable the default worker pool during setup, toggle off **Enable pre-warmed sandboxes**. Complete setup to save your selection. Other configured worker or runner pools can still supply pre-warmed sandboxes.
 
 ### Scaling strategies
 
-Choose a strategy for each pool:
-
 | Strategy | When to use it | Required fields | Optional fields |
 | --- | --- | --- | --- |
-| `auto` (recommended) | Adjust capacity to recent demand, retaining capacity through short lulls and scaling down when idle. | None | `min` (default `0`), `max`, `maxAge` |
-| `scheduled` | Target `max` during recurring UTC windows and `min` outside them. | `max` (at least `1`), `schedules` | `min` (default `0`), `maxAge` |
-| `fixed` | Keep a constant target of `max` sandboxes. Set `max: 0` to disable the pool. | `max` | `min` (defaults to and must equal `max`), `maxAge` |
+| `auto` (recommended) | Follow recent run demand. | None | `min`, `max`, `maxAge` |
+| `scheduled` | Keep more capacity during recurring UTC windows and less outside them. | `max`, `schedules` | `min`, `maxAge` |
+| `fixed` | Keep a constant standby target. | `max` | `min`, `maxAge` |
+
+For automatic and scheduled pools, `min` sets the minimum target and defaults to zero.
 
 If you declare `prewarmedPool` without setting `strategy`:
 
 * Without `max`, Warp uses `auto` scaling.
 * With `max`, Warp uses a `fixed` pool.
 
-To cap an auto-scaling pool, explicitly set `strategy: auto` and a positive `max`. Omitting `max` or setting `max: 0` with this strategy removes the explicit policy cap, not hosting limits.
+To cap an auto-scaling pool, explicitly set `strategy: auto` and a positive `max`. With this strategy, omitting the maximum or setting it to zero removes the explicit policy cap, not hosting limits.
 
 `min` and `max` accept integers from `0` to `50`. `min` cannot exceed a declared `max`, except when `strategy: auto` uses `max: 0`.
 
-<span id="auto-scaling-and-capacity-pressure" />
+Hosting limits and available capacity also constrain targets:
 
-Targets are capped by the plan's pool limit (`25` by default) on Warp-hosted compute, or `50` on self-hosted compute, and available capacity. On Warp-hosted compute, `auto` also reduces standby capacity as allocated CPU or memory approaches workspace limits, even below `min`. Fixed and scheduled pools retain their targets, but capacity limits still apply.
+* **Warp-hosted** - Your plan's pool limit, `25` by default.
+* **Self-hosted** - Up to `50`, further constrained by the worker's standby limit.
 
 #### Scheduled windows
 
-Only `scheduled` accepts `schedules`, with `1`–`32` windows. Each window has a five-field UTC `cron` expression (`minute hour day-of-month month day-of-week`) and `durationMinutes` from `1` to `10080` (7 days). Descriptors such as `@hourly` and timezone prefixes aren't supported.
+A scheduled pool targets its maximum during active windows and its minimum outside them. Only this strategy accepts `schedules`. Set a positive maximum and define `1`–`32` windows with these fields:
+
+* `cron` - A five-field UTC cron expression (`minute hour day-of-month month day-of-week`). Descriptors such as `@hourly` and timezone prefixes aren't supported.
+* `durationMinutes` - The window's length in whole minutes, from `1` to `10080` (7 days).
 
 For a target of three sandboxes on weekdays from 09:00 to 17:00 UTC and zero outside that window, use:
 
@@ -85,7 +81,9 @@ workerDefaults:
 
 #### Fixed pool
 
-To keep a target of two sandboxes for an existing runner, add this policy to its YAML file:
+For fixed pools, omitting `min` sets it equal to `max`. If you specify both, they must match. Setting the maximum to zero disables standby capacity.
+
+To target two sandboxes, add this policy to an existing runner's YAML file:
 
 ```yaml title="runners/linux-build.yaml"
 prewarmedPool:
@@ -97,23 +95,23 @@ prewarmedPool:
 
 ### Sandbox lifetime
 
-`maxAge` limits a sandbox's unassigned lifetime from allocation, not its eventual run duration. The default is `30m`. Set a whole-second duration between `10m` and `12h`, such as `2h` or `90m`, in the existing policy. The new value applies to newly allocated sandboxes, not those already waiting.
+By default, an unassigned sandbox has a 30-minute lifetime, measured from allocation. To change it, set `maxAge` in the existing policy to a whole-second duration from `10m` to `12h`, such as `2h` or `90m`. The change affects newly allocated sandboxes, not those already waiting or the duration of an assigned run.
 
 If you use a custom sandbox image, make sure it runs an up-to-date Warp runtime before setting `maxAge`.
 
 ### Configure in factory definition files
 
-Keep the setup commands used to prepare a pool independent of per-run context. Use [`assignmentCommands`](/factories/factory-as-code/#workerdefaultsassignmentcommands) or worker instructions for run-specific steps.
+The `setupCommands` used for pool preparation run during warming, before a run is assigned. Keep them independent of per-run context. Use [`assignmentCommands`](/factories/factory-as-code/#workerdefaultsassignmentcommands) or worker instructions for run-specific steps.
 
 1. Open your existing [factory definition](/factories/factory-as-code/#where-the-definition-lives). Add or edit `prewarmedPool` in the appropriate file, preserving unrelated settings:
 
    * `factory.yaml`: Set `workerDefaults.prewarmedPool` for worker defaults.
-   * `workers/<name>/worker.md`: Set `prewarmedPool` in an existing worker's frontmatter to replace its inherited policy. Use `false` to disable only that worker's pool. Its runs can still use a compatible runner pool.
+   * `workers/<name>/worker.md`: Set `prewarmedPool` in an existing worker's frontmatter to replace its inherited policy. Omit the field to inherit worker defaults.
    * `runners/<name>.yaml`: Set `prewarmedPool` for that runner's separate pool.
 
    Existing definitions can use the legacy `agentDefaults` and `agents/<name>/agent.md` spellings. An explicit worker policy replaces the whole inherited policy rather than merging fields. `true` and `null` aren't valid values.
 
-   For example, add this policy under your existing worker defaults to cap each worker pool at five sandboxes and set a two-hour lifetime:
+   For example, cap each worker pool at five sandboxes with a two-hour lifetime:
 
    ```yaml title="factory.yaml"
    workerDefaults:
@@ -126,15 +124,27 @@ Keep the setup commands used to prepare a pool independent of per-run context. U
 2. Apply the definition. For Warp-managed definitions, save in the factory dashboard. For repository-hosted definitions, merge into the factory's production branch. Confirm that the definition applied successfully, not only that the files saved.
 3. [Inspect the pool](#inspect-pools-in-compute-settings) to check preparation and health. A pool with a positive target prepares sandboxes as capacity permits. With `min: 0`, an idle `auto` pool or a `scheduled` pool outside its active window can be empty.
 
+To opt one worker out, add `prewarmedPool: false` to its existing frontmatter, preserving other fields and instructions:
+
+```markdown title="workers/nightly-audit/worker.md"
+---
+description: Runs low-frequency repository audits
+workerRole: CUSTOM
+prewarmedPool: false
+---
+```
+
+Its runs can still use a compatible runner pool. After applying the change, confirm in Compute settings that the worker's standby sandboxes retire. Runner-pool capacity can remain.
+
 <span id="sandbox-lifecycle" />
 
 ## Inspect pools in Compute settings
 
 1. Open your factory in the {VARS.FACTORY_WEB_APP}.
-2. Open **Settings**. Click **Compute**.
-3. In "Prewarmed sandboxes", find the pool. Use the **Runner**, **Agent type**, or **Target** filters to narrow the view.
+2. Open **Settings**, then click **Compute**.
+3. In "Prewarmed sandboxes", find the pool. Use the **Runner**, **Agent type**, or **Target** filters to narrow the view. Target options are **Warp-hosted** and **Self-hosted**.
 
-The inventory labels worker pools as "Agent pool" and runner pools as "Runner pool". Each row shows allocated CPU and memory, capacity share, and sandbox states.
+The inventory labels worker pools as "Agent pool" and runner pools as "Runner pool". Each row shows allocated CPU and memory, workspace capacity share, and sandbox states. Summary counters show allocating, warming, and ready sandbox totals.
 
 ### Sandbox states
 
@@ -143,13 +153,33 @@ The inventory labels worker pools as "Agent pool" and runner pools as "Runner po
 * **Ready** - Preparation is complete and the sandbox is available for assignment.
 * **Retiring** - The sandbox is leaving the pool.
 
-"Utilization" is the share of recorded outcomes that resulted in assignment: assignments divided by assignments plus sandboxes that reached ready but ended unassigned. Still-waiting sandboxes and preparation failures are excluded. Use this measure to review whether your pool capacity is being used.
+"Utilization" measures assignments divided by assignments plus sandboxes that reached ready but ended unassigned, within the reporting window. Still-waiting sandboxes and preparation failures are excluded. If sandboxes often end unassigned, review the target or schedule.
+
+### Auto-scaling and capacity pressure
+
+Automatic pools grow with demand, retain capacity through short lulls, then scale down to your minimum during extended idle periods. Demand alone doesn't scale below that minimum.
+
+On Warp-hosted compute, pressure on allocated CPU or memory can reduce automatic pools below their minimum. Fixed and scheduled pools retain their targets, but capacity limits still apply.
 
 ### When standby sandboxes retire
 
-Warp retires unassigned sandboxes as they approach expiry, when pool targets or available capacity decrease, or when configuration, image, secret, or platform changes make them incompatible. Preparation failures and unhealthy sandboxes also retire. Warp replenishes the pool when its policy and available capacity permit.
+Warp retires unassigned sandboxes when:
+
+* They approach their `maxAge` expiry.
+* The target decreases after a scheduled window ends, automatic demand decays, or you lower the configured size.
+* Workspace capacity pressure reduces the automatic pool's standby budget.
+* Factory configuration, runner image, secret, or platform changes make them incompatible.
+* Preparation fails or the sandbox becomes unhealthy.
+
+Warp replenishes the pool when its policy and available capacity permit.
 
 ## Troubleshooting
+
+### Matching runs and cold-start fallback
+
+Warp checks the worker pool first, then a compatible runner pool. If neither has a ready sandbox, the run starts cold. Worker-specific preparation happens after assignment to a runner pool.
+
+Worker pools must match the run's configuration, including repository refs, network policy, secrets, and repository credentials. Runner pools must match the runner configuration and required capabilities.
 
 ### Pool preparation is blocked or retrying
 
@@ -159,7 +189,12 @@ For "Prewarming paused" or "Allocation retrying", review the reported failures a
 
 ### Runs that skip pre-warmed pools
 
-Non-production factory branch runs, including child runs in that branch, benchmark trials, benchmark creation runs, Scorer runs, and retries after a failed pre-warmed start bypass pools and start cold.
+These runs bypass pre-warmed pools and start cold:
+
+* Non-production factory branch runs, including child runs scoped to that branch.
+* Benchmark trials and benchmark creation runs.
+* Scorer runs evaluating completed runs.
+* Retries after a failed pre-warmed start.
 
 For other cold starts, check for a [ready, compatible sandbox](#matching-runs-and-cold-start-fallback) and review pool health.
 
