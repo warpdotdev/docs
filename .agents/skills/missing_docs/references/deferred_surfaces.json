@@ -1,29 +1,4 @@
 {
   "schema_version": 1,
-  "deferred": [
-    {
-      "change": "cli_flag_added",
-      "surface": "secret: --client-secret",
-      "evidence": "Open PR #1315 (docs(factories): document GitHub signed commits, webhook wakeups, and Linear app secrets) documents secret: --client-secret; deferring until PR #1315 merges.",
-      "snapshot_fingerprint": "cf5693d0e70a666d44ebb6af4a4b0336441b977a3ae873d870e745f0de7cb59d"
-    },
-    {
-      "change": "cli_flag_added",
-      "surface": "secret: --client-secret-file",
-      "evidence": "Open PR #1315 (docs(factories): document GitHub signed commits, webhook wakeups, and Linear app secrets) documents secret: --client-secret-file; deferring until PR #1315 merges.",
-      "snapshot_fingerprint": "cf5693d0e70a666d44ebb6af4a4b0336441b977a3ae873d870e745f0de7cb59d"
-    },
-    {
-      "change": "cli_flag_added",
-      "surface": "secret: --webhook-secret",
-      "evidence": "Open PR #1315 (docs(factories): document GitHub signed commits, webhook wakeups, and Linear app secrets) documents secret: --webhook-secret; deferring until PR #1315 merges.",
-      "snapshot_fingerprint": "cf5693d0e70a666d44ebb6af4a4b0336441b977a3ae873d870e745f0de7cb59d"
-    },
-    {
-      "change": "cli_flag_added",
-      "surface": "secret: --webhook-secret-file",
-      "evidence": "Open PR #1315 (docs(factories): document GitHub signed commits, webhook wakeups, and Linear app secrets) documents secret: --webhook-secret-file; deferring until PR #1315 merges.",
-      "snapshot_fingerprint": "cf5693d0e70a666d44ebb6af4a4b0336441b977a3ae873d870e745f0de7cb59d"
-    }
-  ]
+  "deferred": []
 }
