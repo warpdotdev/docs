@@ -10,7 +10,7 @@ html:has(.docs-home) {
 }
 
 /* Standalone sidebar-less landing page container — centered across the full
-   viewport with deliberate editorial rhythm rather than stretching narrow prose. */
+   viewport with deliberate editorial rhythm and generous breathing room. */
 .main-pane main:has(.docs-home) .sl-container {
   max-width: 72rem;
   margin-inline: auto;
@@ -18,35 +18,35 @@ html:has(.docs-home) {
 
 main:has(.docs-home) .content-panel {
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
-  padding-block: clamp(2.5rem, 5vw, 4.25rem) 1.5rem;
+  padding-block: clamp(2.75rem, 5.5vw, 4.5rem) 1.75rem;
 }
 
 main:has(.docs-home) .content-panel + .content-panel {
   border: 0;
   padding-top: 0;
-  padding-bottom: 3rem;
+  padding-bottom: 3.5rem;
 }
 
 .main-pane .docs-home-title h1 {
-  font-size: clamp(2.125rem, 3.6vw, 3rem);
+  font-size: clamp(2.25rem, 3.6vw, 3rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.035em;
 }
 
 .main-pane .docs-home-title .page-subtitle {
-  margin-top: 0.875rem;
+  margin-top: 1rem;
   margin-bottom: 0;
   max-width: 40rem;
   font-size: 1.0625rem;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--sl-color-gray-2);
   text-wrap: pretty;
 }
 
 main:has(.docs-home) {
-  --home-gap: clamp(1rem, 2vw, 1.5rem);
-  --home-pad: clamp(1.125rem, 2.2vw, 1.5rem);
+  --home-gap: clamp(1.25rem, 2.2vw, 1.75rem);
+  --home-pad: 1.5rem;
   --home-line: var(--sl-color-hairline-light);
   --home-line-hover: color-mix(in srgb, var(--sl-color-gray-4) 55%, transparent);
   --home-surface: color-mix(in srgb, var(--sl-color-gray-6) 22%, var(--sl-color-bg));
@@ -64,7 +64,8 @@ main:has(.docs-home) {
   container-type: inline-size;
 }
 
-.docs-home :is(.sl-heading-wrapper, h2, h3, p, ul) {
+/* Zero-specificity reset so every component's explicit spacing rules apply cleanly. */
+:where(.docs-home) :where(.sl-heading-wrapper, h2, h3, p, ul) {
   margin: 0;
 }
 
@@ -80,7 +81,8 @@ main:has(.docs-home) {
 }
 
 /* --------------------------------------------------------------------------
-   Hero action bar: CTAs (left) + Search & Ask command bar (right)
+   Hero action bar: CTAs (left) + unified Search & Ask command bar (right)
+   All controls share one 2.75rem (44px) height for optical alignment.
    -------------------------------------------------------------------------- */
 .home-hero-bar {
   display: flex;
@@ -88,8 +90,8 @@ main:has(.docs-home) {
   align-items: center;
   justify-content: space-between;
   gap: 1rem 1.5rem;
-  margin-top: 1.75rem;
-  margin-bottom: 0.75rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
 }
 
 .home-cta-row {
@@ -103,11 +105,12 @@ main:has(.docs-home) {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.625rem 1.125rem;
-  border-radius: var(--sl-radius-md);
+  height: 2.75rem;
+  padding-inline: 1.25rem;
+  border-radius: var(--sl-radius-lg);
   font-size: var(--sl-text-sm);
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1;
   text-decoration: none;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
@@ -138,12 +141,12 @@ main:has(.docs-home) {
 .home-btn--secondary {
   background: transparent;
   color: var(--sl-color-white);
-  border: 1px solid var(--home-line-hover);
+  border: 1px solid var(--warp-control-border);
 }
 
 .home-btn--secondary:hover {
-  background: var(--home-surface-hover);
-  border-color: var(--sl-color-gray-3);
+  background: var(--warp-control-bg);
+  border-color: var(--warp-control-border-hover);
   color: var(--sl-color-white);
   text-decoration: none;
 }
@@ -152,17 +155,35 @@ main:has(.docs-home) {
   transform: translateY(2px);
 }
 
-/* Search & Ask command bar (replaces sidebar search on the standalone landing page) */
+/* Unified Search + Ask command bar using Warp's grayscale --warp-control-* ladder */
 .home-search-bar {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.25rem;
   width: min(100%, 24rem);
+  height: 2.75rem;
+  padding: 0.25rem;
+  border: 1px solid var(--warp-control-border);
+  border-radius: var(--sl-radius-lg);
+  background: var(--warp-control-bg);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
   min-width: 0;
 }
 
+:root[data-theme='light'] .home-search-bar {
+  background: var(--sl-color-bg);
+  box-shadow: 0 1px 3px rgb(10 13 18 / 0.06);
+}
+
+.home-search-bar:hover {
+  border-color: var(--warp-control-border-hover);
+}
+
 .home-search-bar site-search {
+  display: block;
   flex: 1 1 auto;
+  height: 100%;
   min-width: 0;
 }
 
@@ -173,34 +194,72 @@ main:has(.docs-home) {
   gap: 0.5rem;
   width: 100%;
   max-width: none;
-  height: 2.375rem;
-  padding-inline: 0.75rem 0.5rem;
-  border: 1px solid var(--home-line-hover);
-  border-radius: var(--sl-radius-md);
-  background: var(--home-surface);
-  color: var(--sl-color-gray-3);
+  height: 100%;
+  padding-inline: 0.625rem 0.5rem;
+  border: 0;
+  border-radius: calc(var(--sl-radius-lg) - 3px);
+  background: transparent;
+  color: var(--warp-control-text);
+  font-family: var(--sl-font);
   font-size: var(--sl-text-sm);
+  font-weight: 400;
+  line-height: 1;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.home-search-bar site-search button[data-open-modal]:hover {
+  background: color-mix(in srgb, var(--warp-control-bg-hover) 55%, transparent);
+  color: var(--warp-control-text-hover);
+}
+
+.home-search-bar site-search button[data-open-modal] svg {
+  color: var(--warp-control-icon);
+  flex: none;
 }
 
 /* Starlight hides the Search label below 50rem for its icon-only header button;
    keep it visible inside the full-width landing-page command bar. */
 .home-search-bar site-search button[data-open-modal] > span {
   display: inline;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .home-search-bar site-search button[data-open-modal] > kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
   margin-inline-start: auto;
-}
-
-.home-search-bar site-search button[data-open-modal]:hover {
-  border-color: var(--sl-color-gray-3);
-  color: var(--sl-color-white);
+  padding: 0.1875rem 0.375rem;
+  border: 1px solid var(--warp-control-border);
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-color-bg);
+  color: var(--sl-color-gray-3);
+  font-family: var(--sl-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
 }
 
 .home-search-bar .warp-kapa-button {
   flex: none;
-  height: 2.375rem;
-  border-radius: var(--sl-radius-md);
+  height: 100%;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--warp-control-border);
+  border-radius: calc(var(--sl-radius-lg) - 3px);
+  background: var(--sl-color-bg);
+  color: var(--sl-color-white);
+  font-family: var(--sl-font);
+  font-size: var(--sl-text-xs);
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.home-search-bar .warp-kapa-button:hover {
+  background: var(--warp-control-bg-hover);
+  border-color: var(--warp-control-border-hover);
+  color: var(--warp-control-text-hover);
 }
 
 /* --------------------------------------------------------------------------
@@ -210,38 +269,29 @@ main:has(.docs-home) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
   align-items: center;
-  gap: clamp(1.5rem, 3.5cqi, 3.5rem);
-  padding-top: 2.5rem;
+  gap: clamp(1.75rem, 4cqi, 3.75rem);
+  padding-top: 2.75rem;
   border-top: 1px solid var(--home-line);
 }
 
 .home-showcase__copy {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
-}
-
-.home-eyebrow {
-  font-family: var(--sl-font-mono);
-  font-size: var(--sl-text-2xs);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--sl-color-text-accent);
+  gap: 1rem;
 }
 
 .home-showcase__copy h2 {
-  font-size: clamp(1.375rem, 2.1vw, 1.625rem);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.22;
   letter-spacing: -0.025em;
   color: var(--sl-color-white);
 }
 
-.home-showcase__copy p:not(.home-eyebrow) {
+.home-showcase__copy p {
   color: var(--sl-color-gray-2);
-  font-size: var(--sl-text-sm);
-  line-height: 1.62;
+  font-size: 0.9375rem;
+  line-height: 1.65;
   text-wrap: pretty;
 }
 
@@ -261,14 +311,6 @@ main:has(.docs-home) {
   font-size: var(--sl-text-sm);
   font-weight: 500;
   text-decoration: none;
-}
-
-.home-inline-link--muted {
-  color: var(--sl-color-gray-3);
-}
-
-.home-inline-link--muted:hover {
-  color: var(--sl-color-white);
 }
 
 .home-inline-link svg {
@@ -292,8 +334,8 @@ main:has(.docs-home) {
 .home-showcase__media .video-embed {
   margin: 0;
   border: 1px solid var(--home-line);
-  border-radius: var(--sl-radius-md);
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.28);
+  border-radius: var(--sl-radius-lg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
 }
 
 .home-showcase__media .video-embed__poster img {
@@ -301,15 +343,15 @@ main:has(.docs-home) {
 }
 
 :root[data-theme='light'] .home-showcase__media .video-embed {
-  box-shadow: 0 8px 24px rgb(10 13 18 / 0.1);
+  box-shadow: 0 10px 28px rgb(10 13 18 / 0.1);
 }
 
 /* --------------------------------------------------------------------------
    Section headers
    -------------------------------------------------------------------------- */
 .home-section-head {
-  margin-top: 4rem;
-  margin-bottom: 1.5rem;
+  margin-top: 4.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .home-section-head h2 {
@@ -327,14 +369,14 @@ main:has(.docs-home) {
 }
 
 .home-section-lede {
-  margin-top: 0.375rem;
+  margin-top: 0.5rem;
   color: var(--sl-color-gray-3);
-  font-size: var(--sl-text-sm);
-  line-height: 1.5;
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 
 /* --------------------------------------------------------------------------
-   Products (sole card grid on the page)
+   Products (sole card grid on the page — generous internal typography rhythm)
    -------------------------------------------------------------------------- */
 .home-products {
   display: grid;
@@ -348,7 +390,7 @@ main:has(.docs-home) {
   grid-template-rows: subgrid;
   grid-row: span 4;
   overflow: hidden;
-  padding-bottom: calc(var(--home-pad) - 0.125rem);
+  padding-bottom: 1.375rem;
   border: 1px solid var(--home-line);
   border-radius: var(--sl-radius-lg);
   background: var(--sl-color-bg);
@@ -360,7 +402,7 @@ main:has(.docs-home) {
 }
 
 .home-products .sl-heading-wrapper {
-  padding-top: 1.25rem;
+  padding-top: 1.5rem;
 }
 
 .home-products h2 {
@@ -372,16 +414,19 @@ main:has(.docs-home) {
 }
 
 .home-products p {
-  margin-top: 0.5rem;
+  margin-top: 0.625rem;
   color: var(--sl-color-gray-3);
-  font-size: var(--sl-text-sm);
-  line-height: 1.58;
+  font-size: 0.90625rem;
+  line-height: 1.62;
   text-wrap: pretty;
 }
 
 .home-products ul {
-  margin-top: 1.125rem;
-  padding-top: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--home-line);
 }
 
@@ -460,30 +505,31 @@ main:has(.docs-home) {
    -------------------------------------------------------------------------- */
 .home-lower {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: start;
-  gap: clamp(2.5rem, 5cqi, 4.5rem);
-  margin-top: 4rem;
-  padding-top: 3rem;
-  padding-bottom: 2.5rem;
+  gap: clamp(3rem, 5.5cqi, 5rem);
+  margin-top: 4.5rem;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
   border-top: 1px solid var(--home-line);
 }
 
 /* Start here — icon-led hairline rows (no card boxes) */
 .home-starters {
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
   border-top: 1px solid var(--home-line);
 }
 
 .home-starter-row {
   position: relative;
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
+  grid-template-columns: 2.375rem minmax(0, 1fr);
   align-items: start;
-  gap: 1rem;
-  padding: 1.125rem 0.5rem;
+  gap: 1.125rem;
+  margin-inline: -0.75rem;
+  padding: 1.25rem 0.75rem;
   border-bottom: 1px solid var(--home-line);
-  border-radius: var(--sl-radius-sm);
+  border-radius: var(--sl-radius-md);
   transition: background-color 0.15s ease;
 }
 
@@ -495,9 +541,9 @@ main:has(.docs-home) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  margin-top: 0.125rem;
+  width: 2.375rem;
+  height: 2.375rem;
+  margin-top: 0.0625rem;
   border: 1px solid var(--home-line);
   border-radius: var(--sl-radius-md);
   background: var(--home-surface);
@@ -560,20 +606,20 @@ main:has(.docs-home) {
   transform: translateX(0.0625rem) rotate(45deg);
 }
 
-.docs-home .home-starter-body p {
-  margin-top: 0.25rem;
-  color: var(--sl-color-gray-3);
-  font-size: var(--sl-text-sm);
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-
-/* Related pages — lightweight typographic link directory (no cards) */
-.docs-home .home-related > p {
-  margin-top: 0.625rem;
+.home-starter-body p {
+  margin-top: 0.375rem;
   color: var(--sl-color-gray-3);
   font-size: var(--sl-text-sm);
   line-height: 1.58;
+  text-wrap: pretty;
+}
+
+/* Related pages — airy 2-column typographic link directory (no cards) */
+.home-related > p {
+  margin-top: 0.75rem;
+  color: var(--sl-color-gray-3);
+  font-size: 0.90625rem;
+  line-height: 1.62;
   text-wrap: pretty;
 }
 
@@ -587,15 +633,12 @@ main:has(.docs-home) {
   text-decoration: underline;
 }
 
-.docs-home .home-related ul {
-  margin-top: 1.25rem;
-}
-
 .home-related ul {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 1.5rem;
-  row-gap: 0;
+  column-gap: 2.25rem;
+  row-gap: 0.25rem;
+  margin-top: 1.75rem;
 }
 
 .home-related li {
@@ -606,9 +649,9 @@ main:has(.docs-home) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  min-height: 2.625rem;
-  padding-block: 0.5rem;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding-block: 0.6875rem;
   color: var(--sl-color-gray-1);
   font-size: var(--sl-text-sm);
   font-weight: 500;
@@ -650,7 +693,7 @@ main:has(.docs-home) {
 @container (width < 56rem) {
   .home-lower {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 3.5rem;
   }
 }
 
@@ -682,13 +725,23 @@ main:has(.docs-home) {
   .home-products li a {
     min-height: 2.5rem;
   }
+
+  .home-starter-row {
+    margin-inline: 0;
+    padding-inline: 0.25rem;
+  }
 }
 
 .home-footer {
   margin-top: 0;
+  padding-top: 2rem;
   flex-flow: row wrap;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.75rem 1.5rem;
   color: var(--sl-color-gray-3);
   font-size: var(--sl-text-xs);
+}
+
+.home-footer .company-links {
+  gap: 0.5rem 1.5rem;
 }

@@ -161,7 +161,7 @@ for (const href of ['/', '/factories/', '/factories/quickstart/', '/quickstart/'
 }
 
 const { document: home } = parseHTML(await readFile(new URL('index.html', output), 'utf8'));
-assert.deepEqual([...home.querySelectorAll('h1')].map((h) => h.textContent.trim()), ['Warp documentation']);
+assert.deepEqual([...home.querySelectorAll('h1')].map((h) => h.textContent.trim()), ['Getting started with Warp']);
 assert.equal(home.querySelector('[data-hub-prototype], #copy-dropdown-wrapper, .right-sidebar'), null);
 assert.ok(home.querySelector('main[data-pagefind-body]'));
 assert.equal(home.querySelector('.warp-topic-nav a[aria-current="page"]'), null);
