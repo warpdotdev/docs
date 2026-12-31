@@ -91,7 +91,7 @@ You can test a branch or pull request's configuration on a real prompt before me
 Where to start a test:
 
 * **Warp-managed branch review** - Open the branch's review page (from **Home** or **View PR** in the file editor) and click **Test changes** in the review action bar.
-* **GitHub pull request** - Open the test link Warp posts on the GitHub pull request.
+* **GitHub pull request** - Click **Test changes** in Warp's comment on an eligible unmerged pull request. Warp posts this link only when the pull request modifies files in the factory's definition directory from a non-production branch in the same repository (pull requests from forks do not receive the link).
 * **Self-improvement proposals** - Click **Test changes** on an open proposal row in **Self-improvement**.
 
 In the **Test changes** dialog, confirm the repository and branch, enter a prompt under "Test task", and submit. Warp starts a run using that branch's definition snapshot and opens the run in **Runs** so you can inspect its behavior and output without affecting live factory traffic.
