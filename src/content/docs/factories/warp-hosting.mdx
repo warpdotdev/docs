@@ -32,7 +32,7 @@ On [Enterprise](/enterprise/) plans, resources are configurable up to 32 vCPUs a
 
 Warp limits concurrent Warp-hosted work by total allocated CPU (vCPUs) and memory (GB) across your team or workspace, rather than by a fixed number of runs. How many runs execute at the same time depends on the [instance size](/factories/runners/#runner-settings-by-execution-host) each runner requests.
 
-Active Warp-hosted runs (including standalone cloud runs) and prewarmed sandboxes both count toward these limits. Runs that exceed the remaining vCPU or memory capacity wait in the queue until running sandboxes finish and release resources. Self-hosted runs do not count toward Warp-hosted limits.
+Active Warp-hosted runs (including standalone cloud runs) and [pre-warmed sandboxes](/factories/prewarmed-sandboxes/) both count toward these limits. Runs that exceed the remaining vCPU or memory capacity wait in the queue until running sandboxes finish and release resources. Self-hosted runs do not count toward Warp-hosted limits.
 
 ### Hosted capacity by plan
 
@@ -64,4 +64,5 @@ To interact with servers running in a sandbox from your own browser, ask the age
 
 * [{VARS.WARP_AUTOMATION_PLATFORM}](/platform/overview/) - Review shared cloud-agent capabilities
 * [Runners for Warp Factories](/factories/runners/) - Choose the operating system, architecture, and instance size
+* [Configuring pre-warmed sandboxes for Warp Factories](/factories/prewarmed-sandboxes/) - Keep standby sandboxes ready and control pool scaling
 * [Self-hosting overview](/factories/self-hosting/) - Run work on infrastructure you manage

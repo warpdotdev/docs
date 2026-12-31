@@ -475,6 +475,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							items: [
 								{ slug: 'factories/factory-as-code', label: 'Overview' },
 								{ slug: 'factories/link-existing-definition', label: 'Create from an existing definition' },
+								{ slug: 'factories/previewing-definition-changes', label: 'Preview definition changes' },
 							],
 						},
 						{ slug: 'factories/permissions', label: 'Permissions' },
@@ -494,6 +495,7 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 							items: [
 								{ slug: 'factories/warp-hosting', label: 'Warp-hosted execution' },
 								{ slug: 'factories/runners', label: 'Runners' },
+								{ slug: 'factories/prewarmed-sandboxes', label: 'Pre-warmed sandboxes' },
 								{
 									label: 'Environments',
 									collapsed: true,

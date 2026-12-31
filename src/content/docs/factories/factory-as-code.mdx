@@ -19,13 +19,23 @@ For copyable `workers/` definitions, see the [`blueprint` example](#blueprint) a
 Choose where to host the definition when you create a factory:
 
 * **Warp-managed (default)** - Edit the definition in the [{VARS.FACTORY_WEB_APP}](/factories/factory-dashboard/) or [clone its Git repository](/factories/factory-dashboard/#clone-a-warp-hosted-definition) to work locally. Push local changes to a separate branch, then review and merge them in the factory dashboard.
-* **Your own repository (GitHub, GitLab, or Azure DevOps)** - On the Scale and Enterprise plans for Warp Factories, keep the definition in your own GitHub, GitLab, or Azure DevOps repository (the Start plan uses Warp-hosted definitions). The web app links to the files in a read-only view. Merges to the branch linked to the factory update its definition. See [plan eligibility](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding).
+* **Your own repository (GitHub, GitLab, or Azure DevOps)** - On the Scale and Enterprise plans for Warp Factories, keep the definition in your own GitHub, GitLab, or Azure DevOps repository (the Start plan uses Warp-hosted definitions). Raw files in **Factory definition** are read-only, while saving edits in supported dashboard pages opens a proposal pull request or merge request against the linked branch. Merges to the linked branch update the factory's definition. See [Editing externally managed definitions](#editing-externally-managed-definitions), [Previewing definition changes](/factories/previewing-definition-changes/), and [plan eligibility](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding).
 
 Both modes share the file format. You can link a Warp-managed factory to GitHub later. If the definition is already stored in a GitHub, GitLab, or Azure DevOps repository, [create the factory from that definition](/factories/link-existing-definition/).
 
 The definition repository stores configuration, not the execution environment or run data. Configure [execution hosting](/factories/security/#choose-an-execution-host) and [run-data storage](/factories/self-hosting/data-storage/) separately.
 
 Work items, runs, and metrics live in the web app, not in the definition.
+
+### Editing externally managed definitions
+
+When your factory definition lives in a GitHub, GitLab, or Azure DevOps repository, editors and admins can propose changes from supported pages in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> without overwriting production directly. The connected code-host integration must have permission to create and push branches and open pull requests or merge requests in the repository.
+
+* **Supported pages** - **Blueprint**, **Workers**, **Automations** and **Webhooks**, **Scorers**, **Benchmarks**, **Self-improvement**, **Settings** (including runners), and custom **Metrics** dashboards.
+* **Proposal pull requests and merge requests** - Clicking **Save** (or **Propose changes** on custom **Metrics** dashboards) commits changes to a new `warp/factory-change-*` branch and opens a pull request or merge request targeting the production branch. Each save opens a separate proposal. Consecutive saves do not append to an earlier branch. A factory can have up to 25 active tracked proposal branches at once.
+* **Raw file browser** - **Factory definition** stays read-only (`Read-only. Edit in <forge>.`). Browse tracked branch files in **View changes** > **Files**, or edit files directly in your code host.
+
+To preview pending proposals, inspect validation errors, or merge eligible pull requests from the dashboard, see [Previewing definition changes](/factories/previewing-definition-changes/).
 
 ## Directory structure
 
@@ -711,6 +721,7 @@ workerDefaults:
 | <span id="agentdefaultssecrets" />`secrets` | No | No defaults declared here | Managed secrets inherited by workers without their own list. A worker-level list replaces this list; factory-wide [`secrets`](#secrets) still apply. |
 | <span id="agentdefaultsmcpservers" />`mcpServers` | No | No defaults declared here | MCP servers inherited by workers without their own map. A worker-level map replaces this map; factory-wide servers still apply. Uses the [`mcpServers`](#mcpservers) syntax. |
 | <span id="agentdefaultshooks" />`hooks` | No | No defaults declared here | Hook directories inherited by workers without their own list. A worker can replace this list or clear it with `hooks: []`; factory-wide [`hooks`](#hooks) still apply. Uses the [`hooks`](#hooks) syntax. |
+| `prewarmedPool` | No | No standby pool | Standby sandbox pool policy (`strategy`, `min`, `max`, `maxAge`, `schedules`) or `false` to opt out. Inherited by workers unless overridden. See [pre-warmed sandboxes](/factories/prewarmed-sandboxes/). |
 
 #### `workerDefaults.assignmentCommands`
 
@@ -1049,6 +1060,7 @@ The image supplies Node.js; the setup command checks that it's available. Use an
 | <span id="setupcommands" />`setupCommands` | No | No commands declared here | Shell commands that run in order while the sandbox is prepared. |
 | <span id="failuresessionretentionminutes" />`failureSessionRetentionMinutes` | No | Uses the environment setting | Keeps a failed session open for inspection for 1 through 60 minutes. |
 | `workerHost` | No | Uses `workerDefaults.workerHost` or the workspace default | Execution host for runs using this runner: `warp` for Warp-hosted compute, or a connected self-hosted worker ID. Overrides `workerDefaults.workerHost`, while an explicit worker, automation, or run `workerHost` takes precedence over the runner. Values starting with lowercase `warp` other than `warp` are reserved. |
+| `prewarmedPool` | No | No runner standby pool | Runner-scoped standby sandbox pool policy (`strategy`, `min`, `max`, `maxAge`, `schedules`) or `false`. See [pre-warmed sandboxes](/factories/prewarmed-sandboxes/). |
 
 ### `capabilities`
 
@@ -1599,6 +1611,7 @@ Replace `SELF_HOSTED_WORKER_ID` with the worker's ID and pair it with a runner w
 
 * [Factory MCP for coding agents](/factories/factory-mcp/) - Read schemas and validate definitions through an agent
 * [Factory-definition pull request checks](/factories/integrations/github/#factory-definition-pull-request-checks) - Review validation results and protect merges
+* [Previewing definition changes](/factories/previewing-definition-changes/) - Preview pending branches, inspect validation errors, and merge pull requests
 * [Factory dashboard](/factories/factory-dashboard/#edit-definitions-in-the-factory-definition-tab) - Edit a Warp-managed definition
 * [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples) - Copy complete factory definitions and validation workflows
 * [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Read the MIT-licensed specification, component guides, and portable JSON Schemas
