@@ -3646,6 +3646,237 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+  '/factory/{uid}/runners':
+    post:
+      summary: Create a Factory runner
+      description: Creates a runner in a Factory.
+      operationId: createFactoryRunner
+      tags:
+        - factory
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: uid
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryRunnerCreate'
+      responses:
+        '200':
+          description: Runner created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FactoryRunnerWriteResponse'
+        '202':
+          description: Runner creation proposed as a pull or merge request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FactoryChangeProposalResponse'
+        '400':
+          description: Invalid runner configuration.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: No permission to edit Factory runners.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Factory not found or inaccessible.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflicting runner name or concurrent source write.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Factory source does not support runner authoring.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  '/factory/{uid}/runners/{runner_uid}':
+    patch:
+      summary: Edit a Factory runner
+      description: Updates an existing runner in a Factory.
+      operationId: updateFactoryRunner
+      tags:
+        - factory
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: uid
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: runner_uid
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactoryRunnerPatch'
+      responses:
+        '200':
+          description: Runner updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FactoryRunnerWriteResponse'
+        '202':
+          description: Runner update proposed as a pull or merge request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FactoryChangeProposalResponse'
+        '400':
+          description: Invalid runner update.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: No permission to edit Factory runners.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Runner or Factory not found or inaccessible.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Concurrent source write or conflicting runner state.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Factory source does not support runner authoring.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      summary: Delete a Factory runner
+      description: Deletes a non-default runner in a Factory.
+      operationId: deleteFactoryRunner
+      tags:
+        - factory
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: uid
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: runner_uid
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Runner deleted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FactoryRunnerDeleteResponse'
+        '202':
+          description: Runner deletion proposed as a pull or merge request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FactoryChangeProposalResponse'
+        '400':
+          description: Runner cannot be deleted (e.g. default runner).
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Authentication required
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: No permission to delete Factory runners.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Runner or Factory not found or inaccessible.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Concurrent source write.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Factory source does not support runner authoring.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
   '/factory/{uid}/metrics':
     get:
       summary: Get factory metrics
@@ -7276,6 +7507,9 @@ components:
       required:
         - download_url
       properties:
+        artifact_uid:
+          type: string
+          description: 'Unique identifier for the companion thumbnail artifact, resolvable via GET /api/v1/agent/artifacts/{uid}.'
         download_url:
           type: string
           format: uri
@@ -12618,6 +12852,12 @@ components:
                 When true, follow-ups sent with a service account's API key are
                 accepted even though restrict_followups_to_starter is true. Has
                 no effect while restrict_followups_to_starter is false.
+            delegation:
+              allOf:
+                - $ref: '#/components/schemas/FactoryDelegationConfig'
+              description: |
+                Cross-factory delegation settings for this Factory. Omitted
+                when cross-factory communication is disabled on the server.
             integrations:
               type:
                 - array
@@ -12663,6 +12903,22 @@ components:
             - string
             - 'null'
           description: 'Creator''s email, when available.'
+    FactoryPrewarmedPoolConfig:
+      type: object
+      description: Pre-warmed standby sandbox pool configuration.
+      required:
+        - strategy
+      properties:
+        strategy:
+          type: string
+          enum:
+            - auto
+        min:
+          type: integer
+          minimum: 0
+        max:
+          type: integer
+          minimum: 0
     FactoryAgentDefaults:
       type: object
       description: |
@@ -12713,6 +12969,12 @@ components:
           description: |
             Default worker host for the factory's named agents. Empty when
             unset, in which case the workspace default applies.
+        prewarmed_pool:
+          allOf:
+            - $ref: '#/components/schemas/FactoryPrewarmedPoolConfig'
+          description: |
+            Default pre-warmed standby sandbox pool policy inherited by the
+            factory's named agents.
     FactoryScorerDefaults:
       type: object
       description: |
@@ -12814,6 +13076,21 @@ components:
           minimum: 1
           maximum: 50
           description: Per-agent count of distinct scored-failing source runs that triggers scheduled self-improvement when the Factory declares no `failed_run_threshold`.
+    FactoryDelegationConfig:
+      type: object
+      additionalProperties: false
+      required:
+        - allow_from
+      properties:
+        allow_from:
+          type: array
+          items:
+            type: string
+          description: |
+            Normalized caller tokens allowed to delegate runs into this Factory
+            (for example `team:foreman`, `team:coordinator`, `factory:<alias-or-uid>`,
+            `factory:<alias-or-uid>/<agent>`, or `factory:<alias-or-uid>/*`).
+            An empty array means delegation into this Factory is disabled.
     FactoryScoringConfig:
       type: object
       required:
@@ -13112,6 +13389,130 @@ components:
             The canonical <source>:<id> ticket reference the run was
             stamped with, either the caller-supplied ticket_ref or a
             minted adhoc reference.
+    FactoryRunnerOs:
+      type: string
+      enum:
+        - LINUX
+        - MACOS
+        - WINDOWS
+    FactoryRunnerInstanceShape:
+      type: object
+      required:
+        - vcpus
+        - memory_gb
+      properties:
+        vcpus:
+          type: integer
+        memory_gb:
+          type: integer
+    FactoryRunnerLinuxConfig:
+      type: object
+      required:
+        - docker_image
+      properties:
+        docker_image:
+          type: string
+        registry_credential_secret_name:
+          type: string
+          nullable: true
+    FactoryRunnerMacConfig:
+      type: object
+      properties:
+        version:
+          type: string
+          nullable: true
+    FactoryRunnerCreate:
+      type: object
+      required:
+        - name
+        - os
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        os:
+          $ref: '#/components/schemas/FactoryRunnerOs'
+        setup_commands:
+          type: array
+          items:
+            type: string
+        instance_shape:
+          allOf:
+            - $ref: '#/components/schemas/FactoryRunnerInstanceShape'
+          nullable: true
+        failure_session_retention_minutes:
+          type: integer
+          nullable: true
+        linux:
+          allOf:
+            - $ref: '#/components/schemas/FactoryRunnerLinuxConfig'
+          nullable: true
+        mac:
+          allOf:
+            - $ref: '#/components/schemas/FactoryRunnerMacConfig'
+          nullable: true
+        make_default:
+          type: boolean
+    FactoryRunnerPatch:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        os:
+          $ref: '#/components/schemas/FactoryRunnerOs'
+        setup_commands:
+          type: array
+          items:
+            type: string
+        instance_shape:
+          allOf:
+            - $ref: '#/components/schemas/FactoryRunnerInstanceShape'
+          nullable: true
+        failure_session_retention_minutes:
+          type: integer
+          nullable: true
+        linux:
+          allOf:
+            - $ref: '#/components/schemas/FactoryRunnerLinuxConfig'
+          nullable: true
+        mac:
+          allOf:
+            - $ref: '#/components/schemas/FactoryRunnerMacConfig'
+          nullable: true
+        unset_fields:
+          type: array
+          items:
+            type: string
+        make_default:
+          type: boolean
+    FactoryRunnerWriteResponse:
+      type: object
+      required:
+        - uid
+        - name
+        - commit_sha
+      properties:
+        uid:
+          type: string
+        name:
+          type: string
+        commit_sha:
+          type: string
+    FactoryRunnerDeleteResponse:
+      type: object
+      required:
+        - uid
+        - commit_sha
+      properties:
+        uid:
+          type: string
+        commit_sha:
+          type: string
     FactoryRepositoryCodeForge:
       type: string
       description: The concrete source-control provider hosting a repository.
