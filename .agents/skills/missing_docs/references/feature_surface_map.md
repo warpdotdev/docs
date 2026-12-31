@@ -817,6 +817,11 @@ PUT /inference-providers/{owner_type}/{owner_uid}/{uid} -> internal
 POST /notifications/{notification_uid}/respond -> internal
 POST /projects/{project_uid}/coordinator-run/stop -> internal
 POST /projects/{project_uid}/join -> internal
+# Unreleased public_api routes absent from developers/agent-api-openapi.yaml at
+# warp-server f0f45c1eea (2026-12-30). Recheck public publication and GA individually.
+POST /factory/{uid}/runners -> internal
+PATCH /factory/{uid}/runners/{runner_uid} -> internal
+DELETE /factory/{uid}/runners/{runner_uid} -> internal
 GET /projects/{project_uid}/trace -> internal
 GET /shared-factory-components/warp -> internal
 GET /shared-factory-components/warp/definition -> internal
@@ -1028,6 +1033,8 @@ terminal/entry
 terminal/more-features
 terminal/sessions
 terminal/warpify
+# Retired Referral program notice page (delisted from src/sidebar.ts in PR #1336); kept for existing links.
+support-and-community/community/refer-a-friend
 terminal/windows
 # The Jira integration page left draft status and is now listed in src/sidebar.ts,
 # so its allowlist entry was pruned.
