@@ -69,10 +69,19 @@ main:has(.docs-home) {
   margin: 0;
 }
 
-/* Starlight's inline headings reserve space for article anchor links. */
+/* Starlight's markdown headings add large article margins and reserve anchor space. */
+.sl-markdown-content .docs-home .sl-heading-wrapper,
+.sl-markdown-content .docs-home .sl-heading-wrapper :is(h2, h3) {
+  margin: 0;
+}
+
 .docs-home .sl-heading-wrapper :is(h2, h3) {
   display: block;
   padding-inline-end: 0;
+}
+
+.sl-markdown-content .docs-home .home-showcase__copy p {
+  margin: 0;
 }
 
 .docs-home ul {
