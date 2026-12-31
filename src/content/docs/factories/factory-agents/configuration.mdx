@@ -37,7 +37,7 @@ The blueprint's stage procedures and routing take precedence over workflow instr
 
 ## Edit worker settings and instructions
 
-If your factory definition is hosted by Warp, edit worker settings in the factory web app. If the definition is hosted in your own GitHub, GitLab, or Azure DevOps repository, settings are read-only in the app; edit the [definition files in your repository](/factories/factory-as-code/#where-the-definition-lives) instead.
+Edit worker settings in the factory web app. On a Warp-managed factory, saving commits directly. On a factory hosted in your own GitHub, GitLab, or Azure DevOps repository, saving opens a proposal pull request or merge request in your repository, or you can edit the [definition files](/factories/factory-as-code/#where-the-definition-lives) directly. See [Editing externally managed definitions](/factories/factory-as-code/#editing-externally-managed-definitions).
 
 1. In the web app sidebar, click your factory to expand it, then click **Workers**.
 
@@ -98,7 +98,7 @@ With [editing access](#prerequisites):
 
 ### Factory definition hosted in your own repository
 
-You need permission to propose and merge definition changes. The factory web app shows these files read-only.
+You need permission to propose and merge definition changes.
 
 1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, expand your factory, open **Settings**, and follow the definition repository link.
 2. In your GitHub, GitLab, or Azure DevOps repository, propose model changes in the existing definition files. Check factory defaults, workers including the foreman, and any automation or feature overrides.
