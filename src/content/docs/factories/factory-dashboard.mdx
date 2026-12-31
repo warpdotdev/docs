@@ -16,7 +16,7 @@ Select a factory in the sidebar to open its pages. **Metrics**, **Runs**, **MCPs
 
 To send work to a factory's foreman, click **New Chat** in the sidebar. In the dropdown below the prompt input, choose your factory, enter a request, then click the send arrow.
 
-Use **Factory definition** to edit a definition hosted by Warp or browse an externally managed repository read-only. On externally managed factories, saving edits in supported dashboard pages opens a pull request or merge request in your repository, and you can preview pending branch changes from **Pending config changes** in the sidebar. See [Editing and previewing factory definitions](/factories/editing-and-previewing-definitions/).
+Use **Factory definition** to edit a definition hosted by Warp or browse an externally managed repository read-only. On externally managed factories, saving edits in supported dashboard pages opens a pull request or merge request in your repository, and you can preview pending branch changes from the sidebar branch picker (**Viewing BRANCH**). See [Editing and previewing factory definitions](/factories/editing-and-previewing-definitions/).
 
 To create credentials or grant workers access, see [managing secrets for factory workers](/factories/secrets/).
 
@@ -93,7 +93,7 @@ The automation editor doesn't change execution settings. Worker-targeted automat
 **Factory definition** is the factory dashboard's view of the definition files described in [Factory definition as code](/factories/factory-as-code/). Where the definition lives decides what you get:
 
 * **Hosted by Warp** - Browse and edit the definition files, or clone the repository to work locally. Saving in the editor commits changes to the branch you selected.
-* **Hosted in your own repository (GitHub, GitLab, or Azure DevOps)** - Browse raw definition files read-only (including non-default branches). Edit configuration from supported dashboard pages to open proposal pull requests or merge requests, or preview and merge pending changes from **View changes**. See [Editing and previewing factory definitions](/factories/editing-and-previewing-definitions/).
+* **Hosted in your own repository (GitHub, GitLab, or Azure DevOps)** - Browse raw definition files read-only in **Factory definition** (or inspect tracked branch files in **View changes** > **Files**). Edit configuration from supported dashboard pages to open proposal pull requests or merge requests, or preview and merge pending changes from **View changes**. See [Editing and previewing factory definitions](/factories/editing-and-previewing-definitions/).
 * **Live-managed** - The factory is managed through the API, so there are no definition files to browse.
 
 When a worker proposes a change to a definition hosted by Warp, a spec review for the branch appears on [Home](/factories/factory-home/) when the **Waiting on you** filter is selected. Open the spec review to comment on the diff, select **Request changes** to send feedback to the worker, or select **Approve & merge** to merge the change.
@@ -128,8 +128,8 @@ To update the factory, push your changes to a separate branch, then review and m
 
    Replace `PATH_TO_CHANGED_FILE` with each file you edited.
 
-3. Return to the factory dashboard and select your feature branch (`update-review-instructions` in this example) from **Pending config changes** in the sidebar to preview it. To make further file edits on that branch, open **View changes** > **Files**, click **Edit files**, save your changes, then click **Done editing**.
-4. Click the three-dot menu next to **Save**, then click **Create PR** to open a pull request to merge your branch into the production branch.
+3. Return to the factory dashboard, click **Viewing BRANCH** in the sidebar (or **Switch branch (BRANCH)** when collapsed), and select your feature branch (`update-review-instructions` in this example) under "Pending config changes".
+4. Open **View changes** > **Files** and click **Edit files**. If you make further edits, click **Save** to commit them to that branch. While in edit mode, click the three-dot menu in the editor header, then click **Create PR** (or **View PR** if a review already exists) to open the branch review.
 5. Inspect the diff and merge checks. If authorized, click **Approve & merge**, then confirm.
 
 ## Score and benchmark

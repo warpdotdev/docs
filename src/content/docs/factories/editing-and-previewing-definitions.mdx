@@ -27,7 +27,7 @@ Supported dashboard surfaces for proposal edits:
 
 Each save creates a new branch with the prefix `warp/factory-change-` and opens a separate pull request or merge request. Consecutive saves do not append commits to an earlier proposal. A factory can have up to 25 active tracked proposal branches at once. If you reach the limit, merge or close open proposals before creating more.
 
-The raw file browser in **Factory definition** stays read-only for externally managed factories (`Read-only. Edit in <forge>.`). You can still browse files on non-default branches in **Factory definition**, or edit files directly in your code host.
+The raw file browser in **Factory definition** stays read-only for externally managed factories (`Read-only. Edit in <forge>.`). To browse files on a tracked branch or pull request, select it in the sidebar branch picker and open **View changes** > **Files**. To open any other branch directly in the read-only **Factory definition** viewer, include `branch=BRANCH_NAME` with `view=files` (or `path=FILE_PATH`) in the page URL, or edit files directly in your code host.
 
 ### Propose a change from the factory dashboard
 
@@ -37,8 +37,8 @@ Prerequisites:
 * A factory linked to a GitHub, GitLab, or Azure DevOps repository whose connected Warp app has permission to push branches and open pull requests or merge requests.
 
 1. Open the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> and select your factory in the sidebar.
-2. Open any supported configuration page, such as **Workers**, **Automations**, **Blueprint**, or **Settings**, and make your edits.
-3. Click **Save**.
+2. Open a supported configuration page and make your edits. For example, click **Workers**, open a worker, and update its model or prompt.
+3. Click **Save** (or **Propose changes** on custom **Metrics** dashboards).
 
 Warp commits your changes to a new `warp/factory-change-*` branch, opens a pull request or merge request targeting the production branch, and queues a preview sync. Your production factory stays unchanged until the pull request or merge request merges.
 
@@ -46,7 +46,7 @@ Warp commits your changes to a new `warp/factory-change-*` branch, opens a pull 
 
 Both externally managed and Warp-managed factories support read-only previews of pending branches, pull requests, and merge requests directly in the factory dashboard. Previewing lets you inspect how a branch changes workers, automations, blueprints, and settings before merging.
 
-When a factory has open branches or pull requests, **Pending config changes** appears in the factory sidebar. Selecting a change switches the sidebar header to a preview chip labeled "Preview" (or "Preview · Draft" for draft pull requests) and "Read-only", with controls to open **View changes** or click **Exit preview**.
+When a factory has open branches or pull requests, the sidebar branch picker shows **Viewing BRANCH** (for example, **Viewing main**), or a branch icon with tooltip **Switch branch (BRANCH)** when the sidebar is collapsed. Open the picker and select a change under "Pending config changes" to enter preview mode. The sidebar switches to a preview chip labeled "Preview" (or "Preview · Draft" for draft pull requests) and "Read-only", with controls to open **View changes** or click **Exit preview**.
 
 While a preview is active:
 
@@ -57,9 +57,9 @@ While a preview is active:
 ### Preview a pending change
 
 1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, select your factory in the sidebar.
-2. Click **Pending config changes** in the sidebar, then search for and select an open pull request, merge request, or branch.
+2. Click **Viewing BRANCH** in the sidebar (or **Switch branch (BRANCH)** when collapsed), then search for and select an open pull request, merge request, or branch under "Pending config changes".
 3. Navigate across configuration tabs such as **Blueprint**, **Workers**, and **Automations** to inspect the proposed configuration.
-4. Click **Exit preview** in the sidebar preview chip, or select **Production** in the picker, to return to the live factory configuration.
+4. Click **Exit preview** in the sidebar preview chip, or open the branch picker and select **Production**, to return to the live factory configuration.
 
 ## Reviewing diffs, validation errors, and files
 
@@ -78,7 +78,7 @@ If you do not have permission to run definition validation on the factory, **Vie
 
 For open changes on Warp-managed definitions, you can edit definition files directly on the previewed branch without leaving the dashboard. This control is not available for externally managed factories.
 
-1. Select the branch from **Pending config changes** in the sidebar.
+1. Open the sidebar branch picker (**Viewing BRANCH**) and select the branch under "Pending config changes".
 2. Click **View changes**, then switch to the **Files** tab.
 3. Click **Edit files** to open the file editor on that branch.
 4. Make your edits and click **Save** to commit them to the branch.
@@ -86,9 +86,15 @@ For open changes on Warp-managed definitions, you can edit definition files dire
 
 ## Testing changes before merging
 
-Use **Test changes** to run a test against a branch or pull request's configuration before merging it into production. Warp resolves the branch's current definition snapshot so you can verify worker behavior on real inputs without affecting live factory traffic.
+You can test a branch or pull request's configuration on a real prompt before merging it into production. **Test changes** is available for GitHub-hosted and Warp-hosted factories. Pull-request testing is not currently available for GitLab or Azure DevOps definitions.
 
-**Test changes** is available for GitHub-hosted and Warp-hosted factories. Pull-request testing is not currently available for GitLab or Azure DevOps definitions.
+Where to start a test:
+
+* **Warp-managed branch review** - Open the branch's review page (from **Home** or **View PR** in the file editor) and click **Test changes** in the review action bar.
+* **GitHub pull request** - Open the test link Warp posts on the GitHub pull request.
+* **Self-improvement proposals** - Click **Test changes** on an open proposal row in **Self-improvement**.
+
+In the **Test changes** dialog, confirm the repository and branch, enter a prompt under "Test task", and submit. Warp starts a run using that branch's definition snapshot and opens the run in **Runs** so you can inspect its behavior and output without affecting live factory traffic.
 
 ## Merging pull requests from the dashboard
 
@@ -97,17 +103,18 @@ For externally managed factories on GitHub, GitLab, or Azure DevOps, you can mer
 To merge from the dashboard, all of the following must hold:
 
 * You have edit permission on the factory.
+* The connected code-host credentials have permission to merge pull requests or merge requests in the repository.
 * The pull request or merge request is open and not marked as a draft.
 * The target branch matches the factory's production branch.
 * The branch has no merge conflicts and passes repository branch protection, required checks, and required reviews.
 
 ### Merge an eligible change
 
-1. Select the pull request or merge request from **Pending config changes** and open **View changes**.
+1. Open the sidebar branch picker (**Viewing BRANCH**), select the pull request or merge request under "Pending config changes", and click **View changes**.
 2. Confirm the diff and validation checks are clean.
 3. Click **Merge PR** (or **Merge MR** for GitLab), review the source and target branches in the confirmation dialog, and confirm.
 
-Warp merges the change using the repository's configured default merge method and queues a production sync so the running factory picks up the updated definition.
+On GitHub, Warp selects an allowed merge method for the repository, or adds the pull request to the merge queue when a merge queue is enabled. Production updates after the merge lands on the code host and Warp syncs the production branch.
 
 ## Related pages
 
