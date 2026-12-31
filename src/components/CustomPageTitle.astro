@@ -1,5 +1,6 @@
 ---
 import CopyPageButton from './CopyPageButton.astro';
+import { isProductDirectoryPath } from '../lib/docs-hub-prototype.mjs';
 
 const title = Astro.locals.starlightRoute.entry.data.title;
 // Surface the page's `description` frontmatter as a visible subtitle below
@@ -42,6 +43,8 @@ const eyebrow = topicLabel && parentGroup && parentGroup !== topicLabel
   : topicLabel;
 ---
 
+{!isProductDirectoryPath(Astro.url.pathname) && (
+<>
 {eyebrow && <p class="page-eyebrow">{eyebrow}</p>}
 {/* Source order is H1 -> description -> Copy menu so that the text directly
    after `</h1>` in the raw HTML is the page's own summary, not menu labels.
@@ -55,6 +58,8 @@ const eyebrow = topicLabel && parentGroup && parentGroup !== topicLabel
     <CopyPageButton />
   </div>
 </div>
+</>
+)}
 
 <style>
   .page-title-row {

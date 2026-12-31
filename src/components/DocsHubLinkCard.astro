@@ -1,0 +1,34 @@
+---
+interface Props {
+	title: string;
+	description: string;
+	href: string;
+	kind: 'starter' | 'next-step' | 'resource';
+}
+const { title, description, href, kind } = Astro.props;
+---
+
+<article
+	class="documentation-card"
+	data-hub-starter={kind === 'starter' ? true : undefined}
+	data-hub-next-step={kind === 'next-step' ? true : undefined}
+	data-hub-resource-card={kind === 'resource' ? true : undefined}
+>
+	<h3>
+		<a href={href} data-hub-destination={kind !== 'resource' ? true : undefined} data-hub-resource={kind === 'resource' ? true : undefined}>
+			<span>{title}</span><span aria-hidden="true">→</span>
+		</a>
+	</h3>
+	<p>{description}</p>
+</article>
+
+<style>
+	.documentation-card { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; min-height: 10rem; padding: 1.375rem; border: 1px solid var(--hub-line); border-radius: 12px; background: var(--hub-surface); }
+	.documentation-card :is(h3, p) { margin: 0; }
+	.documentation-card h3 { font-size: 1rem; font-weight: 600; line-height: 1.5; letter-spacing: -0.02em; }
+	.documentation-card a { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; color: var(--hub-ink); text-decoration: none; }
+	.documentation-card a > span:last-child { flex: none; color: var(--sl-color-text-accent); }
+	.documentation-card a:hover { color: var(--sl-color-text-accent); }
+	.documentation-card a:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 4px; border-radius: 5px; }
+	.documentation-card p { color: var(--hub-muted); font-size: 0.8125rem; line-height: 1.75; }
+</style>

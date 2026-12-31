@@ -35,8 +35,8 @@ function extractStyles(source: string) {
 // Execute production source, not a second implementation of its event handling.
 // Pagefind result rendering and React state setters are fixture-owned; the
 // Starlight dialog controller and Kapa openPanel callback come from their sources.
-const sidebarSource = readFileSync(new URL('../../src/components/CustomSidebar.astro', import.meta.url), 'utf8');
-const sidebarScript = extractScript(sidebarSource, true);
+const enhancementSource = readFileSync(new URL('../../src/components/SearchEnhancements.astro', import.meta.url), 'utf8');
+const enhancementScript = extractScript(enhancementSource, true);
 const starlightSource = readFileSync(new URL('../../node_modules/@astrojs/starlight/components/Search.astro', import.meta.url), 'utf8');
 const controllerSource = extractScript(starlightSource);
 const transpile = (source: string) => ts.transpileModule(source, {
@@ -74,8 +74,9 @@ declare global {
 	}
 }
 
-function fixture(configured: boolean) {
+function fixture(configured: boolean, earlyEnhancements = false) {
 	return `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>
+		${earlyEnhancements ? `<script>${enhancementScript}</script>` : ''}
 		<site-search data-translations="{}">
 			<button data-open-modal disabled>Search</button>
 			<dialog aria-label="Search"><div class="dialog-frame">
@@ -124,15 +125,15 @@ function fixture(configured: boolean) {
 			document.querySelector('.warp-kapa-button')?.addEventListener('click', openPanel);
 		</script>
 		<script>${searchController}</script>
-		<script>${sidebarScript}</script>
+		<script>${enhancementScript}</script>
 	</body></html>`;
 }
 
-async function mount(page: Page, configured = true) {
+async function mount(page: Page, configured = true, earlyEnhancements = false) {
 	const blocked: string[] = [];
 	await page.route('**/*', async (route) => {
 		if (route.request().url() === fixtureUrl) {
-			await route.fulfill({ contentType: 'text/html', body: fixture(configured) });
+			await route.fulfill({ contentType: 'text/html', body: fixture(configured, earlyEnhancements) });
 		} else {
 			blocked.push(route.request().url());
 			await route.abort();
@@ -152,6 +153,41 @@ test('script extraction handles uppercase tags, attributes, comments, and Unicod
 <script is:inline>const enhancement = true;</script>`;
 	expect(extractScript(source)).toBe('const controller = true;');
 	expect(extractScript(source, true)).toBe('const enhancement = true;');
+});
+
+test('initialization before markup waits for parsing and repeated installation stays idempotent', async ({ page }) => {
+	await mount(page, true, true);
+	await expect(page.locator('site-search dialog')).toHaveAttribute('data-warp-search-enhanced', 'true');
+	await page.addScriptTag({ content: enhancementScript });
+	await page.addScriptTag({ content: enhancementScript });
+	await expect(page.locator('#warp-search-footer')).toHaveCount(1);
+	await expect(page.locator('#warp-search-ask-ai')).toHaveCount(1);
+	await expect(page.locator('.warp-search-breadcrumb')).toHaveCount(2);
+	await page.keyboard.press('ArrowDown');
+	await expect(page.getByRole('link', { name: 'First guide' }).locator('..')).toHaveClass(/warp-search-selected/);
+	await expect(page.locator('.pagefind-ui__result-nested')).not.toHaveClass(/warp-search-selected/);
+	await page.locator('#warp-search-ask-ai').focus();
+	await page.keyboard.press('Enter');
+	expect(await page.evaluate(() => window.__searchTest)).toMatchObject({ askOpens: 1, submissions: 0 });
+});
+
+test('a queued close event cannot tear down a newly reopened search dialog', async ({ page }) => {
+	await mount(page);
+	await page.locator('site-search dialog').evaluate((dialog: HTMLDialogElement) => {
+		dialog.close();
+		document.querySelector<HTMLButtonElement>('site-search [data-open-modal]')!.click();
+	});
+	await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+	await expect(page.locator('site-search dialog')).toBeVisible();
+	await expect(page.locator('body')).toHaveAttribute('data-search-modal-open', '');
+	await expect(page.locator('#warp-search-footer')).toHaveCount(1);
+	await page.getByRole('textbox', { name: 'Search docs' }).focus();
+	await page.keyboard.press('ArrowDown');
+	await expect(page.getByRole('link', { name: 'First guide' }).locator('..')).toHaveClass(/warp-search-selected/);
+	await page.getByRole('link', { name: 'First guide' }).click();
+	await expect(page).toHaveURL(`${fixtureUrl}#first`);
+	await expect(page.locator('site-search dialog')).not.toBeVisible();
+	await expect(page.locator('#warp-search-footer')).toHaveCount(0);
 });
 
 test('Tab and Shift+Tab preserve native Clear and Cancel activation', async ({ page }) => {

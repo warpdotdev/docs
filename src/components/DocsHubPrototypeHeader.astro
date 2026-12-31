@@ -1,0 +1,32 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import SiteTitle from './CustomSiteTitle.astro';
+import KapaLauncher from './KapaLauncher.astro';
+---
+
+<div class="hub-header">
+	<div class="hub-brand">
+		<SiteTitle />
+		<a href="/">Current docs</a>
+	</div>
+	<div class="hub-tools">
+		<Search />
+		<KapaLauncher />
+		<ThemeSelect />
+	</div>
+</div>
+
+<style>
+	.hub-header, .hub-brand, .hub-tools { display: flex; align-items: center; gap: 1rem; }
+	.hub-header { justify-content: space-between; width: 100%; }
+	.hub-brand { flex-shrink: 0; }
+	.hub-brand a { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); white-space: nowrap; }
+	.hub-tools { min-width: 0; }
+	.hub-tools :global(site-search) { display: block; min-width: 0; }
+	.hub-tools :global(button[data-open-modal]) { min-width: 2.5rem; }
+	@media (max-width: 35rem) {
+		.hub-header, .hub-brand, .hub-tools { gap: 0.5rem; }
+		.hub-brand > a { display: none; }
+	}
+</style>

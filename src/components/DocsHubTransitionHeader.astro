@@ -1,0 +1,118 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import SiteTitle from './CustomSiteTitle.astro';
+import KapaLauncher from './KapaLauncher.astro';
+import WarpTopicNav from './WarpTopicNav.astro';
+import DocsHubHomeState from './DocsHubHomeState.astro';
+import { hubResources } from '../data/docs-hub-prototype';
+import { hubHomePath, hubTreatmentForPath } from '../lib/docs-hub-transition.mjs';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+const home = hubHomePath(hubTreatmentForPath(Astro.url.pathname));
+---
+
+<div class="hub-transition-shell" data-hub-transition data-hub-secondary={hasSidebar || undefined}>
+	<div class="hub-global-header">
+		<nav class="hub-global-navigation" aria-label="Global documentation">
+			<SiteTitle />
+			<a class="hub-home" href={home} data-hub-home>Docs home</a>
+			<details class="hub-resources-menu" data-hub-resources-menu>
+				<summary>Resources <span aria-hidden="true">⌄</span></summary>
+				<div class="hub-resource-panel">
+					{hubResources.map((resource) => (
+						<a href={resource.href}><span>{resource.label}</span><small>{resource.description}</small></a>
+					))}
+				</div>
+			</details>
+		</nav>
+		<div class="hub-tools">
+			<Search />
+			<KapaLauncher />
+			<ThemeSelect />
+		</div>
+	</div>
+	{hasSidebar && <div class="hub-secondary-navigation sl-hidden md:sl-flex"><WarpTopicNav /></div>}
+</div>
+<DocsHubHomeState />
+
+<script>
+	const resources = document.querySelector<HTMLDetailsElement>('[data-hub-resources-menu]');
+	if (resources && !resources.dataset.initialized) {
+		resources.dataset.initialized = 'true';
+		const trigger = resources.querySelector('summary')!;
+		const close = () => { resources.open = false; };
+		resources.addEventListener('toggle', () => {
+			if (!resources.open) return;
+			const drawer = document.querySelector('starlight-menu-button') as HTMLElement & { setExpanded?: (value: boolean) => void } | null;
+			drawer?.setExpanded?.(false);
+			const toc = document.querySelector<HTMLDetailsElement>('#starlight__mobile-toc');
+			if (toc) toc.open = false;
+		});
+		document.addEventListener('click', (event) => {
+			if (!(event.target instanceof Node)) return;
+			if (!resources.contains(event.target) || (event.target instanceof Element && event.target.closest('a'))) close();
+		});
+		document.addEventListener('keydown', (event) => {
+			if (!resources.open) return;
+			if (event.key === 'Escape') {
+				const restoreFocus = resources.contains(document.activeElement);
+				close();
+				if (restoreFocus) trigger.focus();
+			} else if ((event.metaKey || event.ctrlKey) && ['k', 'i'].includes(event.key.toLowerCase())) {
+				close();
+			}
+		});
+		resources.addEventListener('focusout', () => {
+			requestAnimationFrame(() => {
+				if (!resources.contains(document.activeElement)) close();
+			});
+		});
+	}
+</script>
+
+<style>
+	.hub-transition-shell { display: flex; flex-direction: column; height: 100%; min-width: 0; }
+	.hub-global-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: var(--hub-primary-height); flex: none; }
+	.hub-global-navigation, .hub-tools { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+	.hub-global-navigation { flex: none; }
+	.hub-home, summary { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); line-height: 1.5; white-space: nowrap; }
+	.hub-home { text-decoration: none; }
+	.hub-home:hover, summary:hover { color: var(--sl-color-text-accent); }
+	.hub-home:focus-visible, summary:focus-visible, .hub-resource-panel a:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 3px; border-radius: 4px; }
+	.hub-resources-menu { position: relative; }
+	summary { display: flex; align-items: center; gap: 0.375rem; list-style: none; cursor: pointer; padding: 0.5rem 0.125rem; }
+	summary::-webkit-details-marker { display: none; }
+	.hub-resource-panel { position: absolute; z-index: 2; inset-block-start: calc(100% + 0.375rem); inset-inline-start: 0; width: 20rem; max-height: calc(100dvh - var(--hub-primary-height) - 1rem); overflow-y: auto; padding: 0.5rem; border: 1px solid var(--sl-color-gray-5); border-radius: 10px; background: var(--sl-color-black); box-shadow: 0 12px 32px rgb(0 0 0 / 0.2); }
+	.hub-resource-panel a { display: flex; flex-direction: column; gap: 0.125rem; color: var(--sl-color-white); font-size: 0.8125rem; line-height: 1.5; padding: 0.625rem 0.75rem; border-radius: 5px; text-decoration: none; }
+	.hub-resource-panel a:hover { background: var(--sl-color-gray-6); }
+	.hub-resource-panel small { font-size: 0.75rem; color: var(--sl-color-gray-2); }
+	.hub-tools :global(site-search) { display: block; min-width: 0; }
+	.hub-tools :global(button[data-open-modal]) { min-width: 2.5rem; height: 2.25rem; }
+	.hub-secondary-navigation { align-items: stretch; height: var(--hub-secondary-height); flex: none; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; border-top: 1px solid var(--sl-color-hairline-light); }
+	.hub-secondary-navigation :global(.warp-topic-nav) { min-width: max-content; }
+	.hub-secondary-navigation :global(.warp-topic-nav ul) { flex-wrap: nowrap; }
+	.hub-secondary-navigation :global(a[aria-current='page']::after) { bottom: 0; }
+	@media (max-width: 49.999rem) {
+		.hub-global-header { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.125rem; }
+		.hub-global-navigation { gap: 0.625rem; min-height: 2.75rem; }
+		.hub-home, summary { font-size: 0.75rem; }
+		.hub-tools { gap: 0.625rem; min-height: 2.75rem; }
+		.hub-resource-panel { position: fixed; inset-block-start: var(--hub-primary-height); inset-inline-start: var(--sl-nav-pad-x); width: min(20rem, calc(100vw - 2 * var(--sl-nav-pad-x))); }
+	}
+</style>
+
+<style is:global>
+	html:has([data-hub-transition]) {
+		--hub-primary-height: 6rem;
+		--hub-secondary-height: 2.75rem;
+		--sl-nav-height: var(--hub-primary-height);
+		scroll-padding-top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height, 0rem) + 1rem);
+	}
+	html:has([data-hub-transition]) header.header { padding-block: 0; }
+	html:has([data-hub-transition]) starlight-menu-button button { top: calc((2.75rem - var(--sl-menu-button-size)) / 2 + 0.25rem); }
+	@media (min-width: 50rem) {
+		html:has([data-hub-transition]) { --hub-primary-height: 4rem; }
+		html:has([data-hub-transition][data-hub-secondary]) { --sl-nav-height: calc(var(--hub-primary-height) + var(--hub-secondary-height)); }
+	}
+</style>
