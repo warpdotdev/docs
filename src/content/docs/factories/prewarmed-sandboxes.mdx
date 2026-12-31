@@ -163,7 +163,7 @@ If preparation fails or a standby sandbox becomes unhealthy, Warp retires it and
 
 When an eligible run starts, Warp checks the worker-level pool first, then falls back to a compatible runner-scoped pool if none is claimed (including when the worker sets `prewarmedPool: false`).
 
-A `ready` sandbox is eligible for a run when its prepared configuration matches across:
+To be assigned to a run, a `ready` sandbox's prepared configuration must match across:
 
 * Environment, runner platform, and sandbox image
 * Instance shape and worker host
@@ -171,7 +171,7 @@ A `ready` sandbox is eligible for a run when its prepared configuration matches 
 * Agent harness, skills, and MCP servers
 * Network policy, secrets, and repository credentials
 
-If no compatible standby sandbox is ready, the run falls back to a cold start automatically.
+If Warp cannot assign a compatible standby sandbox, the run falls back to a cold start automatically.
 
 ### Auto-scaling and capacity pressure
 
