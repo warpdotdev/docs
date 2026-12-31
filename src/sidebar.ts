@@ -22,13 +22,12 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 			// Starlight has no built-in factory glyph, so use its settings icon.
 			id: 'factories',
 			label: 'Factories',
-			link: '/',
+			link: '/factories/',
 			icon: 'setting',
 			items: [
 				{
 					label: 'Overview',
 					items: [
-						{ label: 'Warp Overview', link: '/' },
 						{ slug: 'factories', label: 'Warp Factories' },
 						{ slug: 'factories/how-factories-work', label: 'How factories work' },
 						{ slug: 'factories/quickstart', label: 'Quickstart' },

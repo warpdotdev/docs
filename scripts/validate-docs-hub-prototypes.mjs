@@ -154,8 +154,9 @@ for (const href of ['/', '/factories/', '/factories/quickstart/', '/quickstart/'
 	assert.ok(document.querySelector('.topic-nav-slot .warp-topic-nav'), href);
 	assert.equal(document.querySelectorAll('script[data-warp-search-enhancements]').length, 1, href);
 	assert.equal(document.querySelectorAll('site-search').length, 1, href);
-	assert.ok(document.querySelector('.warp-sidebar-search site-search'), href);
-	checkAsk(document, '.warp-sidebar-search .warp-kapa-button');
+	const searchHost = href === '/' ? '.home-search-bar' : '.warp-sidebar-search';
+	assert.ok(document.querySelector(`${searchHost} site-search`), href);
+	checkAsk(document, `${searchHost} .warp-kapa-button`);
 	assert.equal(document.querySelector('link[rel="canonical"]')?.getAttribute('href'), `https://docs.warp.dev${href}`);
 }
 
@@ -163,8 +164,10 @@ const { document: home } = parseHTML(await readFile(new URL('index.html', output
 assert.deepEqual([...home.querySelectorAll('h1')].map((h) => h.textContent.trim()), ['Warp documentation']);
 assert.equal(home.querySelector('[data-hub-prototype], #copy-dropdown-wrapper, .right-sidebar'), null);
 assert.ok(home.querySelector('main[data-pagefind-body]'));
-assert.ok(home.querySelector('.warp-topic-nav a[aria-current="page"][href="/"]'));
-assert.ok(home.querySelector('sl-sidebar-state-persist a[aria-current="page"][href="/"]'));
+assert.equal(home.querySelector('.warp-topic-nav a[aria-current="page"]'), null);
+assert.equal(home.querySelector('.sidebar-pane'), null);
+assert.ok(home.querySelector('[data-home-mobile-menu]'));
+assert.equal(home.querySelector('a.site-title')?.getAttribute('href'), '/');
 const products = [...home.querySelectorAll('.home-products section')];
 assert.deepEqual(products.map((p) => p.querySelector('h2 a')?.getAttribute('href')), ['/factories/', '/quickstart/', '/agents/']);
 for (const product of products) {

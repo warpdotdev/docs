@@ -11,7 +11,7 @@ function documentAt(route) {
 	return parseHTML(readFileSync(join(output, route, 'index.html'), 'utf8')).document;
 }
 
-const entries = ['', 'quickstart', 'agents', 'platform/overview', 'changelog/2026',
+const entries = ['factories', 'quickstart', 'agents', 'platform/overview', 'changelog/2026',
 	'support-and-community', 'enterprise', 'guides'];
 const topicLinks = entries.map((route) => route ? `/${route}/` : '/');
 let groups = 0;
@@ -31,8 +31,8 @@ for (const route of entries) {
 		assert.deepEqual(links.slice(0, 4).map((a) => a.textContent.trim()),
 			['Factories', 'Terminal', 'Agents', 'Automation Platform']);
 	}
-	assert.equal(sidebar.querySelectorAll('sl-sidebar-state-persist a[href="/"]').length, route === '' ? 1 : 0,
-		`only Factories should list the homepage: /${route}`);
+	assert.equal(sidebar.querySelectorAll('sl-sidebar-state-persist a[href="/"]').length, 0,
+		`standalone homepage must not appear in topic sidebars: /${route}`);
 	for (const link of sidebar.querySelectorAll('sl-sidebar-state-persist a[href]')) {
 		const href = link.getAttribute('href');
 		if (!href.startsWith('/') || href.startsWith('//')) continue;
@@ -67,14 +67,18 @@ for (const [route, topic] of listedRoutes) {
 }
 
 const factories = documentAt('factories');
-for (const route of ['', 'factories']) {
-	const links = [...documentAt(route).querySelectorAll('sl-sidebar-state-persist a[href]')];
+const homeDoc = documentAt('');
+assert.equal(homeDoc.querySelector('.sidebar-pane'), null, 'homepage must not render a sidebar');
+assert.equal(homeDoc.querySelector('.warp-topic-nav a[aria-current="page"]'), null, 'homepage must not highlight a product tab');
+assert.equal(homeDoc.querySelector('a.site-title')?.getAttribute('href'), '/', 'Warp logo must link to docs homepage');
+{
+	const links = [...factories.querySelectorAll('sl-sidebar-state-persist a[href]')];
 	assert.deepEqual(links.slice(0, 2).map((link) => [link.textContent.trim(), link.getAttribute('href')]),
-		[['Warp Overview', '/'], ['Warp Factories', '/factories/']]);
+		[['Warp Factories', '/factories/'], ['How factories work', '/factories/how-factories-work/']]);
 }
 assert.equal(documentAt('quickstart').querySelector('sl-sidebar-state-persist a[href]')?.getAttribute('href'),
 	'/quickstart/', 'Terminal must start with its quickstart');
-for (const route of ['', 'quickstart', 'agents', 'factories', 'platform/overview']) {
+for (const route of ['quickstart', 'agents', 'factories', 'platform/overview']) {
 	const links = documentAt(route).querySelectorAll(
 		`.sidebar-pane a[href^="/${billingRoute}/"]`);
 	assert.equal(links.length, 0, `unexpected shared overview shortcut: /${route}`);
@@ -245,7 +249,7 @@ for (const route of forgeRoutes) {
 	const activeIntegrations = groupNamed(document, 'Integrations');
 	const activeForges = groupNamed(document, 'Code forges');
 	assert.equal(document.querySelector('.warp-topic-nav a[aria-current="page"]')?.getAttribute('href'),
-		'/', `forge left Factories topic: ${route}`);
+		'/factories/', `forge left Factories topic: ${route}`);
 	assert.ok(activeIntegrations.hasAttribute('open'), `active Integrations ancestor closed: ${route}`);
 	assert.ok(activeForges.hasAttribute('open'), `active Code forges ancestor closed: ${route}`);
 	assert.equal(activeForges.parentElement.closest('details'), activeIntegrations);

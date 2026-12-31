@@ -9,14 +9,16 @@ html:has(.docs-home) {
   }
 }
 
-/* Starlight puts the title and Markdown in separate content panels. */
+/* Standalone sidebar-less landing page container — centered across the full
+   viewport with deliberate editorial rhythm rather than stretching narrow prose. */
 .main-pane main:has(.docs-home) .sl-container {
   max-width: 72rem;
+  margin-inline: auto;
 }
 
 main:has(.docs-home) .content-panel {
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
-  padding-block: clamp(2.25rem, 4.5vw, 3.75rem) 1.5rem;
+  padding-block: clamp(2.5rem, 5vw, 4.25rem) 1.5rem;
 }
 
 main:has(.docs-home) .content-panel + .content-panel {
@@ -26,14 +28,14 @@ main:has(.docs-home) .content-panel + .content-panel {
 }
 
 .main-pane .docs-home-title h1 {
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-size: clamp(2.125rem, 3.6vw, 3rem);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -0.035em;
 }
 
 .main-pane .docs-home-title .page-subtitle {
-  margin-top: 0.75rem;
+  margin-top: 0.875rem;
   margin-bottom: 0;
   max-width: 40rem;
   font-size: 1.0625rem;
@@ -42,21 +44,24 @@ main:has(.docs-home) .content-panel + .content-panel {
   text-wrap: pretty;
 }
 
-.docs-home {
-  container-type: inline-size;
-  --home-gap: clamp(1rem, 2cqi, 1.5rem);
-  --home-pad: clamp(1.125rem, 2.2cqi, 1.5rem);
+main:has(.docs-home) {
+  --home-gap: clamp(1rem, 2vw, 1.5rem);
+  --home-pad: clamp(1.125rem, 2.2vw, 1.5rem);
   --home-line: var(--sl-color-hairline-light);
   --home-line-hover: color-mix(in srgb, var(--sl-color-gray-4) 55%, transparent);
   --home-surface: color-mix(in srgb, var(--sl-color-gray-6) 22%, var(--sl-color-bg));
   --home-surface-hover: color-mix(in srgb, var(--sl-color-gray-6) 42%, var(--sl-color-bg));
 }
 
-:root[data-theme='light'] .docs-home {
+:root[data-theme='light'] main:has(.docs-home) {
   --home-line: color-mix(in srgb, var(--sl-color-gray-5) 85%, transparent);
   --home-line-hover: var(--sl-color-gray-4);
   --home-surface: var(--sl-color-gray-7);
   --home-surface-hover: var(--sl-color-gray-6);
+}
+
+.docs-home {
+  container-type: inline-size;
 }
 
 .docs-home :is(.sl-heading-wrapper, h2, h3, p, ul) {
@@ -75,14 +80,23 @@ main:has(.docs-home) .content-panel + .content-panel {
 }
 
 /* --------------------------------------------------------------------------
-   Hero CTA row
+   Hero action bar: CTAs (left) + Search & Ask command bar (right)
    -------------------------------------------------------------------------- */
+.home-hero-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
 .home-cta-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 2.5rem;
 }
 
 .home-btn {
@@ -138,22 +152,73 @@ main:has(.docs-home) .content-panel + .content-panel {
   transform: translateY(2px);
 }
 
+/* Search & Ask command bar (replaces sidebar search on the standalone landing page) */
+.home-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: min(100%, 24rem);
+  min-width: 0;
+}
+
+.home-search-bar site-search {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.home-search-bar site-search button[data-open-modal] {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: none;
+  height: 2.375rem;
+  padding-inline: 0.75rem 0.5rem;
+  border: 1px solid var(--home-line-hover);
+  border-radius: var(--sl-radius-md);
+  background: var(--home-surface);
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+}
+
+/* Starlight hides the Search label below 50rem for its icon-only header button;
+   keep it visible inside the full-width landing-page command bar. */
+.home-search-bar site-search button[data-open-modal] > span {
+  display: inline;
+}
+
+.home-search-bar site-search button[data-open-modal] > kbd {
+  margin-inline-start: auto;
+}
+
+.home-search-bar site-search button[data-open-modal]:hover {
+  border-color: var(--sl-color-gray-3);
+  color: var(--sl-color-white);
+}
+
+.home-search-bar .warp-kapa-button {
+  flex: none;
+  height: 2.375rem;
+  border-radius: var(--sl-radius-md);
+}
+
 /* --------------------------------------------------------------------------
-   Featured video showcase
+   Unwrapped video feature band
    -------------------------------------------------------------------------- */
 .home-showcase {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
   align-items: center;
-  gap: clamp(1.5rem, 3.5cqi, 3rem);
-  padding-top: 2rem;
+  gap: clamp(1.5rem, 3.5cqi, 3.5rem);
+  padding-top: 2.5rem;
   border-top: 1px solid var(--home-line);
 }
 
 .home-showcase__copy {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.875rem;
 }
 
 .home-eyebrow {
@@ -166,7 +231,7 @@ main:has(.docs-home) .content-panel + .content-panel {
 }
 
 .home-showcase__copy h2 {
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-size: clamp(1.375rem, 2.1vw, 1.625rem);
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.025em;
@@ -176,7 +241,7 @@ main:has(.docs-home) .content-panel + .content-panel {
 .home-showcase__copy p:not(.home-eyebrow) {
   color: var(--sl-color-gray-2);
   font-size: var(--sl-text-sm);
-  line-height: 1.6;
+  line-height: 1.62;
   text-wrap: pretty;
 }
 
@@ -243,7 +308,7 @@ main:has(.docs-home) .content-panel + .content-panel {
    Section headers
    -------------------------------------------------------------------------- */
 .home-section-head {
-  margin-top: 3.5rem;
+  margin-top: 4rem;
   margin-bottom: 1.5rem;
 }
 
@@ -252,6 +317,7 @@ main:has(.docs-home) .content-panel + .content-panel {
 }
 
 .home-section-head h2,
+.home-starters-section h2,
 .home-related h2 {
   font-size: var(--sl-text-h2);
   font-weight: 600;
@@ -268,31 +334,25 @@ main:has(.docs-home) .content-panel + .content-panel {
 }
 
 /* --------------------------------------------------------------------------
-   Product cards & Start here cards
+   Products (sole card grid on the page)
    -------------------------------------------------------------------------- */
-.home-products,
-.home-starters,
-.home-related ul {
+.home-products {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: var(--home-gap);
 }
 
-.home-products section,
-.home-starters article {
-  position: relative;
-  border: 1px solid var(--home-line);
-  border-radius: var(--sl-radius-lg);
-  background: var(--sl-color-bg);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
 .home-products section {
+  position: relative;
   display: grid;
   grid-template-rows: subgrid;
   grid-row: span 4;
   overflow: hidden;
   padding-bottom: calc(var(--home-pad) - 0.125rem);
+  border: 1px solid var(--home-line);
+  border-radius: var(--sl-radius-lg);
+  background: var(--sl-color-bg);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .home-products section > :not(.product-visual) {
@@ -311,20 +371,7 @@ main:has(.docs-home) .content-panel + .content-panel {
   color: var(--sl-color-white);
 }
 
-.home-starters article {
-  padding: var(--home-pad);
-  background: var(--home-surface);
-}
-
-.home-starters h3 {
-  font-size: var(--sl-text-body);
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.home-products p,
-.home-starters p,
-.home-related p {
+.home-products p {
   margin-top: 0.5rem;
   color: var(--sl-color-gray-3);
   font-size: var(--sl-text-sm);
@@ -338,7 +385,8 @@ main:has(.docs-home) .content-panel + .content-panel {
   border-top: 1px solid var(--home-line);
 }
 
-.docs-home li a {
+.home-products li a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 1.875rem;
@@ -348,7 +396,7 @@ main:has(.docs-home) .content-panel + .content-panel {
   text-decoration: none;
 }
 
-.docs-home li a:hover {
+.home-products li a:hover {
   text-decoration: underline;
 }
 
@@ -361,7 +409,7 @@ main:has(.docs-home) .content-panel + .content-panel {
   display: none;
 }
 
-.docs-home :is(.home-products h2, .home-starters h3) a {
+.home-products h2 a {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -370,13 +418,13 @@ main:has(.docs-home) .content-panel + .content-panel {
   text-decoration: none;
 }
 
-.docs-home :is(.home-products h2, .home-starters h3) a::before {
+.home-products h2 a::before {
   content: '';
   position: absolute;
   inset: 0;
 }
 
-.docs-home :is(.home-products h2, .home-starters h3) a::after {
+.home-products h2 a::after {
   content: '';
   flex: none;
   width: 0.42em;
@@ -387,47 +435,146 @@ main:has(.docs-home) .content-panel + .content-panel {
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
-.home-products li a {
-  position: relative;
+.sl-markdown-content .docs-home .home-btn:hover,
+.sl-markdown-content .docs-home .home-products h2 a:hover,
+.sl-markdown-content .docs-home .home-starters h3 a:hover {
+  text-decoration: none;
 }
 
-.home-products section:hover,
-.home-starters article:hover {
+.home-products section:hover {
   border-color: var(--home-line-hover);
   background: var(--home-surface-hover);
 }
 
-.sl-markdown-content .docs-home .home-btn:hover,
-.sl-markdown-content .docs-home :is(.home-products h2, .home-starters h3) a:hover {
-  text-decoration: none;
-}
-
-.home-products section:hover h2 a,
-.home-starters article:hover h3 a {
+.home-products section:hover h2 a {
   color: var(--sl-color-text-accent);
 }
 
-.home-products section:hover h2 a::after,
-.home-starters article:hover h3 a::after {
+.home-products section:hover h2 a::after {
   border-color: var(--sl-color-text-accent);
   transform: translateX(0.0625rem) rotate(45deg);
 }
 
 /* --------------------------------------------------------------------------
-   Related pages
+   Asymmetric lower band: Start here (icon-led rows) + Related pages (lightweight list)
    -------------------------------------------------------------------------- */
-.home-related {
-  margin-top: 3.5rem;
-  padding-top: 2.25rem;
+.home-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: clamp(2.5rem, 5cqi, 4.5rem);
+  margin-top: 4rem;
+  padding-top: 3rem;
   padding-bottom: 2.5rem;
   border-top: 1px solid var(--home-line);
 }
 
-.docs-home .home-related > p {
-  margin-top: 0.5rem;
+/* Start here — icon-led hairline rows (no card boxes) */
+.home-starters {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--home-line);
+}
+
+.home-starter-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding: 1.125rem 0.5rem;
+  border-bottom: 1px solid var(--home-line);
+  border-radius: var(--sl-radius-sm);
+  transition: background-color 0.15s ease;
+}
+
+.home-starter-row:hover {
+  background: var(--home-surface);
+}
+
+.home-starter-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-top: 0.125rem;
+  border: 1px solid var(--home-line);
+  border-radius: var(--sl-radius-md);
+  background: var(--home-surface);
+  color: var(--sl-color-gray-2);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.home-starter-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.home-starter-row:hover .home-starter-icon {
+  border-color: var(--home-line-hover);
+  color: var(--sl-color-text-accent);
+}
+
+.home-starter-body {
+  min-width: 0;
+}
+
+.home-starters h3 {
+  font-size: var(--sl-text-body);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.home-starters h3 a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--sl-color-white);
+  text-decoration: none;
+}
+
+.home-starters h3 a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.home-starters h3 a::after {
+  content: '';
+  flex: none;
+  width: 0.42em;
+  height: 0.42em;
+  border-block-start: 1.5px solid var(--sl-color-gray-3);
+  border-inline-end: 1.5px solid var(--sl-color-gray-3);
+  transform: translateX(-0.125rem) rotate(45deg);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.home-starter-row:hover h3 a {
+  color: var(--sl-color-text-accent);
+}
+
+.home-starter-row:hover h3 a::after {
+  border-color: var(--sl-color-text-accent);
+  transform: translateX(0.0625rem) rotate(45deg);
+}
+
+.docs-home .home-starter-body p {
+  margin-top: 0.25rem;
   color: var(--sl-color-gray-3);
   font-size: var(--sl-text-sm);
   line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* Related pages — lightweight typographic link directory (no cards) */
+.docs-home .home-related > p {
+  margin-top: 0.625rem;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+  line-height: 1.58;
+  text-wrap: pretty;
 }
 
 .home-related > p a {
@@ -442,41 +589,45 @@ main:has(.docs-home) .content-panel + .content-panel {
 
 .docs-home .home-related ul {
   margin-top: 1.25rem;
-  gap: 0.75rem var(--home-gap);
+}
+
+.home-related ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 0;
+}
+
+.home-related li {
+  border-bottom: 1px solid var(--home-line);
 }
 
 .home-related li a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.625rem 1rem;
-  border: 1px solid var(--home-line);
-  border-radius: var(--sl-radius-md);
-  background: var(--home-surface);
-  color: var(--sl-color-white);
+  gap: 0.5rem;
+  min-height: 2.625rem;
+  padding-block: 0.5rem;
+  color: var(--sl-color-gray-1);
   font-size: var(--sl-text-sm);
   font-weight: 500;
   text-decoration: none;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 .home-related li a::after {
   content: '';
   flex: none;
-  width: 0.42em;
-  height: 0.42em;
-  border-block-start: 1.5px solid var(--sl-color-gray-3);
-  border-inline-end: 1.5px solid var(--sl-color-gray-3);
+  width: 0.375em;
+  height: 0.375em;
+  border-block-start: 1.5px solid var(--sl-color-gray-4);
+  border-inline-end: 1.5px solid var(--sl-color-gray-4);
   transform: translateX(-0.125rem) rotate(45deg);
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
 .sl-markdown-content .docs-home .home-related li a:hover {
-  border-color: var(--home-line-hover);
-  background: var(--home-surface-hover);
   color: var(--sl-color-text-accent);
   text-decoration: none;
 }
@@ -496,16 +647,25 @@ main:has(.docs-home) .content-panel + .content-panel {
 /* --------------------------------------------------------------------------
    Responsive breakpoints (container queries)
    -------------------------------------------------------------------------- */
+@container (width < 56rem) {
+  .home-lower {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
 @container (width < 52rem) {
   .home-showcase {
     grid-template-columns: 1fr;
   }
+
+  .home-search-bar {
+    width: 100%;
+  }
 }
 
 @container (width < 46rem) {
-  .home-products,
-  .home-starters,
-  .home-related ul {
+  .home-products {
     grid-template-columns: 1fr;
     row-gap: var(--home-gap);
   }
@@ -516,10 +676,10 @@ main:has(.docs-home) .content-panel + .content-panel {
   }
 
   .home-related ul {
-    row-gap: 0.625rem;
+    grid-template-columns: 1fr;
   }
 
-  .docs-home li a {
+  .home-products li a {
     min-height: 2.5rem;
   }
 }

@@ -2,6 +2,7 @@
 title: Warp documentation
 description: >-
   Open infrastructure to build your own software factory, paired with a modern terminal and built-in coding agent.
+template: splash
 tableOfContents: false
 lastUpdated: false
 ---
@@ -11,20 +12,6 @@ import VideoEmbed from '@components/VideoEmbed.astro';
 import '../../styles/docs-home.css';
 
 <div class="docs-home not-content">
-<div class="home-cta-row">
-  <a class="home-btn home-btn--primary" href={VARS.FACTORY_WEB_APP_URL} target="_blank" rel="noopener noreferrer">
-    Get started with Factories
-    <svg class="home-btn__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
-    </svg>
-  </a>
-  <a class="home-btn home-btn--secondary" href="#products">
-    Browse products
-    <svg class="home-btn__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M8 3.5v9M4.5 9 8 12.5 11.5 9" />
-    </svg>
-  </a>
-</div>
 
 <section class="home-showcase" aria-labelledby="introducing-warp-factories">
   <div class="home-showcase__copy">
@@ -101,35 +88,61 @@ The built-in coding agent for tracing bugs, implementing fixes, and running comm
 </section>
 </div>
 
-<div class="home-section-head">
+<div class="home-lower">
+<section class="home-starters-section">
 
 ## Start here
 
-</div>
-
 <div class="home-starters">
-<article>
+<article class="home-starter-row">
+  <span class="home-starter-icon" aria-hidden="true">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="3" width="5.5" height="5.5" rx="1.25" />
+      <rect x="12" y="3" width="5.5" height="5.5" rx="1.25" />
+      <rect x="7.25" y="12" width="5.5" height="5.5" rx="1.25" />
+      <path d="M8 5.75h4M10 8.5V12" />
+    </svg>
+  </span>
+  <div class="home-starter-body">
 
 ### [Create a factory](/factories/quickstart/)
 
 Connect a repository and send your first task.
 
+  </div>
 </article>
-<article>
+<article class="home-starter-row">
+  <span class="home-starter-icon" aria-hidden="true">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="3.5" width="15" height="13" rx="2" />
+      <path d="m6 8.5 2.5 2L6 12.5M10.5 12.5H14" />
+    </svg>
+  </span>
+  <div class="home-starter-body">
 
 ### [Install Warp](/getting-started/quickstart/installation-and-setup/)
 
 Set up the desktop app on macOS, Windows, or Linux.
 
+  </div>
 </article>
-<article>
+<article class="home-starter-row">
+  <span class="home-starter-icon" aria-hidden="true">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 5.5h11a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 2.5v-2.5h-1A1.5 1.5 0 0 1 3 13V7a1.5 1.5 0 0 1 1.5-1.5Z" />
+      <path d="M7 9.5h6M7 12h4" />
+    </svg>
+  </span>
+  <div class="home-starter-body">
 
 ### [Start a conversation](/quickstart/#5-ask-your-first-agent-question)
 
 Ask the Warp Agent a question about your project.
 
+  </div>
 </article>
 </div>
+</section>
 
 <section class="home-related" id="how-the-workflows-fit-together">
 
@@ -145,4 +158,5 @@ Ask the Warp Agent a question about your project.
 * [Guides](/guides/)
 
 </section>
+</div>
 </div>
