@@ -16,10 +16,11 @@ In [Factory Blueprints](/factories/blueprints/), the stage prompt names the work
 <span id="factory-role-and-integration-skills" />
 <span id="warp-provided-platform-bundled-skills" />
 
-A factory run can use skills from three sources:
+A factory run can load skills from four sources:
 
 * **Built-in skills** - Default factory definitions include shared procedures and skills for their declared code hosts, chat tools, and issue trackers. These are files under the definition's factory-wide `skills/` directory, available to every worker, including custom workers.
 * **Warp-provided skills** - Bundled capabilities include `oz-platform` for cloud agents, `factory-files` for factory definitions, and `factory-mcp` for sending work to factories.
+* **Warp-hosted skills** - Skills maintained by Warp in [`warpdotdev/factory-components`](https://github.com/warpdotdev/factory-components). Runs fetch the selected skill folder at its pinned commit without using your Git credentials and without requiring a factory definition checkout. Local skills and customer-imported skills with the same name take precedence over Warp-hosted skills.
 * **Custom skills** - Team-owned `SKILL.md` files live in the factory definition or are referenced from another location in the same repository or an external repository. They are shared across the factory or scoped to one worker and extend the built-in skills rather than replacing them.
 
 <span id="attribute-team-owned-skill-usage" />
