@@ -45,6 +45,17 @@ This is a human-readable audit trail of `review-docs-pr` runs on agent-authored 
 
 ---
 
+## 2027-01-01 — monthly drafting improvement (partial coverage; no change)
+
+- Frozen window: `[2026-12-02T15:00:00Z, 2027-01-01T15:00:00Z)`; 1 collection invocation, exit 2 (partial coverage).
+- GitHub: 176 merged PRs scanned, 171 agent-related candidates. 82 verified human review comments/verdicts across 21 PRs (82 new appended after `source_id` deduplication; 0 duplicates skipped; 0 prior rows in window; 0 ambiguous boundary-day rows; 80 `general`, 2 `frontmatter` on PR #1216, 0 explicit tags). Human-edit scan: 2,593 merge noise, 7 agent-assisted, 38 unresolved attribution (0 verified human edits).
+- Selected environment (`AWrdAM0xtGJxGatKSZ9Y5E`, Docs Factory V2): 793 runs, 782 conversations retrieved, 11 unavailable. 5 other staging docs environments checked: 0 runs; `buzz` (`qDewDp082oqhaq7ZJd6LJI`) had 1 unrelated blocked orchestration run. Historical production run history remains inaccessible from this staging sandbox (not zero findings).
+- Automated signals: 7 accepted records (3 `[SIGNAL:pr-review]` GitHub Approve reviews on PRs #1152/#1153/#1154 and 4 `[SIGNAL:style-lint]` run records on PRs #1156/#1184/#1204/#1244), all with empty finding categories.
+- Actionable improvements: none (0 patterns met thresholds; minimum 2 actionable patterns required; missing coverage never lowers thresholds). No `docs/improve-drafting-skills` PR created.
+- Evidence: `drafting/2027-01-01-coverage.json`, `drafting/2027-01-01-automated-observations.jsonl`, `drafting/2027-01-01-outcome.json`.
+- Legacy standalone schedule (`LziMazxr8KQWQGL4lz14NC`) untouched; retirement remains a separate human gate.
+- Run: https://platform.staging.warp.dev/rBn42naTYeqJPuRZ7i7KOR/runs/01a2d1c3-cfa7-7ca6-b226-661116f3f7fd
+
 ## 2026-12-01 — monthly drafting improvement (partial coverage; 2 patterns addressed)
 
 - Frozen window: `[2026-11-01T15:00:00Z, 2026-12-01T15:00:00Z)`; 1 collection invocation, exit 2 (partial coverage).
