@@ -1,0 +1,60 @@
+{
+  "collection_invocations": 1,
+  "date": "2027-01-01",
+  "durable_paths": [
+    ".agents/logs/human_review_feedback.jsonl",
+    ".agents/logs/pr_review_runs.md",
+    ".agents/logs/drafting/2027-01-01-coverage.json",
+    ".agents/logs/drafting/2027-01-01-automated-observations.jsonl",
+    ".agents/logs/drafting/2027-01-01-outcome.json"
+  ],
+  "feedback_counts": {
+    "accepted_automated_records": 7,
+    "accepted_human_prs": 21,
+    "accepted_human_records": 82,
+    "actionable_targeted_patterns": 0,
+    "appended_human_records": 82,
+    "duplicate_human_records_skipped": 0,
+    "editorial_files_changed": 0,
+    "tagged_verified_human_records": 0,
+    "verified_human_edits": 0
+  },
+  "improvement_decision": {
+    "actionable_patterns": 0,
+    "editorial_files_changed": 0,
+    "improvement_pr_created": false,
+    "improvement_pr_url": null,
+    "no_change_reason": "0 patterns met source thresholds (minimum 2 actionable patterns required). All 7 automated signals (3 pr-review, 4 style-lint) reported empty categories; 0 explicit feedback tags and 0 verified human edits; frontmatter appeared on 1 PR (#1216, below 2+ PR threshold); 80 untyped general human comments across 21 PRs cannot alone justify targeted edits.",
+    "standing_improvement_branch": "docs/improve-drafting-skills",
+    "suggested_adjustment": "Verify why Docs Factory implement/review runs emitted only 4 [SIGNAL:style-lint] and 3 [SIGNAL:pr-review] markers across 793 runs in this window, and encourage [skill-feedback] / [template-feedback] / [style-rule-gap] tags on recurring review comments."
+  },
+  "legacy_schedule_retirement": {
+    "gate": "Separate human gate after validating this Factory-managed monthly automation.",
+    "legacy_schedule_id": "LziMazxr8KQWQGL4lz14NC",
+    "modified_or_retired": false
+  },
+  "patterns_addressed": [],
+  "patterns_reviewed_not_acted_on": [
+    {
+      "category": "frontmatter",
+      "human_records": 2,
+      "prs": 1,
+      "reason": "Below 2+ PR threshold for untagged human feedback (only PR #1216)."
+    },
+    {
+      "category": "general",
+      "human_records": 80,
+      "prs": 21,
+      "reason": "Untyped general comments cannot alone justify targeted edits."
+    }
+  ],
+  "run_id": "01a2d1c3-cfa7-7ca6-b226-661116f3f7fd",
+  "run_link": "https://platform.staging.warp.dev/rBn42naTYeqJPuRZ7i7KOR/runs/01a2d1c3-cfa7-7ca6-b226-661116f3f7fd",
+  "session_link": "https://staging.warp.dev/conversation/5f9b9bdb-799c-4ec5-910e-4fb7f69bbbd2",
+  "status": "partial-no-change",
+  "window": {
+    "end": "2027-01-01T15:00:00Z",
+    "semantics": "[start,end) UTC",
+    "start": "2026-12-02T15:00:00Z"
+  }
+}

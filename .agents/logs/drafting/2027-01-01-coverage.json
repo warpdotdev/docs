@@ -1,0 +1,132 @@
+{
+  "analysis_counts": {
+    "accepted_automated_records": 7,
+    "accepted_human_prs": 21,
+    "accepted_human_records": 82,
+    "actionable_targeted_patterns": 0,
+    "appended_human_records": 82,
+    "duplicate_human_records_skipped": 0,
+    "editorial_files_changed": 0,
+    "tagged_verified_human_records": 0,
+    "verified_human_edits": 0
+  },
+  "analysis_status": "partial-no-change",
+  "checked_other_staging_environments": [
+    {
+      "environment_id": "qDewDp082oqhaq7ZJd6LJI",
+      "in_window_runs": 1,
+      "name": "buzz",
+      "note": "Single run 01a2764f-39d7-767f-854e-662f8fe722a5 was an unrelated BLOCKED orchestration run (Referral Program Pending Orders Read-Only Review) with factory_uid=null.",
+      "relevant_drafting_or_review_runs": 0
+    }
+  ],
+  "checked_zero_run_staging_environments": [
+    "XdvN8XEuGKnqu1pp1av8WR",
+    "o26gAyQuz3XVVjDv859frz",
+    "5gmCrAFtDj0nxEHQpSuwWn",
+    "Da24V6PPnpdMlmfkppRb1i",
+    "2KYuoDS48Sm1At6HgAGYHm"
+  ],
+  "collection_exit_code": 2,
+  "collection_invocations": 1,
+  "counts": {
+    "agent_prs": 171,
+    "automated": 7,
+    "conversations": {
+      "retrieved": 782,
+      "unavailable": 11
+    },
+    "edit_commits": 99,
+    "edit_dispositions": {
+      "agent_assisted": 7,
+      "merge_noise": 2593,
+      "unresolved_attribution": 38
+    },
+    "edit_file_identities": 2638,
+    "environment_runs": 793,
+    "feedback": 82,
+    "merged_prs": 176
+  },
+  "discarded": {
+    "agent_attribution": 4,
+    "bot": 159,
+    "empty": 225,
+    "outside_window": 13
+  },
+  "environment_id": "AWrdAM0xtGJxGatKSZ9Y5E",
+  "factory_id": "rBn42naTYeqJPuRZ7i7KOR",
+  "omissions": [
+    "PR 1278: no identifiable agent baseline for edit evidence",
+    "PR 1258: no identifiable agent baseline for edit evidence",
+    "edit github:edit:f1cebd3effb5f8070ba7ae1316a226be0c770c0af8bd2e446474b4de185582a3: unresolved_attribution",
+    "edit github:edit:a649f35224d833009c4038e38cda310e64a1034fe51cbb41d3d0ac395ed004f8: unresolved_attribution",
+    "edit github:edit:776f6b460bad76545e80f53b8329270a8319e3b2a62023ff7bcce0aa9d0fb56b: unresolved_attribution",
+    "edit github:edit:b50efa5091d72f87dd4b5a488cde10cc20047c091e2116e5e3bd20306e21cd90: unresolved_attribution",
+    "edit github:edit:fb576ee6daa4bdaab10500b8d6ff708bd947488b9d0c98851a224ac7ec2f20d5: unresolved_attribution",
+    "edit github:edit:4138a1c75afc0476bae229fd9a2552018629725f653226a77e0cade78d227839: unresolved_attribution",
+    "edit github:edit:2b0c4fa9b5d4b2aa481b9e865d746f1887ced22e601a60ca5dae3eef1e05da3f: unresolved_attribution",
+    "edit github:edit:3d6052048abb44a2371c7d3ef79afa23e3e729c55434c1374a8abb973ed5884a: unresolved_attribution",
+    "edit github:edit:0b487aff5f6027ff49601f45a91cbe8b809d89f6a73f105056b0989016fda96f: unresolved_attribution",
+    "edit github:edit:aafc97df6fd6f0f83a63ef69103861202331b9078837d045560ea449954d1f2e: unresolved_attribution",
+    "edit github:edit:45496881d68d25b27f56880b70e04d67b678dc4bdf52e84f93c360cb2293d337: unresolved_attribution",
+    "edit github:edit:45d52dc32a0762749ce36843aea6a9365f78b3cc57a62c4debb9714b4af4902d: unresolved_attribution",
+    "edit github:edit:894cf43b20615ffd907c1ee9059e5a2818b69a323f2bc0271958711e92f97c5f: unresolved_attribution",
+    "edit github:edit:167e0aa4757ad4e88812c46c1a07b2b8d060226bc03f9c602949918af050b3d5: unresolved_attribution",
+    "edit github:edit:0522d4af7fcaa91583583589d19039418a347c063a29bb19c70dad09f6760e44: unresolved_attribution",
+    "edit github:edit:a22797df1628ac906279b56418d67235b7fc64916e795a5185a1ac4126492bbe: unresolved_attribution",
+    "edit github:edit:d927eb3ee0e23107d8a45f9d26e702e1bcfb3e0caa19098d6de68386e77d6fcf: unresolved_attribution",
+    "edit github:edit:96cccd487c22860dffe57435f1ae1f290817f27a1a7c3b88a217cec63364828e: unresolved_attribution",
+    "edit github:edit:b3b552d1b2a4ab00ed960d0bb78e3e4c3ff6f5a21b3b93dc14ac3c458bec2a78: unresolved_attribution",
+    "edit github:edit:f3c55e01e1244cb06ad95c11606500e791b2a097f0d81c2ba4b21a6c98c5e9bd: unresolved_attribution",
+    "edit github:edit:a7131439f5a53168622b70041302781892fa67b4bbbccf7ea2adda79c15af10a: unresolved_attribution",
+    "edit github:edit:661329ebd1e2f0e8e0077e2118392120f6a5692d866b7bf95fb7b5a8ff92f94a: unresolved_attribution",
+    "edit github:edit:704643212b5c4c40b535a8e60200f492a68234485436d40a70ef1e3950a1ed10: unresolved_attribution",
+    "edit github:edit:c60f0fc7c475ffbb1287b228c4f83d7bb40ed7f3dcc3739260972faad126a44e: unresolved_attribution",
+    "edit github:edit:c43253a69e7109284132073f32dd06739691b616c28800c75606aff4d7b4759d: unresolved_attribution",
+    "edit github:edit:6390c6e441e9629fb5c88a3255ac5f7c22aee8a5b775fbbd73628aa1b2cf1a21: unresolved_attribution",
+    "edit github:edit:0b68c1ad34d2b8ba809ac7a05b51de4354cb293dd9857cbdea70db84b9c9bf91: unresolved_attribution",
+    "edit github:edit:8bac407352885da920cf030cfd51d8e117f992ec0fdbf335b7e81043477e50f4: unresolved_attribution",
+    "edit github:edit:47fea985375594dd06eea7e216496e4a14e9f6a3967e3ab7b099a8c4a30de9a8: unresolved_attribution",
+    "PR 1225: no identifiable agent baseline for edit evidence",
+    "PR 1220: no identifiable agent baseline for edit evidence",
+    "PR 1200: no identifiable agent baseline for edit evidence",
+    "PR 1181: no identifiable agent baseline for edit evidence",
+    "edit github:edit:93b96c223a94efe6d2bd9a3c3e7c5649712cdcf32334e3c80d0fa26b7472bbea: unresolved_attribution",
+    "edit github:edit:d852b2cbf9fec21962448ba3ac2c1947e92028f5675bcc953c4650a004deca02: unresolved_attribution",
+    "edit github:edit:6bbaafc59dc792ff44273d78d497cc07b0d66088865784a34acfb079e7b7c8e6: unresolved_attribution",
+    "edit github:edit:52515afe50a0ccba692d77fe3b470bc5e086c408956c6a61956c6c596455e7e3: unresolved_attribution",
+    "edit github:edit:60f6a7df0e20a040ab53e865048ee4e265b6d6484cb65ade7f502e0dfcb6fc02: unresolved_attribution",
+    "edit github:edit:6ed2522d1268241cf787c89f887fd9847f859bcba891012d313cfa46a28ca6b5: unresolved_attribution",
+    "edit github:edit:3712d4ad5c8e4618bf037db2eef56b0e3c06a601885e31633033b8de8f996fdc: unresolved_attribution",
+    "PR 1168: no identifiable agent baseline for edit evidence",
+    "PR 1160: no identifiable agent baseline for edit evidence",
+    "PR 1141: no identifiable agent baseline for edit evidence",
+    "PR 1140: no identifiable agent baseline for edit evidence",
+    "PR 1139: no identifiable agent baseline for edit evidence",
+    "PR 1138: no identifiable agent baseline for edit evidence",
+    "edit github:edit:666974812a1f811e51829ed9e164c0eb9701ecccafa2b77e8fd48c21de303277: unresolved_attribution",
+    "edit github:edit:72a39071242c269f54ad3d56280f5d262c5c0dc196703e184c63d019adc4917b: unresolved_attribution",
+    "run 01a239ae-ce30-7800-9b0a-a83ebe2dba0d: unavailable, invalid_markers=0",
+    "run 01a243b1-51cf-74ad-8320-6e4143297c98: unavailable, invalid_markers=0",
+    "run 01a25d42-9760-717b-bb4b-f73a96e8bff2: unavailable, invalid_markers=0",
+    "run 01a262e7-7e7e-794b-8fce-99034ec014a1: unavailable, invalid_markers=0",
+    "run 01a26591-aa19-7cc6-b223-5c6ef8c4c60b: unavailable, invalid_markers=0",
+    "run 01a282db-3391-7abd-b0ed-0215914f467a: unavailable, invalid_markers=0",
+    "run 01a282db-3b45-7499-a5c9-7b1dcf460b42: unavailable, invalid_markers=0",
+    "run 01a282db-42d0-7832-bb28-93e17c066bf6: unavailable, invalid_markers=0",
+    "run 01a282db-48d6-7636-9654-fe60d33a11b5: unavailable, invalid_markers=0",
+    "run 01a2bde6-0e59-78dd-8a5a-874df9ce0edc: unavailable, invalid_markers=0",
+    "run 01a2c93c-ea5f-7890-8dfe-c85cae898e3d: unavailable, invalid_markers=0"
+  ],
+  "production_access": {
+    "reason": "Staging sandbox (WARP_SERVER_ROOT_URL=https://staging.warp.dev) has no production CLI or production credentials; staging credentials were not sent to a production endpoint. Missing production coverage is not zero findings.",
+    "status": "unavailable"
+  },
+  "scope": "github-and-selected-environment",
+  "status": "partial",
+  "window": {
+    "end": "2027-01-01T15:00:00Z",
+    "semantics": "[start,end) UTC",
+    "start": "2026-12-02T15:00:00Z"
+  }
+}
