@@ -93,9 +93,7 @@ For general filter behavior, see [factory automations](/factories/automations/).
 | Pull request commented | Repository and target branches |
 | Mentioned in a pull request | Repository and mentioned users |
 
-Factory definition files also accept the Azure DevOps `push` event with repository and branch filters. The automation editor doesn't currently offer this event.
-
-Definition files accept `source_repos` for pull request events. Use it to match the repository that contains the pull request's source branch. See [triggers in a factory definition](/factories/factory-as-code/#triggers) for the complete schema.
+See [Azure DevOps triggers and filters](/factories/automation-triggers/#azure-devops) for the exact definition-file event names, UUID filter formats, and server-managed fields (`source_repos`). The `push` event isn't available for authoring factory automations.
 
 ## Troubleshooting
 
