@@ -1,48 +1,42 @@
 {
   "schema_version": 2,
-  "snapshot_fingerprint": "cf5693d0e70a666d44ebb6af4a4b0336441b977a3ae873d870e745f0de7cb59d",
+  "snapshot_fingerprint": "8ae7fde2315846f465f44099b665aaa191d554a4c404c54f30eab68a7175aa7e",
   "dispositions": [
     {
       "change": "api_routes_added",
-      "surface": "DELETE /api/v1/factory/{uid}/runners/{runner_uid}",
+      "surface": "GET /api/v1/factory-inbox/v2",
       "disposition": "internal",
-      "evidence": "Gate 0: DELETE /factory/{uid}/runners/{runner_uid} is absent from released developers/agent-api-openapi.yaml at warp-server@f0f45c1eea; mapped internal in feature_surface_map.md until public OpenAPI release."
+      "evidence": "Gate 0: GET /factory-inbox/v2 is absent from released developers/agent-api-openapi.yaml at warp-server@826390ef76; mapped internal in feature_surface_map.md until public OpenAPI release."
     },
     {
       "change": "api_routes_added",
-      "surface": "PATCH /api/v1/factory/{uid}/runners/{runner_uid}",
+      "surface": "POST /api/v1/factory-inbox/v2/items/dismiss",
       "disposition": "internal",
-      "evidence": "Gate 0: PATCH /factory/{uid}/runners/{runner_uid} is absent from released developers/agent-api-openapi.yaml at warp-server@f0f45c1eea; mapped internal in feature_surface_map.md until public OpenAPI release."
+      "evidence": "Gate 0: POST /factory-inbox/v2/items/dismiss is absent from released developers/agent-api-openapi.yaml at warp-server@826390ef76; mapped internal in feature_surface_map.md until public OpenAPI release."
     },
     {
       "change": "api_routes_added",
-      "surface": "POST /api/v1/factory/{uid}/runners",
+      "surface": "POST /api/v1/factory-inbox/v2/items/{item_uid}/respond",
       "disposition": "internal",
-      "evidence": "Gate 0: POST /factory/{uid}/runners is absent from released developers/agent-api-openapi.yaml at warp-server@f0f45c1eea; mapped internal in feature_surface_map.md until public OpenAPI release."
+      "evidence": "Gate 0: POST /factory-inbox/v2/items/{item_uid}/respond is absent from released developers/agent-api-openapi.yaml at warp-server@826390ef76; mapped internal in feature_surface_map.md until public OpenAPI release."
     },
     {
-      "change": "cli_flag_added",
-      "surface": "secret: --client-secret",
-      "disposition": "documented",
-      "evidence": "PR #1315 merged 2026-12-29 and documented --client-secret in src/content/docs/platform/secrets.mdx."
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/projects/mark-all-read",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /projects/mark-all-read is absent from released developers/agent-api-openapi.yaml at warp-server@826390ef76; mapped internal in feature_surface_map.md until public OpenAPI release."
     },
     {
-      "change": "cli_flag_added",
-      "surface": "secret: --client-secret-file",
-      "disposition": "documented",
-      "evidence": "PR #1315 merged 2026-12-29 and documented --client-secret-file in src/content/docs/platform/secrets.mdx."
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/projects/{project_uid}/archive",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /projects/{project_uid}/archive is absent from released developers/agent-api-openapi.yaml at warp-server@826390ef76; mapped internal in feature_surface_map.md until public OpenAPI release."
     },
     {
-      "change": "cli_flag_added",
-      "surface": "secret: --webhook-secret",
-      "disposition": "documented",
-      "evidence": "PR #1315 merged 2026-12-29 and documented --webhook-secret in src/content/docs/platform/secrets.mdx."
-    },
-    {
-      "change": "cli_flag_added",
-      "surface": "secret: --webhook-secret-file",
-      "disposition": "documented",
-      "evidence": "PR #1315 merged 2026-12-29 and documented --webhook-secret-file in src/content/docs/platform/secrets.mdx."
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/projects/{project_uid}/unarchive",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /projects/{project_uid}/unarchive is absent from released developers/agent-api-openapi.yaml at warp-server@826390ef76; mapped internal in feature_surface_map.md until public OpenAPI release."
     }
   ]
 }

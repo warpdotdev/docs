@@ -530,6 +530,10 @@ PATCH /factory-inbox/push/preferences -> internal
 # carries `x-internal: true` upstream; released OpenAPI has zero
 # `/factory-inbox` paths.
 POST /factory-inbox/notifications/{uid}/answers -> internal
+# Unreleased `/factory-inbox/v2` routes (factory_inbox_v2.go); absent from released OpenAPI.
+GET /factory-inbox/v2 -> internal
+POST /factory-inbox/v2/items/dismiss -> internal
+POST /factory-inbox/v2/items/{item_uid}/respond -> internal
 GET /factory-alias/{alias} -> internal
 POST /factory -> internal
 POST /factory/avatar -> internal
@@ -795,6 +799,10 @@ POST /projects/{project_uid}/coordinator-run -> internal
 POST /projects/{project_uid}/coordinator-run/attachments/prepare -> internal
 GET /projects/{project_uid}/members -> internal
 POST /projects/{project_uid}/members -> internal
+# Unreleased `/projects` inbox/archive routes (factory_projects.go); absent from released OpenAPI.
+POST /projects/mark-all-read -> internal
+POST /projects/{project_uid}/archive -> internal
+POST /projects/{project_uid}/unarchive -> internal
 DELETE /projects/{project_uid}/members/{user_uid} -> internal
 PATCH /projects/{project_uid}/preferences -> internal
 GET /projects/{project_uid}/usage -> internal
