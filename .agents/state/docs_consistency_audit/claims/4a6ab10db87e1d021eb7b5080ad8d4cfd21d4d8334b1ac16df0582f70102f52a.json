@@ -24,7 +24,7 @@
       "quote": "Agent hooks apply only to factory runs using the Warp Agent harness (`harness.type: oz` or `model: ...`) and are configured only through [factory definition files](/factories/factory-as-code/). There is no web UI form for hooks.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/agent-hooks.mdx",
-        "content_sha256": "7534fdf24e85f2d1276ddf353322fd2fd7c010e5cc4a495e762a3f3cb58b0d97",
+        "content_sha256": "badae99b075704de8afba5ddfea02109821cb4438932ce78d8f17d0520ab84d7",
         "heading": "",
         "heading_anchor": "",
         "line_end": 14,
@@ -65,7 +65,7 @@
       "quote": "* **Tightening-only permissions** - Hooks can deny an action or require confirmation, but a hook `allow` never bypasses Warp's own permission rules or denylists.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/agent-hooks.mdx",
-        "content_sha256": "7534fdf24e85f2d1276ddf353322fd2fd7c010e5cc4a495e762a3f3cb58b0d97",
+        "content_sha256": "badae99b075704de8afba5ddfea02109821cb4438932ce78d8f17d0520ab84d7",
         "heading": "How agent hooks work",
         "heading_anchor": "how-agent-hooks-work",
         "line_end": 22,
@@ -106,7 +106,7 @@
       "quote": "| `allowDeferred` | No | `false` | When `true`, allows `repository` to name a [deferred factory repository](/factories/factory-as-code/#repositories) whose hooks load only if and when the repository is checked out. Valid only with `repository`. |",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/agent-hooks.mdx",
-        "content_sha256": "7534fdf24e85f2d1276ddf353322fd2fd7c010e5cc4a495e762a3f3cb58b0d97",
+        "content_sha256": "badae99b075704de8afba5ddfea02109821cb4438932ce78d8f17d0520ab84d7",
         "heading": "Hook source fields",
         "heading_anchor": "hook-source-fields",
         "line_end": 55,
@@ -122,9 +122,320 @@
         "normalized": true,
         "type": "boolean"
       }
+    },
+    {
+      "claim_content_fingerprint": "sha256:777c090fc0ae0d5a104f4288d72d6d9537f298610640c29179e42ecb3c76fc35",
+      "claim_id": "sha256:982dc13c7cd6e602687c432dd0bef40814e107eba60aeb67f88df573f3d01cf8",
+      "entity": "agent-hooks",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "automatically-discovers-hook-files",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp never scans repositories or home directories for hook files automatically. You explicitly select each hook directory in your factory definition.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/agent-hooks.mdx",
+        "content_sha256": "badae99b075704de8afba5ddfea02109821cb4438932ce78d8f17d0520ab84d7",
+        "heading": "How agent hooks work",
+        "heading_anchor": "how-agent-hooks-work",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/factories/agent-hooks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/agent-hooks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:84256a5a4c8457e48662baf73a3e7aee9ef6def43fdf6076e8fa6540e8dc8a44",
+      "claim_id": "sha256:4d781e6a84c6023d713aadfa440d6f61733343f100feae90d8ea4484cfc76ea2",
+      "entity": "agent-hooks",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "merge-precedence",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Permission merge precedence** - Strictest verdict wins: `deny` > `ask` > `allow` > no opinion.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/agent-hooks.mdx",
+        "content_sha256": "badae99b075704de8afba5ddfea02109821cb4438932ce78d8f17d0520ab84d7",
+        "heading": "How agent hooks work",
+        "heading_anchor": "how-agent-hooks-work",
+        "line_end": 24,
+        "line_start": 24,
+        "path": "src/content/docs/factories/agent-hooks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/agent-hooks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "deny",
+          "ask",
+          "allow",
+          "no opinion"
+        ],
+        "raw": [
+          "deny",
+          "ask",
+          "allow",
+          "no opinion"
+        ],
+        "type": "ordered-list"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6bf4bd53de48322e333d7f5734d2ecdade10462108cb0764613233fb37804b1c",
+      "claim_id": "sha256:5b6f386854152d36df8b421da4c5e46bb48501b53e9880e03fa3aca30a1c30eb",
+      "entity": "agent-hooks",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-timeout-seconds",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "pre-execution"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Timeouts, output limits, and run records** - Default timeouts are 30 seconds for pre-execution hooks and 60 seconds for post-tool and other hooks, configurable per hook up to 600 seconds (the timer starts when a hook acquires one of the 4 execution slots). Stdout is capped at 1 MiB, and background processes spawned by a hook are terminated when the hook exits. Denials return the hook's message in a structured tool-call error and emit `hook_notice` records; source-loading problems and unsupported effects can emit `hook_diagnostic` records.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/agent-hooks.mdx",
+        "content_sha256": "badae99b075704de8afba5ddfea02109821cb4438932ce78d8f17d0520ab84d7",
+        "heading": "How agent hooks work",
+        "heading_anchor": "how-agent-hooks-work",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/factories/agent-hooks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/agent-hooks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 30,
+        "raw": 30,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c6559779b90b1d22b86cdf34dafe23bc110cf4fdc8fbdd8652d1c2198c3a38ab",
+      "claim_id": "sha256:dbd615f17ba903e6b886a9d6a52c6c1f15c7bc49f707463d9458a6073ec80357",
+      "entity": "agent-hooks",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-timeout-seconds",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "post-tool and other hooks"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Timeouts, output limits, and run records** - Default timeouts are 30 seconds for pre-execution hooks and 60 seconds for post-tool and other hooks, configurable per hook up to 600 seconds (the timer starts when a hook acquires one of the 4 execution slots). Stdout is capped at 1 MiB, and background processes spawned by a hook are terminated when the hook exits. Denials return the hook's message in a structured tool-call error and emit `hook_notice` records; source-loading problems and unsupported effects can emit `hook_diagnostic` records.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/agent-hooks.mdx",
+        "content_sha256": "badae99b075704de8afba5ddfea02109821cb4438932ce78d8f17d0520ab84d7",
+        "heading": "How agent hooks work",
+        "heading_anchor": "how-agent-hooks-work",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/factories/agent-hooks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/agent-hooks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 60,
+        "raw": 60,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:427121004eb01dce6d4df4ecaf0a7d675ff876ff1a046c5bb30415e89dce160c",
+      "claim_id": "sha256:7e3141e06d3a4bbff4b714e0847e512fcdb95de675f49fcd1f78e0d180dd0d1b",
+      "entity": "agent-hooks",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "maximum-timeout-seconds",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Timeouts, output limits, and run records** - Default timeouts are 30 seconds for pre-execution hooks and 60 seconds for post-tool and other hooks, configurable per hook up to 600 seconds (the timer starts when a hook acquires one of the 4 execution slots). Stdout is capped at 1 MiB, and background processes spawned by a hook are terminated when the hook exits. Denials return the hook's message in a structured tool-call error and emit `hook_notice` records; source-loading problems and unsupported effects can emit `hook_diagnostic` records.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/agent-hooks.mdx",
+        "content_sha256": "badae99b075704de8afba5ddfea02109821cb4438932ce78d8f17d0520ab84d7",
+        "heading": "How agent hooks work",
+        "heading_anchor": "how-agent-hooks-work",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/factories/agent-hooks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/agent-hooks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 600,
+        "raw": 600,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a34a5c9a832b68b88eafc253769db89070469944159c642bd0e9b25c8c41a72b",
+      "claim_id": "sha256:4d1e9443761e6e997e0811deccd24a8b44aafb057a37a49cbb768ce84c9f4a3e",
+      "entity": "agent-hooks",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "stdout-limit",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Timeouts, output limits, and run records** - Default timeouts are 30 seconds for pre-execution hooks and 60 seconds for post-tool and other hooks, configurable per hook up to 600 seconds (the timer starts when a hook acquires one of the 4 execution slots). Stdout is capped at 1 MiB, and background processes spawned by a hook are terminated when the hook exits. Denials return the hook's message in a structured tool-call error and emit `hook_notice` records; source-loading problems and unsupported effects can emit `hook_diagnostic` records.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/agent-hooks.mdx",
+        "content_sha256": "badae99b075704de8afba5ddfea02109821cb4438932ce78d8f17d0520ab84d7",
+        "heading": "How agent hooks work",
+        "heading_anchor": "how-agent-hooks-work",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/factories/agent-hooks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/agent-hooks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 1048576,
+        "raw": 1048576,
+        "type": "bytes"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:45013c35a1bb1019ee75d7d03b53d787ec785d0b0fec68615931e405ea45a52d",
+      "claim_id": "sha256:0579ee83fab486bc85df741d2705db94a4fde103672296cb4ba2d90b9179b2d9",
+      "entity": "factory-wide-agent-hooks",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "worker-can-clear",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "scorers",
+          "self-improvement agent excluded"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "1. **Factory-wide** (`hooks` at the top level of `factory.yaml`) - Applies to every declared worker and cannot be cleared by a worker. Excludes Scorers and the Self-improvement agent.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/agent-hooks.mdx",
+        "content_sha256": "badae99b075704de8afba5ddfea02109821cb4438932ce78d8f17d0520ab84d7",
+        "heading": "Choose a configuration scope",
+        "heading_anchor": "choose-a-configuration-scope",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/factories/agent-hooks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/agent-hooks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
     }
   ],
-  "page_sha256": "7534fdf24e85f2d1276ddf353322fd2fd7c010e5cc4a495e762a3f3cb58b0d97",
+  "page_sha256": "badae99b075704de8afba5ddfea02109821cb4438932ce78d8f17d0520ab84d7",
   "path": "src/content/docs/factories/agent-hooks.mdx",
   "schema_version": 1
 }

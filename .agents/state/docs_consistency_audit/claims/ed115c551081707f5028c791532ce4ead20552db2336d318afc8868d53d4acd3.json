@@ -5,6 +5,7 @@
       "claim_id": "sha256:ea0ff5917a84794f53e1c8653c83fe18852f4cdcadcb43645b35ea52ed14327e",
       "confidence": "high",
       "entity": "worker-model-default",
+      "extraction_confidence": "high",
       "polarity": "affirmed",
       "predicate": "applies-to-inheriting-workers",
       "qualifiers": {
@@ -24,7 +25,7 @@
       "quote": "For a model comparison, change one worker's model. Do not change `workerDefaults.model` or legacy `agentDefaults.model`, which also affect workers inheriting that default. Use a [benchmark](/factories/benchmarks/) before changing production. You can create a benchmark task from a completed run's page.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
-        "content_sha256": "4befe8154ed19096c15e2df6d39939e4302f48d46567e451a55e9d399f952a0c",
+        "content_sha256": "b32595b59470b84d79e3d82bd03bf80efba11b147117363f9c6170c8c5a5376e",
         "heading": "Tune one setting",
         "heading_anchor": "tune-one-setting",
         "line_end": 104,
@@ -41,9 +42,93 @@
         "raw": true,
         "type": "boolean"
       }
+    },
+    {
+      "claim_content_fingerprint": "sha256:393828014b19b646d376b5a8d38587d2aef14c500b48ef8c651bbc5b969fae11",
+      "claim_id": "sha256:a22ce9e8a1d854e077ddd54dfbfc82135337aad4b3cace915e7ebcdfe0b92141",
+      "entity": "blueprint-update",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "applies-to-existing-work",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Existing work keeps its selected blueprint after a definition change. Closing a pull request or reapplying a trigger label does not reset that work. Check the new branch's starting commit and diff before comparing trials.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+        "content_sha256": "b32595b59470b84d79e3d82bd03bf80efba11b147117363f9c6170c8c5a5376e",
+        "heading": "Tune one setting",
+        "heading_anchor": "tune-one-setting",
+        "line_end": 122,
+        "line_start": 122,
+        "path": "src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/testing-and-tuning-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:393828014b19b646d376b5a8d38587d2aef14c500b48ef8c651bbc5b969fae11",
+      "claim_id": "sha256:592f60aa0858cced4583e42190d266d877f0e38f80bae1af8bb9c29625a71a4d",
+      "entity": "existing-factory-work",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "closing-pr-or-reapplying-label-resets-work",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Existing work keeps its selected blueprint after a definition change. Closing a pull request or reapplying a trigger label does not reset that work. Check the new branch's starting commit and diff before comparing trials.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+        "content_sha256": "b32595b59470b84d79e3d82bd03bf80efba11b147117363f9c6170c8c5a5376e",
+        "heading": "Tune one setting",
+        "heading_anchor": "tune-one-setting",
+        "line_end": 122,
+        "line_start": 122,
+        "path": "src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/testing-and-tuning-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
     }
   ],
-  "page_sha256": "4befe8154ed19096c15e2df6d39939e4302f48d46567e451a55e9d399f952a0c",
+  "page_sha256": "b32595b59470b84d79e3d82bd03bf80efba11b147117363f9c6170c8c5a5376e",
   "path": "src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
   "schema_version": 1
 }

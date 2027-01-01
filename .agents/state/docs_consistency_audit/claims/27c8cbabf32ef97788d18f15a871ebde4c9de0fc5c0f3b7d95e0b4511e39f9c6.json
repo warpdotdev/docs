@@ -5,6 +5,7 @@
       "claim_id": "sha256:5b5d2cad04e3ecd1657854f04064ef62bf2a904b927665b812882464cecfe75d",
       "confidence": "high",
       "entity": "slack",
+      "extraction_confidence": "high",
       "polarity": "affirmed",
       "predicate": "channel-name-resolution",
       "qualifiers": {
@@ -24,7 +25,7 @@
       "quote": "   Resolve any errors and confirm the updated definition is applied before testing. Each channel name must resolve to exactly one channel the app can access. Warp checks channel names when applying the definition, not during validation.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/guides/slack-to-pull-request.mdx",
-        "content_sha256": "05a7c8fa27b4cf1a03b94f7f5dad76d3502ea9c536d6fa04363f06d45d5caf94",
+        "content_sha256": "05919bbd68991f612a2c83a0706415bdc03c64f35487217ab916eaf69e6d7c04",
         "heading": "Configure the mention trigger",
         "heading_anchor": "configure-the-mention-trigger",
         "line_end": 68,
@@ -45,9 +46,233 @@
         ],
         "type": "enum"
       }
+    },
+    {
+      "claim_content_fingerprint": "sha256:15b8dbf745501f1df201fa0ac76f455eb29a6bd402903c734770612d3e2b5223",
+      "claim_id": "sha256:1e0d0c7e05b7286707108831cb59e1376b359817c6cb170c36a9052043f1225c",
+      "entity": "slack",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "mention-and-channel-message-trigger-can-overlap",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Check other automations for overlapping triggers. A mention can also match a **Message posted in channel** trigger. Narrow the filters so the same message does not start both automations.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "content_sha256": "05919bbd68991f612a2c83a0706415bdc03c64f35487217ab916eaf69e6d7c04",
+        "heading": "Configure the mention trigger",
+        "heading_anchor": "configure-the-mention-trigger",
+        "line_end": 40,
+        "line_start": 40,
+        "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/slack-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a901fb91a8e4954ac5d11b7b5f261474ac6e80b7d7cf37a20f5c760c3fbde2b8",
+      "claim_id": "sha256:025a27de8f2cb383bfaf8e71e3627c67120daf85484762304ebe159c3792b101",
+      "entity": "slack-automation",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-target",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "guide mention trigger"
+        ],
+        "exceptions": [
+          "explicit worker"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   This example omits `worker`, so requests go to the foreman. To restrict who can start work, add a `users` filter with Slack usernames or email addresses. To require specific text, add a `keywords` filter, which matches case-insensitive substrings. See [Slack events and filters](/factories/automation-triggers/#slack).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "content_sha256": "05919bbd68991f612a2c83a0706415bdc03c64f35487217ab916eaf69e6d7c04",
+        "heading": "Configure the mention trigger",
+        "heading_anchor": "configure-the-mention-trigger",
+        "line_end": 62,
+        "line_start": 62,
+        "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/slack-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": [
+          "foreman"
+        ],
+        "raw": [
+          "foreman"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:133ab19688ad96de722f8d504c770f750048e421c9407cf5f8f9fde76d0fe1f6",
+      "claim_id": "sha256:cddd6ec2ce9cbea81e1894e9f4b77fe442980acb6264d836b0b39417bd44a873",
+      "entity": "slack-keyword-filter",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "matching-semantics",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   This example omits `worker`, so requests go to the foreman. To restrict who can start work, add a `users` filter with Slack usernames or email addresses. To require specific text, add a `keywords` filter, which matches case-insensitive substrings. See [Slack events and filters](/factories/automation-triggers/#slack).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "content_sha256": "05919bbd68991f612a2c83a0706415bdc03c64f35487217ab916eaf69e6d7c04",
+        "heading": "Configure the mention trigger",
+        "heading_anchor": "configure-the-mention-trigger",
+        "line_end": 62,
+        "line_start": 62,
+        "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/slack-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": [
+          "case-insensitive substring"
+        ],
+        "raw": [
+          "case-insensitive substring"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:18dc79707ad43a069280731cb85ec4d62a834bd3d67a8ec5c9e938a3af47115d",
+      "claim_id": "sha256:b65c7238114ed71f95b46fb979e229197a8e5772e5fb6aa230cceb23f9df6702",
+      "entity": "slack-thread-replies",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "continue-existing-work-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "autorespondtothreadreplies false"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Add files, context, or corrections in the same thread. By default, replies continue that thread's existing work item without another mention. To require mentions on replies, set `slack.autoRespondToThreadReplies: false` in the Slack [integration entry](/factories/factory-as-code/#integrations).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "content_sha256": "05919bbd68991f612a2c83a0706415bdc03c64f35487217ab916eaf69e6d7c04",
+        "heading": "Delegate from Slack",
+        "heading_anchor": "delegate-from-slack",
+        "line_end": 82,
+        "line_start": 82,
+        "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/slack-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5c91578b70cb382f3a55ce349cef2c854d925c71c2ecbb3fb22bba0432069e80",
+      "claim_id": "sha256:3a20121801c30efd41390b4f6be816a326136a7e2de124ea15a9d7b95d4fbb3a",
+      "entity": "slack",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "replays-unmatched-event",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **The app does not react to a mention** - The app needs channel access and a matching automation. Confirm it is in the channel, the automation is enabled, and the channel filter matches the exact name. After fixing the cause, mention the factory again. The original event is not replayed. See [an event that should start work doesn't](/factories/troubleshooting/#an-event-that-should-start-work-doesnt).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "content_sha256": "05919bbd68991f612a2c83a0706415bdc03c64f35487217ab916eaf69e6d7c04",
+        "heading": "Troubleshooting",
+        "heading_anchor": "troubleshooting",
+        "line_end": 103,
+        "line_start": 103,
+        "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/slack-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
     }
   ],
-  "page_sha256": "05a7c8fa27b4cf1a03b94f7f5dad76d3502ea9c536d6fa04363f06d45d5caf94",
+  "page_sha256": "05919bbd68991f612a2c83a0706415bdc03c64f35487217ab916eaf69e6d7c04",
   "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
   "schema_version": 1
 }

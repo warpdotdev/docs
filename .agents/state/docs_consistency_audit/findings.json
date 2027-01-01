@@ -159,6 +159,7 @@
       "audit_run_id": "01a2bdcf-2b6e-740f-bd60-f959abd27414",
       "authority_reason": "The linked, dedicated repository setup procedure and the factory definition reference explicitly list GitLab.",
       "canonical_source": "src/content/docs/factories/link-existing-definition.mdx",
+      "carried_forward_due_to_incomplete_run": true,
       "category": "product-behavior",
       "claims": [
         {
@@ -253,7 +254,7 @@
       "finding_id": "sha256:404ba67d97883ed9e1fbb6887412035e7587d4097d86fbe03d16311deb5b1b42",
       "first_seen_run": "01a28a4f-93a6-7e48-9f33-d97e458c7aec",
       "last_seen_run": "01a2c81b-e3d7-7ac1-8d0d-f67bd9c7c142",
-      "lifecycle": "resolved",
+      "lifecycle": "existing",
       "predicate": "supported",
       "qualifier_status": "complete",
       "rationale": "The GitLab integration guide rules out GitLab-hosted definitions, but the linking procedure explicitly supports GitLab on Scale and Enterprise. The integration guide cites the factory definition reference, which also lists GitLab.",

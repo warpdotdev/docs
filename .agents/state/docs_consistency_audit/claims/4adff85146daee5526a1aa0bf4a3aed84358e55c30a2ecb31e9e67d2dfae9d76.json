@@ -1,5 +1,180 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:0434937b14f992f3bf8e0f183a407e8f3edc811a80743fbdfafa7f0f0b86fc26",
+      "claim_id": "sha256:b2bd3f940923c674b1a3e5075c5f563c01fde593c4a8516bb89a528e41e6e025",
+      "entity": "vim-keybindings",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "toggle-shared-with-input-editor",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Vim mode in the code editor uses the same setting toggle as the input editor. To enable:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/code-editor/code-editor-vim-keybindings.mdx",
+        "content_sha256": "fb4e54c996d4d043ed3beff349732b7b7759382404bd22bf4232f7d7d9e57b85",
+        "heading": "How to enable Vim keybindings",
+        "heading_anchor": "how-to-enable-vim-keybindings",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/code/code-editor/code-editor-vim-keybindings.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/code-editor/code-editor-vim-keybindings/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a55e6179bbfdb6171704bfbb9d774e3514e907274fbc69ac038a8fd7c5234ad6",
+      "claim_id": "sha256:354ae7e10c5b3ff8eb5e3a1a2ad2a441e8472871f4cecc6e44d466635cc9f7d0",
+      "entity": "code-editor-vim",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "initial-mode",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Unlike the input editor, the Vim implementation in the code editor starts in Normal mode.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/code-editor/code-editor-vim-keybindings.mdx",
+        "content_sha256": "fb4e54c996d4d043ed3beff349732b7b7759382404bd22bf4232f7d7d9e57b85",
+        "heading": "How to enable Vim keybindings",
+        "heading_anchor": "how-to-enable-vim-keybindings",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/code/code-editor/code-editor-vim-keybindings.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/code-editor/code-editor-vim-keybindings/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "normal"
+        ],
+        "raw": [
+          "normal"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fe27cec70275c3631e9ce95908467b5f75a5ec5028df7da42cc602641aa8b1dc",
+      "claim_id": "sha256:875eef339e44479bded76570106997ebe4d93cb9854bcfe6368557b93cd780e0",
+      "entity": "code-editor-vim",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "custom-keybindings-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "exit vim insert mode"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "At the moment, Warp only supports default Vim keybindings.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/code-editor/code-editor-vim-keybindings.mdx",
+        "content_sha256": "fb4e54c996d4d043ed3beff349732b7b7759382404bd22bf4232f7d7d9e57b85",
+        "heading": "Customizing keybindings",
+        "heading_anchor": "customizing-keybindings",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/code/code-editor/code-editor-vim-keybindings.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/code-editor/code-editor-vim-keybindings/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e5d9520af9f805e9ba181b645f6cb9bf8ec2d11677c40f882df29d4dc560a128",
+      "claim_id": "sha256:d94ef3a38eeb0e6d2398bfddea707e81aa701ccaadb1982a68be2384821b691f",
+      "entity": "code-editor-vim-exit-insert-mode",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "rebind-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "One exception is the keyboard shortcut for exiting insert mode, which can be rebound under **Settings** > **Keyboard shortcuts** > **Exit Vim insert mode**, or through the [Command Palette](/terminal/command-palette/) search for \"Exit Vim insert mode\".",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/code-editor/code-editor-vim-keybindings.mdx",
+        "content_sha256": "fb4e54c996d4d043ed3beff349732b7b7759382404bd22bf4232f7d7d9e57b85",
+        "heading": "Customizing keybindings",
+        "heading_anchor": "customizing-keybindings",
+        "line_end": 29,
+        "line_start": 29,
+        "path": "src/content/docs/code/code-editor/code-editor-vim-keybindings.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/code-editor/code-editor-vim-keybindings/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "fb4e54c996d4d043ed3beff349732b7b7759382404bd22bf4232f7d7d9e57b85",
   "path": "src/content/docs/code/code-editor/code-editor-vim-keybindings.mdx",
   "schema_version": 1

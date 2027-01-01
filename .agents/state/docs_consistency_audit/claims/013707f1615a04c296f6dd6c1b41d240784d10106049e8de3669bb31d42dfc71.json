@@ -24,7 +24,7 @@
       "quote": "Warp estimates customer-paid inference costs by applying the model provider's public API rates to recorded token usage. Estimates are available for supported bring-your-own-inference setups, including your own API keys (BYOK), AWS Bedrock, and [Claude linked billing](/agents/inference/claude-platform-linked-billing/), as well as supported third-party harnesses.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
-        "content_sha256": "6d33ee881e5ea053ec897bcc6d581c11d7cebee5136ee9b19d62140c042c265e",
+        "content_sha256": "ca3747d841be09955f40ea5d4329bf79f1fbbe9d308a54c8c300de6e31bc757a",
         "heading": "Estimated inference costs",
         "heading_anchor": "estimated-inference-costs",
         "line_end": 42,
@@ -66,7 +66,7 @@
       "quote": "Your provider bills you directly, so your actual charges may differ from the estimate. Estimates don't represent additional charges from Warp. Warp doesn't yet estimate inference costs for custom endpoints (BYOE), and unavailable external costs aren't zero.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
-        "content_sha256": "6d33ee881e5ea053ec897bcc6d581c11d7cebee5136ee9b19d62140c042c265e",
+        "content_sha256": "ca3747d841be09955f40ea5d4329bf79f1fbbe9d308a54c8c300de6e31bc757a",
         "heading": "Estimated inference costs",
         "heading_anchor": "estimated-inference-costs",
         "line_end": 44,
@@ -108,7 +108,7 @@
       "quote": "Open a run to see its timeline, cost, and child runs. For supported customer-paid inference, run costs include [estimated inference costs](#estimated-inference-costs). From there you can view the worker's full session, stop or score the run, or turn it into a benchmark task.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
-        "content_sha256": "6d33ee881e5ea053ec897bcc6d581c11d7cebee5136ee9b19d62140c042c265e",
+        "content_sha256": "ca3747d841be09955f40ea5d4329bf79f1fbbe9d308a54c8c300de6e31bc757a",
         "heading": "Inspect runs",
         "heading_anchor": "inspect-runs",
         "line_end": 59,
@@ -150,53 +150,11 @@
       "quote": "Run pages don't include a chat input. **View worker** opens the worker's [shared agent session](/platform/viewing-cloud-agent-runs/), the conversation where you can inspect commands, outputs, and follow-up messages. You can send instructions while the sandbox is active; after it shuts down, the link opens the transcript.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
-        "content_sha256": "6d33ee881e5ea053ec897bcc6d581c11d7cebee5136ee9b19d62140c042c265e",
+        "content_sha256": "ca3747d841be09955f40ea5d4329bf79f1fbbe9d308a54c8c300de6e31bc757a",
         "heading": "Inspect runs",
         "heading_anchor": "inspect-runs",
         "line_end": 64,
         "line_start": 64,
-        "path": "src/content/docs/factories/factory-dashboard.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/factory-dashboard/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "factory",
-      "value": {
-        "normalized": false,
-        "raw": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:6a7f64264b3ccf0231af73654fb554ef2b2f0d02b710fd10c30ebec0edb90397",
-      "claim_id": "sha256:27bd599a7ac7b94a76adc86fc903a4b542de8481e326afec6595a0e6603b04e9",
-      "entity": "github-hosted-blueprint",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "editable-in-dashboard",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Edit the diagram to change the blueprint, or edit it in the [definition files](#edit-definitions-in-the-factory-definition-tab). Definitions hosted by GitHub are read-only in the app; propose those changes in the repository instead. To change a worker's model, harness, or tools, edit its [worker configuration](/factories/factory-agents/configuration/).",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
-        "content_sha256": "6d33ee881e5ea053ec897bcc6d581c11d7cebee5136ee9b19d62140c042c265e",
-        "heading": "View and edit a blueprint",
-        "heading_anchor": "view-and-edit-a-blueprint",
-        "line_end": 73,
-        "line_start": 73,
         "path": "src/content/docs/factories/factory-dashboard.mdx",
         "repository": "warpdotdev/docs",
         "route": "/factories/factory-dashboard/",
@@ -234,7 +192,7 @@
       "quote": "When a factory extends Warp-hosted [Factory Components](/factories/shared-components/), the **Blueprint** page shows the \"Hosted Blueprint and worker updates\" card with release notes for newly applied versions. If a new release conflicts with your local customizations, Warp keeps your factory on its last applied version and opens the \"Warp Factory update blocked\" dialog, where you can keep the current version or launch an automated repair run.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
-        "content_sha256": "6d33ee881e5ea053ec897bcc6d581c11d7cebee5136ee9b19d62140c042c265e",
+        "content_sha256": "ca3747d841be09955f40ea5d4329bf79f1fbbe9d308a54c8c300de6e31bc757a",
         "heading": "Shared blueprint and worker updates",
         "heading_anchor": "shared-blueprint-and-worker-updates",
         "line_end": 79,
@@ -249,132 +207,6 @@
       "value": {
         "normalized": "Keeps last applied version and offers keep or automated repair when local customizations conflict",
         "raw": "Keeps last applied version and offers keep or automated repair when local customizations conflict",
-        "type": "free-text"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:27ce7d1f2daf03198a1703d62be9047a64a5e9036e68bb9acfd32ed91f2d4dcb",
-      "claim_id": "sha256:35fd2f0fac364d3652bf84b31fdb79126bf8b62defcea9ff952c4dd018053b35",
-      "entity": "component-ejection",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "availability",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Update holds and **Eject** apply only to Warp-hosted components (and **Eject** is not supported for factory definitions managed in GitHub, GitLab, or Azure DevOps). For [Factory Components hosted in your own repositories](/factories/shared-components/hosting-your-own/), pushes to a tracked branch trigger automatic rollouts, and per-factory customizations use local overrides.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
-        "content_sha256": "6d33ee881e5ea053ec897bcc6d581c11d7cebee5136ee9b19d62140c042c265e",
-        "heading": "Shared blueprint and worker updates",
-        "heading_anchor": "shared-blueprint-and-worker-updates",
-        "line_end": 83,
-        "line_start": 83,
-        "path": "src/content/docs/factories/factory-dashboard.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/factory-dashboard/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "factory",
-      "value": {
-        "normalized": "Warp-hosted components only, unavailable for externally managed definitions",
-        "raw": "Warp-hosted components only, unavailable for externally managed definitions",
-        "type": "free-text"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:b0a13dee1f7501fff69e8e127ecc5c176a5fd36922a373322b2c4c240ae74b47",
-      "claim_id": "sha256:e2e756213fb079b6088c1e519c5cfaf8055dfd17e6dbca589464c1e4a51b2a9a",
-      "entity": "external-factory-definitions",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "dashboard-editability",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "The automation editor doesn't change execution settings. Worker-targeted automations can use [execution overrides in the definition files](/factories/factory-as-code/#execution-overrides); stage-targeted automations use the stage worker's settings instead. When the factory's definition lives in an external repository, Workers, Automations, and Scorers are read-only; make changes there through pull requests.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
-        "content_sha256": "6d33ee881e5ea053ec897bcc6d581c11d7cebee5136ee9b19d62140c042c265e",
-        "heading": "Manage workers and automations",
-        "heading_anchor": "manage-workers-and-automations",
-        "line_end": 91,
-        "line_start": 91,
-        "path": "src/content/docs/factories/factory-dashboard.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/factory-dashboard/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "factory",
-      "value": {
-        "normalized": "Workers, Automations, Scorers are read-only; use pull requests",
-        "raw": "Workers, Automations, Scorers are read-only; use pull requests",
-        "type": "free-text"
-      }
-    },
-    {
-      "claim_content_fingerprint": "sha256:5b719dd819e16c81afb4dfc772179fc32ac29ac034d639f1bcb1b5722472af78",
-      "claim_id": "sha256:b4a6117faef4699fde57e81e3f813d4adfd535a72ba7b8553e5b2ad486c70601",
-      "entity": "external-factory-definitions",
-      "extraction_confidence": "high",
-      "polarity": "affirmative",
-      "predicate": "runner-source-of-truth",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "For a file-managed factory, `runners/*.yaml` in the repository is the source of truth. Anything managed in an external repository is read-only in Settings.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
-        "content_sha256": "6d33ee881e5ea053ec897bcc6d581c11d7cebee5136ee9b19d62140c042c265e",
-        "heading": "Change factory settings",
-        "heading_anchor": "change-factory-settings",
-        "line_end": 156,
-        "line_start": 156,
-        "path": "src/content/docs/factories/factory-dashboard.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/factories/factory-dashboard/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "factory",
-      "value": {
-        "normalized": "runners YAML in repository; external settings are read-only",
-        "raw": "runners YAML in repository; external settings are read-only",
         "type": "free-text"
       }
     },
@@ -402,11 +234,11 @@
       "quote": "On Warp-managed definitions that inherit settings from a [shared `settings` block hosted in your own repository](/factories/shared-components/hosting-your-own/), Settings shows whether each inherited section uses the shared default or a local override, and lets you reset customized settings back to their shared defaults before saving. For definitions managed in an external Git repository, inspect `factory.yaml` directly to view or edit local overrides.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
-        "content_sha256": "6d33ee881e5ea053ec897bcc6d581c11d7cebee5136ee9b19d62140c042c265e",
+        "content_sha256": "ca3747d841be09955f40ea5d4329bf79f1fbbe9d308a54c8c300de6e31bc757a",
         "heading": "Change factory settings",
         "heading_anchor": "change-factory-settings",
-        "line_end": 158,
-        "line_start": 158,
+        "line_end": 156,
+        "line_start": 156,
         "path": "src/content/docs/factories/factory-dashboard.mdx",
         "repository": "warpdotdev/docs",
         "route": "/factories/factory-dashboard/",
@@ -419,9 +251,263 @@
         "raw": "Warp-managed definitions can reset overrides in Settings; externally managed use factory.yaml",
         "type": "free-text"
       }
+    },
+    {
+      "claim_content_fingerprint": "sha256:44017042182bdc4e7bcac28690538b1bf5be54264faa3415e1a052393cfe175b",
+      "claim_id": "sha256:87537b1c198a0f4ee29bdfc7ea6573935b794e85c2b9259e1aed304e90947f39",
+      "entity": "github-hosted-blueprint",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "editable-in-dashboard",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "github-hosted definitions"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Edit the diagram to change the blueprint, or edit it in the [definition files](#edit-definitions-in-the-factory-definition-tab). On definitions hosted in your own GitHub, GitLab, or Azure DevOps repository, saving blueprint edits opens a proposal pull request or merge request in the linked repository. See [Editing externally managed definitions](/factories/factory-as-code/#editing-externally-managed-definitions). To change a worker's model, harness, or tools, edit its [worker configuration](/factories/factory-agents/configuration/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "ca3747d841be09955f40ea5d4329bf79f1fbbe9d308a54c8c300de6e31bc757a",
+        "heading": "View and edit a blueprint",
+        "heading_anchor": "view-and-edit-a-blueprint",
+        "line_end": 73,
+        "line_start": 73,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:40e1eb23cacfad9f09a495aced95134c9a45603ed38365c35d737ed2760fca9a",
+      "claim_id": "sha256:a024cf2f60045737d4314f713f89fc1ee7c872c4be66232017359a7537f7c4ce",
+      "entity": "blueprint-update",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "applies-to-existing-work",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Existing work keeps the blueprint selected when its run started.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "ca3747d841be09955f40ea5d4329bf79f1fbbe9d308a54c8c300de6e31bc757a",
+        "heading": "View and edit a blueprint",
+        "heading_anchor": "view-and-edit-a-blueprint",
+        "line_end": 75,
+        "line_start": 75,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:794c4e75af64cb0bcd6e7e0f078627d1f0dc7622144ea82be7e7c61b7c703045",
+      "claim_id": "sha256:35fd2f0fac364d3652bf84b31fdb79126bf8b62defcea9ff952c4dd018053b35",
+      "entity": "component-ejection",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "availability",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For Warp-managed definitions, you can [eject supported shared components to local files](/factories/shared-components/#ejecting-to-local-files) to edit them directly and stop receiving updates from their sources. Ejecting from the dashboard isn't available when your factory definition lives in GitHub, GitLab, or Azure DevOps. Update holds apply only to Warp-hosted components. Components hosted in your own repositories use local overrides for per-factory changes and roll out automatically when you push to a tracked branch.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "ca3747d841be09955f40ea5d4329bf79f1fbbe9d308a54c8c300de6e31bc757a",
+        "heading": "Shared blueprint and worker updates",
+        "heading_anchor": "shared-blueprint-and-worker-updates",
+        "line_end": 81,
+        "line_start": 81,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "supported Warp-hosted components on Warp-managed definitions only",
+        "raw": "supported Warp-hosted components on Warp-managed definitions only",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f540718918b7656c8b3aa9badba0b68b39fa3c33a0665e94054acbe2136dc71a",
+      "claim_id": "sha256:e2e756213fb079b6088c1e519c5cfaf8055dfd17e6dbca589464c1e4a51b2a9a",
+      "entity": "external-factory-definitions",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "dashboard-editability",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The automation editor doesn't change execution settings. Worker-targeted automations can use [execution overrides in the definition files](/factories/factory-as-code/#execution-overrides); stage-targeted automations use the stage worker's settings instead. When the factory's definition lives in an external repository, saving edits in **Workers**, **Automations**, **Webhooks**, and **Scorers** opens a proposal pull request or merge request in your repository. See [Editing externally managed definitions](/factories/factory-as-code/#editing-externally-managed-definitions).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "ca3747d841be09955f40ea5d4329bf79f1fbbe9d308a54c8c300de6e31bc757a",
+        "heading": "Manage workers and automations",
+        "heading_anchor": "manage-workers-and-automations",
+        "line_end": 89,
+        "line_start": 89,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "saving supported Workers, Automations, Webhooks, and Scorers edits opens a proposal PR or MR",
+        "raw": "saving supported Workers, Automations, Webhooks, and Scorers edits opens a proposal PR or MR",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:dd55c0f993b50cf74fb416fa8e387ec8ae14581f9399affa478c52fce25a176d",
+      "claim_id": "sha256:ecbb88f829d5a3a16ea55898da7b0ccdbe91784f70deb990394a3b0878e433cb",
+      "entity": "external-factory-definitions",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "raw-definition-file-editable-in-dashboard",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Hosted in your own repository (GitHub, GitLab, or Azure DevOps)** - Browse raw definition files read-only in **Factory definition** (or inspect tracked branch files in **View changes** > **Files**). Edit configuration from supported dashboard pages to open proposal pull requests or merge requests, or preview and merge pending changes from **View changes**. See [Previewing definition changes](/factories/previewing-definition-changes/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "ca3747d841be09955f40ea5d4329bf79f1fbbe9d308a54c8c300de6e31bc757a",
+        "heading": "Edit definitions in the Factory definition tab",
+        "heading_anchor": "edit-definitions-in-the-factory-definition-tab",
+        "line_end": 96,
+        "line_start": 96,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:327f8b6d52b8e7ba49745a71b377e3d6216666430b5c39b27a42bb83fa48493e",
+      "claim_id": "sha256:b4a6117faef4699fde57e81e3f813d4adfd535a72ba7b8553e5b2ad486c70601",
+      "entity": "external-factory-definitions",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "runner-source-of-truth",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For a file-managed factory, `runners/*.yaml` in the repository is the source of truth. On an externally managed factory, saving changes in **Settings** opens a proposal pull request or merge request in the linked repository.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-dashboard.mdx",
+        "content_sha256": "ca3747d841be09955f40ea5d4329bf79f1fbbe9d308a54c8c300de6e31bc757a",
+        "heading": "Change factory settings",
+        "heading_anchor": "change-factory-settings",
+        "line_end": 154,
+        "line_start": 154,
+        "path": "src/content/docs/factories/factory-dashboard.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-dashboard/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "runners/*.yaml",
+        "raw": "runners/*.yaml",
+        "type": "path"
+      }
     }
   ],
-  "page_sha256": "6d33ee881e5ea053ec897bcc6d581c11d7cebee5136ee9b19d62140c042c265e",
+  "page_sha256": "ca3747d841be09955f40ea5d4329bf79f1fbbe9d308a54c8c300de6e31bc757a",
   "path": "src/content/docs/factories/factory-dashboard.mdx",
   "schema_version": 1
 }

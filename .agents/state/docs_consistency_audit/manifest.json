@@ -1,32 +1,37 @@
 {
   "authority_rules_version": 1,
   "backlog_pages": [
-    "src/content/docs/agents/cli/oz-cli/index.mdx",
-    "src/content/docs/code/code-editor/code-editor-vim-keybindings.mdx",
-    "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
-    "src/content/docs/factories/agent-hooks.mdx",
-    "src/content/docs/factories/factory-agents/configuration.mdx",
-    "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
-    "src/content/docs/factories/factory-dashboard.mdx",
-    "src/content/docs/factories/factory-skills.mdx",
-    "src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
-    "src/content/docs/factories/guides/jira-to-pull-request.mdx",
-    "src/content/docs/factories/guides/linear-to-pull-request.mdx",
-    "src/content/docs/factories/guides/microservices-factory.mdx",
-    "src/content/docs/factories/guides/monorepo-factory.mdx",
-    "src/content/docs/factories/guides/multi-repository-factory.mdx",
-    "src/content/docs/factories/guides/slack-to-pull-request.mdx",
-    "src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
+    "src/content/docs/agents/capabilities/web-search.mdx",
+    "src/content/docs/agents/cli/oz-cli/api-keys.mdx",
+    "src/content/docs/agents/cli/oz-cli/federate.mdx",
+    "src/content/docs/agents/inference/custom-routers.mdx",
+    "src/content/docs/agents/inference/model-choice.mdx",
+    "src/content/docs/factories/automations.mdx",
+    "src/content/docs/factories/connect-your-factory.mdx",
+    "src/content/docs/factories/factory-as-code.mdx",
     "src/content/docs/factories/guides/web-application-factory.mdx",
     "src/content/docs/factories/harnesses/pi.mdx",
     "src/content/docs/factories/how-factories-work.mdx",
     "src/content/docs/factories/index.mdx",
+    "src/content/docs/factories/infrastructure.mdx",
+    "src/content/docs/factories/integrations/azure-devops.mdx",
+    "src/content/docs/factories/integrations/github.mdx",
+    "src/content/docs/factories/integrations/gitlab.mdx",
+    "src/content/docs/factories/integrations/jira.mdx",
+    "src/content/docs/factories/integrations/linear.mdx",
     "src/content/docs/factories/integrations/slack.mdx",
+    "src/content/docs/factories/integrations/teams.mdx",
+    "src/content/docs/factories/link-existing-definition.mdx",
     "src/content/docs/factories/mcp.mdx",
     "src/content/docs/factories/measure-and-improve/self-improvement.mdx",
+    "src/content/docs/factories/previewing-definition-changes.mdx",
+    "src/content/docs/factories/prewarmed-sandboxes.mdx",
+    "src/content/docs/factories/quickstart.mdx",
     "src/content/docs/factories/runners.mdx",
     "src/content/docs/factories/secrets.mdx",
+    "src/content/docs/factories/security.mdx",
     "src/content/docs/factories/shared-components.mdx",
+    "src/content/docs/factories/shared-components/hosting-your-own.mdx",
     "src/content/docs/factories/troubleshooting.mdx",
     "src/content/docs/factories/use-cases/code-review.mdx",
     "src/content/docs/factories/use-cases/computer-use-verification.mdx",
@@ -163,7 +168,6 @@
     "src/content/docs/terminal/more-features/audible-bell.mdx",
     "src/content/docs/terminal/more-features/files-and-links.mdx",
     "src/content/docs/terminal/more-features/full-screen-apps.mdx",
-    "src/content/docs/terminal/more-features/index.mdx",
     "src/content/docs/terminal/more-features/linux.mdx",
     "src/content/docs/terminal/more-features/markdown-viewer.mdx",
     "src/content/docs/terminal/more-features/notifications.mdx",
@@ -196,7 +200,7 @@
   "extractor_version": "1.0.0",
   "last_completed_run": null,
   "model_contract_version": "1.0.0",
-  "model_identifier": "gpt-6.2-sol (medium)",
+  "model_identifier": "gpt-6.2-sol",
   "page_shards": {
     "src/content/docs/agents/agent-memory/index.mdx": "claims/890e532fcdfb3d00c52652e89196b2aa0118d75e0ac46eb81e62382a11801ea3.json",
     "src/content/docs/agents/capabilities/agent-notifications.mdx": "claims/ea798ce15afa4696283d45dbfc4b22973ddae662e4c5bcb7393a171180583d50.json",
@@ -379,6 +383,8 @@
     "src/content/docs/factories/measure-and-improve/self-improvement.mdx": "claims/642f27ded24c57ffe30cdbd63acdc5078cf9adcd15c269ecdc7c9a47b4992f2b.json",
     "src/content/docs/factories/permissions.mdx": "claims/8d4d60299185cf1ec448a4ee0eff5aeb59aa14d23ddf1310cef0c45547a39d12.json",
     "src/content/docs/factories/preview-urls.mdx": "claims/28f57e91474dd4030f30145babaef2c06eddd4657d629c8ed68b2853f03c2c1d.json",
+    "src/content/docs/factories/previewing-definition-changes.mdx": "claims/2764ed3161f3ab331baba0fb04e86eaa33d5d97d8493212cf16eec36ad411f3e.json",
+    "src/content/docs/factories/prewarmed-sandboxes.mdx": "claims/7bf154f20855da99ca0e22915a78cb629aa0d00eae76c985310b0f46fb5755af.json",
     "src/content/docs/factories/quickstart.mdx": "claims/7823c4c293491b4356d4753406203e56538216c93305c33f5e078a3ad941a409.json",
     "src/content/docs/factories/runners.mdx": "claims/2de14080b202b7b68727d5023408194116fd634912acc70e4a292cee968525e6.json",
     "src/content/docs/factories/secrets.mdx": "claims/938d6e7bad38bb45ab55336d1714e436e7ea8d94324eb727dd3fbcaf7473ae50.json",
@@ -5095,225 +5101,232 @@
           "line_start": 215
         },
         {
+          "anchor": "git-and-github-authentication",
+          "character_count": 542,
+          "heading": "Git and GitHub authentication",
+          "line_end": 244,
+          "line_start": 239
+        },
+        {
           "anchor": "running-agents-remotely-oz-agent-run-cloud",
           "character_count": 3674,
           "heading": "Running agents remotely: `oz agent run-cloud`",
-          "line_end": 280,
-          "line_start": 239
+          "line_end": 286,
+          "line_start": 245
         },
         {
           "anchor": "run-claude-code-as-a-cloud-agent-authenticating-with-a-stored-anthropic-secret",
           "character_count": 477,
           "heading": "Run Claude Code as a cloud agent, authenticating with a stored Anthropic secret",
-          "line_end": 294,
-          "line_start": 281
+          "line_end": 300,
+          "line_start": 287
         },
         {
           "anchor": "naming-runs",
           "character_count": 942,
           "heading": "Naming runs",
-          "line_end": 310,
-          "line_start": 295
+          "line_end": 316,
+          "line_start": 301
         },
         {
           "anchor": "name-a-recurring-workflow-for-easy-tracking",
           "character_count": 212,
           "heading": "Name a recurring workflow for easy tracking",
-          "line_end": 316,
-          "line_start": 311
+          "line_end": 322,
+          "line_start": 317
         },
         {
           "anchor": "skill-based-runs-are-named-automatically",
           "character_count": 177,
           "heading": "Skill-based runs are named automatically",
-          "line_end": 323,
-          "line_start": 317
+          "line_end": 329,
+          "line_start": 323
         },
         {
           "anchor": "titling-runs",
           "character_count": 589,
           "heading": "Titling runs",
-          "line_end": 336,
-          "line_start": 324
+          "line_end": 342,
+          "line_start": 330
         },
         {
           "anchor": "starting-a-run-as-an-orchestration-child",
           "character_count": 927,
           "heading": "Starting a run as an orchestration child",
-          "line_end": 356,
-          "line_start": 337
+          "line_end": 362,
+          "line_start": 343
         },
         {
           "anchor": "reusing-saved-prompts-and-warp-drive-objects",
           "character_count": 263,
           "heading": "Reusing saved prompts and Warp Drive objects",
-          "line_end": 360,
-          "line_start": 357
+          "line_end": 366,
+          "line_start": 363
         },
         {
           "anchor": "choosing-an-execution-harness",
           "character_count": 976,
           "heading": "Choosing an execution harness",
-          "line_end": 377,
-          "line_start": 361
+          "line_end": 383,
+          "line_start": 367
         },
         {
           "anchor": "using-agent-profiles",
           "character_count": 285,
           "heading": "Using agent profiles",
-          "line_end": 383,
-          "line_start": 378
+          "line_end": 389,
+          "line_start": 384
         },
         {
           "anchor": "using-mcp-servers",
           "character_count": 397,
           "heading": "Using MCP servers",
-          "line_end": 389,
-          "line_start": 384
+          "line_end": 395,
+          "line_start": 390
         },
         {
           "anchor": "using-skills",
           "character_count": 330,
           "heading": "Using skills",
-          "line_end": 395,
-          "line_start": 390
+          "line_end": 401,
+          "line_start": 396
         },
         {
           "anchor": "collaboration",
           "character_count": 413,
           "heading": "Collaboration",
-          "line_end": 402,
-          "line_start": 396
+          "line_end": 408,
+          "line_start": 402
         },
         {
           "anchor": "share-the-agents-session-with-yourself",
           "character_count": 100,
           "heading": "Share the agent's session with yourself:",
-          "line_end": 405,
-          "line_start": 403
+          "line_end": 411,
+          "line_start": 409
         },
         {
           "anchor": "give-specific-users-view-only-access-to-a-session",
           "character_count": 162,
           "heading": "Give specific users view-only access to a session:",
-          "line_end": 408,
-          "line_start": 406
+          "line_end": 414,
+          "line_start": 412
         },
         {
           "anchor": "let-any-user-on-your-team-edit-the-session",
           "character_count": 603,
           "heading": "Let any user on your team edit the session:",
-          "line_end": 419,
-          "line_start": 409
+          "line_end": 425,
+          "line_start": 415
         },
         {
           "anchor": "additional-commands",
           "character_count": 105,
           "heading": "Additional commands",
-          "line_end": 423,
-          "line_start": 420
+          "line_end": 429,
+          "line_start": 426
         },
         {
           "anchor": "managing-named-agents",
           "character_count": 1031,
           "heading": "Managing named agents",
-          "line_end": 456,
-          "line_start": 424
+          "line_end": 462,
+          "line_start": 430
         },
         {
           "anchor": "rename-the-agent-and-swap-one-of-its-skills",
           "character_count": 173,
           "heading": "Rename the agent and swap one of its skills",
-          "line_end": 460,
-          "line_start": 457
+          "line_end": 466,
+          "line_start": 463
         },
         {
           "anchor": "clear-attributes-entirely",
           "character_count": 824,
           "heading": "Clear attributes entirely",
-          "line_end": 480,
-          "line_start": 461
+          "line_end": 486,
+          "line_start": 467
         },
         {
           "anchor": "oz-agent-skills",
           "character_count": 222,
           "heading": "`oz agent skills`",
-          "line_end": 489,
-          "line_start": 481
+          "line_end": 495,
+          "line_start": 487
         },
         {
           "anchor": "oz-run-list-oz-run-get",
           "character_count": 75,
           "heading": "`oz run list` / `oz run get`",
-          "line_end": 494,
-          "line_start": 490
+          "line_end": 500,
+          "line_start": 496
         },
         {
           "anchor": "list-recent-runs-default-10",
           "character_count": 68,
           "heading": "List recent runs (default: 10)",
-          "line_end": 498,
-          "line_start": 495
+          "line_end": 504,
+          "line_start": 501
         },
         {
           "anchor": "get-details-for-a-specific-run",
           "character_count": 57,
           "heading": "Get details for a specific run",
-          "line_end": 502,
-          "line_start": 499
+          "line_end": 508,
+          "line_start": 505
         },
         {
           "anchor": "run-conversations-and-messages",
           "character_count": 366,
           "heading": "Run conversations and messages",
-          "line_end": 515,
-          "line_start": 503
+          "line_end": 521,
+          "line_start": 509
         },
         {
           "anchor": "list-inbox-message-headers",
           "character_count": 137,
           "heading": "List inbox message headers",
-          "line_end": 519,
-          "line_start": 516
+          "line_end": 525,
+          "line_start": 522
         },
         {
           "anchor": "stream-new-messages-as-they-arrive-resume-reconnects-with-since-sequence",
           "character_count": 514,
           "heading": "Stream new messages as they arrive (resume reconnects with --since-sequence)",
-          "line_end": 541,
-          "line_start": 523
+          "line_end": 547,
+          "line_start": 529
         },
         {
           "anchor": "oz-model-list",
           "character_count": 96,
           "heading": "`oz model list`",
-          "line_end": 549,
-          "line_start": 542
+          "line_end": 555,
+          "line_start": 548
         },
         {
           "anchor": "oz-artifact-get-oz-artifact-download",
           "character_count": 167,
           "heading": "`oz artifact get` / `oz artifact download`",
-          "line_end": 561,
-          "line_start": 558
+          "line_end": 567,
+          "line_start": 564
         },
         {
           "anchor": "oz-federate-issue-token",
           "character_count": 246,
           "heading": "`oz federate issue-token`",
-          "line_end": 567,
-          "line_start": 562
+          "line_end": 573,
+          "line_start": 568
         },
         {
           "anchor": "troubleshooting",
           "character_count": 240,
           "heading": "Troubleshooting",
-          "line_end": 570,
-          "line_start": 568
+          "line_end": 576,
+          "line_start": 574
         }
       ],
-      "character_count": 25683,
-      "extraction_status": "unchanged",
+      "character_count": 26226,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -5391,175 +5404,180 @@
           "text": "Running locally: `oz agent run`"
         },
         {
-          "anchor": "running-agents-remotely-oz-agent-run-cloud",
+          "anchor": "git-and-github-authentication",
           "line_start": 239,
+          "text": "Git and GitHub authentication"
+        },
+        {
+          "anchor": "running-agents-remotely-oz-agent-run-cloud",
+          "line_start": 245,
           "text": "Running agents remotely: `oz agent run-cloud`"
         },
         {
           "anchor": "run-claude-code-as-a-cloud-agent-authenticating-with-a-stored-anthropic-secret",
-          "line_start": 281,
+          "line_start": 287,
           "text": "Run Claude Code as a cloud agent, authenticating with a stored Anthropic secret"
         },
         {
           "anchor": "naming-runs",
-          "line_start": 295,
+          "line_start": 301,
           "text": "Naming runs"
         },
         {
           "anchor": "name-a-recurring-workflow-for-easy-tracking",
-          "line_start": 311,
+          "line_start": 317,
           "text": "Name a recurring workflow for easy tracking"
         },
         {
           "anchor": "skill-based-runs-are-named-automatically",
-          "line_start": 317,
+          "line_start": 323,
           "text": "Skill-based runs are named automatically"
         },
         {
           "anchor": "titling-runs",
-          "line_start": 324,
+          "line_start": 330,
           "text": "Titling runs"
         },
         {
           "anchor": "starting-a-run-as-an-orchestration-child",
-          "line_start": 337,
+          "line_start": 343,
           "text": "Starting a run as an orchestration child"
         },
         {
           "anchor": "reusing-saved-prompts-and-warp-drive-objects",
-          "line_start": 357,
+          "line_start": 363,
           "text": "Reusing saved prompts and Warp Drive objects"
         },
         {
           "anchor": "choosing-an-execution-harness",
-          "line_start": 361,
+          "line_start": 367,
           "text": "Choosing an execution harness"
         },
         {
           "anchor": "using-agent-profiles",
-          "line_start": 378,
+          "line_start": 384,
           "text": "Using agent profiles"
         },
         {
           "anchor": "using-mcp-servers",
-          "line_start": 384,
+          "line_start": 390,
           "text": "Using MCP servers"
         },
         {
           "anchor": "using-skills",
-          "line_start": 390,
+          "line_start": 396,
           "text": "Using skills"
         },
         {
           "anchor": "collaboration",
-          "line_start": 396,
+          "line_start": 402,
           "text": "Collaboration"
         },
         {
           "anchor": "share-the-agents-session-with-yourself",
-          "line_start": 403,
+          "line_start": 409,
           "text": "Share the agent's session with yourself:"
         },
         {
           "anchor": "give-specific-users-view-only-access-to-a-session",
-          "line_start": 406,
+          "line_start": 412,
           "text": "Give specific users view-only access to a session:"
         },
         {
           "anchor": "let-any-user-on-your-team-edit-the-session",
-          "line_start": 409,
+          "line_start": 415,
           "text": "Let any user on your team edit the session:"
         },
         {
           "anchor": "additional-commands",
-          "line_start": 420,
+          "line_start": 426,
           "text": "Additional commands"
         },
         {
           "anchor": "managing-named-agents",
-          "line_start": 424,
+          "line_start": 430,
           "text": "Managing named agents"
         },
         {
           "anchor": "rename-the-agent-and-swap-one-of-its-skills",
-          "line_start": 457,
+          "line_start": 463,
           "text": "Rename the agent and swap one of its skills"
         },
         {
           "anchor": "clear-attributes-entirely",
-          "line_start": 461,
+          "line_start": 467,
           "text": "Clear attributes entirely"
         },
         {
           "anchor": "oz-agent-skills",
-          "line_start": 481,
+          "line_start": 487,
           "text": "`oz agent skills`"
         },
         {
           "anchor": "oz-run-list-oz-run-get",
-          "line_start": 490,
+          "line_start": 496,
           "text": "`oz run list` / `oz run get`"
         },
         {
           "anchor": "list-recent-runs-default-10",
-          "line_start": 495,
+          "line_start": 501,
           "text": "List recent runs (default: 10)"
         },
         {
           "anchor": "get-details-for-a-specific-run",
-          "line_start": 499,
+          "line_start": 505,
           "text": "Get details for a specific run"
         },
         {
           "anchor": "run-conversations-and-messages",
-          "line_start": 503,
+          "line_start": 509,
           "text": "Run conversations and messages"
         },
         {
           "anchor": "list-inbox-message-headers",
-          "line_start": 516,
+          "line_start": 522,
           "text": "List inbox message headers"
         },
         {
           "anchor": "read-one-message-body",
-          "line_start": 520,
+          "line_start": 526,
           "text": "Read one message body"
         },
         {
           "anchor": "stream-new-messages-as-they-arrive-resume-reconnects-with-since-sequence",
-          "line_start": 523,
+          "line_start": 529,
           "text": "Stream new messages as they arrive (resume reconnects with --since-sequence)"
         },
         {
           "anchor": "oz-model-list",
-          "line_start": 542,
+          "line_start": 548,
           "text": "`oz model list`"
         },
         {
           "anchor": "oz-environment-image-list",
-          "line_start": 550,
+          "line_start": 556,
           "text": "`oz environment image list`"
         },
         {
           "anchor": "oz-artifact-get-oz-artifact-download",
-          "line_start": 558,
+          "line_start": 564,
           "text": "`oz artifact get` / `oz artifact download`"
         },
         {
           "anchor": "oz-federate-issue-token",
-          "line_start": 562,
+          "line_start": 568,
           "text": "`oz federate issue-token`"
         },
         {
           "anchor": "troubleshooting",
-          "line_start": 568,
+          "line_start": 574,
           "text": "Troubleshooting"
         }
       ],
       "path": "src/content/docs/agents/cli/oz-cli/index.mdx",
       "role": "canonical-overview",
       "route": "/agents/cli/oz-cli/",
-      "source_sha256": "c903584a07cacb90f7a623a9abd0d7cd44522c6ef29ab41113c187d00b4061d0",
+      "source_sha256": "d9f6e2d26b440a18cd7d07a65402d21515382cfcd20a5c6e9347c724590383fc",
       "title": "{{WARP_AGENT_CLI}} reference"
     },
     "src/content/docs/agents/cli/oz-cli/integration-setup.mdx": {
@@ -10471,42 +10489,49 @@
         },
         {
           "anchor": "text-objects",
-          "character_count": 699,
+          "character_count": 732,
           "heading": "Text objects",
-          "line_end": 116,
+          "line_end": 117,
           "line_start": 104
         },
         {
           "anchor": "character-search",
           "character_count": 535,
           "heading": "Character search",
-          "line_end": 128,
-          "line_start": 119
+          "line_end": 129,
+          "line_start": 120
+        },
+        {
+          "anchor": "general-search",
+          "character_count": 408,
+          "heading": "General search",
+          "line_end": 139,
+          "line_start": 130
         },
         {
           "anchor": "mode-switching",
           "character_count": 1047,
           "heading": "Mode switching",
-          "line_end": 151,
-          "line_start": 137
+          "line_end": 154,
+          "line_start": 140
         },
         {
           "anchor": "registers",
           "character_count": 804,
           "heading": "Registers",
-          "line_end": 168,
-          "line_start": 152
+          "line_end": 171,
+          "line_start": 155
         },
         {
           "anchor": "feedback",
           "character_count": 199,
           "heading": "Feedback",
-          "line_end": 171,
-          "line_start": 169
+          "line_end": 174,
+          "line_start": 172
         }
       ],
-      "character_count": 9459,
-      "extraction_status": "unchanged",
+      "character_count": 9611,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -10565,39 +10590,39 @@
         },
         {
           "anchor": "search",
-          "line_start": 117,
+          "line_start": 118,
           "text": "Search"
         },
         {
           "anchor": "character-search",
-          "line_start": 119,
+          "line_start": 120,
           "text": "Character search"
         },
         {
           "anchor": "general-search",
-          "line_start": 129,
+          "line_start": 130,
           "text": "General search"
         },
         {
           "anchor": "mode-switching",
-          "line_start": 137,
+          "line_start": 140,
           "text": "Mode switching"
         },
         {
           "anchor": "registers",
-          "line_start": 152,
+          "line_start": 155,
           "text": "Registers"
         },
         {
           "anchor": "feedback",
-          "line_start": 169,
+          "line_start": 172,
           "text": "Feedback"
         }
       ],
       "path": "src/content/docs/code/code-editor/code-editor-vim-keybindings.mdx",
       "role": "docs-prose",
       "route": "/code/code-editor/code-editor-vim-keybindings/",
-      "source_sha256": "78c4b8bc02d257baa97f70feeb0cdb0640c8501b9c7f47d3366616670388e86a",
+      "source_sha256": "fb4e54c996d4d043ed3beff349732b7b7759382404bd22bf4232f7d7d9e57b85",
       "title": "Code Editor Vim Keybindings"
     },
     "src/content/docs/code/code-editor/file-tree.mdx": {
@@ -13016,7 +13041,7 @@
         },
         {
           "anchor": "applying-an-endpoint-to-existing-factories",
-          "character_count": 695,
+          "character_count": 745,
           "heading": "Applying an endpoint to existing factories",
           "line_end": 115,
           "line_start": 108
@@ -13064,8 +13089,8 @@
           "line_start": 159
         }
       ],
-      "character_count": 14714,
-      "extraction_status": "unchanged",
+      "character_count": 14764,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -13166,7 +13191,7 @@
       "path": "src/content/docs/enterprise/enterprise-features/team-managed-keys-and-endpoints.mdx",
       "role": "docs-prose",
       "route": "/enterprise/enterprise-features/team-managed-keys-and-endpoints/",
-      "source_sha256": "43464c078f55670c01d8d7ced6434e01eaba3bf7452039150f72d7183cd8de2d",
+      "source_sha256": "e322e8fced8bd9879438461290915f271f51d0a67d86290b4609f20f19bd4677",
       "title": "Team-managed LLM API keys and endpoints"
     },
     "src/content/docs/enterprise/getting-started/faq.mdx": {
@@ -15634,14 +15659,14 @@
         },
         {
           "anchor": "prerequisites",
-          "character_count": 478,
+          "character_count": 506,
           "heading": "Prerequisites",
           "line_end": 37,
           "line_start": 32
         },
         {
           "anchor": "choose-a-configuration-scope",
-          "character_count": 808,
+          "character_count": 831,
           "heading": "Choose a configuration scope",
           "line_end": 45,
           "line_start": 38
@@ -15689,8 +15714,8 @@
           "line_start": 163
         }
       ],
-      "character_count": 11854,
-      "extraction_status": "unchanged",
+      "character_count": 11905,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -15756,7 +15781,7 @@
       "path": "src/content/docs/factories/agent-hooks.mdx",
       "role": "docs-prose",
       "route": "/factories/agent-hooks/",
-      "source_sha256": "7534fdf24e85f2d1276ddf353322fd2fd7c010e5cc4a495e762a3f3cb58b0d97",
+      "source_sha256": "badae99b075704de8afba5ddfea02109821cb4438932ce78d8f17d0520ab84d7",
       "title": "Configuring agent hooks"
     },
     "src/content/docs/factories/api-and-sdk/demo-sentry-monitoring-with-sdk.mdx": {
@@ -18363,7 +18388,7 @@
         }
       ],
       "character_count": 7552,
-      "extraction_status": "changed",
+      "extraction_status": "unchanged",
       "headings": [
         {
           "anchor": "",
@@ -19622,7 +19647,7 @@
         },
         {
           "anchor": "edit-worker-settings-and-instructions",
-          "character_count": 1607,
+          "character_count": 1796,
           "heading": "Edit worker settings and instructions",
           "line_end": 57,
           "line_start": 38
@@ -19643,42 +19668,42 @@
         },
         {
           "anchor": "factory-definition-hosted-by-warp",
-          "character_count": 603,
+          "character_count": 653,
           "heading": "Factory definition hosted by Warp",
-          "line_end": 97,
+          "line_end": 98,
           "line_start": 88
         },
         {
-          "anchor": "factory-definition-hosted-by-github",
-          "character_count": 746,
-          "heading": "Factory definition hosted by GitHub",
-          "line_end": 105,
-          "line_start": 98
+          "anchor": "factory-definition-hosted-in-your-own-repository",
+          "character_count": 784,
+          "heading": "Factory definition hosted in your own repository",
+          "line_end": 106,
+          "line_start": 99
         },
         {
           "anchor": "checking-new-runs",
           "character_count": 727,
           "heading": "Checking new runs",
-          "line_end": 115,
-          "line_start": 106
+          "line_end": 116,
+          "line_start": 107
         },
         {
           "anchor": "configuring-a-third-party-harness",
-          "character_count": 2214,
+          "character_count": 2227,
           "heading": "Configuring a third-party harness",
-          "line_end": 140,
-          "line_start": 116
+          "line_end": 141,
+          "line_start": 117
         },
         {
           "anchor": "related-pages",
           "character_count": 401,
           "heading": "Related pages",
-          "line_end": 147,
-          "line_start": 141
+          "line_end": 148,
+          "line_start": 142
         }
       ],
-      "character_count": 11037,
-      "extraction_status": "unchanged",
+      "character_count": 11327,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -19716,30 +19741,30 @@
           "text": "Factory definition hosted by Warp"
         },
         {
-          "anchor": "factory-definition-hosted-by-github",
-          "line_start": 98,
-          "text": "Factory definition hosted by GitHub"
+          "anchor": "factory-definition-hosted-in-your-own-repository",
+          "line_start": 99,
+          "text": "Factory definition hosted in your own repository"
         },
         {
           "anchor": "checking-new-runs",
-          "line_start": 106,
+          "line_start": 107,
           "text": "Checking new runs"
         },
         {
           "anchor": "configuring-a-third-party-harness",
-          "line_start": 116,
+          "line_start": 117,
           "text": "Configuring a third-party harness"
         },
         {
           "anchor": "related-pages",
-          "line_start": 141,
+          "line_start": 142,
           "text": "Related pages"
         }
       ],
       "path": "src/content/docs/factories/factory-agents/configuration.mdx",
       "role": "docs-prose",
       "route": "/factories/factory-agents/configuration/",
-      "source_sha256": "c378908b62b3f6b8d5114d3ed9386300682d6a908107d9c1ce707cdca606749f",
+      "source_sha256": "1fdf3a612f3a23041e94660ad6c876eb119936b851f48b7002e265667bde0159",
       "title": "Configuring factory workers"
     },
     "src/content/docs/factories/factory-agents/creating-custom-agents.mdx": {
@@ -19760,14 +19785,14 @@
         },
         {
           "anchor": "create-a-worker-in-the-web-app",
-          "character_count": 927,
+          "character_count": 978,
           "heading": "Create a worker in the web app",
           "line_end": 34,
           "line_start": 18
         },
         {
           "anchor": "define-a-worker-in-code",
-          "character_count": 1099,
+          "character_count": 1135,
           "heading": "Define a worker in code",
           "line_end": 40,
           "line_start": 35
@@ -19829,7 +19854,7 @@
           "line_start": 223
         }
       ],
-      "character_count": 13568,
+      "character_count": 13655,
       "extraction_status": "changed",
       "headings": [
         {
@@ -19896,7 +19921,7 @@
       "path": "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
       "role": "docs-prose",
       "route": "/factories/factory-agents/creating-custom-agents/",
-      "source_sha256": "596e84e4133f3e9d1cbc4eed0b30c6c4191bc6f999917c147009406db765e505",
+      "source_sha256": "b561c6c77f25e4bbc91294e8bef46643ffa2b79596aaeb8dae2a7ea3119ceb71",
       "title": "Creating custom workers"
     },
     "src/content/docs/factories/factory-api.mdx": {
@@ -21130,7 +21155,7 @@
         },
         {
           "anchor": "getting-oriented",
-          "character_count": 937,
+          "character_count": 1260,
           "heading": "Getting oriented",
           "line_end": 24,
           "line_start": 13
@@ -21165,70 +21190,70 @@
         },
         {
           "anchor": "view-and-edit-a-blueprint",
-          "character_count": 850,
+          "character_count": 1034,
           "heading": "View and edit a blueprint",
           "line_end": 76,
           "line_start": 67
         },
         {
           "anchor": "shared-blueprint-and-worker-updates",
-          "character_count": 1167,
+          "character_count": 1063,
           "heading": "Shared blueprint and worker updates",
-          "line_end": 86,
+          "line_end": 84,
           "line_start": 77
         },
         {
           "anchor": "manage-workers-and-automations",
-          "character_count": 1068,
+          "character_count": 1234,
           "heading": "Manage workers and automations",
-          "line_end": 92,
-          "line_start": 87
+          "line_end": 90,
+          "line_start": 85
         },
         {
           "anchor": "edit-definitions-in-the-factory-definition-tab",
-          "character_count": 983,
+          "character_count": 1308,
           "heading": "Edit definitions in the Factory definition tab",
-          "line_end": 102,
-          "line_start": 93
+          "line_end": 100,
+          "line_start": 91
         },
         {
           "anchor": "clone-a-warp-hosted-definition",
           "character_count": 707,
           "heading": "Clone a Warp-hosted definition",
-          "line_end": 111,
-          "line_start": 103
+          "line_end": 109,
+          "line_start": 101
         },
         {
           "anchor": "push-and-review-a-branch",
-          "character_count": 1191,
+          "character_count": 1312,
           "heading": "Push and review a branch",
-          "line_end": 136,
-          "line_start": 112
+          "line_end": 134,
+          "line_start": 110
         },
         {
           "anchor": "score-and-benchmark",
           "character_count": 583,
           "heading": "Score and benchmark",
-          "line_end": 140,
-          "line_start": 137
+          "line_end": 138,
+          "line_start": 135
         },
         {
           "anchor": "change-factory-settings",
-          "character_count": 1704,
+          "character_count": 1773,
           "heading": "Change factory settings",
-          "line_end": 159,
-          "line_start": 141
+          "line_end": 157,
+          "line_start": 139
         },
         {
           "anchor": "related-pages",
-          "character_count": 995,
+          "character_count": 1157,
           "heading": "Related pages",
-          "line_end": 169,
-          "line_start": 160
+          "line_end": 168,
+          "line_start": 158
         }
       ],
-      "character_count": 14623,
-      "extraction_status": "unchanged",
+      "character_count": 15869,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -21272,44 +21297,44 @@
         },
         {
           "anchor": "manage-workers-and-automations",
-          "line_start": 87,
+          "line_start": 85,
           "text": "Manage workers and automations"
         },
         {
           "anchor": "edit-definitions-in-the-factory-definition-tab",
-          "line_start": 93,
+          "line_start": 91,
           "text": "Edit definitions in the Factory definition tab"
         },
         {
           "anchor": "clone-a-warp-hosted-definition",
-          "line_start": 103,
+          "line_start": 101,
           "text": "Clone a Warp-hosted definition"
         },
         {
           "anchor": "push-and-review-a-branch",
-          "line_start": 112,
+          "line_start": 110,
           "text": "Push and review a branch"
         },
         {
           "anchor": "score-and-benchmark",
-          "line_start": 137,
+          "line_start": 135,
           "text": "Score and benchmark"
         },
         {
           "anchor": "change-factory-settings",
-          "line_start": 141,
+          "line_start": 139,
           "text": "Change factory settings"
         },
         {
           "anchor": "related-pages",
-          "line_start": 160,
+          "line_start": 158,
           "text": "Related pages"
         }
       ],
       "path": "src/content/docs/factories/factory-dashboard.mdx",
       "role": "docs-prose",
       "route": "/factories/factory-dashboard/",
-      "source_sha256": "6d33ee881e5ea053ec897bcc6d581c11d7cebee5136ee9b19d62140c042c265e",
+      "source_sha256": "ca3747d841be09955f40ea5d4329bf79f1fbbe9d308a54c8c300de6e31bc757a",
       "title": "Factory dashboard"
     },
     "src/content/docs/factories/factory-home.mdx": {
@@ -21558,7 +21583,7 @@
         },
         {
           "anchor": "built-in-skills-in-default-definitions",
-          "character_count": 1024,
+          "character_count": 1054,
           "heading": "Built-in skills in default definitions",
           "line_end": 36,
           "line_start": 29
@@ -21572,7 +21597,7 @@
         },
         {
           "anchor": "add-or-edit-a-skill",
-          "character_count": 2177,
+          "character_count": 2238,
           "heading": "Add or edit a skill",
           "line_end": 83,
           "line_start": 50
@@ -21599,8 +21624,8 @@
           "line_start": 104
         }
       ],
-      "character_count": 8694,
-      "extraction_status": "unchanged",
+      "character_count": 8785,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -21646,7 +21671,7 @@
       "path": "src/content/docs/factories/factory-skills.mdx",
       "role": "docs-prose",
       "route": "/factories/factory-skills/",
-      "source_sha256": "7c7103cfc6db2b53dd85b0ca65f41c9e4a81a38220c0aaf26bfd255213e2ca46",
+      "source_sha256": "be147e8492405b56f22aac956e6b960d5f3657ddaadc1c70c8b452d482afa386",
       "title": "Factory Skills"
     },
     "src/content/docs/factories/guides/github-issue-to-pull-request.mdx": {
@@ -21688,7 +21713,7 @@
         },
         {
           "anchor": "assignment-based-intake",
-          "character_count": 2702,
+          "character_count": 2744,
           "heading": "Assignment-based intake",
           "line_end": 103,
           "line_start": 64
@@ -21743,8 +21768,8 @@
           "line_start": 189
         }
       ],
-      "character_count": 13509,
-      "extraction_status": "unchanged",
+      "character_count": 13551,
+      "extraction_status": "changed",
       "headings": [
         {
           "anchor": "",
@@ -21815,7 +21840,7 @@
       "path": "src/content/docs/factories/guides/github-issue-to-pull-request.mdx",
       "role": "docs-prose",
       "route": "/factories/guides/github-issue-to-pull-request/",
-      "source_sha256": "b8fd21fa2b0af7214cfbde92f01332feab5126b65ebdba2fa3f109e33a509461",
+      "source_sha256": "837982d2a03cd9aadcf1c6ae0a4e131ef8cb9c2be8ffc58229c68b105ec2cd4c",
       "title": "Turning a GitHub issue into a pull request"
     },
     "src/content/docs/factories/guides/index.mdx": {
@@ -21933,7 +21958,7 @@
         },
         {
           "anchor": "configure-the-agent-session-trigger",
-          "character_count": 3674,
+          "character_count": 3820,
           "heading": "Configure the agent-session trigger",
           "line_end": 76,
           "line_start": 29
@@ -21981,7 +22006,7 @@
           "line_start": 154
         }
       ],
-      "character_count": 11269,
+      "character_count": 11415,
       "extraction_status": "changed",
       "headings": [
         {
@@ -22038,7 +22063,7 @@
       "path": "src/content/docs/factories/guides/jira-to-pull-request.mdx",
       "role": "docs-prose",
       "route": "/factories/guides/jira-to-pull-request/",
-      "source_sha256": "2f8675fa21e707625fcd415e005321039bd9c977d6852b999a791a312fa375e7",
+      "source_sha256": "cbb8bd86add7522a7d2f23063cc73e34d4a4ceb9c581cdfa805c2fcc3c050739",
       "title": "Turning a Jira issue into a pull request"
     },
     "src/content/docs/factories/guides/linear-to-pull-request.mdx": {
@@ -22059,7 +22084,7 @@
         },
         {
           "anchor": "configure-the-agent-session-trigger",
-          "character_count": 2878,
+          "character_count": 3014,
           "heading": "Configure the agent-session trigger",
           "line_end": 68,
           "line_start": 26
@@ -22114,7 +22139,7 @@
           "line_start": 148
         }
       ],
-      "character_count": 10299,
+      "character_count": 10435,
       "extraction_status": "changed",
       "headings": [
         {
@@ -22171,14 +22196,14 @@
       "path": "src/content/docs/factories/guides/linear-to-pull-request.mdx",
       "role": "docs-prose",
       "route": "/factories/guides/linear-to-pull-request/",
-      "source_sha256": "e5ffceadca68d3c5f7a4d410b917b483bd456319ded9c60cddab19e2ab0e7417",
+      "source_sha256": "e327e30254e5047fef93fc138f27d003d6f1082545511b80f56b0ead4725b7f3",
       "title": "Turning a Linear issue into a pull request"
     },
     "src/content/docs/factories/guides/microservices-factory.mdx": {
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 1637,
+          "character_count": 1682,
           "heading": "",
           "line_end": 20,
           "line_start": 10
@@ -22213,7 +22238,7 @@
         },
         {
           "anchor": "verify-against-contracts-and-dependencies",
-          "character_count": 3474,
+          "character_count": 3483,
           "heading": "Verify against contracts and dependencies",
           "line_end": 161,
           "line_start": 124
@@ -22254,7 +22279,7 @@
           "line_start": 217
         }
       ],
-      "character_count": 15592,
+      "character_count": 15646,
       "extraction_status": "changed",
       "headings": [
         {
@@ -22316,14 +22341,14 @@
       "path": "src/content/docs/factories/guides/microservices-factory.mdx",
       "role": "docs-prose",
       "route": "/factories/guides/microservices-factory/",
-      "source_sha256": "0d3309b20eed0965bcbab781ed5f04d3061f4d8e9761dbe62ff2431da4b856db",
+      "source_sha256": "9ec668a68b34ef5354b7c2e1a4defb0c4d02cf847103fa9a9322277fd604dce9",
       "title": "Setting up a factory for microservices"
     },
     "src/content/docs/factories/guides/monorepo-factory.mdx": {
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 1585,
+          "character_count": 1630,
           "heading": "",
           "line_end": 20,
           "line_start": 10
@@ -22358,7 +22383,7 @@
         },
         {
           "anchor": "check-shared-dependencies-and-involve-their-owners",
-          "character_count": 3783,
+          "character_count": 3837,
           "heading": "Check shared dependencies and involve their owners",
           "line_end": 165,
           "line_start": 118
@@ -22399,7 +22424,7 @@
           "line_start": 225
         }
       ],
-      "character_count": 17350,
+      "character_count": 17449,
       "extraction_status": "changed",
       "headings": [
         {
@@ -22461,21 +22486,21 @@
       "path": "src/content/docs/factories/guides/monorepo-factory.mdx",
       "role": "docs-prose",
       "route": "/factories/guides/monorepo-factory/",
-      "source_sha256": "c0cabd7afee411203c9f23c7d43ba34814789b0f8ac6745fc7d1110898f6c71b",
+      "source_sha256": "eca578c5c5ed2bc0c30d2eb31910f688ef896a218d85bef882d454a51fbb58fd",
       "title": "Setting up a factory for a monorepo"
     },
     "src/content/docs/factories/guides/multi-repository-factory.mdx": {
       "candidate_sections": [
         {
           "anchor": "",
-          "character_count": 1625,
+          "character_count": 1670,
           "heading": "",
           "line_end": 20,
           "line_start": 10
         },
         {
           "anchor": "how-a-change-spans-repositories",
-          "character_count": 1319,
+          "character_count": 1490,
           "heading": "How a change spans repositories",
           "line_end": 34,
           "line_start": 21
@@ -22489,14 +22514,14 @@
         },
         {
           "anchor": "connect-the-repositories",
-          "character_count": 2657,
+          "character_count": 2666,
           "heading": "Connect the repositories",
           "line_end": 90,
           "line_start": 42
         },
         {
           "anchor": "coordinate-a-change-across-repositories",
-          "character_count": 3734,
+          "character_count": 3788,
           "heading": "Coordinate a change across repositories",
           "line_end": 127,
           "line_start": 91
@@ -22551,7 +22576,7 @@
           "line_start": 207
         }
       ],
-      "character_count": 16507,
+      "character_count": 16786,
       "extraction_status": "changed",
       "headings": [
         {
@@ -22618,7 +22643,7 @@
       "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
       "role": "docs-prose",
       "route": "/factories/guides/multi-repository-factory/",
-      "source_sha256": "20ebbf548d15315cfb7ea2149d2d16aeb56d9278c38a4004be723809fe8cec53",
+      "source_sha256": "56b1496cbd4331918045f6537418f2832bf117e1a2892e56dfc0afa97a4e027c",
       "title": "Coordinating changes across multiple repositories"
     },
     "src/content/docs/factories/guides/slack-to-pull-request.mdx": {
@@ -22639,7 +22664,7 @@
         },
         {
           "anchor": "configure-the-mention-trigger",
-          "character_count": 2972,
+          "character_count": 3105,
           "heading": "Configure the mention trigger",
           "line_end": 69,
           "line_start": 30
@@ -22687,7 +22712,7 @@
           "line_start": 147
         }
       ],
-      "character_count": 11131,
+      "character_count": 11264,
       "extraction_status": "changed",
       "headings": [
         {
@@ -22744,7 +22769,7 @@
       "path": "src/content/docs/factories/guides/slack-to-pull-request.mdx",
       "role": "docs-prose",
       "route": "/factories/guides/slack-to-pull-request/",
-      "source_sha256": "05a7c8fa27b4cf1a03b94f7f5dad76d3502ea9c536d6fa04363f06d45d5caf94",
+      "source_sha256": "05919bbd68991f612a2c83a0706415bdc03c64f35487217ab916eaf69e6d7c04",
       "title": "Turning a Slack mention into a pull request"
     },
     "src/content/docs/factories/guides/structuring-your-factory.mdx": {
@@ -22909,7 +22934,7 @@
         },
         {
           "anchor": "tune-one-setting",
-          "character_count": 4325,
+          "character_count": 4396,
           "heading": "Tune one setting",
           "line_end": 123,
           "line_start": 89
@@ -22950,7 +22975,7 @@
           "line_start": 185
         }
       ],
-      "character_count": 15242,
+      "character_count": 15313,
       "extraction_status": "changed",
       "headings": [
         {
@@ -23042,7 +23067,7 @@
       "path": "src/content/docs/factories/guides/testing-and-tuning-your-factory.mdx",
       "role": "docs-prose",
       "route": "/factories/guides/testing-and-tuning-your-factory/",
-      "source_sha256": "4befe8154ed19096c15e2df6d39939e4302f48d46567e451a55e9d399f952a0c",
+      "source_sha256": "b32595b59470b84d79e3d82bd03bf80efba11b147117363f9c6170c8c5a5376e",
       "title": "Testing and tuning your factory"
     },
     "src/content/docs/factories/guides/web-application-factory.mdx": {
@@ -37400,10 +37425,27 @@
       "route": "/terminal/appearance/",
       "source_sha256": "97c6e9afa91ae840300a54e41c084b0dd744d3b4618328adb786ebddb34e1d06",
       "title": "Terminal appearance overview"
+    },
+    "src/content/docs/terminal/more-features/index.mdx": {
+      "candidate_sections": [],
+      "character_count": 138,
+      "extraction_status": "new",
+      "headings": [
+        {
+          "anchor": "",
+          "line_start": 1,
+          "text": ""
+        }
+      ],
+      "path": "src/content/docs/terminal/more-features/index.mdx",
+      "role": "canonical-overview",
+      "route": "/terminal/more-features/",
+      "source_sha256": "be5eeb486403542fc8fc07fa6fe5f5dfa9b2ad06fd24f6fdf3188187e4819480",
+      "title": "More features overview"
     }
   },
   "schema_version": 1,
   "source_repositories": {
-    "docs": "0e704130be13424fceb7aea047b705c126da2684"
+    "docs": "8abeee945647b964abc1b91c18c579dda7a563bd"
   }
 }

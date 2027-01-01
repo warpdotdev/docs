@@ -5,6 +5,7 @@
       "claim_id": "sha256:f97dba45369febe6a337404815f43b041094804de4617e756b37cd0c003bf799",
       "confidence": "high",
       "entity": "github-worker-push",
+      "extraction_confidence": "high",
       "polarity": "affirmed",
       "predicate": "requires-installation-access",
       "qualifiers": {
@@ -24,7 +25,7 @@
       "quote": "2. Confirm the GitHub App installation grants access to every repository. The worker can push only to repositories covered by the installation. See [GitHub permissions](/factories/integrations/github/#permissions).",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/guides/multi-repository-factory.mdx",
-        "content_sha256": "20ebbf548d15315cfb7ea2149d2d16aeb56d9278c38a4004be723809fe8cec53",
+        "content_sha256": "56b1496cbd4331918045f6537418f2832bf117e1a2892e56dfc0afa97a4e027c",
         "heading": "Connect the repositories",
         "heading_anchor": "connect-the-repositories",
         "line_end": 66,
@@ -47,6 +48,7 @@
       "claim_id": "sha256:13e73cdb6189893855911028ff89f1ef14d3ea897e0ca46dd7fa075fe9f7211c",
       "confidence": "high",
       "entity": "shared-blueprint",
+      "extraction_confidence": "high",
       "polarity": "affirmed",
       "predicate": "can-customize-stage-params",
       "qualifiers": {
@@ -66,7 +68,7 @@
       "quote": "* **Shared blueprint (`warp/core@^1`)** - Use stage `params` in `factory.yaml` to add instructions, reference the shared skill, and supply repository checks. See [Using Factory Components](/factories/shared-components/) for the available parameters.",
       "source": {
         "canonical_identity": "path:src/content/docs/factories/guides/multi-repository-factory.mdx",
-        "content_sha256": "20ebbf548d15315cfb7ea2149d2d16aeb56d9278c38a4004be723809fe8cec53",
+        "content_sha256": "56b1496cbd4331918045f6537418f2832bf117e1a2892e56dfc0afa97a4e027c",
         "heading": "Coordinate a change across repositories",
         "heading_anchor": "coordinate-a-change-across-repositories",
         "line_end": 97,
@@ -83,9 +85,191 @@
         "raw": true,
         "type": "boolean"
       }
+    },
+    {
+      "claim_content_fingerprint": "sha256:13b36d9e3f3a8a2e4ee1207612801e851f9976a11dd57756bfb6723962c0e25b",
+      "claim_id": "sha256:14424969b6aad9e495215d7b4b3626b20fb783f5aba68226398d9b7a907970e1",
+      "entity": "blueprint-extends",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "inline-stages-compatible",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If your definition is stored in your own GitHub, GitLab, or Azure DevOps repository, replace `blueprint.extends` with your own stage definitions. A blueprint cannot import shared stages through `extends` and declare its own `stages` in the same block. To retain the shared workflow within a larger custom workflow, [embed it inside an outer stage](/factories/shared-components/#extending-a-shared-blueprint) instead.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "content_sha256": "56b1496cbd4331918045f6537418f2832bf117e1a2892e56dfc0afa97a4e027c",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/multi-repository-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9e0f1e7d786497362182d388eb7400169b1f5d5fe099a46cc406b3d0f5458c93",
+      "claim_id": "sha256:f9f4e28e69cc723c7f57bb4d4ee944dd76d4e3d155630fe1196ab3ec6b86e691",
+      "entity": "non-deferred-repositories",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "checkout-timing",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "factory-managed workspace"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The factory's [`repositories`](/factories/factory-as-code/#repositories) list defines the repositories available to the factory. Non-deferred entries are checked out at startup for runs using the factory-managed workspace, while entries with `deferred: true` are checked out on demand. A change touching two repositories produces two pull requests. To keep them compatible between merges, change the provider first in ways deployed consumers tolerate. A person merges in that order and reverts in reverse.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "content_sha256": "56b1496cbd4331918045f6537418f2832bf117e1a2892e56dfc0afa97a4e027c",
+        "heading": "How a change spans repositories",
+        "heading_anchor": "how-a-change-spans-repositories",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/multi-repository-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": [
+          "startup"
+        ],
+        "raw": [
+          "startup"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f1627a136b8c02b6f0dd22cb706ccd3133caf992beac3c9f90c845d35c3b81d5",
+      "claim_id": "sha256:63b40cca16f89960511d6bb89a073011ad8f301c68a7962c3388610f69f39ca2",
+      "entity": "deferred-repositories",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "checkout-timing",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "factory-managed workspace"
+        ],
+        "exceptions": [
+          "requiredrepos"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The factory's [`repositories`](/factories/factory-as-code/#repositories) list defines the repositories available to the factory. Non-deferred entries are checked out at startup for runs using the factory-managed workspace, while entries with `deferred: true` are checked out on demand. A change touching two repositories produces two pull requests. To keep them compatible between merges, change the provider first in ways deployed consumers tolerate. A person merges in that order and reverts in reverse.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "content_sha256": "56b1496cbd4331918045f6537418f2832bf117e1a2892e56dfc0afa97a4e027c",
+        "heading": "How a change spans repositories",
+        "heading_anchor": "how-a-change-spans-repositories",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/multi-repository-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": [
+          "on demand"
+        ],
+        "raw": [
+          "on demand"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6ef945df7067b9734db747b0a300510aa9c928567676eca14df3a4b664a106bc",
+      "claim_id": "sha256:eff47e45f31781bf465d77812ce4b1013de6ebdbcfada042369150a912efa6bb",
+      "entity": "explicit-environment-override",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "retains-own-repository-preparation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Runs using the factory-managed workspace check out the factory's non-deferred repositories under `/workspace` (an explicit `environmentId` override retains its own repository preparation). To attach secondary repositories without cloning them on every run, set `deferred: true` on those entries in `factory.yaml` and list them in `requiredRepos` only on workers or automations that need them eagerly. See [`repositories`](/factories/factory-as-code/#repositories).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "content_sha256": "56b1496cbd4331918045f6537418f2832bf117e1a2892e56dfc0afa97a4e027c",
+        "heading": "Connect the repositories",
+        "heading_anchor": "connect-the-repositories",
+        "line_end": 68,
+        "line_start": 68,
+        "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/multi-repository-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
     }
   ],
-  "page_sha256": "20ebbf548d15315cfb7ea2149d2d16aeb56d9278c38a4004be723809fe8cec53",
+  "page_sha256": "56b1496cbd4331918045f6537418f2832bf117e1a2892e56dfc0afa97a4e027c",
   "path": "src/content/docs/factories/guides/multi-repository-factory.mdx",
   "schema_version": 1
 }

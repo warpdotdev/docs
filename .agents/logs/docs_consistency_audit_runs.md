@@ -2,6 +2,17 @@
 
 Scheduled and manual runs prepend one compact entry through the standing state branch.
 
+## 2027-01-01 — partial
+- Run ID: 01a2d268-9bbd-7d76-b29e-3e1ca44760a2
+- Public docs source commit: 8abeee945647b964abc1b91c18c579dda7a563bd
+- Coverage: partial; 17/428 pages extracted; 218 cached; 193 deferred
+- Findings: 0 new; 0 changed; 0 resolved; 10 active (10 carried forward)
+- Suppressed: 0; expired: 0
+- Cost: 224139 characters; 61 candidate pairs; 55 not fully verified
+- Sources unavailable / blocker: none; deferred pages retain prior evidence
+- State PR: https://github.com/warpdotdev/docs/pull/876
+- Fix PR: none at state persistence
+
 ## 2026-12-30 — partial
 - Run: https://staging.warp.dev/conversation/dadad3f4-e797-4c45-ab42-ecf5acad95bb
 - Source commits: docs 0e704130be13424fceb7aea047b705c126da2684; public client 3636b24f1f2b5c0a8e1ebc5d2cba9e1b81472aeb; private authority revision omitted
