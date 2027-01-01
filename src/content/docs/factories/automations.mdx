@@ -47,7 +47,7 @@ For webhook pattern syntax, see [Payload filters for webhook triggers](#payload-
 
 ## Edit filters on an automation
 
-You can edit custom automations and the defaults Warp creates when you connect a provider. If your definition lives in an external repository, the Automations page is read-only; edit the [definition files](#filters-in-definitions-as-code) instead.
+You can edit custom automations and the defaults Warp creates when you connect a provider. If your definition lives in an external repository, saving edits in **Automations** opens a proposal pull request or merge request in your repository. You can also edit the [definition files](#filters-in-definitions-as-code) directly. See [Editing externally managed definitions](/factories/factory-as-code/#editing-externally-managed-definitions).
 
 To edit an existing automation's filters:
 
@@ -63,7 +63,7 @@ To edit an existing automation's filters:
 
 Use a scheduled automation for recurring factory work, such as a weekly repository report. You need permission to edit automations and an existing [factory worker](/factories/factory-agents/) with the repositories, tools, and credentials the task requires.
 
-If your factory definition is repository-managed, add or edit an `automations/NAME/automation.md` file using the [schedule schema](/factories/factory-as-code/#triggersschedule), then commit and push it. The Automations page is read-only for repository-managed definitions.
+If your factory definition is hosted in an external repository, saving a schedule in **Automations** opens a proposal pull request or merge request, or you can edit `automations/NAME/automation.md` directly using the [schedule schema](/factories/factory-as-code/#triggersschedule).
 
 For automations managed in the web app:
 

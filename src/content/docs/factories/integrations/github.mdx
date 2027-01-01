@@ -12,17 +12,22 @@ When you connect a factory to GitHub, repository activity starts work in your fa
 
 ## Prerequisites
 
-* The Warp GitHub App installed. See [GitHub integration setup](/platform/integrations/github/).
-* At least one GitHub repository for the factory that the app can access.
+* A GitHub repository for the factory.
+* Someone who can authorize the Warp GitHub App installation for the intended account or organization. If that isn't you, [request setup from an administrator](/factories/connect-your-factory/#request-setup-from-an-administrator).
 
 ## Connect GitHub to a factory
 
-One GitHub App installation serves both the platform integration and factories.
+One GitHub App installation serves both standalone runs and factories.
 
-1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, click **+** next to **Factories** to open the setup wizard, then choose **I want to use repos from GitHub** under **Connect your code host**.
-2. Under **Select your repos**, choose the repositories to provide code and context for the factory.
+1. In the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a>, click **+** next to **Factories** to open the setup wizard, then select **I want to use repos from GitHub** under **Connect your code host**.
+2. Connect the GitHub App:
+   * **Direct setup** - If you can install GitHub Apps on the account or organization, authorize GitHub and select an existing Warp GitHub App installation, or install the app.
+   * **Delegated setup** - Send a [setup request](/factories/connect-your-factory/#request-setup-from-an-administrator). The recipient opens the approval link, confirms the account, and installs the app in that same browser. If GitHub requires organization owner approval, the recipient reopens the original approval link in the same browser after approval to finish connecting.
+3. Return to Warp, verify the requested organization appears in the "GitHub organization" dropdown and select it (an existing GitHub connection doesn't complete a request for another organization), then select its repositories under **Select your repos** to provide code and context for the factory.
 
-New factories have default automations enabled for GitHub activity:
+To add another organization after GitHub is connected without changing existing repository restrictions, a team owner or admin on self-serve (or a workspace owner or admin on Enterprise) can open **Settings** > **Integrations** in a factory, follow **Manage team integrations** or **Manage workspace integrations**, open **GitHub**, and click **Contact admin** under **Installations**. Confirm the new organization appears under **Installations** before selecting its repositories. Removing GitHub revokes pending setup requests.
+
+Factory setup adds default automations for GitHub activity:
 
 * **Mentions and assignments** - Start work by mentioning **@warp** or assigning the factory. See [Mention the factory](#mention-the-factory) below.
 * **Pull request closed or merged** - Completes linked work when a pull request with your factory's label merges (which can move linked tracker issues to their completed state). An unmerged close is a no-op.
@@ -52,6 +57,20 @@ For a Warp-managed definition, open **Factory definition** in the factory dashbo
 If your factory's GitHub skill still instructs agents to use `gh`, update it using the [example pull request migrating the default GitHub skill to GitHub MCP](https://github.com/warpdotdev/warp-factory-examples/pull/13).
 
 Start a new Warp-hosted run and ask the agent to list open pull requests in a connected repository. Confirm the run uses GitHub MCP tools rather than `gh`.
+
+### Signed commits
+
+Warp's GitHub App can sign commits created during factory runs so they appear as **Verified** on GitHub. Commit signing requires [GitHub MCP](#github-mcp) (`github.mcpEnabled: true`).
+
+Set `verifiedCommits: true` alongside `mcpEnabled: true` under `github` in `factory.yaml`:
+
+```yaml title="factory.yaml"
+github:
+  mcpEnabled: true
+  verifiedCommits: true
+```
+
+For a Warp-managed factory, open **Factory definition** in the [factory dashboard](/factories/factory-dashboard/), edit `factory.yaml`, and save. For a definition hosted in your own repository, merge the change into the production branch. See [`github.verifiedCommits`](/factories/factory-as-code/#githubverifiedcommits).
 
 ## Add a custom automation
 
@@ -152,7 +171,7 @@ create a replacement factory with a new alias, remove unused
 `factory:<old-alias>` labels from repositories that no longer route to a live
 factory.
 
-Branches and pull requests the factory creates follow the repository's normal rules: branch protection, required reviews, and merge requirements all still apply.
+Branches and pull requests the factory creates follow the repository's normal rules: branch protection, required reviews, and merge requirements all still apply. To configure automated pull request reviews with a review policy and validation commands, see [Reviewing pull requests with your factory](/factories/use-cases/code-review/).
 
 ## Permissions
 
@@ -192,6 +211,8 @@ See [GitHub permissions and identity](/platform/integrations/github/#permissions
 ## Factory-definition pull request checks
 
 If the factory's [definition is managed as code](/factories/factory-as-code/) in a GitHub repository, Warp reviews changes to it the way CI reviews code. Open a pull request that touches the definition files and a **warp/factory-config** check runs: it validates the head commit and dry-runs the change against your team, so it also catches a secret, runner, MCP server, or model that doesn't exist. It passes with a summary of what merging would create, update, and delete, or fails with the specific fields to fix. If the definition lives in a subdirectory of the repository, the directory is appended to the check name, as in **warp/factory-config (factory)**. Require the check in branch protection to stop an invalid definition from merging.
+
+For pull requests targeting the production branch that modify factory definition files, the **warp/factory-config** check links directly to **View changes** in the factory dashboard. Authorized users can inspect full validation errors there, including shared-component import errors redacted on GitHub, and preview the branch changes before merging. See [Previewing definition changes](/factories/previewing-definition-changes/#reviewing-diffs-validation-errors-and-files).
 
 These checks validate configuration files only and don't create work items. Unchanged definitions pass immediately, so requiring the check doesn't block unrelated work. To check a definition before opening a pull request, see [Validate a definition](/factories/factory-as-code/#validate-a-definition).
 

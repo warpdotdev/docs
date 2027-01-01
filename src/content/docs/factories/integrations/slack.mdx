@@ -69,12 +69,14 @@ Channel invitations constrain bot access. Automation filters constrain which eve
 
 ## Connect the factory
 
-Managed setup needs a shared Slack manager connection before it can create the factory's app. If Slack is not yet connected for your team, ask your Warp team owner or admin on self-serve, or workspace owner or admin on Enterprise, to complete the initial shared Slack authorization during factory setup. Then return to the factory's Slack setup. See [team administration and factory access](https://docs.warp.dev/knowledge-and-collaboration/roles-and-permissions/#factory-roles-and-team-administration).
+Managed setup needs a shared Slack manager connection before it can create the factory's app. If Slack isn't connected yet and you don't have Warp team owner or admin access on self-serve (or workspace owner or admin access on Enterprise), ask a Warp admin to start setup. If you have that Warp access but can't authorize Slack, [send a setup request](/factories/connect-your-factory/#request-setup-from-an-administrator) to someone who can. Once the shared connection is ready, return to the factory's Slack setup. See [team administration and factory access](https://docs.warp.dev/knowledge-and-collaboration/roles-and-permissions/#factory-roles-and-team-administration).
 
 1. **Select Slack while creating a factory**, or connect it later from the factory's **Settings**. An Editor can create and attach the factory-specific app after the shared manager connection is established. Complete any requested app-provisioning authorization for your Slack account.
 2. **Complete the install if it can't finish on its own.** If the Slack workspace requires app approval, ask a Slack administrator to approve it. Click **Add to Slack** in factory setup to finish.
 3. **Invite the app to each channel it should listen in.** Private channels always need an invitation.
 4. **Confirm the connection.** Mention the app in one of those channels. It reacts with 👀 to show it picked up the request.
+
+Delegated approval connects only the shared Slack workspace manager. When you resume factory setup, Warp prompts for your own Slack app-provisioning authorization only if needed, and your workspace's Slack app-approval policy still applies to the per-factory app install.
 
 ## Configure factory automations for Slack
 
@@ -148,6 +150,19 @@ Mention the app in a channel or thread, or send it a direct message, to start wo
 A plain reply in a thread continues work only if that thread already has a factory work item; to start new work in a channel, mention the app instead. Slack activity that matches an automation starts work the same way, without a mention, using the event details and the automation's assigned agent.
 
 You can attach files to a request or a follow-up. The factory includes the files it supports, and a file it can't include doesn't stop the text of your request from going through.
+
+## Customize Slack reactions
+
+Customize the emoji reactions your factory adds in Slack as work progresses.
+
+* **Warp-managed definitions** - If you have edit access to the factory, edit reactions in the factory dashboard using the steps below.
+* **Externally hosted definitions** - Edit [`slack.reactions` in `factory.yaml`](/factories/factory-as-code/#integrations) in your repository instead.
+
+1. In the factory dashboard, open **Settings**, then click **Integrations** > **Slack** and scroll to "Reactions".
+2. Click the emoji slot for a "General" event ("Message received", "Reply acknowledged", "Succeeded", or "Cancelled") or a "Blueprint stages" slot to open the emoji picker.
+3. Search for and select a standard emoji, or enter a custom emoji name from your Slack workspace (up to 256 characters). To restore a default emoji, click **Reset**. To suppress reactions for that slot, click **Don't react**.
+4. Click **Save changes** to commit the updates to `factory.yaml`.
+5. Trigger one of the configured events in Slack (for example, mention the factory app or reply in a thread) and confirm the expected emoji appears or stays absent.
 
 ## Follow work and review outputs
 

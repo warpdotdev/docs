@@ -111,6 +111,7 @@ See [Vim docs: shifting text](https://vimdoc.sourceforge.net/htmldoc/change.html
 | `"`, `'`, \`\`\` | quote-delimited string                     |
 | `(`, `{`, `[`    | parenthesized/bracketed string             |
 | `l`              | current line without leading/trailing whitespace (`il`); entire buffer (`al`) |
+| `p`              | paragraph |
 
 See [Vim docs: text objects](https://vimdoc.sourceforge.net/htmldoc/motion.html#text-objects) for more information.
 
@@ -128,11 +129,13 @@ See [Vim docs: left-right motions](https://vimdoc.sourceforge.net/htmldoc/motion
 
 #### General search
 
-Unlike Vim, general search commands don't search within the buffer. Instead, they open Warp's native command search.
+General search commands open the code editor's [Find and Replace](/code/code-editor/find-and-replace/) bar to search within the current file.
 
-| Command(s)         | Description              |
-| ------------------ | ------------------------ |
-| `/`, `?`, `*`, `#` | open Warp command search |
+| Command(s) | Description |
+| --- | --- |
+| `/`, `?` | open the Find bar to search forward or backward within the file |
+| `*`, `#` | search forward or backward for the word under the cursor |
+| `n`, `N` | jump to the next or previous match |
 
 ### Mode switching
 

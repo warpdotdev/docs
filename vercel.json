@@ -7467,6 +7467,66 @@
       "source": "/performance/terminal-features(/?)",
       "destination": "/terminal/comparisons/terminal-features/",
       "statusCode": 308
+    },
+    {
+      "source": "/agents/using-agents/agent-mode(/?)",
+      "destination": "/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/",
+      "statusCode": 308
+    },
+    {
+      "source": "/agents/bring-your-own-key(/?)",
+      "destination": "/agents/inference/bring-your-own-api-key/",
+      "statusCode": 308
+    },
+    {
+      "source": "/terminal/release-notes(/?)",
+      "destination": "/changelog/",
+      "statusCode": 308
+    },
+    {
+      "source": "/platform/oz-cli(/?)",
+      "destination": "/agents/cli/oz-cli/",
+      "statusCode": 308
+    },
+    {
+      "source": "/platform/getting-started(/?)",
+      "destination": "/platform/quickstart/",
+      "statusCode": 308
+    },
+    {
+      "source": "/factories/overview(/?)",
+      "destination": "/factories/",
+      "statusCode": 308
+    },
+    {
+      "source": "/factories/how-warp-factories-work(/?)",
+      "destination": "/factories/how-factories-work/",
+      "statusCode": 308
+    },
+    {
+      "source": "/knowledge-and-collaboration/warps-models/custom-inference-endpoints(/?)",
+      "destination": "/agents/inference/custom-inference-endpoint/",
+      "statusCode": 308
+    },
+    {
+      "source": "/knowledge-and-collaboration/warps-models(/?)",
+      "destination": "/agents/inference/model-choice/",
+      "statusCode": 308
+    },
+    {
+      "source": "/support-and-community/troubleshooting-and-support/sending-us-feedbackaws(/?)",
+      "destination": "/support-and-community/troubleshooting-and-support/sending-us-feedback/",
+      "statusCode": 308
+    },
+    {
+      "source": "/agents/using-agents/rules(/?)",
+      "destination": "/agents/capabilities/rules/",
+      "statusCode": 308
+    },
+    {
+      "source": "/getting-started/quickstart/changelog(/?)",
+      "destination": "/changelog/",
+      "statusCode": 308
     }
   ]
 }

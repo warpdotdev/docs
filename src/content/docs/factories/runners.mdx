@@ -33,7 +33,7 @@ For standalone cloud runs, a run-level runner overrides the environment's defaul
 
 In the [factory definition](/factories/factory-as-code/), `runners/*.yaml` files define runners. Set `workerDefaults.runner` (or legacy `agentDefaults.runner`) to the default runner's name, or set `runner` on a worker or automation to override it.
 
-For Warp-managed factories, edit runner files in the [factory dashboard](/factories/factory-dashboard/#edit-definitions-in-the-factory-definition-tab). For GitHub-backed factories, edit them through pull requests in the definition repository. See [runner file syntax](/factories/factory-as-code/#runnersnameyaml) for fields and a complete example.
+For Warp-managed factories, edit runner files in the [factory dashboard](/factories/factory-dashboard/#edit-definitions-in-the-factory-definition-tab). For definitions hosted in your own GitHub, GitLab, or Azure DevOps repository, edit them through pull requests or merge requests in the definition repository. See [runner file syntax](/factories/factory-as-code/#runnersnameyaml) for fields and a complete example.
 
 To make additional CLI harnesses or Computer Use tools available in a Linux sandbox, set the runner's [`capabilities`](/factories/factory-as-code/#capabilities).
 
@@ -287,6 +287,7 @@ You can also select a runner when [running orchestrated agents](/platform/orches
 
 * [Environments for factory agents](/factories/environments/) - Define repositories, images, and workspace setup
 * [Warp-hosted execution for Warp Factories](/factories/warp-hosting/) - Review hosted capacity and networking
+* [Configuring pre-warmed sandboxes for Warp Factories](/factories/prewarmed-sandboxes/) - Keep standby sandboxes ready and control pool scaling
 * [Self-hosting overview](/factories/self-hosting/) - Choose a managed backend
 * [Managing cloud agents](/platform/managing-cloud-agents/) - Start and monitor standalone runs
 * [{VARS.WARP_AGENT_CLI} reference](/agents/cli/oz-cli/) - Install and authenticate the supported legacy CLI

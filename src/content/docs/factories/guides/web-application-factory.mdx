@@ -38,12 +38,12 @@ For user-facing changes, a verification worker builds and starts the app, exerci
 
 ## Connect the repositories
 
-The factory checks out the repositories it lists on every run, so list every repository the app ships from.
+In the factory-managed workspace, the factory checks out listed repositories on every run by default. Entries marked `deferred: true` are checked out on demand unless the run requires them at startup. List every repository the app ships from, and see [`repositories`](/factories/factory-as-code/#repositories) for the full configuration rules.
 
 1. Identify the repositories your team uses to maintain and deploy the app, including both frontend and backend code. Exclude services that other teams own and deploy independently.
 2. Add each repository to the existing factory definition, retaining its blueprint. If the frontend and backend share a repository, add it once. If they live in separate repositories, add both.
    * Warp-managed factory: Open the factory's **Settings** in the factory dashboard and update the repository selection under "Repos".
-   * GitHub-backed factory: List each repository under `repositories` in `factory.yaml`:
+   * External repository definition: List each repository under `repositories` in `factory.yaml`:
 
    ```yaml title="factory.yaml"
    schemaVersion: v1alpha1
@@ -93,7 +93,7 @@ One implement worker can serve both areas when it knows where each lives and how
 
 2. If your factory uses `blueprint.extends: warp/core@^1`, you can stop after step 1 and pass test commands through `params.implement.verification_instructions` and browser checks through `visual_verification`. Because inline `stages` cannot coexist with `extends` in the same `blueprint` block, switch to an editable stage graph before completing steps 3–5 below or adding a custom `verify` stage:
    * **Warp-managed definition** - [Eject the blueprint](/factories/shared-components/#ejecting-to-local-files) from the **Blueprint** page in the factory dashboard. Ejecting makes the stages local and stops automatic Warp updates for that blueprint.
-   * **GitHub-backed definition** - Replace `blueprint.extends` in `factory.yaml` with a blueprint defined by `worker`, `start`, and `stages`, or [embed `warp/core@^1` inside an outer stage](/factories/shared-components/#extending-a-shared-blueprint).
+   * **External repository definition** - Replace `blueprint.extends` in `factory.yaml` with a blueprint defined by `worker`, `start`, and `stages`, or [embed `warp/core@^1` inside an outer stage](/factories/shared-components/#extending-a-shared-blueprint).
 
 3. In the inline blueprint's planning stage, require the assigned worker to:
    * Summarize the request as one deliverable and identify the affected areas: frontend, backend, or both.
@@ -170,7 +170,7 @@ One implement worker can serve both areas when it knows where each lives and how
 
 4. Apply and validate the factory definition.
    * For a Warp-managed factory: Save the edits in the factory dashboard.
-   * For a GitHub-backed factory: Merge the edits into the production branch.
+   * For an external repository definition: Merge the edits into the production branch.
 
    Confirm validation succeeds before testing the factory. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
 

@@ -19,13 +19,23 @@ For copyable `workers/` definitions, see the [`blueprint` example](#blueprint) a
 Choose where to host the definition when you create a factory:
 
 * **Warp-managed (default)** - Edit the definition in the [{VARS.FACTORY_WEB_APP}](/factories/factory-dashboard/) or [clone its Git repository](/factories/factory-dashboard/#clone-a-warp-hosted-definition) to work locally. Push local changes to a separate branch, then review and merge them in the factory dashboard.
-* **Your own repository (GitHub, GitLab, or Azure DevOps)** - On the Scale and Enterprise plans for Warp Factories, keep the definition in your own GitHub, GitLab, or Azure DevOps repository (the Start plan uses Warp-hosted definitions). The web app links to the files in a read-only view. Merges to the production branch (`main` by default) update the factory. See [plan eligibility](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding).
+* **Your own repository (GitHub, GitLab, or Azure DevOps)** - On the Scale and Enterprise plans for Warp Factories, keep the definition in your own GitHub, GitLab, or Azure DevOps repository (the Start plan uses Warp-hosted definitions). Raw files in **Factory definition** are read-only, while saving edits in supported dashboard pages opens a proposal pull request or merge request against the linked branch. Merges to the linked branch update the factory's definition. See [Editing externally managed definitions](#editing-externally-managed-definitions), [Previewing definition changes](/factories/previewing-definition-changes/), and [plan eligibility](/support-and-community/plans-and-billing/factory-billing/#plans-and-funding).
 
 Both modes share the file format. You can link a Warp-managed factory to GitHub later. If the definition is already stored in a GitHub, GitLab, or Azure DevOps repository, [create the factory from that definition](/factories/link-existing-definition/).
 
 The definition repository stores configuration, not the execution environment or run data. Configure [execution hosting](/factories/security/#choose-an-execution-host) and [run-data storage](/factories/self-hosting/data-storage/) separately.
 
 Work items, runs, and metrics live in the web app, not in the definition.
+
+### Editing externally managed definitions
+
+When your factory definition lives in a GitHub, GitLab, or Azure DevOps repository, editors and admins can propose changes from supported pages in the <a href={VARS.FACTORY_WEB_APP_URL}>{VARS.FACTORY_WEB_APP}</a> without overwriting production directly. The connected code-host integration must have permission to create and push branches and open pull requests or merge requests in the repository.
+
+* **Supported pages** - **Blueprint**, **Workers**, **Automations** and **Webhooks**, **Scorers**, **Benchmarks**, **Self-improvement**, **Settings** (including runners), and custom **Metrics** dashboards.
+* **Proposal pull requests and merge requests** - Clicking **Save** (or **Propose changes** on custom **Metrics** dashboards) commits changes to a new `warp/factory-change-*` branch and opens a pull request or merge request targeting the production branch. Each save opens a separate proposal. Consecutive saves do not append to an earlier branch. A factory can have up to 25 active tracked proposal branches at once.
+* **Raw file browser** - **Factory definition** stays read-only (`Read-only. Edit in <forge>.`). Browse tracked branch files in **View changes** > **Files**, or edit files directly in your code host.
+
+To preview pending proposals, inspect validation errors, or merge eligible pull requests from the dashboard, see [Previewing definition changes](/factories/previewing-definition-changes/).
 
 ## Directory structure
 
@@ -115,7 +125,7 @@ The [`warp-factory-examples`](https://github.com/warpdotdev/warp-factory-example
 python3 scripts/validate_factory_files.py FACTORY_ROOT
 ```
 
-Replace `FACTORY_ROOT` with the directory containing `factory.yaml`. The script submits factory, worker or agent, automation, runner, scorer, benchmark suite and task, webhook, and skill reference files to Warp's validation service. It reports errors by file and line when available. It doesn't submit router files, self-improvement files, or skill contents.
+Replace `FACTORY_ROOT` with the directory containing `factory.yaml`. The script submits factory, worker or agent, automation, runner, scorer, benchmark suite and task, webhook, and skill reference files to Warp's validation service. It reports errors by file and line when available. It doesn't submit [shared-component import files](#importsaliasyaml), router files, self-improvement files, or skill contents.
 
 Exit `0` means validation passed, `1` means diagnostics were found, and `2` means the definition wasn't validated. Use `--json` for machine-readable results, including deferred name resolutions.
 
@@ -155,12 +165,15 @@ Warp publishes unauthenticated JSON Schemas for editor completion and validation
 | `skill_reference.schema.json` | Shared or worker-specific skill reference YAML files |
 | `common.schema.json` | Shared field definitions |
 
-For completion and inline validation in the VS Code YAML extension, add the document URL on the first line:
+For completion and inline validation in the VS Code YAML extension, add the document URL on the first line. Use the same version in the URL as in `schemaVersion` in `factory.yaml`:
 
 ```yaml title="factory.yaml"
 # yaml-language-server: $schema=https://app.warp.dev/api/v1/factory-files/schemas/v1alpha1/factory.schema.json
 schemaVersion: v1alpha1
 name: payments-factory
+repositories: []
+workerDefaults:
+  model: auto
 ```
 
 This YAML-extension configuration doesn't validate Markdown frontmatter. Use one of the [definition validators](#validate-a-definition) for Markdown files.
@@ -361,6 +374,19 @@ github:
 ```
 
 See [GitHub MCP](/factories/integrations/github/#github-mcp) for setup, the Integrations toggle, and run behavior.
+
+#### `github.verifiedCommits`
+
+**Optional.** Boolean; defaults to `false` when omitted from the definition.
+Set to `true` to sign commits created by Warp's GitHub App so they appear as Verified on GitHub. Requires [`github.mcpEnabled`](#githubmcpenabled) to be `true`.
+
+```yaml title="factory.yaml"
+github:
+  mcpEnabled: true
+  verifiedCommits: true
+```
+
+See [Signed commits](/factories/integrations/github/#signed-commits) for setup and requirements.
 
 ### `codeForges`
 
@@ -596,6 +622,23 @@ integrations:
       autoRespondToThreadReplies: false
 ```
 
+For Slack, `slack.reactions` customizes the emoji reactions the factory adds for general events (`messageReceived`, `replyAcknowledged`, `succeeded`, `cancelled`) and per-stage entries under `stages` (keyed by stage name or nested `<parent>/<child>` path). Each value accepts a Unicode emoji, a Slack emoji shortcode or custom workspace emoji name (up to 256 characters), or `false` to disable reactions for that event or stage.
+
+```yaml
+integrations:
+  - type: slack
+    slack:
+      reactions:
+        messageReceived: "👀"
+        replyAcknowledged: "👍"
+        succeeded: "shipit"
+        cancelled: false
+        stages:
+          triage: "🔍"
+          implement: "🔨"
+          review: false
+```
+
 To connect a [custom Linear OAuth app](/factories/integrations/linear/#set-up-a-custom-linear-app) to a factory, add `linear.app` with both `clientId` and `secretName`:
 
 ```yaml
@@ -678,6 +721,7 @@ workerDefaults:
 | <span id="agentdefaultssecrets" />`secrets` | No | No defaults declared here | Managed secrets inherited by workers without their own list. A worker-level list replaces this list; factory-wide [`secrets`](#secrets) still apply. |
 | <span id="agentdefaultsmcpservers" />`mcpServers` | No | No defaults declared here | MCP servers inherited by workers without their own map. A worker-level map replaces this map; factory-wide servers still apply. Uses the [`mcpServers`](#mcpservers) syntax. |
 | <span id="agentdefaultshooks" />`hooks` | No | No defaults declared here | Hook directories inherited by workers without their own list. A worker can replace this list or clear it with `hooks: []`; factory-wide [`hooks`](#hooks) still apply. Uses the [`hooks`](#hooks) syntax. |
+| `prewarmedPool` | No | No standby pool | Standby sandbox pool policy (`strategy`, `min`, `max`, `maxAge`, `schedules`) or `false` to opt out. Inherited by workers unless overridden. See [pre-warmed sandboxes](/factories/prewarmed-sandboxes/). |
 
 #### `workerDefaults.assignmentCommands`
 
@@ -755,7 +799,7 @@ Review pull requests against the repository's standards.
 
 If the same block already has `harness`, replace it with `model` rather than keeping both. A top-level `model` selects the Warp Agent even when the inherited default uses a third-party harness. To keep a third-party harness on a custom endpoint, set `harness.type` and `harness.model` instead.
 
-For a GitHub-backed factory, merge the change into its connected production branch and wait for a successful definition sync before starting a new run. Existing runs keep their selected model. See [definition validation](#validate-a-definition) if the change isn't applied.
+For a definition hosted in your own repository, merge the change into its connected production branch and wait for a successful definition sync before starting a new run. Existing runs keep their selected model. See [definition validation](#validate-a-definition) if the change isn't applied.
 
 <span id="agentdefaultsharness" />
 
@@ -1016,6 +1060,7 @@ The image supplies Node.js; the setup command checks that it's available. Use an
 | <span id="setupcommands" />`setupCommands` | No | No commands declared here | Shell commands that run in order while the sandbox is prepared. |
 | <span id="failuresessionretentionminutes" />`failureSessionRetentionMinutes` | No | Uses the environment setting | Keeps a failed session open for inspection for 1 through 60 minutes. |
 | `workerHost` | No | Uses `workerDefaults.workerHost` or the workspace default | Execution host for runs using this runner: `warp` for Warp-hosted compute, or a connected self-hosted worker ID. Overrides `workerDefaults.workerHost`, while an explicit worker, automation, or run `workerHost` takes precedence over the runner. Values starting with lowercase `warp` other than `warp` are reserved. |
+| `prewarmedPool` | No | No runner standby pool | Runner-scoped standby sandbox pool policy (`strategy`, `min`, `max`, `maxAge`, `schedules`) or `false`. See [pre-warmed sandboxes](/factories/prewarmed-sandboxes/). |
 
 ### `capabilities`
 
@@ -1056,8 +1101,7 @@ The compute size. Set both `vcpus` and `memoryGb`, or omit `instanceShape` for t
 
 ### `platform`
 
-**Required.**
-The operating system and architecture:
+Set `platform` to configure the runner's operating system and architecture. This field is required unless the runner file uses `extends`. To keep the imported runner's platform settings, omit `platform`.
 
 | `platform.os` | `platform.arch` | OS-specific settings |
 | --- | --- | --- |
@@ -1098,7 +1142,7 @@ routing:
 The optional `routing` field takes a different shape for each type:
 
 * **Complexity** - For `type: complexity`, `routing.easy`, `routing.medium`, and `routing.hard` optionally map complexity levels to concrete models.
-* **Prompt** - For `type: prompt`, `routing` is an ordered list of objects, each requiring `description` and `model`.
+* **Prompt** - For `type: prompt`, `routing` is an ordered list. Each entry requires two non-empty strings: `routing.description` describes the work to match, and `routing.model` names the model to use.
 
 Targets must be concrete supported models, not Auto models or other routers. See [custom model routers](/agents/inference/custom-routers/) for routing behavior.
 
@@ -1425,7 +1469,7 @@ workers:
 | Field | Required | Description |
 | --- | --- | --- |
 | `source` | Yes | Repository shorthand `[<host>:]<owner>/<repo>[@<ref>]` (`github.com`, `gitlab.com`, `dev.azure.com`) or a mapping with `owner`, `repo`, optional `codeForge` (`GITHUB`, `GITLAB`, `AZURE_DEVOPS`), and optional `ref`. Omit the host or `codeForge` only when the factory uses one code forge. |
-| `path` | No | Safe relative subdirectory inside the source repository containing `warp-factory-component-exports.yaml` (no leading `/`, `..`, or `:`). |
+| `path` | No | Non-empty relative path to the subdirectory containing `warp-factory-component-exports.yaml`. Use `/` between directories. Leading `/`, backslashes, colons, and `..` path segments are not allowed. |
 | `bundles` | No | Non-empty list of unique bundle names defined in `warp-factory-component-exports.yaml`. |
 | `blueprints`, `workers`, `settings`, `runners`, `automations`, `scorers`, `routers`, `skills` | No | Per-kind selector objects, each requiring non-empty `include` and accepting optional `exclude`. |
 
@@ -1567,6 +1611,7 @@ Replace `SELF_HOSTED_WORKER_ID` with the worker's ID and pair it with a runner w
 
 * [Factory MCP for coding agents](/factories/factory-mcp/) - Read schemas and validate definitions through an agent
 * [Factory-definition pull request checks](/factories/integrations/github/#factory-definition-pull-request-checks) - Review validation results and protect merges
+* [Previewing definition changes](/factories/previewing-definition-changes/) - Preview pending branches, inspect validation errors, and merge pull requests
 * [Factory dashboard](/factories/factory-dashboard/#edit-definitions-in-the-factory-definition-tab) - Edit a Warp-managed definition
 * [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples) - Copy complete factory definitions and validation workflows
 * [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) - Read the MIT-licensed specification, component guides, and portable JSON Schemas

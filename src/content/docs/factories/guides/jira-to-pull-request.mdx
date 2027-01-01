@@ -34,11 +34,11 @@ Comments mentioning the installed Warp app use the separate `app_mentioned` even
 
 Keep the session replies, work-item comments, and unchanged status and assignee required below in the handoff procedure. The automation supplies event context; it does not replace the [blueprint's transitions](/factories/blueprints/routes/).
 
-Connecting the Jira site to your workspace grants integration access; automation filters control routing. For a GitHub-backed factory, declare `type: jira` in `factory.yaml`'s [integrations list](/factories/factory-as-code/#integrations). Dashboard project selection is not required or editable for that setup.
+Connecting the Jira site to your workspace grants integration access; automation filters control routing. For an external repository definition, declare `type: jira` in `factory.yaml`'s [integrations list](/factories/factory-as-code/#integrations). Dashboard project selection is not required or editable for that setup.
 
 1. In the factory dashboard, open **Automations** and find the existing Jira automation. Selecting Jira projects during setup creates one. Reuse it to avoid overlapping handlers.
    * **Warp-managed factory** - Edit the automation in the dashboard.
-   * **GitHub-backed factory** - Edit its definition file. The dashboard view is read-only.
+   * **External repository definition** - Edit the automation in the dashboard to open a proposal pull request or merge request, or edit its definition file directly in your repository.
 
 2. Set the trigger's project filter to your Jira project. In the [definition file](/factories/factory-as-code/), use the project key in `project_keys`. Replace `YOUR_PROJECT_KEY` below with the prefix of your issue identifiers, such as `ENG` in `ENG-123`.
 
@@ -70,7 +70,7 @@ Connecting the Jira site to your workspace grants integration access; automation
 
 3. Apply the definition change.
    * **Warp-managed factory** - Save the edits in the factory dashboard.
-   * **GitHub-backed factory** - Open a pull request, confirm the `warp/factory-config` check passes, then merge it into the factory's production branch.
+   * **External repository definition** - Open a pull request or merge request and merge it into the factory's production branch (on GitHub, confirm the `warp/factory-config` check passes first).
 
    Validation does not confirm Jira connectivity, project access, or account linking. Test those requirements with a real agent session.
 

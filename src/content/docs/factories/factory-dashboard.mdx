@@ -16,7 +16,7 @@ Select a factory in the sidebar to open its pages. **Metrics**, **Runs**, **MCPs
 
 To send work to a factory's foreman, click **New Chat** in the sidebar. In the dropdown below the prompt input, choose your factory, enter a request, then click the send arrow.
 
-Use **Factory definition** to edit a definition hosted by Warp; edit a definition hosted by GitHub in its repository instead. See [where the definition lives](/factories/factory-as-code/#where-the-definition-lives).
+Use **Factory definition** to edit a definition hosted by Warp or browse an externally managed repository read-only. On externally managed factories, saving edits in supported dashboard pages opens a pull request or merge request in your repository, and you can preview pending branch changes from the sidebar branch picker (**Viewing BRANCH**). See [Editing externally managed definitions](/factories/factory-as-code/#editing-externally-managed-definitions) and [Previewing definition changes](/factories/previewing-definition-changes/).
 
 To create credentials or grant workers access, see [managing secrets for factory workers](/factories/secrets/).
 
@@ -70,7 +70,7 @@ Run pages don't include a chat input. **View worker** opens the worker's [shared
 
 Select **Blueprint** in the factory dashboard's sidebar to view your [Factory Blueprints](/factories/blueprints/) workflow diagram. Select a stage to inspect its worker and instructions, or select a transition to read its condition.
 
-Edit the diagram to change the blueprint, or edit it in the [definition files](#edit-definitions-in-the-factory-definition-tab). Definitions hosted by GitHub are read-only in the app; propose those changes in the repository instead. To change a worker's model, harness, or tools, edit its [worker configuration](/factories/factory-agents/configuration/).
+Edit the diagram to change the blueprint, or edit it in the [definition files](#edit-definitions-in-the-factory-definition-tab). On definitions hosted in your own GitHub, GitLab, or Azure DevOps repository, saving blueprint edits opens a proposal pull request or merge request in the linked repository. See [Editing externally managed definitions](/factories/factory-as-code/#editing-externally-managed-definitions). To change a worker's model, harness, or tools, edit its [worker configuration](/factories/factory-agents/configuration/).
 
 Existing work keeps the blueprint selected when its run started.
 
@@ -78,9 +78,7 @@ Existing work keeps the blueprint selected when its run started.
 
 When a factory extends Warp-hosted [Factory Components](/factories/shared-components/), the **Blueprint** page shows the "Hosted Blueprint and worker updates" card with release notes for newly applied versions. If a new release conflicts with your local customizations, Warp keeps your factory on its last applied version and opens the "Warp Factory update blocked" dialog, where you can keep the current version or launch an automated repair run.
 
-For full control over a Warp-hosted component on a Warp-managed definition, click **Eject** in the blueprint or stage menu, or on the worker's detail page, then confirm. You can then edit that component directly, and it no longer receives Warp updates.
-
-Update holds and **Eject** apply only to Warp-hosted components (and **Eject** is not supported for factory definitions managed in GitHub, GitLab, or Azure DevOps). For [Factory Components hosted in your own repositories](/factories/shared-components/hosting-your-own/), pushes to a tracked branch trigger automatic rollouts, and per-factory customizations use local overrides.
+For Warp-managed definitions, you can [eject supported shared components to local files](/factories/shared-components/#ejecting-to-local-files) to edit them directly and stop receiving updates from their sources. Ejecting from the dashboard isn't available when your factory definition lives in GitHub, GitLab, or Azure DevOps. Update holds apply only to Warp-hosted components. Components hosted in your own repositories use local overrides for per-factory changes and roll out automatically when you push to a tracked branch.
 
 <span id="manage-agents-and-automations" />
 
@@ -88,14 +86,14 @@ Update holds and **Eject** apply only to Warp-hosted components (and **Eject** i
 
 **Workers** lists the factory's workers. [Create custom workers](/factories/factory-agents/creating-custom-agents/) or [configure existing workers](/factories/factory-agents/configuration/) to change their instructions, models, harnesses, and tools. **Automations** defines the triggers that start runs: a schedule (including custom cron expressions), a GitHub, Linear, Slack, or Jira event, or a delivery to a custom webhook. **Webhooks** is a tab within **Automations** that lists the factory's [custom webhooks](/factories/webhooks/), where you create them, copy their URLs, rotate secrets, and read the delivery log.
 
-The automation editor doesn't change execution settings. Worker-targeted automations can use [execution overrides in the definition files](/factories/factory-as-code/#execution-overrides); stage-targeted automations use the stage worker's settings instead. When the factory's definition lives in an external repository, Workers, Automations, and Scorers are read-only; make changes there through pull requests.
+The automation editor doesn't change execution settings. Worker-targeted automations can use [execution overrides in the definition files](/factories/factory-as-code/#execution-overrides); stage-targeted automations use the stage worker's settings instead. When the factory's definition lives in an external repository, saving edits in **Workers**, **Automations**, **Webhooks**, and **Scorers** opens a proposal pull request or merge request in your repository. See [Editing externally managed definitions](/factories/factory-as-code/#editing-externally-managed-definitions).
 
 ## Edit definitions in the Factory definition tab
 
 **Factory definition** is the factory dashboard's view of the definition files described in [Factory definition as code](/factories/factory-as-code/). Where the definition lives decides what you get:
 
 * **Hosted by Warp** - Browse and edit the definition files, or clone the repository to work locally. Saving in the editor commits changes to the branch you selected.
-* **Hosted by GitHub** - Edit the definition through pull requests in your repository; **Settings** links back to it.
+* **Hosted in your own repository (GitHub, GitLab, or Azure DevOps)** - Browse raw definition files read-only in **Factory definition** (or inspect tracked branch files in **View changes** > **Files**). Edit configuration from supported dashboard pages to open proposal pull requests or merge requests, or preview and merge pending changes from **View changes**. See [Previewing definition changes](/factories/previewing-definition-changes/).
 * **Live-managed** - The factory is managed through the API, so there are no definition files to browse.
 
 When a worker proposes a change to a definition hosted by Warp, a spec review for the branch appears on [Home](/factories/factory-home/) when the **Waiting on you** filter is selected. Open the spec review to comment on the diff, select **Request changes** to send feedback to the worker, or select **Approve & merge** to merge the change.
@@ -130,8 +128,8 @@ To update the factory, push your changes to a separate branch, then review and m
 
    Replace `PATH_TO_CHANGED_FILE` with each file you edited.
 
-3. Return to the factory dashboard and open the **Factory definition** tab. Open the branch selector, search for your feature branch (`update-review-instructions` in this example), and select it. If you make further edits, click **Save** to commit them to that branch.
-4. Click the three-dot menu next to **Save**, then click **Create PR** to open a pull request to merge your branch into the production branch.
+3. Return to the factory dashboard, click **Viewing BRANCH** in the sidebar (or **Switch branch (BRANCH)** when collapsed), and select your feature branch (`update-review-instructions` in this example) under "Pending config changes".
+4. Open **View changes** > **Files** and click **Edit files**. If you make further edits, click **Save** to commit them to that branch. While in edit mode, click the three-dot menu in the editor header, then click **Create PR** (or **View PR** if a review already exists) to open the branch review.
 5. Inspect the diff and merge checks. If authorized, click **Approve & merge**, then confirm.
 
 ## Score and benchmark
@@ -153,7 +151,7 @@ To update the factory, push your changes to a separate branch, then review and m
 * **Integrations** - The integrations this factory can access.
 * **Deletion** - Deletes the factory. This cannot be undone.
 
-For a file-managed factory, `runners/*.yaml` in the repository is the source of truth. Anything managed in an external repository is read-only in Settings.
+For a file-managed factory, `runners/*.yaml` in the repository is the source of truth. On an externally managed factory, saving changes in **Settings** opens a proposal pull request or merge request in the linked repository.
 
 On Warp-managed definitions that inherit settings from a [shared `settings` block hosted in your own repository](/factories/shared-components/hosting-your-own/), Settings shows whether each inherited section uses the shared default or a local override, and lets you reset customized settings back to their shared defaults before saving. For definitions managed in an external Git repository, inspect `factory.yaml` directly to view or edit local overrides.
 
@@ -162,6 +160,7 @@ On Warp-managed definitions that inherit settings from a [shared `settings` bloc
 * [Reviewing items on Home](/factories/factory-home/) - See and resolve the questions, spec approvals, and PR reviews waiting on you
 * [How Warp Factories work](/factories/how-factories-work/) - The stages work moves through and where humans stay in the loop
 * [Factory definition as code](/factories/factory-as-code/) - Define workers, automations, runners, and source ownership in code
+* [Previewing definition changes](/factories/previewing-definition-changes/) - Preview pending branch changes, inspect validation errors, and merge pull requests
 * [Factory Workers](/factories/factory-agents/) - Understand default worker roles
 * [Configuring factory workers](/factories/factory-agents/configuration/) - Edit worker instructions and runtime settings
 * [Measure and improve a factory](/factories/measure-and-improve/) - Configure Scorers and use them in an improvement loop

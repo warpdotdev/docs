@@ -42,11 +42,16 @@ A finding is eligible for automated fixing only when all of the following hold:
   and its category rule in `references/authority_rules.json` does not set
   `"automated_resolution": false` or hit an unresolved `"authority_tie": "human-review"`.
 - The edit complies with `.agents/references/compliance-claims-policy.md`.
-- A participating claim has a public authoritative `source_class` (`public-source-derived`,
+- A participating public claim is identified by `canonical_source` as the sole authority:
+  either it has a public authoritative `source_class` (`public-source-derived`,
   `generated-visible-help`, `public-cli-source`, `released-openapi`, `generated-reference`,
-  `terminology-glossary`, `content-variables`, or `canonical-doc`) that outranks the
-  conflicting docs claim and `canonical_source` identifies that public authority
-  (doc-vs-doc prose contradictions without a clear authority stay human-review-only).
+  `terminology-glossary`, `content-variables`, or `canonical-doc`) that strictly outranks
+  the conflicting docs claim and matches `canonical_source` uniquely, or—for straightforward
+  non-policy `contradiction` findings between editable public `docs-prose` pages under
+  `src/content/docs/` where the category does not set `"authority_tie": "human-review"`—
+  `canonical_source` unambiguously matches exactly one canonical claim/page while leaving
+  at least one other editable docs page as the target. Equal-rank generated-reference ties,
+  equal-rank `stale` findings, and ambiguous selectors stay human-review-only.
 - At least one non-authoritative claim targets a `warpdotdev/docs` file under `src/content/docs/`.
 - Neither the `finding_id` (in any open PR body) nor its target docs files (in any open
   `factory/docs-consistency-fixes-*` PR) are already covered by an open PR (ignoring
@@ -546,9 +551,11 @@ Keep the message concise and scannable. Start with the outcome (`audit completed
 For completed and partial audits, show one summary line with non-zero change counts,
 active total, and pages scanned (plus cached count when non-zero), followed by up to
 three highest-severity changes with bold titles, compact tags (omitting default high
-confidence), a word-boundary-truncated rationale, public page links, and a short action.
-Distinguish resolved findings and findings already covered by the draft fix PR from work
-still needed.
+confidence), a word-boundary-truncated rationale, public page links, and an untruncated
+recommended action (never truncated with `…`). Distinguish resolved findings and findings
+already covered by the draft fix PR from work still needed, and always include an explicit
+`*Action needed:*` line directing the human to review the draft fix PR (when opened) or
+stating the exact untruncated decision or action needed (when no fix PR was opened).
 
 For blocked runs, state the failed stage, known page coverage, blocker, saved-history
 status (without presenting prior findings as reverified or replacing unknown counts with
