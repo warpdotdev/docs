@@ -1,8 +1,14 @@
 ---
+import Search from '@astrojs/starlight/components/Search.astro';
 import CopyPageButton from './CopyPageButton.astro';
+import KapaLauncher from './KapaLauncher.astro';
+import SearchEnhancements from './SearchEnhancements.astro';
+import { VARS } from '../data/vars';
 import { isProductDirectoryPath } from '../lib/docs-hub-prototype.mjs';
 
 const title = Astro.locals.starlightRoute.entry.data.title;
+const isHome = Astro.url.pathname === '/';
+const hasSidebar = Astro.locals.starlightRoute.hasSidebar;
 // Surface the page's `description` frontmatter as a visible subtitle below
 // the H1. Starlight's default `PageTitle` only uses `description` for the
 // `<meta name="description">` tag and OG/Twitter previews, so without this
@@ -45,19 +51,44 @@ const eyebrow = topicLabel && parentGroup && parentGroup !== topicLabel
 
 {!isProductDirectoryPath(Astro.url.pathname) && (
 <>
-{eyebrow && <p class="page-eyebrow">{eyebrow}</p>}
+{!isHome && eyebrow && <p class="page-eyebrow">{eyebrow}</p>}
 {/* Source order is H1 -> description -> Copy menu so that the text directly
    after `</h1>` in the raw HTML is the page's own summary, not menu labels.
    Search and answer engines anchor snippets on the H1 and the text that
    follows it. The grid below keeps the visual layout unchanged: the Copy
    menu sits to the right of the H1 and the description spans underneath. */}
-<div class="page-title-row">
+<div class:list={['page-title-row', { 'docs-home-title': isHome }]}>
   <h1 id="_top">{title}</h1>
   {description && <p class="page-subtitle">{description}</p>}
-  <div class="page-title-actions" data-nosnippet>
-    <CopyPageButton />
-  </div>
+  {!isHome && (
+    <div class="page-title-actions" data-nosnippet>
+      <CopyPageButton />
+    </div>
+  )}
 </div>
+{isHome && !hasSidebar && (
+  <div class="home-hero-bar" data-nosnippet>
+    <div class="home-cta-row">
+      <a class="home-btn home-btn--primary" href={VARS.FACTORY_WEB_APP_URL} target="_blank" rel="noopener noreferrer">
+        Open Warp Factories
+        <svg class="home-btn__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+        </svg>
+      </a>
+      <a class="home-btn home-btn--secondary" href="#products">
+        Browse products
+        <svg class="home-btn__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 3.5v9M4.5 9 8 12.5 11.5 9" />
+        </svg>
+      </a>
+    </div>
+    <div class="home-search-bar" data-pagefind-ignore>
+      <Search />
+      <KapaLauncher />
+      <SearchEnhancements />
+    </div>
+  </div>
+)}
 </>
 )}
 

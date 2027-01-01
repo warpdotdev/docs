@@ -1,0 +1,1002 @@
+/* Smooth anchor scrolling for the "Browse products" hero CTA. */
+html:has(.docs-home) {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.docs-home) {
+    scroll-behavior: auto;
+  }
+}
+
+/* Standalone sidebar-less landing page container — centered across the full
+   viewport with deliberate editorial rhythm and generous breathing room. */
+.main-pane main:has(.docs-home) .sl-container {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+main:has(.docs-home) .content-panel {
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  padding-block: clamp(2.75rem, 5.5vw, 4.5rem) 1.75rem;
+}
+
+main:has(.docs-home) .content-panel + .content-panel {
+  border: 0;
+  padding-top: 0;
+  padding-bottom: 3.5rem;
+}
+
+.main-pane .docs-home-title h1 {
+  font-size: clamp(2.25rem, 3.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.main-pane .docs-home-title .page-subtitle {
+  margin-top: 1rem;
+  margin-bottom: 0;
+  max-width: 40rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--sl-color-gray-2);
+  text-wrap: pretty;
+}
+
+main:has(.docs-home) {
+  --home-gap: clamp(1.25rem, 2.2vw, 1.75rem);
+  --home-pad: 1.5rem;
+  --home-line: var(--sl-color-hairline-light);
+  --home-line-hover: color-mix(in srgb, var(--sl-color-gray-4) 55%, transparent);
+  --home-surface: color-mix(in srgb, var(--sl-color-gray-6) 22%, var(--sl-color-bg));
+  --home-surface-hover: color-mix(in srgb, var(--sl-color-gray-6) 42%, var(--sl-color-bg));
+}
+
+:root[data-theme='light'] main:has(.docs-home) {
+  --home-line: color-mix(in srgb, var(--sl-color-gray-5) 85%, transparent);
+  --home-line-hover: var(--sl-color-gray-4);
+  --home-surface: var(--sl-color-gray-7);
+  --home-surface-hover: var(--sl-color-gray-6);
+}
+
+.docs-home {
+  container-type: inline-size;
+}
+
+/* Zero-specificity reset so every component's explicit spacing rules apply cleanly. */
+.docs-home :where(.sl-heading-wrapper, h2, h3, p, ul) {
+  margin: 0;
+}
+
+/* Starlight's markdown headings add large article margins and reserve anchor space. */
+.sl-markdown-content .docs-home .sl-heading-wrapper {
+  margin-block: 0;
+}
+
+.sl-markdown-content .docs-home .sl-heading-wrapper :is(h2, h3) {
+  margin: 0;
+}
+
+.docs-home .sl-heading-wrapper :is(h2, h3) {
+  display: block;
+  padding-inline-end: 0;
+}
+
+.sl-markdown-content .docs-home .home-showcase__copy p {
+  margin: 0;
+}
+
+.docs-home ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   Hero action bar: CTAs (left) + unified Search & Ask command bar (right)
+   All controls share one 2.75rem (44px) height for optical alignment.
+   -------------------------------------------------------------------------- */
+.home-hero-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.home-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding-inline: 1.25rem;
+  border-radius: var(--sl-radius-lg);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.home-btn__icon {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  flex: none;
+  transition: transform 0.15s ease;
+}
+
+.home-btn--primary {
+  background: var(--sl-color-white);
+  color: var(--sl-color-black);
+  border: 1px solid var(--sl-color-white);
+}
+
+.home-btn--primary:hover {
+  background: color-mix(in srgb, var(--sl-color-white) 88%, var(--sl-color-gray-3));
+  color: var(--sl-color-black);
+  text-decoration: none;
+}
+
+.home-btn--primary:hover .home-btn__icon {
+  transform: translate(1.5px, -1.5px);
+}
+
+.home-btn--secondary {
+  background: transparent;
+  color: var(--sl-color-white);
+  border: 1px solid var(--warp-control-border);
+}
+
+.home-btn--secondary:hover {
+  background: var(--warp-control-bg);
+  border-color: var(--warp-control-border-hover);
+  color: var(--sl-color-white);
+  text-decoration: none;
+}
+
+.home-btn--secondary:hover .home-btn__icon {
+  transform: translateY(2px);
+}
+
+/* Unified Search + Ask command bar using Warp's grayscale --warp-control-* ladder */
+.home-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: min(100%, 24rem);
+  height: 2.75rem;
+  padding: 0.25rem;
+  border: 1px solid var(--warp-control-border);
+  border-radius: var(--sl-radius-lg);
+  background: var(--warp-control-bg);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  min-width: 0;
+}
+
+:root[data-theme='light'] .home-search-bar {
+  background: var(--sl-color-bg);
+  box-shadow: 0 1px 3px rgb(10 13 18 / 0.06);
+}
+
+.home-search-bar:hover {
+  border-color: var(--warp-control-border-hover);
+}
+
+.home-search-bar site-search {
+  display: block;
+  flex: 1 1 auto;
+  height: 100%;
+  min-width: 0;
+}
+
+.home-search-bar site-search button[data-open-modal] {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  padding-inline: 0.625rem 0.5rem;
+  border: 0;
+  border-radius: calc(var(--sl-radius-lg) - 3px);
+  background: transparent;
+  color: var(--warp-control-text);
+  font-family: var(--sl-font);
+  font-size: var(--sl-text-sm);
+  font-weight: 400;
+  line-height: 1;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.home-search-bar site-search button[data-open-modal]:hover {
+  background: color-mix(in srgb, var(--warp-control-bg-hover) 55%, transparent);
+  color: var(--warp-control-text-hover);
+}
+
+.home-search-bar site-search button[data-open-modal] svg {
+  color: var(--warp-control-icon);
+  flex: none;
+}
+
+/* Starlight hides the Search label below 50rem for its icon-only header button;
+   keep it visible inside the full-width landing-page command bar. */
+.home-search-bar site-search button[data-open-modal] > span {
+  display: inline;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-search-bar site-search button[data-open-modal] > kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  margin-inline-start: auto;
+  padding: 0.1875rem 0.375rem;
+  border: 1px solid var(--warp-control-border);
+  border-radius: var(--sl-radius-sm);
+  background: var(--sl-color-bg);
+  color: var(--sl-color-gray-3);
+  font-family: var(--sl-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.home-search-bar .warp-kapa-button {
+  flex: none;
+  height: 100%;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--warp-control-border);
+  border-radius: calc(var(--sl-radius-lg) - 3px);
+  background: var(--sl-color-bg);
+  color: var(--sl-color-white);
+  font-family: var(--sl-font);
+  font-size: var(--sl-text-xs);
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.home-search-bar .warp-kapa-button:hover {
+  background: var(--warp-control-bg-hover);
+  border-color: var(--warp-control-border-hover);
+  color: var(--warp-control-text-hover);
+}
+
+/* --------------------------------------------------------------------------
+   Unwrapped video feature band
+   -------------------------------------------------------------------------- */
+.home-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4cqi, 3.75rem);
+  padding-top: 2.75rem;
+  border-top: 1px solid var(--home-line);
+}
+
+.home-showcase__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.home-showcase__copy h2 {
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--sl-color-white);
+}
+
+.home-showcase__copy p {
+  color: var(--sl-color-gray-2);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.home-showcase__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.375rem;
+}
+
+.home-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--warp-control-border);
+  border-radius: var(--sl-radius-md);
+  background: var(--warp-control-bg);
+  color: var(--sl-color-white);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.home-demo-btn svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--sl-color-gray-3);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.sl-markdown-content .docs-home .home-demo-btn:hover {
+  background: var(--warp-control-bg-hover);
+  border-color: var(--warp-control-border-hover);
+  color: var(--sl-color-white);
+  text-decoration: none;
+}
+
+.home-demo-btn:hover svg {
+  color: var(--sl-color-white);
+  transform: translate(1.5px, -1.5px);
+}
+
+.home-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--sl-color-text-accent);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.home-inline-link svg {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  transition: transform 0.15s ease;
+}
+
+.home-inline-link:hover {
+  text-decoration: underline;
+}
+
+.home-inline-link:hover svg {
+  transform: translateX(2px);
+}
+
+.home-showcase__media {
+  min-width: 0;
+}
+
+.home-showcase__media .video-embed {
+  margin: 0;
+  border: 1px solid var(--home-line);
+  border-radius: var(--sl-radius-lg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+}
+
+.home-showcase__media .video-embed__poster img {
+  transform: scale(1.02);
+}
+
+:root[data-theme='light'] .home-showcase__media .video-embed {
+  box-shadow: 0 10px 28px rgb(10 13 18 / 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   Section headers
+   -------------------------------------------------------------------------- */
+.home-section-head {
+  margin-top: 4.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.home-section-head h2 {
+  scroll-margin-top: calc(var(--sl-nav-height) + 1.5rem);
+}
+
+.home-section-head h2,
+.home-starters-section h2,
+.home-related h2 {
+  font-size: var(--sl-text-h2);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--sl-color-white);
+}
+
+.home-section-lede {
+  margin-top: 0.5rem;
+  color: var(--sl-color-gray-3);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   Products (sole card grid on the page — generous internal typography rhythm)
+   -------------------------------------------------------------------------- */
+.home-products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--home-gap);
+}
+
+.home-products section {
+  position: relative;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  overflow: hidden;
+  padding-bottom: 1.375rem;
+  border: 1px solid var(--home-line);
+  border-radius: var(--sl-radius-lg);
+  background: var(--sl-color-bg);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.home-products section > :not(.product-visual) {
+  margin-inline: var(--home-pad);
+}
+
+.home-products .sl-heading-wrapper {
+  padding-top: 1.5rem;
+}
+
+.home-products h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--sl-color-white);
+}
+
+.home-products p {
+  margin-top: 0.625rem;
+  color: var(--sl-color-gray-3);
+  font-size: 0.90625rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.home-products ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--home-line);
+}
+
+.home-products li a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.875rem;
+  color: var(--sl-color-text-accent);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.home-products li a:hover {
+  text-decoration: underline;
+}
+
+/* The title links cover the window and card, but not the individual task links. */
+.docs-home .sl-heading-wrapper {
+  position: static;
+}
+
+.docs-home .sl-anchor-link {
+  display: none;
+}
+
+.home-products h2 a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--sl-color-white);
+  text-decoration: none;
+}
+
+.home-products h2 a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.home-products h2 a::after {
+  content: '';
+  flex: none;
+  width: 0.42em;
+  height: 0.42em;
+  border-block-start: 1.5px solid var(--sl-color-gray-3);
+  border-inline-end: 1.5px solid var(--sl-color-gray-3);
+  transform: translateX(-0.125rem) rotate(45deg);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.sl-markdown-content .docs-home .home-btn:hover,
+.sl-markdown-content .docs-home .home-products h2 a:hover,
+.sl-markdown-content .docs-home .home-starters h3 a:hover {
+  text-decoration: none;
+}
+
+.home-products section:hover {
+  border-color: var(--home-line-hover);
+  background: var(--home-surface-hover);
+}
+
+.home-products section:hover h2 a {
+  color: var(--sl-color-text-accent);
+}
+
+.home-products section:hover h2 a::after {
+  border-color: var(--sl-color-text-accent);
+  transform: translateX(0.0625rem) rotate(45deg);
+}
+
+/* --------------------------------------------------------------------------
+   Warp Learn module (inspired by warp.dev/learn: _/learn mono lockup,
+   architectural grid, pill CTA, and hairline-divided 3-unit syllabus)
+   -------------------------------------------------------------------------- */
+.home-learn-band {
+  margin-top: 4.25rem;
+  border-block: 1px solid var(--home-line);
+}
+
+.home-learn-header {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(1.75rem, 4cqi, 3.5rem);
+  padding-block: clamp(2.25rem, 4vw, 3rem);
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+:root[data-theme='light'] .home-learn-header {
+  background-image:
+    linear-gradient(to right, rgb(10 13 18 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 13 18 / 0.04) 1px, transparent 1px);
+}
+
+.home-learn-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.home-learn-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  align-self: flex-start;
+  font-family: var(--sl-font-mono);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  color: var(--sl-color-white);
+  text-decoration: none;
+}
+
+.sl-markdown-content .docs-home .home-learn-wordmark:hover {
+  color: var(--sl-color-white);
+  text-decoration: none;
+}
+
+.home-learn-cursor {
+  color: var(--sl-color-text-accent);
+}
+
+.sl-markdown-content .docs-home .home-learn-meta {
+  margin: 0;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
+
+.home-learn-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.home-learn-intro h2 {
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--sl-color-white);
+}
+
+.sl-markdown-content .docs-home .home-learn-intro p {
+  margin: 0;
+  color: var(--sl-color-gray-2);
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.home-learn-action {
+  margin-top: 0.375rem;
+}
+
+.home-learn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding-inline: 1.25rem;
+  border-radius: var(--sl-radius-lg);
+  border: 1px solid var(--sl-color-white);
+  background: var(--sl-color-white);
+  color: var(--sl-color-black);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.home-learn-pill svg {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  transition: transform 0.15s ease;
+}
+
+.sl-markdown-content .docs-home .home-learn-pill:hover {
+  background: color-mix(in srgb, var(--sl-color-white) 86%, var(--sl-color-gray-3));
+  color: var(--sl-color-black);
+  text-decoration: none;
+}
+
+.home-learn-pill:hover svg {
+  transform: translateX(2px);
+}
+
+/* 3-unit hairline-divided syllabus row (no heavy card boxes) */
+.docs-home .home-learn-units {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--home-line);
+}
+
+.home-learn-units li {
+  min-width: 0;
+}
+
+.home-learn-units li + li {
+  border-inline-start: 1px solid var(--home-line);
+}
+
+.home-learn-units a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  height: 100%;
+  padding: 1.375rem 1.5rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.home-learn-units li:first-child a {
+  padding-inline-start: 0;
+}
+
+.home-learn-units li:last-child a {
+  padding-inline-end: 0;
+}
+
+.sl-markdown-content .docs-home .home-learn-units a:hover {
+  background: var(--home-surface);
+  text-decoration: none;
+}
+
+.home-learn-unit-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.home-learn-unit-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--sl-color-white);
+  transition: color 0.15s ease;
+}
+
+.home-learn-units a:hover .home-learn-unit-title {
+  color: var(--sl-color-text-accent);
+}
+
+.home-learn-unit-num {
+  flex: none;
+  font-family: var(--sl-font-mono);
+  font-size: var(--sl-text-2xs);
+  color: var(--sl-color-gray-3);
+}
+
+.home-learn-unit-desc {
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+/* --------------------------------------------------------------------------
+   Asymmetric lower band: Start here (icon-led rows) + Related pages (lightweight list)
+   -------------------------------------------------------------------------- */
+.home-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: start;
+  gap: clamp(3rem, 5.5cqi, 5rem);
+  margin-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+/* Start here — icon-led hairline rows (no card boxes) */
+.home-starters {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--home-line);
+}
+
+.home-starter-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.375rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1.125rem;
+  margin-inline: -0.75rem;
+  padding: 1.25rem 0.75rem;
+  border-bottom: 1px solid var(--home-line);
+  border-radius: var(--sl-radius-md);
+  transition: background-color 0.15s ease;
+}
+
+.home-starter-row:hover {
+  background: var(--home-surface);
+}
+
+.home-starter-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  margin-top: 0.0625rem;
+  border: 1px solid var(--home-line);
+  border-radius: var(--sl-radius-md);
+  background: var(--home-surface);
+  color: var(--sl-color-gray-2);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.home-starter-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.home-starter-row:hover .home-starter-icon {
+  border-color: var(--home-line-hover);
+  color: var(--sl-color-text-accent);
+}
+
+.home-starter-body {
+  min-width: 0;
+}
+
+.home-starters h3 {
+  font-size: var(--sl-text-body);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.home-starters h3 a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--sl-color-white);
+  text-decoration: none;
+}
+
+.home-starters h3 a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.home-starters h3 a::after {
+  content: '';
+  flex: none;
+  width: 0.42em;
+  height: 0.42em;
+  border-block-start: 1.5px solid var(--sl-color-gray-3);
+  border-inline-end: 1.5px solid var(--sl-color-gray-3);
+  transform: translateX(-0.125rem) rotate(45deg);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.home-starter-row:hover h3 a {
+  color: var(--sl-color-text-accent);
+}
+
+.home-starter-row:hover h3 a::after {
+  border-color: var(--sl-color-text-accent);
+  transform: translateX(0.0625rem) rotate(45deg);
+}
+
+.home-starter-body p {
+  margin-top: 0.375rem;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+/* Related pages — airy 2-column typographic link directory (no cards) */
+.home-related > p {
+  margin-top: 0.75rem;
+  color: var(--sl-color-gray-3);
+  font-size: 0.90625rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.home-related > p a {
+  color: var(--sl-color-text-accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.home-related > p a:hover {
+  text-decoration: underline;
+}
+
+.home-related ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.25rem;
+  row-gap: 0.25rem;
+  margin-top: 1.75rem;
+}
+
+.home-related li {
+  border-bottom: 1px solid var(--home-line);
+}
+
+.home-related li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding-block: 0.6875rem;
+  color: var(--sl-color-gray-1);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.home-related li a::after {
+  content: '';
+  flex: none;
+  width: 0.375em;
+  height: 0.375em;
+  border-block-start: 1.5px solid var(--sl-color-gray-4);
+  border-inline-end: 1.5px solid var(--sl-color-gray-4);
+  transform: translateX(-0.125rem) rotate(45deg);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.sl-markdown-content .docs-home .home-related li a:hover {
+  color: var(--sl-color-text-accent);
+  text-decoration: none;
+}
+
+.home-related li a:hover::after {
+  border-color: var(--sl-color-text-accent);
+  transform: translateX(0.0625rem) rotate(45deg);
+}
+
+.docs-home a:focus-visible,
+.home-footer a:focus-visible {
+  outline: 2px solid var(--sl-color-text-accent);
+  outline-offset: 3px;
+  border-radius: var(--sl-radius-xs);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive breakpoints (container queries)
+   -------------------------------------------------------------------------- */
+@container (width < 56rem) {
+  .home-lower {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+}
+
+@container (width < 52rem) {
+  .home-showcase,
+  .home-learn-header {
+    grid-template-columns: 1fr;
+  }
+
+  .home-search-bar {
+    width: 100%;
+  }
+}
+
+@container (width < 46rem) {
+  .home-products {
+    grid-template-columns: 1fr;
+    row-gap: var(--home-gap);
+  }
+
+  .home-products section {
+    display: block;
+    grid-row: auto;
+  }
+
+  .home-related ul,
+  .docs-home .home-learn-units {
+    grid-template-columns: 1fr;
+  }
+
+  .home-learn-units li + li {
+    border-inline-start: 0;
+    border-top: 1px solid var(--home-line);
+  }
+
+  .home-learn-units a,
+  .home-learn-units li:first-child a,
+  .home-learn-units li:last-child a {
+    padding-inline: 0.25rem;
+  }
+
+  .home-products li a {
+    min-height: 2.5rem;
+  }
+
+  .home-starter-row {
+    margin-inline: 0;
+    padding-inline: 0.25rem;
+  }
+}
+
+.home-footer {
+  margin-top: 0;
+  padding-top: 2rem;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-xs);
+}
+
+.home-footer .company-links {
+  gap: 0.5rem 1.5rem;
+}

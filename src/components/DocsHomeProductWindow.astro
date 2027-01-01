@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import factories from '../assets/docs-hub/factories-detail.png';
+import terminal from '../assets/docs-hub/terminal-detail.png';
+import agent from '../assets/docs-hub/agent-cli-detail.png';
+
+const windows = {
+  factories: { src: factories, alt: 'A model recommendation in the factory benchmark results.' },
+  terminal: { src: terminal, alt: 'Three coding tasks running side by side in Warp.' },
+  agent: { src: agent, alt: 'The Warp Agent CLI preparing a plan to investigate issues.' },
+};
+
+interface Props {
+  product: keyof typeof windows;
+}
+const { product } = Astro.props;
+---
+
+<div class="product-visual" data-product={product} data-pagefind-ignore>
+  <div class="window">
+    <Image {...windows[product]} loading="eager" format="png" />
+  </div>
+</div>
+
+<style>
+  .product-visual {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    padding: 0.875rem 0.875rem 0;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--sl-color-gray-6) 52%, var(--sl-color-bg)) 0%,
+      color-mix(in srgb, var(--sl-color-gray-6) 24%, var(--sl-color-bg)) 100%
+    );
+    border-bottom: 1px solid var(--sl-color-hairline-light);
+  }
+
+  :global(:root[data-theme='light']) .product-visual {
+    background: linear-gradient(
+      180deg,
+      var(--sl-color-gray-6) 0%,
+      var(--sl-color-gray-7) 100%
+    );
+  }
+
+  .window {
+    overflow: hidden;
+    border-radius: var(--sl-radius-md) var(--sl-radius-md) 0 0;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-bottom: 0;
+    background: #151718;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  [data-product='factories'] .window {
+    background: #f5f5f5;
+  }
+
+  :global(:root[data-theme='light']) .window {
+    border-color: rgb(10 13 18 / 0.1);
+    box-shadow: 0 6px 20px rgb(10 13 18 / 0.08);
+  }
+
+  :global(.home-products section:hover) .window {
+    transform: translateY(-2px);
+  }
+
+  .window :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

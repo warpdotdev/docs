@@ -479,7 +479,7 @@ pre.astro-code,
 header.header {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  background: color-mix(in srgb, var(--sl-color-bg) 85%, transparent);
+  background: color-mix(in srgb, var(--sl-color-bg) 94%, transparent);
   border-bottom: 1px solid var(--sl-color-hairline);
   transition: background-color 0.2s ease;
 }
@@ -554,6 +554,13 @@ header.header {
   .title-wrapper {
     padding: 0;
     margin: 0;
+  }
+}
+
+@media (min-width: 50rem) {
+  /* Keep top-nav items left-aligned beside the logo with comfortable spacing. */
+  .header .title-wrapper {
+    margin-inline-end: 0.75rem;
   }
 }
 

@@ -19,17 +19,270 @@ import { VARS } from './data/vars';
  */
 export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 		{
+			// Starlight has no built-in factory glyph, so use its settings icon.
+			id: 'factories',
+			label: 'Factories',
+			link: '/factories/',
+			icon: 'setting',
+			items: [
+				{
+					label: 'Overview',
+					items: [
+						{ slug: 'factories', label: 'Warp Factories' },
+						{ slug: 'factories/how-factories-work', label: 'How factories work' },
+						{ slug: 'factories/quickstart', label: 'Quickstart' },
+					],
+				},
+				{
+					label: 'Factory configuration',
+					items: [
+						{
+							label: 'Blueprints',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/blueprints', label: 'Overview' },
+								{ slug: 'factories/blueprints/stages', label: 'Defining blueprint stages' },
+								{ slug: 'factories/blueprints/routes', label: 'Configuring blueprint transitions' },
+								{ slug: 'factories/blueprints/gates', label: 'Adding gates to a blueprint' },
+							],
+						},
+						{
+							label: 'Workers',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/factory-agents', label: 'Overview' },
+								{ slug: 'factories/factory-agents/configuration', label: 'Configuration' },
+								{ slug: 'factories/factory-agents/creating-custom-agents', label: 'Custom workers' },
+							],
+						},
+						{
+							label: 'Factory Components',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/shared-components', label: 'Overview & Warp-hosted' },
+								{ slug: 'factories/shared-components/hosting-your-own', label: 'Hosting your own' },
+							],
+						},
+						{
+							label: 'Harnesses',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/harnesses', label: 'Overview' },
+								{ slug: 'factories/harnesses/warp-agent', label: 'Warp Agent' },
+								{ slug: 'factories/harnesses/claude-code', label: 'Claude Code' },
+								{ slug: 'factories/harnesses/codex', label: 'Codex' },
+								{ slug: 'factories/harnesses/pi', label: 'Pi' },
+								{ slug: 'factories/harnesses/authentication', label: 'Authentication' },
+							],
+						},
+						{ slug: 'factories/factory-skills', label: 'Skills' },
+						{
+							label: 'Automations',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/automations', label: 'Overview' },
+								{ slug: 'factories/automation-triggers', label: 'Events and filters' },
+							],
+						},
+						{
+							label: 'Definition as code',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/factory-as-code', label: 'Overview' },
+								{ slug: 'factories/link-existing-definition', label: 'Create from an existing definition' },
+							],
+						},
+						{ slug: 'factories/permissions', label: 'Permissions' },
+						{ slug: 'factories/mcp', label: 'MCP servers' },
+						{ slug: 'factories/agent-hooks', label: 'Agent hooks' },
+					],
+				},
+				{
+					label: 'Infrastructure',
+					items: [
+						{ slug: 'factories/infrastructure', label: 'Overview' },
+						{ slug: 'factories/security', label: 'Factory security' },
+						{ slug: 'factories/zero-data-retention', label: 'Zero Data Retention (ZDR)' },
+						{
+							label: 'Hosting',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/warp-hosting', label: 'Warp-hosted execution' },
+								{ slug: 'factories/runners', label: 'Runners' },
+								{
+									label: 'Environments',
+									collapsed: true,
+									items: [
+										{ slug: 'factories/environments', label: 'Overview' },
+										{ slug: 'factories/environments/configuring-environments', label: 'Configuring environments' },
+										{ slug: 'factories/environments/troubleshooting-environments', label: 'Troubleshooting' },
+									],
+								},
+								{
+									label: 'Managed self-hosting',
+									collapsed: true,
+									items: [
+										{ slug: 'factories/self-hosting', label: 'Overview' },
+										{ slug: 'factories/self-hosting/quickstart', label: 'Quickstart' },
+										{ slug: 'factories/self-hosting/managed-docker', label: 'Docker backend' },
+										{ slug: 'factories/self-hosting/managed-kubernetes', label: 'Kubernetes backend' },
+										{ slug: 'factories/self-hosting/private-container-registry', label: 'Private container registry' },
+										{ slug: 'factories/self-hosting/managed-direct', label: 'Direct backend' },
+										{ slug: 'factories/self-hosting/external-orchestrators', label: 'External orchestrators' },
+										{ slug: 'factories/self-hosting/direct-monorepo-worktrees', label: 'Direct: Monorepo worktrees' },
+										'factories/self-hosting/monitoring',
+										{ slug: 'factories/self-hosting/data-storage', label: 'Self-hosted agent data storage' },
+										{ slug: 'factories/self-hosting/reference', label: 'Worker reference' },
+										'factories/self-hosting/troubleshooting',
+									],
+								},
+								{ slug: 'factories/self-hosting/security-and-networking', label: 'Security and networking' },
+							],
+						},
+						{
+							label: 'Secrets',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/secrets', label: 'Managing factory secrets' },
+								{ slug: 'factories/secrets/aws-ecr', label: 'AWS ECR credentials' },
+							],
+						},
+					],
+				},
+				{
+					// 'Integrations' per HYC (8/17), replacing 'Work intake'.
+					//
+					// Code forges are integrations too: native connections cover both
+					// repository access and work intake. Keep the repository-access-only
+					// fallback beside them without implying equivalent event support.
+					//
+					// 'Connect your factory' leads because it is the overview for this
+					// group. The direct developer interfaces live in Developer tools
+					// rather than alongside third-party service integrations.
+					label: 'Integrations',
+					items: [
+						{ slug: 'factories/connect-your-factory', label: 'Connect your factory' },
+						{ slug: 'factories/integrations/permissions', label: 'Integration permissions' },
+						{
+							label: 'Code forges',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/integrations/github', label: 'GitHub' },
+								{ slug: 'factories/integrations/gitlab', label: 'GitLab' },
+								{ slug: 'factories/integrations/azure-devops', label: 'Azure DevOps' },
+								{ slug: 'factories/code-forges/other-code-forges', label: 'Other code forges' },
+							],
+						},
+						{ slug: 'factories/integrations/slack', label: 'Slack' },
+						{ slug: 'factories/integrations/teams', label: 'Microsoft Teams' },
+						{ slug: 'factories/integrations/linear', label: 'Linear' },
+						{ slug: 'factories/integrations/jira', label: 'Jira' },
+					],
+				},
+				{
+					label: 'Measure & improve',
+					items: [
+						{ slug: 'factories/measure-and-improve', label: 'Overview' },
+						{ slug: 'factories/measure-and-improve/scorers', label: 'Scorers' },
+						{ slug: 'factories/measure-and-improve/self-improvement', label: 'Self-improvement' },
+						{ slug: 'factories/benchmarks', label: 'Benchmarks' },
+					],
+				},
+				{
+					label: 'Developer tools',
+					items: [
+						{
+							label: 'API & SDKs',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/developer-tools', label: 'Overview' },
+								{ slug: 'factories/factory-api', label: 'Factory endpoints' },
+								{ slug: 'factories/api-and-sdk', label: 'Agent & run endpoints' },
+								{ slug: 'factories/api-and-sdk/quickstart', label: 'Quickstart' },
+								{ label: 'API reference', link: '/api/' },
+								{ slug: 'factories/api-and-sdk/troubleshooting/errors', label: 'Errors' },
+							],
+						},
+						{ slug: 'factories/factory-mcp', label: 'Factory MCP' },
+						{
+							label: 'Webhooks',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/webhooks', label: 'Overview' },
+								{ slug: 'factories/webhooks/vercel', label: 'Vercel' },
+							],
+						},
+					],
+				},
+				{
+					label: 'Management & observability',
+					items: [
+						{ slug: 'factories/factory-home' },
+						{ slug: 'factories/factory-dashboard', label: 'Metrics' },
+						{ slug: 'factories/artifacts', label: 'Artifacts' },
+						{ slug: 'factories/preview-urls', label: 'Preview URLs' },
+					],
+				},
+				{
+					label: 'Plans & support',
+					items: [
+						{ slug: 'factories/teams-and-admin-controls', label: 'Teams' },
+						{ label: 'Plans and billing', link: '/support-and-community/plans-and-billing/factory-billing/' },
+						{ slug: 'platform/transitioning-from-oz', label: 'Transitioning from Oz' },
+						{ slug: 'factories/troubleshooting', label: 'Troubleshooting' },
+					],
+				},
+				{
+					label: 'Guides',
+					items: [
+						{ slug: 'factories/guides', label: 'Overview' },
+						{ slug: 'factories/guides/structuring-your-factory', label: 'Boundaries' },
+						{
+							label: 'Configure your factory',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/guides/web-application-factory', label: 'Web application factory' },
+								{ slug: 'factories/guides/monorepo-factory', label: 'Monorepo factory' },
+								{ slug: 'factories/guides/microservices-factory', label: 'Microservices factory' },
+								{ slug: 'factories/guides/multi-repository-factory', label: 'Multi-repository factory' },
+							],
+						},
+						{ slug: 'factories/guides/testing-and-tuning-your-factory', label: 'Testing and tuning' },
+						{
+							label: 'Connect work intake',
+							collapsed: true,
+							items: [
+								{ slug: 'factories/guides/slack-to-pull-request', label: 'Slack to pull request' },
+								{ slug: 'factories/guides/jira-to-pull-request', label: 'Jira to pull request' },
+								{ slug: 'factories/guides/linear-to-pull-request', label: 'Linear to pull request' },
+								{ slug: 'factories/guides/github-issue-to-pull-request', label: 'GitHub issue to pull request' },
+							],
+						},
+					],
+				},
+				{
+					label: 'Factory use cases',
+					items: [
+						{ slug: 'factories/use-cases', label: 'Overview' },
+						{ slug: 'factories/use-cases/issue-triage', label: 'Issue triage' },
+						{ slug: 'factories/use-cases/code-review', label: 'Code review' },
+						{ slug: 'factories/use-cases/issue-implementation', label: 'Issue implementation' },
+						{ slug: 'factories/use-cases/production-incident-resolution', label: 'Production incident resolution' },
+						{ slug: 'factories/use-cases/computer-use-verification', label: 'Computer Use verification' },
+						{ slug: 'factories/use-cases/end-to-end-sdlc-automation', label: 'End-to-end SDLC automation' },
+					],
+				},
+			],
+		},
+		{
 			id: 'terminal',
 			label: 'Terminal',
-			link: '/',
+			link: '/quickstart/',
 			icon: 'laptop',
 			items: [
 				{
 					label: 'Getting started',
 					items: [
-						// The root product overview remains in the Terminal topic until
-						// the GA navigation change adds a separate Terminal landing page.
-						{ label: 'Warp products', link: '/' },
 						{ slug: 'quickstart', label: 'Quickstart' },
 						'getting-started/quickstart/installation-and-setup',
 						'getting-started/quickstart/coding-in-warp',
@@ -395,268 +648,6 @@ export const sidebarTopics: StarlightSidebarTopicsUserConfig = [
 					],
 				},
 				{ slug: 'agents/getting-started/faqs', label: 'Agent FAQs' },
-			],
-		},
-		{
-			// Starlight has no built-in factory glyph, so use its settings icon.
-			id: 'factories',
-			label: 'Factories',
-			link: '/factories/',
-			icon: 'setting',
-			// Group labels are noun phrases naming a subject area, not imperative
-			// verbs. Every other tab does this -- 'Agent configuration',
-			// 'Triggers & integrations', 'Plans & billing', 'Team management' --
-			// so 'Configure / Connect / Operate' read as a different product's
-			// sidebar. Two of these deliberately mirror the Automation Platform tab
-			// next door, since the underlying concepts are the same.
-			items: [
-				{
-					label: 'Overview',
-					items: [
-						{ slug: 'factories', label: 'Overview' },
-						{ slug: 'factories/how-factories-work', label: 'How factories work' },
-						{ slug: 'factories/quickstart', label: 'Quickstart' },
-					],
-				},
-				{
-					label: 'Factory configuration',
-					items: [
-						{
-							label: 'Blueprints',
-							collapsed: true,
-							items: [
-								{ slug: 'factories/blueprints', label: 'Overview' },
-								{ slug: 'factories/blueprints/stages', label: 'Defining blueprint stages' },
-								{ slug: 'factories/blueprints/routes', label: 'Configuring blueprint transitions' },
-								{ slug: 'factories/blueprints/gates', label: 'Adding gates to a blueprint' },
-							],
-						},
-						{
-							label: 'Workers',
-							collapsed: true,
-							items: [
-								{ slug: 'factories/factory-agents', label: 'Overview' },
-								{ slug: 'factories/factory-agents/configuration', label: 'Configuration' },
-								{ slug: 'factories/factory-agents/creating-custom-agents', label: 'Custom workers' },
-							],
-						},
-						{
-							label: 'Factory Components',
-							collapsed: true,
-							items: [
-								{ slug: 'factories/shared-components', label: 'Overview & Warp-hosted' },
-								{ slug: 'factories/shared-components/hosting-your-own', label: 'Hosting your own' },
-							],
-						},
-						{
-							label: 'Harnesses',
-							collapsed: true,
-							items: [
-								{ slug: 'factories/harnesses', label: 'Overview' },
-								{ slug: 'factories/harnesses/warp-agent', label: 'Warp Agent' },
-								{ slug: 'factories/harnesses/claude-code', label: 'Claude Code' },
-								{ slug: 'factories/harnesses/codex', label: 'Codex' },
-								{ slug: 'factories/harnesses/pi', label: 'Pi' },
-								{ slug: 'factories/harnesses/authentication', label: 'Authentication' },
-							],
-						},
-						{ slug: 'factories/factory-skills', label: 'Skills' },
-						{
-							label: 'Automations',
-							collapsed: true,
-							items: [
-								{ slug: 'factories/automations', label: 'Overview' },
-								{ slug: 'factories/automation-triggers', label: 'Events and filters' },
-							],
-						},
-						{
-							label: 'Definition as code',
-							collapsed: true,
-							items: [
-								{ slug: 'factories/factory-as-code', label: 'Overview' },
-								{ slug: 'factories/link-existing-definition', label: 'Create from an existing definition' },
-							],
-						},
-						{ slug: 'factories/permissions', label: 'Permissions' },
-						{ slug: 'factories/mcp', label: 'MCP servers' },
-						{ slug: 'factories/agent-hooks', label: 'Agent hooks' },
-					],
-				},
-				{
-					label: 'Infrastructure',
-					items: [
-						{ slug: 'factories/infrastructure', label: 'Overview' },
-						{ slug: 'factories/security', label: 'Factory security' },
-						{ slug: 'factories/zero-data-retention', label: 'Zero Data Retention (ZDR)' },
-						{
-							label: 'Hosting',
-							collapsed: true,
-							items: [
-								{ slug: 'factories/warp-hosting', label: 'Warp-hosted execution' },
-								{ slug: 'factories/runners', label: 'Runners' },
-								{
-									label: 'Environments',
-									collapsed: true,
-									items: [
-										{ slug: 'factories/environments', label: 'Overview' },
-										{ slug: 'factories/environments/configuring-environments', label: 'Configuring environments' },
-										{ slug: 'factories/environments/troubleshooting-environments', label: 'Troubleshooting' },
-									],
-								},
-								{
-									label: 'Managed self-hosting',
-									collapsed: true,
-									items: [
-										{ slug: 'factories/self-hosting', label: 'Overview' },
-										{ slug: 'factories/self-hosting/quickstart', label: 'Quickstart' },
-										{ slug: 'factories/self-hosting/managed-docker', label: 'Docker backend' },
-										{ slug: 'factories/self-hosting/managed-kubernetes', label: 'Kubernetes backend' },
-										{ slug: 'factories/self-hosting/private-container-registry', label: 'Private container registry' },
-										{ slug: 'factories/self-hosting/managed-direct', label: 'Direct backend' },
-										{ slug: 'factories/self-hosting/external-orchestrators', label: 'External orchestrators' },
-										{ slug: 'factories/self-hosting/direct-monorepo-worktrees', label: 'Direct: Monorepo worktrees' },
-										'factories/self-hosting/monitoring',
-										{ slug: 'factories/self-hosting/data-storage', label: 'Self-hosted agent data storage' },
-										{ slug: 'factories/self-hosting/reference', label: 'Worker reference' },
-										'factories/self-hosting/troubleshooting',
-									],
-								},
-								{ slug: 'factories/self-hosting/security-and-networking', label: 'Security and networking' },
-							],
-						},
-						{
-							label: 'Secrets',
-							collapsed: true,
-							items: [
-								{ slug: 'factories/secrets', label: 'Managing factory secrets' },
-								{ slug: 'factories/secrets/aws-ecr', label: 'AWS ECR credentials' },
-							],
-						},
-					],
-				},
-				{
-					// 'Integrations' per HYC (8/17), replacing 'Work intake'.
-					//
-					// Code forges are integrations too: native connections cover both
-					// repository access and work intake. Keep the repository-access-only
-					// fallback beside them without implying equivalent event support.
-					//
-					// 'Connect your factory' leads because it is the overview for this
-					// group. The direct developer interfaces live in Developer tools
-					// rather than alongside third-party service integrations.
-					label: 'Integrations',
-					items: [
-						{ slug: 'factories/connect-your-factory', label: 'Connect your factory' },
-						{ slug: 'factories/integrations/permissions', label: 'Integration permissions' },
-						{
-							label: 'Code forges',
-							collapsed: true,
-							items: [
-								{ slug: 'factories/integrations/github', label: 'GitHub' },
-								{ slug: 'factories/integrations/gitlab', label: 'GitLab' },
-								{ slug: 'factories/integrations/azure-devops', label: 'Azure DevOps' },
-								{ slug: 'factories/code-forges/other-code-forges', label: 'Other code forges' },
-							],
-						},
-						{ slug: 'factories/integrations/slack', label: 'Slack' },
-						{ slug: 'factories/integrations/teams', label: 'Microsoft Teams' },
-						{ slug: 'factories/integrations/linear', label: 'Linear' },
-						{ slug: 'factories/integrations/jira', label: 'Jira' },
-					],
-				},
-				{
-					label: 'Measure & improve',
-					items: [
-						{ slug: 'factories/measure-and-improve', label: 'Overview' },
-						{ slug: 'factories/measure-and-improve/scorers', label: 'Scorers' },
-						{ slug: 'factories/measure-and-improve/self-improvement', label: 'Self-improvement' },
-						{ slug: 'factories/benchmarks', label: 'Benchmarks' },
-					],
-				},
-				{
-					label: 'Developer tools',
-					items: [
-						{
-							label: 'API & SDKs',
-							collapsed: true,
-							items: [
-								{ slug: 'factories/developer-tools', label: 'Overview' },
-								{ slug: 'factories/factory-api', label: 'Factory endpoints' },
-								{ slug: 'factories/api-and-sdk', label: 'Agent & run endpoints' },
-								{ slug: 'factories/api-and-sdk/quickstart', label: 'Quickstart' },
-								{ label: 'API reference', link: '/api/' },
-								{ slug: 'factories/api-and-sdk/troubleshooting/errors', label: 'Errors' },
-							],
-						},
-						{ slug: 'factories/factory-mcp', label: 'Factory MCP' },
-						{
-							label: 'Webhooks',
-							collapsed: true,
-							items: [
-								{ slug: 'factories/webhooks', label: 'Overview' },
-								{ slug: 'factories/webhooks/vercel', label: 'Vercel' },
-							],
-						},
-					],
-				},
-				{
-					label: 'Management & observability',
-					items: [
-						{ slug: 'factories/factory-home' },
-						{ slug: 'factories/factory-dashboard', label: 'Metrics' },
-						{ slug: 'factories/artifacts', label: 'Artifacts' },
-						{ slug: 'factories/preview-urls', label: 'Preview URLs' },
-					],
-				},
-				{
-					label: 'Plans & support',
-					items: [
-						{ slug: 'factories/teams-and-admin-controls', label: 'Teams' },
-						{ label: 'Plans and billing', link: '/support-and-community/plans-and-billing/factory-billing/' },
-						{ slug: 'platform/transitioning-from-oz', label: 'Transitioning from Oz' },
-						{ slug: 'factories/troubleshooting', label: 'Troubleshooting' },
-					],
-				},
-				{
-					label: 'Guides',
-					items: [
-						{ slug: 'factories/guides', label: 'Overview' },
-						{ slug: 'factories/guides/structuring-your-factory', label: 'Boundaries' },
-						{
-							label: 'Configure your factory',
-							collapsed: true,
-							items: [
-								{ slug: 'factories/guides/web-application-factory', label: 'Web application factory' },
-								{ slug: 'factories/guides/monorepo-factory', label: 'Monorepo factory' },
-								{ slug: 'factories/guides/microservices-factory', label: 'Microservices factory' },
-								{ slug: 'factories/guides/multi-repository-factory', label: 'Multi-repository factory' },
-							],
-						},
-						{ slug: 'factories/guides/testing-and-tuning-your-factory', label: 'Testing and tuning' },
-						{
-							label: 'Connect work intake',
-							collapsed: true,
-							items: [
-								{ slug: 'factories/guides/slack-to-pull-request', label: 'Slack to pull request' },
-								{ slug: 'factories/guides/jira-to-pull-request', label: 'Jira to pull request' },
-								{ slug: 'factories/guides/linear-to-pull-request', label: 'Linear to pull request' },
-								{ slug: 'factories/guides/github-issue-to-pull-request', label: 'GitHub issue to pull request' },
-							],
-						},
-					],
-				},
-				{
-					label: 'Factory use cases',
-					items: [
-						{ slug: 'factories/use-cases', label: 'Overview' },
-						{ slug: 'factories/use-cases/issue-triage', label: 'Issue triage' },
-						{ slug: 'factories/use-cases/code-review', label: 'Code review' },
-						{ slug: 'factories/use-cases/issue-implementation', label: 'Issue implementation' },
-						{ slug: 'factories/use-cases/production-incident-resolution', label: 'Production incident resolution' },
-						{ slug: 'factories/use-cases/computer-use-verification', label: 'Computer Use verification' },
-						{ slug: 'factories/use-cases/end-to-end-sdlc-automation', label: 'End-to-end SDLC automation' },
-					],
-				},
 			],
 		},
 		{

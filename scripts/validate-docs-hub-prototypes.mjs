@@ -148,35 +148,44 @@ for (const variant of hubVariants) {
 	}
 }
 
-for (const href of ['/', '/factories/', '/factories/quickstart/', '/quickstart/', '/agents/', '/agents/cli/', '/guides/', '/support-and-community/plans-and-billing/']) {
+for (const href of ['/', '/factories/', '/factories/quickstart/', '/quickstart/', '/agents/', '/agents/cli/', '/platform/overview/', '/guides/', '/support-and-community/plans-and-billing/']) {
 	const { document } = parseHTML(await readFile(new URL(`.${href}index.html`, output), 'utf8'));
-	const hasSidebar = document.querySelector('html').hasAttribute('data-has-sidebar');
-	assert.equal(document.querySelectorAll('script[data-warp-search-enhancements]').length, disabled ? Number(hasSidebar) : 1, `One shared-search owner for the active shell: ${href}`);
-	assert.equal(document.querySelectorAll('[data-hub-transition]').length, disabled ? 0 : 1, href);
-	assert.equal(document.querySelectorAll('[data-hub-home]').length, disabled ? 0 : 1, href);
-	if (disabled) {
-		checkAsk(document, '.warp-sidebar-search .warp-kapa-button', hasSidebar ? expectedAskCount : 0);
-		assert.equal(document.querySelector('[data-hub-resources-menu]'), null, href);
-		if (hasSidebar) {
-			assert.equal(document.querySelectorAll('.warp-sidebar-search site-search').length, 1, href);
-			assert.ok(document.querySelector('.topic-nav-slot .warp-topic-nav'), href);
-		}
-	} else {
-		checkAsk(document, '.hub-tools .warp-kapa-button');
-		assert.equal(document.querySelectorAll('.hub-tools site-search').length, 1, href);
-		assert.equal(document.querySelectorAll('site-search').length, 1, href);
-		assert.equal(document.querySelector('.warp-sidebar-search'), null, href);
-		assert.equal(document.querySelectorAll('.hub-secondary-navigation .warp-topic-nav').length, hasSidebar ? 1 : 0, href);
-		assert.equal(document.querySelectorAll('[data-hub-resources-menu] a').length, 6, href);
-		assert.equal(document.querySelector('[data-hub-home]').getAttribute('href'), `${HUB_PROTOTYPE_PREFIX}products/`, href);
-	}
-	assert.ok(document.querySelector('link[rel="canonical"]'), href);
+	assert.equal(document.querySelector('[data-hub-transition], [data-hub-home], [data-hub-resources-menu]'), null, href);
+	assert.ok(document.querySelector('.topic-nav-slot .warp-topic-nav'), href);
+	assert.equal(document.querySelectorAll('script[data-warp-search-enhancements]').length, 1, href);
+	assert.equal(document.querySelectorAll('site-search').length, 1, href);
+	const searchHost = href === '/' ? '.home-search-bar' : '.warp-sidebar-search';
+	assert.ok(document.querySelector(`${searchHost} site-search`), href);
+	checkAsk(document, `${searchHost} .warp-kapa-button`);
+	assert.equal(document.querySelector('link[rel="canonical"]')?.getAttribute('href'), `https://docs.warp.dev${href}`);
 }
 
+const { document: home } = parseHTML(await readFile(new URL('index.html', output), 'utf8'));
+assert.deepEqual([...home.querySelectorAll('h1')].map((h) => h.textContent.trim()), ['Getting started with Warp']);
+assert.equal(home.querySelector('[data-hub-prototype], #copy-dropdown-wrapper, .right-sidebar'), null);
+assert.ok(home.querySelector('main[data-pagefind-body]'));
+assert.equal(home.querySelector('.warp-topic-nav a[aria-current="page"]'), null);
+assert.equal(home.querySelector('.sidebar-pane'), null);
+assert.ok(home.querySelector('[data-home-mobile-menu]'));
+assert.equal(home.querySelector('a.site-title')?.getAttribute('href'), '/');
+const products = [...home.querySelectorAll('.home-products section')];
+assert.deepEqual(products.map((p) => p.querySelector('h2 a')?.getAttribute('href')), ['/factories/', '/quickstart/', '/agents/']);
+for (const product of products) {
+	const image = product.querySelector('img');
+	assert.ok(image?.getAttribute('alt')?.trim() && !/placeholder/i.test(image.getAttribute('alt')));
+	await access(new URL(`.${image.getAttribute('src')}`, output));
+}
+assert.deepEqual([...home.querySelectorAll('.home-starters h3 a')].map((a) => a.getAttribute('href')),
+	['/factories/quickstart/', '/getting-started/quickstart/installation-and-setup/', '/quickstart/#5-ask-your-first-agent-question']);
+for (const id of ['warp', 'warp-agent', 'warp-factories', 'automation-platform', 'how-the-workflows-fit-together', 'related-pages']) {
+	assert.ok(home.getElementById(id), `missing published homepage fragment: #${id}`);
+}
+for (const link of home.querySelectorAll('.docs-home a[href^="/"]')) destinations.add(link.getAttribute('href'));
+
 const { document: api } = parseHTML(await readFile(new URL('api/index.html', output), 'utf8'));
-assert.equal(api.querySelector('.warp-topbar__docs').textContent.trim(), disabled ? 'Docs' : 'Docs home');
-assert.equal(api.querySelector('.warp-topbar__docs').getAttribute('href'), disabled ? '/' : `${HUB_PROTOTYPE_PREFIX}products/`);
-assert.equal(api.querySelectorAll('[data-hub-home]').length, disabled ? 0 : 1);
+assert.equal(api.querySelector('.warp-topbar__docs').textContent.trim(), 'Docs');
+assert.equal(api.querySelector('.warp-topbar__docs').getAttribute('href'), '/');
+assert.equal(api.querySelector('[data-hub-home]'), null);
 assert.equal(api.querySelector('[data-hub-transition]'), null, 'Scalar keeps its specialized shell');
 assert.equal(api.querySelector('site-search'), null, 'Do not inject Starlight search into Scalar');
 assert.equal(api.querySelector('.warp-kapa-button'), null, 'Scalar keeps its specialized controls');
@@ -195,9 +204,6 @@ for (const file of ['sitemap-0.xml', 'llms.txt', 'llms-full.txt']) {
 	assert.equal((await readFile(new URL(file, output), 'utf8')).includes(HUB_PROTOTYPE_PREFIX), false, file);
 }
 
-const { document: home } = parseHTML(await readFile(new URL('index.html', output), 'utf8'));
-assert.equal(home.querySelector('[data-hub-prototype]'), null, 'The public homepage stays unchanged');
-assert.ok(home.querySelector('.warp-topic-nav'), 'Existing docs navigation stays available');
 console.log(disabled
-	? `Normal build excludes all ${hubVariants.length} review routes; public homepage remains unchanged.`
+	? `Public homepage validated: ${destinations.size} destinations; all ${hubVariants.length} review routes excluded.`
 	: `Both visual treatments of A and original B/C validated; ${destinations.size} linked destinations resolve; discovery indexes exclude prototypes.`);

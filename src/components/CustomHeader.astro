@@ -4,11 +4,10 @@
 // Three-region layout: SiteTitle (left) | WarpTopicNav (middle) |
 // SocialIcons + ThemeSelect + LanguageSelect (right).
 //
-// Search + Ask AI live inside the sidebar (Scalar pattern, see
-// CustomSidebar.astro). The middle region carries the topic tabs (Terminal,
-// Agents, Reference, etc.) as a horizontal nav (see WarpTopicNav.astro) —
-// previously these lived in the sidebar but were moved up here for a more
-// app-like top-level navigation.
+// On sidebar pages, Search + Ask AI live inside the sidebar (CustomSidebar.astro).
+// On the standalone sidebar-less homepage (`/`), Search + Ask live in the hero
+// command bar, and this header provides a lightweight mobile sections menu so
+// narrow viewports can still reach every documentation topic without a sidebar.
 //
 // Default at: node_modules/@astrojs/starlight/components/Header.astro
 import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
@@ -23,6 +22,8 @@ import { hubTransitionEnabled } from '../lib/docs-hub-transition.mjs';
 import SearchEnhancements from './SearchEnhancements.astro';
 
 const transition = hubTransitionEnabled(import.meta.env.DEV, process.env.DOCS_HUB_PROTOTYPES, process.env.VERCEL_ENV, Astro.url.pathname);
+const isSidebarlessHome = Astro.url.pathname === '/' && !Astro.locals.starlightRoute.hasSidebar;
+const topics = Astro.locals.starlightSidebarTopics?.topics ?? [];
 ---
 
 {transition ? <DocsHubTransitionHeader /> : isHubPrototypePath(Astro.url.pathname) ? <DocsHubPrototypeHeader /> : (
@@ -45,10 +46,69 @@ const transition = hubTransitionEnabled(import.meta.env.DEV, process.env.DOCS_HU
 		<ThemeSelect />
 		<LanguageSelect />
 	</div>
+	{isSidebarlessHome && (
+		<div class="home-mobile-controls sl-flex md:sl-hidden print:hidden">
+			<ThemeSelect />
+			<details class="home-mobile-menu" data-home-mobile-menu>
+				<summary aria-label="Open documentation sections">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<line x1="4" y1="7" x2="20" y2="7" />
+						<line x1="4" y1="12" x2="20" y2="12" />
+						<line x1="4" y1="17" x2="20" y2="17" />
+					</svg>
+				</summary>
+				<nav class="home-mobile-panel" aria-label="Documentation sections">
+					<ul>
+						{topics.map((topic) => (
+							<li>
+								<a href={topic.link}>
+									<span>{topic.label}</span>
+									<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<path d="M6 4l4 4-4 4" />
+									</svg>
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+			</details>
+		</div>
+	)}
 </div>
 </>
 )}
 {transition && <SearchEnhancements />}
+
+{isSidebarlessHome && (
+	<script>
+		const menu = document.querySelector<HTMLDetailsElement>('[data-home-mobile-menu]');
+		if (menu && !menu.dataset.initialized) {
+			menu.dataset.initialized = 'true';
+			const trigger = menu.querySelector('summary')!;
+			const close = () => { menu.open = false; };
+			document.addEventListener('click', (event) => {
+				if (!(event.target instanceof Node)) return;
+				if (!menu.contains(event.target) || (event.target instanceof Element && event.target.closest('a'))) close();
+			});
+			document.addEventListener('keydown', (event) => {
+				if (!menu.open) return;
+				if (event.key === 'Escape') {
+					const restore = menu.contains(document.activeElement);
+					close();
+					if (restore) trigger.focus();
+				} else if ((event.metaKey || event.ctrlKey) && ['k', 'i'].includes(event.key.toLowerCase())) {
+					if (menu.contains(document.activeElement)) trigger.focus();
+					close();
+				}
+			}, { capture: true });
+			menu.addEventListener('focusout', () => {
+				requestAnimationFrame(() => {
+					if (menu.open && !menu.contains(document.activeElement)) close();
+				});
+			});
+		}
+	</script>
+)}
 
 <style>
 	@layer starlight.core {
@@ -56,6 +116,7 @@ const transition = hubTransitionEnabled(import.meta.env.DEV, process.env.DOCS_HU
 			display: flex;
 			gap: var(--sl-nav-gap);
 			align-items: center;
+			justify-content: space-between;
 			height: 100%;
 		}
 
@@ -90,6 +151,95 @@ const transition = hubTransitionEnabled(import.meta.env.DEV, process.env.DOCS_HU
 			content: '';
 			height: 2rem;
 			border-inline-end: 1px solid var(--sl-color-gray-5);
+		}
+
+		.home-mobile-controls {
+			align-items: center;
+			gap: 0.5rem;
+			flex: none;
+		}
+
+		.home-mobile-menu {
+			position: relative;
+		}
+
+		.home-mobile-menu summary {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 2.25rem;
+			height: 2.25rem;
+			border: 1px solid var(--sl-color-hairline-light);
+			border-radius: var(--sl-radius-sm);
+			background: var(--sl-color-bg);
+			color: var(--sl-color-white);
+			list-style: none;
+			cursor: pointer;
+		}
+
+		.home-mobile-menu summary::-webkit-details-marker {
+			display: none;
+		}
+
+		.home-mobile-menu summary svg {
+			width: 1.125rem;
+			height: 1.125rem;
+		}
+
+		.home-mobile-menu summary:focus-visible {
+			outline: 2px solid var(--sl-color-text-accent);
+			outline-offset: 2px;
+		}
+
+		.home-mobile-panel {
+			position: fixed;
+			z-index: var(--sl-z-index-menu);
+			inset-block-start: var(--sl-nav-height);
+			inset-inline: 0;
+			max-height: calc(100dvh - var(--sl-nav-height));
+			overflow-y: auto;
+			padding: 0.75rem var(--sl-nav-pad-x) 1.25rem;
+			border-bottom: 1px solid var(--sl-color-hairline-light);
+			background: var(--sl-color-bg);
+			box-shadow: 0 16px 40px rgb(0 0 0 / 0.32);
+		}
+
+		:global(:root[data-theme='light']) .home-mobile-panel {
+			box-shadow: 0 16px 40px rgb(10 13 18 / 0.12);
+		}
+
+		.home-mobile-panel ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.home-mobile-panel li + li {
+			border-top: 1px solid var(--sl-color-hairline);
+		}
+
+		.home-mobile-panel a {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			min-height: 2.75rem;
+			padding: 0.625rem 0.25rem;
+			color: var(--sl-color-white);
+			font-size: var(--sl-text-sm);
+			font-weight: 500;
+			text-decoration: none;
+		}
+
+		.home-mobile-panel a svg {
+			width: 0.875rem;
+			height: 0.875rem;
+			color: var(--sl-color-gray-3);
+		}
+
+		.home-mobile-panel a:hover {
+			color: var(--sl-color-text-accent);
 		}
 	}
 </style>

@@ -38,8 +38,10 @@ for (const entry of sample) {
 	const { document } = parseHTML(html);
 	const edit = [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'))
 		.find((href) => href.startsWith('https://github.com/warpdotdev/docs/edit/main/src/content/docs/'));
-	assert.ok(edit, `${pathname}: cannot establish source file from edit link`);
-	const source = decodeURIComponent(edit.split('/edit/main/')[1]);
+	// The homepage has no article tools. Still check its source date against Git.
+	const source = pathname === '/' ? 'src/content/docs/index.mdx'
+		: edit && decodeURIComponent(edit.split('/edit/main/')[1]);
+	assert.ok(source, `${pathname}: cannot establish source file from edit link`);
 	const expected = new Date(git('log', '-1', '--format=%cI', '--', source)).toISOString();
 	const metas = document.querySelectorAll('meta[property="article:modified_time"]');
 	assert.equal(metas.length, 1, `${pathname}: requires one modified meta`);
