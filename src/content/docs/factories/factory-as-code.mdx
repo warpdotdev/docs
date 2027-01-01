@@ -613,13 +613,18 @@ integrations:
   - type: linear
 ```
 
-For Slack and Microsoft Teams, `slack.autoRespondToThreadReplies` and `microsoft-teams.autoRespondToThreadReplies` control whether eligible plain replies in an existing factory thread can continue work without another mention. The Slack setting defaults to `true`. The Microsoft Teams setting defaults to `true` when the shared per-factory reply setting is enabled.
+For Slack and Microsoft Teams, `autoRespondToThreadReplies` and `bypassThreadReplyClassification` under `slack` or `microsoft-teams` control how the factory handles eligible follow-up replies in threads that already have a factory work item. These options don't apply to new messages, direct messages, or independent automations:
+
+* **Mentions only** - Set `autoRespondToThreadReplies: false`.
+* **Auto-respond** - Default. Omit `autoRespondToThreadReplies` (or set it to `true`) and omit `bypassThreadReplyClassification` (or set it to `false`).
+* **Always respond** - Set `autoRespondToThreadReplies: true` and `bypassThreadReplyClassification: true` to deliver eligible replies in an existing factory thread without checking whether they are meant for the agent (plain replies prefixed with `#` are still skipped).
 
 ```yaml
 integrations:
   - type: slack
     slack:
-      autoRespondToThreadReplies: false
+      autoRespondToThreadReplies: true
+      bypassThreadReplyClassification: true
 ```
 
 For Slack, `slack.reactions` customizes the emoji reactions the factory adds for general events (`messageReceived`, `replyAcknowledged`, `succeeded`, `cancelled`) and per-stage entries under `stages` (keyed by stage name or nested `<parent>/<child>` path). Each value accepts a Unicode emoji, a Slack emoji shortcode or custom workspace emoji name (up to 256 characters), or `false` to disable reactions for that event or stage.

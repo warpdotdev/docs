@@ -62,7 +62,12 @@ Warp creates an enabled **teams-app-mentions** automation for the teams and chan
 ## Start and continue work
 
 * **Start work** - Mention **@Warp** in a configured channel or thread. The factory includes supported attachments and replies in the same thread. Unsupported attachments don't block the request text.
-* **Continue work** - Reply in a thread that already has a factory work item. When responses to thread replies are enabled, eligible replies continue that work without another mention.
+* **Continue work** - Reply in a thread that already has a factory work item. To configure how the factory handles those eligible follow-up replies, open **Integrations** > **Microsoft Teams** in the factory's **Settings** and choose a "Thread reply mode". These options don't apply to new channel messages, direct messages, or independent automations:
+  * **Mentions only** - Respond only to thread replies that mention **@Warp**.
+  * **Auto-respond** - Default. Respond to follow-up thread replies meant for the agent without another **@Warp** mention.
+  * **Always respond** - Deliver eligible replies in an existing factory thread without checking whether they are meant for the agent. Plain replies prefixed with `#` are still skipped.
+
+  To configure these options in `factory.yaml`, set [`microsoft-teams.autoRespondToThreadReplies` and `microsoft-teams.bypassThreadReplyClassification`](/factories/factory-as-code/#integrations).
 * **Use shared channels** - Root messages require **@Warp**. See the [shared-channel rules](#use-shared-channels).
 * **Review results** - Follow progress and results in Teams. Code changes can also open a pull request.
 
@@ -83,7 +88,7 @@ A shared channel belongs to an owning Teams team in one Microsoft 365 organizati
 * **Install location** - Add the Warp app to the team that owns the shared channel, then connect that installation to the Warp workspace.
 * **Eligible users** - Only people in the installation's Microsoft 365 organization with a Microsoft account linked to an active Warp workspace member can start or continue work. Guests and people from other organizations receive a private notice.
 * **New work** - A new root message must mention **@Warp**.
-* **Thread replies** - Eligible replies can continue an existing factory work item when responses to thread replies are enabled.
+* **Thread replies** - Eligible replies follow the factory's "Thread reply mode".
 * **History** - An agent run can read only its originating shared-channel thread. Warp checks the originating sender's current Teams account binding before reading it.
 
 The UI channel picker lists standard channels only. To use a shared channel, add its channel ID in the factory definition as described in [Configure Microsoft Teams as code](#configure-microsoft-teams-as-code).
@@ -107,10 +112,13 @@ Prefer the UI setup above, then edit the seeded **teams-app-mentions** automatio
 integrations:
   - type: microsoft-teams
     microsoft-teams:
-      autoRespondToThreadReplies: false
+      autoRespondToThreadReplies: true
+      bypassThreadReplyClassification: true
 ```
 
-Omit `autoRespondToThreadReplies`, or set it to `true`, for the default-on behavior (eligible plain replies in an existing factory thread can continue work without another mention).
+* Set `autoRespondToThreadReplies: false` for **Mentions only**.
+* Omit `autoRespondToThreadReplies` (or set it to `true`) with `bypassThreadReplyClassification: false` (or omitted) for **Auto-respond** (default).
+* Set both `autoRespondToThreadReplies: true` and `bypassThreadReplyClassification: true` for **Always respond**.
 
 ```markdown title="automations/teams-app-mentions/automation.md"
 ---
