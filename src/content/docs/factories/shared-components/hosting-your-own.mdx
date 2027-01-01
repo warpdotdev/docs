@@ -59,6 +59,8 @@ Workers can also use the legacy `agents/<name>/agent.md` layout, but a single sh
 
 Shared `settings/<name>.yaml` files hold sparse `factory.yaml` settings blocks. They can set shared keys such as `workerDefaults`, `scorerDefaults`, `credentialStrategy`, `networkPolicy`, `hooks`, `mcpServers`, and `selfImprovement`, and can extend other settings blocks with `extends`. They cannot set factory-identity or structural keys: `schemaVersion`, `name`, `alias`, `repositories`, `codeForges`, `blueprint`, or `coordinatorAgent`.
 
+Shared `skills/` directories can contain either local skill folders (`skills/<name>/SKILL.md`) or `.yaml` and `.yml` [skill reference files](/factories/factory-as-code/#skill-reference-files) (`skills/<name>.yaml`). At run time, the agent reads the YAML reference at the shared source's applied commit and resolves the referenced repository's own branch, tag, commit SHA, or default branch. Referenced repositories cannot introduce another level of skill references, and skills defined directly in the consuming factory take precedence over imported skills with the same name.
+
 ### Export manifest (`warp-factory-component-exports.yaml`)
 
 Create `warp-factory-component-exports.yaml` at the root of the shared-source directory. `schemaVersion: v1alpha1` is required. `displayName` and named `bundles` are optional.
