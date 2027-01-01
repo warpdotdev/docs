@@ -98,7 +98,7 @@ Import file fields:
 * **`source`** - Required. Accepts shorthand `[<host>:]<owner>/<repo>[@<ref>]` (hosts: `github.com`, `gitlab.com`, `dev.azure.com`) or a mapping with `owner`, `repo`, optional `codeForge` (`GITHUB`, `GITLAB`, `AZURE_DEVOPS`), and optional `ref`. Omit the host or `codeForge` only when the factory uses a single code forge. For GitLab subgroups or Azure DevOps `org/project`, `owner` can contain `/`.
 * **`path`** - Optional relative subdirectory inside the source repository containing `warp-factory-component-exports.yaml`.
 * **`bundles`** - Optional list of bundle names declared in the source's `warp-factory-component-exports.yaml`.
-* **Per-kind selectors** - Optional `blueprints`, `workers`, `settings`, `runners`, `automations`, `scorers`, `routers`, and `skills` blocks, each requiring `include` and accepting optional `exclude`.
+* **Per-kind selectors** - Optional `blueprints`, `workers`, `settings`, `runners`, `automations`, `scorers`, `routers`, and `skills` blocks. Each block requires `include` when `bundles` is omitted and accepts optional `exclude`. When `bundles` is set, a selector can specify `exclude` alone to drop items from the selected bundles.
 
 Selected `workers`, `runners`, `automations`, `scorers`, `routers`, and `skills` apply to the factory directly. Selected `blueprints` and `settings` apply when referenced with `extends` in `factory.yaml`.
 

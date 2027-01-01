@@ -1471,7 +1471,7 @@ workers:
 | `source` | Yes | Repository shorthand `[<host>:]<owner>/<repo>[@<ref>]` (`github.com`, `gitlab.com`, `dev.azure.com`) or a mapping with `owner`, `repo`, optional `codeForge` (`GITHUB`, `GITLAB`, `AZURE_DEVOPS`), and optional `ref`. Omit the host or `codeForge` only when the factory uses one code forge. |
 | `path` | No | Non-empty relative path to the subdirectory containing `warp-factory-component-exports.yaml`. Use `/` between directories. Leading `/`, backslashes, colons, and `..` path segments are not allowed. |
 | `bundles` | No | Non-empty list of unique bundle names defined in `warp-factory-component-exports.yaml`. |
-| `blueprints`, `workers`, `settings`, `runners`, `automations`, `scorers`, `routers`, `skills` | No | Per-kind selector objects, each requiring non-empty `include` and accepting optional `exclude`. |
+| `blueprints`, `workers`, `settings`, `runners`, `automations`, `scorers`, `routers`, `skills` | No | Per-kind selector objects. Each requires a non-empty `include` list when `bundles` is omitted and accepts an optional `exclude` list. When `bundles` is set, a selector can specify `exclude` alone to drop items from the selected bundles. |
 
 `ref` accepts a 40-character lowercase hexadecimal commit SHA, a branch name, or a tag name (64-character SHAs are unsupported). If a new ref matches both a branch and a tag, disambiguate it with `heads/<name>` or `tags/<name>`; already-applied refs retain their established branch or tag kind. Omitting `ref` tracks the default branch.
 
