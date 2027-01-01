@@ -1,6 +1,50 @@
 {
-  "claims": [],
-  "page_sha256": "238927f90ac75de2398a9970b6024e43c8671e0dcfb4bcb9fcda930187f1e50b",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:22539f6916720fe41ba2bcce80dec28eefa22744f799da1a1f8b0b4b9dfc05d2",
+      "claim_id": "sha256:3c433e1301a07325bf8a81d16721b8b55a23464decbccad090397c6b778e8811",
+      "entity": "iterm2-import",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-profile-only",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "macos"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "3. Select **iTerm2 Profile: Default**. Warp only imports the profile marked as your Default Bookmark in iTerm2.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-iterm2.mdx",
+        "content_sha256": "22d898eacc98ad0e556e0efc77c382b6350c25a5fdfd7c95b50eeaccee1f835e",
+        "heading": "What transfers automatically",
+        "heading_anchor": "what-transfers-automatically",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-iterm2.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/migrate-to-warp/migrate-to-warp-from-iterm2/",
+        "visibility": "public"
+      },
+      "source_class": "migration",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "22d898eacc98ad0e556e0efc77c382b6350c25a5fdfd7c95b50eeaccee1f835e",
   "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-iterm2.mdx",
   "schema_version": 1
 }

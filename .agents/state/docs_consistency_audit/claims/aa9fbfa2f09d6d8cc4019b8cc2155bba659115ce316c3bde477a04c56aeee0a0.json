@@ -1,6 +1,223 @@
 {
-  "claims": [],
-  "page_sha256": "46a19b658f65e38e89b8b7f69c97b34e99df6129d972cb28c4bbe1536ffa94fc",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:b53a86d77bcef186f0f06d8839b8e7c374179efc520e286106cf055439d4d7f3",
+      "claim_id": "sha256:7e09ca65797d9705980d1caf2d5654af0aa46d496d464345c141f79e1858cfc8",
+      "entity": "cli-agent-rich-input",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "default-shortcut",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The default shortcut is `Ctrl+G`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/rich-input.mdx",
+        "content_sha256": "6d93b7c4a20fbafd22b38fe947e8ad5ba96e8aa1bb10799b7f5efa2a69c6663b",
+        "heading": "Rich input settings",
+        "heading_anchor": "rich-input-settings",
+        "line_end": 49,
+        "line_start": 49,
+        "path": "src/content/docs/agents/cli-agents/rich-input.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/rich-input/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "ctrl+g",
+        "raw": "ctrl+g",
+        "type": "flag"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9c11de748e54713c12f28b1031b540f44abcb04397bba0a0c99680687c849154",
+      "claim_id": "sha256:12310b05dd5b333addc7e7b8e3fefd2c72cb410c9b5dd3fd84649837e2899ab2",
+      "entity": "cli-agent-rich-input",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "vim-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Vim keybindings are also supported.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/rich-input.mdx",
+        "content_sha256": "6d93b7c4a20fbafd22b38fe947e8ad5ba96e8aa1bb10799b7f5efa2a69c6663b",
+        "heading": "Key capabilities",
+        "heading_anchor": "key-capabilities",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/agents/cli-agents/rich-input.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/rich-input/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:19d6a333c712af22420b5ede58b471956130343ed794d15c38eb6ef60d5559d5",
+      "claim_id": "sha256:fb3aeb7f2196bfcb73ddf7b497c6abab71b0d9e0612b38b4172226e63f6ff4c3",
+      "entity": "cli-agent-rich-input",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "skills-provider-scoped",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The editor shows skills specific to the running agent's provider",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/rich-input.mdx",
+        "content_sha256": "6d93b7c4a20fbafd22b38fe947e8ad5ba96e8aa1bb10799b7f5efa2a69c6663b",
+        "heading": "Key capabilities",
+        "heading_anchor": "key-capabilities",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/agents/cli-agents/rich-input.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/rich-input/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1f76bb8567f507e90ecf10dd532731f72b46a4c813e43fcc4123f80d461397c8",
+      "claim_id": "sha256:fd71a0fc469a6b61651a07665f7aba7b6041ce7e0e3e0b9c4d6b506307d880d5",
+      "entity": "cli-agent-rich-input",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "hides-cli-cursor",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When the rich input editor is active, Warp hides the cursor inside the CLI agent and moves focus to the editor input.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/rich-input.mdx",
+        "content_sha256": "6d93b7c4a20fbafd22b38fe947e8ad5ba96e8aa1bb10799b7f5efa2a69c6663b",
+        "heading": "How to open",
+        "heading_anchor": "how-to-open",
+        "line_end": 35,
+        "line_start": 35,
+        "path": "src/content/docs/agents/cli-agents/rich-input.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/rich-input/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8ba5c78c793c26855308b5e9a4f48bcbaf5c4d51cbba4d77471c89e94ec37a83",
+      "claim_id": "sha256:6b9a62dc4da628fe72bc13163cf54bc197fb86dceaa0f054eb435c1a49415dca",
+      "entity": "cli-agent-rich-input",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "status-auto-visibility-agents",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Works with agents that have plugin support and the plugin installed (Claude Code and OpenCode).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/rich-input.mdx",
+        "content_sha256": "6d93b7c4a20fbafd22b38fe947e8ad5ba96e8aa1bb10799b7f5efa2a69c6663b",
+        "heading": "Rich input settings",
+        "heading_anchor": "rich-input-settings",
+        "line_end": 46,
+        "line_start": 46,
+        "path": "src/content/docs/agents/cli-agents/rich-input.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/rich-input/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "claude-code",
+          "opencode"
+        ],
+        "raw": [
+          "claude-code",
+          "opencode"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "6d93b7c4a20fbafd22b38fe947e8ad5ba96e8aa1bb10799b7f5efa2a69c6663b",
   "path": "src/content/docs/agents/cli-agents/rich-input.mdx",
   "schema_version": 1
 }

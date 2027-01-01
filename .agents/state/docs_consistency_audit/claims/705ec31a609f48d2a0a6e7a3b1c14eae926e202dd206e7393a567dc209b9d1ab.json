@@ -1,6 +1,130 @@
 {
-  "claims": [],
-  "page_sha256": "f84803f4d951a94e84fe05cac3fa91e9f1cb7585ad2a17f20bc2fc8d13a56b3a",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:c036510084554478ce31e1ae6057190564cab57e7e9b5a9ff997536837a623d7",
+      "claim_id": "sha256:9af58e00bb0ec7ad80ad6b647b7bb9ab9a7e8bb9e6670a8b63686341e9359857",
+      "entity": "benchmark",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "includes-correctness-scorer",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "7. Select additional Scorers and set \"Repetitions.\" Correctness is always included. The dialog shows the number of trials created. More trials and Scorers increase the run's cost.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/benchmarks.mdx",
+        "content_sha256": "3f9fce036baae3430b9df5310033bb99f63f34c282c8f7ac75ee14026f98cd3c",
+        "heading": "Create and run a benchmark",
+        "heading_anchor": "create-and-run-a-benchmark",
+        "line_end": 74,
+        "line_start": 74,
+        "path": "src/content/docs/factories/benchmarks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/benchmarks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:836bcdacdb2cb70a3875e5be2b68777e6c80335964f251e4a884fb1632a6289e",
+      "claim_id": "sha256:f572234fc118c158181dcd7c633eab0183a2dd0df31069476b6b4e67c64d79ba",
+      "entity": "benchmark-configuration-averages",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "include-only-successful-trial-executions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Configuration averages** - Average cost and duration use the final attempts of trials whose execution succeeded, including trials that failed Correctness or have no score yet.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/benchmarks.mdx",
+        "content_sha256": "3f9fce036baae3430b9df5310033bb99f63f34c282c8f7ac75ee14026f98cd3c",
+        "heading": "Review benchmark results",
+        "heading_anchor": "review-benchmark-results",
+        "line_end": 136,
+        "line_start": 136,
+        "path": "src/content/docs/factories/benchmarks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/benchmarks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7c54c3dbb73716cdc0c6d1dcb976a3fdce53539a261b8fd2c6dabc5e6845c2a8",
+      "claim_id": "sha256:b052adf194c658dbc9856ff8265e84d288471f8c8ffc11197d5b54ace5176edb",
+      "entity": "benchmark-totals",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "include-failures-and-retries",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Totals** - Trial and configuration cost totals include retries and failed work. A trial's total duration also includes its retry attempts. \"Run time\" is not billable active agent time.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/benchmarks.mdx",
+        "content_sha256": "3f9fce036baae3430b9df5310033bb99f63f34c282c8f7ac75ee14026f98cd3c",
+        "heading": "Review benchmark results",
+        "heading_anchor": "review-benchmark-results",
+        "line_end": 137,
+        "line_start": 137,
+        "path": "src/content/docs/factories/benchmarks.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/benchmarks/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "3f9fce036baae3430b9df5310033bb99f63f34c282c8f7ac75ee14026f98cd3c",
   "path": "src/content/docs/factories/benchmarks.mdx",
   "schema_version": 1
 }

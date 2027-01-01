@@ -1,0 +1,97 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:bd8e9f7b6a50c637c9ce1c15d8c5f8ec13f9d8554a006bb954c5d1cf1afc4fe5",
+      "claim_id": "sha256:cea8947641bb4ef14dac722634beb6cd4b5ee4225649bc7af8f12e3fc29d86e7",
+      "confidence": "high",
+      "entity": "factory-environment",
+      "polarity": "affirmed",
+      "predicate": "separate-environment-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp Factories manages repositories and workspace setup by default. You don't need to create a separate environment to start a factory. Select repositories in the [factory definition](/factories/factory-as-code/), and configure compute, the image, and setup commands through [runners](/factories/runners/).",
+      "source": {
+        "canonical_identity": "route:/factories/environments",
+        "canonical_route": "/factories/environments",
+        "content_sha256": "3ebd43e78338720daa429e70e640c62ac33c8f2f8b60f9f246f42cb994040cc6",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 9,
+        "line_start": 9,
+        "path": "src/content/docs/factories/environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:62d5821444bfea74b43ab811ec486a049af8cbb4a767c412215c192adf7046a1",
+      "claim_id": "sha256:577a5df90a8f67ff66bcbd3712f6596f29878a30f473c47bc9767dc1ee6ed8f8",
+      "confidence": "high",
+      "entity": "linux-container",
+      "polarity": "affirmed",
+      "predicate": "default-user",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Linux container runs use a non-root user by default. See [configuring container users](/factories/environments/configuring-environments/#configure-container-users) for image, setup-command, and migration requirements.",
+      "source": {
+        "canonical_identity": "route:/factories/environments",
+        "canonical_route": "/factories/environments",
+        "content_sha256": "3ebd43e78338720daa429e70e640c62ac33c8f2f8b60f9f246f42cb994040cc6",
+        "heading": "Container users and permissions",
+        "heading_anchor": "container-users-and-permissions",
+        "line_end": 52,
+        "line_start": 52,
+        "path": "src/content/docs/factories/environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "environments",
+      "value": {
+        "normalized": [
+          "non-root"
+        ],
+        "raw": [
+          "non-root"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "3ebd43e78338720daa429e70e640c62ac33c8f2f8b60f9f246f42cb994040cc6",
+  "path": "src/content/docs/factories/environments.mdx",
+  "schema_version": 1
+}

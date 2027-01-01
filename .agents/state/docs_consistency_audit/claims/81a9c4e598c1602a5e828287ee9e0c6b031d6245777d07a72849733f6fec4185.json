@@ -1,6 +1,132 @@
 {
-  "claims": [],
-  "page_sha256": "41439a74736224627b4e91e8eb2fd338b038f10e44b7b88b417a7a38e639e6bb",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:35d4af56d50dcb7c43e86f76cd5559fb677e26ae749051ff3012a0eff1fdbd19",
+      "claim_id": "sha256:a0e753c1baeaed24686fd36b3e0e66f71a908e188cb097ebc110d21d769d253a",
+      "entity": "self-hosting",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "eligible-plans",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Self-hosting requires an Enterprise plan. To enable it for your team, [contact sales](https://www.warp.dev/contact-sales).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/index.mdx",
+        "content_sha256": "8209a0363d50abf0d6d36f0b5b7d6721d4dfdf86416b15888053961a5c2fe5fe",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 12,
+        "line_start": 12,
+        "path": "src/content/docs/factories/self-hosting/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-overview",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "ENTERPRISE"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f8c54d02b71947f527bb115a34a1d690c656de5aedc72dbfb86db0d672959dd8",
+      "claim_id": "sha256:901edf581498dcbbbef05eb594eef7a28a7e8d5980b006dec55be07121afaff8",
+      "entity": "self-hosted-runner-warp-connection",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "requires-inbound-runner-port",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp hosts the control plane. The worker opens an outbound connection, so task assignment requires no inbound firewall port. The diagram shows customer-configured inference and run-data storage alongside self-hosted execution.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/index.mdx",
+        "content_sha256": "8209a0363d50abf0d6d36f0b5b7d6721d4dfdf86416b15888053961a5c2fe5fe",
+        "heading": "Managed architecture",
+        "heading_anchor": "managed-architecture",
+        "line_end": 39,
+        "line_start": 39,
+        "path": "src/content/docs/factories/self-hosting/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-overview",
+      "topic": "security",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:efe5777cf6e9e5500c008077392d4eb3a710221356053f7801f0e70e3f7311a3",
+      "claim_id": "sha256:add9c79b97db92d93045b1a507477f84d1d2d44dbf8e78c247d59a6080c3e50d",
+      "entity": "self-hosted-run-data",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-storage",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Transcripts, artifacts, and prompt attachments use Warp-managed storage by default. Configure [self-hosted agent data storage](/factories/self-hosting/data-storage/) separately to keep selected categories in your own bucket. Warp still retains control-plane data such as configuration, run metadata, operational logs, and billing records.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/index.mdx",
+        "content_sha256": "8209a0363d50abf0d6d36f0b5b7d6721d4dfdf86416b15888053961a5c2fe5fe",
+        "heading": "Managed architecture",
+        "heading_anchor": "managed-architecture",
+        "line_end": 47,
+        "line_start": 47,
+        "path": "src/content/docs/factories/self-hosting/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-overview",
+      "topic": "privacy",
+      "value": {
+        "normalized": "Warp-managed",
+        "type": "free-text"
+      }
+    }
+  ],
+  "page_sha256": "8209a0363d50abf0d6d36f0b5b7d6721d4dfdf86416b15888053961a5c2fe5fe",
   "path": "src/content/docs/factories/self-hosting/index.mdx",
   "schema_version": 1
 }

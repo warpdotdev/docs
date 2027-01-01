@@ -1,6 +1,361 @@
 {
-  "claims": [],
-  "page_sha256": "1a732866656832e6c3a93f2d32d7774da34d8f5f45a9875e5831f0b77af131cd",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:12723c0dc7d29fa753dd750c5bdc5c709acdae29798b8be03d9b061e6f7193cf",
+      "claim_id": "sha256:ffeb5af3b6f4e0a900226aca5edde7322640e1c9344350ba29272599cb01b6bf",
+      "entity": "computer-use-browser",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "bundled-browser",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Computer Use environments ship with a bundled Chromium browser",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+        "canonical_route": "/agents/capabilities/computer-use/browser-use",
+        "content_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
+        "heading": "The bundled browser",
+        "heading_anchor": "the-bundled-browser",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/browser-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "chromium"
+        ],
+        "raw": [
+          "chromium"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8a6b26a11f2410d787ac73550a82e4d4f156ebe352a602cc038cac4320b47c50",
+      "claim_id": "sha256:77c3cad3ce7df1336bf3a913f0c44804e4149f5ab920528ec47609321eab1005",
+      "entity": "computer-use-browser",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "available-on-any-base-image",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "runs on any environment base image",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+        "canonical_route": "/agents/capabilities/computer-use/browser-use",
+        "content_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
+        "heading": "The bundled browser",
+        "heading_anchor": "the-bundled-browser",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/browser-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:138d41e42f09fc2e494cf0e7395509795b75257a65ff5ca88fbe8ff8efbbcb0f",
+      "claim_id": "sha256:f0d24e6ab4cd2773bc5f40dc7a224987a6fed0678212a6d9d50c998f97453e15",
+      "entity": "computer-use-browser",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "executable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The browser is on the agent's `PATH` as `chromium`",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+        "canonical_route": "/agents/capabilities/computer-use/browser-use",
+        "content_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
+        "heading": "The bundled browser",
+        "heading_anchor": "the-bundled-browser",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/browser-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "chromium",
+        "raw": "chromium",
+        "type": "path"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0f92328b292f0d227a63c815ef9d690f39817cb67200e6a4ecc5cc0e35d0bb68",
+      "claim_id": "sha256:6671016302df491e48772eb484d8eabf050b4c2cf0c165835c875b5cebebf374",
+      "entity": "computer-use-browser",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "environment-variables",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "the `CHROMIUM_BIN` and `BROWSER` environment variables point to it.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+        "canonical_route": "/agents/capabilities/computer-use/browser-use",
+        "content_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
+        "heading": "The bundled browser",
+        "heading_anchor": "the-bundled-browser",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/browser-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "CHROMIUM_BIN",
+          "BROWSER"
+        ],
+        "raw": [
+          "CHROMIUM_BIN",
+          "BROWSER"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e7e9bd48e5c6de61840e7111cb0df0a89e7fac3c4b4130fc008fa5d459a6a8d8",
+      "claim_id": "sha256:7c534a6c3c6352a835d149119d5dc9961d3a1cbdb962a54c9cbec8a71c076009",
+      "entity": "computer-use-browser",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "prefer-existing-browser",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If your environment's base image already provides a browser, the agent uses that instead of the bundled one.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+        "canonical_route": "/agents/capabilities/computer-use/browser-use",
+        "content_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
+        "heading": "The bundled browser",
+        "heading_anchor": "the-bundled-browser",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/browser-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e1bacd0f2299f694e11bdaa2a2b7092bfd1adcb5b5407203781678d244cba6f3",
+      "claim_id": "sha256:283ec24d31f1b78c9b7a846eb52515d992d8d7bcf2eb15fa139f66ed2484b2f8",
+      "entity": "computer-use-browser",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "bundled-playwright-cli",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Computer Use environments also bundle the Playwright CLI (`playwright-cli`)",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+        "canonical_route": "/agents/capabilities/computer-use/browser-use",
+        "content_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
+        "heading": "Two ways to drive the browser",
+        "heading_anchor": "two-ways-to-drive-the-browser",
+        "line_end": 24,
+        "line_start": 24,
+        "path": "src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/browser-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ac7af7cac58007e2cca14f29d21e9f5d426135941c045ab0f7830af4f13ba352",
+      "claim_id": "sha256:b90d379e49281bca3bb8079402c5984ac0c42cafe9e271bf4e8fd35ec8b2f0a6",
+      "entity": "computer-use-browser",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "playwright-downloads-own-browser",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The bundled Playwright CLI drives the bundled Chromium rather than downloading its own browser build",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+        "canonical_route": "/agents/capabilities/computer-use/browser-use",
+        "content_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
+        "heading": "Two ways to drive the browser",
+        "heading_anchor": "two-ways-to-drive-the-browser",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/browser-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f8064e0e58d6f7899b59a09858fabd9abca31e820c84ef70d83e5ed65fe56102",
+      "claim_id": "sha256:ca79ccc2e12b30248c72cdacad3555342db87e403becfbd193e49e13342a9ec2",
+      "entity": "computer-use-browser",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "cdp-attachment",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "the agent can attach the Playwright CLI to a browser it launched manually with a Chrome DevTools Protocol (CDP) endpoint:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+        "canonical_route": "/agents/capabilities/computer-use/browser-use",
+        "content_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
+        "heading": "Attaching to a running browser",
+        "heading_anchor": "attaching-to-a-running-browser",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/computer-use/browser-use/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "ee6a6e75da98039a89ad471c1253aec1aa80c3f0faebc06e949ad7f9e3f48a83",
   "path": "src/content/docs/agents/capabilities/computer-use/browser-use.mdx",
   "schema_version": 1
 }

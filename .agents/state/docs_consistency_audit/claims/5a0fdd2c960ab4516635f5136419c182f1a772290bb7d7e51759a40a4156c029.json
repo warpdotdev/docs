@@ -1,6 +1,91 @@
 {
-  "claims": [],
-  "page_sha256": "67306becc5f7240dde15b4a42fc933308106ebbf39f7646bc8678aecb553c726",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:2cc3a1ce3fdd829068d47a9feb8c0907deacd5d53e0bf41c01c5e6fc604f699e",
+      "claim_id": "sha256:d52f765e13f7b39e767908714e990207082a26901ede6bd2e1d0b6cfddf7d844",
+      "entity": "kubernetes-backend-failed-job-retention",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-value",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "5. When the task finishes, the worker deletes the Job if it succeeded. Failed Jobs stay for 24 hours by default so you can inspect them.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/managed-kubernetes.mdx",
+        "content_sha256": "5342215261f7b7b43a5b68acf60a343b35a3ff4f9d939a4c4f7fc7d30dd09b1b",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/factories/self-hosting/managed-kubernetes.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/managed-kubernetes/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 86400,
+        "type": "duration"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ab6d24f41d8474ef4b824b87fdf92fb118347ece7b54939eb60d380dd202c5eb",
+      "claim_id": "sha256:1701535b8e0c4c253eb2ae777ba289e82ae7a17f968b27389067830a637ef7e0",
+      "entity": "self-hosted-task-images",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "musl-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "kubernetes"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* A glibc-based task image with the required tools and dependencies. See [custom environment images](/factories/environments/). Musl-based images such as Alpine Linux are not supported.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/managed-kubernetes.mdx",
+        "content_sha256": "5342215261f7b7b43a5b68acf60a343b35a3ff4f9d939a4c4f7fc7d30dd09b1b",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 36,
+        "line_start": 36,
+        "path": "src/content/docs/factories/self-hosting/managed-kubernetes.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/managed-kubernetes/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "5342215261f7b7b43a5b68acf60a343b35a3ff4f9d939a4c4f7fc7d30dd09b1b",
   "path": "src/content/docs/factories/self-hosting/managed-kubernetes.mdx",
   "schema_version": 1
 }

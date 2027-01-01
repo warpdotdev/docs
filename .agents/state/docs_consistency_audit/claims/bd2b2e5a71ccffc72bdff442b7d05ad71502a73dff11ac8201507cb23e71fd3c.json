@@ -3,7 +3,7 @@
     {
       "category": "product-behavior",
       "claim_content_fingerprint": "sha256:40352e0ce902634f387cfdd58e6769594f71db151d443c94ac52f1712069ae9f",
-      "claim_id": "sha256:f47710f5bc6c587e2af8ce527763ab0625d38f54aaee2ca8b5d259ea995fd961",
+      "claim_id": "sha256:1c2eeb268e825da380e88d5d0bc0f6cd0b0f7e29a0253949056b283bc79d1d9c",
       "entity": "url-context",
       "extraction_confidence": 0.95,
       "polarity": "affirmative",
@@ -24,9 +24,8 @@
       },
       "quote": "Only publicly accessible pages are supported.",
       "source": {
-        "canonical_identity": "route:/agents/local-agents/agent-context/urls-as-context",
-        "canonical_route": "/agents/local-agents/agent-context/urls-as-context",
-        "content_sha256": "ba7c384db56beeb72a61334d1ca2b2897b982c1c931a72679cab7496afbc1c0f",
+        "canonical_identity": "path:src/content/docs/agents/local-agents/agent-context/urls-as-context.mdx",
+        "content_sha256": "9f8743d1dd6d98bf2af2ce74ebd909850ba2a975fc0f1caf78d3d9877212cf36",
         "heading": "Referencing websites via URLs",
         "heading_anchor": "referencing-websites-via-urls",
         "line_end": 14,
@@ -42,9 +41,93 @@
         "normalized": false,
         "type": "boolean"
       }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a5c5e829a1f50a626791c43cce12ffb427042e725ca18e229926fcee25ef1339",
+      "claim_id": "sha256:d77b5d355ef2b210e77f6a9fa5da272a61d8c80a3c1448195eb61a7cfc0ea982",
+      "entity": "url-context",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "follows-links",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The agent won\u2019t explore the site, follow links, or crawl beyond that page.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/agent-context/urls-as-context.mdx",
+        "content_sha256": "9f8743d1dd6d98bf2af2ce74ebd909850ba2a975fc0f1caf78d3d9877212cf36",
+        "heading": "Referencing websites via URLs",
+        "heading_anchor": "referencing-websites-via-urls",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/agents/local-agents/agent-context/urls-as-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/urls-as-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9420c7b3dd1c4a6fe25b3767c78891d2f9520403bdb756a199dbeaa52d7b173a",
+      "claim_id": "sha256:d34d82bdbc337bd7e8a0af369dc3de2c742f02b3e278171db03ed908fec5a4d2",
+      "entity": "url-context",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "entire-page-included",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The full page is added to the model\u2019s context",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/agent-context/urls-as-context.mdx",
+        "content_sha256": "9f8743d1dd6d98bf2af2ce74ebd909850ba2a975fc0f1caf78d3d9877212cf36",
+        "heading": "Referencing websites via URLs",
+        "heading_anchor": "referencing-websites-via-urls",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/agents/local-agents/agent-context/urls-as-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/urls-as-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
     }
   ],
-  "page_sha256": "ba7c384db56beeb72a61334d1ca2b2897b982c1c931a72679cab7496afbc1c0f",
+  "page_sha256": "9f8743d1dd6d98bf2af2ce74ebd909850ba2a975fc0f1caf78d3d9877212cf36",
   "path": "src/content/docs/agents/local-agents/agent-context/urls-as-context.mdx",
   "schema_version": 1
 }

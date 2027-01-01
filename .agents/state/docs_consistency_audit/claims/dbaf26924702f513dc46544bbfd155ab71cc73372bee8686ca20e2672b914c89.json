@@ -1,5 +1,48 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:64b793f861d1b4b8058f2e61bf736c96960543adf774e49c9b8c07515e7dd6cb",
+      "claim_id": "sha256:373c657989c62143e9247a027b7a2d2aee13038def82aa49abbabb62e4b7dd6a",
+      "confidence": "high",
+      "entity": "detected-code-generation",
+      "polarity": "affirmed",
+      "predicate": "supports-multifile",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "As you're in the repo, Warp will enter an advanced code generation flow that supports both single-line and multi-file changes when it detects an opportunity to write code.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/quickstart/coding-in-warp.mdx",
+        "content_sha256": "4475977b94f86bdcbcd52c4e4e1be92efe0ef2011fa2977de7711518c3e30729",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 9,
+        "line_start": 9,
+        "path": "src/content/docs/getting-started/quickstart/coding-in-warp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/quickstart/coding-in-warp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "4475977b94f86bdcbcd52c4e4e1be92efe0ef2011fa2977de7711518c3e30729",
   "path": "src/content/docs/getting-started/quickstart/coding-in-warp.mdx",
   "schema_version": 1

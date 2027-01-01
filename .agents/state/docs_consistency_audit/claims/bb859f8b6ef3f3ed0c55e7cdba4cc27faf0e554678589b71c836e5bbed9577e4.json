@@ -1,0 +1,49 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:c37c91aa7981435bf814c319994b06100d746abae4add5cea1c7d09a5b9e491a",
+      "claim_id": "sha256:6c8b7832e10ab6bc705302ec365ec8eea26bbb51369235f011009a9c95a1a5ec",
+      "confidence": "high",
+      "entity": "issue-to-pr-blueprint-example",
+      "polarity": "affirmed",
+      "predicate": "requires-github-app-repo-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* Grant the Warp GitHub App access to both repositories. Runs need permission to read issues, update labels and comments, push branches, and open PRs. Keep human approval and merge requirements in your repository rules. See [GitHub permissions](https://docs.warp.dev/factories/integrations/github/#permissions).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/running-an-issue-to-pr-blueprint.mdx",
+        "content_sha256": "0d749dade982187afb005b73dbe8416797a5d2e84c8edb2228ff2077a71e9b6a",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/guides/agent-workflows/running-an-issue-to-pr-blueprint.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/running-an-issue-to-pr-blueprint/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "0d749dade982187afb005b73dbe8416797a5d2e84c8edb2228ff2077a71e9b6a",
+  "path": "src/content/docs/guides/agent-workflows/running-an-issue-to-pr-blueprint.mdx",
+  "schema_version": 1
+}

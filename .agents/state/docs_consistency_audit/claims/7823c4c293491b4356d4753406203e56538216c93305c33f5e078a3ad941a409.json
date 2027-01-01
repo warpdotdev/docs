@@ -1,6 +1,53 @@
 {
-  "claims": [],
-  "page_sha256": "de0984d3363c5a59ad016522ac75d0672388c8d2d7f375d3dffe02d0e5581d81",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:a268bbc8317fc8d979c9139393024c5441593e4a698f5eed5e579e4e4d3a0628",
+      "claim_id": "sha256:61e8b05ac7c160fb4ffdd138ffb4e5f92a5f0491f0a5e87c63b2faefb4a42c1e",
+      "confidence": "high",
+      "entity": "factory-mcp-setup",
+      "polarity": "affirmed",
+      "predicate": "supported-code-hosts",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For GitHub and GitLab, an agent using [Factory MCP](/factories/factory-mcp/#set-up-with-your-coding-agent) can run this setup. Refresh the setup page if it stays open. For Azure DevOps, follow the steps below in the {VARS.FACTORY_WEB_APP}.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/quickstart.mdx",
+        "content_sha256": "23d69b7439ad7c2b85a550de5db18ab5cba332d27ec90f0137a32d65fe86a078",
+        "heading": "Set up your factory",
+        "heading_anchor": "set-up-your-factory",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/factories/quickstart.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/quickstart/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": [
+          "github-and-gitlab"
+        ],
+        "raw": [
+          "github-and-gitlab"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "23d69b7439ad7c2b85a550de5db18ab5cba332d27ec90f0137a32d65fe86a078",
   "path": "src/content/docs/factories/quickstart.mdx",
   "schema_version": 1
 }

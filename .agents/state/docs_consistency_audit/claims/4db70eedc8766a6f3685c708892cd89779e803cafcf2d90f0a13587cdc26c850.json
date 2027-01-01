@@ -1,6 +1,727 @@
 {
-  "claims": [],
-  "page_sha256": "e45cf78191b3c8fbfd37d2c2a09d9b6793e528d6ede4162115b0937f2313cef3",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:ec4acbf1248d9d6adeeed394070c76c726e762c37c7e730f641437b48beeafc8",
+      "claim_id": "sha256:d6a92d57a654df84b42b8f07175c79eaddcf93f9affc8cda0ddd3cda981eb3ec",
+      "entity": "microsoft-teams-integration",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "private-channels-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The integration supports standard and shared channels. Private channels and direct messages are not supported.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "Who completes each part",
+        "heading_anchor": "who-completes-each-part",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ec4acbf1248d9d6adeeed394070c76c726e762c37c7e730f641437b48beeafc8",
+      "claim_id": "sha256:e201a5845e2e6e918c2a801db961e627632f409ec943ef4700cc2a93424e40f8",
+      "entity": "microsoft-teams-integration",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "direct-messages-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The integration supports standard and shared channels. Private channels and direct messages are not supported.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "Who completes each part",
+        "heading_anchor": "who-completes-each-part",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c9e5e6313501f252b3a4aefa3ad1bfbbefa455b282c4cc159d8ca88934bf4c26",
+      "claim_id": "sha256:cf97c797bf0291b11d79c5f6cee3d20388e81b138c70dda34f2301169e4561c4",
+      "entity": "teams-account-linking",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "grants-bot-graph-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Microsoft account linking and Teams app installation are separate authorizations. The account-linking flow requests OpenID Connect identity scopes; it doesn't describe the bot's Microsoft Graph access.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "Permissions",
+        "heading_anchor": "permissions",
+        "line_end": 25,
+        "line_start": 25,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ef96e6831e42819850c7229f2a4a7fb8cb30f05c31d5b3b4db4dac3118f4e62b",
+      "claim_id": "sha256:d7e071944a265977051c5d75ac3ec63464441e7b15aab67ae3e40f7ee042edfd",
+      "entity": "teams-app-rsc",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-read-unmentioned-messages",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "installed-team"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| `ChannelMessage.Read.Group` | Application resource-specific consent (RSC): read the installed team's channel messages without a signed-in user | Receive channel activity and retrieve thread history | Includes messages without an **@Warp** mention; limited to the team where consent is granted, not the entire tenant |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "Permissions",
+        "heading_anchor": "permissions",
+        "line_end": 36,
+        "line_start": 36,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:61c909da9fb8a738fa7dd34f443e47a2e1c63e90ccdabf0d5579fe7e812e481a",
+      "claim_id": "sha256:ce7d2b972fb854c78fc7f1533bbe78f1f27a61e531438b810589ce883d224f98",
+      "entity": "teams-app-rsc",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "permission-type",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The two RSC permissions are declared as `Application`, not `Delegated`, under `authorization.permissions.resourceSpecific`. [RSC](https://learn.microsoft.com/en-us/microsoftteams/platform/graph-api/rsc/resource-specific-consent) is granted during installation or upgrade in a specific team. Non-RSC Graph permissions are [managed separately in Microsoft Entra ID](https://learn.microsoft.com/en-us/microsoftteams/platform/graph-api/app-permissions/teams-app-permissions) and aren't established by this manifest. Microsoft [deprecates the top-level `permissions` field](https://learn.microsoft.com/en-us/microsoft-365/extensibility/schema/root?view=m365-app-1.25#permissions); its legacy entries aren't additional Graph grants.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "Permissions",
+        "heading_anchor": "permissions",
+        "line_end": 39,
+        "line_start": 39,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "application"
+        ],
+        "raw": [
+          "application"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3fcf55b1b7b4fa4040bafd8afa09566f8e716c6b1f0e422adf82c5971b4110fa",
+      "claim_id": "sha256:3e2b1e8a1e8421528701d1394f65fa9fbdd2791fb95cb51dd3213d803f630adb",
+      "entity": "teams-setup-approval-link",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "expiry",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "2. **Choose who completes setup.** A workspace admin opens **Microsoft Teams** and clicks **Connect**. If they also administer Teams, continue. Otherwise, choose **Someone else** and email the setup request or copy its approval link for a Teams admin or team owner. Links expire after seven days.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "Set up Microsoft Teams",
+        "heading_anchor": "set-up-microsoft-teams",
+        "line_end": 46,
+        "line_start": 46,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": 604800,
+        "raw": "7 days",
+        "type": "duration"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b24c8eed5cefebc156610805a2e11ddf4c61fd544453b5818113488490380757",
+      "claim_id": "sha256:4649d159a154f65253535ace1e4f8a49a3bae933eb7125936765e38de90b887b",
+      "entity": "teams-default-automation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "name",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp creates an enabled **teams-app-mentions** automation for the teams and channels selected in the last step.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "Set up Microsoft Teams",
+        "heading_anchor": "set-up-microsoft-teams",
+        "line_end": 53,
+        "line_start": 53,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "teams-app-mentions",
+        "raw": "teams-app-mentions",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7eb91d7ace20a36612b2a1fb17587b7f708a1202632058b1229770f2103fee4a",
+      "claim_id": "sha256:041e1a01952f6304a7d8ef4428a13a66e97753b251053f7036ccaf406f659f83",
+      "entity": "factory-teams-requester",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "active-linked-warp-member-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "2. If Warp prompts you to link accounts, follow the private sign-in link. The Microsoft account must map to an active member of the factory's Warp workspace. Then send the mention again.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "Test the connection",
+        "heading_anchor": "test-the-connection",
+        "line_end": 58,
+        "line_start": 58,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2689480daccb71791c9a43094e25a1e517043c2fcc5d5b3ca2ee7c0f8b2849e4",
+      "claim_id": "sha256:3f75fb59374485f9fa504828f43e172983d2588264e9faa510c6fe1e91a14589",
+      "entity": "teams-overlapping-mention-channel-triggers",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-start-two-runs",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "An app mention is also a posted channel message. If both triggers target the same channel, one mention can start two runs. Narrow or remove one trigger to prevent duplicates.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "Choose what starts work",
+        "heading_anchor": "choose-what-starts-work",
+        "line_end": 76,
+        "line_start": 76,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:078dc891f551fe746a03785ee5e2d13a5df235f50f479d78082c6b89c869e6cf",
+      "claim_id": "sha256:c749ae659743586b4244fe03ba41934afc848a011e2e9e25ab5d850040e82a13",
+      "entity": "teams-shared-channel-requester",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "same-organization-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Eligible users** - Only people in the installation's Microsoft 365 organization with a Microsoft account linked to an active Warp workspace member can start or continue work. Guests and people from other organizations receive a private notice.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "Use shared channels",
+        "heading_anchor": "use-shared-channels",
+        "line_end": 83,
+        "line_start": 83,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ed31a859a64a242aff7453210df7ca59394d8ed8b35fb22ec04df4194e97b067",
+      "claim_id": "sha256:4c1ddeddc101e93be6a4a7c9b390f5a81ac8f3dc4510c06ef1c6359e91e18217",
+      "entity": "teams-shared-channel-root-message",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "mention-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **New work** - A new root message must mention **@Warp**.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "Use shared channels",
+        "heading_anchor": "use-shared-channels",
+        "line_end": 84,
+        "line_start": 84,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:81a3b5dc809c6b15f50443e7bec3ee7ff33a3c505d97089993b04835f845ba34",
+      "claim_id": "sha256:9993519276b302e1a4a1536cf9099affd9b62c4d4bb02e376bbf5f79e0d393dc",
+      "entity": "teams-shared-channel-run",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-read-other-shared-threads",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **History** - An agent run can read only its originating shared-channel thread. Warp checks the originating sender's current Teams account binding before reading it.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "Use shared channels",
+        "heading_anchor": "use-shared-channels",
+        "line_end": 86,
+        "line_start": 86,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c3673de9a233c31f6cf900091d2d7f13367e77d795de6335626bd24a1a6819e0",
+      "claim_id": "sha256:d11897f2cecf54ada4971581e2497f110cee480452c872438dc36af68e488c27",
+      "entity": "teams-channel-picker",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "standard-channels-only",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The UI channel picker lists standard channels only. To use a shared channel, add its channel ID in the factory definition as described in [Configure Microsoft Teams as code](#configure-microsoft-teams-as-code).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "Use shared channels",
+        "heading_anchor": "use-shared-channels",
+        "line_end": 88,
+        "line_start": 88,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3d60c08bb077023b8b221493a48ca41d157732f610dc5a2a353691f8086d0d7c",
+      "claim_id": "sha256:a136b9ec93231ee4fec72360920356b44237885cb01b72f80ff17a94f1c9d50c",
+      "entity": "teams-tools",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "upload-files-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "These tools are separate from [configured MCP servers](/factories/mcp/). They cannot list channels, read private channels, send direct messages, add reactions, upload files, or read other shared-channel threads.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "What agents can do in Teams",
+        "heading_anchor": "what-agents-can-do-in-teams",
+        "line_end": 99,
+        "line_start": 99,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4ac0cad3f453df794ec97a235aace243ba401f252b6d50e2ce977ee2f2543920",
+      "claim_id": "sha256:b7fa5d0e9a5c544b5c21e7554db2ca9ee9abca004be11fb7e59a09320c99e097",
+      "entity": "teams-thread-followup",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "enabled-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Omit `autoRespondToThreadReplies`, or set it to `true`, for the default-on behavior (eligible plain replies in an existing factory thread can continue work without another mention).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "Configure Microsoft Teams as code",
+        "heading_anchor": "configure-microsoft-teams-as-code",
+        "line_end": 112,
+        "line_start": 112,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:986bbd8df8a8a24c7453a1fee652d6e8bf40b9bb0a0c659a5b4775ea66f068de",
+      "claim_id": "sha256:f50e2c090e49a5f6a5866aaeb064157a5321288a1602be2073cba8cf6236f752",
+      "entity": "teams-trigger",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "team-count",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Each trigger requires one Microsoft Graph team UUID in `team_ids` and one or more Bot Framework channel conversation IDs in `channel_ids`. Channel IDs use the `19:\u2026@thread.tacv2` form. These filters are inclusion lists only.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "Configure Microsoft Teams as code",
+        "heading_anchor": "configure-microsoft-teams-as-code",
+        "line_end": 134,
+        "line_start": 134,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 1,
+        "raw": 1,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:562480ce21278ed88e0cd6883270e815b21f1470484011db23961f63269fcc16",
+      "claim_id": "sha256:744abbdc7823e1c1ca6a869fe3b4f3b5b3b3a5ba12cd18cc8c75472840437811",
+      "entity": "teams-trigger-filters",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "exclusion-lists-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Each trigger requires one Microsoft Graph team UUID in `team_ids` and one or more Bot Framework channel conversation IDs in `channel_ids`. Channel IDs use the `19:\u2026@thread.tacv2` form. These filters are inclusion lists only.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/teams.mdx",
+        "content_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
+        "heading": "Configure Microsoft Teams as code",
+        "heading_anchor": "configure-microsoft-teams-as-code",
+        "line_end": 134,
+        "line_start": 134,
+        "path": "src/content/docs/factories/integrations/teams.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/teams/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "67fc67d6438255c158ea088e506a954a976ace2d1ae630c24fe45d42bd041198",
   "path": "src/content/docs/factories/integrations/teams.mdx",
   "schema_version": 1
 }

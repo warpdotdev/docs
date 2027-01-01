@@ -1,6 +1,823 @@
 {
-  "claims": [],
-  "page_sha256": "0ee3deac74ea40f27ee564312dabafc420272794165560fd6cc8860531d5c29a",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:7296ea0fcfc206b27e19af33bc22ded6f2cf5e956c30599cf1021e381bc85f97",
+      "claim_id": "sha256:b1163d2ef659c021f9c4abf0733b607a2f38ad36d5338732bf3f344e27c2df50",
+      "entity": "agent-memory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "shared-harnesses",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "One memory system is shared across the Warp Agent, Claude Code, Codex, and other harnesses as they're added.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "Key features",
+        "heading_anchor": "key-features",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "warp-agent",
+          "claude-code",
+          "codex"
+        ],
+        "raw": [
+          "warp-agent",
+          "claude-code",
+          "codex"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9f9b85ba154f98a077e839d5e9dca405451db57755f054bb6a630405343dd9a5",
+      "claim_id": "sha256:9e69ed5a7991e466ddc7b1330f4e85246484bec42a55632e8ef4fe1d319596b7",
+      "entity": "agent-memory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "third-party-local-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Running third-party harnesses locally isn't supported during the research preview.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "Where Agent Memory runs",
+        "heading_anchor": "where-agent-memory-runs",
+        "line_end": 44,
+        "line_start": 44,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cab7f2d16dfaa4e6baa8cb6e2f5d8b87b222b60e8536522f265b98ff1a2f384a",
+      "claim_id": "sha256:12170569f7fc27fd3df51f95deb72f1acc9bc908ff083b0b156a3e1f0d780e1b",
+      "entity": "agent-memory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "local-warp-agent-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* The local Warp Agent.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "Where Agent Memory runs",
+        "heading_anchor": "where-agent-memory-runs",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ea0fe02864ac71fdc07a9de7d32fc43997c952706d7ecab12072543b4a210c0e",
+      "claim_id": "sha256:8729abdac960ed3301f8b4023aa82d8493519270bddb571d774464cf322c2fe7",
+      "entity": "agent-memory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "creation-timing",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Memory creation runs after a conversation ends.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "Key features",
+        "heading_anchor": "key-features",
+        "line_end": 30,
+        "line_start": 30,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "after-conversation-ends"
+        ],
+        "raw": [
+          "after-conversation-ends"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:93fcb3dc4597f8dc2473c62f994aa0d7d6df6ee59baadac572e1712924c13079",
+      "claim_id": "sha256:663a19bf1a6884dac5bcf8d98c9e9a8cd98a39e57d079a92b217a0f17367fd44",
+      "entity": "agent-memory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "retrieval-timing",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Retrieval runs in the background during a run.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "Key features",
+        "heading_anchor": "key-features",
+        "line_end": 30,
+        "line_start": 30,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "background-during-run"
+        ],
+        "raw": [
+          "background-during-run"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e35f02d4973b59ebaaa362f2a605ce0515971d606c5fcbf25e2991bee746c85f",
+      "claim_id": "sha256:5c5d289387d427f355f46434e197147cba318b4808ef38b8b538a10339269d08",
+      "entity": "agent-memory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "active-task-token-consumption",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Neither consumes tokens or adds latency to the active task.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "Key features",
+        "heading_anchor": "key-features",
+        "line_end": 30,
+        "line_start": 30,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:652aa3414eca10534cf12466f6d95aef1364a90652ff5cb63244f5dcdfc80314",
+      "claim_id": "sha256:e46dc11af632c9df0ecd2b333790cc0f612d6ee6279622ada5aa6ef12ec306e4",
+      "entity": "agent-memory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatic-creation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When a conversation finishes, Warp extracts durable facts, learnings, and outcomes from the transcript and writes them as memories.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "Automatic memory creation from conversations",
+        "heading_anchor": "automatic-memory-creation-from-conversations",
+        "line_end": 70,
+        "line_start": 70,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:45412303be3931d5d734a47e11e52cfd42bdc8b24128f82845b9c1a2cc1debd5",
+      "claim_id": "sha256:b346b889be7cd92b46ac18fabc5c0fdc0e2458f75b6263ce20081ec699396dfb",
+      "entity": "memory-stores",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "owner-types",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Personal stores** - Owned by a user. Hold memories about preferences, working notes, and individual patterns.\n* **Agent stores** - Owned by an agent. A new agent gets one by default as its auto-memory store (see below).\n* **Team stores** - Owned by a team. Hold shared knowledge like deployment runbooks, code review conventions, or on-call procedures. Attach a team store to any agent the team uses so everyone's work draws on the same knowledge.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "Memory stores",
+        "heading_anchor": "memory-stores",
+        "line_end": 56,
+        "line_start": 54,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "personal",
+          "agent",
+          "team"
+        ],
+        "raw": [
+          "personal",
+          "agent",
+          "team"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9fd1ccf75dce63a77924089994df58b95e40248165cffb34b2f09cc130adf084",
+      "claim_id": "sha256:280322c3b01d23bb8cfb0be758549c747d1be0a3d47c1697235030498c212b8e",
+      "entity": "memory-stores",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "multi-agent-attachment",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "a store can be attached to a single agent or to several agents that need the same knowledge.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "Memory stores",
+        "heading_anchor": "memory-stores",
+        "line_end": 50,
+        "line_start": 50,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c3d58286cc419dfcdfcae1e8ba1593ea0c49dd14815b4e9f368b4cd810699be6",
+      "claim_id": "sha256:79695db5ea1f45f74982dc8cd7674adfe137a1ed88e5b7fc9755a535c8053f9d",
+      "entity": "agent-auto-memory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "enabled-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "**Auto-memory** is on by default.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "Auto-memory for new agents",
+        "heading_anchor": "auto-memory-for-new-agents",
+        "line_end": 62,
+        "line_start": 62,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6b0f0b14fbb2a5f55860911e3f677b2aad3da7e077a8d59435b6bd77f33ad4da",
+      "claim_id": "sha256:5026c20f9703e7db3e89e42a4120ffd280f25504646b0e95a8cdc06ea3e9ec90",
+      "entity": "agent-auto-memory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "stores-per-agent",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Each agent has a single auto-memory store.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "Auto-memory for new agents",
+        "heading_anchor": "auto-memory-for-new-agents",
+        "line_end": 62,
+        "line_start": 62,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 1,
+        "raw": 1,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cbfde8d13d4eab70017072b5433ba74ceb66a196b67126376c0d2f0a9dd7c18c",
+      "claim_id": "sha256:12145f810490c219a4c0bea3f0f3a12c517b893db1c6215b1b2c35dd0a295ae1",
+      "entity": "memory-store-attachments",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "access-levels",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Attach stores to agents with read-only or read-write access.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "Attaching memory to your agents",
+        "heading_anchor": "attaching-memory-to-your-agents",
+        "line_end": 82,
+        "line_start": 82,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "read-only",
+          "read-write"
+        ],
+        "raw": [
+          "read-only",
+          "read-write"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:30eee4ef821008fb93721363c67f1c532d93d8c8663f3656a0b00b53185cc52d",
+      "claim_id": "sha256:2f8dc413e828cfe752004985a4c33e5787c11b85ed3d4306a59181d800eea9bc",
+      "entity": "memory-store-attachments",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "instructions-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Instructions are required on every attachment so the agent knows the purpose of each store.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "Attaching memory to your agents",
+        "heading_anchor": "attaching-memory-to-your-agents",
+        "line_end": 82,
+        "line_start": 82,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4261f8d30e0fe3fa7cd9221f7d75076da519567b3eb08588d884936afdaff352",
+      "claim_id": "sha256:9cfd26fcdf807e80eadb7d981b6e979819e965b8f1d27b2be74e4b6677e81df8",
+      "entity": "agent-memory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "api-available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "These capabilities aren't part of the research preview yet, but they're on the way:\n\n* **Programmatic API access**",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "Coming soon",
+        "heading_anchor": "coming-soon",
+        "line_end": 88,
+        "line_start": 86,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b6a0c0c6dd314fe91f46eee4ad6b4cd4342d1c26d5b6cbc2204565a626a114e1",
+      "claim_id": "sha256:f3f7bdaedad8713d1ec776c373cfb74cbd64a866e8ebdb16f289832fa9ddf264",
+      "entity": "agent-memory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "self-hosting-available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Self-hosting support** - Run Agent Memory on a [self-hosted {VARS.WARP_AUTOMATION_PLATFORM}](/factories/self-hosting/) instance to meet security, privacy, and compliance requirements.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "Coming soon",
+        "heading_anchor": "coming-soon",
+        "line_end": 89,
+        "line_start": 89,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:86499a1843b2b47fc3e6250dcf8780b996353c00c4baaca37244dd073433ccc1",
+      "claim_id": "sha256:8b31a7c52be777b48617505c1cea10f19ea444ef1170592c29165a793c52c829",
+      "entity": "agent-memory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "availability",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Agent Memory is in **research preview** on Warp Agent Enterprise plans and is enabled per team for design partners.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 13,
+        "line_start": 13,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "team-enabled-design-partners"
+        ],
+        "raw": [
+          "team-enabled-design-partners"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7d42349636ba09e966e0d882db0530354edcc42f3162b2eb12429b1fadf34e42",
+      "claim_id": "sha256:e34f995ca94b8f4485ed976b20cd05f671ef785d068a705c76f83f151594d133",
+      "entity": "agent-memory",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "minimum-plan",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [
+          "research-preview"
+        ],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Agent Memory is in **research preview** on Warp Agent Enterprise plans and is enabled per team for design partners.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/agent-memory/index.mdx",
+        "content_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 13,
+        "line_start": 13,
+        "path": "src/content/docs/agents/agent-memory/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/agent-memory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": "ENTERPRISE",
+        "raw": "ENTERPRISE",
+        "type": "plan"
+      }
+    }
+  ],
+  "page_sha256": "9d4d213218818a42af0a1196b489c2200bf98322fecbe731d8962d4b39cdd976",
   "path": "src/content/docs/agents/agent-memory/index.mdx",
   "schema_version": 1
 }

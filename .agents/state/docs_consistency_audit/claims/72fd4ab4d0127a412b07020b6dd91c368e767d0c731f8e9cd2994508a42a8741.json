@@ -1,5 +1,47 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:bd324b14dc22043a413d42182197a6916f6529798d57e272b3d5c241d02e7ad0",
+      "claim_id": "sha256:ecb62c49d8e5f559943d58288c957ec44cd483588792688bad124e0d86fe8071",
+      "entity": "warp-code-review",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "edit-agent-diffs-in-app",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp lets you see, edit, and refine AI-generated code diffs directly within the app.\\",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/how-to-edit-agent-code-in-warp.mdx",
+        "content_sha256": "c6c59bf312ef943f14daeb112458761ec8b3b4d76a710d24bf6629090027f8b6",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/guides/agent-workflows/how-to-edit-agent-code-in-warp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/how-to-edit-agent-code-in-warp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "c6c59bf312ef943f14daeb112458761ec8b3b4d76a710d24bf6629090027f8b6",
   "path": "src/content/docs/guides/agent-workflows/how-to-edit-agent-code-in-warp.mdx",
   "schema_version": 1

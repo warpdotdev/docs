@@ -1,101 +1,12 @@
 {
   "claims": [
     {
-      "category": "billing-policy",
-      "claim_content_fingerprint": "sha256:93f741c3f81aab54ace733db56aa5989ad8f1260501c57cc6b3891374e836587",
-      "claim_id": "sha256:14177698d39708fa8c2d265758c3ed7ef9d96e156c71d3af1ab27d9983c5832b",
-      "entity": "byok-requests",
-      "extraction_confidence": 0.95,
-      "polarity": "affirmative",
-      "predicate": "consumes-warp-credits",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "byok"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "requests are billed through your provider account and don't consume your Warp [credits]",
-      "source": {
-        "canonical_identity": "path:src/content/docs/agents/cli/models-and-usage.mdx",
-        "content_sha256": "dec7461c12e0395da878fe4818425ba22b387f7f9e6dcd5f80b690b34fffbb0a",
-        "heading": "Bring your own API key",
-        "heading_anchor": "bring-your-own-api-key",
-        "line_end": 21,
-        "line_start": 21,
-        "path": "src/content/docs/agents/cli/models-and-usage.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/cli/models-and-usage/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "billing-policy",
-      "value": {
-        "normalized": false,
-        "type": "boolean"
-      }
-    },
-    {
-      "category": "billing-policy",
-      "claim_content_fingerprint": "sha256:1c3de09256bbb8337387d62a8a72333c740e202cf452cef80736ad416299c4cd",
-      "claim_id": "sha256:2e70f7c4185e742ce464bf36472ee14fa35b9d639296748559a6654d341621d9",
-      "entity": "auto-models",
-      "extraction_confidence": 0.95,
-      "polarity": "affirmative",
-      "predicate": "consumes-warp-credits",
-      "qualifiers": {
-        "actors": [],
-        "architectures": [],
-        "environments": [
-          "byok"
-        ],
-        "exceptions": [],
-        "install_methods": [],
-        "legacy": false,
-        "operating_systems": [],
-        "plans": [],
-        "release_statuses": [],
-        "shells": [],
-        "time_scope": null,
-        "versions": []
-      },
-      "quote": "Warp's built-in Auto models always consume Warp credits, even with BYOK configured.",
-      "source": {
-        "canonical_identity": "path:src/content/docs/agents/cli/models-and-usage.mdx",
-        "content_sha256": "dec7461c12e0395da878fe4818425ba22b387f7f9e6dcd5f80b690b34fffbb0a",
-        "heading": "Bring your own API key",
-        "heading_anchor": "bring-your-own-api-key",
-        "line_end": 33,
-        "line_start": 33,
-        "path": "src/content/docs/agents/cli/models-and-usage.mdx",
-        "repository": "warpdotdev/docs",
-        "route": "/agents/cli/models-and-usage/",
-        "visibility": "public"
-      },
-      "source_class": "docs-prose",
-      "topic": "billing-policy",
-      "value": {
-        "normalized": true,
-        "type": "boolean"
-      }
-    },
-    {
-      "category": "privacy",
-      "claim_content_fingerprint": "sha256:953f444f237dba7878f71c9ddde58143e19878547dc75f301d11033a068848c2",
-      "claim_id": "sha256:6d7a386756e2d198cbfcc425329c4b2b6891d06a51552f8b7be30033aeed60a5",
-      "entity": "provider-api-keys",
-      "extraction_confidence": 0.95,
-      "polarity": "affirmative",
-      "predicate": "stored-on-warp-servers",
+      "claim_content_fingerprint": "sha256:c9fc5cfe7f2b06edd860b3bfb6f89fc96b5db97b4876cc542e809a3690cc57c5",
+      "claim_id": "sha256:bfb7aae861920de409a2226844bf614f14244bda6e85295d7e33e2fc0fe854a5",
+      "confidence": "high",
+      "entity": "usage",
+      "polarity": "affirmed",
+      "predicate": "command-scope",
       "qualifiers": {
         "actors": [],
         "architectures": [],
@@ -110,28 +21,121 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "Warp does not store provider keys on its servers.",
+      "quote": "* **Account usage** - Run `/usage` to open a read-only panel with your current account or workspace's plan, balances, consumption, and billing links. Press `Esc` to close it. This is not conversation-level usage.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/models-and-usage.mdx",
-        "content_sha256": "dec7461c12e0395da878fe4818425ba22b387f7f9e6dcd5f80b690b34fffbb0a",
-        "heading": "Bring your own API key",
-        "heading_anchor": "bring-your-own-api-key",
-        "line_end": 25,
-        "line_start": 25,
+        "content_sha256": "4d6ad6a71a1742cfcf05e631308aa1c0ff1c832c29e8a11c37ae33b93a47e96f",
+        "heading": "Usage and cost",
+        "heading_anchor": "usage-and-cost",
+        "line_end": 50,
+        "line_start": 50,
         "path": "src/content/docs/agents/cli/models-and-usage.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/cli/models-and-usage/",
         "visibility": "public"
       },
       "source_class": "docs-prose",
-      "topic": "privacy",
+      "topic": "cli",
       "value": {
-        "normalized": false,
+        "normalized": [
+          "account"
+        ],
+        "raw": [
+          "account"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f40e457a94c5b4392454539e9a0ef76b3d6b967817ce358b59bcf92978404c01",
+      "claim_id": "sha256:f6c36992527eb19f41f284328f175f8383dce5748e31cbfe239991a676ea4974",
+      "confidence": "high",
+      "entity": "grok-subscription",
+      "polarity": "affirmed",
+      "predicate": "management-scope",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can also store or clear keys outside a session with the `--set-provider-api-key` and `--clear-provider-api-key` flags. See the [{VARS.WARP_CLI} reference](/agents/cli/reference/#command-line-flags). X Premium/SuperGrok connections can only be managed from inside a session, with `/api-keys` or `/connect-grok`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/models-and-usage.mdx",
+        "content_sha256": "4d6ad6a71a1742cfcf05e631308aa1c0ff1c832c29e8a11c37ae33b93a47e96f",
+        "heading": "Bring your own API key",
+        "heading_anchor": "bring-your-own-api-key",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/agents/cli/models-and-usage.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/models-and-usage/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": [
+          "in-session-only"
+        ],
+        "raw": [
+          "in-session-only"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2c38bc769df1a91229357cf884e9940d81c87826de81790fba926106615b318f",
+      "claim_id": "sha256:39f39059871b1e5c3a5f60a0d51fe33d2c145a11da1008276d3aba2f077421f1",
+      "confidence": "high",
+      "entity": "byok-fallback",
+      "polarity": "affirmed",
+      "predicate": "uses-warp-inference",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Warp credit fallback** - Press `Enter` to toggle whether a request that fails through your key is retried with Warp-provided inference, consuming your available usage. See [failover and fallback behavior](/agents/inference/bring-your-own-api-key/#failover-and-fallback-behavior).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/models-and-usage.mdx",
+        "content_sha256": "4d6ad6a71a1742cfcf05e631308aa1c0ff1c832c29e8a11c37ae33b93a47e96f",
+        "heading": "Bring your own API key",
+        "heading_anchor": "bring-your-own-api-key",
+        "line_end": 30,
+        "line_start": 30,
+        "path": "src/content/docs/agents/cli/models-and-usage.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/models-and-usage/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": true,
+        "raw": true,
         "type": "boolean"
       }
     }
   ],
-  "page_sha256": "dec7461c12e0395da878fe4818425ba22b387f7f9e6dcd5f80b690b34fffbb0a",
+  "page_sha256": "4d6ad6a71a1742cfcf05e631308aa1c0ff1c832c29e8a11c37ae33b93a47e96f",
   "path": "src/content/docs/agents/cli/models-and-usage.mdx",
   "schema_version": 1
 }

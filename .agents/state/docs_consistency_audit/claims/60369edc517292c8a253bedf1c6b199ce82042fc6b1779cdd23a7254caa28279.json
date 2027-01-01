@@ -1,11 +1,10 @@
 {
   "claims": [
     {
-      "category": "product-behavior",
-      "claim_content_fingerprint": "sha256:c9db5b34261898b0d5d67b509971751542383a72c884a3e1eb9870d304001dad",
+      "claim_content_fingerprint": "sha256:ae693210bbfb967bce44a3577f023ee47ca8b3b8cec75277e236bce51fdf333d",
       "claim_id": "sha256:4f8f3dae2a34ba881ee8434d690ba92afbeb8683e6003dcce1dbe082de2148c3",
       "entity": "local-agent-conversations",
-      "extraction_confidence": 0.95,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "stored-in-cloud-by-default",
       "qualifiers": {
@@ -24,33 +23,33 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "By default, your agent conversations are stored locally on your machine.",
+      "quote": "By default, your personal Terminal agent conversations sync to the cloud (`agents.cloud_conversation_storage_enabled = true`)",
       "source": {
         "canonical_identity": "route:/agents/local-agents/interacting-with-agents",
         "canonical_route": "/agents/local-agents/interacting-with-agents",
-        "content_sha256": "e299ad1932629771325b19b3b4de178c0f0c01b83852cdeac92917bcec26f5e6",
+        "content_sha256": "620557acec870caff633cfbc7eba2ffe087b7eefe325e1d60cfb63f215322349",
         "heading": "Conversation storage",
         "heading_anchor": "conversation-storage",
-        "line_end": 185,
-        "line_start": 185,
+        "line_end": 193,
+        "line_start": 193,
         "path": "src/content/docs/agents/local-agents/interacting-with-agents/index.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/local-agents/interacting-with-agents/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
-        "normalized": false,
+        "normalized": true,
+        "raw": true,
         "type": "boolean"
       }
     },
     {
-      "category": "product-behavior",
-      "claim_content_fingerprint": "sha256:353f62b241309a63e9440bf50389176d53b2d50e5b9076e3707cbfe457b60e2f",
+      "claim_content_fingerprint": "sha256:6a5e2b1ffcb24b1ff041f3b12c48fb2ebcceea2744b18dcbb609b33952ca2d1c",
       "claim_id": "sha256:beb96ed71777769558d81e1c94e3854bdabc0d4c335c80b78120471dc492ed0c",
       "entity": "cloud-agent-conversations",
-      "extraction_confidence": 0.95,
+      "extraction_confidence": "high",
       "polarity": "affirmative",
       "predicate": "stored-in-cloud",
       "qualifiers": {
@@ -69,29 +68,251 @@
         "time_scope": null,
         "versions": []
       },
-      "quote": "cloud agent conversations are always stored in the cloud regardless of this setting.",
+      "quote": "Cloud agent conversations are always stored in the cloud regardless of this setting.",
       "source": {
         "canonical_identity": "route:/agents/local-agents/interacting-with-agents",
         "canonical_route": "/agents/local-agents/interacting-with-agents",
-        "content_sha256": "e299ad1932629771325b19b3b4de178c0f0c01b83852cdeac92917bcec26f5e6",
+        "content_sha256": "620557acec870caff633cfbc7eba2ffe087b7eefe325e1d60cfb63f215322349",
         "heading": "Conversation storage",
         "heading_anchor": "conversation-storage",
-        "line_end": 194,
-        "line_start": 194,
+        "line_end": 202,
+        "line_start": 202,
         "path": "src/content/docs/agents/local-agents/interacting-with-agents/index.mdx",
         "repository": "warpdotdev/docs",
         "route": "/agents/local-agents/interacting-with-agents/",
         "visibility": "public"
       },
-      "source_class": "canonical-doc",
+      "source_class": "docs-prose",
       "topic": "product-behavior",
       "value": {
         "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5644cc6bccf567011d065b4730935e2b3499b5439b06a6cfca413a7d354cc565",
+      "claim_id": "sha256:b5ee131b62c9c3f102f84eb22d93002ebf5baeca9421ec4310195371d20e6acd",
+      "entity": "local-agent-conversations",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "shareable-when-sync-disabled",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When disabled, personal Terminal conversations cannot be shared.",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/interacting-with-agents",
+        "canonical_route": "/agents/local-agents/interacting-with-agents",
+        "content_sha256": "620557acec870caff633cfbc7eba2ffe087b7eefe325e1d60cfb63f215322349",
+        "heading": "Conversation storage",
+        "heading_anchor": "conversation-storage",
+        "line_end": 202,
+        "line_start": 202,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cf786021cebb84a2b36ab578b33fd42340302fc294268df0a0bb4a9b8244bfbd",
+      "claim_id": "sha256:9ce61d7059b4b74c506309ec045bb0d73a73e9ff6719e7c9c8c67ee9b2f35f23",
+      "entity": "context-window",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatic-summarization",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp will automatically summarize the conversation to free up space",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/interacting-with-agents",
+        "canonical_route": "/agents/local-agents/interacting-with-agents",
+        "content_sha256": "620557acec870caff633cfbc7eba2ffe087b7eefe325e1d60cfb63f215322349",
+        "heading": "Context window management",
+        "heading_anchor": "context-window-management",
+        "line_end": 86,
+        "line_start": 86,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:74bb2c74d33b158f8a6d04def9aef91d858c289b7aa6b3f65718910390444e91",
+      "claim_id": "sha256:c41e9fe96117adbb32b4109c257d784c9a9a6e4ee0e5e7c4707331a8ba37d633",
+      "entity": "past-conversation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-layout",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When you select a past conversation, Warp reopens it in a new tab by default",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/interacting-with-agents",
+        "canonical_route": "/agents/local-agents/interacting-with-agents",
+        "content_sha256": "620557acec870caff633cfbc7eba2ffe087b7eefe325e1d60cfb63f215322349",
+        "heading": "Past",
+        "heading_anchor": "past",
+        "line_end": 189,
+        "line_start": 189,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "new-tab"
+        ],
+        "raw": [
+          "new-tab"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:16c9a197c5e8b0466dc983b1d330ede2f91b36e93dc2cc8dae3fe8828ae63b95",
+      "claim_id": "sha256:ed21bf7b80ad6e5bd6ce44dcae80a4a1c6a47eb1cfa25b88a74314953d9668b9",
+      "entity": "new-conversation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "inactivity-timeout",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "if three hours pass without activity, Agent Mode will start a fresh conversation.",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/interacting-with-agents",
+        "canonical_route": "/agents/local-agents/interacting-with-agents",
+        "content_sha256": "620557acec870caff633cfbc7eba2ffe087b7eefe325e1d60cfb63f215322349",
+        "heading": "Starting a new conversation",
+        "heading_anchor": "starting-a-new-conversation",
+        "line_end": 59,
+        "line_start": 59,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 10800,
+        "raw": "3 hours",
+        "type": "duration"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7a35d42d21382dafbf8918f91002ceae25d68e4028ce25b016006f877bd7cbf6",
+      "claim_id": "sha256:b56c4f4b5a289464a9aedf051dbb6b9335fc45dadc1ef09cd22ad3503d772fce",
+      "entity": "conversation-exit",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "cancels-in-progress-work",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Exiting a conversation that is still in progress will **cancel** the agent's current work.",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/interacting-with-agents",
+        "canonical_route": "/agents/local-agents/interacting-with-agents",
+        "content_sha256": "620557acec870caff633cfbc7eba2ffe087b7eefe325e1d60cfb63f215322349",
+        "heading": "Exit confirmation for in-progress conversations",
+        "heading_anchor": "exit-confirmation-for-in-progress-conversations",
+        "line_end": 238,
+        "line_start": 238,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
         "type": "boolean"
       }
     }
   ],
-  "page_sha256": "e299ad1932629771325b19b3b4de178c0f0c01b83852cdeac92917bcec26f5e6",
+  "page_sha256": "620557acec870caff633cfbc7eba2ffe087b7eefe325e1d60cfb63f215322349",
   "path": "src/content/docs/agents/local-agents/interacting-with-agents/index.mdx",
   "schema_version": 1
 }

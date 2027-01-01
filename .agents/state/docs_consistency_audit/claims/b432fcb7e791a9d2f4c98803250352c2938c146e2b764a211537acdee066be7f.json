@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "0d06e17409701009c08f262718b2f4d62788876cdbc52fa2c0752d420e43c462",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:9c766d1496f67d9671c3128f24394e7764d0eb08abccdc764b5858ae23133c20",
+      "claim_id": "sha256:4e44a3046f37d772281ea4855cb69f5bc16445844b49c6c359b0862984dc06a9",
+      "confidence": "high",
+      "entity": "slack-private-channel-metadata",
+      "polarity": "affirmed",
+      "predicate": "requires-channel-membership",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| `groups:read` | Read private-channel metadata | Resolve accessible private channels | Requires channel membership |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/slack.mdx",
+        "content_sha256": "f55fb8ed9ac7430a0a840516eaa9a48595221e4253b57df3c67b2b266d0812e2",
+        "heading": "Factory app bot scopes",
+        "heading_anchor": "factory-app-bot-scopes",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/factories/integrations/slack.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/slack/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "f55fb8ed9ac7430a0a840516eaa9a48595221e4253b57df3c67b2b266d0812e2",
   "path": "src/content/docs/factories/integrations/slack.mdx",
   "schema_version": 1
 }

@@ -1,6 +1,95 @@
 {
-  "claims": [],
-  "page_sha256": "31403f99a39d3848dd4b9bdd827ec12b8c9ce6b39ed3232e667af1d011d3d46a",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:ec415f58c675c556da182235f4f29662738be5592aa5a025e45d25743b861e5d",
+      "claim_id": "sha256:4f21eb09e857876e02e5396a06d4617373816e0c80e2c9b9fdd830e91862af68",
+      "confidence": "high",
+      "entity": "jira",
+      "polarity": "affirmed",
+      "predicate": "deployment-support",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* A Jira Cloud site. Jira Server and Data Center are not supported.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "96cf39014802c7a9b8c899beafd00209e3d2676f218fbeb931ef9788878d9a14",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": [
+          "cloud-only"
+        ],
+        "raw": [
+          "cloud-only"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a57421102a26de602ae5ce6600dede01bb30e0370d5b70e840e6fefb841d7191",
+      "claim_id": "sha256:9d2c7f16e487d68ac276aa54f33a1258aa804a1b006caf66226e1fdc2842690a",
+      "confidence": "high",
+      "entity": "jira-custom-app",
+      "polarity": "affirmed",
+      "predicate": "maximum-name-length",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| How teammates use it | Mention `@Warp` or assign a work item to **Warp**. | Mention `@<AppName>` (up to 30 characters; `Warp` is reserved) or select it in \"Assignee\". Only that factory handles sessions and mentions for its custom app. |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/jira.mdx",
+        "content_sha256": "96cf39014802c7a9b8c899beafd00209e3d2676f218fbeb931ef9788878d9a14",
+        "heading": "Set up a custom Jira app",
+        "heading_anchor": "set-up-a-custom-jira-app",
+        "line_end": 88,
+        "line_start": 88,
+        "path": "src/content/docs/factories/integrations/jira.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/jira/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": 30,
+        "raw": 30,
+        "type": "integer"
+      }
+    }
+  ],
+  "page_sha256": "96cf39014802c7a9b8c899beafd00209e3d2676f218fbeb931ef9788878d9a14",
   "path": "src/content/docs/factories/integrations/jira.mdx",
   "schema_version": 1
 }

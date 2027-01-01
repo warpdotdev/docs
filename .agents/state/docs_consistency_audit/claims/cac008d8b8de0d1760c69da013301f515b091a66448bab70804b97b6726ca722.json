@@ -1,0 +1,222 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:2c0a52b5769d9e897d887c52ba80939008a7160a1e322658bab12204141f2409",
+      "claim_id": "sha256:0b1e6e7ba7821112090191df46d88e1d8c60cced8862bc73d2c9b0ae069452b1",
+      "entity": "warp-hosted-shared-worker",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "inherits-settings-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Workers that extend a Warp-hosted [shared worker](/factories/shared-components/#extending-a-shared-worker) inherit its prompt and settings by default. Tune policies with `params` or override models and harnesses in thin local overlays without losing Warp updates (see [`core-blueprint-params`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/core-blueprint-params) and [`multi-harness`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/multi-harness)).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/configuration.mdx",
+        "content_sha256": "1fdf3a612f3a23041e94660ad6c876eb119936b851f48b7002e265667bde0159",
+        "heading": "Edit worker settings and instructions",
+        "heading_anchor": "edit-worker-settings-and-instructions",
+        "line_end": 52,
+        "line_start": 52,
+        "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/configuration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6f2c617d09a51a4a3650126478f38aa21cfc11bd452e2bfd11c009601d374e1a",
+      "claim_id": "sha256:14d827c9e7a8dc6913ddc912bcc446100237a7cc8ff2ada67fcd5bdec52088dc",
+      "entity": "github-hosted-factory-definition",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "worker-editable-in-web-app",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "github-hosted definitions"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Edit worker settings in the factory web app. On a Warp-managed factory, saving commits directly. On a factory hosted in your own GitHub, GitLab, or Azure DevOps repository, saving opens a proposal pull request or merge request in your repository, or you can edit the [definition files](/factories/factory-as-code/#where-the-definition-lives) directly. See [Editing externally managed definitions](/factories/factory-as-code/#editing-externally-managed-definitions).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/configuration.mdx",
+        "content_sha256": "1fdf3a612f3a23041e94660ad6c876eb119936b851f48b7002e265667bde0159",
+        "heading": "Edit worker settings and instructions",
+        "heading_anchor": "edit-worker-settings-and-instructions",
+        "line_end": 40,
+        "line_start": 40,
+        "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/configuration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e366cd0be1206f1a292295834dbd158d8c30698f8aeb7fe10fa2bacad2272d24",
+      "claim_id": "sha256:1997b8d2aa0cfefa42c8b8fb38336e1d913dce233397f8bf24381aafd97eaed0",
+      "entity": "external-factory-worker-settings",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "dashboard-save-opens-proposal",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "azure devops",
+          "github",
+          "gitlab"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Edit worker settings in the factory web app. On a Warp-managed factory, saving commits directly. On a factory hosted in your own GitHub, GitLab, or Azure DevOps repository, saving opens a proposal pull request or merge request in your repository, or you can edit the [definition files](/factories/factory-as-code/#where-the-definition-lives) directly. See [Editing externally managed definitions](/factories/factory-as-code/#editing-externally-managed-definitions).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/configuration.mdx",
+        "content_sha256": "1fdf3a612f3a23041e94660ad6c876eb119936b851f48b7002e265667bde0159",
+        "heading": "Edit worker settings and instructions",
+        "heading_anchor": "edit-worker-settings-and-instructions",
+        "line_end": 40,
+        "line_start": 40,
+        "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/configuration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f71355097b1b51c07d40a5865843f3f890f8077b548a9eba5e2b48f582c7a1c3",
+      "claim_id": "sha256:af8dab3ce56bdfaf86b5611b2037d8ba264c632e3b9000700f7a9f4e0f5e9cea",
+      "entity": "factory-blueprint-stages",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "precedence-over-worker-workflow-instructions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The blueprint's stage procedures and routing take precedence over workflow instructions in worker prompts. Editing a worker prompt is not a way to replace the blueprint's review loop.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/configuration.mdx",
+        "content_sha256": "1fdf3a612f3a23041e94660ad6c876eb119936b851f48b7002e265667bde0159",
+        "heading": "Choose what to change",
+        "heading_anchor": "choose-what-to-change",
+        "line_end": 34,
+        "line_start": 34,
+        "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/configuration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d1adfe5b9f22bcbe6767a2ababe9aa39f892c46b5bbd6cee5b5a9f525e000939",
+      "claim_id": "sha256:f8108a377f438b83bb338dc8850fc6f3ee1b4000a86b5cfff1e5e7daeb780c85",
+      "entity": "factory-third-party-harness",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "team-custom-endpoint-auth-source",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Choose the model source before configuring authentication. A model from the harness's provider catalog uses a compatible team-owned auth secret. A [team-managed custom endpoint model](/enterprise/enterprise-features/team-managed-keys-and-endpoints/#harness-compatibility) uses the endpoint's stored API key instead.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/configuration.mdx",
+        "content_sha256": "1fdf3a612f3a23041e94660ad6c876eb119936b851f48b7002e265667bde0159",
+        "heading": "Configuring a third-party harness",
+        "heading_anchor": "configuring-a-third-party-harness",
+        "line_end": 121,
+        "line_start": 121,
+        "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/configuration/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": "endpoint stored API key",
+        "raw": "endpoint stored API key",
+        "type": "free-text"
+      }
+    }
+  ],
+  "page_sha256": "1fdf3a612f3a23041e94660ad6c876eb119936b851f48b7002e265667bde0159",
+  "path": "src/content/docs/factories/factory-agents/configuration.mdx",
+  "schema_version": 1
+}

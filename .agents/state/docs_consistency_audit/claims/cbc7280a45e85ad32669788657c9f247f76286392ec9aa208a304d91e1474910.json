@@ -1,6 +1,187 @@
 {
-  "claims": [],
-  "page_sha256": "afe0353b20776008f70974e177a3adce48052faa79a0a9de416f1f4dddbb4e96",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:b5ac29e16104a40b1825bea4588d29cc51238ae2615259a87a75321472a97902",
+      "claim_id": "sha256:fffba6041522c42eb9a967c1eae8aad34a289d95cfa201f02a85a5064827ede3",
+      "entity": "enterprise-support",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "channels",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Dedicated Slack or Teams channel** - Your primary support channel. A private channel shared with Warp engineers for real-time assistance, bug reports, and feature discussions.\n* **Account manager** - Your direct contact for escalations, strategic feature requests, and enterprise-specific questions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/support-and-resources/feedback-and-feature-requests.mdx",
+        "content_sha256": "5507b47d090580039019a3aa30c6356ea767578db8e7cda718749f9c62f1021c",
+        "heading": "Enterprise support channels",
+        "heading_anchor": "enterprise-support-channels",
+        "line_end": 15,
+        "line_start": 14,
+        "path": "src/content/docs/enterprise/support-and-resources/feedback-and-feature-requests.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/support-and-resources/feedback-and-feature-requests/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "dedicated-slack-or-teams",
+          "account-manager"
+        ],
+        "raw": [
+          "dedicated-slack-or-teams",
+          "account-manager"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3406d2e82a9322db02658631be0aa879e122a4b1077bcd8e6b76ce87f841f8b3",
+      "claim_id": "sha256:c9e7c3f8f4c028ae41e9221a70eb6991677ebf48e22ca29c507278badcab3db8",
+      "entity": "enterprise-support",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "monitoring-hours",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For the fastest response, use your dedicated Slack or Teams channel. Warp engineers monitor these channels during business hours.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/support-and-resources/feedback-and-feature-requests.mdx",
+        "content_sha256": "5507b47d090580039019a3aa30c6356ea767578db8e7cda718749f9c62f1021c",
+        "heading": "Enterprise support channels",
+        "heading_anchor": "enterprise-support-channels",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/enterprise/support-and-resources/feedback-and-feature-requests.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/support-and-resources/feedback-and-feature-requests/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "business hours",
+        "raw": "business hours",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c91645aa6adc1a316f37c6961c901b07e1fe2ba7dccf1c4e9a7b3c5511b4b7cb",
+      "claim_id": "sha256:4e048cda331d6a27140cf407977ce18d3cfab39b24da8a85a127bfa60dd4daa8",
+      "entity": "enterprise-ugc",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "usually-disabled",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "enterprise"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Most Enterprise teams have user-generated content (UGC) collection disabled, which limits the diagnostic information available from conversation IDs. Logs and detailed reproduction steps are especially important for Enterprise bug reports.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/support-and-resources/feedback-and-feature-requests.mdx",
+        "content_sha256": "5507b47d090580039019a3aa30c6356ea767578db8e7cda718749f9c62f1021c",
+        "heading": "Reporting bugs",
+        "heading_anchor": "reporting-bugs",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/enterprise/support-and-resources/feedback-and-feature-requests.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/support-and-resources/feedback-and-feature-requests/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4861518bb9a53cbb7936ba34d31d8f460fcfe1aa51e2fd93f80e330a118b5b92",
+      "claim_id": "sha256:778070f4d0420271bad4b15d03cebbbcbf3267695c17613c7529cc7f0acd8d79",
+      "entity": "warp-logs",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "contain-console-input-output",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp's logs do not contain console input or output. Log file locations by platform:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/support-and-resources/feedback-and-feature-requests.mdx",
+        "content_sha256": "5507b47d090580039019a3aa30c6356ea767578db8e7cda718749f9c62f1021c",
+        "heading": "Gathering logs",
+        "heading_anchor": "gathering-logs",
+        "line_end": 37,
+        "line_start": 37,
+        "path": "src/content/docs/enterprise/support-and-resources/feedback-and-feature-requests.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/support-and-resources/feedback-and-feature-requests/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "5507b47d090580039019a3aa30c6356ea767578db8e7cda718749f9c62f1021c",
   "path": "src/content/docs/enterprise/support-and-resources/feedback-and-feature-requests.mdx",
   "schema_version": 1
 }

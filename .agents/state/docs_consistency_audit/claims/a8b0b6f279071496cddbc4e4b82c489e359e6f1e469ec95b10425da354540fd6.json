@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "972c0b9401bf3211b9879124f44ce3e3a5be5ec673a153625d7c8698cc2f7c1b",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:91386d8cb6388d23c300fec8e74351fc1277aafa545944e51d21611bbc75756b",
+      "claim_id": "sha256:a4b79b408bfb14028ad8a35c3d22f1f8b26208eeb7af811ad0f6b2ba0599b8c9",
+      "confidence": "high",
+      "entity": "macos-terminal",
+      "polarity": "affirmed",
+      "predicate": "native-importer",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp doesn't have a one-click Terminal.app importer. Because Terminal.app stores profile data in macOS preferences, the Warp Agent can read those preferences with `defaults read com.apple.Terminal` and translate matching theme, font, and window settings into Warp's `settings.toml`. Most Terminal.app users run near-default settings, so the migration usually takes only a few minutes either way.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-macos-terminal.mdx",
+        "content_sha256": "13d211fe3087f4883ca537a3137641e30475d8b79a6a6af6c2d8d9cfdc8df54d",
+        "heading": "What Warp can help transfer",
+        "heading_anchor": "what-warp-can-help-transfer",
+        "line_end": 12,
+        "line_start": 12,
+        "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-macos-terminal.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/migrate-to-warp/migrate-to-warp-from-macos-terminal/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "migration",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "13d211fe3087f4883ca537a3137641e30475d8b79a6a6af6c2d8d9cfdc8df54d",
   "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-macos-terminal.mdx",
   "schema_version": 1
 }

@@ -1,5 +1,132 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:20791883fdc09c266a8fa05316b975718ebf8151fe607066799073f12a209f94",
+      "claim_id": "sha256:3221b15afe1055beee57a9b3c61eafe7ba114fa25ddbdf65dfd7c52be8b8d1b4",
+      "confidence": "high",
+      "entity": "gemini-cli-personal-free-tier",
+      "polarity": "affirmed",
+      "predicate": "requests-per-minute",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **A Google account** \u2014 Gemini CLI's free tier includes 60 requests per minute and 1,000 requests per day with a personal Google account. Alternatively, use a Gemini API key or Vertex AI. See the [Gemini CLI authentication guide](https://geminicli.com/docs/get-started/authentication/) for all options.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/external-tools/how-to-set-up-gemini-cli.mdx",
+        "content_sha256": "e4aea712cf364c42657ec6ed0a6774724c61595ba8d8d4c41177cbeefb35bb88",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/guides/external-tools/how-to-set-up-gemini-cli.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/external-tools/how-to-set-up-gemini-cli/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": 60,
+        "raw": 60,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1013fd2f70d06846bc7781fab23dbd4411b08bea6a2bf6c0a154fc50df94b5ee",
+      "claim_id": "sha256:d768637c3042ca1897396aa4050e712676c4c9952fddb8c5f441065e83aeaead",
+      "confidence": "high",
+      "entity": "gemini-cli-personal-free-tier",
+      "polarity": "affirmed",
+      "predicate": "requests-per-day",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **A Google account** \u2014 Gemini CLI's free tier includes 60 requests per minute and 1,000 requests per day with a personal Google account. Alternatively, use a Gemini API key or Vertex AI. See the [Gemini CLI authentication guide](https://geminicli.com/docs/get-started/authentication/) for all options.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/external-tools/how-to-set-up-gemini-cli.mdx",
+        "content_sha256": "e4aea712cf364c42657ec6ed0a6774724c61595ba8d8d4c41177cbeefb35bb88",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/guides/external-tools/how-to-set-up-gemini-cli.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/external-tools/how-to-set-up-gemini-cli/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing",
+      "value": {
+        "normalized": 1000,
+        "raw": 1000,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0dfcc2dfc50f5b2e46048e0807017b9258799d1ca25c0074fb2defade27320f3",
+      "claim_id": "sha256:b0d878b67d56c97d4c3ca6c67a8407af873b82b551b7b91220424385d0505adc",
+      "confidence": "high",
+      "entity": "gemini-cli",
+      "polarity": "affirmed",
+      "predicate": "supports-npx-without-installing",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can also run without installing using `npx @google/gemini-cli`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/external-tools/how-to-set-up-gemini-cli.mdx",
+        "content_sha256": "e4aea712cf364c42657ec6ed0a6774724c61595ba8d8d4c41177cbeefb35bb88",
+        "heading": "1. Install Gemini CLI",
+        "heading_anchor": "1-install-gemini-cli",
+        "line_end": 43,
+        "line_start": 43,
+        "path": "src/content/docs/guides/external-tools/how-to-set-up-gemini-cli.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/external-tools/how-to-set-up-gemini-cli/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "e4aea712cf364c42657ec6ed0a6774724c61595ba8d8d4c41177cbeefb35bb88",
   "path": "src/content/docs/guides/external-tools/how-to-set-up-gemini-cli.mdx",
   "schema_version": 1

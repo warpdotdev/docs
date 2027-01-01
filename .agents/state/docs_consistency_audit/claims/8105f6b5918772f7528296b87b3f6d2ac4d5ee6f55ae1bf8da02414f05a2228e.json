@@ -1,5 +1,47 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:eabee85b6dccd9e154c8ad665d8c65746112a9a197ca4f7dcebb46b5e17d81a8",
+      "claim_id": "sha256:dbbbdf96e28e04edfd3f253e53875ff3668eb4665bc743dd2c9933765630f303",
+      "entity": "warp-migration",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-shortcut-reference-available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If you want to preserve your existing keyboard workflow while switching tools, compare Warp's default [keyboard shortcuts](/getting-started/keyboard-shortcuts/) with the migration guide for your current terminal or editor.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/migrate-to-warp/index.mdx",
+        "content_sha256": "9e6ace6685dffb186d93e96ef902503770af33e0fa44b95e53c4084790ac8feb",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 10,
+        "line_start": 10,
+        "path": "src/content/docs/getting-started/migrate-to-warp/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/migrate-to-warp/",
+        "visibility": "public"
+      },
+      "source_class": "migration",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "9e6ace6685dffb186d93e96ef902503770af33e0fa44b95e53c4084790ac8feb",
   "path": "src/content/docs/getting-started/migrate-to-warp/index.mdx",
   "schema_version": 1

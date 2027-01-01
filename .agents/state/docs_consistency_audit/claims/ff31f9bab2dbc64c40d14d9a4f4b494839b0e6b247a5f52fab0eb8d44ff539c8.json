@@ -1,6 +1,232 @@
 {
-  "claims": [],
-  "page_sha256": "66cc67cc32391b9eb5e952e9db54fee876827899d8fc68a8f2afaf0e5e6667f0",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:846c5cd9f4bf187d1278a03aef0776fd008cd07d9e5bae1595082b2b51b7cc66",
+      "claim_id": "sha256:403429943ef138f38952cecec8023a704c61e700af47792b93d07b053a4e47e5",
+      "entity": "terminal-blocks",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "multiple-conversation-context",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "These always appear in your terminal block list and can be attached as context to multiple conversations.",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/agent-context/blocks-as-context",
+        "canonical_route": "/agents/local-agents/agent-context/blocks-as-context",
+        "content_sha256": "57d6967cdd51be752b6b3d8fa5e045d0e1f2152ee14a806cb4f4fc0ed6648948",
+        "heading": "Blocks as Context",
+        "heading_anchor": "blocks-as-context",
+        "line_end": 80,
+        "line_start": 80,
+        "path": "src/content/docs/agents/local-agents/agent-context/blocks-as-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/blocks-as-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:931baed8214f9e522ac05153ee90b508eb81378246221b347a078219abfac35b",
+      "claim_id": "sha256:f7e16aa209a4468a32973222cbe03624d0431d2f761c2d84889999e156576719",
+      "entity": "agent-conversation-blocks",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "visible-in-terminal-list",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "These only appear within that specific conversation and don't clutter your terminal block list.",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/agent-context/blocks-as-context",
+        "canonical_route": "/agents/local-agents/agent-context/blocks-as-context",
+        "content_sha256": "57d6967cdd51be752b6b3d8fa5e045d0e1f2152ee14a806cb4f4fc0ed6648948",
+        "heading": "Blocks as Context",
+        "heading_anchor": "blocks-as-context",
+        "line_end": 81,
+        "line_start": 81,
+        "path": "src/content/docs/agents/local-agents/agent-context/blocks-as-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/blocks-as-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d643213723858d5bf3c9fc1739075f0c5d823d9def0c4652f2e4720373ed9111",
+      "claim_id": "sha256:aa5dd6a02d894f490365a6ac9446b1683365bb08fff4f1a6369cc48be302ce75",
+      "entity": "conversation-shell-commands",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-included-as-context",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "any shell commands you run are automatically included as context for your next query.",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/agent-context/blocks-as-context",
+        "canonical_route": "/agents/local-agents/agent-context/blocks-as-context",
+        "content_sha256": "57d6967cdd51be752b6b3d8fa5e045d0e1f2152ee14a806cb4f4fc0ed6648948",
+        "heading": "Automatic context in agent conversations",
+        "heading_anchor": "automatic-context-in-agent-conversations",
+        "line_end": 89,
+        "line_start": 89,
+        "path": "src/content/docs/agents/local-agents/agent-context/blocks-as-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/blocks-as-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f841fc9f5a550fffcb917592c46934aad82e9c30777c9288a2799e704c190c73",
+      "claim_id": "sha256:a4c57cb95a253ed1317ae020496a696b60381f2c02ceb2ce60c33cc08e9bb6ec",
+      "entity": "block-context-shortcuts",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "reversed-for-top-input",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "the direction for attaching or detaching is reversed",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/agent-context/blocks-as-context",
+        "canonical_route": "/agents/local-agents/agent-context/blocks-as-context",
+        "content_sha256": "57d6967cdd51be752b6b3d8fa5e045d0e1f2152ee14a806cb4f4fc0ed6648948",
+        "heading": "Attaching blocks as context",
+        "heading_anchor": "attaching-blocks-as-context",
+        "line_end": 39,
+        "line_start": 39,
+        "path": "src/content/docs/agents/local-agents/agent-context/blocks-as-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/blocks-as-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:58e53cef1b36654510a360f9d6d8b38c71495c4f2cdd9310882675ed024bb0d5",
+      "claim_id": "sha256:1bc10676930c44c8423c7adcc4ec2ab838c7573bbbb08f501ac4196dc3c99b78",
+      "entity": "pending-block-context",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "attached-after-first-query",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Once you submit your first query, the pending blocks become attached to the conversation and remain part of the context.",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/agent-context/blocks-as-context",
+        "canonical_route": "/agents/local-agents/agent-context/blocks-as-context",
+        "content_sha256": "57d6967cdd51be752b6b3d8fa5e045d0e1f2152ee14a806cb4f4fc0ed6648948",
+        "heading": "Pending and attached context",
+        "heading_anchor": "pending-and-attached-context",
+        "line_end": 105,
+        "line_start": 105,
+        "path": "src/content/docs/agents/local-agents/agent-context/blocks-as-context.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/blocks-as-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "57d6967cdd51be752b6b3d8fa5e045d0e1f2152ee14a806cb4f4fc0ed6648948",
   "path": "src/content/docs/agents/local-agents/agent-context/blocks-as-context.mdx",
   "schema_version": 1
 }

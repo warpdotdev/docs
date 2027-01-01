@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "4c2d576e0a7932f8da1ffad3c2a52790173fedd27778f4417665a920b678b954",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:ceb1d82c062a34c53294d5a7bfc74873bbbe14ca736108b171dc1383032a68a4",
+      "claim_id": "sha256:f9f47f8b9be0011157db236b3008bc158edee40f45e66056b4a4c5391b1b7f56",
+      "confidence": "high",
+      "entity": "spec-driven-implementation",
+      "polarity": "affirmed",
+      "predicate": "opens-draft-pr-before-implementation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The `spec-driven-implementation` skill from [`warpdotdev/common-skills`](https://github.com/warpdotdev/common-skills) automates what you did manually in the [previous guide](/guides/agent-workflows/write-product-and-tech-specs-with-agents/) \u2014 running both spec commands in sequence and opening a draft PR so you can review and approve the specs before implementation begins.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/set-up-a-software-factory.mdx",
+        "content_sha256": "2f4c1dc88c3f5cec1210e689660b8532bcc6f09a3748f6b4afc3f81cd0ba2fd6",
+        "heading": "1. Trigger the spec agent when an issue is labeled ready-to-spec",
+        "heading_anchor": "1-trigger-the-spec-agent-when-an-issue-is-labeled-ready-to-spec",
+        "line_end": 72,
+        "line_start": 72,
+        "path": "src/content/docs/guides/agent-workflows/set-up-a-software-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/set-up-a-software-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "guide",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "2f4c1dc88c3f5cec1210e689660b8532bcc6f09a3748f6b4afc3f81cd0ba2fd6",
   "path": "src/content/docs/guides/agent-workflows/set-up-a-software-factory.mdx",
   "schema_version": 1
 }

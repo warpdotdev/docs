@@ -1,6 +1,563 @@
 {
-  "claims": [],
-  "page_sha256": "337f935899272209eb6b3fad2a2495f56997039ff0b3194cba6b54eb57b8b189",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:8eb5135c9f155f74aef1a8fa2484310c09f145a9e2070f207c9f03b9f75efad3",
+      "claim_id": "sha256:b1db598cccad846ab5aaf9cafa940bc53c48e6e02c91d322109b8a3e11d12039",
+      "entity": "gitlab-integration",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "hosting-scope",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A GitLab.com account. Self-managed GitLab instances require [another code-forge setup](/factories/code-forges/other-code-forges/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/integrations/gitlab.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/gitlab/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "GitLab.com",
+        "raw": "GitLab.com",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9b60fef516f552caa18d9590c6df74e7022a28a0bc2125867d36bac1a6e3fa73",
+      "claim_id": "sha256:4aded89aa0557c6b4080d3a9e892532811c9ae1a05541ce74f08bb04286435bc",
+      "entity": "gitlab-integration",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "plan-requirements",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A GitLab Premium or Ultimate plan with service accounts and group webhooks.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/factories/integrations/gitlab.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/gitlab/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": [
+          "Premium",
+          "Ultimate"
+        ],
+        "raw": [
+          "Premium",
+          "Ultimate"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0f7a066745d6bf6daf00af33b7a815e57c1464dc959eb2279b87f191c6813eb2",
+      "claim_id": "sha256:4ea5045a05d7062124f16a29074f7f8dcd716b666a14e7f220d42d3628f64198",
+      "entity": "gitlab-factory-bot",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "scope",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The bot holds the Developer role on exactly the projects you select for the factory.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
+        "heading": "Service accounts and access",
+        "heading_anchor": "service-accounts-and-access",
+        "line_end": 25,
+        "line_start": 25,
+        "path": "src/content/docs/factories/integrations/gitlab.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/gitlab/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": "Developer on selected projects",
+        "raw": "Developer on selected projects",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c8b035871d0bb5c519a51e3111dd2949175978efac298a63b144c77eaa38a012",
+      "claim_id": "sha256:8e071e0d14cb6bb68fd4d6247c1ae189050f662a49e174f70d64d45aa8531501",
+      "entity": "gitlab-trigger",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "requires-group-webhook",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "On a plan without group webhooks, factory credentials still work, but GitLab cannot trigger runs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
+        "heading": "Service accounts and access",
+        "heading_anchor": "service-accounts-and-access",
+        "line_end": 29,
+        "line_start": 29,
+        "path": "src/content/docs/factories/integrations/gitlab.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/gitlab/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:aa381bd5e04c0b30b3168ba041380103cdb56439172b503714f959099ffece62",
+      "claim_id": "sha256:db6674bfb52019bbed25ed1911f95da99941857f8c00520b66be25e00a5999ed",
+      "entity": "gitlab-workspace-connection",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "top-level-group-count",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Connecting GitLab links one top-level group to your Warp workspace, one-to-one.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
+        "heading": "Connect GitLab to a factory",
+        "heading_anchor": "connect-gitlab-to-a-factory",
+        "line_end": 33,
+        "line_start": 33,
+        "path": "src/content/docs/factories/integrations/gitlab.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/gitlab/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": 1,
+        "raw": 1,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e72d4a7f42f8665e65a3ea4ea757582278304380c392f92b224fdd0fc2a802da",
+      "claim_id": "sha256:c5b7167859451e240656f04527a794320949271f6fa62e4e13c4450444db529b",
+      "entity": "gitlab-default-automation",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "trigger",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "GitLab factories start with an editable default automation, **gitlab-bot-mentions**, that fires when the factory's bot is mentioned.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
+        "heading": "Connect GitLab to a factory",
+        "heading_anchor": "connect-gitlab-to-a-factory",
+        "line_end": 39,
+        "line_start": 39,
+        "path": "src/content/docs/factories/integrations/gitlab.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/gitlab/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "gitlab bot mention",
+        "raw": "gitlab bot mention",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c2246035014a02e4597682f53c2440416f539b765ec01b6d2118420e44a80576",
+      "claim_id": "sha256:3dac60a6754c6178a38b8215f801c3cf557286cff78aa475dacbc5def4725ca1",
+      "entity": "gitlab-mention-trigger",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "accepts-edited-comments",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Mentions count only in new comments.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
+        "heading": "Mention the factory",
+        "heading_anchor": "mention-the-factory",
+        "line_end": 81,
+        "line_start": 81,
+        "path": "src/content/docs/factories/integrations/gitlab.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/gitlab/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d4d7baed10fe0099ea69a6c5c96222a12ec62adda36c5dd7c5b360403042c5d3",
+      "claim_id": "sha256:b1d9ee124a53baf09feeb343b4b73de0b95cbc593333c8a4525efe2f34959688",
+      "entity": "gitlab-merge-request-thread",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "continues-work-item",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "New comments on the same merge request continue that work item instead of starting a new one.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
+        "heading": "How the factory responds on GitLab",
+        "heading_anchor": "how-the-factory-responds-on-gitlab",
+        "line_end": 87,
+        "line_start": 87,
+        "path": "src/content/docs/factories/integrations/gitlab.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/gitlab/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c16de66da466f54f647926c26d18fb8e4123d79a5cda089f1db45941545c835b",
+      "claim_id": "sha256:ac5b27bf7b6fd81633e37dcd4a29b71a704cb1d93b8d949a5400c30f29194a70",
+      "entity": "gitlab-factory",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "merges-or-approves-merge-request",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The factory never merges or approves a merge request",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
+        "heading": "How the factory responds on GitLab",
+        "heading_anchor": "how-the-factory-responds-on-gitlab",
+        "line_end": 92,
+        "line_start": 92,
+        "path": "src/content/docs/factories/integrations/gitlab.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/gitlab/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:29c56a708a2b10ee6c8b60731162836dc29ff7aa04ccdf11ec5223c5e4a2b594",
+      "claim_id": "sha256:cb8525b8cae5ed950ebb24b7e2063265e608ff6a414c585c5d7d4c04a419e6d8",
+      "entity": "gitlab-factory-run",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "credential-source",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory runs then use the factory bot's credentials, not your OAuth token.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
+        "heading": "Permissions",
+        "heading_anchor": "permissions",
+        "line_end": 96,
+        "line_start": 96,
+        "path": "src/content/docs/factories/integrations/gitlab.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/gitlab/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": "factory bot",
+        "raw": "factory bot",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:64cbd57c88658c2c922e590a254047dbb634a1c5553f3ff68c3b3b416d532d21",
+      "claim_id": "sha256:d1774abb1fd4196647a6cd8cb21339a80161b01b2c6460fad94b46fa9ec85577",
+      "entity": "automation-filters",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "limit-worker-resource-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A trigger's project filter only changes when work starts; it doesn't narrow a run's credentials.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
+        "heading": "Permissions",
+        "heading_anchor": "permissions",
+        "line_end": 109,
+        "line_start": 109,
+        "path": "src/content/docs/factories/integrations/gitlab.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/gitlab/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:004867822fdc8ad435137a1919df09f1ac9d337997daf039bd75204daf5235bd",
+      "claim_id": "sha256:08cb43c95b8ba72290890d716cd5f78ea1db6fa5b10d659f79bb2b384742e674",
+      "entity": "gitlab-disconnect",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "retires-service-accounts",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Disconnecting GitLab from the workspace retires the manager and every factory bot it provisioned.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
+        "heading": "Permissions",
+        "heading_anchor": "permissions",
+        "line_end": 112,
+        "line_start": 112,
+        "path": "src/content/docs/factories/integrations/gitlab.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/gitlab/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d242abafeea674935990ef0c4451cfde1feb6cec47e78a63b814199593a3e4ce",
+      "claim_id": "sha256:9c59f11bc4f95a955d5cebf2fd6c9855d477b997fd63dfe566fd214b9b20cb34",
+      "entity": "gitlab-bot-mentioned-trigger",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "authored-filters",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A `bot_mentioned` trigger takes only a `repos` filter.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/gitlab.mdx",
+        "content_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
+        "heading": "Definitions as code",
+        "heading_anchor": "definitions-as-code",
+        "line_end": 135,
+        "line_start": 135,
+        "path": "src/content/docs/factories/integrations/gitlab.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/gitlab/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": [
+          "repos"
+        ],
+        "raw": [
+          "repos"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "1b4b6527593099dc89242e6fb4ffccea0ba4d9d40bf4e2cbcc8386422a0fde49",
   "path": "src/content/docs/factories/integrations/gitlab.mdx",
   "schema_version": 1
 }

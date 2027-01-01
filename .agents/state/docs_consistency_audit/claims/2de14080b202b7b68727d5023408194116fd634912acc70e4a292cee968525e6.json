@@ -1,6 +1,697 @@
 {
-  "claims": [],
-  "page_sha256": "cce8177f4854f2c0f55c3802bbd582d8672904f55b6ebaf971f55378130b5622",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:9b99eddf1712a2f45925f765d9409bc3c55f3a8bf3bfca1d2a4669e36ca7dadb",
+      "claim_id": "sha256:f876c49e07fbf9aed5069381b5d0a4c44de269d13f0f37b6b01c105f6e290666",
+      "entity": "factory-default-runner",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "required-operating-system",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory workers inherit the factory's default runner unless a worker or automation selects another. The factory default (`workerDefaults.runner`, or legacy `agentDefaults.runner`) must be Linux because it supplies the factory-managed environment. Individual workers and automations can select other supported operating systems.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/runners.mdx",
+        "content_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
+        "heading": "Defaults and overrides",
+        "heading_anchor": "defaults-and-overrides",
+        "line_end": 22,
+        "line_start": 22,
+        "path": "src/content/docs/factories/runners.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/runners/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "linux"
+        ],
+        "raw": [
+          "linux"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a8551024fe4fe9fd7d2787bb5ddb298d6150790f50dda7c2248ab1f7bcfd3e1f",
+      "claim_id": "sha256:21c85aa1a6828020731a5d4d3421f0a90dd700f7aebe6ef88798dd362c2c26a9",
+      "entity": "factory-default-runner",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "worker-overrides-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory workers inherit the factory's default runner unless a worker or automation selects another. The factory default (`workerDefaults.runner`, or legacy `agentDefaults.runner`) must be Linux because it supplies the factory-managed environment. Individual workers and automations can select other supported operating systems.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/runners.mdx",
+        "content_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
+        "heading": "Defaults and overrides",
+        "heading_anchor": "defaults-and-overrides",
+        "line_end": 22,
+        "line_start": 22,
+        "path": "src/content/docs/factories/runners.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/runners/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:290a610e8f5694de1faf8cee4aab38c8acd0849190bb3d43a8dc56333e78b588",
+      "claim_id": "sha256:1bbb3e88f068ec0248d32595f99e808354633c57a5bf404e055e3b99c73e8291",
+      "entity": "per-dispatch-runner-override",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "changes-saved-worker-config",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When the foreman starts a configured worker, it can select a different runner for that dispatch. The saved worker configuration does not change. See [Select a runner for a task](/factories/factory-agents/creating-custom-agents/#select-a-runner-for-a-task).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/runners.mdx",
+        "content_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
+        "heading": "Defaults and overrides",
+        "heading_anchor": "defaults-and-overrides",
+        "line_end": 24,
+        "line_start": 24,
+        "path": "src/content/docs/factories/runners.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/runners/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e296f65e7a42a532a06488e9af55c96afb11252f538791fbc8b5783cf196df89",
+      "claim_id": "sha256:bfd07e95aef8d3c75c86046540e43c418b884898927e8fe5be5105a4a63d2a19",
+      "entity": "runner-workerhost",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "overrides-factory-default-host",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A runner can also set `workerHost` to `warp` or a connected self-hosted worker ID. Runner-level `workerHost` overrides `workerDefaults.workerHost`, while an explicit worker, automation, or run `workerHost` takes precedence over the runner.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/runners.mdx",
+        "content_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
+        "heading": "Defaults and overrides",
+        "heading_anchor": "defaults-and-overrides",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/factories/runners.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/runners/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:216b260a8d6036946b6952dbef79e3c3e3d5a183491a601561cf3187bd8683c5",
+      "claim_id": "sha256:ddca43bf6ad19cab17e8c806864637458b06dd4c266ec9f7fd17151dfd6af199",
+      "entity": "standalone-run-level-runner",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "overrides-environment-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For standalone cloud runs, a run-level runner overrides the environment's default runner for that run only. Omitting `instanceShape` uses the workspace's default size.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/runners.mdx",
+        "content_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
+        "heading": "Defaults and overrides",
+        "heading_anchor": "defaults-and-overrides",
+        "line_end": 30,
+        "line_start": 30,
+        "path": "src/content/docs/factories/runners.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/runners/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ac884f4615e1c32a3ec2238961cdad872d06c4e8e5c78721163b2e3c5d252c58",
+      "claim_id": "sha256:975711669a500e22bc4ad4c4d410e53c4fccfa703a712669f39b624701636ca0",
+      "entity": "runner-setup-command",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "nonzero-exit-fails-setup",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For Warp-hosted runs, Warp provisions a sandbox and clones the repositories before setup. The runner's `setupCommands` run in order, followed by the environment's setup commands, before the agent begins. A setup command that exits with a nonzero status or runs longer than 30 minutes fails the run during environment setup.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/runners.mdx",
+        "content_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
+        "heading": "How runners fit into cloud agent runs",
+        "heading_anchor": "how-runners-fit-into-cloud-agent-runs",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/factories/runners.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/runners/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:dd1db82d0c02fde58924b939de4e73073247594db8a3666fa281294bcbe90b66",
+      "claim_id": "sha256:6a48b1fb237c5a86fc388f388eefe30639a39a11df55ba0fe6d36ce4f0e63b5b",
+      "entity": "runner-setup-command",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "maximum-duration-seconds",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For Warp-hosted runs, Warp provisions a sandbox and clones the repositories before setup. The runner's `setupCommands` run in order, followed by the environment's setup commands, before the agent begins. A setup command that exits with a nonzero status or runs longer than 30 minutes fails the run during environment setup.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/runners.mdx",
+        "content_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
+        "heading": "How runners fit into cloud agent runs",
+        "heading_anchor": "how-runners-fit-into-cloud-agent-runs",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/factories/runners.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/runners/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 1800,
+        "raw": 1800,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8b0b776b1d32cf9558c22d89b2a6ba1fa776c031bf7fc818d5525a83fa8845ec",
+      "claim_id": "sha256:b08e4021b021278c17124f5fded2cf101f945d43db9527bdb5d6d36b5542c7e6",
+      "entity": "cloud-run-setup",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "runner-commands-before-environment-commands",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-hosted"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For Warp-hosted runs, Warp provisions a sandbox and clones the repositories before setup. The runner's `setupCommands` run in order, followed by the environment's setup commands, before the agent begins. A setup command that exits with a nonzero status or runs longer than 30 minutes fails the run during environment setup.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/runners.mdx",
+        "content_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
+        "heading": "How runners fit into cloud agent runs",
+        "heading_anchor": "how-runners-fit-into-cloud-agent-runs",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/factories/runners.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/runners/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e36f3baf3373b3022e4061503d8ca2f8d3b6d1eab7c53ca47c3b7db7b0c70e51",
+      "claim_id": "sha256:4463a7f7faf73f813dedfc37db832d5f7bc9dd6f4e3166e15adcde1f0faf6724",
+      "entity": "self-hosted-runner-compute-settings",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "provision-capacity",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Self-hosted runner settings don't provision capacity. Worker configuration controls resources, [private-registry authentication](/factories/self-hosting/private-container-registry/), volumes, placement, and backend policy. See [choosing a managed backend](/factories/self-hosting/#choosing-a-managed-backend) for execution options and [runner file syntax](/factories/factory-as-code/#runnersnameyaml) for configuration fields.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/runners.mdx",
+        "content_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
+        "heading": "Runner settings by execution host",
+        "heading_anchor": "runner-settings-by-execution-host",
+        "line_end": 61,
+        "line_start": 61,
+        "path": "src/content/docs/factories/runners.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/runners/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:dda2fcd08e49a87afd7947455c05adcd141f87ebec54acc6096e0721f04c07d5",
+      "claim_id": "sha256:0b7fa91d865fdc5e8735ecbfe82e3ac4b280b50ae80eaf85c2b3a2a63ec7051c",
+      "entity": "warp-hosted-linux-runner",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-image",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "    Warp-hosted Linux runners support x86-64 and aarch64 images. Use a public image, or a private image with a team credential. The default image is [`warpdotdev/dev-base:latest`](https://hub.docker.com/r/warpdotdev/dev-base).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/runners.mdx",
+        "content_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
+        "heading": "Operating systems",
+        "heading_anchor": "operating-systems",
+        "line_end": 71,
+        "line_start": 71,
+        "path": "src/content/docs/factories/runners.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/runners/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "warpdotdev/dev-base:latest",
+        "raw": "warpdotdev/dev-base:latest",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6d461a61306c94ddeaf058f798bbb1ce73b88422220fbc8c22db6b1016214a30",
+      "claim_id": "sha256:485fafe7770f277b9000ef33e294e4f5a808eb732fa5744c7b093a94547ee8e6",
+      "entity": "warp-hosted-runner",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "docker-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "linux"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "    Warp-hosted Linux runners can also run Docker containers and KVM-based virtual machines, such as the Android emulator.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/runners.mdx",
+        "content_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
+        "heading": "Operating systems",
+        "heading_anchor": "operating-systems",
+        "line_end": 79,
+        "line_start": 79,
+        "path": "src/content/docs/factories/runners.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/runners/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5b043b2d4795ba43fa2e4e63cf4e116b0b3688223facc797e0adec0920c4590b",
+      "claim_id": "sha256:c9719eb10e9e39633eb4b1b446888cafd35d6bf816ae97e67ac6cf33cd84392e",
+      "entity": "warp-hosted-macos-runner",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-os-version",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "    Warp-hosted macOS runners execute the agent in a fresh VM on Apple Silicon. Choose macOS 14, 15, 26, or 27. If no version is specified, Warp uses macOS 26.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/runners.mdx",
+        "content_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
+        "heading": "Operating systems",
+        "heading_anchor": "operating-systems",
+        "line_end": 82,
+        "line_start": 82,
+        "path": "src/content/docs/factories/runners.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/runners/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 26,
+        "raw": "26",
+        "type": "version"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:859315e7ec54b3779297ae71e2975d1e50a32ca434d8e39d450d2565c11a947a",
+      "claim_id": "sha256:8a56b36be4b907f682b9f81a4023aaff105004aee76e3fd27b00fa04b3877b69",
+      "entity": "warp-hosted-windows-runner",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "architectures",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "    Windows runners are available for Warp-hosted execution and run each agent in a fresh Windows VM. They support x86-64 architecture only and don't accept a Docker image as the runner's base image or expose a custom Windows image setting.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/runners.mdx",
+        "content_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
+        "heading": "Operating systems",
+        "heading_anchor": "operating-systems",
+        "line_end": 98,
+        "line_start": 98,
+        "path": "src/content/docs/factories/runners.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/runners/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "x86-64"
+        ],
+        "raw": [
+          "x86-64"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:465bc02d770a4d43d62a3c63842dc7609edbbc910245194d7a79b77b02fa2121",
+      "claim_id": "sha256:cbf2560221a05bcea6d4c94ab1b5e12cca0c15785cf3bdb9623a05487200175a",
+      "entity": "warp-hosted-windows-runner",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "custom-base-image-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "    Windows runners are available for Warp-hosted execution and run each agent in a fresh Windows VM. They support x86-64 architecture only and don't accept a Docker image as the runner's base image or expose a custom Windows image setting.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/runners.mdx",
+        "content_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
+        "heading": "Operating systems",
+        "heading_anchor": "operating-systems",
+        "line_end": 98,
+        "line_start": 98,
+        "path": "src/content/docs/factories/runners.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/runners/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7a607bb0925244a4576c3ce1fdf0de42088ed6dec6efcab6e18d536d8111be5b",
+      "claim_id": "sha256:79712eb08f328e47879e92d3a2218fa830cc675338b09dfef1fcd150c11832e6",
+      "entity": "warp-runtime",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "bundled-forge-clis",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp bundles GitHub CLI (`gh`), GitLab CLI (`glab` 1.126.0), and `jq` with the runner runtime. On Windows and macOS VMs, the VM's preinstalled `gh` and `jq` appear earlier on `PATH` and take precedence over Warp's bundled copies. Run `gh --version`, `glab --version`, and `jq --version` to confirm the active versions in your runner.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/runners.mdx",
+        "content_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
+        "heading": "Warp-supplied CLI tools",
+        "heading_anchor": "warp-supplied-cli-tools",
+        "line_end": 202,
+        "line_start": 202,
+        "path": "src/content/docs/factories/runners.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/runners/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "gh",
+          "glab"
+        ],
+        "raw": [
+          "gh",
+          "glab"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:acb87bda1c6e1e9f1dfbe44fd7f2396d209941d8ad8b24788c5e06e6c6adef59",
+      "claim_id": "sha256:94bf70472595a1542928bd3e4d30aa6cc80f2e4225f69b9cde296ca080ac8b23",
+      "entity": "runner-update-setup-command",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "appends-commands",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can set `--vcpus` and `--memory-gb` independently whether you identify the runner by UID or `--name`; the value you don't pass is preserved. Passing `--setup-command` (`-c`) replaces the runner's existing setup commands instead of appending to them, so repeat `--setup-command` for every command you want to keep. Updates can change the name, description, setup commands, compute size, or sandbox image without recreating the runner.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/runners.mdx",
+        "content_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
+        "heading": "Update by name when you don't have the UID",
+        "heading_anchor": "update-by-name-when-you-dont-have-the-uid",
+        "line_end": 264,
+        "line_start": 264,
+        "path": "src/content/docs/factories/runners.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/runners/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "be8b2497546928816a9ecf956657f89661ee94f41541e9c7cc4ada2c9966dc81",
   "path": "src/content/docs/factories/runners.mdx",
   "schema_version": 1
 }

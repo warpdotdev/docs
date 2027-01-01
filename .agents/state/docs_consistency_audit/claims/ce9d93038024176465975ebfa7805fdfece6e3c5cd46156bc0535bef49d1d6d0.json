@@ -1,6 +1,53 @@
 {
-  "claims": [],
-  "page_sha256": "970331a821289b0f42874d0cae5c6e3414377c0c9dd4e74c820cea5f4dbde4bf",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:0b7e62915c73df08580e8c58753daf6d0d838f35258492504a8a25bbfc17d8b0",
+      "claim_id": "sha256:b6b5186985978cbb122eb17a8b73b98bf3d41f26aa2d3f043b3c7ed7e2b8ab1f",
+      "confidence": "high",
+      "entity": "startup-shell",
+      "polarity": "affirmed",
+      "predicate": "unix-support",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp tries to load your login shell by default. On macOS and Linux, Warp supports bash, fish, zsh, and PowerShell (pwsh). On Windows, use the [platform-specific list](#using-warp-with-shells-on-windows). If your login shell is not supported, Warp shows a banner and loads the default shell listed below:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/supported-shells.mdx",
+        "content_sha256": "88201fc3fd2b2e6fa04085b1473f22dfe58747a4ac92b276d920629fa88f7628",
+        "heading": "Warp default shell",
+        "heading_anchor": "warp-default-shell",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/getting-started/supported-shells.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/supported-shells/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": [
+          "bash-fish-zsh-pwsh"
+        ],
+        "raw": [
+          "bash-fish-zsh-pwsh"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "88201fc3fd2b2e6fa04085b1473f22dfe58747a4ac92b276d920629fa88f7628",
   "path": "src/content/docs/getting-started/supported-shells.mdx",
   "schema_version": 1
 }

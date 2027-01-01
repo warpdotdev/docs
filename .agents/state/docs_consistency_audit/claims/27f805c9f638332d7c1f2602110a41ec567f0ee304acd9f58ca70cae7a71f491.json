@@ -1,0 +1,49 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:c6f5092ce97d124319d7374eaaf4004413f0d8b6730f60b4b623c9b0839d5619",
+      "claim_id": "sha256:ccb980bc025deefa6325d25a3c52b114c0226e1e68ac1d5e30a5b5c92c65b0d2",
+      "confidence": "high",
+      "entity": "self-hosted-runner-task-assignment",
+      "polarity": "affirmed",
+      "predicate": "requires-inbound-port",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Self-hosted runners connect outbound to Warp; task assignment does not require an inbound firewall port. Allow the required destinations from both the self-hosted runner and the task runtime. A connected self-hosted runner does not confirm that a task container or Pod has the same access.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/security-and-networking.mdx",
+        "content_sha256": "42be8ae7cc9a6ff8107e5138d66901caeb1a059d1c955aaf5953f5d51e8343c9",
+        "heading": "Network requirements",
+        "heading_anchor": "network-requirements",
+        "line_end": 33,
+        "line_start": 33,
+        "path": "src/content/docs/factories/self-hosting/security-and-networking.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/security-and-networking/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "42be8ae7cc9a6ff8107e5138d66901caeb1a059d1c955aaf5953f5d51e8343c9",
+  "path": "src/content/docs/factories/self-hosting/security-and-networking.mdx",
+  "schema_version": 1
+}

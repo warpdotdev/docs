@@ -1,6 +1,52 @@
 {
-  "claims": [],
-  "page_sha256": "e17549d9557ed353c344f43c57db6cff47f48eaf36b76a88425d4ff8e8f3ec9e",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:aee42f71479653dd80572527a86ab78691728fc7ae6711af7809905e7653020a",
+      "claim_id": "sha256:a091d4911fdd03a2f9d2790df91e67849f57eb45c2fe745008421f9583f2ef67",
+      "entity": "conversation-shell-commands",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-included-as-context",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Commands you run inside an agent conversation are automatically included as context for your next prompt.",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/agent-context",
+        "canonical_route": "/agents/local-agents/agent-context",
+        "content_sha256": "101e229301699480630c0d47473b49093bbe7f9061db6cb38ac6c4e1e9258207",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/agents/local-agents/agent-context/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/agent-context/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "101e229301699480630c0d47473b49093bbe7f9061db6cb38ac6c4e1e9258207",
   "path": "src/content/docs/agents/local-agents/agent-context/index.mdx",
   "schema_version": 1
 }

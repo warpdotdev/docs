@@ -1,6 +1,236 @@
 {
-  "claims": [],
-  "page_sha256": "ec04c22a89f9afa025cb1e4d1c30b43c1d1e56cd81fc33c02407e0313848ca72",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:f152151cf963a45063b71c9a639247c5f6c64b8eae6ba24f3f79899bd7425a27",
+      "claim_id": "sha256:3d1cf3525d4d6d2c31f41fe10b889ef6a60fe844d728e176b9168f925e6a2c09",
+      "entity": "external_authentication_required",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "http-status",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **HTTP Status:** `401 Unauthorized`",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/external-authentication-required.mdx",
+        "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/external-authentication-required",
+        "content_sha256": "c1f099a1151340fdb6a9bb3c397ae7dcdf598fb56896b3c096d73b929bc64639",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/external-authentication-required.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/external-authentication-required/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "api",
+      "value": {
+        "normalized": 401,
+        "raw": 401,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9458577d69d6492fbac35addcbac8a2da5aa42a8bcadf26a8c5eb4dfc76c2492",
+      "claim_id": "sha256:bcf9ec1e97459e67c73082ebb2a36b360f9f67d32600058c970ad1a72b22d3bf",
+      "entity": "external_authentication_required",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "retryable",
+      "qualifiers": {
+        "actors": [
+          "automatic-retry"
+        ],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Retryable:** No",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/external-authentication-required.mdx",
+        "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/external-authentication-required",
+        "content_sha256": "c1f099a1151340fdb6a9bb3c397ae7dcdf598fb56896b3c096d73b929bc64639",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/external-authentication-required.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/external-authentication-required/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "api",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0dc8ec9523921484ebf3d5bd98475079f2f61e1e98dd361ec5108ab410659f41",
+      "claim_id": "sha256:27071e764c81cd7d14f7918a8067c5ef224cbc88b05cb48c46e668a91c467fff",
+      "entity": "external_authentication_required",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "task-terminal-state",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Task State:** FAILED",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/external-authentication-required.mdx",
+        "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/external-authentication-required",
+        "content_sha256": "c1f099a1151340fdb6a9bb3c397ae7dcdf598fb56896b3c096d73b929bc64639",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/external-authentication-required.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/external-authentication-required/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "api",
+      "value": {
+        "normalized": [
+          "FAILED"
+        ],
+        "raw": [
+          "FAILED"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:26143375b63859c448fd4491294a00e91955afc8df53bc3a1b167c34dcc50ff4",
+      "claim_id": "sha256:f52100dee199c68d5361802441fc43bf33039e40230ad321914e77c108224774",
+      "entity": "external_authentication_required",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "extra-metadata-fields",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "## Additional metadata fields\n\nThis error includes extra fields beyond the standard response format:\n\n* **`provider`** \u2014 The external service name (for example, `\"github\"`, `\"slack\"`, `\"linear\"`)\n* **`auth_url`** \u2014 A URL to complete the authorization flow (when available)\n* **`inaccessible_repos`** \u2014 A list of repository names the agent cannot access (when applicable)\n\n---\n",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/external-authentication-required.mdx",
+        "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/external-authentication-required",
+        "content_sha256": "c1f099a1151340fdb6a9bb3c397ae7dcdf598fb56896b3c096d73b929bc64639",
+        "heading": "Additional metadata fields",
+        "heading_anchor": "additional-metadata-fields",
+        "line_end": 40,
+        "line_start": 31,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/external-authentication-required.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/external-authentication-required/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "security",
+      "value": {
+        "normalized": [
+          "provider",
+          "auth_url",
+          "inaccessible_repos"
+        ],
+        "raw": [
+          "provider",
+          "auth_url",
+          "inaccessible_repos"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7942003fc0eca406070e42755f3d1f063472fa27b3771f2951e8114c75d184ac",
+      "claim_id": "sha256:d86a90cd79f6f5ef70b52ded68fbaf2dfcea04b5c5da81d71e914765f3df5714",
+      "entity": "slack-linear-account-matching",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "email-must-match-warp-account",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Ensure your Slack or Linear account is associated with the same email as your Warp account.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/external-authentication-required.mdx",
+        "canonical_route": "/factories/api-and-sdk/troubleshooting/errors/external-authentication-required",
+        "content_sha256": "c1f099a1151340fdb6a9bb3c397ae7dcdf598fb56896b3c096d73b929bc64639",
+        "heading": "Account matching failed",
+        "heading_anchor": "account-matching-failed",
+        "line_end": 109,
+        "line_start": 109,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/external-authentication-required.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/external-authentication-required/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "security",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "c1f099a1151340fdb6a9bb3c397ae7dcdf598fb56896b3c096d73b929bc64639",
   "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/external-authentication-required.mdx",
   "schema_version": 1
 }

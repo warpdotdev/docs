@@ -1,0 +1,132 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:cf242860dbbfdb2f1e13f5255f10d80bca15db6804aed7a05a37015c45958c0d",
+      "claim_id": "sha256:96eddde34c023d38dc751e5dccf0537ee2a1437781242d680dcf3d3c47ed0129",
+      "entity": "customer-hosted-factory-components",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "eligible-plans",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| **Plan availability** | Start, Scale, and Enterprise | Enterprise only |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/shared-components.mdx",
+        "content_sha256": "95d68a11b50d7c5db8bf1302557c066f991e6b827e944d1af9bc4c57f2781fa5",
+        "heading": "Warp-hosted vs. hosting your own",
+        "heading_anchor": "warp-hosted-vs-hosting-your-own",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/factories/shared-components.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/shared-components/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "ENTERPRISE"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:97f48dbb7e8746981249c50b183205b8f741e79d72d1b1b3670e456639903ffc",
+      "claim_id": "sha256:069f225982403e29a785c8edc2e99877d1351f48898d11fd6aa806427c43fe10",
+      "entity": "customer-hosted-factory-components",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "support-dashboard-eject",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| **Customization** | `extends`, `params`, overlays, and dashboard **Eject** (Warp-managed definitions) | `extends`, local `@<alias>/<name>` overrides, and `factory.yaml` settings overrides (no dashboard **Eject**) |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/shared-components.mdx",
+        "content_sha256": "95d68a11b50d7c5db8bf1302557c066f991e6b827e944d1af9bc4c57f2781fa5",
+        "heading": "Warp-hosted vs. hosting your own",
+        "heading_anchor": "warp-hosted-vs-hosting-your-own",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/factories/shared-components.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/shared-components/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7f7c06d329a92d5198422f93c7f7faeb86fcc8f34d22f1e9b2a1d44799251a1d",
+      "claim_id": "sha256:c8ce8990bd05feab735d80ba10e4760a856ca53c7ca0bfe6be386a1aac88c6ff",
+      "entity": "factory-component-version-ranges",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "receive-compatible-updates-automatically",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Caret and tilde ranges** - Use ranges such as `^1` (compatible updates within major version 1) or `~1.0` (patch updates within `1.0.x`) to receive compatible updates automatically.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/shared-components.mdx",
+        "content_sha256": "95d68a11b50d7c5db8bf1302557c066f991e6b827e944d1af9bc4c57f2781fa5",
+        "heading": "Version references and constraints",
+        "heading_anchor": "version-references-and-constraints",
+        "line_end": 71,
+        "line_start": 71,
+        "path": "src/content/docs/factories/shared-components.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/shared-components/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "95d68a11b50d7c5db8bf1302557c066f991e6b827e944d1af9bc4c57f2781fa5",
+  "path": "src/content/docs/factories/shared-components.mdx",
+  "schema_version": 1
+}

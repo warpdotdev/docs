@@ -1,0 +1,92 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:ffa8e4e6e4fbc3ff034a57f01d85e6d1d1d95e496b316426c6716cc7022e3d40",
+      "claim_id": "sha256:d8fd84824abb3be81c4b40f56950b61a3a0993572f84a989e8c2b5ecf8df9d24",
+      "entity": "blueprint-destination",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "supported-targets",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The destination must be a sibling stage or `end`. The order of stage declarations does not set execution order. If no condition fits, the coordinator asks for the missing decision rather than silently treating the work as complete.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints/routes.mdx",
+        "content_sha256": "31484563f9dcfb0e3853e1cccfd24095e613146a20489eda318cf00fe9969604",
+        "heading": "Return review findings for revision",
+        "heading_anchor": "return-review-findings-for-revision",
+        "line_end": 70,
+        "line_start": 70,
+        "path": "src/content/docs/factories/blueprints/routes.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/routes/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "sibling stage",
+          "end"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3438b17f5649881ce545ee13afd6ad0ea8fd68dcd342721daf4174f5c3591208",
+      "claim_id": "sha256:3954388dada5ae6dd56b271bf7fbbfb6e4fdccc773a7fdc43368eca1560766d8",
+      "entity": "blueprint-stage-order",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "controls-execution-order",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The destination must be a sibling stage or `end`. The order of stage declarations does not set execution order. If no condition fits, the coordinator asks for the missing decision rather than silently treating the work as complete.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/blueprints/routes.mdx",
+        "content_sha256": "31484563f9dcfb0e3853e1cccfd24095e613146a20489eda318cf00fe9969604",
+        "heading": "Return review findings for revision",
+        "heading_anchor": "return-review-findings-for-revision",
+        "line_end": 70,
+        "line_start": 70,
+        "path": "src/content/docs/factories/blueprints/routes.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/blueprints/routes/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "31484563f9dcfb0e3853e1cccfd24095e613146a20489eda318cf00fe9969604",
+  "path": "src/content/docs/factories/blueprints/routes.mdx",
+  "schema_version": 1
+}

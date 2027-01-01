@@ -1,6 +1,141 @@
 {
-  "claims": [],
-  "page_sha256": "8f2fc93fd4180a97088c58f4eef37a28ff9118c71d15ad5f3bec3d916c1bc59d",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:b65c331d1b68823425d28645d6c8404ef68e4124dfea97022583c7d831959093",
+      "claim_id": "sha256:3662b499f90018fcaa26a4d11e610075b6b328c70dd041c726f76eb19e1f6888",
+      "confidence": "high",
+      "entity": "trigger-filters",
+      "polarity": "affirmed",
+      "predicate": "match-mode",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Every filter must match** - A trigger that sets both a team and a label matches only events carrying both.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automations.mdx",
+        "content_sha256": "79ba27e5ae156eaf32dec10f084ac60be0f39fc160daeb9dd555af033af2f154",
+        "heading": "How matching works",
+        "heading_anchor": "how-matching-works",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/factories/automations.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automations/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "automations",
+      "value": {
+        "normalized": [
+          "all"
+        ],
+        "raw": [
+          "all"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9d8f250845ae64d8d473e326b5613233606cb77b2ef674b23a54523ebf1f8708",
+      "claim_id": "sha256:5681d226bec61a88a60008f559f16720b360f56b12b118fff75f44620937cc5a",
+      "confidence": "high",
+      "entity": "github-skip-bots",
+      "polarity": "affirmed",
+      "predicate": "default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Empty optional list filters don't restrict matching** - Provider defaults still apply: [GitHub triggers skip bot events by default](/factories/integrations/github/#events-from-bots-dont-start-work), with `skip_bots` set to `all` when omitted.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automations.mdx",
+        "content_sha256": "79ba27e5ae156eaf32dec10f084ac60be0f39fc160daeb9dd555af033af2f154",
+        "heading": "How matching works",
+        "heading_anchor": "how-matching-works",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/factories/automations.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automations/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "automations",
+      "value": {
+        "normalized": [
+          "all"
+        ],
+        "raw": [
+          "all"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:86da4f1847232e1bdac6dfb3d4f6faeffe3c26b271fad6c5d8c07e636b766310",
+      "claim_id": "sha256:5573df3783da861f015bba6da827ae28460f765afb0eaf292dfdc0fc8064e8c9",
+      "confidence": "high",
+      "entity": "repository-managed-automations",
+      "polarity": "affirmed",
+      "predicate": "dashboard-read-only",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can edit custom automations and the defaults Warp creates when you connect a provider. If your definition lives in an external repository, the Automations page is read-only; edit the [definition files](#filters-in-definitions-as-code) instead.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/automations.mdx",
+        "content_sha256": "79ba27e5ae156eaf32dec10f084ac60be0f39fc160daeb9dd555af033af2f154",
+        "heading": "Edit filters on an automation",
+        "heading_anchor": "edit-filters-on-an-automation",
+        "line_end": 50,
+        "line_start": 50,
+        "path": "src/content/docs/factories/automations.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/automations/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "79ba27e5ae156eaf32dec10f084ac60be0f39fc160daeb9dd555af033af2f154",
   "path": "src/content/docs/factories/automations.mdx",
   "schema_version": 1
 }

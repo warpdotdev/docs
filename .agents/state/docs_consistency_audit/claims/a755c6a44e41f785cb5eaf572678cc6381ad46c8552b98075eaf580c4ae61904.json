@@ -1,6 +1,48 @@
 {
-  "claims": [],
-  "page_sha256": "786a0d144820e74e9959184f671b45f76dafc1d50b4e98b8a3c15b3c809b98f6",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:d5e1dc77029742f551235b29e00805c27c454851a0e09bc5699b6abfed7bcddc",
+      "claim_id": "sha256:100ad4b2cd675347092475fcb9fd4af29740ba4948a247464cc011ed5d9aeacf",
+      "entity": "self-hosted-worker-hosts",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "musl-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Verify Docker is running (`docker info`) and that the daemon platform is `linux/amd64` or `linux/arm64`. Musl-based (Alpine) worker hosts are not supported.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/quickstart.mdx",
+        "content_sha256": "3a9e18379f3599cde25a239fbc6c19e73e6aef48b04d42e035de8fae2e26c895",
+        "heading": "Troubleshooting",
+        "heading_anchor": "troubleshooting",
+        "line_end": 91,
+        "line_start": 91,
+        "path": "src/content/docs/factories/self-hosting/quickstart.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/quickstart/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "3a9e18379f3599cde25a239fbc6c19e73e6aef48b04d42e035de8fae2e26c895",
   "path": "src/content/docs/factories/self-hosting/quickstart.mdx",
   "schema_version": 1
 }

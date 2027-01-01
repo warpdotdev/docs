@@ -1,6 +1,92 @@
 {
-  "claims": [],
-  "page_sha256": "d31e1ff2470fcb7b5b78f32b4142e0e3481a39392a39e4dd9d606a41f4a26e1f",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:3c51b52ced187d2458ce2e7865b9ee7833874e767a62fe62956af0572d933029",
+      "claim_id": "sha256:bfc688c56d23ccb4217278fdcd2a637f276421394bb7c55289d6170fecc29f65",
+      "entity": "codebase-indexing",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "persists-source-code",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "During indexing, your code is sent to Warp's servers for processing where embeddings are created and stored. The code itself is not saved\u2014only the embeddings are persisted. This allows agents to understand your codebase structure and context without storing your actual source code.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
+        "content_sha256": "da60bec7ad3745cfb87a1cfe56f053196ddfd3670f96ab6a041d7017d4354f12",
+        "heading": "Codebase Context",
+        "heading_anchor": "codebase-context",
+        "line_end": 119,
+        "line_start": 119,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-developers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f80c363e6c2de284506e4200240f46a5ac2e5cd0f3819803d681fcbb64db2833",
+      "claim_id": "sha256:aa006caa7654e38f0fb784f4347acee2dbd04bf14011610b8f0a2ffbb1dd325e",
+      "entity": "codebase-indexing",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "honors-ignore-files",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* Files excluded in `.gitignore` or `.warpindexingignore` are automatically skipped",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
+        "content_sha256": "da60bec7ad3745cfb87a1cfe56f053196ddfd3670f96ab6a041d7017d4354f12",
+        "heading": "Codebase Context",
+        "heading_anchor": "codebase-context",
+        "line_end": 115,
+        "line_start": 115,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-developers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          ".gitignore",
+          ".warpindexingignore"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "da60bec7ad3745cfb87a1cfe56f053196ddfd3670f96ab6a041d7017d4354f12",
   "path": "src/content/docs/enterprise/getting-started/getting-started-developers.mdx",
   "schema_version": 1
 }

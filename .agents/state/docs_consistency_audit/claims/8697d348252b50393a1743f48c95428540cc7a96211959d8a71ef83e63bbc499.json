@@ -1,6 +1,89 @@
 {
-  "claims": [],
-  "page_sha256": "257214367886d5d1ae282256ea195df704816f4eb312761c4fdc6b324cd3109c",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:868d3f43751d3d9d1167269fba92a92bac9f95c5aff37ca69db03dcecdeb6b50",
+      "claim_id": "sha256:8ac977aad5a6d606d007ac87daebd975bf1794768c736a01c8e178d5f1b962a4",
+      "entity": "insufficient_credits",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "http-status",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **HTTP Status:** `403 Forbidden`",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx",
+        "content_sha256": "be13466b44695fb2228fe24d88e4621907ec1a5192ef9d211a0f3915fd180ce3",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": 403,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1c188d5d1ed9e909955b10ff64ef90ec92c9180b9fc01ad8521bc7a308335861",
+      "claim_id": "sha256:5087b6f2f931b21e3f175a88d9f54d9c2797f22643c6e1736a8b69066de89c60",
+      "entity": "insufficient_credits",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "terminal-task-state",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Task State:** FAILED",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx",
+        "content_sha256": "be13466b44695fb2228fe24d88e4621907ec1a5192ef9d211a0f3915fd180ce3",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/insufficient-credits/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": "FAILED",
+        "type": "free-text"
+      }
+    }
+  ],
+  "page_sha256": "be13466b44695fb2228fe24d88e4621907ec1a5192ef9d211a0f3915fd180ce3",
   "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/insufficient-credits.mdx",
   "schema_version": 1
 }

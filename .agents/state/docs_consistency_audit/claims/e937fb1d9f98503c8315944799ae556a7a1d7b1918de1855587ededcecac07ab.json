@@ -1,6 +1,53 @@
 {
-  "claims": [],
-  "page_sha256": "70ccb46ad58ecd9ef12ea05900d3bbe9e7b0109d9d6d079e50cc6f0350f73686",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:071b056a01d4c50edc4d4f9ef0b20fc5d4d27499ab72ab06681d4e7daa28608d",
+      "claim_id": "sha256:b0973f527ac6fe6466eca37c1bcc6395fc2ad042c4bd849f2ba824ba3e36ca20",
+      "confidence": "high",
+      "entity": "mattermost-outgoing-webhook",
+      "polarity": "affirmed",
+      "predicate": "channel-scope",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "1. Select **Add Outgoing Webhook** and choose the channel to watch. Outgoing webhooks only work in public channels; use a [slash command](https://developers.mattermost.com/integrate/slash-commands/) instead for private channels or DMs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/external-tools/build-a-mattermost-bot-for-warp-factories.mdx",
+        "content_sha256": "b6cb7497648f108f18d3f75f290f48abcd2a75d2833bb4f7e82cf8bee450f1c6",
+        "heading": "2. Create an outgoing webhook in Mattermost",
+        "heading_anchor": "2-create-an-outgoing-webhook-in-mattermost",
+        "line_end": 39,
+        "line_start": 39,
+        "path": "src/content/docs/guides/external-tools/build-a-mattermost-bot-for-warp-factories.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/external-tools/build-a-mattermost-bot-for-warp-factories/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": [
+          "public-channels-only"
+        ],
+        "raw": [
+          "public-channels-only"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "b6cb7497648f108f18d3f75f290f48abcd2a75d2833bb4f7e82cf8bee450f1c6",
   "path": "src/content/docs/guides/external-tools/build-a-mattermost-bot-for-warp-factories.mdx",
   "schema_version": 1
 }

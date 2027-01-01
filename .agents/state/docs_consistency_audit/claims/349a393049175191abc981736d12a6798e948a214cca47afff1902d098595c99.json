@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "9a157d7fa2c945f5f648014ca7a9696e588d307ab651c0eeb183bf69eb676ada",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:3d922b3170f11110d07f5bfd9e46eaa39e6b1dbc4abceb855348613cfaa74dfc",
+      "claim_id": "sha256:ede833cb24399b9910f4f797512a609cc054152166e69ca388d57d0f21d3f604",
+      "confidence": "high",
+      "entity": "secret-redaction",
+      "polarity": "affirmed",
+      "predicate": "can-redact-before-agent-visibility",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "This tutorial shows how to use Warp\u2019s **Rules** to prevent agents or collaborators from exposing sensitive information while coding or sharing output. Whether you\u2019re pair-programming, streaming, or reviewing code, Warp can automatically redact secrets before they\u2019re ever seen by an agent.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/devops/how-to-prevent-secrets-from-leaking.mdx",
+        "content_sha256": "167fa78a06e07c0cf1c294119514b9d192c75ab71437868c8ae12bf648026a44",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/guides/devops/how-to-prevent-secrets-from-leaking.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/devops/how-to-prevent-secrets-from-leaking/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "167fa78a06e07c0cf1c294119514b9d192c75ab71437868c8ae12bf648026a44",
   "path": "src/content/docs/guides/devops/how-to-prevent-secrets-from-leaking.mdx",
   "schema_version": 1
 }

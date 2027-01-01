@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "f00867c6892ba999660710d98f88ae62d991dd803661a5f852f456f4c5259329",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:17d0cc4a51cd2958d94482ec2101af1543cddf825c65a67879e61614a4bf3a43",
+      "claim_id": "sha256:1b2912cd47546db98a987d2ff678459d1ee5606c26b22289a5cd2432a285224b",
+      "confidence": "high",
+      "entity": "agent-planning",
+      "polarity": "affirmed",
+      "predicate": "supports-planning-models",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Warp supports _planning models_, where the AI generates a detailed roadmap before coding.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/build-an-app-in-warp/building-a-real-time-chat-app-github-mcp-railway.mdx",
+        "content_sha256": "108196b52abf23b4305aa465bd31505b823957d2cae8e97df332f0596b80513e",
+        "heading": "Overview",
+        "heading_anchor": "overview",
+        "line_end": 48,
+        "line_start": 48,
+        "path": "src/content/docs/guides/build-an-app-in-warp/building-a-real-time-chat-app-github-mcp-railway.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/build-an-app-in-warp/building-a-real-time-chat-app-github-mcp-railway/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "108196b52abf23b4305aa465bd31505b823957d2cae8e97df332f0596b80513e",
   "path": "src/content/docs/guides/build-an-app-in-warp/building-a-real-time-chat-app-github-mcp-railway.mdx",
   "schema_version": 1
 }

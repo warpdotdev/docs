@@ -1,0 +1,48 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:e0c2a4cfcd56568b7ff3a233bdf8c6ca6980bf72c09e933c79bc36fef3d3bee9",
+      "claim_id": "sha256:fec0ae7d3b1487547d4b9a320397cac9d8b59996f2918195744a42e5b97c6ccd",
+      "entity": "approved-issues-recipe",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "uses-independent-review",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The foreman coordinates implementation and independent review in this [recipe](/factories/use-cases/), requesting research or a specification when needed.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/use-cases/issue-implementation.mdx",
+        "content_sha256": "4e8ee9fa1bec03bb99f4b8bd1e4022e870ba876d36d9254086a1643c33babe5b",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 12,
+        "line_start": 12,
+        "path": "src/content/docs/factories/use-cases/issue-implementation.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/use-cases/issue-implementation/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "4e8ee9fa1bec03bb99f4b8bd1e4022e870ba876d36d9254086a1643c33babe5b",
+  "path": "src/content/docs/factories/use-cases/issue-implementation.mdx",
+  "schema_version": 1
+}

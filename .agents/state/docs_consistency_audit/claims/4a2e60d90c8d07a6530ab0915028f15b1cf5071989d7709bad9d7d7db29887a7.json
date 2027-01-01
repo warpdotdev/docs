@@ -1,5 +1,48 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:34e397faf1a63d06dc82352c9860a9c396e537249ec589792316d5bdf9a5338d",
+      "claim_id": "sha256:f32325b779ca4a3b4c6fd08b6bcb4d145a2344aca97fcc3d242b2f05bb578ed7",
+      "confidence": "high",
+      "entity": "code-review-panel",
+      "polarity": "affirmed",
+      "predicate": "supports-base-branch-comparison",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Use the Code Review panel to inspect each changed file, compare changes against a base branch, and edit the diff when needed:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/how-to-review-ai-generated-code.mdx",
+        "content_sha256": "267c5c86ea9a95e3d6a1f91943c595f16f015b3a34b8593d465f9aa5baf6a6a3",
+        "heading": "3. Review diffs by file",
+        "heading_anchor": "3-review-diffs-by-file",
+        "line_end": 68,
+        "line_start": 68,
+        "path": "src/content/docs/guides/agent-workflows/how-to-review-ai-generated-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/how-to-review-ai-generated-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "267c5c86ea9a95e3d6a1f91943c595f16f015b3a34b8593d465f9aa5baf6a6a3",
   "path": "src/content/docs/guides/agent-workflows/how-to-review-ai-generated-code.mdx",
   "schema_version": 1

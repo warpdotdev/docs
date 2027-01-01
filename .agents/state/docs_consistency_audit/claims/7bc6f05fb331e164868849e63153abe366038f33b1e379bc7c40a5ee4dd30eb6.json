@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "862324bd623ef26cb9e4d1035b00a1f6a967ffd7737dcb0d277a49d55430f1e1",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:727c591aa0c493000d4f30a32a4f4fa14ad22ef3c56d54333f7ce6e13cb8f18f",
+      "claim_id": "sha256:ccb798e7292c4a13aed14168d29322f1ca316d2c0a8f81e7f062923ae98a0101",
+      "confidence": "high",
+      "entity": "agent-code-generation",
+      "polarity": "affirmed",
+      "predicate": "can-generate-context-aware-tests",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   To solve this, Warp lets you run **precise, context-aware test generation** using better-structured prompts.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/devops/how-to-generate-unit-and-security-tests-to-debug-faster.mdx",
+        "content_sha256": "047c0aa1f084d33e68e75300c89770f9874068df735bce5e873f9ed82fb6e68d",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/guides/devops/how-to-generate-unit-and-security-tests-to-debug-faster.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/devops/how-to-generate-unit-and-security-tests-to-debug-faster/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "047c0aa1f084d33e68e75300c89770f9874068df735bce5e873f9ed82fb6e68d",
   "path": "src/content/docs/guides/devops/how-to-generate-unit-and-security-tests-to-debug-faster.mdx",
   "schema_version": 1
 }

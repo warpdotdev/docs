@@ -1,6 +1,53 @@
 {
-  "claims": [],
-  "page_sha256": "2c9f42863150ced2387c2df0d0643345f0746e0440e7ab80542fadad576e5ca9",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:227750a27680a58080239eaca139388b33cdb97de8650254415e630cf251b44c",
+      "claim_id": "sha256:f5c77f65d7e03522316dfccd0c6e7df4dc7ac467bdfd4d961b9716a74fcb837a",
+      "confidence": "high",
+      "entity": "context7-docs-tool",
+      "polarity": "affirmed",
+      "predicate": "tool-name",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   * This enables the endpoint `getLibraryDocs`, which retrieves live documentation directly from the official sources.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/external-tools/context7-mcp-update-astro-project-with-best-practices.mdx",
+        "content_sha256": "af59ea02319a0153398edd7f53097f2c1e2d866151298d7fcb42f2bbdcd944ca",
+        "heading": "\ud83e\udde0 Overview",
+        "heading_anchor": "overview",
+        "line_end": 52,
+        "line_start": 52,
+        "path": "src/content/docs/guides/external-tools/context7-mcp-update-astro-project-with-best-practices.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/external-tools/context7-mcp-update-astro-project-with-best-practices/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": [
+          "getLibraryDocs"
+        ],
+        "raw": [
+          "getLibraryDocs"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "af59ea02319a0153398edd7f53097f2c1e2d866151298d7fcb42f2bbdcd944ca",
   "path": "src/content/docs/guides/external-tools/context7-mcp-update-astro-project-with-best-practices.mdx",
   "schema_version": 1
 }

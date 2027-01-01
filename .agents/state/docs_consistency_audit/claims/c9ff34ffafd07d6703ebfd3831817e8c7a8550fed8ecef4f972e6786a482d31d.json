@@ -1,6 +1,133 @@
 {
-  "claims": [],
-  "page_sha256": "57ec0d308572c1d03aa4205a523583682b102b7b74831c62603b705ce07255e5",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:a066ac624245948a20b3102f612040803b6e2375b5813dbb2c1dcbcc6f1dd4d7",
+      "claim_id": "sha256:e1fb574a839eca8f044564ff6e0a1e2218e70118de6ed35d35fe82a8f8e09ee4",
+      "entity": "fallback-code-forge-access",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "provides-native-provider-events",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "This setup gives factory agents repository access. It does not add provider-specific events or automations for the code forge.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/code-forges/other-code-forges.mdx",
+        "content_sha256": "f650fc0fbfd9e3673b54317dc1f2ec5698d38e96fb326a265f9e075db1dc07d3",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 14,
+        "line_start": 14,
+        "path": "src/content/docs/factories/code-forges/other-code-forges.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/code-forges/other-code-forges/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:dcf5593e51d6a3ffe9ede1066b4bf0d68e3347d8b29ff72d796cf82e100a589d",
+      "claim_id": "sha256:ea0123f3a3564dcfbaea063cbe9358b407b06c9ccdf66af4099b0aabadbbabd6",
+      "entity": "granted-agent-secrets",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "available-to-setup-commands",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The secret is available to those agents and their runner setup commands as the `CODE_FORGE_TOKEN` environment variable.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/code-forges/other-code-forges.mdx",
+        "content_sha256": "f650fc0fbfd9e3673b54317dc1f2ec5698d38e96fb326a265f9e075db1dc07d3",
+        "heading": "Grant the clone credential",
+        "heading_anchor": "grant-the-clone-credential",
+        "line_end": 54,
+        "line_start": 54,
+        "path": "src/content/docs/factories/code-forges/other-code-forges.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/code-forges/other-code-forges/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fcbf44c99340e618589664d643d7adee9ff28bb13c2abac52b77239a1ff83272",
+      "claim_id": "sha256:1e66c29b26dcf31c3cc7e6d709d8e98802f31f2bd2afff3b9752979454b8b98b",
+      "entity": "runner-setup",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "runs-per-workspace-preparation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Setup commands run each time the runner prepares a workspace. Make the commands safe to run repeatedly.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/code-forges/other-code-forges.mdx",
+        "content_sha256": "f650fc0fbfd9e3673b54317dc1f2ec5698d38e96fb326a265f9e075db1dc07d3",
+        "heading": "Clone the repository from the default runner",
+        "heading_anchor": "clone-the-repository-from-the-default-runner",
+        "line_end": 77,
+        "line_start": 77,
+        "path": "src/content/docs/factories/code-forges/other-code-forges.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/code-forges/other-code-forges/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "f650fc0fbfd9e3673b54317dc1f2ec5698d38e96fb326a265f9e075db1dc07d3",
   "path": "src/content/docs/factories/code-forges/other-code-forges.mdx",
   "schema_version": 1
 }

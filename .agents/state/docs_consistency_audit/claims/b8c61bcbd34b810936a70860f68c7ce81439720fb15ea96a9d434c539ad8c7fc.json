@@ -1,6 +1,53 @@
 {
-  "claims": [],
-  "page_sha256": "9d17a0a13a410dd885d654565112c4ff1b6c709896d1a36f8847fcf1a9a566d4",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:ff6c57cfd8bc59a649b10c823cf22897ade6ec053d03b2fe3abb2196d37fb540",
+      "claim_id": "sha256:22cfcf7ed81b5fb0e0555d9ecbe17ef2e2b3c156bf06ce0cb1cdff1253f48bcc",
+      "confidence": "high",
+      "entity": "remote-mcp",
+      "polarity": "affirmed",
+      "predicate": "server-location",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   A **remote MCP server** runs outside your local machine \u2014 Warp connects to it through a secure network call.\\",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/external-tools/figma-remote-mcp-create-a-website-from-a-figma-file-from-scratch.mdx",
+        "content_sha256": "ac7e57977b141feb928895253654a6fdab404119ab046ca4569bdee9189ea87f",
+        "heading": "Overview",
+        "heading_anchor": "overview",
+        "line_end": 38,
+        "line_start": 38,
+        "path": "src/content/docs/guides/external-tools/figma-remote-mcp-create-a-website-from-a-figma-file-from-scratch.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/external-tools/figma-remote-mcp-create-a-website-from-a-figma-file-from-scratch/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": [
+          "off-device"
+        ],
+        "raw": [
+          "off-device"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "ac7e57977b141feb928895253654a6fdab404119ab046ca4569bdee9189ea87f",
   "path": "src/content/docs/guides/external-tools/figma-remote-mcp-create-a-website-from-a-figma-file-from-scratch.mdx",
   "schema_version": 1
 }

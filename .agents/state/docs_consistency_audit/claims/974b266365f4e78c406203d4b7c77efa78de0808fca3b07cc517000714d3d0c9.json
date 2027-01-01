@@ -1,5 +1,48 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:88c4e1f2b095eac1c9837c2f150d18339e3d862bc1988061052c23d13cc525b4",
+      "claim_id": "sha256:1678debe5bb2b7c68af6063739ba2918db1025b48e893da078b698113d54d446",
+      "confidence": "high",
+      "entity": "claude-code",
+      "polarity": "affirmed",
+      "predicate": "requires-paid-plan-or-api-credits",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **A Claude account with CLI access** \u2014 Claude Code requires a paid plan or API credits. See [Claude Code requirements](https://docs.anthropic.com/en/docs/claude-code/setup) for eligible plans.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/external-tools/how-to-set-up-claude-code.mdx",
+        "content_sha256": "a3045418d58c96d0e53e9f3499260bf4edb4363a0e98e4ff379f17e775ebfb5a",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/guides/external-tools/how-to-set-up-claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/external-tools/how-to-set-up-claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "a3045418d58c96d0e53e9f3499260bf4edb4363a0e98e4ff379f17e775ebfb5a",
   "path": "src/content/docs/guides/external-tools/how-to-set-up-claude-code.mdx",
   "schema_version": 1

@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "e0c7748c30058f725b62648556641dd1216b9020177e855248e7088684c7ba05",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:a762a076526a871cc4d703b6cd04af59814b6260159f78c40f1463e41179d718",
+      "claim_id": "sha256:a0d25eaab25b448632f29d42b694d51b6778e76b25f94a10b339770c1a3ed120",
+      "confidence": "high",
+      "entity": "personal-rules",
+      "polarity": "affirmed",
+      "predicate": "can-guide-code-generation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Once added, Warp\u2019s AI automatically applies these defaults when generating new projects or updating existing ones.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/configuration/how-to-set-tech-stack-preferences-with-rules.mdx",
+        "content_sha256": "0905865efbf05b7280c2719f05dfe90e9d53e018ec93d6d1a70d6581314e2d69",
+        "heading": "Example Rule",
+        "heading_anchor": "example-rule",
+        "line_end": 51,
+        "line_start": 51,
+        "path": "src/content/docs/guides/configuration/how-to-set-tech-stack-preferences-with-rules.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/configuration/how-to-set-tech-stack-preferences-with-rules/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "0905865efbf05b7280c2719f05dfe90e9d53e018ec93d6d1a70d6581314e2d69",
   "path": "src/content/docs/guides/configuration/how-to-set-tech-stack-preferences-with-rules.mdx",
   "schema_version": 1
 }

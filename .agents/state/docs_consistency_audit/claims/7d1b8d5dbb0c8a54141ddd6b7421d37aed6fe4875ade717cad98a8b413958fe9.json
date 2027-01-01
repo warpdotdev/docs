@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "d67c8c0397f9b4095c9b6ed3205efded1f49124d66cb4d43806c15bb8743f85f",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:3bce447b101217308bde4adcb7eb3bf52467dbab54ccfb645a2b4b986877493a",
+      "claim_id": "sha256:e3a4cdbc8e1fc5c59e3d731917d4e16d71aefb590623b3b3e3f249f087246ad9",
+      "confidence": "high",
+      "entity": "agent-codebase-search",
+      "polarity": "affirmed",
+      "predicate": "supports-semantic-and-symbol-search",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Learn how to use Warp\u2019s agents to explore and understand large, unfamiliar codebases \u2014 using semantic and symbol-level search.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/how-to-explain-your-codebase-using-warp-rust-codebase.mdx",
+        "content_sha256": "a654cf887528149f6c32925b16d29489c01db3bcf7eb2144bcf81ac1b27b04fc",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/guides/agent-workflows/how-to-explain-your-codebase-using-warp-rust-codebase.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/how-to-explain-your-codebase-using-warp-rust-codebase/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "a654cf887528149f6c32925b16d29489c01db3bcf7eb2144bcf81ac1b27b04fc",
   "path": "src/content/docs/guides/agent-workflows/how-to-explain-your-codebase-using-warp-rust-codebase.mdx",
   "schema_version": 1
 }

@@ -25,7 +25,7 @@
       "quote": "No code is stored on Warp servers.",
       "source": {
         "canonical_identity": "path:src/content/docs/code/overview.mdx",
-        "content_sha256": "425249be66f242822e06abe955e67f2e87096ba0ca6a5156c6dcb77da6a0f5e5",
+        "content_sha256": "b57c9ed07d00e88bdce8124d85db1a4359216ba580e0fe621298b1b71ccc4f92",
         "heading": "Learn more about code features",
         "heading_anchor": "learn-more-about-code-features",
         "line_end": 97,
@@ -41,9 +41,142 @@
         "normalized": false,
         "type": "boolean"
       }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5d1f1bc5fba80877d745a5e354874542fe368d9be5f7eb7939ef753ea9c578ba",
+      "claim_id": "sha256:b2fd30be532b5fe1f1b64d63a401c540f5235fe5b5567ff3583911b1d4398b30",
+      "entity": "native-code-diffs",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "available-over-ssh",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "ssh"
+        ],
+        "exceptions": [],
+        "install_methods": [
+          "ssh-extension"
+        ],
+        "legacy": false,
+        "operating_systems": [
+          "linux",
+          "macos"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "With the [SSH extension](/terminal/warpify/ssh/#installing-the-ssh-extension) installed on a remote macOS or Linux host, the coding agent applies edits using Warp's native diff tool over SSH.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/overview.mdx",
+        "content_sha256": "b57c9ed07d00e88bdce8124d85db1a4359216ba580e0fe621298b1b71ccc4f92",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 39,
+        "line_start": 39,
+        "path": "src/content/docs/code/overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:804904388b2afdaf5a2e265cecdb50e1b7ac0cb543ef0c1cd42b98fd838e4a6b",
+      "claim_id": "sha256:ad044879a68d60e3f7ef59e239e571c502f8c18ff227dbe03a8828d8553595bc",
+      "entity": "project-initialization",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "rules-filename",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "with an `AGENTS.md` file (filename must be in all caps)",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/overview.mdx",
+        "content_sha256": "b57c9ed07d00e88bdce8124d85db1a4359216ba580e0fe621298b1b71ccc4f92",
+        "heading": "1. Starting a new project",
+        "heading_anchor": "1-starting-a-new-project",
+        "line_end": 78,
+        "line_start": 78,
+        "path": "src/content/docs/code/overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "AGENTS.md",
+        "raw": "AGENTS.md",
+        "type": "path"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3274b54f9a0bc7ffd2e7b52eea07ad235cb24b3d7f694fe7af1818b9f3c0df08",
+      "claim_id": "sha256:6a94d36b4f7eeb40c3adc4b5f7000f132ccb0bfeff512c73392385990c5bcb93",
+      "entity": "project-initialization",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "non-git-folders-auto-initialized",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For non-Git folders, Warp changes into the directory without initialization.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/code/overview.mdx",
+        "content_sha256": "b57c9ed07d00e88bdce8124d85db1a4359216ba580e0fe621298b1b71ccc4f92",
+        "heading": "2. Open an existing repo",
+        "heading_anchor": "2-open-an-existing-repo",
+        "line_end": 84,
+        "line_start": 84,
+        "path": "src/content/docs/code/overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/code/overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
     }
   ],
-  "page_sha256": "425249be66f242822e06abe955e67f2e87096ba0ca6a5156c6dcb77da6a0f5e5",
+  "page_sha256": "b57c9ed07d00e88bdce8124d85db1a4359216ba580e0fe621298b1b71ccc4f92",
   "path": "src/content/docs/code/overview.mdx",
   "schema_version": 1
 }

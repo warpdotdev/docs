@@ -1,6 +1,310 @@
 {
-  "claims": [],
-  "page_sha256": "2cbc44fe4c66aa8774232bb28e74947a138616ba8c81993acb8f4250d2fa1026",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:fb3c792e7cbceec6aaf02f990fea8c53728a0ad3e46471c0150b50ed6412c9b7",
+      "claim_id": "sha256:819e84942712733aa4568e2fa451a065c06ea795ccfdf3883e88eae60c4698e2",
+      "entity": "agent-planning",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "slash-command",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can generate a plan using the `/plan`",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/planning",
+        "canonical_route": "/agents/capabilities/planning",
+        "content_sha256": "de18d70020d1acce0f705099162b309d0763777fb47fd08a7d8b60175ba44e41",
+        "heading": "Creating a plan",
+        "heading_anchor": "creating-a-plan",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/agents/capabilities/planning.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/planning/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "/plan",
+        "raw": "/plan",
+        "type": "flag"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9d4e179a5e6d82d83f9d3847fe463dc07cc67aa0fb1b915951314c3d5ece5cb6",
+      "claim_id": "sha256:1d0196b7b955236a5528299bfb14cfe83033806c96ca58b357a5953c239c79e2",
+      "entity": "agent-planning",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "agent-edits-create-version",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Any update made by the agent **creates a new version**.",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/planning",
+        "canonical_route": "/agents/capabilities/planning",
+        "content_sha256": "de18d70020d1acce0f705099162b309d0763777fb47fd08a7d8b60175ba44e41",
+        "heading": "Reviewing and editing",
+        "heading_anchor": "reviewing-and-editing",
+        "line_end": 37,
+        "line_start": 37,
+        "path": "src/content/docs/agents/capabilities/planning.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/planning/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1eee07daa520f1966105c7288965089de797c413167f1f8af5e2c2c8098e20ed",
+      "claim_id": "sha256:99619ded185e8665a4240f517b0fa85fb3dad87a3663335a809106044d9508db",
+      "entity": "agent-planning",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "selective-execution-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can ask it to execute the full set of steps or only a specific section",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/planning",
+        "canonical_route": "/agents/capabilities/planning",
+        "content_sha256": "de18d70020d1acce0f705099162b309d0763777fb47fd08a7d8b60175ba44e41",
+        "heading": "Executing a plan",
+        "heading_anchor": "executing-a-plan",
+        "line_end": 46,
+        "line_start": 46,
+        "path": "src/content/docs/agents/capabilities/planning.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/planning/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5d15ba34bcc94ac4d07517510e14460bcd0c168ef696bede6b55d1dba816963d",
+      "claim_id": "sha256:9e4bb2f85a4123426d70033a5c62e3e82cd334d55fe86a4e75984e2449a9c5b8",
+      "entity": "agent-planning",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "auto-saves-to-warp-drive",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "disabled-in-profile"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp automatically saves all plans in the _Plans_ folder",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/planning",
+        "canonical_route": "/agents/capabilities/planning",
+        "content_sha256": "de18d70020d1acce0f705099162b309d0763777fb47fd08a7d8b60175ba44e41",
+        "heading": "Saving and sharing",
+        "heading_anchor": "saving-and-sharing",
+        "line_end": 75,
+        "line_start": 75,
+        "path": "src/content/docs/agents/capabilities/planning.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/planning/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:78d7d7f1ce3c6b0c9e920a783719a9b85072c599c445f74bfdae8f8b67bca33c",
+      "claim_id": "sha256:9d849b3f391b9163a6aa002dfbfa9e9072f975a1762e6da25f9a37745ceadbcd",
+      "entity": "agent-planning",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "markdown-export",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can export any plan as Markdown",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/planning",
+        "canonical_route": "/agents/capabilities/planning",
+        "content_sha256": "de18d70020d1acce0f705099162b309d0763777fb47fd08a7d8b60175ba44e41",
+        "heading": "Saving and sharing",
+        "heading_anchor": "saving-and-sharing",
+        "line_end": 82,
+        "line_start": 82,
+        "path": "src/content/docs/agents/capabilities/planning.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/planning/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8baaaf8c203541d1c1f4f5b7f121e8347b809185ca60b30892e2875c08663794",
+      "claim_id": "sha256:839e9a488eebd92cb5a1e7bc10494ac9f1944d1969c7040028e45c34ab60d39e",
+      "entity": "agent-planning",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "auto-sync-configurable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can configure whether your plans will be automatically added and synced to Warp Drive",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/planning",
+        "canonical_route": "/agents/capabilities/planning",
+        "content_sha256": "de18d70020d1acce0f705099162b309d0763777fb47fd08a7d8b60175ba44e41",
+        "heading": "Saving and sharing",
+        "heading_anchor": "saving-and-sharing",
+        "line_end": 98,
+        "line_start": 98,
+        "path": "src/content/docs/agents/capabilities/planning.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/planning/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3ce76d3e5a78da85b34aa7697e8234220087714645f63828cd408e4939faa2f3",
+      "claim_id": "sha256:55c3e97079142f63705eaa910b91bc4c79e24dcd640955aea78ba1a2cd4435e6",
+      "entity": "agent-planning",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "search-reference",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The **@plans** command helps you quickly search for and reopen previously saved plans",
+      "source": {
+        "canonical_identity": "route:/agents/capabilities/planning",
+        "canonical_route": "/agents/capabilities/planning",
+        "content_sha256": "de18d70020d1acce0f705099162b309d0763777fb47fd08a7d8b60175ba44e41",
+        "heading": "Using plans across conversations",
+        "heading_anchor": "using-plans-across-conversations",
+        "line_end": 108,
+        "line_start": 108,
+        "path": "src/content/docs/agents/capabilities/planning.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/capabilities/planning/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "@plans",
+        "raw": "@plans",
+        "type": "flag"
+      }
+    }
+  ],
+  "page_sha256": "de18d70020d1acce0f705099162b309d0763777fb47fd08a7d8b60175ba44e41",
   "path": "src/content/docs/agents/capabilities/planning.mdx",
   "schema_version": 1
 }

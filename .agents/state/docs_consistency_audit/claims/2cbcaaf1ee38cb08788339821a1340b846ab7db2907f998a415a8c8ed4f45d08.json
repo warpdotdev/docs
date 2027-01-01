@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:dacc036d45ce1127ef145161145a86d765098a8b0b349820694e617b4501a43f",
+      "claim_id": "sha256:8c27b4ec50763a8bc87fe17ada02f50630db16b6611502c00dadb309b9f7b87d",
+      "confidence": "high",
+      "entity": "codex-transport",
+      "polarity": "affirmed",
+      "predicate": "linux-macos-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **ACP transport** - Runs over the Agent Client Protocol (ACP) by default on Linux and macOS runners for native streaming and follow-up attachments, falling back to a terminal (PTY) on Windows runners or sandboxes without an ACP adapter. See [Harness transport (ACP)](/factories/harnesses/#harness-transport-acp).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/codex.mdx",
+        "content_sha256": "8cf925ff78aa1c8a0d441fe1ab44b3ecbb41b174e8b38ec9a2949bb7fc7d239f",
+        "heading": "Key features",
+        "heading_anchor": "key-features",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/harnesses/codex.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/codex/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": [
+          "acp"
+        ],
+        "raw": [
+          "acp"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "8cf925ff78aa1c8a0d441fe1ab44b3ecbb41b174e8b38ec9a2949bb7fc7d239f",
+  "path": "src/content/docs/factories/harnesses/codex.mdx",
+  "schema_version": 1
+}

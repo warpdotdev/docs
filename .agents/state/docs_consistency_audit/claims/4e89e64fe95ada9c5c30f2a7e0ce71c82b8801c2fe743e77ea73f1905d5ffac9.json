@@ -1,0 +1,50 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:ebd7157b98b6015622c1e8a1f9cdb80fa5a18741b3fcf902437dbced9c26233a",
+      "claim_id": "sha256:797aa924d70a11f65e79ecaf6509a84282aa9696af74d3a5223b9fabc09c6a43",
+      "entity": "cloud-agent-container",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-root-user",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [
+          "linux"
+        ],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Linux container runs use a non-root user by default. A command fails when it needs root access or writes to a directory that the selected user cannot modify.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/environments/troubleshooting-environments.mdx",
+        "content_sha256": "57661532c8758567969a0a37b44c14e0d97c84fb7f910cde290705cc3c0370c2",
+        "heading": "`Permission denied` or `EACCES`",
+        "heading_anchor": "permission-denied-or-eacces",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/factories/environments/troubleshooting-environments.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/environments/troubleshooting-environments/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "57661532c8758567969a0a37b44c14e0d97c84fb7f910cde290705cc3c0370c2",
+  "path": "src/content/docs/factories/environments/troubleshooting-environments.mdx",
+  "schema_version": 1
+}

@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "29f00a1c034630a19fb43defc2adcc66935118dc5e5ec08915c4b90ecc2f0803",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:8167e42db1672d2856cd2611472a0eea911027250a0969468a630183da1fd4da",
+      "claim_id": "sha256:8b956f04e7abc4594b6cb0a1e8453025f6178637060af5b674228fae4241ba89",
+      "confidence": "high",
+      "entity": "agent-context",
+      "polarity": "affirmed",
+      "predicate": "supports-file-at-mentions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "**Point the agent at key files.** If you know which areas the PR touches, use `@path/to/file` in your prompt to give the agent direct access to those files. This lets it read the surrounding code \u2014 not just the changed lines \u2014 which is important for catching regressions and missing test coverage.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/how-to-review-prs-like-a-senior-dev.mdx",
+        "content_sha256": "823d2c6674ecbaecfde27ba8db981d34f842b5df87eb3897d3d18542d2ed83c8",
+        "heading": "Or, if the branch is checked out locally",
+        "heading_anchor": "or-if-the-branch-is-checked-out-locally",
+        "line_end": 44,
+        "line_start": 44,
+        "path": "src/content/docs/guides/agent-workflows/how-to-review-prs-like-a-senior-dev.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/how-to-review-prs-like-a-senior-dev/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "823d2c6674ecbaecfde27ba8db981d34f842b5df87eb3897d3d18542d2ed83c8",
   "path": "src/content/docs/guides/agent-workflows/how-to-review-prs-like-a-senior-dev.mdx",
   "schema_version": 1
 }

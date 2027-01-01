@@ -1,5 +1,94 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:7b3539010bba8868749fa8621fdbaf725e27b1d34fac068cac873fa2f7b342d0",
+      "claim_id": "sha256:416c45e54e66e17ebcb067a3f01859f127fda2c11c66c86e39d3b9b6be69e4c7",
+      "confidence": "high",
+      "entity": "warp-client",
+      "polarity": "affirmed",
+      "predicate": "open-source-license",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Use the quick-reference table to find what you need, or browse the sections below for more details. If you want to go further than configuration, Warp's client is open source under [AGPL v3](https://github.com/warpdotdev/warp/blob/master/LICENSE-AGPL) \u2014 see [Contributing to Warp](/support-and-community/community/contributing/) to build a custom variant or contribute changes upstream.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/quickstart/customizing-warp.mdx",
+        "content_sha256": "9972a92660e8eee094e2a8940dd0612da6fd6ba7f464991cf2aa6745f648aab1",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 10,
+        "line_start": 10,
+        "path": "src/content/docs/getting-started/quickstart/customizing-warp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/quickstart/customizing-warp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": [
+          "agpl-v3"
+        ],
+        "raw": [
+          "agpl-v3"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4ca99cab3cb701a4f9c2d2a8e5bc2bba31f06fa17043ef6a22786adf052d4ebd",
+      "claim_id": "sha256:1dfc056eb8e8eb43d60f88ec266928bd5f0590d4ab82ca14fa0bff87dfc25295",
+      "confidence": "high",
+      "entity": "tab-config",
+      "polarity": "affirmed",
+      "predicate": "supports-startup-commands",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "| Tab configs | **Settings** > **Features** or `/` menu | Save and restore tab layouts with startup commands |",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/quickstart/customizing-warp.mdx",
+        "content_sha256": "9972a92660e8eee094e2a8940dd0612da6fd6ba7f464991cf2aa6745f648aab1",
+        "heading": "Quick reference",
+        "heading_anchor": "quick-reference",
+        "line_end": 21,
+        "line_start": 21,
+        "path": "src/content/docs/getting-started/quickstart/customizing-warp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/quickstart/customizing-warp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "9972a92660e8eee094e2a8940dd0612da6fd6ba7f464991cf2aa6745f648aab1",
   "path": "src/content/docs/getting-started/quickstart/customizing-warp.mdx",
   "schema_version": 1

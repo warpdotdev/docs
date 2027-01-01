@@ -1,6 +1,369 @@
 {
-  "claims": [],
-  "page_sha256": "5e69ee2a8db25653f83102a836242fc9de1cf0dc6db532c42d02dc7080349808",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:dd869053b105ba4165ec31d8d289f2006691e408e87125558986c362584d19f8",
+      "claim_id": "sha256:93b9eb5d6d4ae403ac1e395f5f894f3a2e05c8f2816f301c533b2da8aabdc72b",
+      "entity": "active-ai",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "can-disable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Active AI features can be disabled",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/active-ai",
+        "canonical_route": "/agents/local-agents/active-ai",
+        "content_sha256": "155882f0c57a41dec4ca9cf2d1b64b94cae7d667e211ac705508700b1caa894a",
+        "heading": "Active AI Recommendations",
+        "heading_anchor": "active-ai-recommendations",
+        "line_end": 11,
+        "line_start": 11,
+        "path": "src/content/docs/agents/local-agents/active-ai.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/active-ai/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f8d9541b52b462a2141678e1ab5da0ab25d89a9a2f658f98c96cd1feb1d560f4",
+      "claim_id": "sha256:19942d3029f920ff89b109b3ae0f1e4270118eb17797931171f9cfa6e89308ef",
+      "entity": "prompt-suggestions",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "redaction-applied-when-enabled",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If [Secret Redaction](/support-and-community/privacy-and-security/secret-redaction/) is enabled, any selected regexes are applied to content sent to Active AI features",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/active-ai",
+        "canonical_route": "/agents/local-agents/active-ai",
+        "content_sha256": "155882f0c57a41dec4ca9cf2d1b64b94cae7d667e211ac705508700b1caa894a",
+        "heading": "Accepting a prompt suggestion",
+        "heading_anchor": "accepting-a-prompt-suggestion",
+        "line_end": 31,
+        "line_start": 31,
+        "path": "src/content/docs/agents/local-agents/active-ai.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/active-ai/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2c40e4c29a249fcf19ae85747792c80bd67cede7617759ff2f4428c93cbe0174",
+      "claim_id": "sha256:df7644646f40b3ff6657d5fc67191ac2f4a3881e32d17a54a9fcd579159607ba",
+      "entity": "next-command",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "redaction-applied",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "[Secret Redaction](/support-and-community/privacy-and-security/secret-redaction/) is automatically applied to any content sent to Active AI features",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/active-ai",
+        "canonical_route": "/agents/local-agents/active-ai",
+        "content_sha256": "155882f0c57a41dec4ca9cf2d1b64b94cae7d667e211ac705508700b1caa894a",
+        "heading": "Next Command",
+        "heading_anchor": "next-command",
+        "line_end": 51,
+        "line_start": 51,
+        "path": "src/content/docs/agents/local-agents/active-ai.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/active-ai/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:14f943fc5c7b71738b32af1939c204200a870433666ba4cd52e0811faa37d1c2",
+      "claim_id": "sha256:237f7cb42db65cb937505970651286a3668c05985ae88bd4ffebdba4b5d685a0",
+      "entity": "next-command",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "available",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [
+          "all"
+        ],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Next Commands are unlimited across all of Warp's plans, including the Free plan.",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/active-ai",
+        "canonical_route": "/agents/local-agents/active-ai",
+        "content_sha256": "155882f0c57a41dec4ca9cf2d1b64b94cae7d667e211ac705508700b1caa894a",
+        "heading": "Billing",
+        "heading_anchor": "billing",
+        "line_end": 60,
+        "line_start": 60,
+        "path": "src/content/docs/agents/local-agents/active-ai.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/active-ai/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "plan-gating",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4eb1a26e9209dabc782f7746926d36af2b169a7fd86b2b534799e2ff01487011",
+      "claim_id": "sha256:997ef3c5c509a4a957c3bd348725324e7c134db0106e77b56b8d610202893bdd",
+      "entity": "prompt-suggestions",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "consumes-usage-balance",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Prompt Suggestions use an LLM to generate prompts based on your terminal session, specifically the most recent block. These suggestions do not count toward your usage balance. However, any accepted prompts run in Agent Mode consume usage as normal. To turn it off, go to **Settings** > **Agents** > **Warp Agent** > **Active AI**.",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/active-ai",
+        "canonical_route": "/agents/local-agents/active-ai",
+        "content_sha256": "155882f0c57a41dec4ca9cf2d1b64b94cae7d667e211ac705508700b1caa894a",
+        "heading": "Accepting a prompt suggestion",
+        "heading_anchor": "accepting-a-prompt-suggestion",
+        "line_end": 29,
+        "line_start": 29,
+        "path": "src/content/docs/agents/local-agents/active-ai.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/active-ai/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing-policy",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:a51a1012cce30d8ad97a65f739c5c6b8f8d33913aaed89085414ad7c0d34fbb0",
+      "claim_id": "sha256:935b19f02216d7630542f2b1dc612390a6b56e2eb61e36befca92760d50f950e",
+      "entity": "accepted-prompt-suggestions",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "consumes-usage-balance",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Prompt Suggestions use an LLM to generate prompts based on your terminal session, specifically the most recent block. These suggestions do not count toward your usage balance. However, any accepted prompts run in Agent Mode consume usage as normal. To turn it off, go to **Settings** > **Agents** > **Warp Agent** > **Active AI**.",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/active-ai",
+        "canonical_route": "/agents/local-agents/active-ai",
+        "content_sha256": "155882f0c57a41dec4ca9cf2d1b64b94cae7d667e211ac705508700b1caa894a",
+        "heading": "Accepting a prompt suggestion",
+        "heading_anchor": "accepting-a-prompt-suggestion",
+        "line_end": 29,
+        "line_start": 29,
+        "path": "src/content/docs/agents/local-agents/active-ai.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/active-ai/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing-policy",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1afb20aee28d53969211de587ee9659fd4fcb8ac81755ad0a6e06e9d61ec2345",
+      "claim_id": "sha256:100a22c96eae07d221430a601b6a1a2299e7e9893d8f22cb181ef10ec118e134",
+      "entity": "suggested-code-diffs",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "consumes-usage-balance",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Suggested Code Diffs do not consume your usage balance. There are maximum limits to the number of code diffs surfaced per month, which scale based on your plan tier. For current plan limits and pricing details, see [Warp Agent pricing](https://www.warp.dev/pricing?product=warp).",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/active-ai",
+        "canonical_route": "/agents/local-agents/active-ai",
+        "content_sha256": "155882f0c57a41dec4ca9cf2d1b64b94cae7d667e211ac705508700b1caa894a",
+        "heading": "Using a suggested code diff",
+        "heading_anchor": "using-a-suggested-code-diff",
+        "line_end": 84,
+        "line_start": 84,
+        "path": "src/content/docs/agents/local-agents/active-ai.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/active-ai/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing-policy",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8ee2b6b30fbeb73c1d50407e97289eb30c0b84fb352e92a50ec94fde6f715466",
+      "claim_id": "sha256:9ad7f5f6965486ca5b1892e7b8d6afbf6fdeb4a51374edddc2ee84afb2bc2267",
+      "entity": "suggested-code-diffs",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "monthly-limit-varies-by-plan",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-app"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Suggested Code Diffs do not consume your usage balance. There are maximum limits to the number of code diffs surfaced per month, which scale based on your plan tier. For current plan limits and pricing details, see [Warp Agent pricing](https://www.warp.dev/pricing?product=warp).",
+      "source": {
+        "canonical_identity": "route:/agents/local-agents/active-ai",
+        "canonical_route": "/agents/local-agents/active-ai",
+        "content_sha256": "155882f0c57a41dec4ca9cf2d1b64b94cae7d667e211ac705508700b1caa894a",
+        "heading": "Using a suggested code diff",
+        "heading_anchor": "using-a-suggested-code-diff",
+        "line_end": 84,
+        "line_start": 84,
+        "path": "src/content/docs/agents/local-agents/active-ai.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/active-ai/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing-policy",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "155882f0c57a41dec4ca9cf2d1b64b94cae7d667e211ac705508700b1caa894a",
   "path": "src/content/docs/agents/local-agents/active-ai.mdx",
   "schema_version": 1
 }

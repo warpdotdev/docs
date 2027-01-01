@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "785cd115cfd4383186814dd8e3645235963ecb9ce30d8babac0cdabe2c43f8fe",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:ccc6c6a5feba8590a7296a6c182e9e0d4a647c2dab00e0c327c1a70e8cf0cc76",
+      "claim_id": "sha256:79dc66cc8485dbf4b7e7b566661780940d9a3c2b845a159f6197d1d7b4fd6399",
+      "confidence": "high",
+      "entity": "interactive-repl-ai",
+      "polarity": "affirmed",
+      "predicate": "not-postgres-only",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Although the example uses PostgreSQL, the same workflow applies to Node.js, Python, MySQL, and other interactive shells.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/devops/how-to-write-sql-commands-inside-a-postgres-repl.mdx",
+        "content_sha256": "28f1d91b412588c0e360dbf68d5bc607ace0103b792b63a3ea97b984b687c359",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/guides/devops/how-to-write-sql-commands-inside-a-postgres-repl.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/devops/how-to-write-sql-commands-inside-a-postgres-repl/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "28f1d91b412588c0e360dbf68d5bc607ace0103b792b63a3ea97b984b687c359",
   "path": "src/content/docs/guides/devops/how-to-write-sql-commands-inside-a-postgres-repl.mdx",
   "schema_version": 1
 }

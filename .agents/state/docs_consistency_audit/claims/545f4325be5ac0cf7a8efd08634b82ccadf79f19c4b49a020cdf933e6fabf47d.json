@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "53f22344467716a7d2ad21f82cf8a8e417f496cdf0050a4f28708026bef97233",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:9425b675c3990184d16ea73a1d89fe0468a2b253620c18cc71860aa7a193da3f",
+      "claim_id": "sha256:b2b4eb44ae3dddfca71e5a060ca9819841686627dec1fc3f1388ae81d443478b",
+      "confidence": "high",
+      "entity": "linear-agent-session",
+      "polarity": "affirmed",
+      "predicate": "requires-linked-warp-account",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* A Warp account linked to your Linear user to start agent sessions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/integrations/linear.mdx",
+        "content_sha256": "1c8eae4470f6ddb8f0f4f20c7b71d088ac1e5b3b41cd5e6926f80b051127acf7",
+        "heading": "Prerequisites",
+        "heading_anchor": "prerequisites",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/integrations/linear.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/integrations/linear/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "1c8eae4470f6ddb8f0f4f20c7b71d088ac1e5b3b41cd5e6926f80b051127acf7",
   "path": "src/content/docs/factories/integrations/linear.mdx",
   "schema_version": 1
 }

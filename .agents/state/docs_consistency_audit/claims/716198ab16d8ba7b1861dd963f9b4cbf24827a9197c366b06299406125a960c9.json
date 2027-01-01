@@ -1,6 +1,53 @@
 {
-  "claims": [],
-  "page_sha256": "43b317f336f489d8e378d1489e1094c36f114964d80c5be74f9b2547e31bfe03",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:04d8155470374b49ba953bcbdac8a8ade23343b5e2545c0a4c8adb7e10ae3a74",
+      "claim_id": "sha256:94c035b06207daedba250afb0ddec001bddbe376d0a3f8e1c58f9e520ca0d0ee",
+      "confidence": "high",
+      "entity": "foreman-handle",
+      "polarity": "affirmed",
+      "predicate": "initial-value",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Setup gives the foreman the same handle as the factory, so `payments` is the factory and `@payments` reaches its foreman from Slack or Linear. See [Foreman name](/factories/factory-agents/#foreman-name).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/index.mdx",
+        "content_sha256": "5d00555a21d288dc1e0ad98e586c7f0e9c804bd0fe9e6d74ff81d49dc3c58f20",
+        "heading": "Foreman and factory workers",
+        "heading_anchor": "foreman-and-factory-workers",
+        "line_end": 62,
+        "line_start": 62,
+        "path": "src/content/docs/factories/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": [
+          "factory-handle"
+        ],
+        "raw": [
+          "factory-handle"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "5d00555a21d288dc1e0ad98e586c7f0e9c804bd0fe9e6d74ff81d49dc3c58f20",
   "path": "src/content/docs/factories/index.mdx",
   "schema_version": 1
 }

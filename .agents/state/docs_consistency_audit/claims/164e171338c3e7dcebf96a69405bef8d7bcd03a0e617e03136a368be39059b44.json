@@ -1,0 +1,359 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:e3c82d510edcedc467ac37f1078f6400f096ed4f25d50643703922fe6c3131a5",
+      "claim_id": "sha256:1ab6133f2d4aa9e8eeebf7c7752105be4912c62e44da7ad1bc9172f514aa79ba",
+      "confidence": "high",
+      "entity": "worker-dispatch",
+      "extraction_confidence": "high",
+      "polarity": "affirmed",
+      "predicate": "default-config-source",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The `name` field only labels the child run. By default, the run uses the environment, runner, host, harness, and model of the selected worker. To change these settings for one dispatch, see [Change settings for one dispatch](#change-settings-for-one-dispatch).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "content_sha256": "b561c6c77f25e4bbc91294e8bef46643ffa2b79596aaeb8dae2a7ea3119ceb71",
+        "heading": "Dispatch a configured worker",
+        "heading_anchor": "dispatch-a-configured-worker",
+        "line_end": 74,
+        "line_start": 74,
+        "path": "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/creating-custom-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": [
+          "selected-worker"
+        ],
+        "raw": [
+          "selected-worker"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:aa07b3dc3f7567943f38f026f71c1eec40d88690a971020ee42344ad25225036",
+      "claim_id": "sha256:b49ff048943becbddd8488919426761874aeef1c415ac3749acc35d6a69acca6",
+      "confidence": "high",
+      "entity": "worker-dispatch",
+      "extraction_confidence": "high",
+      "polarity": "affirmed",
+      "predicate": "environment-override-changes-runner",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The environment and the runner are separate settings. If the call sets only the environment, the child runs keep the runner from the worker configuration. If the worker configuration has no runner, the child runs use the default runner of the environment.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "content_sha256": "b561c6c77f25e4bbc91294e8bef46643ffa2b79596aaeb8dae2a7ea3119ceb71",
+        "heading": "Change settings for one dispatch",
+        "heading_anchor": "change-settings-for-one-dispatch",
+        "line_end": 101,
+        "line_start": 101,
+        "path": "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/creating-custom-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6343d9e79b8ffcce1fbae4bd536d5648039bccc88637a74fff613701ccc84c1b",
+      "claim_id": "sha256:2c415f9667f8107a91340016aee8c3073719ae4ea45dfe45020b214f2a83cc8e",
+      "entity": "worker-dispatch",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "modifies-saved-worker-configuration",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Settings in a `run_agents` call affect only the children it starts, not the saved worker configuration.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "content_sha256": "b561c6c77f25e4bbc91294e8bef46643ffa2b79596aaeb8dae2a7ea3119ceb71",
+        "heading": "Change settings for one dispatch",
+        "heading_anchor": "change-settings-for-one-dispatch",
+        "line_end": 80,
+        "line_start": 80,
+        "path": "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/creating-custom-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:84557bcfbdbbd48b5e5d3529fbaf0bf392160bc9edd9718af02681334d14ef74",
+      "claim_id": "sha256:5cdfeea3931e65687d0763c413e72804e78d2bc9fc85f3b8df6fa951dbf1e416",
+      "entity": "worker-dispatch-metadata",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "available-in-per-run-setup",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For Warp-hosted and self-hosted runs, Warp makes these inputs available as `WARP_METADATA_*` environment variables. For setup that starts with each run, Warp sets these variables before the setup commands start. Your scripts can read these variables to select a test group or a build target. Metadata does not select commands or install tools.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "content_sha256": "b561c6c77f25e4bbc91294e8bef46643ffa2b79596aaeb8dae2a7ea3119ceb71",
+        "heading": "Select a setup profile for each task",
+        "heading_anchor": "select-a-setup-profile-for-each-task",
+        "line_end": 147,
+        "line_start": 147,
+        "path": "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/creating-custom-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8824da4fb89fbf8c23bbb4e031bb80764a8b15fc4fe5736ace0993e557b0ea17",
+      "claim_id": "sha256:a6ffc44a976def6667e9d208a513d212c80633887b40e23ff603d555e081b28e",
+      "entity": "worker-dispatch-metadata",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "available-in-per-run-setup",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "prewarmed sandbox initial setup"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Pre-warmed sandboxes do their initial setup before Warp selects them for a run. This setup does not receive the metadata for that run. Warp does not do this setup again when it selects the sandbox for a run.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "content_sha256": "b561c6c77f25e4bbc91294e8bef46643ffa2b79596aaeb8dae2a7ea3119ceb71",
+        "heading": "Select a setup profile for each task",
+        "heading_anchor": "select-a-setup-profile-for-each-task",
+        "line_end": 172,
+        "line_start": 172,
+        "path": "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/creating-custom-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5d31f456c4be79992519c29e62e587f1d3e3277afda7c25be6ec265e48dab000",
+      "claim_id": "sha256:4624b4248970b2e8babd27d55e98c4e49000481f0ae523da1fb9f4fe77841fea",
+      "entity": "worker-dispatch-metadata",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "value-precedence",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For each key, Warp uses the child value first. If no child value is available, Warp uses the batch value. If no child or batch value is available, Warp keeps the parent value.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "content_sha256": "b561c6c77f25e4bbc91294e8bef46643ffa2b79596aaeb8dae2a7ea3119ceb71",
+        "heading": "Select a setup profile for each task",
+        "heading_anchor": "select-a-setup-profile-for-each-task",
+        "line_end": 211,
+        "line_start": 211,
+        "path": "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/creating-custom-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "child",
+          "batch",
+          "parent"
+        ],
+        "raw": [
+          "child",
+          "batch",
+          "parent"
+        ],
+        "type": "ordered-list"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e951432123302c09d35999eb93744bc0799c0cc73b3dc9abfde535b606e4a56b",
+      "claim_id": "sha256:e418325ed5b88aa538bcbb2fcea633ad1e65de21d77d8b29554df0895b432f5e",
+      "entity": "worker-dispatch-metadata",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "maximum-keys",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* Metadata keys and values must be strings. A run can have a maximum of 20 keys. This total includes keys from the parent and keys that Warp adds automatically.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "content_sha256": "b561c6c77f25e4bbc91294e8bef46643ffa2b79596aaeb8dae2a7ea3119ceb71",
+        "heading": "Metadata limits and environment variables",
+        "heading_anchor": "metadata-limits-and-environment-variables",
+        "line_end": 215,
+        "line_start": 215,
+        "path": "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/creating-custom-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 20,
+        "raw": 20,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:360d2ac27c0afc8b3513c2e320b25805a258be047fa36a24e8000bf4d0404bd6",
+      "claim_id": "sha256:7fcfbaea82002330026f3c90ee5d581715b3ca567b02a983a14426bb4e3160e0",
+      "entity": "worker-dispatch-metadata",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "maximum-value-bytes",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* Keys must have 1\u201364 bytes. Keys can contain only `A\u2013Z`, `a\u2013z`, `0\u20139`, `.`, `_`, and `-`. Values must have 0\u2013256 bytes of UTF-8 text. Values cannot contain NUL characters.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "content_sha256": "b561c6c77f25e4bbc91294e8bef46643ffa2b79596aaeb8dae2a7ea3119ceb71",
+        "heading": "Metadata limits and environment variables",
+        "heading_anchor": "metadata-limits-and-environment-variables",
+        "line_end": 216,
+        "line_start": 216,
+        "path": "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-agents/creating-custom-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 256,
+        "raw": 256,
+        "type": "bytes"
+      }
+    }
+  ],
+  "page_sha256": "b561c6c77f25e4bbc91294e8bef46643ffa2b79596aaeb8dae2a7ea3119ceb71",
+  "path": "src/content/docs/factories/factory-agents/creating-custom-agents.mdx",
+  "schema_version": 1
+}

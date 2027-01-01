@@ -27,7 +27,7 @@
       "quote": "Warp never stores provider keys on its servers.",
       "source": {
         "canonical_identity": "path:src/content/docs/agents/cli/reference.mdx",
-        "content_sha256": "e7fce7b75f9dddcc0c289122a4a4ea255e000e9194d43a1ff43fd5d9f90d3fa7",
+        "content_sha256": "f38ed73c8f92070cf80f25c367773bc5c984c21ff56da5c080d904263874bd38",
         "heading": "`--set-provider-api-key`",
         "heading_anchor": "set-provider-api-key",
         "line_end": 81,
@@ -43,9 +43,375 @@
         "normalized": false,
         "type": "boolean"
       }
+    },
+    {
+      "claim_content_fingerprint": "sha256:73f5d32f3c76975386c29ed9ceb95fb66b37c22a99e05eadf9cfdd98c0397d58",
+      "claim_id": "sha256:d1721d6c93f41107d22b7a85d371767f2ceb251615b297796fb287f45bde1f57",
+      "entity": "warp-cli",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-working-directory",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-cli"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Running `warp` with no flags starts an interactive session in the current directory.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/reference.mdx",
+        "content_sha256": "f38ed73c8f92070cf80f25c367773bc5c984c21ff56da5c080d904263874bd38",
+        "heading": "Warp Agent CLI reference",
+        "heading_anchor": "warp-agent-cli-reference",
+        "line_end": 13,
+        "line_start": 13,
+        "path": "src/content/docs/agents/cli/reference.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/reference/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": "current working directory",
+        "raw": "current working directory",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:49547133775b4f383ca97e6abe28e718ab90bf96f940cfed833366b4d8b11b07",
+      "claim_id": "sha256:bd024d7b0413025308a8abc625770b1cdb9ef37c528e7170eaad95f05b1e6e29",
+      "entity": "warp-cli-auto-approve-flag",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "modifies-saved-settings",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-cli"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "This flag applies only to the session you launch with it and doesn't change your saved settings.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/reference.mdx",
+        "content_sha256": "f38ed73c8f92070cf80f25c367773bc5c984c21ff56da5c080d904263874bd38",
+        "heading": "`--auto-approve`",
+        "heading_anchor": "auto-approve",
+        "line_end": 45,
+        "line_start": 45,
+        "path": "src/content/docs/agents/cli/reference.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/reference/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1d79442480aef8bfe53faa85fc38348f773a58c6cb84b22124717b53bf142cf2",
+      "claim_id": "sha256:125d4fd8a868ba4e98034c6d2616d792f2ee284e3aafcac51d12991f8496f7f9",
+      "entity": "warp-cli-provider-keys",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported-providers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-cli"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`<provider>` is `openai`, `anthropic`, or `google`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/reference.mdx",
+        "content_sha256": "f38ed73c8f92070cf80f25c367773bc5c984c21ff56da5c080d904263874bd38",
+        "heading": "`--clear-provider-api-key`",
+        "heading_anchor": "clear-provider-api-key",
+        "line_end": 55,
+        "line_start": 55,
+        "path": "src/content/docs/agents/cli/reference.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/reference/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": [
+          "openai",
+          "anthropic",
+          "google"
+        ],
+        "raw": [
+          "openai",
+          "anthropic",
+          "google"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:182b4ec117f0369f1536dc4429ff7655b0c92b99045a1f54376a5fbd8e185145",
+      "claim_id": "sha256:e7776c18476e581435b783c6194a0dd6802776ba7ca26ca12af32d177ae87d9b",
+      "entity": "warp-cli-provider-keys",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supports-stdin",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-cli"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When stdin is piped, the key is read from stdin instead",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/reference.mdx",
+        "content_sha256": "f38ed73c8f92070cf80f25c367773bc5c984c21ff56da5c080d904263874bd38",
+        "heading": "`--set-provider-api-key`",
+        "heading_anchor": "set-provider-api-key",
+        "line_end": 93,
+        "line_start": 93,
+        "path": "src/content/docs/agents/cli/reference.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/reference/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:090b1cfb1197cc6e62da9450bebeacc067a56aaa2cca79f377acba4b7f937f2c",
+      "claim_id": "sha256:1e574de0e92191312960256ae6ed1adcb5c11a2daeb77b64b4164e21d78f6aa3",
+      "entity": "warp-cli-team-switch",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "rescopes-current-session",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-cli"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The CLI re-scopes the current session in place, unlike the Warp app, which opens a new window for the team you pick.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/reference.mdx",
+        "content_sha256": "f38ed73c8f92070cf80f25c367773bc5c984c21ff56da5c080d904263874bd38",
+        "heading": "Slash commands",
+        "heading_anchor": "slash-commands",
+        "line_end": 163,
+        "line_start": 163,
+        "path": "src/content/docs/agents/cli/reference.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/reference/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7c12f502efdec3a45cca546d88d2518acf5e601d5436247908f944f49289544e",
+      "claim_id": "sha256:aaa6e288b19ac1001747d7413c3123dfc34e4751e34a3e2fec0d672969c5dc41",
+      "entity": "warp-cli-homebrew",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "auto-installs-updates",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-cli"
+        ],
+        "exceptions": [],
+        "install_methods": [
+          "homebrew"
+        ],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Homebrew installs check for updates but require `brew upgrade --cask warp-agent-cli`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/reference.mdx",
+        "content_sha256": "f38ed73c8f92070cf80f25c367773bc5c984c21ff56da5c080d904263874bd38",
+        "heading": "Updating",
+        "heading_anchor": "updating",
+        "line_end": 299,
+        "line_start": 299,
+        "path": "src/content/docs/agents/cli/reference.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/reference/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3f2225edb6f16b4c0d3e2aee8d98b0398c67a216290b14360dec746ac31f669b",
+      "claim_id": "sha256:08b1a06357e178126235d0b108f5e739c262df4895e2f0f8eaffd2a92f20c742",
+      "entity": "warp-cli-unmanaged-installs",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "auto-installs-updates",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-cli"
+        ],
+        "exceptions": [],
+        "install_methods": [
+          "unmanaged"
+        ],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Unmanaged installs do not use either update path.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/reference.mdx",
+        "content_sha256": "f38ed73c8f92070cf80f25c367773bc5c984c21ff56da5c080d904263874bd38",
+        "heading": "Updating",
+        "heading_anchor": "updating",
+        "line_end": 299,
+        "line_start": 299,
+        "path": "src/content/docs/agents/cli/reference.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/reference/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1614ecd14d0a082bf0691f9b69105f39995ec163cb1b416a62ed789ae7d93069",
+      "claim_id": "sha256:3b03bad68bf53201efccfa0853202cdccd4d5279f209769c1d67f2868fa6395a",
+      "entity": "warp-cli-managed-installs",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "updates-staged-for-next-launch",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "warp-cli"
+        ],
+        "exceptions": [],
+        "install_methods": [
+          "native-managed"
+        ],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Native managed installs check, download, and stage updates for the next launch.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli/reference.mdx",
+        "content_sha256": "f38ed73c8f92070cf80f25c367773bc5c984c21ff56da5c080d904263874bd38",
+        "heading": "Updating",
+        "heading_anchor": "updating",
+        "line_end": 299,
+        "line_start": 299,
+        "path": "src/content/docs/agents/cli/reference.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli/reference/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "cli",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
     }
   ],
-  "page_sha256": "e7fce7b75f9dddcc0c289122a4a4ea255e000e9194d43a1ff43fd5d9f90d3fa7",
+  "page_sha256": "f38ed73c8f92070cf80f25c367773bc5c984c21ff56da5c080d904263874bd38",
   "path": "src/content/docs/agents/cli/reference.mdx",
   "schema_version": 1
 }

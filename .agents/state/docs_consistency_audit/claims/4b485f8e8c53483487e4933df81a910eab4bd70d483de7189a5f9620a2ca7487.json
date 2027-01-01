@@ -1,6 +1,225 @@
 {
-  "claims": [],
-  "page_sha256": "a5c914f9eb71a200b67604b0c549101b7836e9f14af1ea1fbb0703748a61f810",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:41ee94749fbff2442ab4292170fd186829f1f2daec623a278d9f5592f7462bd3",
+      "claim_id": "sha256:c74090ad06e4cec716f0e4c82fd4c0ad3856877b2b7608d9033c875833878678",
+      "entity": "remote-control",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "session-uploaded-to-cloud",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp uploads the session state to the cloud and generates a shareable link.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/remote-control.mdx",
+        "content_sha256": "121efb0cef66153ba8182ddcde3f49b109d4c672ce1a78dac2faa7d03645348e",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 29,
+        "line_start": 29,
+        "path": "src/content/docs/agents/cli-agents/remote-control.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/remote-control/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8201aa5f6444ed5d175b438d6e0d0bdc23343ac26f7bfc66b7b41eedf627839c",
+      "claim_id": "sha256:1f5ebf3a7177eff3d3ac45bd47d404c1ba0f5ed7d088857180d89abe124010be",
+      "entity": "remote-control",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "syncs-after-close",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Syncing stops when you close or stop publishing the session.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/remote-control.mdx",
+        "content_sha256": "121efb0cef66153ba8182ddcde3f49b109d4c672ce1a78dac2faa7d03645348e",
+        "heading": "Key capabilities",
+        "heading_anchor": "key-capabilities",
+        "line_end": 25,
+        "line_start": 25,
+        "path": "src/content/docs/agents/cli-agents/remote-control.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/remote-control/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fdd9b904fc246dd0c5ef0b4a1bc943b27d8d28eee0d6ce879529b26cb4f9f660",
+      "claim_id": "sha256:38249481bce996e808d40aa4f12150714cba6123361cfa718fd3e00d1ab34d02",
+      "entity": "remote-control",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "view-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Anyone with the link can watch the session, see agent output, and review terminal activity",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/remote-control.mdx",
+        "content_sha256": "121efb0cef66153ba8182ddcde3f49b109d4c672ce1a78dac2faa7d03645348e",
+        "heading": "Permissions",
+        "heading_anchor": "permissions",
+        "line_end": 62,
+        "line_start": 62,
+        "path": "src/content/docs/agents/cli-agents/remote-control.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/remote-control/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "anyone-with-link"
+        ],
+        "raw": [
+          "anyone-with-link"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6bf3a438a887d61d4b82b591066fad30ab00282fafd5efd8a06a53f0f630e527",
+      "claim_id": "sha256:019d2de105533179814dbd8a65c74985db4359b087dd63458f20e343612f1db5",
+      "entity": "remote-control",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "revoke-access-actor",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Only you (the publisher) can revoke access or stop publishing the session.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/remote-control.mdx",
+        "content_sha256": "121efb0cef66153ba8182ddcde3f49b109d4c672ce1a78dac2faa7d03645348e",
+        "heading": "Permissions",
+        "heading_anchor": "permissions",
+        "line_end": 65,
+        "line_start": 65,
+        "path": "src/content/docs/agents/cli-agents/remote-control.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/remote-control/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "publisher"
+        ],
+        "raw": [
+          "publisher"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:828dfb10a3976fc413b29a46eabebd83473cadc2c6ea8b8c4d2ca4a82457a7ca",
+      "claim_id": "sha256:1fba8704ae5a1b0a845ffda63fa91efe54aa019eaea8307c76d7e926129d70ee",
+      "entity": "remote-control",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "web-viewer-requires-app",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "No app install required.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/cli-agents/remote-control.mdx",
+        "content_sha256": "121efb0cef66153ba8182ddcde3f49b109d4c672ce1a78dac2faa7d03645348e",
+        "heading": "Accessing a remote session",
+        "heading_anchor": "accessing-a-remote-session",
+        "line_end": 52,
+        "line_start": 52,
+        "path": "src/content/docs/agents/cli-agents/remote-control.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/cli-agents/remote-control/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "121efb0cef66153ba8182ddcde3f49b109d4c672ce1a78dac2faa7d03645348e",
   "path": "src/content/docs/agents/cli-agents/remote-control.mdx",
   "schema_version": 1
 }

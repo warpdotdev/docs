@@ -1,0 +1,351 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:a20ede477e5065a43c7b642eff4c4a21ce54db64457a3f8eb406253475b10cf1",
+      "claim_id": "sha256:d6b864febbe3ed0c3586fa1ed73b28018f96fd6ec5ced9942549e37995941993",
+      "confidence": "high",
+      "entity": "linear",
+      "extraction_confidence": "high",
+      "polarity": "affirmed",
+      "predicate": "team-name-resolution",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   Warp resolves team names against your Linear workspace when the definition is applied. A name must resolve to exactly one team the app can see.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/linear-to-pull-request.mdx",
+        "content_sha256": "e327e30254e5047fef93fc138f27d003d6f1082545511b80f56b0ead4725b7f3",
+        "heading": "Configure the agent-session trigger",
+        "heading_anchor": "configure-the-agent-session-trigger",
+        "line_end": 67,
+        "line_start": 67,
+        "path": "src/content/docs/factories/guides/linear-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/linear-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": [
+          "exactly-one-visible-team"
+        ],
+        "raw": [
+          "exactly-one-visible-team"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:76fa1bb7e1010464e125e1107820bdf9ed704774c88e291482d46bbf3efeefe9",
+      "claim_id": "sha256:4312bbd02e6c2b1ad04cab03e50da4d2baf2142266be503df15ca197b8c1b6b3",
+      "confidence": "high",
+      "entity": "linear",
+      "extraction_confidence": "high",
+      "polarity": "affirmed",
+      "predicate": "unmatched-session-fallback",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A session from a team that isn't in `teams` starts no run through this automation. Other matching automations can still handle it. If none matches, the [Linear integration](/factories/integrations/linear/#route-agent-sessions) uses its default session behavior.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/linear-to-pull-request.mdx",
+        "content_sha256": "e327e30254e5047fef93fc138f27d003d6f1082545511b80f56b0ead4725b7f3",
+        "heading": "Unmatched and vague requests",
+        "heading_anchor": "unmatched-and-vague-requests",
+        "line_end": 105,
+        "line_start": 105,
+        "path": "src/content/docs/factories/guides/linear-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/linear-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7bd3511573c2db5484306c5a71f5b4e00a8e2ea7b31921abc317c55c60ebb380",
+      "claim_id": "sha256:7738156433b0c79bec1be4c0ea61b666bfc1359ab57a036eea22d7c9f752b320",
+      "entity": "linear-agent-session-created",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "team-filter",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Delegating an issue to Warp or mentioning the app in a comment opens a Linear agent session. Use the `linear` / `agent_session_created` trigger with `teams` to limit which teams' sessions this automation handles.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/linear-to-pull-request.mdx",
+        "content_sha256": "e327e30254e5047fef93fc138f27d003d6f1082545511b80f56b0ead4725b7f3",
+        "heading": "Configure the agent-session trigger",
+        "heading_anchor": "configure-the-agent-session-trigger",
+        "line_end": 28,
+        "line_start": 28,
+        "path": "src/content/docs/factories/guides/linear-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/linear-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": "teams",
+        "raw": "teams",
+        "type": "parameter"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5beaa1404fa575c90bceb2bee163e746a66a5ba5114aca61c53bebec9e889315",
+      "claim_id": "sha256:3457382ca6028b19f50392387d3631a1b29256d8d9696d46df544a8f41e606bf",
+      "entity": "linear-connection",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "creates-agent-session-automation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "1. In the factory dashboard, open **Automations** and find the existing Linear agent-session automation. Connecting Linear creates one for the selected teams. Reuse it to avoid duplicate runs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/linear-to-pull-request.mdx",
+        "content_sha256": "e327e30254e5047fef93fc138f27d003d6f1082545511b80f56b0ead4725b7f3",
+        "heading": "Configure the agent-session trigger",
+        "heading_anchor": "configure-the-agent-session-trigger",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/factories/guides/linear-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/linear-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:dbab99cb2782c4152953315fea1cd69e4f21713b13c7007c0b1d08f1cf79b08b",
+      "claim_id": "sha256:80a3cc6303fd975272f30cd33914ca3cbe5364814afd195da9b5e3f126ea2dee",
+      "entity": "linear-agent-session-created",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "workflow-state-filter-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "   `agent_session_created` does not accept a workflow-state filter. For state-based intake, use `issue_state_changed` with `states`, as shown in [implementing approved issues](/factories/use-cases/issue-implementation/). See [Linear events and filters](/factories/automation-triggers/#linear).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/linear-to-pull-request.mdx",
+        "content_sha256": "e327e30254e5047fef93fc138f27d003d6f1082545511b80f56b0ead4725b7f3",
+        "heading": "Configure the agent-session trigger",
+        "heading_anchor": "configure-the-agent-session-trigger",
+        "line_end": 61,
+        "line_start": 61,
+        "path": "src/content/docs/factories/guides/linear-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/linear-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:eda19d47e65d0fb317a06c504ec8977fe3464f48fbe5c114c6a821ccfe84f5a5",
+      "claim_id": "sha256:82f64d967f10dd40a6ff57ba7b0feeabaaeefa78c1c1bb5eafc0b1d5c34ee239",
+      "entity": "linear-agent-session",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "replies-continue-run",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Replies in the agent session continue the same run, so answer the foreman's questions there instead of opening another session.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/linear-to-pull-request.mdx",
+        "content_sha256": "e327e30254e5047fef93fc138f27d003d6f1082545511b80f56b0ead4725b7f3",
+        "heading": "Delegate from Linear",
+        "heading_anchor": "delegate-from-linear",
+        "line_end": 89,
+        "line_start": 89,
+        "path": "src/content/docs/factories/guides/linear-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/linear-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:79055cf8ca97c06e5e2024b5567eab16a25013f72e9e2459e411d5dc9ef27999",
+      "claim_id": "sha256:6007af0f487b28dd133a243bd56820d37d0e788c3b78a10c79f774e56262c896",
+      "entity": "linear-agent-session-claim",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "can-move-eligible-issue-to-started",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "already started, completed, or canceled"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When Warp claims the session, an issue outside a started, completed, or canceled state may move to the team's available started state, such as In Progress. This can happen even if the foreman stops to ask for requirements.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/linear-to-pull-request.mdx",
+        "content_sha256": "e327e30254e5047fef93fc138f27d003d6f1082545511b80f56b0ead4725b7f3",
+        "heading": "What comes back",
+        "heading_anchor": "what-comes-back",
+        "line_end": 99,
+        "line_start": 99,
+        "path": "src/content/docs/factories/guides/linear-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/linear-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "integrations",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3f78563595e34c3dc815f48fc9d699e8de66dc13abd7d7c0357b1849ed6c243d",
+      "claim_id": "sha256:9d81e70ab3f3198fcfedebc78c4d8bbadddf4e63df5b20ac9b0b1b2223b76a2f",
+      "entity": "linear-authorization",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "grants-code-host-permissions",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **No pull request appears** - The request may not have reached implementation, or the code-host connection may be unable to push. Check the run's stage and repository write access. Linear authorization does not grant code-host permissions. See [no pull request appears](/factories/troubleshooting/#no-pull-request-appears).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/linear-to-pull-request.mdx",
+        "content_sha256": "e327e30254e5047fef93fc138f27d003d6f1082545511b80f56b0ead4725b7f3",
+        "heading": "Troubleshooting",
+        "heading_anchor": "troubleshooting",
+        "line_end": 114,
+        "line_start": 114,
+        "path": "src/content/docs/factories/guides/linear-to-pull-request.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/linear-to-pull-request/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "e327e30254e5047fef93fc138f27d003d6f1082545511b80f56b0ead4725b7f3",
+  "path": "src/content/docs/factories/guides/linear-to-pull-request.mdx",
+  "schema_version": 1
+}

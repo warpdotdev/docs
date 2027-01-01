@@ -1,6 +1,130 @@
 {
-  "claims": [],
-  "page_sha256": "905ebab7d6e6c404d866e2dab3a390cdc004887d41c7179a05144297f31e4d63",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:4f43231539591fbe1069df404297e74b1f2746c2a735abe462786e644df3aa36",
+      "claim_id": "sha256:891fa402d73489ed425899194975204fa4b7b94840c6232e12a83307a6454a4d",
+      "entity": "claude-code-terminal-integration",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "auto-detects",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp auto-detects Claude Code and unlocks IDE-level features on top of the TUI:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-claude-code.mdx",
+        "content_sha256": "a08438583c97732da4d1230cd9f24d58c101c0fac48a6e704c6ccab8dba706e8",
+        "heading": "Using Claude Code inside Warp",
+        "heading_anchor": "using-claude-code-inside-warp",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/migrate-to-warp/migrate-to-warp-from-claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "migration",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:42277aa118da393ad5e253fb287753db817213867771ba2bcf480172c34e51ce",
+      "claim_id": "sha256:1af3f0b82e8809e6ce3e87f39aa59c9787ad84aec0d59f5702d8a977f5efdb32",
+      "entity": "claude-code-notifications",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "requires-plugin",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **[Agent notifications](/agents/capabilities/agent-notifications/)** - in-app and desktop alerts when Claude Code needs your input. Requires a one-time plugin install (Warp prompts you).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-claude-code.mdx",
+        "content_sha256": "a08438583c97732da4d1230cd9f24d58c101c0fac48a6e704c6ccab8dba706e8",
+        "heading": "Using Claude Code inside Warp",
+        "heading_anchor": "using-claude-code-inside-warp",
+        "line_end": 26,
+        "line_start": 26,
+        "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/migrate-to-warp/migrate-to-warp-from-claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "migration",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:72484a5b19a17a4dc77f5cb4bc1801ab19ad312235883ef0746f27c71c4370b4",
+      "claim_id": "sha256:b8fd949b9281e11fe1187521c03d2b6ca70c1ea0666f98f7a07b10666c08dbae",
+      "entity": "claude-code-network-calls",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "proxied-by-warp",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Claude Code's authentication (API key or Anthropic account) is handled by Claude Code itself, not Warp. Warp does not proxy or modify Claude Code's network calls. Configure your `ANTHROPIC_API_KEY` environment variable via [Warp Drive environment variables](/knowledge-and-collaboration/warp-drive/environment-variables/) to share it across sessions without committing it to shell config files.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-claude-code.mdx",
+        "content_sha256": "a08438583c97732da4d1230cd9f24d58c101c0fac48a6e704c6ccab8dba706e8",
+        "heading": "API keys and authentication",
+        "heading_anchor": "api-keys-and-authentication",
+        "line_end": 43,
+        "line_start": 43,
+        "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/migrate-to-warp/migrate-to-warp-from-claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "migration",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "a08438583c97732da4d1230cd9f24d58c101c0fac48a6e704c6ccab8dba706e8",
   "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-claude-code.mdx",
   "schema_version": 1
 }

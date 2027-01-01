@@ -1,6 +1,89 @@
 {
-  "claims": [],
-  "page_sha256": "c9a0959073430ad675e6b4f1a716bf5a52fd1c580a7111c1ea67d5f0c8da15c7",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:49b682261b0a9139efdd269277a41f049a530582363dd043e75d4e7b24afb505",
+      "claim_id": "sha256:af6b73e1fc0cf0eaa57f4ba1a1394e1fda3510ad6a9395702efd25ef47f7728c",
+      "entity": "enterprise-team-admin",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "inherits-factory-admin-for-own-team",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory user and Editor are factory-access roles, not team membership roles. Workspace owners and admins inherit Admin access to factories across the workspace. Team admins inherit Admin only for their team's factories. Factory-specific assignments cannot reduce that inherited access.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "content_sha256": "af0a9b185a648b9d5fdb38163e68820669a4eb88b299730c475a6cc9018037a7",
+        "heading": "Factory roles and team administration",
+        "heading_anchor": "factory-roles-and-team-administration",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/roles-and-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:1e19ba2978aaa8057873eb0b89eae9e63674257ded4a0281442771ff0c147c05",
+      "claim_id": "sha256:2fc59713677d4ebf128aa72db293afeea50ea19123f2fe2765fc2f2ddda5dbc7",
+      "entity": "enterprise-workspace-integration",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "new-connection-by-team-admin-alone",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "An Editor can attach an existing shared integration. Establishing a new workspace-owned connection or initiating delegated setup requires a workspace owner or admin. Enterprise team-admin authority alone is not enough. Personal account linking and permissions in the external service are separate.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "content_sha256": "af0a9b185a648b9d5fdb38163e68820669a4eb88b299730c475a6cc9018037a7",
+        "heading": "Factory roles and team administration",
+        "heading_anchor": "factory-roles-and-team-administration",
+        "line_end": 34,
+        "line_start": 34,
+        "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/team-management/roles-and-permissions/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "af0a9b185a648b9d5fdb38163e68820669a4eb88b299730c475a6cc9018037a7",
   "path": "src/content/docs/enterprise/team-management/roles-and-permissions.mdx",
   "schema_version": 1
 }

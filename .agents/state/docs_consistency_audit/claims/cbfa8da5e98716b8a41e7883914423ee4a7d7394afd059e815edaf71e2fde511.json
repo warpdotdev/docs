@@ -1,0 +1,95 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:7e015a27da7874666ce30f7f7dd7274a26b5e3619d576e825518a4fcfa15dff9",
+      "claim_id": "sha256:e997398e750c4a57134182596e28192741cf5565739203e3b42283beb132e630",
+      "confidence": "high",
+      "entity": "self-hosted-agent-data-storage",
+      "polarity": "affirmed",
+      "predicate": "required-plan",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Self-hosted agent data storage is only available on Enterprise plans. [Contact sales](https://www.warp.dev/contact-sales) to learn more.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/data-storage.mdx",
+        "content_sha256": "07d22a86a3ce45e6ece1db1218bb2093f8ed254fcd2feb1fd662385f09c823a5",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 12,
+        "line_start": 12,
+        "path": "src/content/docs/factories/self-hosting/data-storage.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/data-storage/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": "ENTERPRISE",
+        "raw": "enterprise",
+        "type": "plan"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:86f3eeb5f5a3166c616aa7a970e40b391b32f3d3b77b3e78c59d7ae4ff88e9fc",
+      "claim_id": "sha256:14c1716ebf4b4fe0ec2936f2e6b45e9f26adedecef0a931fa226231080282364",
+      "confidence": "high",
+      "entity": "self-hosted-agent-data-storage",
+      "polarity": "affirmed",
+      "predicate": "storage-providers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "**AWS S3** and **Azure Blob Storage** are available. [Contact sales](https://www.warp.dev/contact-sales) to enable Azure Blob Storage for your team or workspace. Google Cloud Storage support is planned.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/data-storage.mdx",
+        "content_sha256": "07d22a86a3ce45e6ece1db1218bb2093f8ed254fcd2feb1fd662385f09c823a5",
+        "heading": "Supported storage providers",
+        "heading_anchor": "supported-storage-providers",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/self-hosting/data-storage.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/data-storage/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": [
+          "aws-s3-and-azure-blob-storage"
+        ],
+        "raw": [
+          "aws-s3-and-azure-blob-storage"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "07d22a86a3ce45e6ece1db1218bb2093f8ed254fcd2feb1fd662385f09c823a5",
+  "path": "src/content/docs/factories/self-hosting/data-storage.mdx",
+  "schema_version": 1
+}

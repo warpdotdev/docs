@@ -1,6 +1,48 @@
 {
-  "claims": [],
-  "page_sha256": "a1b6153b02efaf244330e2c6eb55d3bd5d13499a7496e2f9f956f3fb23687a0f",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:7d011e58ff2f96e54ba71f0b7490271de8e48a2413f3ecac3c6978c1897018bd",
+      "claim_id": "sha256:71652252aae442ee641dcef718868adcbf00ed94cbed1fa60d229a8e5d34e1fa",
+      "entity": "self-hosted-harnesses",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "claude-code-and-codex-use-acp",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Claude Code and Codex runs use the Agent Client Protocol (ACP) by default. Mirror their `-acp-sidecar` images and map the full source repository names, such as `docker.io/warpdotdev/warp-claude-acp-sidecar`, in `sidecar_image_mappings`. Pi runs over ACP only and uses `warpdotdev/warp-pi-cli-sidecar`. With Helm, use `kubernetesBackend.sidecarImageMappings`. See the [mapping fields](/factories/self-hosting/reference/#config-file-fields).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/private-container-registry.mdx",
+        "content_sha256": "209b1c32cb601078e2ac5740d5a2debae1486d03ff5bdb2bbb72d33d1dcf3942",
+        "heading": "Images to mirror",
+        "heading_anchor": "images-to-mirror",
+        "line_end": 33,
+        "line_start": 33,
+        "path": "src/content/docs/factories/self-hosting/private-container-registry.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/private-container-registry/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "209b1c32cb601078e2ac5740d5a2debae1486d03ff5bdb2bbb72d33d1dcf3942",
   "path": "src/content/docs/factories/self-hosting/private-container-registry.mdx",
   "schema_version": 1
 }

@@ -1,6 +1,97 @@
 {
-  "claims": [],
-  "page_sha256": "c8f1c64bba45d1435745ffa666e98095baf7cf1045c83d7e6d0e89974da3594b",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:48d35aaae00b827e2660303a8eb483361db07ab04fbb4598e51bdf29afa2d85d",
+      "claim_id": "sha256:55d6d09a5bd83192f12b9f66761908813115b565e315968e13a7cd123571e3b9",
+      "entity": "resource_unavailable",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "http-status-options",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **HTTP Status:** `429 Too Many Requests` or `500 Internal Server Error`",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-unavailable.mdx",
+        "content_sha256": "e4f0f6635ed2bb86443cb3a87b5b57fd54de31fbdd761798f576e1112fc11601",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-unavailable.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/resource-unavailable/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": [
+          429,
+          500
+        ],
+        "raw": [
+          429,
+          500
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9d2a83e89396bb078bc3d04b2a5f7cfb4d9eeca8d6356fdcbf1dba92abb03b87",
+      "claim_id": "sha256:32eb7eedb7134833aeaafb9a8aed5c1221411c169660c45715f5ffb73e4c365f",
+      "entity": "resource_unavailable",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-retryable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Retryable:** Yes (automatic)",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-unavailable.mdx",
+        "content_sha256": "e4f0f6635ed2bb86443cb3a87b5b57fd54de31fbdd761798f576e1112fc11601",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-unavailable.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/resource-unavailable/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "e4f0f6635ed2bb86443cb3a87b5b57fd54de31fbdd761798f576e1112fc11601",
   "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/resource-unavailable.mdx",
   "schema_version": 1
 }

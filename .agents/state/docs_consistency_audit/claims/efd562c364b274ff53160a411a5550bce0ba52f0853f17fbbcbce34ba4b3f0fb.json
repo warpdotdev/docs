@@ -1,6 +1,1481 @@
 {
-  "claims": [],
-  "page_sha256": "01971b06e7f02374f21f83591db05a79d837e23b97f3dd9940b6f17bb76ee52a",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:b908e1296c915a2592017a55e6f03a65677df67750724623b8022c4b89fcdae1",
+      "claim_id": "sha256:58c48c6c0ac7baccf887e5b527787994de80ce7c6b9fe6062d39eda6eb2bed5a",
+      "entity": "definition",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "mixed-worker-directory-roots",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Do not combine `workers/` and `agents/` in the same definition.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "Directory structure",
+        "heading_anchor": "directory-structure",
+        "line_end": 32,
+        "line_start": 32,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8c606640259ed9a28fa89d8060acf5d97b75c78513c4ff8cba57bb3301bff67f",
+      "claim_id": "sha256:a89c19f95435f41ff49ce52322c1e4e3d07a5c7bda84ee50c2bdff3135af5d12",
+      "entity": "definition",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "accepts-legacy-agent-field-aliases",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The schema accepts worker-named fields and their legacy agent-named aliases.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "Worker and agent field names",
+        "heading_anchor": "worker-and-agent-field-names",
+        "line_end": 83,
+        "line_start": 83,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e7f154c35099de4a03a9276f431a748855a6b0b894f3bc9caa14f1a24fb47085",
+      "claim_id": "sha256:3e6323f6a0ca7e9a028e2e7068fd42a93f4f6e6b20108483ea694499f9d52af2",
+      "entity": "definition-validation",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "warp-managed-trigger",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A Warp-managed factory validates on save",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "Validate a definition",
+        "heading_anchor": "validate-a-definition",
+        "line_end": 104,
+        "line_start": 104,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "save",
+        "raw": "save",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f88de6fe2c84ec987d6ac81a00805075c634e38fcb46cefed9287885c2926a7b",
+      "claim_id": "sha256:40d68e0cefaf9fed767198f1cb31a9d7278292648e3c209470c56cd3f42f2736",
+      "entity": "definition-json-schemas",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "authentication-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp publishes unauthenticated JSON Schemas for editor completion and validation.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "JSON Schema",
+        "heading_anchor": "json-schema",
+        "line_end": 134,
+        "line_start": 134,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5f30fd7310548cd4366d5774c0859ce3600ee26958eae7a9a6ff6ff32c911b22",
+      "claim_id": "sha256:4ebc7e242663754af47b6eb77fdca7f6888e532ef7f9546469950ecb9b2f87b3",
+      "entity": "warp-core-blueprint",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "bundles-skill-files",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Hosted `warp/core` workers do not install skill files.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "Extending a shared blueprint",
+        "heading_anchor": "extending-a-shared-blueprint",
+        "line_end": 219,
+        "line_start": 219,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3ccb02417d4091751d3164d5442ccdb1fc94e1107b946e6fafa0e0654ba1665f",
+      "claim_id": "sha256:f4f146db9c406ae0cf9f8223545d1ffaa7d6a9c65f1ff9bfaf03e5d8eea48c29",
+      "entity": "inline-blueprint",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "driver",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Worker that drives the workflow; must name the declared foreman.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "Defining an inline blueprint",
+        "heading_anchor": "defining-an-inline-blueprint",
+        "line_end": 241,
+        "line_start": 241,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "declared foreman",
+        "raw": "declared foreman",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:01bcde0f4fe5cd9ee3874a2e483cacb3be0f1c0578f9fe44383e3ff3f2f7f6d4",
+      "claim_id": "sha256:7d4fbcb1ebe0151097da6824bdaad518b88cdf194e2830f69ac18b125ddcc9a3",
+      "entity": "creator-credential-strategy",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "paid-plan-required",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`CREATOR` requires a paid plan.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`credentialStrategy`",
+        "heading_anchor": "credentialstrategy",
+        "line_end": 311,
+        "line_start": 311,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bb2765080d4bf469321619789ce2c468a729455882a0a2c59389fbb4b5e12348",
+      "claim_id": "sha256:b36bae1b3c7b3a4d775176576acc8e3d1913d99cd9a282b85e09c7e1e74eed1d",
+      "entity": "github-definition-checks",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-target",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`main` checks pull requests targeting the factory's production branch, regardless of its name.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`github`",
+        "heading_anchor": "github",
+        "line_end": 347,
+        "line_start": 347,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "factory production branch",
+        "raw": "factory production branch",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:92d076ce4a04921bbf307f67a9907cff16f0876e30077cec498cc56c3900558d",
+      "claim_id": "sha256:5ce1bb57f75b92352151e2e75b3c2e3ac288e9d689e6bc8c4aa150779616b811",
+      "entity": "github.mcpenabled",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "omitted-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "defaults to `false` when omitted from the definition",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`github.mcpEnabled`",
+        "heading_anchor": "githubmcpenabled",
+        "line_end": 358,
+        "line_start": 358,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f53bf6750de2d115422c6a644999d199b164e172365d049a4352e9a201dd9132",
+      "claim_id": "sha256:0630dea74ba6d78da787610b923459b67170bca1191f92dd34bdb09bd161717e",
+      "entity": "github.mcpenabled",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "new-factory-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "New factories are created with this setting enabled",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`github.mcpEnabled`",
+        "heading_anchor": "githubmcpenabled",
+        "line_end": 359,
+        "line_start": 359,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5b898fc23f97fb02bf52574ae3c092754a35a478536f5cf7c5b77cd63e1410d2",
+      "claim_id": "sha256:110d80e3366f096ae9af4a7c8a36bf51a1cfa13d9f552bb4cfab83922fe7fb80",
+      "entity": "codeforges",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "supported-hosts",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The enabled code hosts: `GITHUB`, `GITLAB`, and `AZURE_DEVOPS`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`codeForges`",
+        "heading_anchor": "codeforges",
+        "line_end": 384,
+        "line_start": 384,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": [
+          "GITHUB",
+          "GITLAB",
+          "AZURE_DEVOPS"
+        ],
+        "raw": [
+          "GITHUB",
+          "GITLAB",
+          "AZURE_DEVOPS"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3c31bcb4eb202e5f864746fdeda1d371d2903313dbd37366f3bc36fec797d6b2",
+      "claim_id": "sha256:4333150b7d67bc1e37e79dadc29f126684d9a19e527b17a6e96469e60f9a55fa",
+      "entity": "factory-secrets",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "scope",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "granted to every agent, in addition to secrets declared by an agent.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`secrets`",
+        "heading_anchor": "secrets",
+        "line_end": 417,
+        "line_start": 417,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": "every agent plus agent-declared secrets",
+        "raw": "every agent plus agent-declared secrets",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5f764bd350f47b108fc523599b32b827a2a2f6732acc39fa23a5691e02ad59a9",
+      "claim_id": "sha256:105ce761d5648e035e463bb0a0a38017c5ccbd9cf2e989258d3058e280f1402d",
+      "entity": "factory-network-policy",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "worker-scope-replaces-factory-policy",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "the worker policy doesn't replace the factory policy",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "Factory and worker scope",
+        "heading_anchor": "factory-and-worker-scope",
+        "line_end": 458,
+        "line_start": 458,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d7c5550949782099d591018a231b0a76571b619b873974cff32de5f45db0a825",
+      "claim_id": "sha256:802cffa6fa1980308fd6ad4544d503f02073aaa4f19b5ccb322ff393a49503e4",
+      "entity": "networkpolicy",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "backend-enforcement",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "self-hosted kubernetes"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Network controls for the self-hosted Kubernetes backend are pending.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "Kubernetes support",
+        "heading_anchor": "kubernetes-support",
+        "line_end": 532,
+        "line_start": 532,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4ef02d73efad00ca7fb69bb0421fb5d2816c31d70f28a0afd9e7ad801ab9917c",
+      "claim_id": "sha256:f05d7a808de8f888f5dab1f5dfedb1c46c3eecb774c7c0b598f16d08f1e30d8a",
+      "entity": "integrations",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "providers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The integration providers attached to the factory: `slack`, `microsoft-teams`, `linear`, and `jira`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`integrations`",
+        "heading_anchor": "integrations",
+        "line_end": 596,
+        "line_start": 596,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": [
+          "slack",
+          "microsoft-teams",
+          "linear",
+          "jira"
+        ],
+        "raw": [
+          "slack",
+          "microsoft-teams",
+          "linear",
+          "jira"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:7d90bf7939a3cfd6d4c3f63d6ae00eea03ef5daf77828c3674a19b7cd09d8554",
+      "claim_id": "sha256:5baca007af1115439e8ca2a660ab15183217aca04a415e7e1f80965bf7945249",
+      "entity": "workerdefaults",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "model-harness-cardinality",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Declare exactly one of",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`workerDefaults`",
+        "heading_anchor": "workerdefaults",
+        "line_end": 696,
+        "line_start": 696,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": 1,
+        "raw": 1,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e808e06eed881b52c53b030bd018c7d359dd23b19512db61f734826018332574",
+      "claim_id": "sha256:885c37151dc68df1a9559103b59e9232eaa44e0e9fa5fefcd73178a9e26f6c51",
+      "entity": "byoe-third-party-harness",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "uses-stored-endpoint-key",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp uses the endpoint's stored API key instead of a separate harness auth secret.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "Custom inference endpoints and BYOK",
+        "heading_anchor": "custom-inference-endpoints-and-byok",
+        "line_end": 769,
+        "line_start": 769,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c56c68aa2cf96640583ff4dcd8c8d6cb8d5e54299a27707cd2cc9ef1901e047b",
+      "claim_id": "sha256:37ea87f85b1628caf766793ad834d637610f4e002d7bde7dc364ae45c1725da1",
+      "entity": "workerdefaults.harness.type",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "supported-values",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`type` accepts `oz`, `claude`, `codex`, `pi`, or `claude-code` (an alias for `claude`).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`workerDefaults.harness`",
+        "heading_anchor": "workerdefaultsharness",
+        "line_end": 798,
+        "line_start": 798,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": [
+          "oz",
+          "claude",
+          "codex",
+          "pi",
+          "claude-code"
+        ],
+        "raw": [
+          "oz",
+          "claude",
+          "codex",
+          "pi",
+          "claude-code"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5f77633fb533f8f3550c9dfd8aa6603364120eb028bec7ba9364dc3c971e26a3",
+      "claim_id": "sha256:f1e44577fadf1f8d61132e668054d7660858fe446a06ceaed0d89721ff004ba9",
+      "entity": "computerusemodel",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "omitted-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Omit it for automatic selection.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`workerDefaults.computerUseModel`",
+        "heading_anchor": "workerdefaultscomputerusemodel",
+        "line_end": 835,
+        "line_start": 835,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "automatic selection",
+        "raw": "automatic selection",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0c2f98eefe3d8286979d691d74822152fd9546ebad1b3c366c8ec030f24620c2",
+      "claim_id": "sha256:615957696efb8635a56395fc25c082f455ccdab3cbcbcb930783e1df0c1c87e4",
+      "entity": "foreman",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "count-per-factory",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Every factory has one foreman",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`workerRole`",
+        "heading_anchor": "workerrole",
+        "line_end": 915,
+        "line_start": 915,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": 1,
+        "raw": 1,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:795cac78d82e2cdfd1ed034642cafe2479c1cdf4facdf8359ee339aed03cf08e",
+      "claim_id": "sha256:921df1dbd918ce68fd1bddf0fad0a9fbe67676a9ee2f9159ae94f00b6005b208",
+      "entity": "imported-automation",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "trigger-inheritance",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "If you set `extends`, omit `triggers` to use the imported automation's triggers.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`triggers`",
+        "heading_anchor": "triggers",
+        "line_end": 976,
+        "line_start": 976,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:88bc3c5d771a49330b3f1764b2fd5c00f58d2006e9c1ca9bb524e9994b9d8760",
+      "claim_id": "sha256:9e87b4dfd2bcbb38fc0d3d40d4db8ee512675ad72185c0b2a1b5ec0919549667",
+      "entity": "automation-filter",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "key-combination",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Keys combine with AND; within an inclusion list, any value can match.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`triggers[].filter`",
+        "heading_anchor": "triggersfilter",
+        "line_end": 985,
+        "line_start": 985,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "AND between keys, OR within an inclusion list",
+        "raw": "AND between keys, OR within an inclusion list",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3614cca5872982b87c8ee6dd2571dc31c86df702f1c479b947439b011219104c",
+      "claim_id": "sha256:d4254f3aeae0f6a776a1a8071cf2e055c8e603086a014332b8e33bde822a9581",
+      "entity": "inline-automation-schedule",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "timezone",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Defines an inline UTC schedule",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`triggers[].schedule`",
+        "heading_anchor": "triggersschedule",
+        "line_end": 1004,
+        "line_start": 1004,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "UTC",
+        "raw": "UTC",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ba2ce5e39fe48c5b603ac63b81ac7038045f701d56202dd43f95288fdd6a263c",
+      "claim_id": "sha256:54c838772c9fd18656f1845fd3dfd201ac561eab8000b018b9ee93485250808c",
+      "entity": "runner-instanceshape",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "requires-both-fields",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Set both `vcpus` and `memoryGb`, or omit `instanceShape` for the workspace default.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`instanceShape`",
+        "heading_anchor": "instanceshape",
+        "line_end": 1083,
+        "line_start": 1083,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:9f19e95ef8e1e26842c699ea4a514ab77db21f99e3420041d2bade745ab4e6e5",
+      "claim_id": "sha256:30c6be30b3e9b754711b7571422dd9737b665e5c7e868903a452101389ad07f3",
+      "entity": "runner-platform",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "required-without-extends",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "This field is required unless the runner file uses `extends`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`platform`",
+        "heading_anchor": "platform",
+        "line_end": 1092,
+        "line_start": 1092,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8aadaf26194c1fd7ca7eaf844114162e2afe23df85522d62b119e38fa0b928d4",
+      "claim_id": "sha256:41a0377717c3b43d071c70eefa4cbf57b37688ed686d0679f71921b5e906aea8",
+      "entity": "benchmark-configurations",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "max-count",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "One to six reusable configurations.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`configurations`",
+        "heading_anchor": "configurations",
+        "line_end": 1184,
+        "line_start": 1184,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": 6,
+        "raw": 6,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ea1813c74537db2c42bc6ef028179d2a7b9379c2e62f45d9744690462f3b4585",
+      "claim_id": "sha256:d458a4c0ee2f6b457320a2a355e90aa72053b48d3a886385de564e7c865db693",
+      "entity": "benchmark-suite",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "can-run-without-tasks",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A suite without tasks can be saved but not run.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`tasks`",
+        "heading_anchor": "tasks",
+        "line_end": 1204,
+        "line_start": 1204,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c50ed455f7ffef7f655df8ce262b070a5ee384561d4e98a1fcf65d85cb574078",
+      "claim_id": "sha256:ab37cf8662471aa790ddb3302da5e78b685a9b60f88989ba95f6881e33f0d42b",
+      "entity": "scorer-labels",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "max-count",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "One to 20 classifications.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`labels`",
+        "heading_anchor": "labels",
+        "line_end": 1296,
+        "line_start": 1296,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": 20,
+        "raw": 20,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:21b20b0c3c924b5c11abaf164619bb54e927c66ff5b6e637210df2a09cd4b673",
+      "claim_id": "sha256:a1ee28baa9694f3f657cc9e0818e03789135d9c11e08c9d3a0a0fb59684ec035",
+      "entity": "webhook-signature-scheme",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "providers",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "`github`, `pagerduty`, `sentry`, `standard_webhooks`, `stripe`, or `vercel`",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`signatureScheme`",
+        "heading_anchor": "signaturescheme",
+        "line_end": 1355,
+        "line_start": 1355,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": [
+          "github",
+          "pagerduty",
+          "sentry",
+          "standard_webhooks",
+          "stripe",
+          "vercel"
+        ],
+        "raw": [
+          "github",
+          "pagerduty",
+          "sentry",
+          "standard_webhooks",
+          "stripe",
+          "vercel"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4fb0efaf2c970dba2c2d4f9c13d686cbb5bac404711f2d525a6661a199ed6131",
+      "claim_id": "sha256:675bc8b2dfc2a2dae2ad2f6eb0b655b6a7018af24e1c9151b891e3319585f4e6",
+      "entity": "webhook-deliveryidheader",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "max-length",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "It accepts up to 64 characters",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "`deliveryIdHeader`",
+        "heading_anchor": "deliveryidheader",
+        "line_end": 1365,
+        "line_start": 1365,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": 64,
+        "raw": 64,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ed903cdc5c2eb6f93f60b9ff23cdd0a490d086a5f5b1501a6f5fad3bbca44a62",
+      "claim_id": "sha256:9bd32f15d8825163341bba3ef8cd5e0311a80a5477cc7da8023ec471c83a2ba7",
+      "entity": "skill-reference",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "path-base",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Paths are relative to the source repository root, not to the reference file or `factory.yaml`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "Shared skills in the same repository",
+        "heading_anchor": "shared-skills-in-the-same-repository",
+        "line_end": 1396,
+        "line_start": 1396,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "source repository root",
+        "raw": "source repository root",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:77b978075253990ab06e4044c2ced4e7bfe71c4d3280510181b11404dba5dafa",
+      "claim_id": "sha256:7f33be6099d748aaa6d7e3f1380f000ee8672f197cdb481a1497853e713cc0a8",
+      "entity": "skill-reference",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "adds-repository-to-workspace",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Referencing a repository doesn't add it to the agent's workspace.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "Skills in an external repository",
+        "heading_anchor": "skills-in-an-external-repository",
+        "line_end": 1414,
+        "line_start": 1414,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6cd52f2005e33de50ad3cb38fb8d8181d40c697cf434cae2f61d566e8ba73676",
+      "claim_id": "sha256:d89678fde8f7ff7531a464936604fc918282d8a6b97c40bc64c61ad0b1937c55",
+      "entity": "skill-reference",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-ref",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Without a ref, each run loads the latest commit on the source repository's default branch.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "Pin skills to a commit",
+        "heading_anchor": "pin-skills-to-a-commit",
+        "line_end": 1418,
+        "line_start": 1418,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "latest commit of source default branch",
+        "raw": "latest commit of source default branch",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:aeede6aa047a0365f625a64942198b95a4273b4abcec9098d171dd9ab5acc067",
+      "claim_id": "sha256:9058977686ab09108e375a48fd5b796c63618b77f63e0ab9b62ceb9cdbcd76b9",
+      "entity": "shared-component-source-reference",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "max-hops",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "resolve up to two hops deep from the factory's import",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-as-code.mdx",
+        "content_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
+        "heading": "Cross-source references",
+        "heading_anchor": "cross-source-references",
+        "line_end": 1481,
+        "line_start": 1481,
+        "path": "src/content/docs/factories/factory-as-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-as-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": 2,
+        "raw": 2,
+        "type": "integer"
+      }
+    }
+  ],
+  "page_sha256": "ac624da0a8e0d59f4cfdf909bc1165e55022131199fa6c33d24ea69388cc109c",
   "path": "src/content/docs/factories/factory-as-code.mdx",
   "schema_version": 1
 }

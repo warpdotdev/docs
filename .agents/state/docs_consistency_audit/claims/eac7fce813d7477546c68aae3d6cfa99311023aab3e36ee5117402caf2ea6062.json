@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "c9389ebe4b0a7c1edf804a6de2d13a048f25a9f4a0cd96f76db16546b8525c19",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:e3dd09f8f9e461834a4eedf85b611cc7abdc3c531624d02452ba86a8521e5f81",
+      "claim_id": "sha256:d8015f41806b62aeda88e295d5e55ffe65c481d651c1bbe4e5148b42ab9ccc19",
+      "confidence": "high",
+      "entity": "project-rules",
+      "polarity": "affirmed",
+      "predicate": "can-guide-code-generation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp re-runs the request, follows the new rule, and correctly adds Rust with the right syntax. The code now matches our conventions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/configuration/creating-rules-for-agents.mdx",
+        "content_sha256": "8e22b4a1992184f6da6594e1b6ce081355732606021bae393f0d53530f927bd6",
+        "heading": "4. Applying the Rule",
+        "heading_anchor": "4-applying-the-rule",
+        "line_end": 53,
+        "line_start": 53,
+        "path": "src/content/docs/guides/configuration/creating-rules-for-agents.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/configuration/creating-rules-for-agents/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "8e22b4a1992184f6da6594e1b6ce081355732606021bae393f0d53530f927bd6",
   "path": "src/content/docs/guides/configuration/creating-rules-for-agents.mdx",
   "schema_version": 1
 }

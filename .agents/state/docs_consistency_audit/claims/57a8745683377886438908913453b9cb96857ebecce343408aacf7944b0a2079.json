@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:42a16af1a9b4843bce2084c9d3ab45f1e2bd996070de2e28b8e27878d2884835",
+      "claim_id": "sha256:438ad48e15b654b438d0146166071f04ff70e7b4341d78f7bcdc8736b2f5e8f1",
+      "confidence": "high",
+      "entity": "workspace-repositories",
+      "polarity": "affirmed",
+      "predicate": "checkout-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "In the factory-managed workspace, the factory checks out listed repositories on every run by default. Entries marked `deferred: true` are checked out on demand unless the run requires them at startup. List every repository the app ships from, and see [`repositories`](/factories/factory-as-code/#repositories) for the full configuration rules.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/web-application-factory.mdx",
+        "content_sha256": "087edfa878b96539d890d93516ece8c8654e8dbfbeb5fc86e8e2ea29f3b0cba8",
+        "heading": "Connect the repositories",
+        "heading_anchor": "connect-the-repositories",
+        "line_end": 41,
+        "line_start": 41,
+        "path": "src/content/docs/factories/guides/web-application-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/web-application-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": [
+          "every-run"
+        ],
+        "raw": [
+          "every-run"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "087edfa878b96539d890d93516ece8c8654e8dbfbeb5fc86e8e2ea29f3b0cba8",
+  "path": "src/content/docs/factories/guides/web-application-factory.mdx",
+  "schema_version": 1
+}

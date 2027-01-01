@@ -1,6 +1,175 @@
 {
-  "claims": [],
-  "page_sha256": "982c249d4b5005a7caf6c4a309fba8ad60c9c755f32ed4b30735f767cf796abc",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:723c01df77e4cce6b6db78722589936253a13cd329f0d516029bd0b3e039ba5d",
+      "claim_id": "sha256:b635949c2b7c73658e5491084ecd9e29562c6fbf1dca6f8261e349d9db9af479",
+      "entity": "factory-mcp",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "headless-authentication",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Automation that runs without a person present, such as a CI pipeline or a headless server, can't complete the browser sign-in. For those cases, authenticate with an [agent API key](/agents/cli/oz-cli/api-keys/) instead, passed as a bearer token:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "3fa82ca8fc20cd3ccf873d007411153c20bf59b2494a9c9dbac15062e1265bc9",
+        "heading": "In other MCP clients",
+        "heading_anchor": "in-other-mcp-clients",
+        "line_end": 79,
+        "line_start": 79,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "Agent API key bearer token when interactive browser sign-in is unavailable",
+        "raw": "Agent API key bearer token when interactive browser sign-in is unavailable",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bf12945503baf2a18d64b90bb99bbef14d3eb70b6767db08e5700e9186a052af",
+      "claim_id": "sha256:0232ca48acd82f7b8b2e0d9d1d9a938fdccd2141520cabbe86e9c587a6e9bbf0",
+      "entity": "factory-mcp",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "credential-scope",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory MCP has no read-only or per-factory scopes: a connected client acts with the full permissions of the account or agent it authenticates as. Store API keys in your client's secret storage, never in a repository.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "3fa82ca8fc20cd3ccf873d007411153c20bf59b2494a9c9dbac15062e1265bc9",
+        "heading": "In other MCP clients",
+        "heading_anchor": "in-other-mcp-clients",
+        "line_end": 95,
+        "line_start": 95,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": "Uses full permissions of authenticating account or agent, without per-factory or read-only scopes",
+        "raw": "Uses full permissions of authenticating account or agent, without per-factory or read-only scopes",
+        "type": "free-text"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:3cd2bdc17f64ef6d8965231294370a7d7a96fc6db90e845c96f1f1b76d7fd044",
+      "claim_id": "sha256:c9fb7d5b9648bf977abad45da44ce78c8285fbb161be53458e0d63ed8922ca53",
+      "entity": "factory-mcp",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "streams-foreman-messages",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory MCP does not stream foreman messages into your coding agent. Call `get_factory_run` for status or `get_factory_run_conversation` for the foreman's updates. Set a [notification route](#get-notified-when-a-task-needs-you) if you want Slack or tracker alerts.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "3fa82ca8fc20cd3ccf873d007411153c20bf59b2494a9c9dbac15062e1265bc9",
+        "heading": "Send new work to a factory",
+        "heading_anchor": "send-new-work-to-a-factory",
+        "line_end": 112,
+        "line_start": 112,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:52a6bfd49674a56dc6f11033f5727f859c40d41a1bd2ba7f138bff1a1a5e4a96",
+      "claim_id": "sha256:e64eafaa28bbe4da0b02c6eb640aa29981330406720fc4e7c664357fbaf29000",
+      "entity": "factory-mcp",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "run-identifier",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Use the root `run_id` returned by the runs tools. Do not pass the old `factory_task_uid` or expect the legacy board `stage` or task `description` in run results. Read `state` for execution status and `blueprint_stage` for blueprint routing when present. This migration does not change `list_inbox`, `declare_current_task_needs_input`, the blueprint routing tools, or the Project tools.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/factory-mcp.mdx",
+        "content_sha256": "3fa82ca8fc20cd3ccf873d007411153c20bf59b2494a9c9dbac15062e1265bc9",
+        "heading": "Migrate from the legacy task tools",
+        "heading_anchor": "migrate-from-the-legacy-task-tools",
+        "line_end": 184,
+        "line_start": 184,
+        "path": "src/content/docs/factories/factory-mcp.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/factory-mcp/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factory",
+      "value": {
+        "normalized": "Use root run_id rather than factory_task_uid; state and blueprint_stage replace legacy stage semantics",
+        "raw": "Use root run_id rather than factory_task_uid; state and blueprint_stage replace legacy stage semantics",
+        "type": "free-text"
+      }
+    }
+  ],
+  "page_sha256": "3fa82ca8fc20cd3ccf873d007411153c20bf59b2494a9c9dbac15062e1265bc9",
   "path": "src/content/docs/factories/factory-mcp.mdx",
   "schema_version": 1
 }

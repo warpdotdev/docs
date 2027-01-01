@@ -1,6 +1,468 @@
 {
-  "claims": [],
-  "page_sha256": "3e56106dd9faed2ffbb9ffe0153452a34acece41f36b4986078ecc13464ca5d9",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:3e7fd6d90976f5307a205991f909e964fa0f9d0c2f09b81a74e360d3f07b32be",
+      "claim_id": "sha256:976f4d3de4ad2fa8a833389e5fd100437e4d6858c923f7cb380e0fc8bf4b5c5d",
+      "entity": "agent-toolbelt",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "layout-persists-across-restarts",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Your layout persists across app restarts.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "content_sha256": "fb507d1dc4567ac24dd2bed8e4dd3feb22cdd73c58f2ccc73baafe9f515fc044",
+        "heading": "Customizing the input toolbelt",
+        "heading_anchor": "customizing-the-input-toolbelt",
+        "line_end": 90,
+        "line_start": 90,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c0beed0695d5f0512e59e6e8dc531b820d7cc98b92c0e8d44b367ea951f9589b",
+      "claim_id": "sha256:6ed5d05959b5be0d7ea9af670a94c6988fe09e4056b9f6bfa0474a5a90cf01f0",
+      "entity": "agent-conversation-blocks",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "appear-in-terminal-block-list",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "only appear within that specific conversation and don't appear in the terminal block list.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "content_sha256": "fb507d1dc4567ac24dd2bed8e4dd3feb22cdd73c58f2ccc73baafe9f515fc044",
+        "heading": "Customizing the input toolbelt",
+        "heading_anchor": "customizing-the-input-toolbelt",
+        "line_end": 99,
+        "line_start": 99,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:28520f5845815b397a65a448d3e3c9fd794efc6d1baa41138b7780ed35ec5cbd",
+      "claim_id": "sha256:7b54fb2c0f9ffe22cbbc0053b2e67c9128f215c546c3447f874edbb1657df684",
+      "entity": "agent-conversation-commands",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-included-as-context",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Commands executed within an agent conversation are included as context for subsequent prompts.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "content_sha256": "fb507d1dc4567ac24dd2bed8e4dd3feb22cdd73c58f2ccc73baafe9f515fc044",
+        "heading": "Customizing the input toolbelt",
+        "heading_anchor": "customizing-the-input-toolbelt",
+        "line_end": 103,
+        "line_start": 103,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:299a8732f9dddadae2733915bf1c75593feed0c6bd2535a7d1f80647b792cfbf",
+      "claim_id": "sha256:cbb13786d33b81f9abcd0828472baeb548e972a69ade2ac0dfe899447646ed32",
+      "entity": "cloud-agent-conversations",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "stored-in-cloud",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "cloud"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Cloud agent conversations are always stored in the cloud.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "content_sha256": "fb507d1dc4567ac24dd2bed8e4dd3feb22cdd73c58f2ccc73baafe9f515fc044",
+        "heading": "Cloud agent conversations",
+        "heading_anchor": "cloud-agent-conversations",
+        "line_end": 126,
+        "line_start": 126,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:dcdaa3a49a18ec370f66f7be59348f7ad47178898fb8d6c2b87e559a66a8c072",
+      "claim_id": "sha256:b01417e8a3f8f898cc26ca173f8b2dd34dc41009e44db82c47599a314539cdab",
+      "entity": "input-autodetection",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "independent-mode-toggles",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can control auto-detection separately for terminal mode and agent conversation view.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "content_sha256": "fb507d1dc4567ac24dd2bed8e4dd3feb22cdd73c58f2ccc73baafe9f515fc044",
+        "heading": "Settings",
+        "heading_anchor": "settings",
+        "line_end": 159,
+        "line_start": 159,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fa0bc457be0902b44525e67d59af8ed04a4075a5c9ff2ddeabb072a5955a23a6",
+      "claim_id": "sha256:4dd60f193257b0c6ac20f04269838b71a0ef16268c2f44324a118b60a1535001",
+      "entity": "agent-input",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "bang-prefix-forces-shell",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "In agent view, prepend `!` to your input to force it to run as a shell command",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "content_sha256": "fb507d1dc4567ac24dd2bed8e4dd3feb22cdd73c58f2ccc73baafe9f515fc044",
+        "heading": "Override methods",
+        "heading_anchor": "override-methods",
+        "line_end": 170,
+        "line_start": 170,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:c0f68e282ffc6cd448b6da9d64e0007e8e5b8aff7ffeed59ecb81ee5e1cd6205",
+      "claim_id": "sha256:26cc6b4a2e4425ee0d5663400409a1832a10b2a1864eb64f03db7f68a369610d",
+      "entity": "terminal-agent-quicksend",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "creates-new-conversation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "terminal-mode"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Pressing Enter will send your input directly to the agent in a new conversation",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "content_sha256": "fb507d1dc4567ac24dd2bed8e4dd3feb22cdd73c58f2ccc73baafe9f515fc044",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 150,
+        "line_start": 150,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:33236bfbef356d88e5f3caa86c2aa84fdd269dacb8f4037ce00f258bf2210211",
+      "claim_id": "sha256:0e17922af0bf5f6b7ca8f26636e69debbe115b642b0184fc3db4a0288b0ce7e1",
+      "entity": "agent-slash-commands",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "terminal-mode-has-full-command-set",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Terminal mode exposes a reduced set focused on quick actions.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "content_sha256": "fb507d1dc4567ac24dd2bed8e4dd3feb22cdd73c58f2ccc73baafe9f515fc044",
+        "heading": "Using slash commands",
+        "heading_anchor": "using-slash-commands",
+        "line_end": 268,
+        "line_start": 268,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e25cdfd4cd87a24b7a4bbdcccc7a2ed22d37674f39e1c6e12ab60631992e20c4",
+      "claim_id": "sha256:01c05416a34081e183f61841877a5f404839664ab78c2694d262768b7c6fc0c8",
+      "entity": "fork-and-compact",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-summarizes-conversation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Use `/fork-and-compact` to fork and automatically summarize the conversation.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "content_sha256": "fb507d1dc4567ac24dd2bed8e4dd3feb22cdd73c58f2ccc73baafe9f515fc044",
+        "heading": "Forking conversations",
+        "heading_anchor": "forking-conversations",
+        "line_end": 285,
+        "line_start": 285,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:e53b9e91f116a4bb8fb42f0b4fafeb5e8fbe606238cd55eefa52ca215b9607fd",
+      "claim_id": "sha256:2ed7d656b8501437d5eeac27656f26e78cc409cd89f376abd5533ba5a028d725",
+      "entity": "input-autodetection",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "enabled-by-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Auto-detection is disabled by default for both terminal mode and agent conversations.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "content_sha256": "fb507d1dc4567ac24dd2bed8e4dd3feb22cdd73c58f2ccc73baafe9f515fc044",
+        "heading": "Defaults",
+        "heading_anchor": "defaults",
+        "line_end": 181,
+        "line_start": 181,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fe78c8fac656d6955552d858e098e45ec28ad2a31c27041e523b092e8a360716",
+      "claim_id": "sha256:b088489a7e6f64b0a1b2010f8e4fbe55acb8e218093a88b73ff0b272c1e56a89",
+      "entity": "new-terminal-sessions",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "default-mode",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "By default, new tabs and panes open in terminal mode.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "content_sha256": "fb507d1dc4567ac24dd2bed8e4dd3feb22cdd73c58f2ccc73baafe9f515fc044",
+        "heading": "1. Set new tabs to open in agent view",
+        "heading_anchor": "1-set-new-tabs-to-open-in-agent-view",
+        "line_end": 308,
+        "line_start": 308,
+        "path": "src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/agents/local-agents/interacting-with-agents/terminal-and-agent-modes/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "terminal"
+        ],
+        "raw": [
+          "terminal"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "fb507d1dc4567ac24dd2bed8e4dd3feb22cdd73c58f2ccc73baafe9f515fc044",
   "path": "src/content/docs/agents/local-agents/interacting-with-agents/terminal-and-agent-modes.mdx",
   "schema_version": 1
 }

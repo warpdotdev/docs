@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "1f77f1d7e51ca7f51f4b45423d4d62d8058fde210541bbad3b11817b9de6bba0",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:26f451966d4424eec545c62b31b7cc56287a80245ff2e2ba79c61a81c0c07d24",
+      "claim_id": "sha256:f8466abe97d6a6636ac8370d967918c001b2b8f58c55d954905ccdd8e47b9cb6",
+      "confidence": "high",
+      "entity": "bootstrap-issue-config",
+      "polarity": "affirmed",
+      "predicate": "can-generate-initial-configuration",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The [`bootstrap-issue-config`](https://github.com/warpdotdev/oz-for-oss/blob/main/.agents/skills/bootstrap-issue-config/SKILL.md) skill can generate initial `config.json` and `STAKEHOLDERS` files by analyzing your existing labels and `CODEOWNERS` file. Run it once when setting up a new repository.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/agent-workflows/build-a-triage-agent.mdx",
+        "content_sha256": "7750ff0fe117862b37d22faa8721f52b94c311e3b9c9ddc87a17ff240c3dee1a",
+        "heading": "2. Create the triage skill",
+        "heading_anchor": "2-create-the-triage-skill",
+        "line_end": 58,
+        "line_start": 58,
+        "path": "src/content/docs/guides/agent-workflows/build-a-triage-agent.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/agent-workflows/build-a-triage-agent/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "guide",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "7750ff0fe117862b37d22faa8721f52b94c311e3b9c9ddc87a17ff240c3dee1a",
   "path": "src/content/docs/guides/agent-workflows/build-a-triage-agent.mdx",
   "schema_version": 1
 }

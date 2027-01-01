@@ -1,6 +1,219 @@
 {
-  "claims": [],
-  "page_sha256": "18a735fbe4920ee3d524ef1a81b3ac711ae595261c30c472e10d282ff15366ba",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:c65772d06e1fe5743d720f8abdc26e1fc26428e7d930b411792426a4ec843816",
+      "claim_id": "sha256:6aa07e0f7c5b0421360d70fb24aea61b39c2ad797c52d86585265900af2d2bf2",
+      "entity": "factory-scorer",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "evaluates-completed-runs",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A **Scorer** is an LLM-based evaluation, or eval, that checks whether completed runs meet criteria you define. A Scorer can evaluate selected workers, named [Factory Blueprints](/factories/blueprints/) stages (`stages`), or a complete logical task tree (`scope_mode: task`). For example, it can check, \"Did the worker run the tests before opening a pull request?\" A Scorer assigns a classification, not a numeric grade, so keep each one focused on a question its failures can point back to. Create Scorers on the factory dashboard's **Scorers** page, which also holds each Scorer's results. For Scorers defined as files in a factory definition, see the [`scorers/<name>/scorer.md` syntax](/factories/factory-as-code/#scorersnamescorermd) and the two scorers in [`sdlc-issue-to-pr`](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr) in the [warp-factory-examples](https://github.com/warpdotdev/warp-factory-examples) repository.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/measure-and-improve/scorers.mdx",
+        "content_sha256": "8db3edc0e244a9f62fe239dfe918ad6ed267f55a15f1cd1e858b8a5709f43b86",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 10,
+        "line_start": 10,
+        "path": "src/content/docs/factories/measure-and-improve/scorers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/measure-and-improve/scorers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fe70dc7565e3e781aee4dde0bcbf2a4633c6bb12a1c29fb56595d279da3842b9",
+      "claim_id": "sha256:3a9a0f3b8d82a531051248cc27d8392cfad80c36561e866343f239dbe10e9e0e",
+      "entity": "generated-default-scorer",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "sample-rate-percent",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "new-warp-managed-definition"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Generated defaults use a 10% sample rate. This is not the default for every Scorer you define yourself. For an existing or imported definition, inspect its `scorers/` files and current settings rather than assuming this set or sample rate. Adding a worker does not automatically add it to every Scorer's targets.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/measure-and-improve/scorers.mdx",
+        "content_sha256": "8db3edc0e244a9f62fe239dfe918ad6ed267f55a15f1cd1e858b8a5709f43b86",
+        "heading": "Default Scorers",
+        "heading_anchor": "default-scorers",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/factories/measure-and-improve/scorers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/measure-and-improve/scorers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 10,
+        "raw": 10,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ce2c45dfb77013d8b26c18c09853c331e9239975c9c31bd6c657b9d5f3ff7a25",
+      "claim_id": "sha256:a7407c0df161ce7aedb4a5dc8023da4485ca0ee0b3644990a274f45429cf74b4",
+      "entity": "factory-scorer",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "new-workers-automatically-added-to-targets",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Generated defaults use a 10% sample rate. This is not the default for every Scorer you define yourself. For an existing or imported definition, inspect its `scorers/` files and current settings rather than assuming this set or sample rate. Adding a worker does not automatically add it to every Scorer's targets.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/measure-and-improve/scorers.mdx",
+        "content_sha256": "8db3edc0e244a9f62fe239dfe918ad6ed267f55a15f1cd1e858b8a5709f43b86",
+        "heading": "Default Scorers",
+        "heading_anchor": "default-scorers",
+        "line_end": 27,
+        "line_start": 27,
+        "path": "src/content/docs/factories/measure-and-improve/scorers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/measure-and-improve/scorers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:80d9982435a39c418146f213157321fc361d44c2cc6377b99d621b515e6334f6",
+      "claim_id": "sha256:eccdf3d6fc77028570b0221636c49725a1f1110ada9f97cb434351fe64d87b7b",
+      "entity": "scorer-judge-config",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "model-and-harness-together-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "For file-defined Scorers, choose a shared judge harness and model under [`scorerDefaults`](/factories/factory-as-code/#scorerdefaults) in `factory.yaml`, or override them in the existing `scorers/<name>/scorer.md` file. Use either `model` for the Warp Agent or `harness` for a harness configuration, not both in the same block. The judge's model is separate from the worker model being evaluated.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/measure-and-improve/scorers.mdx",
+        "content_sha256": "8db3edc0e244a9f62fe239dfe918ad6ed267f55a15f1cd1e858b8a5709f43b86",
+        "heading": "Configure a Scorer",
+        "heading_anchor": "configure-a-scorer",
+        "line_end": 42,
+        "line_start": 42,
+        "path": "src/content/docs/factories/measure-and-improve/scorers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/measure-and-improve/scorers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:5f37c9b3e854205c36a04ef1e2b501615654ad4d94866d4262fc1ffaa5c69f21",
+      "claim_id": "sha256:0229e5f0ac5f6d005cd376620953851aad2a02c4eefa68caf5c3d31c21f46b2c",
+      "entity": "scorer-rerun",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "replaces-previous-result",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "You can also score any single run on demand, which is useful for testing new judge instructions before raising the sample rate. Scoring a run again replaces its previous result from that Scorer.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/measure-and-improve/scorers.mdx",
+        "content_sha256": "8db3edc0e244a9f62fe239dfe918ad6ed267f55a15f1cd1e858b8a5709f43b86",
+        "heading": "Configure a Scorer",
+        "heading_anchor": "configure-a-scorer",
+        "line_end": 48,
+        "line_start": 48,
+        "path": "src/content/docs/factories/measure-and-improve/scorers.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/measure-and-improve/scorers/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "8db3edc0e244a9f62fe239dfe918ad6ed267f55a15f1cd1e858b8a5709f43b86",
   "path": "src/content/docs/factories/measure-and-improve/scorers.mdx",
   "schema_version": 1
 }

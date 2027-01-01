@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:dacc036d45ce1127ef145161145a86d765098a8b0b349820694e617b4501a43f",
+      "claim_id": "sha256:56c82cd6acbb005b621c8451a48dbbaa6bf65c2d7778fadb0ba4999608f630d4",
+      "confidence": "high",
+      "entity": "claude-code-transport",
+      "polarity": "affirmed",
+      "predicate": "linux-macos-default",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **ACP transport** - Runs over the Agent Client Protocol (ACP) by default on Linux and macOS runners for native streaming and follow-up attachments, falling back to a terminal (PTY) on Windows runners or sandboxes without an ACP adapter. See [Harness transport (ACP)](/factories/harnesses/#harness-transport-acp).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/claude-code.mdx",
+        "content_sha256": "90dc4658adbe4d69864960fd7c58da95381c7941fcf15c2443f9e82994b3fa2d",
+        "heading": "Key features",
+        "heading_anchor": "key-features",
+        "line_end": 20,
+        "line_start": 20,
+        "path": "src/content/docs/factories/harnesses/claude-code.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/claude-code/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": [
+          "acp"
+        ],
+        "raw": [
+          "acp"
+        ],
+        "type": "enum"
+      }
+    }
+  ],
+  "page_sha256": "90dc4658adbe4d69864960fd7c58da95381c7941fcf15c2443f9e82994b3fa2d",
+  "path": "src/content/docs/factories/harnesses/claude-code.mdx",
+  "schema_version": 1
+}

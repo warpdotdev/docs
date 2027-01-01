@@ -1,6 +1,130 @@
 {
-  "claims": [],
-  "page_sha256": "0ca2c5125fd4826b798996db410ecca749e5417b2b8800075100ce3f1243bc48",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:98e9d6ad37cbc382a547139fc2ee4e2951c9fc55f5b489a7fb4527ea0a58dce3",
+      "claim_id": "sha256:8ed77b648181c8296d393fdeece7fe9182c51e99173708cc306c630292e84372",
+      "entity": "worker-metrics-enabled",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-value",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* `metrics.enabled` \u2014 Enable metrics export. Defaults to `false`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/monitoring.mdx",
+        "content_sha256": "3c639475fe0ef9d85c2a50544f21a325684425e6658432aed97588841f2761c6",
+        "heading": "Helm values",
+        "heading_anchor": "helm-values",
+        "line_end": 98,
+        "line_start": 98,
+        "path": "src/content/docs/factories/self-hosting/monitoring.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/monitoring/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:99dab3a7b2f6daebf98589dcbb09c108a39d56a567dbe5262a5ffa4afd860c1b",
+      "claim_id": "sha256:389fa7a880d2439ac36ea4a4d185a6230dd9e97922e986e660cddd10076ad7cd",
+      "entity": "worker-metrics-prometheus-port",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-value",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* `metrics.port` \u2014 Port for the Prometheus exporter. Defaults to `9464`. Ignored for `otlp`/`console`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/monitoring.mdx",
+        "content_sha256": "3c639475fe0ef9d85c2a50544f21a325684425e6658432aed97588841f2761c6",
+        "heading": "Helm values",
+        "heading_anchor": "helm-values",
+        "line_end": 100,
+        "line_start": 100,
+        "path": "src/content/docs/factories/self-hosting/monitoring.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/monitoring/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": 9464,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2bddb5c95eb92504a606b58f1ca40e441fbf56b3e14c57c89dceccec40fe8c47",
+      "claim_id": "sha256:7fc05cb42b99684984621aee399f89540b799f6ba4be0bd88fa6445dbc5270db",
+      "entity": "worker-metrics-service-create",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-value",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* `metrics.service.create` \u2014 Create a metrics `Service`. Defaults to `true`.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/monitoring.mdx",
+        "content_sha256": "3c639475fe0ef9d85c2a50544f21a325684425e6658432aed97588841f2761c6",
+        "heading": "Helm values",
+        "heading_anchor": "helm-values",
+        "line_end": 105,
+        "line_start": 105,
+        "path": "src/content/docs/factories/self-hosting/monitoring.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/monitoring/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "3c639475fe0ef9d85c2a50544f21a325684425e6658432aed97588841f2761c6",
   "path": "src/content/docs/factories/self-hosting/monitoring.mdx",
   "schema_version": 1
 }

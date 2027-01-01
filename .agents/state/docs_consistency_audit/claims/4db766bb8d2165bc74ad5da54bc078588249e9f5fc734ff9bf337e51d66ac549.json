@@ -1,6 +1,135 @@
 {
-  "claims": [],
-  "page_sha256": "e13929f67a34df0228a8e0b5fc4df4efa31e8644a605a98b3c2192b11b8954c8",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:5f020b71fbdd23a3a1b0995d3218f7ad22a043cdd8bace439b738456b2616860",
+      "claim_id": "sha256:baeebbed268cd893edbca69b095bfc5b1da9f9cda731cf7a9ac7dc87f7317aee",
+      "entity": "operation_not_supported",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "http-status",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **HTTP Status:** `422 Unprocessable Entity`",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/operation-not-supported.mdx",
+        "content_sha256": "52eece9742fce5387d4695762edc353ae84e171d0612d5540b077d31d8365dde",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 16,
+        "line_start": 16,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/operation-not-supported.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/operation-not-supported/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": 422,
+        "raw": 422,
+        "type": "integer"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4dfb359e9df094988e5a883ac5c004cd1a2695f39c21ce272b82284855adabf7",
+      "claim_id": "sha256:62098bd17207e9e6ce5dc84eebf0fe82c996c7b9fb768da84ac2673b99a16118",
+      "entity": "operation_not_supported",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "automatically-retryable",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Retryable:** No",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/operation-not-supported.mdx",
+        "content_sha256": "52eece9742fce5387d4695762edc353ae84e171d0612d5540b077d31d8365dde",
+        "heading": "Details",
+        "heading_anchor": "details",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/operation-not-supported.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/operation-not-supported/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:846d1d7e522ce8e58f2d6a4978ddbf3671f795323385741b121a845ce853c82f",
+      "claim_id": "sha256:6d70737ee05017f046fa0a8b9efe023a6f16469bcebdc133a716e861705ad162",
+      "entity": "agent-run-cancellation",
+      "extraction_confidence": "high",
+      "polarity": "affirmative",
+      "predicate": "supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "self-hosted"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "  \"title\": \"Self-hosted agent runs cannot be cancelled with the API.\",\n  \"status\": 422,\n  \"instance\": \"/api/v1/agent/tasks/abc123/cancel\",\n  \"error\": \"Self-hosted agent runs cannot be cancelled with the API.\",",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/api-and-sdk/troubleshooting/errors/operation-not-supported.mdx",
+        "content_sha256": "52eece9742fce5387d4695762edc353ae84e171d0612d5540b077d31d8365dde",
+        "heading": "Example response",
+        "heading_anchor": "example-response",
+        "line_end": 40,
+        "line_start": 37,
+        "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/operation-not-supported.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/api-and-sdk/troubleshooting/errors/operation-not-supported/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "api",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "52eece9742fce5387d4695762edc353ae84e171d0612d5540b077d31d8365dde",
   "path": "src/content/docs/factories/api-and-sdk/troubleshooting/errors/operation-not-supported.mdx",
   "schema_version": 1
 }

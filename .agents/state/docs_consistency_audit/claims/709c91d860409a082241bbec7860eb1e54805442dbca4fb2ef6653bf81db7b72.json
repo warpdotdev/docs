@@ -1,0 +1,48 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:c85b0005cadd0dafb9b80afeddd6cbcdf6a37d2bf7e7afac1c0aae540d42aeb4",
+      "claim_id": "sha256:847e8ed999806bbe8cce5d97c732b498143fc998f8eaaab1c28d02e9a1df62e4",
+      "entity": "factory-harness-start",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "requires-enabled-harness",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Team admins can disable any harness for their workspace. Users on that team can only start runs with the harnesses that remain enabled.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/harnesses/warp-agent.mdx",
+        "content_sha256": "c080d99258c463c030180cf52bf43668f8db08e1c3f1320d25c0e092a940620e",
+        "heading": "How it works",
+        "heading_anchor": "how-it-works",
+        "line_end": 29,
+        "line_start": 29,
+        "path": "src/content/docs/factories/harnesses/warp-agent.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/harnesses/warp-agent/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "c080d99258c463c030180cf52bf43668f8db08e1c3f1320d25c0e092a940620e",
+  "path": "src/content/docs/factories/harnesses/warp-agent.mdx",
+  "schema_version": 1
+}

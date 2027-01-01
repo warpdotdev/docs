@@ -1,5 +1,48 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:522d87b67b766dc8b26514be9ae947b2c70b37dade993db34ce2910a2dbb7f01",
+      "claim_id": "sha256:8c3032a1b20b57dd4dd7f30661af5415fe7339d201aa38ecab7c4076b1298947",
+      "confidence": "high",
+      "entity": "personal-rules",
+      "polarity": "affirmed",
+      "predicate": "apply-across-projects",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "This tutorial teaches you how to customize your development setup using **Warp\u2019s Rules** \u2014 ensuring agents always work in your preferred environment. Instead of constantly reminding them which package manager or environment to use, you can **store those preferences as persistent Rules** that apply automatically across projects.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/configuration/how-to-set-coding-preferences-with-rules.mdx",
+        "content_sha256": "ad5b3c7db3e8461cf4163446073629410cade04618ebe48e28647f36eafb5938",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/guides/configuration/how-to-set-coding-preferences-with-rules.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/configuration/how-to-set-coding-preferences-with-rules/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
   "page_sha256": "ad5b3c7db3e8461cf4163446073629410cade04618ebe48e28647f36eafb5938",
   "path": "src/content/docs/guides/configuration/how-to-set-coding-preferences-with-rules.mdx",
   "schema_version": 1

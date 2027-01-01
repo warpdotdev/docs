@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "3dbd48ad65335291765c894e49192f88c5f817af341cce16412c062aae0baeb6",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:7c7c61c66165a1ae1cbfbf04fb197ce51afa4e5296fec8a52af1dc3b36945c7f",
+      "claim_id": "sha256:6b4a564a71457a2c735e5149702ce6e45f4f99f55b684ab16fc405953f62e2cd",
+      "confidence": "high",
+      "entity": "vs-code-terminal",
+      "polarity": "affirmed",
+      "predicate": "native-importer",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp doesn't have a VS Code importer because it's a standalone application, not a VS Code extension. Because your VS Code terminal settings live in a readable user `settings.json`, the Warp Agent can translate matching `terminal.integrated.*` values into Warp's `settings.toml`:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-vs-code-terminal.mdx",
+        "content_sha256": "acc00a4060f733474797dcdac304deeeee70dde1b0584f11f84f56eba6103ae9",
+        "heading": "What Warp can help transfer",
+        "heading_anchor": "what-warp-can-help-transfer",
+        "line_end": 12,
+        "line_start": 12,
+        "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-vs-code-terminal.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/migrate-to-warp/migrate-to-warp-from-vs-code-terminal/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "migration",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "acc00a4060f733474797dcdac304deeeee70dde1b0584f11f84f56eba6103ae9",
   "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-vs-code-terminal.mdx",
   "schema_version": 1
 }

@@ -1,0 +1,49 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:b5d6644980f641b10e93f9f176020e113243f8e6892138d35dac29548a66c729",
+      "claim_id": "sha256:1dfe45e61a6df122f4519064f470f85fb4080db0214baac5c651dc6571e1b985",
+      "confidence": "high",
+      "entity": "private-image-credentials",
+      "polarity": "affirmed",
+      "predicate": "injected-into-agent-environment",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "A private image credential lets a Warp-hosted Linux runner pull a private sandbox image. It isn't injected into the agent's environment, even if included in an agent's secret list. Self-hosted workers use [backend-specific registry authentication](/factories/self-hosting/private-container-registry/) instead.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/secrets.mdx",
+        "content_sha256": "172450233ae0382d4bbe3d2fddcbfc079831a7169843f67f6890b3a4229cbadf",
+        "heading": "Creating a private image credential",
+        "heading_anchor": "creating-a-private-image-credential",
+        "line_end": 48,
+        "line_start": 48,
+        "path": "src/content/docs/factories/secrets.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/secrets/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": false,
+        "raw": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "172450233ae0382d4bbe3d2fddcbfc079831a7169843f67f6890b3a4229cbadf",
+  "path": "src/content/docs/factories/secrets.mdx",
+  "schema_version": 1
+}

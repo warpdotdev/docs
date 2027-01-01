@@ -1,0 +1,49 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:cd15e428b031d96581a00b480a19885c51ac5e9d27496c7f9a3a97e2cfa570c6",
+      "claim_id": "sha256:b446be5ac1c7dbb37726caca01e267d510b0949448fbadcd22bfa110e687ae65",
+      "confidence": "high",
+      "entity": "default-runner",
+      "polarity": "affirmed",
+      "predicate": "worker-override-supported",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Operations** - A factory has one default [runner](/factories/runners/), which workers can override, and one [dashboard](/factories/factory-dashboard/) for cost, Scorers, and pull request metrics. Every stack inside the boundary has to fit that setup, and their results are measured together.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/guides/structuring-your-factory.mdx",
+        "content_sha256": "c150c6793a081f836d968f6da8e8053774a51b56acfe5058f424394f3775acf1",
+        "heading": "What a boundary decides",
+        "heading_anchor": "what-a-boundary-decides",
+        "line_end": 24,
+        "line_start": 24,
+        "path": "src/content/docs/factories/guides/structuring-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/guides/structuring-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "factories",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "c150c6793a081f836d968f6da8e8053774a51b56acfe5058f424394f3775acf1",
+  "path": "src/content/docs/factories/guides/structuring-your-factory.mdx",
+  "schema_version": 1
+}

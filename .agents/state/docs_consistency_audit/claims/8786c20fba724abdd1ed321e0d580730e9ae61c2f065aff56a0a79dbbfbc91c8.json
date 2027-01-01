@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "e0756c1e5c87be6996ea0a2df2841113a90835df3a2bd6fce3e686ef4d1d444f",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:4fc9501741840c7ad5e0f1a8947ff4a5d8ed6ffb74d00b25b901729e126fd515",
+      "claim_id": "sha256:d8aadd874ad847cacbe5e159c30f0131b8e80dab7af68a8a849dedeefd1a932a",
+      "confidence": "high",
+      "entity": "agent-code-generation",
+      "polarity": "affirmed",
+      "predicate": "can-generate-docker-files",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp\u2019s AI can analyze your codebase and generate `Dockerfile`, `.dockerignore`, and `docker-compose.yml` files. Review the generated files for your application\u2019s dependencies, startup commands, networking, and secret handling before building the image.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/devops/how-to-create-a-production-ready-docker-setup.mdx",
+        "content_sha256": "60b806d92ee11ae779050a688b9f7296b82913ff7a3ae7c8d95bb917a9ded09d",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/guides/devops/how-to-create-a-production-ready-docker-setup.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/devops/how-to-create-a-production-ready-docker-setup/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "60b806d92ee11ae779050a688b9f7296b82913ff7a3ae7c8d95bb917a9ded09d",
   "path": "src/content/docs/guides/devops/how-to-create-a-production-ready-docker-setup.mdx",
   "schema_version": 1
 }

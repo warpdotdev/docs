@@ -1,6 +1,48 @@
 {
-  "claims": [],
-  "page_sha256": "31acfaf2b81ab497df3027d074bfcf7702134e02072799f952e5a68479b581ca",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:34c9f0802782d9f59ec2e5f8fbabc927de6d88d0acc225c7bda75d5a212c723d",
+      "claim_id": "sha256:432a92dcaf71496b80ab2e9a4754bc85b4506a1fc47b142fc87c01c11ff7f9a8",
+      "entity": "warp-agent-plans",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "separate-from-factory-plans",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp Agent plans are separate from Warp Factories plans. For plan guidance, see [Plans and funding](/support-and-community/plans-and-billing/plans-and-funding/); for current commercial details, see [Warp pricing](https://www.warp.dev/pricing). Enterprise usage pools, spending controls, and charges follow your [billing agreement](/support-and-community/plans-and-billing/enterprise-billing/).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/index.mdx",
+        "content_sha256": "9a4747bbb3cf257f613e875d37f50fc720af742740364f5988cfae74d775d7d8",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/enterprise/index.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-overview",
+      "topic": "billing-policy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "9a4747bbb3cf257f613e875d37f50fc720af742740364f5988cfae74d775d7d8",
   "path": "src/content/docs/enterprise/index.mdx",
   "schema_version": 1
 }

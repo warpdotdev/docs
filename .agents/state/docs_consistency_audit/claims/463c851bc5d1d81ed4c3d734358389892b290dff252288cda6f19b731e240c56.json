@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "3e076ed492a77e50c48b9c8f760e5640508f5a2eb4bbc39d0b9bdf301d91a67f",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:35b9a0c9ce6687011156c8d54b4869e94429d9da3ce6baeace4dda0e4a11d81b",
+      "claim_id": "sha256:d049c5c6cfb1c29bdaf5984d50845dd9d38e8cdd415ec68d938abb586c628637",
+      "confidence": "high",
+      "entity": "wizard-integrations",
+      "polarity": "affirmed",
+      "predicate": "creates-defaults",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When you create a factory through the setup wizard, Warp adds default automations for each tool you connect, so common requests work immediately:",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/connect-your-factory.mdx",
+        "content_sha256": "f09e91a569dc7c801fb5d44f3c1210b6a1dc9997e07a120a273896a2b823f2ac",
+        "heading": "Review the default automations",
+        "heading_anchor": "review-the-default-automations",
+        "line_end": 67,
+        "line_start": 67,
+        "path": "src/content/docs/factories/connect-your-factory.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/connect-your-factory/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "automations",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "f09e91a569dc7c801fb5d44f3c1210b6a1dc9997e07a120a273896a2b823f2ac",
   "path": "src/content/docs/factories/connect-your-factory.mdx",
   "schema_version": 1
 }

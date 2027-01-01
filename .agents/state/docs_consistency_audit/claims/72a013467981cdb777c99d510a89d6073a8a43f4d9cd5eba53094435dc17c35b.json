@@ -1,6 +1,92 @@
 {
-  "claims": [],
-  "page_sha256": "692e25e33d0093f30bc49e120e6a4c17a5df1775a3e6537fc74b3ab89eb70bda",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:3d42d0e28005ea4e23443a902acfc98224caa78952932266e69a1012395fdb1a",
+      "claim_id": "sha256:3f284e098c8ab7d0ac33c876d4b4bbb080d23202a5d1e3becfd4895f22751f9c",
+      "entity": "docker-backend",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "container-platform-support",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "2. Confirm the daemon platform is `linux/amd64` or `linux/arm64`. Windows containers are not supported.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/troubleshooting.mdx",
+        "content_sha256": "06a3ba158dd522a733cf86b6f0335c9b406d0c0474d8c15cf55321a924e77bb0",
+        "heading": "Docker backend",
+        "heading_anchor": "docker-backend",
+        "line_end": 24,
+        "line_start": 24,
+        "path": "src/content/docs/factories/self-hosting/troubleshooting.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/troubleshooting/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": [
+          "linux/amd64",
+          "linux/arm64"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cba9be9e393e497b8960d8bb07e96179abdbec9971ae82d26b3279375c102beb",
+      "claim_id": "sha256:c8dd75deefaa6beda8607e39d30ae61538bc0b95ef4b9a32845c1af170ce2918",
+      "entity": "kubernetes-native-image-volumes",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "default-value",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "4. Confirm the task namespace allows root init containers when native image volumes are unavailable or disabled (`kubernetesBackend.useImageVolumes` defaults to `null`, auto-detecting support at startup and falling back to root init containers), when a task uses a read-write sidecar, or when you configure `kubernetesBackend.taskVolume`. Native image volumes avoid root init containers only for read-only sidecar mounts.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/self-hosting/troubleshooting.mdx",
+        "content_sha256": "06a3ba158dd522a733cf86b6f0335c9b406d0c0474d8c15cf55321a924e77bb0",
+        "heading": "Kubernetes backend",
+        "heading_anchor": "kubernetes-backend",
+        "line_end": 36,
+        "line_start": 36,
+        "path": "src/content/docs/factories/self-hosting/troubleshooting.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/self-hosting/troubleshooting/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": "auto-detect",
+        "type": "free-text"
+      }
+    }
+  ],
+  "page_sha256": "06a3ba158dd522a733cf86b6f0335c9b406d0c0474d8c15cf55321a924e77bb0",
   "path": "src/content/docs/factories/self-hosting/troubleshooting.mdx",
   "schema_version": 1
 }

@@ -1,6 +1,48 @@
 {
-  "claims": [],
-  "page_sha256": "11257dc95862b81adff53c4ab12e33140ac32c7fbfe787ed43ca7f60e66ad343",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:ed1e4c05b6e59376921aa33881fbb227815d278b336a34474c1dfb38c85fc97a",
+      "claim_id": "sha256:92a0e5c98cd03575ee515e406db62e7a2dbe4f7290bea391ba85a4e177bbe4f9",
+      "entity": "warp-settings-toml",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "hot-reloads",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "3. Review the proposed diff, then approve the changes. Warp hot-reloads `settings.toml`, so changes take effect immediately.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-cursor.mdx",
+        "content_sha256": "dcfc8c9a07d303670414e2e4090fb0f783d29b97fe4bea0b8aec31552edc199f",
+        "heading": "Use the Warp Agent to migrate your settings (recommended)",
+        "heading_anchor": "use-the-warp-agent-to-migrate-your-settings-recommended",
+        "line_end": 23,
+        "line_start": 23,
+        "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-cursor.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/getting-started/migrate-to-warp/migrate-to-warp-from-cursor/",
+        "visibility": "public"
+      },
+      "source_class": "migration",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "dcfc8c9a07d303670414e2e4090fb0f783d29b97fe4bea0b8aec31552edc199f",
   "path": "src/content/docs/getting-started/migrate-to-warp/migrate-to-warp-from-cursor.mdx",
   "schema_version": 1
 }

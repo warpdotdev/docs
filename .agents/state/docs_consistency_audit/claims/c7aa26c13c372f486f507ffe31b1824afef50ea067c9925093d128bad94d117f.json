@@ -1,0 +1,130 @@
+{
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:3673e6bf372599fe5c504a53041f3059767a557a7a633b7944e3895e43e5add0",
+      "claim_id": "sha256:1d502bc962f3e2e0f3cb7d8665de43429c0a02b1d88c9e56276f57650790fa07",
+      "entity": "warp-managed-inference-zdr",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "applies-to-supported-models-all-plans",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp's [provider ZDR policy](/support-and-community/privacy-and-security/privacy/#zero-data-retention-zdr) applies to supported models on every plan when Warp supplies the provider account. This is called Warp-managed inference.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/zero-data-retention.mdx",
+        "content_sha256": "e076ea1b6112b4790d44dbec86c20ab6ba3fed050fef85115b3b889fe1cd53d9",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 12,
+        "line_start": 12,
+        "path": "src/content/docs/factories/zero-data-retention.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/zero-data-retention/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:4dd2ff3bc422c66aa30981d8230f3ee64578b85f81b18e45f323853c7e6ecf6e",
+      "claim_id": "sha256:d1c5092cf54094d11a50656ea33810a6248c3abb83b41f3a0a3b39724ff5559e",
+      "entity": "personal-byok",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "factory-run-availability",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Factory runs cannot use personal API keys or endpoint configurations stored on your device. For supported alternatives, see [inference options for factory runs](/factories/security/#inference-options-for-factory-runs).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/zero-data-retention.mdx",
+        "content_sha256": "e076ea1b6112b4790d44dbec86c20ab6ba3fed050fef85115b3b889fe1cd53d9",
+        "heading": "Provider ZDR coverage",
+        "heading_anchor": "provider-zdr-coverage",
+        "line_end": 18,
+        "line_start": 18,
+        "path": "src/content/docs/factories/zero-data-retention.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/zero-data-retention/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "product-behavior",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b4f2e22d2da7b3cb2fb73136b4386cc60e1bdc30d2c2614f8940535b8d873f72",
+      "claim_id": "sha256:1f9adcba6174354a17e463345078c690669b15305bdc7e2d7dbbc23b340d1bd4",
+      "entity": "factory-zdr",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "worker-model-selection-is-sufficient",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Some factory features use models other than the worker's selected model. Avoiding models that require retention does not by itself confirm ZDR coverage for every AI request. If your organization requires that coverage, contact Warp before sending sensitive work to your factory.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/factories/zero-data-retention.mdx",
+        "content_sha256": "e076ea1b6112b4790d44dbec86c20ab6ba3fed050fef85115b3b889fe1cd53d9",
+        "heading": "Provider ZDR coverage",
+        "heading_anchor": "provider-zdr-coverage",
+        "line_end": 25,
+        "line_start": 25,
+        "path": "src/content/docs/factories/zero-data-retention.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/factories/zero-data-retention/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "e076ea1b6112b4790d44dbec86c20ab6ba3fed050fef85115b3b889fe1cd53d9",
+  "path": "src/content/docs/factories/zero-data-retention.mdx",
+  "schema_version": 1
+}

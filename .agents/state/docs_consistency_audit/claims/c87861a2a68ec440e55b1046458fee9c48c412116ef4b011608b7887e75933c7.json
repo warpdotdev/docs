@@ -1,6 +1,130 @@
 {
-  "claims": [],
-  "page_sha256": "cda9018e195b8e5e82166e2dc7cd5b6941ed8b7873043ced6badb2e03906a8f5",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:a31d186122b4391c15838aeacb30196fcc539f4c647548990847585ee7e36b88",
+      "claim_id": "sha256:9e56df29746f5e0329b03d4b6623c0f5d1f9a67f318d79ed93b5d703b0642b92",
+      "entity": "enterprise-plan",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "self-serve-activation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Your Warp account team coordinates initial setup, including provisioning a team or applying the Enterprise plan to an existing team. Applying the Enterprise plan is not self-service. Contact your account manager to confirm the account and initial administrators.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "content_sha256": "06b7c0069e387aaa5074587453519a4b25ea71d09fda57c08c36746ef84faf15",
+        "heading": "Initial Enterprise provisioning",
+        "heading_anchor": "initial-enterprise-provisioning",
+        "line_end": 40,
+        "line_start": 40,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-enterprise/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "billing-policy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:83f711b14ccd2325d0d6901258ab73a9612cbdabf73947b74c470693113cb7cb",
+      "claim_id": "sha256:8b2469528d6da7b66f269ec5b7b7fc9b26c9eb75b52b94a464908f573dfe1a51",
+      "entity": "workspace-membership",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "implies-every-team-membership",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "* **Authentication and company domains** - Coordinate SSO and domain configuration with your account team. [Domain capture](/enterprise/team-management/workspaces/#workspace-settings-and-team-settings) adds users to the workspace. Workspace membership does not automatically join every team.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "content_sha256": "06b7c0069e387aaa5074587453519a4b25ea71d09fda57c08c36746ef84faf15",
+        "heading": "Workspace and team settings",
+        "heading_anchor": "workspace-and-team-settings",
+        "line_end": 50,
+        "line_start": 50,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-enterprise/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bc2205fe3fc8d6612822de32505a97b26ce6759e9a6641ccbf38c5c58b93d220",
+      "claim_id": "sha256:3ee7993f3ed6190f973db9f07442cff9adf720e334d23d5328da676c271e384a",
+      "entity": "workspace-only-member",
+      "extraction_confidence": "high",
+      "polarity": "positive",
+      "predicate": "cloud-run-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Recipients follow [Joining a workspace or team](/enterprise/team-management/workspaces/#joining-a-workspace-or-team). For a workspace invitation, if no open team is available, the recipient can join only the workspace. Add that person to a team before they start cloud agent or factory runs.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "content_sha256": "06b7c0069e387aaa5074587453519a4b25ea71d09fda57c08c36746ef84faf15",
+        "heading": "Inviting users",
+        "heading_anchor": "inviting-users",
+        "line_end": 62,
+        "line_start": 62,
+        "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/getting-started/getting-started-enterprise/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "permissions",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "06b7c0069e387aaa5074587453519a4b25ea71d09fda57c08c36746ef84faf15",
   "path": "src/content/docs/enterprise/getting-started/getting-started-enterprise.mdx",
   "schema_version": 1
 }

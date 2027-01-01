@@ -1,6 +1,49 @@
 {
-  "claims": [],
-  "page_sha256": "f8418a2d535fb07d3d7bfb4ae2aa8456e45a0ac944883c85b969a5723e59de1e",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:405db6a9a9f64a7acb459be3a3009270d8a7644c66155fe2f621e191f645783f",
+      "claim_id": "sha256:f50ac2e6f43e460ce5cb863fefe31c49f2b0cd9bc5046839dc64f9daf9daade3",
+      "confidence": "high",
+      "entity": "rules",
+      "polarity": "affirmed",
+      "predicate": "can-guide-code-generation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Learn how to use Warp\u2019s Rules to help agents follow your team\u2019s coding conventions and documentation standards across projects.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/guides/configuration/how-to-set-coding-best-practices.mdx",
+        "content_sha256": "f8b585929068b5eafecbc965f9ff7270172eea9ae72f973fd5eea37df12ee4eb",
+        "heading": "",
+        "heading_anchor": "",
+        "line_end": 15,
+        "line_start": 15,
+        "path": "src/content/docs/guides/configuration/how-to-set-coding-best-practices.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/guides/configuration/how-to-set-coding-best-practices/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "terminal",
+      "value": {
+        "normalized": true,
+        "raw": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "f8b585929068b5eafecbc965f9ff7270172eea9ae72f973fd5eea37df12ee4eb",
   "path": "src/content/docs/guides/configuration/how-to-set-coding-best-practices.mdx",
   "schema_version": 1
 }

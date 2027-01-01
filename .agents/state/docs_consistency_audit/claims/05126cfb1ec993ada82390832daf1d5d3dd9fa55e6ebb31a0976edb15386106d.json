@@ -1,6 +1,1080 @@
 {
-  "claims": [],
-  "page_sha256": "02eb86f32e541ef040a711b163b717a77def394f1766b4028e20dac238f6b79e",
+  "claims": [
+    {
+      "claim_content_fingerprint": "sha256:807a716231a80a52d369091424b08bb2073009668f8d0c6bace2b3c911898817",
+      "claim_id": "sha256:746369144ee41b74b84d09a03dbbe762cb1847c552a96e6246b59d2d102a798d",
+      "entity": "telemetry",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "optional",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Disable telemetry and crash reporting at any time while retaining full functionality",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Transparency and control",
+        "heading_anchor": "transparency-and-control",
+        "line_end": 17,
+        "line_start": 17,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bd4de67537543a9e0e7ae215b4e57b7498f6d72fb17d0dc47a71dd3a3e8ba2e0",
+      "claim_id": "sha256:3e6edbaea15c5c37e8ab8a6e423141faa9118b4de57472f9ebc8618804ab72f8",
+      "entity": "warp-client",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "source-license",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp's client code is published under [AGPL v3]",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Transparency and control",
+        "heading_anchor": "transparency-and-control",
+        "line_end": 19,
+        "line_start": 19,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "security",
+      "value": {
+        "normalized": [
+          "agpl-v3"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:95cd96f4dd96bdd3b87b5792f34d73dbaf246e33c7356e686a2e1fd7ccfcfa9e",
+      "claim_id": "sha256:a729ac211a2f9ba00ca7352795888f3a7f6d5b23f3dd4438d6970283ecf81379",
+      "entity": "codebase-context",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "raw-code-stored",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "the raw code is not stored, only the resulting embeddings are retained",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Where your data lives",
+        "heading_anchor": "where-your-data-lives",
+        "line_end": 48,
+        "line_start": 48,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:b75bcf1a4cd830a52ce944813dc4bea8590e7a039be4dc125305d0f8f1471d33",
+      "claim_id": "sha256:cdc21f2a101f65a84dfa2671960c0b566793c6f2aa73b384f4491d043b2216d8",
+      "entity": "codebase-context",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "code-transmitted-for-embedding",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "During indexing, code is sent to Warp's servers to generate embeddings",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Where your data lives",
+        "heading_anchor": "where-your-data-lives",
+        "line_end": 48,
+        "line_start": 48,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:33b5a9b3861f7efbc15f8eb6fc4f13d7734c655545ddaa2991dae2e7a4a2d64a",
+      "claim_id": "sha256:792c46b0debf0bef645909bff01f8ff241d79d6aa4cfc0a7c5b3c54b377f75f1",
+      "entity": "team-managed-provider-keys",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "stored-server-side",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "team-managed-keys"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "the keys are encrypted and stored server-side",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Where your data lives",
+        "heading_anchor": "where-your-data-lives",
+        "line_end": 51,
+        "line_start": 51,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d8e9c1d154bfe6dda8bb34385abe223f24c17acf1296d727abaa551c124a45f4",
+      "claim_id": "sha256:a4a03301935a73224af37ff339d6d2779befec69dd3d9b26a065fd312eec3b54",
+      "entity": "team-managed-provider-keys",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "delivered-to-cloud-agent-environments",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "team-managed-keys"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "never delivered to cloud agent environments.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Where your data lives",
+        "heading_anchor": "where-your-data-lives",
+        "line_end": 51,
+        "line_start": 51,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d1ce55524979ec31910f873a303f98f1d4b2b3ed2d1046e8a66e188e2cf59ea0",
+      "claim_id": "sha256:5e82c9ef59bf81d81a667c59e49127b045e3fba3ff7d131b5242eff809848a95",
+      "entity": "secret-redaction",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "masks-before-provider-transmission",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "secret-redaction-enabled"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When Secret Redaction is enabled, Warp masks matching sensitive information before sending terminal or AI content to LLM providers.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Secret redaction",
+        "heading_anchor": "secret-redaction",
+        "line_end": 61,
+        "line_start": 61,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:09ed45a5becc0817b2828497cdeb25e08e9cd86b70828e99c914525b22a239fd",
+      "claim_id": "sha256:5dfc05f7608d4f7cf3a069262a5d356062e06c5c710199f8e1a4fcd5663abd36",
+      "entity": "telemetry-redaction",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "separate-from-terminal-redaction",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Telemetry payload redaction is a separate mechanism.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Secret redaction",
+        "heading_anchor": "secret-redaction",
+        "line_end": 68,
+        "line_start": 68,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8137ae089618519d3ea0e26701010e162613958d80c70788698ecd63d25a8044",
+      "claim_id": "sha256:2bcff8f7a52bef6b11dc5fe5388ec758e69683c4440b104586bd604ee8758e8e",
+      "entity": "telemetry-data",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "retention-period",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When collected, Warp retains telemetry data indefinitely for analytics and debugging",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Data retention",
+        "heading_anchor": "data-retention",
+        "line_end": 75,
+        "line_start": 75,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "privacy",
+      "value": {
+        "normalized": [
+          "indefinite"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6d518939bb9ed29cf7eac8d462d960e40d670e492884b1fbea5632dac3852970",
+      "claim_id": "sha256:5f52f541e3adda8f2741e90aca6fdc994a38e43b9a3ed6a79e524eeca5d5e4fc",
+      "entity": "account-data-deletion",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "processing-deadline",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [
+          "legal-and-contractual-obligations"
+        ],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Data deletion requests are processed securely within 30 days at no cost, following verified authentication and compliance with legal and contractual obligations",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Data retention",
+        "heading_anchor": "data-retention",
+        "line_end": 76,
+        "line_start": 76,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "privacy",
+      "value": {
+        "normalized": 2592000,
+        "type": "duration"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6e5330297b9fa2e6d138dbab6a3894133dbc76c6b1cd851b1d76c33c23b07bd7",
+      "claim_id": "sha256:2d576616fc9e80a4e744ed968ddd12a2174947e0bb8229c0a648ba41ec4eaa76",
+      "entity": "unmanaged-self-hosted-agent",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "supported-operating-systems",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "unmanaged"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Supports Linux, macOS, and Windows with no Docker dependency.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Self-hosted deployments",
+        "heading_anchor": "self-hosted-deployments",
+        "line_end": 101,
+        "line_start": 101,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "deployment",
+      "value": {
+        "normalized": [
+          "linux",
+          "macos",
+          "windows"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:603c85227dec658a2f6e6330764a5fb4d4f044f2407875110722877828921f40",
+      "claim_id": "sha256:640fdf09dbf9e9f1be479c7e2cd94c6fbe598aad012363e1efc69eb9f824f205",
+      "entity": "unmanaged-self-hosted-agent",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-docker",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "unmanaged"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Supports Linux, macOS, and Windows with no Docker dependency.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Self-hosted deployments",
+        "heading_anchor": "self-hosted-deployments",
+        "line_end": 101,
+        "line_start": 101,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "deployment",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:96ba1b5ffa62d243bac02529ff5c0930bc0308892e320d17efd9d195d8617547",
+      "claim_id": "sha256:b18d9e8411948a78ab1cd6b2d3f5a58822d90c8074b6d4698828011b28a58983",
+      "entity": "self-hosted-agent",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-inbound-network-access",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "self-hosted"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "No inbound network access is required.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Self-hosted deployments",
+        "heading_anchor": "self-hosted-deployments",
+        "line_end": 104,
+        "line_start": 104,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "deployment",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:6f56939ba8491beb238e7cceb814f0502fd6465a9f694315ad022913a75a9222",
+      "claim_id": "sha256:1d1b50f9213f78908fe41803d3c5312eb6ab004c22cf8b41120004d293f354f4",
+      "entity": "sso",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "supported-protocols",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "any SAML 2.0 or OpenID Connect (OIDC) compatible provider",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Single Sign-On (SSO)",
+        "heading_anchor": "single-sign-on-sso",
+        "line_end": 114,
+        "line_start": 114,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "security",
+      "value": {
+        "normalized": [
+          "saml-2.0",
+          "oidc"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:bfffb2deea481ff552a12b827544734ce328da82a306287365c544467a86ac1c",
+      "claim_id": "sha256:1535b11da940c12a716d7fe439adb9c1cefd62b03ad28fd79a58fa2f873b0698",
+      "entity": "team-access",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "roles",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp uses role-based access control with three roles \u2014 Team Owner, Team Admin, and Member",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Team permissions",
+        "heading_anchor": "team-permissions",
+        "line_end": 120,
+        "line_start": 120,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "permissions",
+      "value": {
+        "normalized": [
+          "team-owner",
+          "team-admin",
+          "member"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:2af2ba0e99b5093dc45c869c9fa289a9cb724c9106317307291a6d4bc5431a19",
+      "claim_id": "sha256:2edd9baabfc7ac1349d36c387257c35046fb71cf0dd1a5a32ef144b40c846acb",
+      "entity": "byollm-cloud-credentials",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "stored-by-warp",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "byollm"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp never stores your cloud credentials or API keys",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Bring Your Own LLM (BYOLLM)",
+        "heading_anchor": "bring-your-own-llm-byollm",
+        "line_end": 143,
+        "line_start": 143,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "privacy",
+      "value": {
+        "normalized": false,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:d502b84fd36609d8ee637ae2d941036889a9a707e138698fa2d0f9640e19f00d",
+      "claim_id": "sha256:96e1fd2193d32f6bd8ab98093c00db489bf2bb477120d5715ccbc6966f8bf021",
+      "entity": "byollm-inference",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "billed-to-cloud-account",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "byollm"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Inference costs billed directly to your cloud account",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Bring Your Own LLM (BYOLLM)",
+        "heading_anchor": "bring-your-own-llm-byollm",
+        "line_end": 144,
+        "line_start": 144,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "canonical-doc",
+      "topic": "billing-policy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:821c6196a3e88f940432e96be7a06b5e063317574ebb984d98b58ed81caf30fa",
+      "claim_id": "sha256:3336c17d0e63d021dc58d4a0752b6bfe2801995ddd7774fc7fdacab173ab870a",
+      "entity": "warp-server-transit",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "minimum-tls-version",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "All data sent to Warp's servers is encrypted using TLS 1.2 or higher",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Encryption",
+        "heading_anchor": "encryption",
+        "line_end": 56,
+        "line_start": 56,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": "1.2",
+        "type": "version"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:0a48bfe5f0896dfc2a84d5860b4c2a99f76bd39230a4a0078f3dc5e609a9e213",
+      "claim_id": "sha256:c5e60be29fa5175b20bf0d187b4940915de1454b6812becb8594321fa381b67c",
+      "entity": "user-data-at-rest",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "encryption",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp encrypts all stored user data using AES-256",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Encryption",
+        "heading_anchor": "encryption",
+        "line_end": 57,
+        "line_start": 57,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "security",
+      "value": {
+        "normalized": [
+          "aes-256"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:ccdb8762acd08d80a8107c3ea762744d8dc34fe8f99d71d17976d68d0d11649a",
+      "claim_id": "sha256:e57c4183a95b6e92d9f0b6e55187842a7e462f4d458b3122180d1a58b9de3ed5",
+      "entity": "self-hosted-cloud-runs",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "code-context-transits-warp",
+      "qualifiers": {
+        "actors": [
+          "warp-agent-harness"
+        ],
+        "architectures": [],
+        "environments": [
+          "self-hosted"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Warp coordinates runs and routes Warp Agent inference. Transcripts can contain code context and persist as product data independently of [provider ZDR](/support-and-community/privacy-and-security/privacy/#zero-data-retention-zdr).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Self-hosted deployments",
+        "heading_anchor": "self-hosted-deployments",
+        "line_end": 98,
+        "line_start": 98,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:fd41d97716aa353f0cc85815827b05c906ef9fe547c4479169e41957c35912bc",
+      "claim_id": "sha256:1d386cc6d846d0c134f0f09e23856ed903984ffdb920d1548f335c4c6b251686",
+      "entity": "self-hosted-third-party-harness",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "calls-provider-directly",
+      "qualifiers": {
+        "actors": [
+          "claude-code",
+          "codex"
+        ],
+        "architectures": [],
+        "environments": [
+          "self-hosted"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Claude Code and Codex call their providers directly.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Self-hosted deployments",
+        "heading_anchor": "self-hosted-deployments",
+        "line_end": 98,
+        "line_start": 98,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:11f6b5084d1bfc177b15cfb7c311c311111c06bcdb537f0939e1ad539b06153b",
+      "claim_id": "sha256:6c4a6cc97666c4d25f0f1fe3299ba1d378a014f03a6695998111ab47bb9cbf1c",
+      "entity": "team-managed-provider-keys",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "decrypted-only-in-memory",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "team-managed-keys"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "They're decrypted only in memory when serving a request.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Where your data lives",
+        "heading_anchor": "where-your-data-lives",
+        "line_end": 51,
+        "line_start": 51,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:f0223f0bb63051ef77ada170b0e14208fa4b8ff48891fe838e0c8ddd92ffe46d",
+      "claim_id": "sha256:c157045e1ad09f0892b7b21c0bfddfb60f4cb59299616718b929fac9c2435992",
+      "entity": "secret-redaction",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "requires-enabled-setting",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "When Secret Redaction is enabled, Warp masks matching sensitive information before sending terminal or AI content to LLM providers.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Secret redaction",
+        "heading_anchor": "secret-redaction",
+        "line_end": 61,
+        "line_start": 61,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:8a8e7de56167093ecb66ada455436a9e3b1b92e37e68fe8efb6a5d7d77d06cee",
+      "claim_id": "sha256:2f5c8d9d11d3c833b8da4d59290db0e3e001562e26d3e8f45def4be72b8288ae",
+      "entity": "managed-self-hosted-agent",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "execution-backend-determines-isolation",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [
+          "managed"
+        ],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "The selected [execution backend](/factories/self-hosting/#choosing-a-managed-backend) determines task isolation.",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Self-hosted deployments",
+        "heading_anchor": "self-hosted-deployments",
+        "line_end": 102,
+        "line_start": 102,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "deployment",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    },
+    {
+      "claim_content_fingerprint": "sha256:cc54251e30b59aa8421c906b1f833a6f895be853f6ce53dcd25ccaae79762a41",
+      "claim_id": "sha256:9d3a07be3ef07df9d450385bcc19e7cdeec3ab9adf678bd9c3c1d0412df42a69",
+      "entity": "terminal-conversation-sync",
+      "extraction_confidence": 1.0,
+      "polarity": "affirmative",
+      "predicate": "uses-separate-cloud-storage-setting",
+      "qualifiers": {
+        "actors": [],
+        "architectures": [],
+        "environments": [],
+        "exceptions": [],
+        "install_methods": [],
+        "legacy": false,
+        "operating_systems": [],
+        "plans": [],
+        "release_statuses": [],
+        "shells": [],
+        "time_scope": null,
+        "versions": []
+      },
+      "quote": "Personal Terminal conversation sync follows its separate [cloud-storage setting](/agents/local-agents/cloud-conversations/#enabling-cloud-conversations).",
+      "source": {
+        "canonical_identity": "path:src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "content_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
+        "heading": "Agent permissions",
+        "heading_anchor": "agent-permissions",
+        "line_end": 164,
+        "line_start": 164,
+        "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
+        "repository": "warpdotdev/docs",
+        "route": "/enterprise/security-and-compliance/security-overview/",
+        "visibility": "public"
+      },
+      "source_class": "docs-prose",
+      "topic": "privacy",
+      "value": {
+        "normalized": true,
+        "type": "boolean"
+      }
+    }
+  ],
+  "page_sha256": "9900add59ca1db4a655129fb3644707fd19cc11207aa77d4d3df416aacaa6a67",
   "path": "src/content/docs/enterprise/security-and-compliance/security-overview.mdx",
   "schema_version": 1
 }
