@@ -533,6 +533,8 @@ POST /factory-inbox/notifications/{uid}/answers -> internal
 # Unreleased `/factory-inbox/v2` routes (factory_inbox_v2.go); absent from released OpenAPI.
 GET /factory-inbox/v2 -> internal
 POST /factory-inbox/v2/items/dismiss -> internal
+POST /factory-inbox/v2/items/read -> internal
+POST /factory-inbox/v2/items/unread -> internal
 POST /factory-inbox/v2/items/{item_uid}/respond -> internal
 GET /factory-alias/{alias} -> internal
 POST /factory -> internal
@@ -573,6 +575,8 @@ DELETE /factory/{uid}/source/branch -> internal
 # Validates factory-as-code source overlays on the pinned tree
 # (PostFactorySourceValidateHandler). Same unreleased /factory namespace.
 POST /factory/{uid}/source/validate -> internal
+GET /factory/{uid}/source/commits -> internal
+GET /factory/{uid}/source/commits/{sha} -> internal
 POST /factory/{uid}/merges -> internal
 POST /factory/{uid}/merges/check -> internal
 GET /factory/{uid}/merges/{merge_uid} -> internal
@@ -790,6 +794,7 @@ GET /factory/{uid}/projects -> internal
 POST /factory/{uid}/projects -> internal
 GET /factory/{uid}/projects/{project_uid} -> internal
 PATCH /factory/{uid}/projects/{project_uid} -> internal
+POST /factory/{uid}/projects/{project_uid}/runs -> internal
 POST /factory/{uid}/source/restore -> internal
 POST /harness-support/inputs/delivered -> internal
 GET /harness-support/pending-inputs -> internal

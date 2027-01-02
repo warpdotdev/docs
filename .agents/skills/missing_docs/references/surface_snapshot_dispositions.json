@@ -1,42 +1,48 @@
 {
   "schema_version": 2,
-  "snapshot_fingerprint": "8ae7fde2315846f465f44099b665aaa191d554a4c404c54f30eab68a7175aa7e",
+  "snapshot_fingerprint": "0107719da3a0e8fcda50853245344ebca75372cbc113b1c234e36c917659ace1",
   "dispositions": [
     {
       "change": "api_routes_added",
-      "surface": "GET /api/v1/factory-inbox/v2",
+      "surface": "GET /api/v1/factory/{uid}/source/commits",
       "disposition": "internal",
-      "evidence": "Gate 0: GET /factory-inbox/v2 is absent from released developers/agent-api-openapi.yaml at warp-server@826390ef76; mapped internal in feature_surface_map.md until public OpenAPI release."
+      "evidence": "Gate 0: GET /factory/{uid}/source/commits is absent from released developers/agent-api-openapi.yaml at warp-server@a95c49d3c2; mapped internal in feature_surface_map.md until public OpenAPI release."
     },
     {
       "change": "api_routes_added",
-      "surface": "POST /api/v1/factory-inbox/v2/items/dismiss",
+      "surface": "GET /api/v1/factory/{uid}/source/commits/{sha}",
       "disposition": "internal",
-      "evidence": "Gate 0: POST /factory-inbox/v2/items/dismiss is absent from released developers/agent-api-openapi.yaml at warp-server@826390ef76; mapped internal in feature_surface_map.md until public OpenAPI release."
+      "evidence": "Gate 0: GET /factory/{uid}/source/commits/{sha} is absent from released developers/agent-api-openapi.yaml at warp-server@a95c49d3c2; mapped internal in feature_surface_map.md until public OpenAPI release."
     },
     {
       "change": "api_routes_added",
-      "surface": "POST /api/v1/factory-inbox/v2/items/{item_uid}/respond",
+      "surface": "POST /api/v1/factory-inbox/v2/items/read",
       "disposition": "internal",
-      "evidence": "Gate 0: POST /factory-inbox/v2/items/{item_uid}/respond is absent from released developers/agent-api-openapi.yaml at warp-server@826390ef76; mapped internal in feature_surface_map.md until public OpenAPI release."
+      "evidence": "Gate 0: POST /factory-inbox/v2/items/read is absent from released developers/agent-api-openapi.yaml at warp-server@a95c49d3c2; mapped internal in feature_surface_map.md until public OpenAPI release."
     },
     {
       "change": "api_routes_added",
-      "surface": "POST /api/v1/projects/mark-all-read",
+      "surface": "POST /api/v1/factory-inbox/v2/items/unread",
       "disposition": "internal",
-      "evidence": "Gate 0: POST /projects/mark-all-read is absent from released developers/agent-api-openapi.yaml at warp-server@826390ef76; mapped internal in feature_surface_map.md until public OpenAPI release."
+      "evidence": "Gate 0: POST /factory-inbox/v2/items/unread is absent from released developers/agent-api-openapi.yaml at warp-server@a95c49d3c2; mapped internal in feature_surface_map.md until public OpenAPI release."
     },
     {
       "change": "api_routes_added",
-      "surface": "POST /api/v1/projects/{project_uid}/archive",
+      "surface": "POST /api/v1/factory/{uid}/projects/{project_uid}/runs",
       "disposition": "internal",
-      "evidence": "Gate 0: POST /projects/{project_uid}/archive is absent from released developers/agent-api-openapi.yaml at warp-server@826390ef76; mapped internal in feature_surface_map.md until public OpenAPI release."
+      "evidence": "Gate 0: POST /factory/{uid}/projects/{project_uid}/runs is absent from released developers/agent-api-openapi.yaml at warp-server@a95c49d3c2; mapped internal in feature_surface_map.md until public OpenAPI release."
     },
     {
-      "change": "api_routes_added",
-      "surface": "POST /api/v1/projects/{project_uid}/unarchive",
-      "disposition": "internal",
-      "evidence": "Gate 0: POST /projects/{project_uid}/unarchive is absent from released developers/agent-api-openapi.yaml at warp-server@826390ef76; mapped internal in feature_surface_map.md until public OpenAPI release."
+      "change": "bundled_skill_removed",
+      "surface": "warpctrl",
+      "disposition": "removed",
+      "evidence": "Bundled skill warpctrl was removed in warpdotdev/warp#17334 (warp@d44974983, APP-6860) because warpctrl will not launch; stale catalog row removed in PR #1349."
+    },
+    {
+      "change": "flag_removed",
+      "surface": "WarpControlCli",
+      "disposition": "removed",
+      "evidence": "Dogfood-only feature flag WarpControlCli was removed in warpdotdev/warp#17334 (warp@d44974983, APP-6860) because warpctrl will not launch; no map entry existed."
     }
   ]
 }
