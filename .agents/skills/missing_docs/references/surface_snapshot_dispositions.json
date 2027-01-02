@@ -1,48 +1,48 @@
 {
   "schema_version": 2,
-  "snapshot_fingerprint": "cf5693d0e70a666d44ebb6af4a4b0336441b977a3ae873d870e745f0de7cb59d",
+  "snapshot_fingerprint": "0107719da3a0e8fcda50853245344ebca75372cbc113b1c234e36c917659ace1",
   "dispositions": [
     {
       "change": "api_routes_added",
-      "surface": "DELETE /api/v1/factory/{uid}/runners/{runner_uid}",
+      "surface": "GET /api/v1/factory/{uid}/source/commits",
       "disposition": "internal",
-      "evidence": "Gate 0: DELETE /factory/{uid}/runners/{runner_uid} is absent from released developers/agent-api-openapi.yaml at warp-server@f0f45c1eea; mapped internal in feature_surface_map.md until public OpenAPI release."
+      "evidence": "Gate 0: GET /factory/{uid}/source/commits is absent from released developers/agent-api-openapi.yaml at warp-server@a95c49d3c2; mapped internal in feature_surface_map.md until public OpenAPI release."
     },
     {
       "change": "api_routes_added",
-      "surface": "PATCH /api/v1/factory/{uid}/runners/{runner_uid}",
+      "surface": "GET /api/v1/factory/{uid}/source/commits/{sha}",
       "disposition": "internal",
-      "evidence": "Gate 0: PATCH /factory/{uid}/runners/{runner_uid} is absent from released developers/agent-api-openapi.yaml at warp-server@f0f45c1eea; mapped internal in feature_surface_map.md until public OpenAPI release."
+      "evidence": "Gate 0: GET /factory/{uid}/source/commits/{sha} is absent from released developers/agent-api-openapi.yaml at warp-server@a95c49d3c2; mapped internal in feature_surface_map.md until public OpenAPI release."
     },
     {
       "change": "api_routes_added",
-      "surface": "POST /api/v1/factory/{uid}/runners",
+      "surface": "POST /api/v1/factory-inbox/v2/items/read",
       "disposition": "internal",
-      "evidence": "Gate 0: POST /factory/{uid}/runners is absent from released developers/agent-api-openapi.yaml at warp-server@f0f45c1eea; mapped internal in feature_surface_map.md until public OpenAPI release."
+      "evidence": "Gate 0: POST /factory-inbox/v2/items/read is absent from released developers/agent-api-openapi.yaml at warp-server@a95c49d3c2; mapped internal in feature_surface_map.md until public OpenAPI release."
     },
     {
-      "change": "cli_flag_added",
-      "surface": "secret: --client-secret",
-      "disposition": "documented",
-      "evidence": "PR #1315 merged 2026-12-29 and documented --client-secret in src/content/docs/platform/secrets.mdx."
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory-inbox/v2/items/unread",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory-inbox/v2/items/unread is absent from released developers/agent-api-openapi.yaml at warp-server@a95c49d3c2; mapped internal in feature_surface_map.md until public OpenAPI release."
     },
     {
-      "change": "cli_flag_added",
-      "surface": "secret: --client-secret-file",
-      "disposition": "documented",
-      "evidence": "PR #1315 merged 2026-12-29 and documented --client-secret-file in src/content/docs/platform/secrets.mdx."
+      "change": "api_routes_added",
+      "surface": "POST /api/v1/factory/{uid}/projects/{project_uid}/runs",
+      "disposition": "internal",
+      "evidence": "Gate 0: POST /factory/{uid}/projects/{project_uid}/runs is absent from released developers/agent-api-openapi.yaml at warp-server@a95c49d3c2; mapped internal in feature_surface_map.md until public OpenAPI release."
     },
     {
-      "change": "cli_flag_added",
-      "surface": "secret: --webhook-secret",
-      "disposition": "documented",
-      "evidence": "PR #1315 merged 2026-12-29 and documented --webhook-secret in src/content/docs/platform/secrets.mdx."
+      "change": "bundled_skill_removed",
+      "surface": "warpctrl",
+      "disposition": "removed",
+      "evidence": "Bundled skill warpctrl was removed in warpdotdev/warp#17334 (warp@d44974983, APP-6860) because warpctrl will not launch; stale catalog row removed in PR #1349."
     },
     {
-      "change": "cli_flag_added",
-      "surface": "secret: --webhook-secret-file",
-      "disposition": "documented",
-      "evidence": "PR #1315 merged 2026-12-29 and documented --webhook-secret-file in src/content/docs/platform/secrets.mdx."
+      "change": "flag_removed",
+      "surface": "WarpControlCli",
+      "disposition": "removed",
+      "evidence": "Dogfood-only feature flag WarpControlCli was removed in warpdotdev/warp#17334 (warp@d44974983, APP-6860) because warpctrl will not launch; no map entry existed."
     }
   ]
 }
